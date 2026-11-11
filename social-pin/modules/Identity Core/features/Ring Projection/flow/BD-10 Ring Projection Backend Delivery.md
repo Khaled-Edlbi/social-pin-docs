@@ -10,7 +10,7 @@ depends: ["FR-10 Ring Projection Frontend Requirements", "D-03 Links entered onc
 affects: ["BI-07 Ring Projection Backend Integration"]
 related: ["S-17 Ring Projection Story", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "D-16 Files load from signed links that expire in 15 minutes", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "POST /rings/:ringId/projection/links", E_RING_05, E_RING_02, E_FILE_04, E_PROFILE_01, "B-11 Projection switches read any string as true"]
 created: 2026-10-15
-updated: 2026-11-08
+updated: 2026-11-11
 tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 ---
 
@@ -68,7 +68,7 @@ The **bio** and the **photo** have no off: `bio` and `avatarFileId` `null` follo
 - `PATCH …/links/:linkId` / `…/info-blocks/:blockId`: `type`, `value`, `label` (`title`, `body`) change the item, so every Ring that shows it shows the new value; `isVisible` and `sortOrder` change this Ring's row, and on an item this Ring never had they create the row (off unless `isVisible: true`). That is how an item is switched on in a second Ring.
 - `DELETE …/links/:linkId` / `…/info-blocks/:blockId` deletes the item from the library, so from every Ring. Switching it off in one Ring is `PATCH { isVisible: false }`.
 - Changing or deleting an item reaches Rings a delegated admin does not administer, so only the owner may: a delegated admin gets 403 `E_RING_05` and may only switch and order the items of their Ring.
-- An id that is not an item of the Ring owner's library (or, for a delegated admin, not on this Ring) is 404 `E_RING_PROFILE_03`, so another account's link is never reachable through your Ring.
+- An id that is not an item of the Ring owner's library (or, for a delegated admin, not on this Ring) is 404 `E_RING_PROFILE_03` for a link and 404 `E_RING_PROFILE_06` for a custom field, so another account's link is never reachable through your Ring. A link `value` that does not match its `type` is 400 `E_RING_PROFILE_05`.
 
 Link values are validated by `assertLinkValueMatchesType`, on add and whenever `type` or `value` changes (a new type is checked against the stored value too): fifteen URL types need an absolute `http(s)` URL (`javascript:` and `data:` refused as stored-XSS vectors), three phone types need E.164, `EMAIL` an address, `LOCATION` a `lat,lng` pair; several links of one type are allowed. Attachments are plain child rows with `sortOrder` and `isVisible`; an attachment references a `File` the caller uploaded, which is already a library of its own (upload once, attach per Ring). Every write is `@Transactional`.
 
@@ -116,3 +116,4 @@ The viewer shape is produced in exactly one place, `toView`: `displayName` falls
 - 2026-11-08 · flagged [[QB-14 View As & Pin Views QA Backend]]: backend main cb95a39 ships S-17 S10: GET /views/ring/:ringId, GET /views/pin/:pinName and every perspective now carry headline, role, company and location, each resolved per Ring: null when the Ring has the field off, the main profile's current value when it follows (a main-profile change shows at once), the Ring's own value when it owns it (a main-profile change does not); no switch, mode or main value the Ring hides is on the view; new behaviour to test (/qa)
 - 2026-11-08 · flagged [[BD-07 Profiles & Pin Name Backend Delivery]]: backend main cb95a39 ships S-17 S10: the Gaps line 'the viewer's view has no headline, role, company or location, and a Ring cannot set its own value for them' no longer holds: each Ring now has each of them off, following the main profile, or its own, and the view carries the resolved values; bio and photo still follow while null (no off, by design); for /backend
 - 2026-11-08 · flagged [[BI-04 Profiles & Pin Name Backend Integration]]: backend main cb95a39 ships S-17 S10: 'Headline, role, company and location are not on a viewer's view' and the Not available yet line on a Ring's own value per field no longer hold: a viewer's view carries headline, role, company and location resolved per Ring (off: null; following: the main value; own: the Ring's), set on PATCH /rings/:ringId/projection (BI-07); for /backend
+- 2026-11-11 · backend `main` `3cef5d7` (local, not pushed yet; [[BD-35 Error Contract Backend Delivery]]) · `E_RING_PROFILE_03` split: it keeps "link not found"; a link value that does not match its type is 400 `E_RING_PROFILE_05`, a missing custom field 404 `E_RING_PROFILE_06`; `errorCode` is on the body

@@ -3,7 +3,7 @@ id: P-07
 type: project
 layer: frontend
 created: 2026-10-15
-updated: 2026-11-09
+updated: 2026-11-11
 tags: [project]
 ---
 # Frontend API guide
@@ -145,6 +145,7 @@ One body for every failure:
 ```json
 {
   "statusCode": 409,
+  "errorCode": "E_RING_01",
   "message": "You already have a ring with this name",
   "error": "Conflict",
   "path": "/api/v1/rings",
@@ -152,19 +153,20 @@ One body for every failure:
 }
 ```
 
-Domain errors are thrown with a stable `ErrorCode` (`E_RING_01`, `E_AUTH_04`, …)
-and the intent is **branch on the code, display the message**: the message is
-for humans and may be reworded at any time; the code will not change meaning.
+Domain errors carry a stable code in **`errorCode`** (`E_RING_01`, `E_AUTH_04`, …):
+**branch on the code, display the message**. The message is for humans and may
+be reworded at any time; the code will not change meaning, and each code has
+one meaning.
 
-**Today the code is not on the wire.** The exception filter writes only
-`statusCode`, `message`, `error`, `path` and `timestamp`, and `error` reads
-`HttpException` for domain errors. Until that is fixed (Error Contract · S4–S8 in
-`social-pin-docs`), branch on the status and the endpoint; the per-feature
-frontend notes in the docs vault list the code each endpoint will carry, so the
-switch can be written now and lit up later.
+`errorCode` is present on a domain error only. It is absent on a validation
+failure, on a plain 401 (access token missing or expired) and on a 500, so read
+it as optional. `error` names the status (`Conflict`, `NotFound`, `BadRequest`)
+and is never something to branch on. A few errors carry one more key their
+feature note names (`requestId` on `E_CONNECTION_REQUEST_03`). The whole model:
+BI-18 Error Contract Backend Integration in the docs vault.
 
 Validation failures set `message` to a **string array**, one entry per failed
-constraint. Handle both shapes.
+constraint, and carry no `errorCode`. Handle both shapes.
 
 Unknown body keys are rejected with a 400 rather than ignored, so a typo'd field
 name fails loudly in development.
@@ -530,3 +532,4 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 - 2026-11-09 · backend local `main` `ebdca36` (not pushed yet; [[BD-14 Connections Backend Delivery]], [[D-10 Connect sends what the requester already has]], [[D-25 A deleted account's connections, requests and blocks end silently]]) · new section *Connections*: the 13 routes F-14 shipped on `1c460b0`, now with `qrToken` on send, block and relationship (the badge resolve's 404, floor and 429). `DELETE /users/me` ends the account's connections, requests and blocks. *Not yet available* no longer lists connections or Connect by scanned code. No new error code.
 - 2026-11-09 · flagged [[Frontend Contract]]: the Frontend API Guide now has a Connections section: 13 routes on backend main (F-14, 1c460b0), with qrToken on POST /connections/requests, POST /blocks and GET /connections/relationship since ebdca36 (local, not pushed yet); DELETE /users/me ends the account's connections, requests and blocks (D-25). The endpoint count and 'not yet available: connections' are out of date (/frontend)
 - 2026-11-09 · backend `main` `14c6916` ([[BD-17 Ring Invitations & Join Backend Delivery]], S-33 S10, S11) · *Joining a ring*: `GET` / `PUT /rings/:ringId/my-card`, `POST /rings/:ringId/leave`, `GET /rings/:ringId/colleagues` (four routes); Shared with me rows gain `myCardRingId` / `myCardRingName`. New code `E_RING_MEMBER_05`. Flagged [[Frontend Contract]] (/frontend).
+- 2026-11-11 · backend `main` `3cef5d7` (local, not pushed yet; [[BD-35 Error Contract Backend Delivery]]) · *Errors*: `errorCode` is on the body of every domain error (camelCase; absent on validation failures, a plain 401 and a 500), `error` names the status, 409 `E_CONNECTION_REQUEST_03` carries `requestId`; new codes `E_RING_11` (refused Ring type, was `E_RING_01`), `E_RING_PROFILE_05` (link value does not match its type) and `E_RING_PROFILE_06` (info block not found), both split from `E_RING_PROFILE_03`. Details: [[BI-18 Error Contract Backend Integration]]. [[Frontend Contract]] still to flag (/frontend)

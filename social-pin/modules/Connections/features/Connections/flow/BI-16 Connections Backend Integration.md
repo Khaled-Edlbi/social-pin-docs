@@ -11,7 +11,7 @@ affects: ["FR-14 Connections Frontend Requirements"]
 related: ["S-23 Connections Story", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-23 A count of mutual connections, events where both were visible", "D-24 One pending request per pair", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-12 The badge QR is a socialpin.me link", "D-25 A deleted account's connections, requests and blocks end silently", "BI-06 Ring Members Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-15 Badge & QR Backend Integration", "Frontend Contract", "GET /views/qr/:token", "DELETE /users/me", E_BADGE_01, "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /rings", "POST /rings/:ringId/members", E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05]
 pending: []
 created: 2026-11-08
-updated: 2026-11-09
+updated: 2026-11-11
 tags: [backend-integration, backend-integration/current, module/connections, layer/backend]
 ---
 
@@ -115,14 +115,14 @@ A block row: `{ id, displayName, pinName, avatarUrl: null, blockedAt }`. Lists a
 
 ## Errors to handle
 
-Until [[S-87 Error Contract Story|Error Contract]] puts `ErrorCode` on the wire, branch on the status and the route; the codes are here for when it does.
+The codes are on the body as `errorCode` ([[BI-18 Error Contract Backend Integration]], backend `main` `3cef5d7`): switch on them.
 
 | Status | ErrorCode | Meaning | Show |
 |---|---|---|---|
 | 404 | `E_RING_ACCESS_01` | relationship, send, ask again, block, by Pin name or `qrToken`: no such Pin, not shared with you, blocked either way, or a token that is malformed, unknown, expired, reset or rotated, or whose Ring ended or whose owner's account is gone (one body, the card's) | "This profile isn't available to you"; the button back to *Connect* |
 | 429 | `E_BADGE_01` | relationship, send, block by `qrToken`: more than 20 scans or refused tokens in a minute by this account | "Slow down"; try again after a minute ([[BI-15 Badge & QR Backend Integration]]) |
 | 409 | `E_CONNECTION_01` | send: already connected | the button becomes *Connected* |
-| 409 | `E_CONNECTION_REQUEST_03` | send: they asked you first (D-24) | refetch relationship (`THEY_ASKED` gives their `requestId`), open s46 |
+| 409 | `E_CONNECTION_REQUEST_03` | send: they asked you first (D-24) | open s46 for the `requestId` on the error body (relationship `THEY_ASKED` gives the same id) |
 | 404 | `E_CONNECTION_REQUEST_01` | cancel, accept, decline, `againFor`: no such request, or not yours | refetch, no error |
 | 409 | `E_CONNECTION_REQUEST_02` | cancel, accept, decline: answered, cancelled or expired | refetch; on s46 "This request is no longer open" |
 | 400 | `E_CONNECTION_REQUEST_04` | send: your own Pin name or your own badge | not reachable from the app (your card is a preview) |
@@ -156,7 +156,6 @@ Until [[S-87 Error Contract Story|Error Contract]] puts `ErrorCode` on the wire,
 ## Not available yet
 
 - `relationship` **on the views** themselves: it is its own call, `GET /connections/relationship` → [[FR-12 View As & Pin Views Frontend Requirements|FR-12]].
-- The 409 body carrying `requestId` and `ErrorCode` → [[S-87 Error Contract Story|Error Contract · S4–S8]]; use relationship meanwhile.
 - `source` other than `PIN_NAME` and `SCAN`, `eventName`, `eventRingId` and the event filter on Incoming → [[S-23 Connections Story|Connections · S15]] (v1).
 - Rings you administer listed on s46 → [[S-31 Delegated Admins Story]] (accept already allows them).
 - A photo on Blocked people (`avatarUrl` is always null).

@@ -12,7 +12,7 @@ depends: []
 affects: ["S-87 Error Contract Story"]
 related: ["S-87 Error Contract Story", "BD-35 Error Contract Backend Delivery", "BI-02 Auth & Sign-up Backend Integration", "BI-01 Account Backend Integration", "Frontend API Guide", "Frontend Contract", "API Conventions", E_AUTH_03, E_AUTH_04, E_AUTH_05, E_AUTH_06, E_USER_01]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-11-11
 tags: [frontend-requirements, frontend-requirements/approved, module/platform, layer/frontend]
 ---
 
@@ -54,9 +54,9 @@ What the client's error layer needs from every error the API sends. There is no 
 | Need | Endpoint | Available | Task / decision |
 |---|---|---|---|
 | One error body for every route | — (cross-cutting, `AllExceptionsFilter`) | ✅ | [[S-87 Error Contract Story]] S1 |
-| `errorCode` on the body of every domain error, camelCase, optional | — | ❌ | [[S-87 Error Contract Story|Error Contract · S4–S8]] |
-| `error` no longer the exception class name | — | ❌ | [[S-87 Error Contract Story|Error Contract · S4–S8]] (S2) |
-| Codes with one meaning each (`E_RING_01`, `E_RING_PROFILE_03` split) | — | ❌ | [[S-87 Error Contract Story|Error Contract · S9–S11]] |
+| `errorCode` on the body of every domain error, camelCase, optional | — (cross-cutting, `AllExceptionsFilter`) | ✅ | [[BI-18 Error Contract Backend Integration]] |
+| `error` no longer the exception class name | — (it names the status: `NotFound`, `Conflict`, …) | ✅ | [[BI-18 Error Contract Backend Integration]] |
+| Codes with one meaning each (`E_RING_01`, `E_RING_PROFILE_03` split) | — (new: `E_RING_11`, `E_RING_PROFILE_05`, `E_RING_PROFILE_06`) | ✅ | [[BI-18 Error Contract Backend Integration]] |
 | A retired code never returns with a new meaning | — | ✅ | [[API Conventions]], [[S-87 Error Contract Story]] S11 |
 
 ## Behaviour expectations

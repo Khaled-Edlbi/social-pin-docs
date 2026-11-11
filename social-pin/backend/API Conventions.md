@@ -3,7 +3,7 @@ id: P-10
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-10-29
+updated: 2026-11-11
 tags: [project]
 ---
 
@@ -40,11 +40,17 @@ Services inject `TransactionHost<PrismaTxAdapter>` and use `this.txHost.tx`; the
 One body from `AllExceptionsFilter`:
 
 ```json
-{ "statusCode": 404, "message": "Ring not found", "error": "NotFound",
-  "path": "/api/v1/rings/abc", "timestamp": "2026-10-07T09:41:22.104Z" }
+{ "statusCode": 404, "errorCode": "E_RING_02", "message": "Ring not found",
+  "error": "NotFound", "path": "/api/v1/rings/abc",
+  "timestamp": "2026-10-07T09:41:22.104Z" }
 ```
 
-Domain errors carry a stable `ErrorCode` (`E_RING_02`); all codes live in `common/enums/error-code.enum.ts`; a retired code is never reused. Never leak a Prisma error message.
+Domain errors carry a stable code (`E_RING_02`); all codes live in `common/enums/error-code.enum.ts`; a retired code is never reused. Never leak a Prisma error message.
+
+- **`errorCode` is the wire name** (camelCase); `ErrorCode` is only the key services throw with (`new HttpException({ ErrorCode, message }, status)`) and never reaches a client. Present on a domain error; absent on a validation failure, a plain 401 and a 500.
+- **`error` names the status** (`NotFound`, `Conflict`, `BadRequest`), never the exception class. Clients do not branch on it.
+- **What a service puts beside its code travels with it** (`requestId` on `E_CONNECTION_REQUEST_03`). An exception with no `ErrorCode` sends nothing extra.
+- **One code, one meaning.** Clients switch on the code; a second meaning gets a new number, never a second message on an old one ([[BD-35 Error Contract Backend Delivery]]).
 
 ## Bootstrap and config
 

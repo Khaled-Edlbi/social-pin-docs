@@ -3,7 +3,7 @@ id: P-17
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-11-09
+updated: 2026-11-11
 tags: [project]
 ---
 # Spec → code map
@@ -258,10 +258,9 @@ Stated plainly, because a gap described as done is worse than a gap.
    indexes and documented intent — and no services or endpoints.
 6. **e2e specs need a seeded, disposable database.** They are written and
    typecheck, but have not been run here: no `DATABASE_URL` was available.
-7. **The `ErrorCode` is not on the error body.** Services throw
-   `{ ErrorCode, message }`, but `AllExceptionsFilter` copies only `message`
-   and `error` into the response, so clients cannot branch on the code yet.
-   Tracked as Error Contract · S4–S8 in `social-pin-docs`.
+7. ~~The `ErrorCode` is not on the error body.~~ Closed 2026-11-11 (`main`
+   `3cef5d7`): `AllExceptionsFilter` sends the code as `errorCode` on every
+   domain error. See [[BD-35 Error Contract Backend Delivery]].
 8. **No route serves file bytes by id.** `FileEntity` hides `storageKey` by
    design and nothing maps a file id to a download, so `avatarFileId` and
    attachment ids cannot be rendered by a client. Tracked in [[S-06 Files Upload Story]] S7–S11.

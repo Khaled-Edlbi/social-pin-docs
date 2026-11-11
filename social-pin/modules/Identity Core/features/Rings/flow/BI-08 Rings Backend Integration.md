@@ -8,7 +8,7 @@ scope: feature
 screens: [s08, s09, s16, s17, s18, s19, s20, s21, s22, s26, s62]
 related: ["BD-11 Rings Backend Delivery", "D-03 Links entered once, switched on or off per Ring", "BI-14 Counts Backend Integration", "BI-09 View As & Pin Views Backend Integration", "D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "GET /rings/shared-with-me", "GET /rings/shared-with-me/count", "POST /rings/:id/copy", "POST /rings/:id/default", "PATCH /rings/:id", "POST /rings/:id/disposition", "E_RING_09", "E_RING_10"]
 created: 2026-10-15
-updated: 2026-11-08
+updated: 2026-11-11
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -55,7 +55,7 @@ What the client builds: My Rings and Shared with me, the create-a-Ring wizard (n
 `RingEntity` (owner only): `id`, `ownerUserId`, `name`, `type`, `parentRingId`, `profileId`, `isDefault`, `isTemporary`, `startsAt`, `expiresAt`, `status`, `disposition`, `mergedIntoRingId`, `colorHex`, `style`, `purpose`, `joinPolicy`, `requireApproval`, `membersCanSeeEachOther`, `membersCanInvite`, `membersCanSaveAttachments`, then `createdAt`, `updatedAt`. `OwnedRingEntity` (`GET /rings`, `GET /rings/:id`) adds `memberCount`.
 
 - `name`: 1 to 80 characters, unique per owner (409 `E_RING_01`).
-- `type`: `PERSONAL` (default) or `CORPORATE`. `EVENT`, `MINI_EVENT` and `MEETING` are rejected with 400 `E_RING_01`; their own flows create them.
+- `type`: `PERSONAL` (default) or `CORPORATE`. `EVENT`, `MINI_EVENT` and `MEETING` are rejected with 400 `E_RING_11`; their own flows create them.
 - `parentRingId` and `profileId` must be the caller's own (400 `E_RING_06` / `E_RING_08`). `profileId` defaults to the default profile.
 - `startsAt` / `expiresAt`: ISO datetimes; `null` clears. Expiry is enforced server-side on every access resolution, exclusive at the instant.
 - `colorHex`: `#RRGGBB`. `style`: a free-form JSON object for the badge theme and the icon; the backend stores, it does not interpret.
@@ -116,7 +116,7 @@ Cache the owned list and the shared list separately, keyed by the signed-in user
 | Status | ErrorCode | When | Show |
 |---|---|---|---|
 | 409 | `E_RING_01` | another Ring of yours has this name (create, edit, copy) | inline |
-| 400 | `E_RING_01` | type `EVENT` / `MINI_EVENT` / `MEETING` on `POST /rings` | should not happen from the UI: do not offer those types |
+| 400 | `E_RING_11` | type `EVENT` / `MINI_EVENT` / `MEETING` on `POST /rings` | should not happen from the UI: do not offer those types |
 | 404 | `E_RING_02` | not one of your Rings (or deleted); also any non-owner on set-default, copy, disposition, delete | treat as missing |
 | 403 | `E_RING_05` | delegated admin below the needed level on `PATCH` | read-only state |
 | 400 | `E_RING_06` / `E_RING_08` | parent Ring or profile is not yours | validation |
@@ -157,3 +157,4 @@ Cache the owned list and the shared list separately, keyed by the signed-in user
 - 2026-11-05 · `docs/backend/M-01-identity/F-11-rings/BD-11-shipped-settings` · backend `main` `12172c6` merged the branch: this note now describes `main` (the branch banner and the ⏳ marks removed), `current`. Nothing in the shapes changed from what the branch described.
 - 2026-11-08 · `docs/backend/M-01-identity/F-11-rings/BD-11-bugs-fixed` · matches backend `main` `e483d49`: [[B-13 The string false is read as true on Ring filters and settings]], [[B-14 PATCH a Ring with null on a required field answers 500]], [[B-15 Disposition runs on a permanent Ring, the default included]] and [[B-16 Ring colour and purpose accept values the contract refuses]] fixed. Contract written down: booleans `true` / `false` only (*Flow* 1, 3); `null` only on the six fields that clear (*Flow* 5); disposition only on a temporary Ring whose window has ended, 409 `E_RING_10` (new) otherwise, `UNDECIDED` 400 (*Flow* 8, *Errors*). `colorHex` `#RRGGBB` and `purpose` 1–140 after trim were already this note's words; the server now enforces them. Routes and shapes unchanged.
 - 2026-11-08 · `docs/backend/M-01-identity/F-11-rings/BI-08-f17-shared-with-me` · matches backend `main` `1c460b0` (F-17, [[BD-17 Ring Invitations & Join Backend Delivery]]): `ringName` and `memberCount` on Shared with me are filled for a Ring joined knowingly (no longer always `null`), a row opens the oldest Ring joined knowingly first, and `joinPolicy`, `requireApproval`, `membersCanInvite` are enforced. Shapes unchanged; stays current
+- 2026-11-11 · backend `main` `3cef5d7` (local, not pushed yet; [[BD-35 Error Contract Backend Delivery]]) · the codes in *Errors* are on the wire as `errorCode`; a refused Ring type is 400 `E_RING_11` (was `E_RING_01`), so `E_RING_01` means only a taken name. Shapes unchanged; stays current

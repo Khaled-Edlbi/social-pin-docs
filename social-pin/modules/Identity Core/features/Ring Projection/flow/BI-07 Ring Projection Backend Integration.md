@@ -10,7 +10,7 @@ depends: ["BD-10 Ring Projection Backend Delivery"]
 affects: ["FR-10 Ring Projection Frontend Requirements"]
 related: ["D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "BI-04 Profiles & Pin Name Backend Integration", "BI-09 View As & Pin Views Backend Integration", "D-03 Links entered once, switched on or off per Ring", "D-16 Files load from signed links that expire in 15 minutes", "BI-03 Files Upload Backend Integration", "GET /files/content/:token", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "POST /rings/:ringId/projection/links", E_RING_05]
 created: 2026-10-15
-updated: 2026-11-08
+updated: 2026-11-11
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -86,7 +86,7 @@ What the client builds: the owner's "what this Ring shows" editor: display name,
 | `EMAIL` | an email address |
 | `LOCATION` | `"latitude,longitude"` |
 
-The five in bold are D-03's (S5): detect them from the pasted link (a booking page such as Calendly or cal.com, behance.net, dribbble.com, github.com, youtube.com / youtu.be) and send them as their own type rather than as labelled custom links. A mismatch is a 400 `E_RING_PROFILE_03` with a human message, also when only `type` changes (the stored value is checked against the new type). Validate on the client with the same rules so the user sees it before submitting.
+The five in bold are D-03's (S5): detect them from the pasted link (a booking page such as Calendly or cal.com, behance.net, dribbble.com, github.com, youtube.com / youtu.be) and send them as their own type rather than as labelled custom links. A mismatch is a 400 `E_RING_PROFILE_05` with a human message, also when only `type` changes (the stored value is checked against the new type). Validate on the client with the same rules so the user sees it before submitting.
 
 - **The five sensitive `show*` default to `false`**; S10's `showHeadline`, `showRole`, `showCompany`, `showLocation` default to `true`. A new Ring shares no birthdate, gender, marital status, phone or email until the owner turns each on, for that Ring. Every `show*` and `isVisible` takes `true` / `false` only (the strings `"true"` / `"false"` are read the same); any other value is a 400, never a share. The values themselves live on the profile ([[BI-04 Profiles & Pin Name Backend Integration]]) and on the account (phone, email). If the base value is empty, turning the flag on shows `null` to the viewer.
 - `isVisible: false` on a link, field or attachment hides it from **every viewer of this Ring**: the query excludes it. The owner entity still lists it (with the flag) so the editor can show it as off; s14 does not render it.
@@ -103,11 +103,11 @@ One editor state per Ring, refetched after every write (every write but `DELETE`
 | 403 | `E_RING_05` | not the owner nor a `CONTENT_MANAGER`+ admin | read-only |
 | 403 | `E_RING_05` | a delegated admin sends `type`, `value`, `label` (`title`, `body`) or a `DELETE` on a link or field: that would change the owner's other Rings | hide edit and delete for delegated admins; offer the switch |
 | 404 | `E_RING_02` | Ring not found | missing |
-| 400 | `E_RING_PROFILE_03` | link `value` does not match `type` | inline, message from the server |
+| 400 | `E_RING_PROFILE_05` | link `value` does not match `type` | inline, message from the server |
 | 400 | — (validation) | a `show*` or `isVisible` that is not `true` / `false` (`"yes"`, `"0"`, `null`) | a client bug: send a boolean |
 | 400 | — (validation) | a blank `headline`, `role`, `company` or `location` (whitespace only), one over its limit, or a `<field>Mode` sent | send `null` to follow, switch the field off to hide it; never send a mode |
 | 400 | — (validation) | `null` on a link's `type`, `value`, `isVisible` or `sortOrder`, or on a field's `title`, `isVisible` or `sortOrder` (only `label` and `body` take `null`) | a client bug: leave the field out instead |
-| 404 | `E_RING_PROFILE_03` | link or field is not in the owner's library (or, for a delegated admin, not on this Ring); also an id taken from a viewer response | refresh the editor |
+| 404 | `E_RING_PROFILE_03` (link) · `E_RING_PROFILE_06` (field) | link or field is not in the owner's library (or, for a delegated admin, not on this Ring); also an id taken from a viewer response | refresh the editor |
 | 404 | `E_RING_PROFILE_04` | attachment not in this projection | refresh the editor |
 | 400 | `E_FILE_04` | `avatarFileId` or `fileId` is not a file the caller uploaded | pick from the library again |
 | 409 | `E_PROFILE_01` | the Ring's profile is gone (deleted) | re-pick the profile on the Ring |
@@ -147,3 +147,4 @@ One editor state per Ring, refetched after every write (every write but `DELETE`
 - 2026-11-08 · matches backend `main` `e483d49`: [[B-12 Null on a link or custom field's required field answers 500]] is fixed (`52bb683`). `null` on a required field of a link or a custom field answers 400 (validation), not 500; `label` and `body` still take `null`. The rule is written in *Flow* 3 and 4, the *Errors* table and the *Checklist*. Routes and shapes are unchanged.
 - 2026-11-08 · `docs/backend/M-01-identity/F-10-ring-projection/BD-10-b-11-fixed` · matches backend `main` `e483d49`: [[B-11 Projection switches read any string as true]] is fixed (`562368b`). `show*` and `isVisible` take `true` / `false` only, anything else a 400 (*Shapes that matter*, *Errors*). Routes and shapes unchanged. The [[QB-13 Ring Projection QA Backend]] flag under the H1 is cleared: B-11 and B-12 are both fixed on that build.
 - 2026-11-08 · `docs/backend/M-01-identity/F-10-ring-projection/BI-07-s10-per-field` · matches backend `main` `cb95a39`: [[S-17 Ring Projection Story|Ring Projection · S10]] shipped (`ffb05c8`, `7e99942`), as [[BD-10 Ring Projection Backend Delivery]] logs it. New owner fields `headline`, `role`, `company`, `location`, `showHeadline`, `showRole`, `showCompany`, `showLocation` and the read-only modes `headlineMode` … `locationMode`, `bioMode`, `photoMode` (*Flow* 2a, *Shapes*, *Errors*, *Checklist*); the viewer's view gains the four resolved values. Routes unchanged; no new `ErrorCode`. The [[D-02 One main profile every Ring starts from]] and [[D-05 Inherit per field, copy without members]] flags are cleared: this note describes their work.
+- 2026-11-11 · backend `main` `3cef5d7` (local, not pushed yet; [[BD-35 Error Contract Backend Delivery]]) · the codes in *Errors* are on the wire as `errorCode`; a link value that does not match its type is 400 `E_RING_PROFILE_05` and a missing custom field 404 `E_RING_PROFILE_06` (both were `E_RING_PROFILE_03`, which now means only a missing link). Shapes unchanged; stays current
