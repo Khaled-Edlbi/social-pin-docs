@@ -3,7 +3,7 @@ id: P-17
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-11-23
+updated: 2026-11-30
 tags: [project]
 ---
 # Spec → code map
@@ -38,8 +38,8 @@ database/business concept."*
 | `ring_profile_links` | Critical | `RingProfileLink` | `ring.prisma` | **schema + API** | `modules/ring-profile/` |
 | `connections` | Critical | `Connection` | `connection.prisma` | **schema + API** | `modules/connection/` ([[BD-14 Connections Backend Delivery]]); `source`, `connected_at`; a deleted account's end with it (D-25) |
 | `connection_requests` | Critical | `ConnectionRequest` | `connection.prisma` | **schema + API** | `modules/connection/connection-request.service.ts`; addressed by `qrToken`, `pinName` or `againFor`, never a user id (D-10); one pending per pair (D-24, partial unique index) |
-| `businesses` | High | `Business` | `business.prisma` | schema | — |
-| `business_members` | High | `BusinessMember` | `business.prisma` | schema | — |
+| `businesses` | High | `Business` | `business.prisma` | **schema + API** (read, leave, organizer request; nothing creates one yet) | `modules/business/` ([[BD-15 Companies Backend Delivery]]); who is part of a company is `RingAccessService.companyMemberFilter`; every company Ring carries `businessId` |
+| `business_members` | High | `BusinessMember` | `business.prisma` | **schema + API** (read, and `LEFT` on leave; nothing invites or admits yet) | `modules/business/`; `joinedAt`; an `ACTIVE` row is a place on the team (S-29 P12) |
 | `events` | Critical | `Event` | `event.prisma` | schema | — |
 | `event_participants` | Critical | `EventParticipant` | `event.prisma` | schema | — |
 | `event_packages` | High | `EventPackage` | `event.prisma` | schema | — |
@@ -96,6 +96,7 @@ feature in the features list needs it.
 | `RolePermission` | The join the doc implies between `roles` and `permissions`. |
 | `OrderItem` | Needed to satisfy "Do not derive historical totals from mutable prices" — a price snapshot per line. |
 | `BusinessTag`, `BusinessFile` | The business setup form's tags and uploads (§10). |
+| `BusinessOrganizerRequest` | The owner's request to let the company organize events (S-29 S15, [[D-42 An organizer is an approved company]]): `PENDING` / `APPROVED` / `DECLINED`, one `PENDING` per business. Owned by `src/modules/business`. |
 | `ExhibitorDocument` | "Upload requested files (exhibitor documents)" (§11). |
 | `EventSummary` | "Post-event summary → Result" (§9). |
 | `NotificationPreference` | `notifications` says "Support notification preferences" without a table. |
@@ -253,7 +254,7 @@ Stated plainly, because a gap described as done is worse than a gap.
    Expiry is evaluated live from the timestamps on every access resolution,
    which is correct and race-free; those enum values are for a sweeper that
    would materialise the state for reporting.
-5. **Phases 3–8 are schema-only**, apart from connections (API since F-14). Events, meetings, PinCast,
+5. **Phases 3–8 are schema-only**, apart from connections (API since F-14) and the member's side of a business (`/businesses`, API since F-15: nothing creates a business yet). Events, meetings, PinCast,
    businesses, commerce, chat, posts and Gemma have tables, constraints,
    indexes and documented intent — and no services or endpoints.
 6. **e2e specs need a seeded, disposable database.** They are written and

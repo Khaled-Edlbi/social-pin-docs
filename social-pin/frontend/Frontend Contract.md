@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): Four new endpoints on backend main 5260b55 (F-15 Companies): GET /businesses/mine, GET /businesses/:id, POST /businesses/:id/leave, POST /businesses/:id/organizer-request; codes E_BUSINESS_01 (404), E_BUSINESS_02 (409), E_BUSINESS_04 (409), E_BUSINESS_05 (403), E_BUSINESS_06 (409). The endpoint table and its count need updating; the Frontend API Guide has a Companies section (/frontend)
+
 > ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-11-23): /frontend: nine more endpoints on backend main ecd93c0, eight under /pincasts and GET /views/pincast/:token (a PinCast section in the Frontend API Guide), pincastToken on POST /connections/requests, GET /connections/relationship and POST /blocks, and four new codes E_PINCAST_01 (409), E_PINCAST_02 (404), E_PINCAST_03 (400), E_PINCAST_04 (404). The endpoint table, its count, the code list and not yet available: PinCast are out of date
 
 > ⚠ Affected by [[BD-19 Discover Hub & Search Backend Delivery]] (2026-11-23): /frontend: one more endpoint, GET /search/pin-names (a Search section in the Frontend API Guide), findableByPinName on GET and PATCH /users/me, and two new codes, E_SEARCH_01 (400, under 3 letters) and E_SEARCH_02 (429, over 30 searches a minute), on backend branch BD-19/search/pin-name-search (c5bc838), not on main yet. The endpoint table, its count and the code list are out of date once it merges

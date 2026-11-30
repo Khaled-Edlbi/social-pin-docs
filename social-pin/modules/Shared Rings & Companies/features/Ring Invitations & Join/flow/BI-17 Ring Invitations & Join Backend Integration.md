@@ -70,7 +70,7 @@ How the app calls invitations, join codes and join requests, and a member's side
   "valid": true, "business": { "id": "uuid", "name": "Acme Studio", "logoFileId": null } }
 ```
 
-No `ringId`, colour, type or purpose. `invitedBy` is `null` when that account is gone; `business` is `null` unless it's a company Ring.
+No `ringId`, colour, type or purpose. `invitedBy` is `null` when that account is gone; `business` is `null` unless it's a company Ring (since backend `main` `5260b55`, any Ring of a company, not only its card Ring: [[BD-15 Companies Backend Delivery]]).
 
 `POST /rings/invitations/:id/accept` → `{ "ringId": "uuid", "ringName": "Acme Team" }`.
 
