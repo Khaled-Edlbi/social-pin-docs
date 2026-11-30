@@ -6,7 +6,7 @@ feature: events-during
 screens: [s53, s54, s55, s56, s57, s58]
 related: ["F-11 Rings", "F-12 View As & Pin Views"]
 created: 2026-10-15
-updated: 2026-11-01
+updated: 2026-11-30
 tags: [feature, module/events]
 ---
 
@@ -17,6 +17,8 @@ tags: [feature, module/events]
 **Layers:** [[S-53 Events During Story|Story]] · [[FR-23 Events During Frontend Requirements|Frontend Requirements]] · [[BD-23 Events During Backend Delivery|Backend Delivery]] · [[Events During Backend Integration|Backend Integration]] · [[Events During Frontend Delivery|Frontend Delivery]] · [[Events During QA Backend|QA Backend]] · [[Events During QA Frontend|QA Frontend]]
 
 Event mode hub (s53), exhibitors list and detail (s54, s55), event pass with a 60-second rotating code (s56), floor map and booths (s57), catalogue of products and talks (s58), lounges and upgrades.
+
+**Organizer's side:** in [[M-10 Dashboard Module]] since 2026-11-30 (decided by Omar Fostok): exhibitors, booths, the floor map, catalogue approval and lounges in [[F-49 Exhibitors & Booths]], scanning the pass at the door in [[F-50 Check-in]]. This card keeps the app's side.
 
 ## Design reference
 

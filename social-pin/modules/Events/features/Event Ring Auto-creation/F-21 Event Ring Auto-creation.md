@@ -6,7 +6,7 @@ feature: event-ring-auto
 screens: [s52]
 related: ["F-12 View As & Pin Views"]
 created: 2026-10-15
-updated: 2026-11-01
+updated: 2026-11-30
 tags: [feature, module/events]
 ---
 
@@ -19,6 +19,8 @@ tags: [feature, module/events]
 **Layers:** [[S-47 Event Ring Auto-creation Story|Story]] · [[FR-21 Event Ring Auto-creation Frontend Requirements|Frontend Requirements]] · [[BD-21 Event Ring Auto-creation Backend Delivery|Backend Delivery]] · [[Event Ring Auto-creation Backend Integration|Backend Integration]] · [[Event Ring Auto-creation Frontend Delivery|Frontend Delivery]] · [[Event Ring Auto-creation QA Backend|QA Backend]] · [[Event Ring Auto-creation QA Frontend|QA Frontend]]
 
 The `EVENT` Ring type exists and is rejected on manual create; nothing creates one when a registration succeeds (s52 "Event Ring granted").
+
+**Organizer's side:** in [[M-10 Dashboard Module]] since 2026-11-30 (decided by Omar Fostok): the event an Event Ring comes from is set up in [[F-46 Event Setup & Publishing]]. This card keeps the app's side.
 
 ## Design reference
 

@@ -6,7 +6,7 @@ feature: events-before
 screens: [s48, s49, s50, s51, s52]
 related: ["F-11 Rings"]
 created: 2026-10-15
-updated: 2026-11-01
+updated: 2026-11-30
 tags: [feature, module/events]
 ---
 
@@ -17,6 +17,8 @@ tags: [feature, module/events]
 **Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[Events Before Backend Integration|Backend Integration]] · [[Events Before Frontend Delivery|Frontend Delivery]] · [[Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]
 
 Events list with filters and "your contacts are going" (s48), event landing page and schedule (s49), tickets, access levels, sub-events, sold out (s50), payment (s51), Event Ring granted on registration (s52).
+
+**Organizer's side:** in [[M-10 Dashboard Module]] since 2026-11-30 (decided by Omar Fostok): the event's details, agenda and publishing in [[F-46 Event Setup & Publishing]], tickets, levels, capacity and registration questions in [[F-47 Tickets & Registration]]. This card keeps the app's side.
 
 ## Design reference
 
