@@ -154,6 +154,7 @@
     "frontend-delivery:counts": "FD-06",
     "frontend-delivery:discover-hub": "FD-18",
     "frontend-delivery:event-ring-auto": "FD-25",
+    "frontend-delivery:events-before": "FD-26",
     "frontend-delivery:files": "FD-07",
     "frontend-delivery:interests": "FD-22",
     "frontend-delivery:notifications": "FD-23",
