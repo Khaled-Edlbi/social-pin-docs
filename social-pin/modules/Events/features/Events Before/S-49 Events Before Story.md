@@ -3,20 +3,22 @@ id: S-49
 type: story
 module: events
 feature: events-before
-status: draft
+status: approved
 scope: feature
 screens: [s48, s49, s50, s51, s52]
+approvedBy: "Omar Fostok"
+approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration"]
 related: ["F-27 Payments & Orders", "F-21 Event Ring Auto-creation", "S-47 Event Ring Auto-creation Story", "S-69 Payments & Orders Story", "S-53 Events During Story", "S-59 Exhibitor Story", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "D-07 Stripe for all four flows"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [story, story/draft, module/events, layer/business]
+tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Events Before · User Story
 
-**Feature:** [[F-22 Events Before]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and the decisions of that day, for Omar Fostok's review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor browses upcoming events, opens one, chooses their access, answers the organizer's questions, registers for free or pays, and ends with an Event Ring in their hub. This story is the visitor's path in the app, from "I heard about this event" to "I am registered".
 
