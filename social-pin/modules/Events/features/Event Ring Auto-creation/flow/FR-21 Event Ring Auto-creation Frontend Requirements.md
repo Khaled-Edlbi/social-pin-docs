@@ -3,23 +3,21 @@ id: FR-21
 type: frontend-requirements
 module: events
 feature: event-ring-auto
-status: approved
+status: ready
 scope: feature
 screens: [s52, s16, s53, s56]
-approvedBy: "Omar Fostok"
-approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["S-47 Event Ring Auto-creation Story"]
 affects: ["BD-21 Event Ring Auto-creation Backend Delivery"]
 related: ["D-45 Each attendee owns their own Event Ring", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "FR-22 Events Before Frontend Requirements", "FR-23 Events During Frontend Requirements", "FD-25 Event Ring Auto-creation Frontend Delivery", "S-49 Events Before Story", "S-62 Post-Event Story", "S-69 Payments & Orders Story", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
 ---
 
-# Event Ring Auto-creation · Frontend Requirements
+# 📨 Event Ring Auto-creation · Frontend Requirements
 
-**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Approved 2026-11-30 by Omar Fostok (rewritten that day) · **Story:** [[S-47 Event Ring Auto-creation Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-21 Event Ring Auto-creation Backend Delivery]]) · **Delivery:** [[FD-25 Event Ring Auto-creation Frontend Delivery]] (demo only)
+**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Ready, 2026-11-30 (rewritten that day; waiting on the backend's review) · **Story:** [[S-47 Event Ring Auto-creation Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-21 Event Ring Auto-creation Backend Delivery]]) · **Delivery:** [[FD-25 Event Ring Auto-creation Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-47 Event Ring Auto-creation Story]], S1 to S6, and whether each need is met today. **Rewritten 2026-11-30** against the approved story and the decisions of that day.
 
@@ -110,3 +108,4 @@ The story is approved and its decisions are made (D-45, D-44, D-07, D-43).
 ## Log
 
 - 2026-11-30 · `tickets/frontend/M-05-events/F-21-event-ring-auto/FR-21-rewrite-draft` · rewritten from [[S-47 Event Ring Auto-creation Story]] (approved 2026-11-30) and [[D-45 Each attendee owns their own Event Ring|D-45]]: the attendee owns the Ring, made at registration after a free RSVP or a succeeded payment (D-07, D-44), never by scanning the pass; `eventRingId` on the registration's answer; s52 with "Setting up your Ring…", then the Ring, its dates, "Your Event Ring ends after the event.", two buttons, no referral link; event mode switches the phone's active Ring and *Exit* switches back; the pass bound to the Event Ring. The "payment provider undecided" lines and the old task links dropped; the S-47 flag cleared. `draft` for review; flagged [[BD-21 Event Ring Auto-creation Backend Delivery]]
+- 2026-11-30 · `docs/admin/project/fr-21-fr-22-back-to-ready` · `/admin` undid the owner's approval of 2026-11-30 (`60795964`, the tag in `02857c8a`): it skipped the backend's review, and the rules have the backend set `approved`. Decided by Omar Fostok 2026-11-30: back to `ready` (📨) for the backend to review; `approvedBy` and `approvedAt` cleared, the Sign-off line left empty. The content is unchanged.
