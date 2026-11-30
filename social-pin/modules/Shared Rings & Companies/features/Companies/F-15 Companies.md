@@ -19,7 +19,7 @@ tags: [feature, module/shared-rings, priority/critical, release/mvp]
 
 **Backend:** Partial (the four `/businesses` routes on backend `main` `5260b55`; nothing creates a business until [[F-24 Exhibitor]]'s setup; three asks pending on [[BD-15 Companies Backend Delivery]]) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]
 
-**Layers:** [[S-29 Companies Story|Story]] · [[FR-15 Companies Frontend Requirements|Frontend Requirements]] · [[BD-15 Companies Backend Delivery|Backend Delivery]] · [[BI-21 Companies Backend Integration|Backend Integration]] · [[FD-20 Companies Frontend Delivery|Frontend Delivery]] · [[Companies QA Backend|QA Backend]] · [[Companies QA Frontend|QA Frontend]]
+**Layers:** [[S-29 Companies Story|Story]] · [[FR-15 Companies Frontend Requirements|Frontend Requirements]] · [[BD-15 Companies Backend Delivery|Backend Delivery]] · [[BI-21 Companies Backend Integration|Backend Integration]] · [[FD-20 Companies Frontend Delivery|Frontend Delivery]] · [[QB-20 Companies QA Backend|QA Backend]] · [[Companies QA Frontend|QA Frontend]]
 
 My companies (s72) and company detail (s73): the member's side is on the API (`GET /businesses/mine`, `GET /businesses/:id`, `POST /businesses/:id/leave`, `POST /businesses/:id/organizer-request`, [[BI-21 Companies Backend Integration]]); nothing creates a business yet ([[F-24 Exhibitor]]'s setup).
 

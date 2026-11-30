@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 # ✅ Companies · Backend Delivery
 
-**Feature:** [[F-15 Companies]] · **Status:** Done · **Integration guide:** [[BI-21 Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[Companies QA Backend]]
+> ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-11-30): QB-20 Companies QA Backend written and passing on backend main 5260b55 (B1-B80, one run, no bug, nothing unmet). The migration 20261130120000_companies applied cleanly on an empty database with prisma migrate deploy (its first run on a database; the backfill had no rows to move). B14, B47, B23, B30 and B35 pin the readings still waiting on the PM. For /backend
+
+**Feature:** [[F-15 Companies]] · **Status:** Done · **Integration guide:** [[BI-21 Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[QB-20 Companies QA Backend]]
 
 What the backend shipped for [[S-29 Companies Story]] S1, S2, S5–S11 and S15 and how it works, as on backend `main` `5260b55` (the merge of `shared-rings/F-15/companies-api`: `63a8935` the business ↔ Ring link and the migration, `a095576` the API). What S-29 asks that is not there is in *Gaps* and in `pending`. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s), so on a real database the list is empty for everyone until that ships.
 
