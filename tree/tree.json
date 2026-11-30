@@ -8339,7 +8339,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 31,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8365,7 +8365,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10795,
+    "edges": 10797,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -10939,9 +10939,19 @@
       "to": "backend-delivery:event-analytics"
     },
     {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "blocks",
+      "to": "backend-delivery:event-ring-auto"
+    },
+    {
       "from": "frontend-requirements:event-setup",
       "kind": "blocks",
       "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "frontend-requirements:events-before",
+      "kind": "blocks",
+      "to": "backend-delivery:events-before"
     },
     {
       "from": "frontend-requirements:events-during",
@@ -94582,14 +94592,20 @@
     },
     "backend-delivery:event-ring-auto": {
       "affects": [],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:event-ring-auto",
+          "title": "FR-21 Event Ring Auto-creation Frontend Requirements",
+          "why": "FR-21 Event Ring Auto-creation Frontend Requirements is ready"
+        }
+      ],
       "card": "BD-21",
       "children": [],
       "code": "event-ring-auto",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -94681,14 +94697,20 @@
     },
     "backend-delivery:events-before": {
       "affects": [],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:events-before",
+          "title": "FR-22 Events Before Frontend Requirements",
+          "why": "FR-22 Events Before Frontend Requirements is ready"
+        }
+      ],
       "card": "BD-22",
       "children": [],
       "code": "events-before",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "todo",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -98568,7 +98590,7 @@
         {
           "id": "backend-delivery:event-ring-auto",
           "title": "BD-21 Event Ring Auto-creation Backend Delivery",
-          "why": "BD-21 Event Ring Auto-creation Backend Delivery is in progress"
+          "why": "BD-21 Event Ring Auto-creation Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -98664,7 +98686,7 @@
         {
           "id": "backend-delivery:events-before",
           "title": "BD-22 Events Before Backend Delivery",
-          "why": "BD-22 Events Before Backend Delivery is to do"
+          "why": "BD-22 Events Before Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -105617,11 +105639,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
-        "blocked": 1,
+        "approved": 1,
+        "blocked": 2,
         "decided": 1,
-        "in-progress": 1,
         "missing": 3,
+        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -105778,11 +105800,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
-        "blocked": 1,
+        "approved": 1,
+        "blocked": 2,
         "decided": 2,
         "missing": 3,
-        "todo": 1,
+        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -113798,7 +113820,7 @@
       "depends": [
         "story:event-ring-auto"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -113885,11 +113907,11 @@
         "s53",
         "s56"
       ],
-      "status": "approved",
+      "status": "ready",
       "summary": "What the client needs from the backend to build every part of S-47 Event Ring Auto-creation Story, S1 to S6, and whether each need is met today. Rewritten 2026-11-30 against the approved story and…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/events",
         "layer/frontend"
       ],
@@ -113959,7 +113981,7 @@
       "depends": [
         "story:events-before"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -114038,11 +114060,11 @@
         "s51",
         "s52"
       ],
-      "status": "approved",
+      "status": "ready",
       "summary": "What the client needs from the backend to build every part of S-49 Events Before Story, S1 to S8, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day.…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/events",
         "layer/frontend"
       ],
@@ -117358,13 +117380,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 6,
-        "blocked": 6,
+        "approved": 4,
+        "blocked": 8,
         "decided": 3,
         "draft": 3,
-        "in-progress": 5,
+        "in-progress": 4,
         "missing": 18,
-        "todo": 2,
+        "ready": 2,
+        "todo": 1,
         "verified": 3
       },
       "scope": null,
@@ -124445,7 +124468,7 @@
         {
           "id": "backend-delivery:event-ring-auto",
           "title": "BD-21 Event Ring Auto-creation Backend Delivery",
-          "why": "BD-21 Event Ring Auto-creation Backend Delivery is in progress"
+          "why": "BD-21 Event Ring Auto-creation Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -124541,7 +124564,7 @@
         {
           "id": "backend-delivery:events-before",
           "title": "BD-22 Events Before Backend Delivery",
-          "why": "BD-22 Events Before Backend Delivery is to do"
+          "why": "BD-22 Events Before Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -130063,21 +130086,21 @@
         }
       ],
       "rollup": {
-        "approved": 39,
-        "blocked": 29,
+        "approved": 37,
+        "blocked": 31,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
         "draft": 19,
-        "in-progress": 52,
+        "in-progress": 51,
         "missing": 155,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
-        "ready": 3,
+        "ready": 5,
         "reference": 32,
-        "todo": 6,
+        "todo": 5,
         "verified": 46
       },
       "scope": null,
