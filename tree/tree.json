@@ -8114,10 +8114,10 @@
     },
     "concepts": 379,
     "decisions": 39,
-    "edges": 10448,
+    "edges": 10449,
     "features": 40,
     "layerNotes": 177,
-    "modules": 8,
+    "modules": 9,
     "notes": 385,
     "partial": 14,
     "placeholders": 101,
@@ -8178,6 +8178,7 @@
   "diagnostics": {
     "errors": [],
     "warnings": [
+      "social-pin/modules/Dashboard: no module note yet (create social-pin/modules/Dashboard/M-NN Dashboard Module.md from templates/Module Template.md, M-NN the next free module code)",
       "social-pin/modules/Discovery/features/Discover Hub & Search/flow/FD-18 Discover Hub & Search Frontend Delivery.md: wikilink [[Discover Hub & Search QA Frontend]]: the card is named with its code now, write [[QF-06 Discover Hub & Search QA Frontend]]"
     ]
   },
@@ -82892,6 +82893,11 @@
     {
       "from": "root",
       "kind": "tree",
+      "to": "module:dashboard"
+    },
+    {
+      "from": "root",
+      "kind": "tree",
       "to": "module:discovery"
     },
     {
@@ -90836,6 +90842,11 @@
       "description": "Notifications, Gemma, devices, interests, code delivery, errors, jobs, tests.",
       "id": "platform",
       "name": "Platform & Cross-cutting"
+    },
+    {
+      "description": "The web console: the Admin Console for Social Pin staff (super admin and operators) and the Organizer Workspace where an approved company creates and runs its events.",
+      "id": "dashboard",
+      "name": "Dashboard"
     }
   ],
   "nodes": {
@@ -112569,6 +112580,50 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "module:dashboard": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": null,
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": null,
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "module:dashboard",
+      "inherits": {},
+      "kind": "module",
+      "label": "Module",
+      "labels": [],
+      "layer": null,
+      "module": "dashboard",
+      "name": "Dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "root"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "rollup": {},
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The web console: the Admin Console for Social Pin staff (super admin and operators) and the Organizer Workspace where an approved company creates and runs its events.",
+      "tags": [],
+      "task": null,
+      "template": "templates/Module Template.md",
+      "title": "Dashboard Module",
+      "unmet": [],
+      "updated": null
+    },
     "module:discovery": {
       "affects": [],
       "blockedBy": [],
@@ -124250,6 +124305,7 @@
         "module:meetings",
         "module:commerce",
         "module:platform",
+        "module:dashboard",
         "group:business",
         "group:frontend",
         "group:backend",
@@ -124321,7 +124377,7 @@
         "passing": 18,
         "ready": 3,
         "reference": 32,
-        "todo": 4,
+        "todo": 5,
         "verified": 42
       },
       "scope": null,
