@@ -172,7 +172,7 @@ Acceptance criteria:
 
 ### S15 · Event pass ([[Screen Index#s56|s56]])
 
-- [ ] The event pass is the same kind of code with a 60 s window: [[S-53 Events During Story|Events During · S9]]. It never shows the Event Ring's id.
+- [ ] The event pass is the same kind of code with a 60 s window: [[S-53 Events During Story|Events During · S2]]. It never shows the Event Ring's id.
 
 ## States and motion the design asks for
 

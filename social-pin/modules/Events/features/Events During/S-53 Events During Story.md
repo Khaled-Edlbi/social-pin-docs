@@ -5,150 +5,135 @@ module: events
 feature: events-during
 status: draft
 scope: feature
-screens: [s53, s54, s55, s56, s57, s58]
+screens: [s53, s54, s55, s56, s57, s58, s59, s60, s61]
+owner: "Omar Fostok"
+depends: ["S-47 Event Ring Auto-creation Story"]
+related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "D-45 Each attendee owns their own Event Ring", "S-45 PinCast & Nearby Story", "S-49 Events Before Story", "S-59 Exhibitor Story", "S-62 Post-Event Story", "S-64 Meetings Story", "S-69 Payments & Orders Story", "S-89 Gemma AI Story", "F-46 Event Setup & Publishing", "F-49 Exhibitors & Booths", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-11-30
 tags: [story, story/draft, module/events, layer/business]
 ---
 
 # Events During · User Story
 
-**Feature:** [[F-23 Events During]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[FR-23 Events During Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-23 Events During]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and Omar Fostok's decisions of that day, for his review · **Frontend Requirements:** [[FR-23 Events During Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
-The visitor is at the venue with the Event Ring active. They need the schedule, the floor map, the exhibitors, their pass at the door, and a way into lounges and upgrades. Every list in event mode is a question to the access engine: what may this attendee see of this event, right now? The schema for exhibitors, booths and mini-events exists; there is no products table and no endpoint.
+The visitor is at the venue with their Event Ring active. They need their pass at the door, the schedule, the floor map, the exhibitors and their products, people worth meeting, and a way into the lounges and sessions their ticket allows. Every list in event mode is a question to the access engine: what may this attendee see of this event, right now?
+
+**What the app shows today** (`social_pin` `main` `4912ec8`, local, not pushed): every screen below is built, on **demo data only** (one sample event, TechSummit '26; `DemoWorld`, `SummitSession` in memory, nothing stored); no events API exists. Each part says what the app shows today.
+
+**Not here:** what the organizer sets up (the agenda, [[F-46 Event Setup & Publishing]]; exhibitors, booths, the floor map, catalogue approval, [[F-49 Exhibitors & Booths]]); requesting and managing meetings with an exhibitor ([[S-64 Meetings Story]], linked from here, not described); what an exhibitor learns about who viewed or met them (open, with [[S-59 Exhibitor Story]] and [[D-43 An organizer sees only what the attendee gave at registration|D-43]]).
 
 ## Persona
 
-Visitor (User A) in event mode, from "Enter event mode" on s52 or s49 until "Exit". The exhibitor (User B) sees the same hub plus their own tools ([[S-59 Exhibitor Story]]).
+Visitor (User A) in event mode, from *Enter event mode* (s52, s49) until *Exit*. The exhibitor (User B) sees the same hub plus their own tools ([[S-59 Exhibitor Story]]).
 
 ## Stories
 
-### S1 · Event mode hub ([[Screen Index#s53|s53]])
+### S1 · Event mode ([[Screen Index#s53|s53]])
 
-**As a** visitor, **I want** a hub that re-composes around the Event Ring, **so that** everything I need at the venue is one tap away.
-
-Acceptance criteria:
-- [ ] Entering plays the Ring re-compose motion; the badge and active-Ring chip show the Event Ring.
-- [ ] Tiles: Your pass (with the level, e.g. "Full Access"), Schedule, Floor map, Catalogue, Exhibitors, Smart Match, Lounges, Nearby by Ring, My meetings today, Upgrade access, Get help (Gemma), Exit.
-- [ ] Smart Match and any-lounge access tiles show a Pro lock for Free accounts and route to [[Screen Index#s70|s70]]; the lock state comes from the account, not from a client flag.
-- [ ] "Nearby by Ring" lists only people whose Ring I am a live member of; coordinates never reach the client ([[F-20 PinCast & Nearby]]).
-- [ ] Once the event's `expiresAt` passes, the hub closes and the post-event flow opens ([[S-62 Post-Event Story]]).
-
-### S2 · Exhibitors list ([[Screen Index#s54|s54]])
-
-**As a** visitor, **I want** to browse the exhibitors of this event with a search and a "Meet" shortcut, **so that** I can plan whom to visit.
+**As a** visitor, **I want** a hub built around my Event Ring **so that** everything I need at the venue is one tap away.
 
 Acceptance criteria:
-- [ ] Cards show the business name, logo, booth code, tags; "Meet" opens [[Screen Index#s59|s59]] for that exhibitor.
-- [ ] The list is scoped by my Event Ring membership on the server; an attendee whose Ring lapsed gets the same 404 as a non-attendee, and the client shows "Not available for this event".
-- [ ] Search by name and tag, paginated; saved exhibitors ("Save" on s55) float to the top of the list.
+- [ ] Entered and exited as [[S-47 Event Ring Auto-creation Story|S-47 S4]] says: *Enter event mode* makes the Event Ring the phone's active Ring; *Exit* switches back to the Ring I had before. "{event} · Event Ring active · {when}".
+- [ ] The hub: my pass (S2), Schedule, Floor map (S4), Catalogue (S5), Exhibitors (S3), Smart Match (S6), Lounges (S7), My meetings at the event ([[S-64 Meetings Story]]), *Upgrade access* (S7), *Get help*.
+- [ ] **No Nearby by Ring** tile in v1 ([[S-45 PinCast & Nearby Story|S-45 N10]]: the radar is later).
+- [ ] Once the event ends, the hub closes and what happens next opens ([[S-62 Post-Event Story]]).
 
-### S3 · Exhibitor detail ([[Screen Index#s55|s55]])
+**Today:** the hub is built with its tiles, a "PRO" badge on Smart Match (a label only), the Lounges tile ("Investor lounge · with Pro", LOCKED, on a Standard pass) and a **Nearby by Ring** row that opens PinCast, against the third criterion. "Event Ring active" is a label: entering switches no Ring, and *Exit* only goes back. *Schedule* opens the Catalogue; *Get help* says "Coming soon".
 
-**As a** visitor, **I want** an exhibitor's event perspective (about, video, gallery, documents, products, team on the stand), **so that** I can decide to request a meeting.
+### S2 · The pass ([[Screen Index#s56|s56]])
 
-Acceptance criteria:
-- [ ] The card is the exhibitor's business Ring rendered as a Ring view: nothing on it names a Ring id or membership.
-- [ ] "Request a meeting" → s59 with the exhibitor pre-selected; "Save" returns to s54.
-- [ ] Video clicks and Ring opens are reported as analytics events for the exhibitor's dashboard ([[S-59 Exhibitor Story]] S4), without identifying the viewer unless they are a connection.
-
-### S4 · Event pass ([[Screen Index#s56|s56]])
-
-**As a** visitor at the door, **I want** a pass with a code that rotates every 60 seconds, **so that** a screenshot cannot be reused.
+**As a** visitor at the door, **I want** a pass with a code that rotates every 60 seconds **so that** a screenshot can't be reused.
 
 Acceptance criteria:
-- [ ] The code is bound to the Event Ring and carries the level; a countdown ring shows the seconds left and the client fetches the next code before the current one lapses.
-- [ ] Offline: the last code is shown with "may be expired" after its window; no new code is fabricated locally.
-- [ ] "Show my badge" opens the normal badge ([[Screen Index#s34|s34]]) for the same Ring; permanent QR is a Pro gate there, not here.
+- [ ] The pass is the Event Ring's ([[S-47 Event Ring Auto-creation Story|S-47 S5]]): the code is requested for the Event Ring and carries my level; it **rotates every 60 s** ("Show at the gate. The code rotates every 60s."), and the next code is fetched before the current one lapses.
+- [ ] Offline: the last code is shown with "may be expired" after its window; no code is made up on the phone.
+- [ ] The ticket (type, order, purchased, price) and the access (days, halls, what's included and not).
+- [ ] The note: "Show this pass at the gate. Your {event} Event Ring came with your registration and ends after the event, on {date}."
+- [ ] *Show my badge* opens the badge ([[Screen Index#s34|s34]]) for the Event Ring.
+- [ ] "Not on your pass" and its upgrade lead to S7.
 
-### S5 · Floor map and booths ([[Screen Index#s57|s57]])
+**Today:** built; the code is a **fixed pattern that doesn't rotate** (the 60 s is copy only); the note as above; the ticket says "demo card"; *Show my badge* opens the default Ring's badge (no Event Ring exists); *Wallet* and *Transfer* say "Coming soon". A share icon opens an "Invite a colleague" sheet with a referral link, not in this story.
 
-**As a** visitor, **I want** the booths on a map with the exhibitors behind them, **so that** I can walk to one.
+### S3 · Exhibitors ([[Screen Index#s54|s54]], [[Screen Index#s55|s55]])
 
-Acceptance criteria:
-- [ ] The map asset and booth positions come from the backend; tapping a booth opens s55; "List" returns to s54.
-- [ ] "Directions" from a meeting detail (s67) highlights the booth of that meeting's exhibitor.
-- [ ] Scoped like S2: no Ring, no map.
-
-### S6 · Catalogue ([[Screen Index#s58|s58]])
-
-**As a** visitor, **I want** products and talks in one browsable catalogue, **so that** I find what to see.
+**As a** visitor, **I want** the exhibitors of this event and each one's stand **so that** I can plan whom to visit.
 
 Acceptance criteria:
-- [ ] Products belong to an exhibitor and open s55; talks belong to a mini-event and show time, room and the access state from S7.
-- [ ] Blocked until [[S-53 Events During Story|Events During · S11]] decides the schema; the tile is hidden, not disabled, until then.
+- [ ] **s54:** the exhibitors the organizer added ([[F-49 Exhibitors & Booths]]), each with logo, name, field and booth; search by company, product or booth; chips; "Your Smart Matches are here" first, then everyone else; *Saved* ones on a chip. "No stand matches. Try another word or chip."
+- [ ] **s55:** the exhibitor's stand as a Ring view (nothing names a Ring id or a membership): field, booth and hall, tags, about, materials, the people on the stand, *Save*.
+- [ ] *Meet* and *Request a meeting* open the Meetings flow ([[S-64 Meetings Story]], s59); it is that story's, not this one's.
+- [ ] Scoped by my Event Ring on the server: an attendee whose Ring has ended gets the same "not found" as a non-attendee, and the app shows "Not available for this event".
+- [ ] What the exhibitor learns about who opened their stand stays open ([[S-59 Exhibitor Story]], D-43).
 
-### S7 · Lounges and upgrades ([[Screen Index#s53|s53]])
+**Today:** both screens built on demo exhibitors; *Meet* and *Request a meeting* open a demo *Pick a slot* and *My meetings*; materials say "Coming soon"; *Keep their card* only shows a message.
 
-**As a** visitor, **I want** to see which sub-events and lounges I can enter, buy or need an upgrade for, **so that** I never walk to a locked door.
+### S4 · Floor map ([[Screen Index#s57|s57]])
+
+**As a** visitor, **I want** the halls and booths on a map **so that** I can find a stand.
 
 Acceptance criteria:
-- [ ] Each mini-event shows one of three states: owned (my package's `MINI_EVENT_ACCESS` entitlement or Pro any-lounge), purchasable (price), locked (needs Delegate / Sponsor / VIP upgrade or Pro).
-- [ ] Upgrade during the event follows [[S-69 Payments & Orders Story]]; on success the state flips to owned without leaving s53.
-- [ ] Pro any-lounge access is a server-side gate; the client only reads the state.
+- [ ] The map shows **the halls, the booths, the entrance and my saved booths only** (decided by Omar Fostok 2026-11-30): **no "You are here", no distance, no "nearest"**, since there is no indoor positioning (as PinCast shows no distances).
+- [ ] The map and booth positions come from the organizer ([[F-49 Exhibitors & Booths]]); search by booth, brand or hall; hall chips and *Saved*; tapping a booth opens s55; *List* returns to s54.
+- [ ] Scoped like S3.
 
-### S8 · Event mode exhibitors list and detail
+**Today:** built on a demo plan with halls, the entrance ("Entrance · Gate 2") and saved booths, but also a **"You are here"** marker at a fixed spot and a **"Nearest to you"** list with metres, against the first criterion.
 
-*From T-036 (status then: Blocked), merged 2026-10-27.*
+### S5 · Catalogue ([[Screen Index#s58|s58]])
 
-Scoped by the viewer's Event Ring membership (access engine).
+**As a** visitor, **I want** the exhibitors' products and the event's sessions in one place **so that** I find what to see.
 
-Screens: [[Screen Index#s53|s53]] Event mode · [[Screen Index#s54|s54]] Exhibitors · [[Screen Index#s55|s55]] Exhibitor
+Acceptance criteria:
+- [ ] The Catalogue holds **the exhibitors' products**, shown **only once the organizer approves them** ([[F-49 Exhibitors & Booths]]), and **the event's agenda sessions** set in the Dashboard ([[F-46 Event Setup & Publishing]]) (decided by Omar Fostok 2026-11-30).
+- [ ] Search; chips Everything, Exhibitors, Products, Talks; a product opens its exhibitor (s55); a session shows its day, time, room, speakers and its access (S7); *Save* a session.
+- [ ] "Nothing matches. Try another word."
 
+**Today:** built on demo products (one per booth), demo talks with *Save*, and a "Gemma picks for you" card; there is no approval notion, and the *Saved* action opens the exhibitors list.
 
-### S9 · Event pass with a 60 s rotating code
+### S6 · Smart Match ([[Screen Index#s60|s60]])
 
-*From T-037 (status then: Blocked), merged 2026-10-27.*
+**As a** visitor, **I want** a list of people worth meeting at this event **so that** I spend my time on the right conversations.
 
-Same token mechanism as the badge, shorter window, bound to the Event Ring.
+Acceptance criteria:
+- [ ] **Open to every attendee in v1, not Pro** (decided by Omar Fostok 2026-11-30); no Pro badge or lock.
+- [ ] Each card: the person, their work and booth, a strength **Strong / Good / Weak** and a general reason that never names a private interest ([[S-89 Gemma AI Story|S-89 S4]]); *Request meeting* (→ [[S-64 Meetings Story]]) and *Skip*.
+- [ ] Only people and exhibitors registered for this event and visible to me.
 
-Screens: [[Screen Index#s56|s56]] Event pass
+**Today:** open to anyone (the "PRO" pill is a label); the cards show a **percent** (94%, 88%, 81%) and a reason naming the interest ("You both work on AI support tools"), against the second criterion; chips Best first, Near me (sorted by metres), Free now, Exhibitors.
 
+### S7 · Lounges, sessions and upgrades ([[Screen Index#s53|s53]], [[Screen Index#s56|s56]])
 
-### S10 · Floor map and booths
+**As a** visitor, **I want** to know which lounges and sessions I can enter, and to upgrade if I want more **so that** I never walk to a locked door.
 
-*From T-038 (status then: Blocked), merged 2026-10-27.*
+Acceptance criteria:
+- [ ] Each lounge or paid session shows one of three states: **on my pass** (my ticket level includes it), **can buy** (its price), **locked** (a higher ticket level adds it). Reached **by ticket level or an upgrade only, never "with Pro"** (decided by Omar Fostok 2026-11-30; Pro is "coming soon", [[D-40 The bell count, the tab cross-fade and Go Pro coming soon stay|D-40]]).
+- [ ] *Upgrade access* and "Upgrade to {level} · {price}" charge **the difference** for the higher level and pay through **the simulated checkout** until Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]], [[S-69 Payments & Orders Story|S-69 S5]]); on success the state flips to on my pass without leaving event mode. In production, upgrades are not on sale until Stripe.
+- [ ] The states come from the server; the app only reads them.
 
-Booth positions on a map asset; `Booth` already exists.
-
-Screens: [[Screen Index#s57|s57]] Floor map
-
-
-### S11 · Catalogue products and talks (new table)
-
-*From T-039 (status then: Needs a decision), merged 2026-10-27.*
-
-No products table yet. Schema design needed: product belongs to an exhibitor, talk belongs to a mini-event?
-
-Screens: [[Screen Index#s58|s58]] Catalogue
-
-
-### S12 · Lounges and upgrades
-
-*From T-040 (status then: Blocked), merged 2026-10-27.*
-
-Mini-event access by package or Pro.
-
-Screens: [[Screen Index#s53|s53]] Event mode
+**Today:** the Lounges tile reads "Investor lounge · with Pro" (locked on Standard), against the first criterion; the upgrade goes through the whole booking flow (s50 → questions → s51) on the simulated checkout, charging the **full order**, not the difference, and ends on s52, leaving event mode.
 
 ## States and motion the design asks for
 
-- Motion: entering an event **switches the active Ring to the Event Ring** with the signature re-compose (brief §8.1).
-- Motion: requesting a meeting from s55 **spawns a temporary Ring** ([[S-64 Meetings Story]]).
-- State: lounge locked / owned / purchasable (brief §8.3); pass code countdown and expired; exhibitor list empty and "not available".
-- State: Pro lock on Smart Match, any-lounge access and the Gemma assistant.
+- Motion: entering event mode switches the active Ring with the Ring re-compose (brief §8.1). **Today:** not built.
+- States: pass code countdown and expired; lounge on my pass / can buy / locked (brief §8.3); exhibitors empty and "not available for this event"; catalogue empty; the simulated checkout's paying, failed, succeeded.
 
 ## Rules the backend already enforces
 
-- Exhibitor lists, the floor map and the catalogue are scoped by Event Ring membership, resolved on every request against `now` ([[Ring Access Model]]).
-- "Not shared", "blocked" and "no such thing" are one 404 body; the client must not distinguish them.
+- Exhibitor lists, the floor map and the catalogue are scoped by Event Ring membership, resolved on every request ([[Ring Access Model]]).
+- "Not shared", "blocked" and "no such thing" are one 404 body; the app must not tell them apart.
 - A Ring view never carries `ringId`, the owner's user id or the membership.
-- The pass reuses the badge token mechanism (`RingQrToken`: opaque, hashed, revocable) with a shorter window ([[F-18 Badge & QR]]).
-- Package → mini-event entitlement is data (`PackageEntitlement.featureType = MINI_EVENT_ACCESS`), so lounge states are read, not computed, by the client.
+- The pass reuses the badge's token (`RingQrToken`: opaque, hashed, revocable) with a 60 s window ([[F-18 Badge & QR]]).
+- Ticket-level access to sessions is data (`PackageEntitlement.featureType = MINI_EVENT_ACCESS`), so the states are read, not worked out, by the app.
 
 ## Open questions
 
-- No decision note exists. Open points:
-- [[S-53 Events During Story|Events During · S11]] — schema for products and talks undecided; S6.
-- [[S-71 Subscription (Free vs Pro) Story|Subscription (Free vs Pro) · S6]] — until the `ProGate` exists, S1 and S7 cannot show a truthful lock.
-- [[S-89 Gemma AI Story|Gemma AI · S8]] — Pro and Gemma; the tile exists on s53 but the feature is [[F-36 Gemma AI]]'s.
+- **Decided 2026-11-30 by Omar Fostok:** the floor map without position or distance (S4); Smart Match for every attendee and lounges by ticket level only (S6, S7); no Nearby by Ring in v1 (S1); the Catalogue's products after approval and the agenda sessions (S5); event mode and the pass as S-47 says (S1, S2).
+- What an exhibitor learns about who viewed or met them: with [[S-59 Exhibitor Story]] (D-43).
+- The products' and sessions' schema: no products table yet; the backend proposes it with [[F-49 Exhibitors & Booths]].
+- **For the review:** the sample ticket level named "Pro" (Standard, Pro, Exhibitor team) reads like the Pro subscription; whether the event levels need other names.
+
+## Log
+
+- 2026-11-30 · `tickets/pm/M-05-events/F-23-events-during/S-53-rewrite-draft` · rewritten as one set of parts (S1–S7) against the app as built (`social_pin` `main` `4912ec8`, demo data) and Omar Fostok's decisions of 2026-11-30: the old task blocks S8 (exhibitors), S9 (the pass), S10 (floor map), S11 (catalogue) and S12 (lounges) folded into S3, S2, S4, S5 and S7; (1) the floor map without "You are here", distance or "nearest"; (2) Smart Match for every attendee, lounges and sessions by ticket level or upgrade only, upgrades through the simulated checkout (D-44); (3) no Nearby by Ring in v1 (S-45 N10); (4) the Catalogue holds approved products (F-49) and the agenda sessions (F-46); (5) event mode and the pass as S-47 S4 and S5; meetings linked to S-64. What the app shows today per part. `draft` for Omar Fostok's review.
+- 2026-11-30 · the old part links repointed in [[S-69 Payments & Orders Story]] (S12 → S7) and [[S-37 Badge & QR Story]] (S9 → S2); flagged [[FR-23 Events During Frontend Requirements]] (the rewrite) and, for the moved part numbers, [[FD-16 Badge & QR Frontend Delivery]], [[FR-18 Badge & QR Frontend Requirements]], [[FR-24 Exhibitor Frontend Requirements]], [[FR-27 Payments & Orders Frontend Requirements]], [[FR-28 Subscription (Free vs Pro) Frontend Requirements]], [[FR-36 Gemma AI Frontend Requirements]]; for `/frontend`.

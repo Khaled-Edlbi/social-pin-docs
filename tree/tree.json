@@ -7922,6 +7922,7 @@
     },
     "s59": {
       "containers": [
+        "feature:events-during",
         "feature:meetings"
       ],
       "kind": "screen",
@@ -7929,12 +7930,14 @@
         "backend-delivery:meetings",
         "feature:meetings",
         "frontend-requirements:meetings",
+        "story:events-during",
         "story:meetings"
       ],
       "owner": null
     },
     "s60": {
       "containers": [
+        "feature:events-during",
         "feature:gemma"
       ],
       "kind": "screen",
@@ -7942,12 +7945,14 @@
         "backend-delivery:gemma",
         "feature:gemma",
         "frontend-requirements:gemma",
+        "story:events-during",
         "story:gemma"
       ],
       "owner": null
     },
     "s61": {
       "containers": [
+        "feature:events-during",
         "feature:meetings"
       ],
       "kind": "screen",
@@ -7955,6 +7960,7 @@
         "backend-delivery:meetings",
         "feature:meetings",
         "frontend-requirements:meetings",
+        "story:events-during",
         "story:meetings"
       ],
       "owner": null
@@ -8375,7 +8381,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10805,
+    "edges": 10811,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -12402,6 +12408,11 @@
       "from": "story:events-before",
       "kind": "depends",
       "to": "decision:D-44"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "depends",
+      "to": "story:event-ring-auto"
     },
     {
       "from": "story:payments",
@@ -62200,6 +62211,66 @@
       "to": "story:gemma"
     },
     {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "decision:D-40"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "story:gemma"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "story:meetings"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "story:pincast"
+    },
+    {
+      "from": "story:events-during",
+      "kind": "related",
+      "to": "story:post-event"
+    },
+    {
       "from": "story:files",
       "kind": "related",
       "to": "decision:D-03"
@@ -87035,11 +87106,6 @@
     {
       "from": "frontend-requirements:exhibitor",
       "kind": "wikilink",
-      "to": "story:events-during"
-    },
-    {
-      "from": "frontend-requirements:exhibitor",
-      "kind": "wikilink",
       "to": "story:exhibitor"
     },
     {
@@ -87096,11 +87162,6 @@
       "from": "frontend-requirements:gemma",
       "kind": "wikilink",
       "to": "story:error-contract"
-    },
-    {
-      "from": "frontend-requirements:gemma",
-      "kind": "wikilink",
-      "to": "story:events-during"
     },
     {
       "from": "frontend-requirements:gemma",
@@ -90600,37 +90661,12 @@
     {
       "from": "story:events-during",
       "kind": "wikilink",
-      "to": "feature:gemma"
+      "to": "frontend-requirements:exhibitor"
     },
     {
       "from": "story:events-during",
       "kind": "wikilink",
-      "to": "feature:pincast"
-    },
-    {
-      "from": "story:events-during",
-      "kind": "wikilink",
-      "to": "project:ring-access-model"
-    },
-    {
-      "from": "story:events-during",
-      "kind": "wikilink",
-      "to": "story:exhibitor"
-    },
-    {
-      "from": "story:events-during",
-      "kind": "wikilink",
-      "to": "story:gemma"
-    },
-    {
-      "from": "story:events-during",
-      "kind": "wikilink",
-      "to": "story:meetings"
-    },
-    {
-      "from": "story:events-during",
-      "kind": "wikilink",
-      "to": "story:post-event"
+      "to": "frontend-requirements:gemma"
     },
     {
       "from": "story:exhibitor",
@@ -103840,6 +103876,7 @@
         "feature:app-shell",
         "feature:subscription",
         "feature:notifications",
+        "story:events-during",
         "frontend-delivery:app-shell",
         "frontend-delivery:notifications"
       ],
@@ -104045,7 +104082,8 @@
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
         "frontend-delivery:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "story:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -104115,7 +104153,8 @@
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "frontend-delivery:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "story:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -104185,7 +104224,8 @@
         "story:payments",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "story:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -105830,7 +105870,8 @@
         "feature:organizers-oversight",
         "story:event-ring-auto",
         "frontend-requirements:events-before",
-        "story:events-before"
+        "story:events-before",
+        "story:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -106159,7 +106200,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -122658,6 +122700,7 @@
         "story:pincast",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
+        "story:events-during",
         "frontend-requirements:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
@@ -132012,7 +132055,9 @@
       "code": "events-during",
       "created": "2026-10-18",
       "deadline": null,
-      "depends": [],
+      "depends": [
+        "story:event-ring-auto"
+      ],
       "effectiveStatus": "draft",
       "effort": null,
       "feature": "events-during",
@@ -132040,7 +132085,19 @@
         "story:badge-qr",
         "frontend-delivery:event-ring-auto",
         "story:event-ring-auto",
-        "story:events-before"
+        "story:events-before",
+        "decision:D-44",
+        "decision:D-43",
+        "decision:D-40",
+        "decision:D-45",
+        "story:pincast",
+        "story:exhibitor",
+        "story:post-event",
+        "story:meetings",
+        "story:gemma",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
+        "project:ring-access-model"
       ],
       "release": null,
       "resolution": null,
@@ -132051,10 +132108,13 @@
         "s55",
         "s56",
         "s57",
-        "s58"
+        "s58",
+        "s59",
+        "s60",
+        "s61"
       ],
       "status": "draft",
-      "summary": "The visitor is at the venue with the Event Ring active. They need the schedule, the floor map, the exhibitors, their pass at the door, and a way into lounges and upgrades. Every list in event mode…",
+      "summary": "The visitor is at the venue with their Event Ring active. They need their pass at the door, the schedule, the floor map, the exhibitors and their products, people worth meeting, and a way into the…",
       "tags": [
         "story",
         "story/draft",
@@ -132064,7 +132124,7 @@
       "task": null,
       "title": "S-53 Events During Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "story:exhibitor": {
       "affects": [],
@@ -132100,6 +132160,7 @@
         "task:B-16",
         "frontend-delivery:events-before",
         "story:events-before",
+        "story:events-during",
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings"
@@ -132301,6 +132362,7 @@
         "frontend-delivery:events-before",
         "frontend-requirements:events-before",
         "story:events-before",
+        "story:events-during",
         "frontend-requirements:profiles",
         "story:profiles",
         "frontend-delivery:ring-projection",
@@ -132483,6 +132545,7 @@
         "task:B-13",
         "task:B-15",
         "task:B-16",
+        "story:events-during",
         "qa-backend:photo-library",
         "qa-backend:ring-access",
         "backend-delivery:rings",
@@ -132996,7 +133059,8 @@
         "story:notifications",
         "story:gemma",
         "feature:cleanup-jobs",
-        "project:ring-access-model"
+        "project:ring-access-model",
+        "story:events-during"
       ],
       "release": "mvp",
       "resolution": null,
@@ -133068,6 +133132,7 @@
         "qa-backend:pincast",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
+        "story:events-during",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",

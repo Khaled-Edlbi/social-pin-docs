@@ -76,7 +76,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] Same order and checkout as S1–S3 in a sheet over s53, simulated until Stripe; on success the mini-event state flips to owned ([[S-53 Events During Story]] S7).
 - [ ] Pro any-lounge access shows no price; it is a subscription, not an order ([[S-71 Subscription (Free vs Pro) Story]]).
-- [ ] Not available yet ([[S-53 Events During Story|Events During · S12]]).
+- [ ] Not available yet ([[S-53 Events During Story|Events During · S7]]).
 
 ### S6 · Receipts and history ([[Screen Index#s68|s68]])
 

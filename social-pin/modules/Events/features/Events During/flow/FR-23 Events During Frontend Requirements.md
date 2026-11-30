@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Events During · Frontend Requirements
 
+> ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as a draft (S1–S7) for Omar Fostok's review; the old S8–S12 are folded in (exhibitors S3, pass S2, floor map S4, catalogue S5, lounges S7), so repoint those links. Decided: the floor map without "You are here", distance or nearest; Smart Match for every attendee (Strong / Good / Weak); lounges and sessions by ticket level or upgrade only, upgrades charging the difference through the simulated checkout (D-44); no Nearby by Ring in v1; the Catalogue's products after the organizer's approval plus the agenda sessions; event mode and the pass as S-47. For /frontend, once it is approved
+
 **Feature:** [[F-23 Events During]] · **Status:** Draft · **Story:** [[S-53 Events During Story]] · **API Integration:** not yet (backend not built)
 
 What the client needs for the in-event hub and its six screens, and whether each need is met today. Only the Ring view that renders an exhibitor's perspective exists; every event-scoped list is missing.
