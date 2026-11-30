@@ -61,11 +61,11 @@ What the branch holds:
 
 Choices made on the branch that the story does not state, each waiting on a word from the PM or the owner before the merge:
 
-1. `parentRingId`, `profileId` and `isTemporary` on `PATCH /rings/:id` are unchanged: any admin can still send them.
-2. A `CONTENT_MANAGER` reads the six settings and `purpose` on `GET /rings/:id`, read-only.
-3. `memberCount` on `GET /rings/:id` is `null` for a `CONTENT_MANAGER`.
-4. A membership window that runs out ends the admin rights too, and they do not return if the membership is renewed.
-5. `FULL` is kept in the enum; dropping it needs a migration.
+1. `parentRingId`, `profileId` and `isTemporary` on `PATCH /rings/:id` are unchanged: any admin can still send them. → [[ND-46 Ring fields an admin may not change]]
+2. A `CONTENT_MANAGER` reads the six settings and `purpose` on `GET /rings/:id`, read-only. → [[ND-47 What a content admin reads of a Ring's settings]]
+3. `memberCount` on `GET /rings/:id` is `null` for a `CONTENT_MANAGER`. → [[ND-48 Member count for a content admin]]
+4. A membership window that runs out ends the admin rights too, and they do not return if the membership is renewed. → [[ND-49 Admin rights when a membership window runs out]]
+5. `FULL` is kept in the enum; dropping it needs a migration. → [[ND-50 The unused FULL admin level]]
 
 Not built on the branch: leaving a company and `adminRights` (no company module); the appointment notification (no notifications module).
 
@@ -87,3 +87,4 @@ What FR-16 asks and is not there:
 - 2026-10-18 · split out of [[F-16 Delegated Admins]] when the vault moved to layers
 - 2026-11-30 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted` · [[FR-16 Delegated Admins Frontend Requirements]] approved by the backend; this note brought to the code on `main` @ `198d76f` and to S-31 as approved 2026-11-30: *How it works*, the routes that already accept an admin, and the gaps FR-16 asks for. Cleared the S-31 flags (2026-11-05, 2026-11-16, 2026-11-30) and the FR-16 flags (2026-11-16, 2026-11-30). No code shipped; stays `in-progress`
 - 2026-11-30 · `ring/F-16/admin-routes` @ `c306644` (backend repository, not merged, not pushed) · S-31 S2–S8 built on the branch: the admin routes, `GET /rings/managed`, the admin read with `myLevel`, settings by level, the rights ending with the membership, `E_RING_ADMIN_01`–`04`. Found while building: `main` ranks the two levels the reverse of S-31 A3; *How it works* and *What exists* corrected to say so (the 2026-11-30 text above read the levels the story's way). Five choices listed for the PM or the owner. Flagged [[FR-16 Delegated Admins Frontend Requirements]]. Stays `in-progress` until the merge
+- 2026-11-30 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-open-choices` · the five choices raised as needs-decision cards for the owner, `open`: ND-46 to ND-50. This note is Blocked on them until each is decided
