@@ -3,85 +3,124 @@ id: FR-24
 type: frontend-requirements
 module: events
 feature: exhibitor
-status: draft
+status: ready
 scope: feature
-screens: [s63, s64, s65]
+screens: [s63, s64, s65, s72]
+owner: "Omar Fostok"
+depends: ["S-59 Exhibitor Story"]
+affects: ["BD-24 Exhibitor Backend Delivery"]
+related: ["D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-16 Files load from signed links that expire in 15 minutes", "FR-15 Companies Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-22 Events Before Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "BD-15 Companies Backend Delivery", "S-64 Meetings Story", "F-49 Exhibitors & Booths"]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/frontend]
+updated: 2026-11-30
+tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
 ---
 
-# Exhibitor · Frontend Requirements
+# 📨 Exhibitor · Frontend Requirements
 
-> ⚠ Affected by [[S-59 Exhibitor Story]] (2026-11-30): rewritten as a draft (S1–S6) for Omar Fostok's review; the old S7 is in S1 and S8 in S6, so repoint those links. Decided: exhibitors are companies (D-42), the setup creates the company and its first Ring (S-29 P2), the team joins through S-33 invitations; stand team members registered as exhibitors with their own Event Ring and pass (D-52); the booth invited in the Dashboard, accepted and paid in the app through the simulated checkout (free skips payment), then assigned, with the payment status and file requests (upload per item); no "Message the organizer"; "Discoverable via Gemma" never sends requests by itself; leads only who connected or met, counts otherwise, the CSV with what each lead's card shows (D-51). Your three older flags (BD-15, S-53, S-29) are yours to clear. For /frontend, once it is approved
+**Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
 
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): The Companies API (backend main 5260b55) reads what the setup has to write: the setup must set Ring.businessId on the card Ring in the same transaction as Business.ringId, and leave the business ACTIVE, or it is listed for nobody and its owner reads ownsBusiness false. A team member counts once their BusinessMember row is ACTIVE with joinedAt; an INVITED row is not yet a place. For /frontend when the list is finished, and the backend when it is built
+What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].
 
-> ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7. Repoint the links that name Events During · S8–S12. For /frontend
+**Four rules that shape every row below:**
 
-> ⚠ Affected by [[S-29 Companies Story]] (2026-11-05): S-29 was rewritten as S1–S14 with its product rules decided inside the story (P1–P8, no decision cards). The old Companies · S6 (merged T-029) is gone: the list is S2, company detail S5, leave S9, and the business ↔ Ring link is decided as P2 (every company Ring carries its business; setup creates both). The domain shows as acme.co without Verified in the MVP (P6). Repoint the links that name Companies · S6.
-
-**Feature:** [[F-24 Exhibitor]] · **Status:** Draft · **Story:** [[S-59 Exhibitor Story]] · **API Integration:** not yet (backend not built)
-
-What the client needs for business setup, incoming meetings and booth analytics, and whether each need is met today. The Ring side (list, members, projection, view) exists; the business side does not.
+1. **An exhibitor is a company** ([[D-42 An organizer is an approved company|D-42]]): the setup creates the company and its first company Ring in one step ([[S-29 Companies Story|S-29 P2]]); the app never creates the Ring on its own.
+2. **Counts, never names; leads only who connected or met** ([[D-51 A lead is someone who connected or met|D-51]]): the server never sends who scanned, opened the Ring or watched the deck or video; the leads CSV carries only what each lead's card shows the exhibitor.
+3. **Money through the shared checkout** (S3): the booth is paid like a ticket order, simulated until Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]]); a free booth skips payment.
+4. **The organizer is in the Dashboard** ([[F-49 Exhibitors & Booths]]): the app reads the invitation, the booth, the payment status and the file requests; there is **no "Message the organizer"** call.
 
 ## Per screen
 
-### [[Screen Index#s63|s63]] Business account
+### [[Screen Index#s63|s63]] Business account setup (S1)
 
-- Needs: a multi-step create with draft persistence (industry, activity, tags, address, social links, logo, phone, email, website, P.O. Box, about, video link, gallery, files); the resulting business and its `CORPORATE` Ring; team members; the Discoverable-via-Gemma toggle.
-- Source today: not yet ([[S-59 Exhibitor Story|Exhibitor · S7]]). Once the Ring exists, its projection is edited with the existing `GET / PATCH /rings/:ringId/projection`, `…/links`, `…/info-blocks`, `…/attachments`, and members with `GET / POST /rings/:ringId/members` ([[F-09 Ring Members]], [[F-10 Ring Projection]]).
+- Reached from YOUR BUSINESS ACCOUNT on s72 ([[FR-15 Companies Frontend Requirements|FR-15]], `meta.ownsBusiness` ✅ on `GET /businesses/mine`) and from *Exhibiting?* → *Set up* on s50 ([[FR-22 Events Before Frontend Requirements|FR-22]]).
+- `POST /businesses` ❌ `{ name, industry, activity, tags[], address, phone, email, website, poBox, socialLinks[], about, logoFileId, videoUrl, fileIds[] }` → **the company and its first company Ring, in one transaction**: `Business.ringId` and the Ring's `businessId` set together, the business `ACTIVE`, me its owner and the Ring's owner (as [[BD-15 Companies Backend Delivery|BD-15]] asks); answers `{ businessId, ringId }`. Files and the logo upload first (`POST /files` ✅).
+- After it: refetch `GET /businesses/mine` ✅ (the company, `OWNER`, `ownsBusiness: true`) and `GET /rings` ✅; the Ring-forming motion once (a fade with reduced motion).
+- Editing later: `PATCH /businesses/:id` ❌ (the owner only).
 
-### [[Screen Index#s64|s64]] Incoming meetings
+### [[Screen Index#s63|s63]] The team on the stand (S2)
 
-- Needs: meeting requests addressed to the business or to me, grouped by status, with requester card, requested slot, event; accept-with-slots and decline-with-reason; organizer touchpoints (invitation, requested files, booth, payment status).
-- Source today: not yet ([[S-64 Meetings Story|Meetings · S9]]; the organizer touchpoints have no task).
+- Colleagues are invited through **S-33's invitations** on the company Ring ([[FR-17 Ring Invitations & Join Frontend Requirements|FR-17]] ✅); one who accepts is part of the company (`BusinessMember` `ACTIVE` with `joinedAt`, [[BD-15 Companies Backend Delivery|BD-15]]); an `INVITED` row is not yet a member.
+- The stand team for an event: `GET` / `PUT /events/:id/exhibitors/:businessId/team { userIds }` ❌ (the owner); each member is **registered as an exhibitor** of the event, with **their own Event Ring and pass** ([[D-52 Each stand team member gets their own Event Ring and pass|D-52]], [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]), level "Exhibitor · {company}", **no ticket and no order**.
 
-### [[Screen Index#s65|s65]] Booth analytics
+### [[Screen Index#s64|s64]], [[Screen Index#s65|s65]] The booth (S3)
 
-- Needs: counts of QR scans, video clicks, Rings opened for the event window with a daily series; leads list; CSV export.
-- Source today: not yet ([[S-59 Exhibitor Story|Exhibitor · S8]]).
+- `GET /businesses/:id/event-invitations` ❌ → each event that invited the company ([[F-49 Exhibitors & Booths|F-49]]): `{ eventId, eventName, dates, status: INVITED|ACCEPTED|DECLINED, boothPrice, currency, payment: { status: NONE|PAID|SIMULATED|FAILED } , booth: { code, hall } | null, fileRequests[] }`.
+- **Accept:** `POST /businesses/:id/event-invitations/:eventId/accept` ❌ → for a paid booth an order (`{ orderId, total, simulated }`) paid through **the shared checkout** ([[FR-27 Payments & Orders Frontend Requirements|FR-27]]: "Test payment: no money moves", Pay / Fail, development and staging only until Stripe; not on sale in production); **a free booth** answers with no order. Decline: `POST …/decline` ❌.
+- **The booth** is shown once the organizer assigns it (`booth` not null); before that, "Your booth is not assigned yet".
+- **The payment status** reads from `payment.status`; a simulated payment is marked simulated.
+- **File requests:** each `{ id, label, dueAt, file: { name, url } | null }`; **an upload per item**: `POST /files` ✅ then `PUT …/file-requests/:requestId { fileId }` ❌; a fulfilled one shows the file's name.
+- **No "Message the organizer"** anywhere.
+
+### [[Screen Index#s64|s64]] Incoming meetings (S4)
+
+- The requests to the company's booth, accepting (offering slots) and declining with a reason are [[S-64 Meetings Story|S-64]]'s routes; this screen reads the booth's requests through those routes and links there; no exhibitor-specific meeting call.
+- Tabs *Need action · N*, *Accepted · N*, *Declined*; *See booth analytics* → s65.
+
+### [[Screen Index#s64|s64]] Discoverable via Gemma (S5)
+
+- `PATCH /businesses/:id/events/:eventId { discoverable: boolean }` ❌, **off by default**: it only lets Smart Match suggest the exhibitor ([[FR-23 Events During Frontend Requirements|FR-23]] S6). **No route sends a meeting request on the exhibitor's behalf.**
+
+### [[Screen Index#s65|s65]] Booth analytics and leads (S6)
+
+- `GET /businesses/:id/events/:eventId/analytics?day=` ❌ → **counts only**: `qrScans`, `ringOpens`, `deckViews`, `videoViews`, `byHour[]`, per day, worked out on the server. **No list of who scanned, opened the Ring or viewed the deck or video.**
+- `GET …/leads?limit=&skip=` ❌ → **only attendees who connected or met**: `{ name, pinName, fields: {…only what that person's card shows the exhibitor}, via: CONNECTED|MET, at }`, newest first; "Leads · connected or met you".
+- `GET …/leads.csv` ❌ → the same columns, **no email unless the card shows it**; made once and shared through the phone's share sheet.
+
+### The exhibitor tools on s49
+
+- "You exhibit · Booth {booth}" only when `amExhibitor` on `GET /events/:id` ([[FR-22 Events Before Frontend Requirements|FR-22]]); its rows read the counts above and the request count.
 
 ## Endpoints required
 
-| Need | Endpoint | Available | Task / decision |
+| Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Business create (stepped), business Ring created with it | — | ❌ | [[S-59 Exhibitor Story|Exhibitor · S7]] |
-| Edit the business Ring's projection | `GET / PATCH /rings/:ringId/projection` and sub-routes | ✅ | — |
-| Team on the stand = business Ring members | `GET / POST /rings/:ringId/members`, `DELETE …/members/:userId` | ✅ | — (business-member sync is Exhibitor · S7) |
-| Preview the business card as attendees see it | `GET /views/ring/:ringId` | ✅ | — |
-| Incoming meeting requests, accept, decline | — | ❌ | [[S-64 Meetings Story|Meetings · S9]] |
-| Availability slots to offer | — | ❌ | [[S-64 Meetings Story|Meetings · S8]] |
-| Discoverable-via-Gemma toggle | — | ❌ | [[S-59 Exhibitor Story|Exhibitor · S7]] (feeds [[S-89 Gemma AI Story|Gemma AI · S8]]) |
-| Scans, video clicks, Rings opened; leads CSV | — | ❌ | [[S-59 Exhibitor Story|Exhibitor · S8]] |
-| Scan counting itself | — | ❌ | [[S-37 Badge & QR Story|Badge & QR · S19]] |
-| Organizer invitation, requested files, booth and payment status | — | ❌ | no task yet; design-only |
+| Create the company and its first company Ring together, `ACTIVE` | `POST /businesses` | ❌ | S1 · S-29 P2, D-42 · [[BD-15 Companies Backend Delivery\|BD-15]] |
+| Edit the company | `PATCH /businesses/:id` | ❌ | S1 |
+| Whether I own a company (the s72 row) | `meta.ownsBusiness` on `GET /businesses/mine` | ✅ | S1 · [[FR-15 Companies Frontend Requirements\|FR-15]] |
+| Invite the team | S-33's invitations | ✅ | S2 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
+| The stand team for an event, each with their own Event Ring and pass | `GET` / `PUT /events/:id/exhibitors/:businessId/team` | ❌ | S2 · D-52 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
+| The organizer's invitations, booth, payment status, file requests | `GET /businesses/:id/event-invitations` | ❌ | S3 · F-49 |
+| Accept (an order for a paid booth, none for a free one), decline | `POST …/event-invitations/:eventId/accept` / `decline` | ❌ | S3 · D-44 · [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
+| Upload a requested file | `POST /files`, `PUT …/file-requests/:requestId` | 🟡 (`POST /files` ✅) | S3 |
+| Incoming meetings at the booth | [[S-64 Meetings Story\|S-64]]'s routes | — | S4, linked |
+| Discoverable via Gemma, a suggestion switch only | `PATCH /businesses/:id/events/:eventId { discoverable }` | ❌ | S5 |
+| Booth analytics, counts only | `GET …/events/:eventId/analytics` | ❌ | S6 · D-51 |
+| Leads, only connected or met, with what their card shows | `GET …/leads`, `GET …/leads.csv` | ❌ | S6 · D-51 |
 
 ## Behaviour expectations
 
-- Refetch / realtime: incoming requests refetch on focus and when a meeting notification arrives ([[F-39 Notifications]]); the Need action badge count comes from the same list. Analytics refetch on focus with a minimum interval of 60 s.
-- Caching keys: `business:mine`, `business:{id}`, `ring:{id}:members`, `meetingRequests:incoming:{status}`, `booth:{exhibitorId}:analytics:{eventId}`.
-- Pagination / ordering: incoming requests paginated, newest first within each group; members list uses the existing pagination (`limit`, `skip`, `TABLE_MAX_LIMIT = 50`); leads export is a single request that returns a file.
-- Drafts: each setup step is stored locally until the create call succeeds, so a lost connection does not lose the form; uploads (logo, gallery, files) use the existing upload shape.
-- Decline: the reason is required (non-empty after trim) before the call is made.
+- **Refetch:** s63 after the setup; the booth on focus (the organizer can assign it or request a file at any time); analytics and leads on focus and on pull.
+- **Caching keys:** `business:{id}`, `business:{id}:eventInvitations`, `booth:{businessId}:{eventId}:analytics:{day}`, `booth:{businessId}:{eventId}:leads`. Dropped on sign-out.
+- **Never:** create a Ring for the company on its own; show a name for a scan, a Ring open or a view; put an email in the CSV the card doesn't show; send a meeting request for the exhibitor; message the organizer.
+- **Offline:** nothing queued; each write says it couldn't be sent.
 
 ## Error states the UI must handle
 
-`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]); branch on status and endpoint until it is.
+`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]); branch on status and endpoint until it is. The new codes are proposed.
 
-| Status | ErrorCode | Show |
-|---|---|---|
-| 409 on the Ring created by setup (name clash) | `E_RING_01` | "You already have a Ring with this name", rename inline |
-| 404 / 403 on `…/members` | `E_RING_02` / `E_RING_05` | "You cannot manage this business", back to s68 |
-| 404 on `GET /views/ring/:ringId` | `E_RING_ACCESS_01` | "Preview not available" |
-| business create validation | to be defined by [[S-59 Exhibitor Story|Exhibitor · S7]] | Field errors on the step that failed |
-| accept / decline conflicts (slot taken, request withdrawn) | to be defined by [[S-64 Meetings Story|Meetings · S9]] | Refetch the request, show its current state |
-| analytics unavailable | to be defined by [[S-59 Exhibitor Story|Exhibitor · S8]] | Counters at "—" with retry |
+| Status | ErrorCode | Where | Show |
+|---|---|---|---|
+| 404 | `E_BUSINESS_01` | any company read | "You're no longer part of this company" |
+| 403 | `E_BUSINESS_05` | setup edits, the stand team, accepting, analytics | the owner's controls hidden |
+| 409 | `E_BUSINESS_07` already own a company | setup | "You already have a business account", open it |
+| 409 | `E_EXHIBITOR_01` invitation already answered | accept, decline | refetch, no error |
+| 400 | `E_FILE_04` not my file | file request upload | "Choose a file you uploaded" |
+| — | simulated payment failed | accept | the failure state, retry on the same order ([[FR-27 Payments & Orders Frontend Requirements\|FR-27]]) |
+| 403 | `E_EVENT_04` not on sale (production) | accept a paid booth | "Not on sale yet" |
+| 401 | `E_AUTH_04` | all | sign in again |
 
 ## Blocked by
 
-- No decision note. Upstream tasks:
-- [[S-59 Exhibitor Story|Exhibitor · S7]] — waits on [[S-29 Companies Story|Companies · S6]]; s63 entirely.
-- [[S-64 Meetings Story|Meetings · S9]] and [[S-64 Meetings Story|Meetings · S8]] — s64.
-- [[S-59 Exhibitor Story|Exhibitor · S8]] — waits on [[S-37 Badge & QR Story|Badge & QR · S19]] and [[S-53 Events During Story|Events During · S8]]; s65.
-- Organizer touchpoints (invitation, requested files, booth and payment status) — no task yet.
+- [[BD-24 Exhibitor Backend Delivery|BD-24]]: every exhibitor route above; [[BD-15 Companies Backend Delivery|BD-15]]: `POST /businesses` writing both links and `ACTIVE`.
+- [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]: the stand team's Event Rings; [[FR-27 Payments & Orders Frontend Requirements|FR-27]]: the booth's order and the simulated payment.
+- [[F-49 Exhibitors & Booths|F-49]]: the organizer's invitation, booth assignment and file requests in the Dashboard.
+- [[S-64 Meetings Story|S-64]]: the meeting routes.
+- [[S-87 Error Contract Story|Error Contract · S4–S8]]: the codes above are by status until then.
+
+## Sign-off
+
+- Approved by: — · on: —
+
+## Log
+
+- 2026-11-30 · `tickets/frontend/M-05-events/F-24-exhibitor/FR-24-rewrite-ready` · rewritten from [[S-59 Exhibitor Story]] (approved 2026-11-30), [[D-51 A lead is someone who connected or met|D-51]] and [[D-52 Each stand team member gets their own Event Ring and pass|D-52]]: the setup creating the company and its first Ring together (S-29 P2, as BD-15 asks: `Business.ringId` and `Ring.businessId` in one transaction, `ACTIVE`); the team through S-33 invitations; the stand team registered as exhibitors with their own Event Ring and pass; the booth invited, accepted and paid through the shared checkout (simulated until Stripe, free skips), its booth, payment status and file requests with an upload per item; incoming meetings linked to S-64; "Discoverable via Gemma" a suggestion switch only; analytics as counts, leads only who connected or met, the CSV with what each lead's card shows; no "Message the organizer". The old lines dropped; its four flags cleared (S-59, BD-15, S-53, S-29). Set `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-24 Exhibitor Backend Delivery]]
