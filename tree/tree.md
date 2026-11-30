@@ -321,7 +321,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
         - ⚖️ [D-44 Paid tickets use a simulated checkout until Stripe is connected](social-pin/decisions/D-44%20Paid%20tickets%20use%20a%20simulated%20checkout%20until%20Stripe%20is%20connected.md) (Decision)
     - 🔵 [F-23 Events During](social-pin/modules/Events/features/Events%20During/F-23%20Events%20During.md) (release No release)
       - 👍 [S-53 Events During Story](social-pin/modules/Events/features/Events%20During/S-53%20Events%20During%20Story.md) (User Story)
-      - ✏️ [FR-23 Events During Frontend Requirements](social-pin/modules/Events/features/Events%20During/flow/FR-23%20Events%20During%20Frontend%20Requirements.md) (Frontend Requirements)
+      - 📨 [FR-23 Events During Frontend Requirements](social-pin/modules/Events/features/Events%20During/flow/FR-23%20Events%20During%20Frontend%20Requirements.md) (Frontend Requirements)
       - ⛔ [BD-23 Events During Backend Delivery](social-pin/modules/Events/features/Events%20During/flow/BD-23%20Events%20During%20Backend%20Delivery.md) (Backend Delivery, blocked by FR-23 Events During Frontend Requirements)
       - ∅ _Events During Backend Integration_ (Backend Integration, blocked by BD-23 Events During Backend Delivery)
       - ∅ _Events During QA Backend_ (QA Backend, blocked by BD-23 Events During Backend Delivery)

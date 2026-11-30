@@ -95300,7 +95300,7 @@
         {
           "id": "frontend-requirements:events-during",
           "title": "FR-23 Events During Frontend Requirements",
-          "why": "FR-23 Events During Frontend Requirements is draft"
+          "why": "FR-23 Events During Frontend Requirements is ready"
         }
       ],
       "card": "BD-23",
@@ -106444,8 +106444,8 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
-        "draft": 1,
-        "missing": 4
+        "missing": 4,
+        "ready": 1
       },
       "scope": null,
       "screens": [
@@ -114647,7 +114647,7 @@
       "depends": [
         "story:events-during"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -114705,11 +114705,11 @@
         "s58",
         "s60"
       ],
-      "status": "draft",
+      "status": "ready",
       "summary": "What the client needs from the backend to build every part of S-53 Events During Story, S1 to S7, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day and…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/draft",
+        "frontend-requirements/ready",
         "module/events",
         "layer/frontend"
       ],
@@ -117948,10 +117948,10 @@
         "approved": 5,
         "blocked": 7,
         "decided": 3,
-        "draft": 3,
+        "draft": 2,
         "in-progress": 5,
         "missing": 18,
-        "ready": 2,
+        "ready": 3,
         "verified": 3
       },
       "scope": null,
@@ -130663,13 +130663,13 @@
         "decided": 42,
         "delivered": 21,
         "done": 58,
-        "draft": 19,
+        "draft": 18,
         "in-progress": 54,
         "missing": 155,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
-        "ready": 3,
+        "ready": 4,
         "reference": 32,
         "todo": 4,
         "verified": 46
