@@ -9,6 +9,8 @@ tags: [project, core]
 
 # Ring Access Model
 
+> ⚠ Affected by [[D-43 An organizer sees only what the attendee gave at registration]] (2026-11-30): an event's organizer sees only what an attendee gave at registration, payment and check-in status, and counts that point to no one; registering makes the organizer no viewer of the attendee's Rings, and who connected with whom at an event is never shown. For /backend
+
 The part of the codebase most likely to be broken by a well-meaning change. Read before touching any read path, and before building any TODO feature: events, meetings, PinCast, chat, posts and Gemma all route through it.
 
 ## The rule

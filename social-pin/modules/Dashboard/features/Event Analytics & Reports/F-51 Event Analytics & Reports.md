@@ -32,7 +32,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet.
+- [[ND-43 What an organizer sees of attendees]] → [[D-43 An organizer sees only what the attendee gave at registration]] (decided 2026-11-30): counts that point to no one; who connected with whom is never shown. Exhibitor leads stay open, with the Exhibitor story.
 
 ## Related
 
