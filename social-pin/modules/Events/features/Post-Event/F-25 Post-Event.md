@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Post-Event
 
+> ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): the Event Ring is the attendee's own, so keeping, merging or letting it go after the event is theirs alone. For /pm: the Decisions list
+
 **Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[Post-Event Backend Integration|Backend Integration]] · [[Post-Event Frontend Delivery|Frontend Delivery]] · [[Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]

@@ -32,7 +32,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet.
+- [[ND-45 Who owns the Event Ring]] → [[D-45 Each attendee owns their own Event Ring]] (decided 2026-11-30): an event is tied to its attendees by their registrations; each attendee owns their own Event Ring, and the organizer never reads it.
 
 ## Related
 

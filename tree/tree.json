@@ -173,6 +173,7 @@
     "D-42 An organizer is an approved company": "decision:D-42",
     "D-43 An organizer sees only what the attendee gave at registration": "decision:D-43",
     "D-44 Paid tickets use a simulated checkout until Stripe is connected": "decision:D-44",
+    "D-45 Each attendee owns their own Event Ring": "decision:D-45",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -345,6 +346,7 @@
     "ND-42 Who may organize events": "needs-decision:ND-42",
     "ND-43 What an organizer sees of attendees": "needs-decision:ND-43",
     "ND-44 Payments until a Stripe account exists": "needs-decision:ND-44",
+    "ND-45 Who owns the Event Ring": "needs-decision:ND-45",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -560,6 +562,7 @@
     "D-42": "decision:D-42",
     "D-43": "decision:D-43",
     "D-44": "decision:D-44",
+    "D-45": "decision:D-45",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -719,6 +722,7 @@
     "ND-42": "needs-decision:ND-42",
     "ND-43": "needs-decision:ND-43",
     "ND-44": "needs-decision:ND-44",
+    "ND-45": "needs-decision:ND-45",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -7604,7 +7608,8 @@
     "s52": {
       "containers": [
         "feature:event-ring-auto",
-        "feature:events-before"
+        "feature:events-before",
+        "needs-decision:ND-45"
       ],
       "kind": "screen",
       "notes": [
@@ -7614,6 +7619,7 @@
         "feature:events-before",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-before",
+        "needs-decision:ND-45",
         "story:event-ring-auto",
         "story:events-before"
       ],
@@ -7622,13 +7628,15 @@
     "s53": {
       "containers": [
         "feature:events-during",
-        "feature:payments"
+        "feature:payments",
+        "needs-decision:ND-45"
       ],
       "kind": "screen",
       "notes": [
         "backend-delivery:events-during",
         "feature:events-during",
         "frontend-requirements:events-during",
+        "needs-decision:ND-45",
         "story:events-during",
         "story:payments"
       ],
@@ -7753,6 +7761,7 @@
         "feature:ring-access",
         "feature:rings",
         "feature:view-as",
+        "needs-decision:ND-45",
         "task:B-15",
         "task:B-17"
       ],
@@ -7775,6 +7784,7 @@
         "frontend-requirements:ring-access",
         "frontend-requirements:rings",
         "frontend-requirements:view-as",
+        "needs-decision:ND-45",
         "qa-backend:ring-access",
         "qa-backend:rings",
         "qa-backend:view-as",
@@ -8139,12 +8149,12 @@
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 16,
-      "decision": 41,
+      "decision": 42,
       "feature": 48,
       "frontend-delivery": 21,
       "frontend-requirements": 39,
       "module": 9,
-      "needs-decision": 42,
+      "needs-decision": 43,
       "project": 28,
       "qa-backend": 16,
       "qa-frontend": 6,
@@ -8153,21 +8163,21 @@
     },
     "byLayer": {
       "backend": 63,
-      "business": 209,
+      "business": 211,
       "frontend": 64,
       "qa": 22,
       "shared": 10
     },
     "concepts": 380,
-    "decisions": 42,
-    "edges": 10730,
+    "decisions": 43,
+    "edges": 10760,
     "features": 48,
     "layerNotes": 177,
     "modules": 9,
-    "notes": 400,
+    "notes": 402,
     "partial": 14,
     "placeholders": 157,
-    "records": 41
+    "records": 42
   },
   "deadlines": {
     "missed": {
@@ -9332,6 +9342,41 @@
       "from": "decision:D-44",
       "kind": "affects",
       "to": "story:payments"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
+      "to": "story:post-event"
     },
     {
       "from": "feature:attendees",
@@ -11362,6 +11407,21 @@
       "from": "needs-decision:ND-44",
       "kind": "decision",
       "to": "feature:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "decision",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "decision",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "decision",
+      "to": "feature:post-event"
     },
     {
       "from": "backend-delivery:badge-qr",
@@ -29854,6 +29914,26 @@
       "to": "needs-decision:ND-44"
     },
     {
+      "from": "decision:D-45",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "related",
+      "to": "needs-decision:ND-45"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -46323,6 +46403,31 @@
       "from": "needs-decision:ND-44",
       "kind": "related",
       "to": "feature:payments"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "related",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "related",
+      "to": "story:post-event"
     },
     {
       "from": "project:admin-agent",
@@ -82418,6 +82523,11 @@
     {
       "from": "feature:event-ring-auto",
       "kind": "tree",
+      "to": "needs-decision:ND-45"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "tree",
       "to": "qa-backend:event-ring-auto"
     },
     {
@@ -82449,6 +82559,11 @@
       "from": "feature:event-setup",
       "kind": "tree",
       "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-45"
     },
     {
       "from": "feature:event-setup",
@@ -83124,6 +83239,11 @@
       "from": "feature:post-event",
       "kind": "tree",
       "to": "frontend-requirements:post-event"
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "tree",
+      "to": "needs-decision:ND-45"
     },
     {
       "from": "feature:post-event",
@@ -84179,6 +84299,11 @@
       "from": "needs-decision:ND-44",
       "kind": "tree",
       "to": "decision:D-44"
+    },
+    {
+      "from": "needs-decision:ND-45",
+      "kind": "tree",
+      "to": "decision:D-45"
     },
     {
       "from": "root",
@@ -85411,6 +85536,26 @@
       "to": "story:payments"
     },
     {
+      "from": "decision:D-45",
+      "kind": "wikilink",
+      "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "wikilink",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "wikilink",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "wikilink",
+      "to": "story:post-event"
+    },
+    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -85613,12 +85758,22 @@
     {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "wikilink",
       "to": "module:dashboard"
     },
     {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "wikilink",
+      "to": "decision:D-45"
     },
     {
       "from": "feature:events-before",
@@ -85749,6 +85904,11 @@
       "from": "feature:pincast",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "wikilink",
+      "to": "decision:D-45"
     },
     {
       "from": "feature:post-event",
@@ -90891,6 +91051,10 @@
       "name": "D-44 Paid tickets use a simulated checkout until Stripe is connected",
       "type": "decision"
     },
+    "social-pin/decisions/D-45 Each attendee owns their own Event Ring.md": {
+      "name": "D-45 Each attendee owns their own Event Ring",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -92033,6 +92197,10 @@
     },
     "social-pin/needs-decisions/ND-44 Payments until a Stripe account exists.md": {
       "name": "ND-44 Payments until a Stripe account exists",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-45 Who owns the Event Ring.md": {
+      "name": "ND-45 Who owns the Event Ring",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -103348,7 +103516,9 @@
       "pending": [],
       "priority": null,
       "related": [
-        "needs-decision:ND-43"
+        "needs-decision:ND-45",
+        "needs-decision:ND-43",
+        "decision:D-45"
       ],
       "release": null,
       "resolution": null,
@@ -103410,8 +103580,10 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-45",
         "needs-decision:ND-44",
-        "decision:D-07"
+        "decision:D-07",
+        "decision:D-45"
       ],
       "release": null,
       "resolution": null,
@@ -103425,6 +103597,72 @@
       ],
       "task": null,
       "title": "D-44 Paid tickets use a simulated checkout until Stripe is connected",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "decision:D-45": {
+      "affects": [
+        "feature:event-ring-auto",
+        "story:event-ring-auto",
+        "feature:post-event",
+        "story:post-event",
+        "feature:event-setup",
+        "backend-delivery:event-ring-auto",
+        "project:ring-access-model"
+      ],
+      "blockedBy": [],
+      "card": "D-45",
+      "children": [],
+      "code": "D-45",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decidedAt": "2026-11-30",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-45",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-ring-auto",
+        "event-setup",
+        "post-event"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-45",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-45"
+      ],
+      "path": "social-pin/decisions/D-45 Each attendee owns their own Event Ring.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-45",
+        "decision:D-43",
+        "decision:D-44",
+        "feature:exhibitor"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-45 Each attendee owns their own Event Ring",
       "unmet": [],
       "updated": "2026-11-30"
     },
@@ -104928,7 +105166,8 @@
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
         "frontend-delivery:event-ring-auto",
-        "qa-frontend:event-ring-auto"
+        "qa-frontend:event-ring-auto",
+        "needs-decision:ND-45"
       ],
       "code": "event-ring-auto",
       "created": "2026-10-15",
@@ -104977,8 +105216,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
+        "decided": 1,
         "draft": 1,
-        "missing": 4
+        "missing": 4,
+        "verified": 1
       },
       "scope": null,
       "screens": [
@@ -105009,7 +105250,8 @@
         "backend-integration:event-setup",
         "qa-backend:event-setup",
         "frontend-delivery:event-setup",
-        "qa-frontend:event-setup"
+        "qa-frontend:event-setup",
+        "needs-decision:ND-45"
       ],
       "code": "event-setup",
       "created": "2026-11-30",
@@ -105018,7 +105260,7 @@
         "feature:organizer-account"
       ],
       "dir": "social-pin/modules/Dashboard/features/Event Setup & Publishing",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -105055,7 +105297,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -105295,7 +105539,8 @@
         "project:api-conventions",
         "project:spec-map",
         "needs-decision:ND-42",
-        "needs-decision:ND-43"
+        "needs-decision:ND-43",
+        "decision:D-45"
       ],
       "release": null,
       "resolution": null,
@@ -106449,7 +106694,8 @@
         "backend-integration:post-event",
         "qa-backend:post-event",
         "frontend-delivery:post-event",
-        "qa-frontend:post-event"
+        "qa-frontend:post-event",
+        "needs-decision:ND-45"
       ],
       "code": "post-event",
       "created": "2026-10-15",
@@ -106496,8 +106742,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
+        "decided": 1,
         "draft": 1,
-        "missing": 4
+        "missing": 4,
+        "verified": 1
       },
       "scope": null,
       "screens": [
@@ -116489,12 +116737,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 3,
+        "decided": 4,
         "draft": 1,
-        "in-progress": 6,
+        "in-progress": 7,
         "missing": 62,
-        "todo": 3,
-        "verified": 3
+        "todo": 2,
+        "verified": 4
       },
       "scope": null,
       "screens": [],
@@ -116616,12 +116864,12 @@
       "rollup": {
         "approved": 3,
         "blocked": 7,
-        "decided": 2,
+        "decided": 3,
         "draft": 5,
         "in-progress": 4,
         "missing": 20,
         "todo": 1,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -119910,6 +120158,78 @@
       "unmet": [],
       "updated": "2026-11-30"
     },
+    "needs-decision:ND-45": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:event-ring-auto",
+        "feature:post-event",
+        "feature:event-setup"
+      ],
+      "card": "ND-45",
+      "children": [
+        "decision:D-45"
+      ],
+      "code": "ND-45",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-ring-auto",
+        "event-setup",
+        "post-event"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-45",
+      "id": "needs-decision:ND-45",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-ring-auto",
+        "feature:post-event",
+        "feature:event-setup"
+      ],
+      "path": "social-pin/needs-decisions/ND-45 Who owns the Event Ring.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "story:event-ring-auto",
+        "story:post-event",
+        "decision:D-43",
+        "decision:D-44",
+        "project:ring-access-model",
+        "decision:D-45"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [
+        "s52",
+        "s53",
+        "s62"
+      ],
+      "status": "needs-decision",
+      "summary": "Whose Ring the Event Ring is. Registering for an event grants an Event Ring (S-47 Event Ring Auto-creation Story), but nothing says whether it is the attendee's own Ring or a Ring of the event's…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-45 Who owns the Event Ring",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "project:admin-agent": {
       "affects": [],
       "blockedBy": [],
@@ -121688,6 +122008,7 @@
         "feature:delegated-admins",
         "feature:ring-invitations",
         "needs-decision:ND-43",
+        "needs-decision:ND-45",
         "decision:D-04",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -129248,19 +129569,19 @@
         "approved": 37,
         "blocked": 29,
         "current": 5,
-        "decided": 41,
+        "decided": 42,
         "delivered": 21,
         "done": 58,
         "draft": 21,
-        "in-progress": 50,
+        "in-progress": 51,
         "missing": 157,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
         "ready": 3,
         "reference": 32,
-        "todo": 6,
-        "verified": 45
+        "todo": 5,
+        "verified": 46
       },
       "scope": null,
       "screens": [],
@@ -130876,6 +131197,7 @@
         "task:B-13",
         "task:B-16",
         "task:B-17",
+        "needs-decision:ND-45",
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
@@ -132081,6 +132403,7 @@
         "task:B-13",
         "task:B-15",
         "task:B-17",
+        "needs-decision:ND-45",
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",

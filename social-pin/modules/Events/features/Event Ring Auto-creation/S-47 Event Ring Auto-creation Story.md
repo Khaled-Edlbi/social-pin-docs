@@ -16,6 +16,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Event Ring Auto-creation · User Story
 
+> ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): registering creates a temporary EVENT Ring owned by the attendee, its window the event's dates, its card their event-only view of themselves; the event and its organizer are linked by EventParticipant, never by membership, so the organizer never reads it. For /pm
+
 **Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor has just paid for, or RSVP'd to, an event. The product promise is that registration does not end in a receipt but in an identity change: an Event Ring appears in their hub, and "entering" the event means switching to it. This story covers the moment the Ring is granted and the places it has to show up afterwards. The backend has the `EVENT` Ring type and the temporary-Ring lifecycle, but nothing creates the Ring yet ([[S-47 Event Ring Auto-creation Story|Event Ring Auto-creation · S6]]).
