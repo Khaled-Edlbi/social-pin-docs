@@ -348,7 +348,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
         - (see above)
     - 🔵 [F-25 Post-Event](social-pin/modules/Events/features/Post-Event/F-25%20Post-Event.md) (release No release)
       - 👍 [S-62 Post-Event Story](social-pin/modules/Events/features/Post-Event/S-62%20Post-Event%20Story.md) (User Story)
-      - ✏️ [FR-25 Post-Event Frontend Requirements](social-pin/modules/Events/features/Post-Event/flow/FR-25%20Post-Event%20Frontend%20Requirements.md) (Frontend Requirements)
+      - 📨 [FR-25 Post-Event Frontend Requirements](social-pin/modules/Events/features/Post-Event/flow/FR-25%20Post-Event%20Frontend%20Requirements.md) (Frontend Requirements)
       - ⛔ [BD-25 Post-Event Backend Delivery](social-pin/modules/Events/features/Post-Event/flow/BD-25%20Post-Event%20Backend%20Delivery.md) (Backend Delivery, blocked by FR-25 Post-Event Frontend Requirements)
       - ∅ _Post-Event Backend Integration_ (Backend Integration, blocked by BD-25 Post-Event Backend Delivery)
       - ∅ _Post-Event QA Backend_ (QA Backend, blocked by BD-25 Post-Event Backend Delivery)
