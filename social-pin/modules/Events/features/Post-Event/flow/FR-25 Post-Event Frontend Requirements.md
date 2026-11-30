@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Post-Event · Frontend Requirements
 
+> ⚠ Affected by [[S-62 Post-Event Story]] (2026-11-30): rewritten as a draft (S1–S5) for Omar Fostok's review; the old S6 is folded into S1 and S2. Decided: the recap's Keep / Merge / Let go is the real "Event ended" flow and its `POST /rings/:id/disposition` (wording "Keep it", "Merge into…", "Let it go"), the attendee's alone (D-45); no certificate, no LinkedIn; follow-ups only "Review N pending requests" opening s46, no Gemma; the numbers new connections, meetings held, badge scans of me, all counts; the exhibitor's scans, meetings and leads (D-51), no disposition for the business Ring. This settles your S-59 and S-23 flags (the S-59 links now read S1 and S6; the accept sheet is Connections · S5); they're yours to clear. For /frontend, once it is approved
+
 > ⚠ Affected by [[S-59 Exhibitor Story]] (2026-11-30): rewritten as S1–S6: the old S7 (setup) is now S1 and S8 (analytics and the leads CSV) S6; repoint the links that name Exhibitor · S7 or S8. Leads are only who connected or met (D-51). For /frontend
 
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
