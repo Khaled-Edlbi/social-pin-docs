@@ -3,20 +3,22 @@ id: S-47
 type: story
 module: events
 feature: event-ring-auto
-status: draft
+status: approved
 scope: feature
 screens: [s52, s16, s53, s56]
+approvedBy: "Omar Fostok"
+approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["D-45 Each attendee owns their own Event Ring", "D-44 Paid tickets use a simulated checkout until Stripe is connected"]
 related: ["S-49 Events Before Story", "S-53 Events During Story", "S-62 Post-Event Story", "S-69 Payments & Orders Story", "F-46 Event Setup & Publishing", "D-43 An organizer sees only what the attendee gave at registration", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [story, story/draft, module/events, layer/business]
+tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Event Ring Auto-creation · User Story
 
-**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and the decisions of that day, for Omar Fostok's review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor has just registered for an event. Registering doesn't end in a receipt but in a new Ring: an **Event Ring of their own**, for the event's dates, which is how they show themselves at the event. "Entering" the event means switching to it. This story covers the moment the Ring is made, where it shows up, and switching to it.
 
