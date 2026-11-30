@@ -3361,6 +3361,16 @@
       ],
       "owner": "feature:rings"
     },
+    "GET /rings/:eventRingId": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-ring-auto"
+      ],
+      "owner": null
+    },
     "GET /rings/:id": {
       "containers": [
         "feature:cleanup-jobs",
@@ -3896,16 +3906,6 @@
       "notes": [
         "backend-integration:rings",
         "story:rings"
-      ],
-      "owner": null
-    },
-    "GET /rings?type=EVENT": {
-      "containers": [
-        "feature:event-ring-auto"
-      ],
-      "kind": "endpoint",
-      "notes": [
-        "frontend-requirements:event-ring-auto"
       ],
       "owner": null
     },
@@ -6598,6 +6598,7 @@
         "frontend-delivery:rings",
         "frontend-requirements:counts",
         "frontend-requirements:delegated-admins",
+        "frontend-requirements:event-ring-auto",
         "frontend-requirements:ring-access",
         "frontend-requirements:ring-members",
         "frontend-requirements:rings",
@@ -7641,6 +7642,7 @@
         "backend-delivery:events-during",
         "feature:events-during",
         "frontend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-during",
         "needs-decision:ND-45",
         "story:event-ring-auto",
@@ -7691,6 +7693,7 @@
         "frontend-delivery:badge-qr",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:badge-qr",
+        "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-during",
         "qa-backend:badge-qr",
         "story:badge-qr",
@@ -8180,7 +8183,7 @@
     },
     "concepts": 380,
     "decisions": 43,
-    "edges": 10760,
+    "edges": 10766,
     "features": 48,
     "layerNotes": 178,
     "modules": 9,
@@ -9472,6 +9475,11 @@
       "from": "frontend-requirements:error-contract",
       "kind": "affects",
       "to": "story:error-contract"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "affects",
+      "to": "backend-delivery:event-ring-auto"
     },
     {
       "from": "frontend-requirements:files",
@@ -11862,6 +11870,11 @@
       "from": "frontend-requirements:discover-hub",
       "kind": "depends",
       "to": "story:discover-hub"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "depends",
+      "to": "story:event-ring-auto"
     },
     {
       "from": "frontend-requirements:files",
@@ -39938,6 +39951,56 @@
         "E_AUTH_03",
         "E_USER_01"
       ]
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-07"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:events-before"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:events-during"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "story:events-before"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "story:payments"
+    },
+    {
+      "from": "frontend-requirements:event-ring-auto",
+      "kind": "related",
+      "to": "story:post-event"
     },
     {
       "from": "frontend-requirements:files",
@@ -86350,16 +86413,6 @@
     {
       "from": "frontend-requirements:event-ring-auto",
       "kind": "wikilink",
-      "to": "frontend-requirements:events-during"
-    },
-    {
-      "from": "frontend-requirements:event-ring-auto",
-      "kind": "wikilink",
-      "to": "story:badge-qr"
-    },
-    {
-      "from": "frontend-requirements:event-ring-auto",
-      "kind": "wikilink",
       "to": "story:error-contract"
     },
     {
@@ -86368,29 +86421,9 @@
       "to": "story:event-ring-auto"
     },
     {
-      "from": "frontend-requirements:event-ring-auto",
-      "kind": "wikilink",
-      "to": "story:events-before"
-    },
-    {
-      "from": "frontend-requirements:event-ring-auto",
-      "kind": "wikilink",
-      "to": "story:events-during"
-    },
-    {
-      "from": "frontend-requirements:event-ring-auto",
-      "kind": "wikilink",
-      "to": "story:payments"
-    },
-    {
       "from": "frontend-requirements:events-before",
       "kind": "wikilink",
       "to": "decision:D-07"
-    },
-    {
-      "from": "frontend-requirements:events-before",
-      "kind": "wikilink",
-      "to": "frontend-requirements:event-ring-auto"
     },
     {
       "from": "frontend-requirements:events-before",
@@ -100946,6 +100979,7 @@
         "needs-decision:ND-07",
         "decision:D-44",
         "story:payments",
+        "frontend-requirements:event-ring-auto",
         "story:events-before"
       ],
       "release": null,
@@ -103488,6 +103522,7 @@
         "needs-decision:ND-45",
         "needs-decision:ND-43",
         "decision:D-45",
+        "frontend-requirements:event-ring-auto",
         "story:event-ring-auto"
       ],
       "release": null,
@@ -103554,7 +103589,8 @@
         "needs-decision:ND-44",
         "decision:D-07",
         "decision:D-45",
-        "frontend-delivery:event-ring-auto"
+        "frontend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto"
       ],
       "release": null,
       "resolution": null,
@@ -103621,7 +103657,8 @@
         "decision:D-43",
         "decision:D-44",
         "feature:exhibitor",
-        "frontend-delivery:event-ring-auto"
+        "frontend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto"
       ],
       "release": null,
       "resolution": null,
@@ -113330,14 +113367,18 @@
       "updated": null
     },
     "frontend-requirements:event-ring-auto": {
-      "affects": [],
+      "affects": [
+        "backend-delivery:event-ring-auto"
+      ],
       "blockedBy": [],
       "card": "FR-21",
       "children": [],
       "code": "event-ring-auto",
       "created": "2026-10-18",
       "deadline": null,
-      "depends": [],
+      "depends": [
+        "story:event-ring-auto"
+      ],
       "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-ring-auto",
@@ -113377,6 +113418,16 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "frontend-delivery:event-ring-auto",
+        "decision:D-45",
+        "decision:D-44",
+        "decision:D-07",
+        "decision:D-43",
+        "frontend-requirements:events-before",
+        "frontend-requirements:events-during",
+        "story:events-before",
+        "story:post-event",
+        "story:payments",
+        "project:ring-access-model",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -113410,10 +113461,13 @@
       "resolution": null,
       "scope": "feature",
       "screens": [
-        "s52"
+        "s52",
+        "s16",
+        "s53",
+        "s56"
       ],
       "status": "draft",
-      "summary": "What the client needs from the backend to build s52 and the two screens the granted Ring flows into, and whether each need is met today. The Ring lifecycle endpoints exist; the creation does not.",
+      "summary": "What the client needs from the backend to build every part of S-47 Event Ring Auto-creation Story, S1 to S6, and whether each need is met today. Rewritten 2026-11-30 against the approved story and…",
       "tags": [
         "frontend-requirements",
         "frontend-requirements/draft",
@@ -113423,7 +113477,7 @@
       "task": null,
       "title": "FR-21 Event Ring Auto-creation Frontend Requirements",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "frontend-requirements:event-setup": {
       "affects": [],
@@ -113517,6 +113571,7 @@
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
+        "frontend-requirements:event-ring-auto",
         "qa-frontend:account",
         "qa-backend:auth",
         "qa-frontend:auth",
@@ -113598,6 +113653,7 @@
         "qa-backend:badge-qr",
         "backend-delivery:pincast",
         "qa-backend:pincast",
+        "frontend-requirements:event-ring-auto",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -122011,6 +122067,7 @@
         "backend-delivery:discover-hub",
         "backend-delivery:pincast",
         "story:pincast",
+        "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
         "frontend-requirements:ring-access",
         "backend-integration:view-as",
@@ -131315,6 +131372,7 @@
       "related": [
         "story:payments",
         "frontend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
         "feature:payments",
         "feature:event-ring-auto",
@@ -132170,6 +132228,7 @@
         "feature:audit-log",
         "story:events-before",
         "story:events-during",
+        "frontend-requirements:event-ring-auto",
         "story:event-ring-auto"
       ],
       "release": null,
@@ -132404,6 +132463,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "qa-backend:pincast",
+        "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
