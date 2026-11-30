@@ -18,6 +18,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, 
 
 # 📨 Companies · Frontend Requirements
 
+> ⚠ Affected by [[S-29 Companies Story]] (2026-11-30): back to draft for Omar Fostok's review with his decisions: S1 the business account is a section on My companies (s72) for everyone, none on Me; new S15, *Organize events* on s73 for the owner (Pending, Approved, Declined; the same request as the Dashboard's); S2 / S3 join through S-33's flow; the S1 count, the S2 empty state and footnote, and P11 wait for the Companies API. For /frontend once approved
+
 **Feature:** [[F-15 Companies]] · **Status:** Ready, 2026-11-18 (waiting on the backend's review; its 2026-11-16 points settled) · **Story:** [[S-29 Companies Story]] (approved 2026-11-05) · **Backend Integration:** not yet (no business routes: [[BD-15 Companies Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-29 Companies Story]], S1 to S14, and whether each need is met today. **Rewritten 2026-11-05** against the approved story and its decisions P1–P11 ([[S-29 Companies Story#Decided in this story|Decided in this story]]). **Brought back to `draft` 2026-11-15** to match the story as of that day: P12 (a team member in no Ring is listed), D-39 (the title switch and "Verified · {domain}" are shown), D-33 (no verified work email, S12 not in this version), D-36 (no "who it's for" for a member), the owner's line in place of *Leave*, "YOUR COLLEAGUES · {n}", the domain from the business's website (P6), and a new `ownsBusiness` need for *Create a business account*. Rows the backend has built since are marked ✅.
