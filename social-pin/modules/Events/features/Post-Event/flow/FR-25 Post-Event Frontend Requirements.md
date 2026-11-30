@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Post-Event · Frontend Requirements
 
+> ⚠ Affected by [[S-59 Exhibitor Story]] (2026-11-30): rewritten as S1–S6: the old S7 (setup) is now S1 and S8 (analytics and the leads CSV) S6; repoint the links that name Exhibitor · S7 or S8. Leads are only who connected or met (D-51). For /frontend
+
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
 
 **Feature:** [[F-25 Post-Event]] · **Status:** Draft · **Story:** [[S-62 Post-Event Story]] · **API Integration:** not yet (backend not built)

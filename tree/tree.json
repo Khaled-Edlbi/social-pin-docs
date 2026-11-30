@@ -8517,6 +8517,7 @@
     "s72": {
       "containers": [
         "feature:companies",
+        "feature:exhibitor",
         "feature:ring-invitations",
         "needs-decision:ND-18",
         "needs-decision:ND-31",
@@ -8537,6 +8538,7 @@
         "needs-decision:ND-36",
         "needs-decision:ND-39",
         "story:companies",
+        "story:exhibitor",
         "story:ring-invitations"
       ],
       "owner": null
@@ -8545,6 +8547,7 @@
       "containers": [
         "feature:companies",
         "feature:delegated-admins",
+        "feature:exhibitor",
         "feature:ring-invitations",
         "needs-decision:ND-18",
         "needs-decision:ND-33",
@@ -8566,6 +8569,7 @@
         "needs-decision:ND-39",
         "story:companies",
         "story:delegated-admins",
+        "story:exhibitor",
         "story:ring-invitations"
       ],
       "owner": null
@@ -8627,7 +8631,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 30,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8653,7 +8657,7 @@
     },
     "concepts": 411,
     "decisions": 50,
-    "edges": 11146,
+    "edges": 11156,
     "features": 48,
     "layerNotes": 181,
     "modules": 9,
@@ -11452,6 +11456,11 @@
       "to": "frontend-requirements:event-setup"
     },
     {
+      "from": "story:exhibitor",
+      "kind": "blocks",
+      "to": "frontend-requirements:exhibitor"
+    },
+    {
       "from": "story:exhibitors-booths",
       "kind": "blocks",
       "to": "frontend-requirements:exhibitors-booths"
@@ -12885,6 +12894,21 @@
       "from": "story:events-during",
       "kind": "depends",
       "to": "story:event-ring-auto"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "depends",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "depends",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "depends",
+      "to": "decision:D-52"
     },
     {
       "from": "story:payments",
@@ -64319,6 +64343,66 @@
       "to": "story:post-event"
     },
     {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "story:companies"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "story:gemma"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "story:meetings"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "story:payments"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "related",
+      "to": "story:ring-invitations"
+    },
+    {
       "from": "story:files",
       "kind": "related",
       "to": "decision:D-03"
@@ -89982,11 +90066,6 @@
     {
       "from": "frontend-requirements:post-event",
       "kind": "wikilink",
-      "to": "story:exhibitor"
-    },
-    {
-      "from": "frontend-requirements:post-event",
-      "kind": "wikilink",
       "to": "story:gemma"
     },
     {
@@ -93347,32 +93426,12 @@
     {
       "from": "story:exhibitor",
       "kind": "wikilink",
-      "to": "feature:ring-invitations"
+      "to": "decision:D-42"
     },
     {
       "from": "story:exhibitor",
       "kind": "wikilink",
-      "to": "feature:rings"
-    },
-    {
-      "from": "story:exhibitor",
-      "kind": "wikilink",
-      "to": "project:ring-access-model"
-    },
-    {
-      "from": "story:exhibitor",
-      "kind": "wikilink",
-      "to": "story:badge-qr"
-    },
-    {
-      "from": "story:exhibitor",
-      "kind": "wikilink",
-      "to": "story:companies"
-    },
-    {
-      "from": "story:exhibitor",
-      "kind": "wikilink",
-      "to": "story:meetings"
+      "to": "frontend-requirements:post-event"
     },
     {
       "from": "story:files",
@@ -93488,11 +93547,6 @@
       "from": "story:payments",
       "kind": "wikilink",
       "to": "frontend-requirements:subscription"
-    },
-    {
-      "from": "story:payments",
-      "kind": "wikilink",
-      "to": "story:exhibitor"
     },
     {
       "from": "story:payments",
@@ -107072,7 +107126,8 @@
         "story:event-ring-auto",
         "frontend-delivery:events-before",
         "frontend-requirements:events-before",
-        "story:events-during"
+        "story:events-during",
+        "story:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -107145,7 +107200,8 @@
         "frontend-requirements:events-before",
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
-        "story:events-during"
+        "story:events-during",
+        "story:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -107219,7 +107275,8 @@
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-before",
         "frontend-requirements:events-during",
-        "story:events-during"
+        "story:events-during",
+        "story:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -108833,7 +108890,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -109255,8 +109313,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "blocked": 2,
         "decided": 2,
         "draft": 1,
         "missing": 4,
@@ -109334,7 +109391,8 @@
         "project:api-conventions",
         "project:spec-map",
         "frontend-requirements:events-during",
-        "story:events-during"
+        "story:events-during",
+        "story:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -117502,14 +117560,20 @@
     },
     "frontend-requirements:exhibitor": {
       "affects": [],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "story:exhibitor",
+          "title": "S-59 Exhibitor Story",
+          "why": "S-59 Exhibitor Story is draft"
+        }
+      ],
       "card": "FR-24",
       "children": [],
       "code": "exhibitor",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -120747,8 +120811,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 5,
-        "blocked": 8,
+        "approved": 4,
+        "blocked": 9,
         "decided": 5,
         "draft": 2,
         "in-progress": 5,
@@ -126371,6 +126435,7 @@
         "story:event-ring-auto",
         "frontend-requirements:events-during",
         "story:events-during",
+        "story:exhibitor",
         "frontend-requirements:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
@@ -133949,8 +134014,8 @@
         }
       ],
       "rollup": {
-        "approved": 40,
-        "blocked": 29,
+        "approved": 39,
+        "blocked": 30,
         "current": 6,
         "decided": 44,
         "delivered": 21,
@@ -134692,6 +134757,7 @@
         "story:discover-hub",
         "backend-delivery:pincast",
         "qa-backend:pincast",
+        "story:exhibitor",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
@@ -135611,6 +135677,7 @@
         "decision:D-43",
         "project:ring-access-model",
         "frontend-requirements:events-during",
+        "story:exhibitor",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -135851,8 +135918,12 @@
       "code": "exhibitor",
       "created": "2026-10-18",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "approved",
+      "depends": [
+        "decision:D-51",
+        "decision:D-52",
+        "decision:D-42"
+      ],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -135880,6 +135951,18 @@
         "frontend-delivery:events-before",
         "story:events-before",
         "story:events-during",
+        "story:companies",
+        "story:ring-invitations",
+        "story:event-ring-auto",
+        "story:meetings",
+        "story:payments",
+        "story:gemma",
+        "feature:exhibitors-booths",
+        "feature:event-analytics",
+        "decision:D-44",
+        "decision:D-45",
+        "decision:D-43",
+        "project:ring-access-model",
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings"
@@ -135890,20 +135973,22 @@
       "screens": [
         "s63",
         "s64",
-        "s65"
+        "s65",
+        "s72",
+        "s73"
       ],
-      "status": "approved",
-      "summary": "An exhibitor starts as a visitor and, at ticket selection or from Me, creates a business account. The business is showcased through a business Ring that sits beside their personal Rings. In event…",
+      "status": "draft",
+      "summary": "An exhibitor is a company (D-42): the same company may exhibit at one event and organize another. Its owner sets up a business account once, which creates the company and its first company Ring;…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/events",
         "layer/business"
       ],
       "task": null,
       "title": "S-59 Exhibitor Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "story:exhibitors-booths": {
       "affects": [],
@@ -136083,6 +136168,7 @@
         "story:events-before",
         "frontend-delivery:events-during",
         "story:events-during",
+        "story:exhibitor",
         "frontend-requirements:profiles",
         "story:profiles",
         "frontend-delivery:ring-projection",
@@ -136268,6 +136354,7 @@
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
+        "story:exhibitor",
         "qa-backend:photo-library",
         "qa-backend:ring-access",
         "backend-delivery:rings",
@@ -136617,7 +136704,8 @@
         "story:event-ring-auto",
         "story:events-during",
         "feature:tickets-registration",
-        "frontend-requirements:event-ring-auto"
+        "frontend-requirements:event-ring-auto",
+        "story:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -137157,6 +137245,7 @@
         "qa-backend:connections",
         "frontend-delivery:badge-qr",
         "story:badge-qr",
+        "story:exhibitor",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
