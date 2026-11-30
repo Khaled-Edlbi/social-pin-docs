@@ -2775,26 +2775,6 @@
       ],
       "owner": null
     },
-    "GET /events": {
-      "containers": [
-        "feature:events-before"
-      ],
-      "kind": "endpoint",
-      "notes": [
-        "story:events-before"
-      ],
-      "owner": null
-    },
-    "GET /events/:id": {
-      "containers": [
-        "feature:events-before"
-      ],
-      "kind": "endpoint",
-      "notes": [
-        "story:events-before"
-      ],
-      "owner": null
-    },
     "GET /files": {
       "containers": [
         "feature:files"
@@ -8122,7 +8102,7 @@
     }
   },
   "counts": {
-    "blocked": 28,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8146,9 +8126,9 @@
       "qa": 22,
       "shared": 10
     },
-    "concepts": 379,
+    "concepts": 377,
     "decisions": 42,
-    "edges": 10719,
+    "edges": 10725,
     "features": 48,
     "layerNotes": 177,
     "modules": 9,
@@ -10802,6 +10782,11 @@
       "to": "frontend-requirements:event-setup"
     },
     {
+      "from": "story:events-before",
+      "kind": "blocks",
+      "to": "frontend-requirements:events-before"
+    },
+    {
       "from": "story:events-during",
       "kind": "blocks",
       "to": "frontend-requirements:events-during"
@@ -12089,7 +12074,12 @@
     {
       "from": "story:events-before",
       "kind": "depends",
-      "to": "needs-decision:ND-07"
+      "to": "decision:D-43"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "depends",
+      "to": "decision:D-44"
     },
     {
       "from": "story:payments",
@@ -61523,12 +61513,52 @@
     {
       "from": "story:events-before",
       "kind": "related",
+      "to": "decision:D-07"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
       "to": "feature:event-ring-auto"
     },
     {
       "from": "story:events-before",
       "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
       "to": "feature:payments"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
+      "to": "story:connections"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
+      "to": "story:events-during"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "story:events-before",
+      "kind": "related",
+      "to": "story:gemma"
     },
     {
       "from": "story:files",
@@ -85146,11 +85176,6 @@
     {
       "from": "decision:D-07",
       "kind": "wikilink",
-      "to": "story:events-before"
-    },
-    {
-      "from": "decision:D-07",
-      "kind": "wikilink",
       "to": "story:subscription"
     },
     {
@@ -89741,11 +89766,6 @@
     {
       "from": "story:connections",
       "kind": "wikilink",
-      "to": "story:events-before"
-    },
-    {
-      "from": "story:connections",
-      "kind": "wikilink",
       "to": "story:gemma"
     },
     {
@@ -89826,11 +89846,6 @@
     {
       "from": "story:event-ring-auto",
       "kind": "wikilink",
-      "to": "story:events-before"
-    },
-    {
-      "from": "story:event-ring-auto",
-      "kind": "wikilink",
       "to": "story:events-during"
     },
     {
@@ -89841,17 +89856,12 @@
     {
       "from": "story:events-before",
       "kind": "wikilink",
-      "to": "story:events-during"
+      "to": "decision:D-43"
     },
     {
       "from": "story:events-before",
       "kind": "wikilink",
-      "to": "story:exhibitor"
-    },
-    {
-      "from": "story:events-before",
-      "kind": "wikilink",
-      "to": "story:gemma"
+      "to": "module:dashboard"
     },
     {
       "from": "story:events-during",
@@ -100741,7 +100751,8 @@
         "needs-decision:ND-44",
         "needs-decision:ND-07",
         "decision:D-44",
-        "story:payments"
+        "story:payments",
+        "story:events-before"
       ],
       "release": null,
       "resolution": null,
@@ -104980,7 +104991,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "feature:organizers-oversight"
+        "feature:organizers-oversight",
+        "story:events-before"
       ],
       "release": null,
       "resolution": null,
@@ -105059,8 +105071,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "blocked": 2,
         "decided": 2,
         "draft": 1,
         "missing": 4,
@@ -107175,7 +107186,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:events-before"
       ],
       "release": null,
       "resolution": null,
@@ -113163,14 +113175,20 @@
     },
     "frontend-requirements:events-before": {
       "affects": [],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "story:events-before",
+          "title": "S-49 Events Before Story",
+          "why": "S-49 Events Before Story is draft"
+        }
+      ],
       "card": "FR-22",
       "children": [],
       "code": "events-before",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -116536,8 +116554,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 6,
+        "approved": 3,
+        "blocked": 7,
         "decided": 2,
         "draft": 5,
         "in-progress": 4,
@@ -129167,8 +129185,8 @@
         }
       ],
       "rollup": {
-        "approved": 38,
-        "blocked": 28,
+        "approved": 37,
+        "blocked": 29,
         "current": 5,
         "decided": 41,
         "delivered": 21,
@@ -130098,6 +130116,7 @@
         "qa-backend:pincast",
         "qa-frontend:pincast",
         "story:pincast",
+        "story:events-before",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -130805,6 +130824,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "qa-backend:pincast",
+        "story:events-before",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -130899,9 +130919,10 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [
-        "needs-decision:ND-07"
+        "decision:D-44",
+        "decision:D-43"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -130924,7 +130945,15 @@
       "related": [
         "story:payments",
         "feature:payments",
-        "feature:event-ring-auto"
+        "feature:event-ring-auto",
+        "story:event-ring-auto",
+        "story:events-during",
+        "story:exhibitor",
+        "story:gemma",
+        "story:connections",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "decision:D-07"
       ],
       "release": null,
       "resolution": null,
@@ -130936,18 +130965,18 @@
         "s51",
         "s52"
       ],
-      "status": "approved",
-      "summary": "A visitor browses upcoming events, opens one, picks a ticket or package, pays or RSVPs, and ends with an Event Ring in their hub. The schema for events, packages, entitlements and mini-events…",
+      "status": "draft",
+      "summary": "A visitor browses upcoming events, opens one, chooses their access, answers the organizer's questions, registers for free or pays, and ends with an Event Ring in their hub. This story is the…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/events",
         "layer/business"
       ],
       "task": null,
       "title": "S-49 Events Before Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "story:events-during": {
       "affects": [],
@@ -130982,7 +131011,8 @@
         "story:payments",
         "frontend-delivery:badge-qr",
         "frontend-requirements:badge-qr",
-        "story:badge-qr"
+        "story:badge-qr",
+        "story:events-before"
       ],
       "release": null,
       "resolution": null,
@@ -131040,6 +131070,7 @@
       "related": [
         "task:B-13",
         "task:B-16",
+        "story:events-before",
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings"
@@ -131238,6 +131269,7 @@
         "frontend-delivery:connections",
         "frontend-requirements:discover-hub",
         "story:pincast",
+        "story:events-before",
         "frontend-requirements:profiles",
         "story:profiles",
         "frontend-delivery:ring-projection",

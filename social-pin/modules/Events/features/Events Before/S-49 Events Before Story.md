@@ -3,137 +3,157 @@ id: S-49
 type: story
 module: events
 feature: events-before
-status: approved
+status: draft
 scope: feature
 screens: [s48, s49, s50, s51, s52]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
-owner: "khaled"
-depends: ["ND-07 Payment provider"]
-related: ["F-27 Payments & Orders", "F-21 Event Ring Auto-creation"]
+owner: "Omar Fostok"
+depends: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration"]
+related: ["F-27 Payments & Orders", "F-21 Event Ring Auto-creation", "S-47 Event Ring Auto-creation Story", "S-69 Payments & Orders Story", "S-53 Events During Story", "S-59 Exhibitor Story", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "D-07 Stripe for all four flows"]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [story, story/approved, module/events, layer/business]
+updated: 2026-11-30
+tags: [story, story/draft, module/events, layer/business]
 ---
 
 # Events Before · User Story
 
-> ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): s51 shows "Test payment: no money moves" with Pay and Fail on development and staging; a simulated payment grants the registration and the Event Ring as a real one would; production shows paid events as not on sale until Stripe is connected. For /pm
+**Feature:** [[F-22 Events Before]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and the decisions of that day, for Omar Fostok's review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
-> ⚠ Affected by [[S-89 Gemma AI Story]] (2026-11-11): decided by Omar Fostok, the Nov 2026 design's s50a must not pre-fill or send my interests to the organizer; interests never leave the app (S-89 S4)
+A visitor browses upcoming events, opens one, chooses their access, answers the organizer's questions, registers for free or pays, and ends with an Event Ring in their hub. This story is the visitor's path in the app, from "I heard about this event" to "I am registered".
 
-> ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
+**What the app shows today** (`social_pin` `main` `d790c11`): every screen below is built, on **sample data only**. There is one event (TechSummit '26, Seaside Arena, Beirut, always 12 days away), no events endpoint exists and nothing is stored; only the person's own profile and account are real (they pre-fill s50a and s51). Each part says what the app shows today.
 
-**Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
-
-A visitor browses upcoming events, opens one, picks a ticket or package, pays or RSVPs, and ends with an Event Ring in their hub. The schema for events, packages, entitlements and mini-events exists; no endpoint does yet. Everything below is the visitor's path from "I heard about this event" to "I am registered".
+**The organizer's side is not here.** Creating and publishing an event, its tickets, levels, capacity and registration questions are the organizer's, in the Dashboard ([[M-10 Dashboard Module]]): [[F-46 Event Setup & Publishing]] and [[F-47 Tickets & Registration]]. This story only shows the visitor what the organizer set up.
 
 ## Persona
 
-Visitor (User A) before the event: discovering, deciding, registering. An exhibitor (User B) takes the same path and branches at s50 ("Set up" → business account, [[S-59 Exhibitor Story]]). The organizer (User C) publishes events on the web and is not on these screens.
+Visitor (User A) before the event: discovering, deciding, registering. An exhibitor (User B) takes the same path and branches at s50 ("Set up" → business account, [[S-59 Exhibitor Story]]). The organizer works in the Dashboard and is not on these screens.
 
 ## Stories
 
 ### S1 · Events tab ([[Screen Index#s48|s48]])
 
-**As a** visitor, **I want** to browse upcoming events and see which I already joined, **so that** I can decide where to go and jump back into my own events.
+**As a** visitor, **I want** to browse upcoming events and see the ones I registered for, **so that** I can decide where to go and get back to my own events.
 
 Acceptance criteria:
-- [ ] Two sections: "My events" (events I have a participant row for) and "Discover" (public upcoming events), each a card with name, cover, date, location.
-- [ ] Filters: date range, location / city, "your contacts are going" (count and up to three avatars of my connections registered there, computed from what I may see, never from membership rows).
-- [ ] Past events drop out of Discover and move to the bottom of My events with a "Past" marker.
-- [ ] Empty state for each section; the tab bar stays reachable.
+- [ ] Two views, **Discover** (published upcoming events) and **My events · N** (events I registered for). Each event is a card: cover, a countdown pill ("In 12 days", "Tomorrow", "On now"), dates and venue, and a line: the lowest price and the topics on Discover ("From $120 · AI, cloud and payments"), my level on My events ("You're registered · Standard pass").
+- [ ] Search ("Search events, cities, topics") and category chips (All, Conferences, Meetups, Expos, Workshops); filters by city, months and price, each a removable chip.
+- [ ] **Contacts going:** a card shows up to three faces of my connections who are going ("Dana, Rami +3 you know are going"), counted only from people I may see ([[S-23 Connections Story|Connections · S8]]), never from an event's member list.
+- [ ] Past events leave Discover and move to the bottom of My events, marked "Past".
+- [ ] No match: "No events match. Try another search, or take a filter off."; each view has its own empty state.
+- [ ] Only published events are listed ([[F-46 Event Setup & Publishing]]); a draft is never seen here.
+
+**Today:** both views, search, category chips, the three filter chips and the contacts line are built, on one sample event; the count on My events is fixed at 1; the city filter does nothing; "Filters" says "Coming soon" (the full filter sheet waits for the events API); past events, loading and error are not shown; "Sort: soonest" is a label only.
 
 ### S2 · Event landing ([[Screen Index#s49|s49]])
 
 **As a** visitor, **I want** one page with the event's essentials, **so that** I can decide to register without leaving it.
 
 Acceptance criteria:
-- [ ] Shows name, cover, location with map, date and time in the event's timezone, schedule, exhibitor list, mini-events, lounges, Gemma entry, and one primary CTA.
-- [ ] Primary CTA reads "RSVP" for free events, "Register" or "Get tickets" for paid ones, "Registered · Enter event mode" when I hold a participant row, "Sold out" when no package has capacity.
-- [ ] Exhibitors, floor map and catalogue links open the in-event screens read-only before the event; the scoped versions need the Event Ring ([[S-53 Events During Story]]).
+- [ ] A cover with the event's name, dates and venue; four tiles: Exhibitors ("N booths", → [[Screen Index#s54|s54]]), Talks & workshops ("N sessions", → [[Screen Index#s58|s58]]), Lounges (→ s50), Floor map (→ [[Screen Index#s57|s57]]). Before the event these open read-only; the scoped in-event versions need the Event Ring ([[S-53 Events During Story]]).
+- [ ] **Schedule** by day ("Day 1 · date"): time, room, title, speakers, and which passes include it ("On every pass", "Pro and up").
+- [ ] Dates and times in the event's own timezone.
+- [ ] One bottom action: "From $120" and **"Get tickets"** (→ s50); **"RSVP"** on a free event; **"Registered · Enter event mode"** once I am registered; **"Sold out"** when no level has room; and, in a production build, paid events read **not on sale yet** until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+- [ ] The "⋯" menu: copy the event link ("Link copied"), add to calendar, and "See what you'll have after it" (the recap, [[Screen Index#s62|s62]]).
+- [ ] The event assistant row ("Ask the event assistant about halls, talks and exhibitors") is Gemma's ([[S-89 Gemma AI Story]]).
 
-### S3 · Tickets, packages and levels ([[Screen Index#s50|s50]])
+**Today:** the cover, the four tiles, the schedule with its pass legend, the bottom bar and the ⋯ menu are built on sample data. The action always reads "Get tickets" (no RSVP, registered, sold-out or not-on-sale variant); "Add to calendar" and the assistant say "Coming soon"; times use the phone's locale, not the event's timezone. A "You exhibit · Booth" panel (incoming meetings, booth analytics) is always shown, even to a visitor: it belongs only to an exhibitor of this event ([[S-59 Exhibitor Story]]).
 
-**As a** visitor, **I want** to compare packages and visitor levels and see what each unlocks, **so that** I pick the right access before paying.
+### S3 · Choose access: levels and sessions ([[Screen Index#s50|s50]])
 
-Acceptance criteria:
-- [ ] Each package shows name, price, level (Visitor, Sponsor, VIP, Exhibitor, Staff), the sub-events / lounges it entitles (`PackageEntitlement` rows with `MINI_EVENT_ACCESS`), remaining capacity or "Sold out".
-- [ ] A sold-out or unavailable tier is visible but not selectable; the reason is shown ("Sold out", "Not available for your account type").
-- [ ] "Continue · $160" reflects the selected package's price snapshot; the total is recomputed on the server at order time, never trusted from the client.
-- [ ] The Exhibitor level routes to "Set up" → [[Screen Index#s63|s63]] instead of payment.
-
-### S4 · RSVP and registration form ([[Screen Index#s50|s50]])
-
-**As a** visitor, **I want** the registration form pre-filled from my account, **so that** registering takes seconds.
+**As a** visitor, **I want** to compare the levels and add the sessions I want, **so that** I pick the right access before I pay.
 
 Acceptance criteria:
-- [ ] Name, email, phone and company pre-fill from the base profile; the user can edit them for this registration only.
-- [ ] A free package skips s51 and goes straight to s52 after one call.
-- [ ] Submitting twice does not create two participants; the client sends one idempotency key per attempt.
+- [ ] "Choose access": each level the organizer set up ([[F-47 Tickets & Registration]]) as a card with its name, what it includes, its price "incl. tax" (an earlier price struck through when there is one), and a pill ("Early bird · ends date", "Popular"). **Compare** shows the levels side by side (talks, expo hall, workshops, lounges, meeting requests, booth, leads export, days).
+- [ ] A level with no room left shows **"Sold out"**, is dimmed and cannot be picked.
+- [ ] **Add sessions:** paid sessions can be added; one the level already includes reads "Included" and is ticked.
+- [ ] The button reads **"Continue · {total}"**, or **"Register · Free"** when the whole order is free. The price I see is frozen on the order; the server works out the total again and never trusts the app's.
+- [ ] **"Exhibiting?"** → **"Set up"** opens the business account ([[Screen Index#s63|s63]], [[S-59 Exhibitor Story]]); an exhibitor's booth is not bought as a ticket here.
 
-### S5 · Payment ([[Screen Index#s51|s51]])
+**Today:** built on three sample levels (Standard $120, Pro $260, Exhibitor team $900) and two paid sessions; Card and Compare both work; the sold-out look is built but no sample level is sold out; no sample order is free. The "Exhibitor team" level can still be picked and bought here, against the last criterion.
+
+### S4 · Booking for my team ([[Screen Index#s50|s50]])
+
+**As a** company member, **I want** to book passes for people in one of my Rings and pay once, **so that** my team is registered together.
+
+Acceptance criteria:
+- [ ] "Who are you booking for?": **Just me** (one badge, one payment) or **My team** (pick people from a Ring, pay once).
+- [ ] My team: I pick the people from one of my Rings, see the summary, and pay once for all; each person gets their own registration.
+
+**Today:** both choices are built; My team goes to a Ring picker and a summary with its own sample payment. **For review:** this part is in the app and the design but was not in the approved story; what each teammate receives and must accept is not written yet (Open questions).
+
+### S5 · The organizer's questions ([[Screen Index#s50|s50]], registration questions)
+
+**As a** visitor, **I want** the organizer's questions pre-filled from my Pin where they can be, **so that** registering takes seconds.
+
+Acceptance criteria:
+- [ ] "A few questions", "Asked by the organizer · N questions": the questions the organizer set ([[F-47 Tickets & Registration]]).
+- [ ] Questions about my work (company, job role, headline) pre-fill from my Pin, marked "From your Pin", or read "Not on your Pin yet"; I can edit any answer for this registration only.
+- [ ] **My interests are never pre-filled and never sent** to the organizer ([[S-89 Gemma AI Story|Gemma AI · S4]]): a question about interests starts empty.
+- [ ] "The organizer sees these answers. Other attendees never do." The organizer sees only what I give here, with my name, email and ticket ([[D-43 An organizer sees only what the attendee gave at registration]]).
+- [ ] "Looks right · Continue" goes on to payment, or straight to s52 when the order is free (S6).
+
+**Today:** built; company, role and headline come from the real profile; the count is fixed at 5; "Edit answers" says "Coming soon"; nothing is sent anywhere. Three interests are ticked in advance and the "What are you hoping to get?" answer is a fixed sentence, both against the third criterion.
+
+### S6 · Register for a free event (RSVP)
+
+**As a** visitor, **I want** to register for a free event in one step, **so that** I am in without paying.
+
+Acceptance criteria:
+- [ ] Free events are real in every build ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]): "RSVP" or "Register · Free" registers me after the questions, with no payment step, and goes to s52.
+- [ ] Submitting twice does not register me twice.
+
+**Today:** the free path exists in the code (no payment, straight to s52), but no sample event or order is free, so it is never seen.
+
+### S7 · Pay ([[Screen Index#s51|s51]])
 
 **As a** visitor, **I want** to pay for what I chose and see a clear result, **so that** I know whether I am in.
 
 Acceptance criteria:
-- [ ] "Continue" on s50 hands the unpaid order to s51, where it is paid through Stripe's hosted checkout (the provider is decided on [[ND-07 Payment provider]]); which methods s51 offers is still open.
-- [ ] States: pending (waiting for Stripe), failed (with retry, same order), succeeded (→ s52).
-- [ ] Leaving during pending keeps the order; reopening s51 resumes it rather than creating a new one.
-- [ ] Details are in [[S-69 Payments & Orders Story]]; this story only needs the three states.
+- [ ] "Register & pay": my details pre-filled from my Pin (name, email, company), the price lines and the total.
+- [ ] **Until Stripe is connected** ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]), on development and staging builds only: a simulated checkout, **"Test payment: no money moves"**, with **Pay** (succeeds) and **Fail** (shows the failure). A simulated payment makes a real order, its items and price frozen, **marked simulated**, and registers me and grants the Event Ring as a real payment would. In production, paid events are not on sale yet (S2).
+- [ ] States: paying, failed (try again, on the same order), succeeded (→ s52). Leaving while paying keeps the order; coming back resumes it.
+- [ ] Every simulated order reads as simulated wherever it is shown, in the app, the Dashboard and reports.
+- [ ] When the Stripe account exists, only the checkout step becomes Stripe's ([[D-07 Stripe for all four flows]]). Orders and payments in detail: [[S-69 Payments & Orders Story]].
 
-### S6 · Event Ring granted ([[Screen Index#s52|s52]])
+**Today:** built as a demo: "Pay · total" with "Demo: you won't be charged", and it always succeeds; there is no Fail, no failed or paying state, and no simulated mark. It also offers three payment methods ("Demo card · no charge", "E-payment (organizer)", "Pay at the door"), which change nothing, and a media-partner promo code already applied; neither is in this story (Open questions).
+
+### S8 · Registered ([[Screen Index#s52|s52]])
 
 **As a** visitor, **I want** success to mean an Event Ring in my hub, **so that** the event is now part of my identity.
 
 Acceptance criteria:
-- [ ] Covered by [[S-47 Event Ring Auto-creation Story]] S1; this flow must not show s52 before the Ring is readable.
+- [ ] "You're registered", the event's Event Ring, my level, my badge number, the dates and the venue. The Ring itself is [[S-47 Event Ring Auto-creation Story]]'s (S1, S6): s52 is not shown before the Ring can be read.
+- [ ] **"Enter event mode"** ([[Screen Index#s53|s53]]) and **"See it in my Ring hub"** ([[Screen Index#s16|s16]]).
+- [ ] Leaving s52 never brings me back to the purchase screens.
 
-### S7 · Events list, detail, schedule
-
-*From T-033 (status then: To do), merged 2026-10-27.*
-
-`GET /events` with filters and 'contacts going' (needs Connections · S19–S24), `GET /events/:id`, schedule and mini-events.
-
-Screens: [[Screen Index#s48|s48]] Events tab · [[Screen Index#s49|s49]] Event landing
-
-
-### S8 · Tickets, packages, levels, sold-out
-
-*From T-034 (status then: To do), merged 2026-10-27.*
-
-Packages with entitlements; capacity → sold out.
-
-Screens: [[Screen Index#s50|s50]] Tickets & levels
-
-
-### S9 · Registration transaction with order and payment
-
-*From T-035 (status then: Blocked), merged 2026-10-27.*
-
-Participant + order + payment intent; on webhook success → Event Ring Auto-creation · S6 Event Ring.
-
-Screens: [[Screen Index#s51|s51]] Payment · [[Screen Index#s52|s52]] Event Ring granted
+**Today:** built; the badge number is fixed; both buttons work and the purchase screens are cleared. An "Invite a colleague" panel with a referral link and "… joined from your link" (sample faces) is shown; it is not in this story (Open questions).
 
 ## States and motion the design asks for
 
-- Motion: the event card **expands into the landing page** with the cover as shared element (brief §7.1).
-- Motion: successful registration animates the **Event Ring joining the Ring carousel** (brief §7.3).
-- State: sold out, tier unavailable, payment pending / failed / succeeded, registered.
-- State: "your contacts are going" avatars on cards; empty when none.
+- Motion: the event card **expands into the landing page**, the cover carried across (brief §7.1). **Today:** the landing has a collapsing cover; the card does not carry into it.
+- Motion: a successful registration shows the **Event Ring joining the Ring carousel** (brief §7.3). **Today:** not built; s52 fades in.
+- Reduced motion: fades only. **Today:** the entrance animations respect it.
+- States: no match, past, sold out, free, not on sale (production), registered, test payment, paying, failed, succeeded, simulated order.
 
 ## Rules the backend already enforces
 
-- No events endpoint exists; the rules below are schema facts the stories must respect.
-- One buyer per order (CHECK), `OrderItem` holds a price snapshot: the price the user saw is the price charged, not the current one.
-- `Payment.providerReference` is unique: a replayed webhook updates, never duplicates; the client's retry on a failed payment reuses the order.
-- `EventParticipant.role` carries visitor vs exhibitor; there is one registration flow with role-conditional branches, not two.
-- `Event.timezone` and `Location.timezone` are IANA zones; dates are stored in UTC and rendered in the event's zone.
-- The Event Ring is created in the registration transaction and cannot be created by the client ([[S-47 Event Ring Auto-creation Story]]).
+- No events endpoint exists yet; these are schema facts the parts respect.
+- One buyer per order; each order item keeps the price the person saw, which is the price charged.
+- A payment's provider reference is unique: a repeated confirmation updates, never duplicates; trying again after a failure reuses the order.
+- A participant's role carries visitor or exhibitor: one registration flow with branches, not two.
+- Events and locations carry their own timezone; dates are stored in UTC and shown in the event's zone.
+- The Event Ring is created in the registration, never by the app ([[S-47 Event Ring Auto-creation Story]]).
 
 ## Open questions
 
-- No decision note exists. Open points:
-- S5 and therefore S6 wait on [[S-69 Payments & Orders Story|Payments & Orders · S7]], which has no backend yet; the provider is decided ([[ND-07 Payment provider]]), the methods s51 offers are not.
-- [[S-49 Events Before Story|Events Before · S7]] — "contacts going" needs [[S-23 Connections Story|Connections · S19–S24]]; until then S1 ships without that filter.
-- Whether an RSVP on a free event creates an `Order` with a zero total or no order at all affects S4's call count.
+- **Decided 2026-11-30:** free events are real and paid events use the simulated checkout until Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); the organizer sees only what was given at registration ([[D-43 An organizer sees only what the attendee gave at registration]]).
+- **Booking for a team (S4):** what each teammate gets and must accept, and whether they answer the organizer's questions themselves.
+- **In the app, not in this story:** the payment-method choice and the promo / partner code on s51 (S7), the "Invite a colleague" referral on s52 (S8). Each is kept out until it is decided.
+- Social Pin's fee on paid tickets and the refund rules: on their own cards when needed (D-44, *Still open*).
+- Whether an RSVP makes an order with a zero total or no order at all.
+
+## Log
+
+- 2026-11-30 · `tickets/pm/M-05-events/F-22-events-before/S-49-rewrite-draft` · rewritten as one set of parts against the app as built (`social_pin` `main` `d790c11`, sample data only) and today's decisions: the old task blocks S7 (list, detail, schedule), S8 (levels, sold out) and S9 (registration, order, payment) folded into S1–S3, S6 and S7; S4 booking for my team and S5 the organizer's questions added from the app; free events as RSVP and the simulated checkout (D-44); the organizer's side linked to [[F-46 Event Setup & Publishing]] and [[F-47 Tickets & Registration]] in the Dashboard; what the app shows today stated per part. Back to `draft` for Omar Fostok's review.
+- 2026-11-30 · cleared the flags from [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (S2, S6, S7), [[S-89 Gemma AI Story]] (2026-11-11, interests never pre-filled or sent, S5) and [[S-23 Connections Story]] (2026-11-04, the part numbers: contacts now Connections · S8).
+- 2026-11-30 · flagged [[FR-22 Events Before Frontend Requirements]]: the story rewritten as a draft (S4, S5 new; D-44; S-89; the organizer's side in the Dashboard); for `/frontend` once approved.
