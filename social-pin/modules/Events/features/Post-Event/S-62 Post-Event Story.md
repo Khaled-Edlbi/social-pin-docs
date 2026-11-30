@@ -3,20 +3,22 @@ id: S-62
 type: story
 module: events
 feature: post-event
-status: draft
+status: approved
 scope: feature
 screens: [s62, s16, s14, s46]
+approvedBy: "Omar Fostok"
+approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met"]
 related: ["S-47 Event Ring Auto-creation Story", "S-53 Events During Story", "S-59 Exhibitor Story", "S-23 Connections Story", "S-64 Meetings Story", "S-18 Rings Story", "D-43 An organizer sees only what the attendee gave at registration", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [story, story/draft, module/events, layer/business]
+tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Post-Event · User Story
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and Omar Fostok's decisions of that day, for his review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **API Integration:** the disposition exists (`POST /rings/:id/disposition`); the recap's numbers don't
+**Feature:** [[F-25 Post-Event]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **API Integration:** the disposition exists (`POST /rings/:id/disposition`); the recap's numbers don't
 
 The event is over and the attendee's Event Ring has ended. They get one recap of what the event was worth, a way into the connection requests still waiting on them, and the one question a temporary Ring leaves: keep it, merge it into another Ring, or let it go. **The Event Ring is the attendee's own** ([[D-45 Each attendee owns their own Event Ring]]), so the choice is theirs alone; the organizer never reads it.
 
