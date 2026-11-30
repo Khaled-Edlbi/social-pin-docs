@@ -8339,7 +8339,7 @@
     }
   },
   "counts": {
-    "blocked": 31,
+    "blocked": 32,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8365,7 +8365,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10797,
+    "edges": 10799,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -11052,6 +11052,11 @@
       "from": "story:check-in",
       "kind": "blocks",
       "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "blocks",
+      "to": "frontend-requirements:delegated-admins"
     },
     {
       "from": "story:event-analytics",
@@ -62005,6 +62010,11 @@
     {
       "from": "story:delegated-admins",
       "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "related",
       "to": "project:ring-access-model"
     },
     {
@@ -105164,11 +105174,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "blocked": 2,
         "decided": 1,
+        "draft": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -105187,7 +105196,7 @@
       "task": null,
       "title": "F-16 Delegated Admins",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
     },
     "feature:devices": {
       "affects": [],
@@ -106767,7 +106776,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "story:companies"
+        "story:companies",
+        "story:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -113191,7 +113201,13 @@
       "affects": [
         "backend-delivery:delegated-admins"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "story:delegated-admins",
+          "title": "S-31 Delegated Admins Story",
+          "why": "S-31 Delegated Admins Story is draft"
+        }
+      ],
       "card": "FR-16",
       "children": [],
       "code": "delegated-admins",
@@ -113200,7 +113216,7 @@
       "depends": [
         "story:delegated-admins"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -117644,15 +117660,16 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 3,
+        "approved": 3,
+        "blocked": 4,
         "current": 1,
         "decided": 9,
+        "draft": 1,
         "in-progress": 3,
         "missing": 8,
         "partial": 2,
         "passing": 1,
-        "ready": 2,
+        "ready": 1,
         "verified": 9
       },
       "scope": null,
@@ -130086,19 +130103,19 @@
         }
       ],
       "rollup": {
-        "approved": 37,
-        "blocked": 31,
+        "approved": 36,
+        "blocked": 32,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
-        "draft": 19,
+        "draft": 20,
         "in-progress": 51,
         "missing": 155,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
-        "ready": 5,
+        "ready": 4,
         "reference": 32,
         "todo": 5,
         "verified": 46
@@ -131225,7 +131242,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -131300,6 +131317,8 @@
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
+        "feature:organizer-account",
+        "story:ring-invitations",
         "decision:D-04",
         "decision:D-14",
         "decision:D-18",
@@ -131307,7 +131326,6 @@
         "decision:D-33",
         "decision:D-35",
         "story:companies",
-        "story:ring-invitations",
         "project:ring-access-model",
         "qa-backend:ring-invitations"
       ],
@@ -131323,18 +131341,18 @@
         "s69",
         "s73"
       ],
-      "status": "approved",
+      "status": "draft",
       "summary": "A company Ring is too big for one person to run. The owner hands parts of the job to colleagues at a level: one may edit what the Ring shows, another may also manage who is in it. The owner stays…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/shared-rings",
         "layer/business"
       ],
       "task": null,
       "title": "S-31 Delegated Admins Story",
       "unmet": [],
-      "updated": "2026-11-16"
+      "updated": "2026-11-30"
     },
     "story:devices": {
       "affects": [],
