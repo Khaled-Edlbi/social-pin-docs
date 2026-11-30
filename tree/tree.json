@@ -8102,7 +8102,7 @@
     }
   },
   "counts": {
-    "blocked": 30,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8128,7 +8128,7 @@
     },
     "concepts": 377,
     "decisions": 42,
-    "edges": 10728,
+    "edges": 10727,
     "features": 48,
     "layerNotes": 177,
     "modules": 9,
@@ -10770,11 +10770,6 @@
       "from": "story:check-in",
       "kind": "blocks",
       "to": "frontend-requirements:check-in"
-    },
-    {
-      "from": "story:companies",
-      "kind": "blocks",
-      "to": "frontend-requirements:companies"
     },
     {
       "from": "story:event-analytics",
@@ -104186,10 +104181,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "blocked": 3,
+        "approved": 1,
+        "blocked": 2,
         "decided": 3,
-        "draft": 1,
         "missing": 3,
+        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -111862,13 +111858,7 @@
       "affects": [
         "backend-delivery:companies"
       ],
-      "blockedBy": [
-        {
-          "id": "story:companies",
-          "title": "S-29 Companies Story",
-          "why": "S-29 Companies Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-15",
       "children": [],
       "code": "companies",
@@ -111877,7 +111867,7 @@
       "depends": [
         "story:companies"
       ],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -116840,16 +116830,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 3,
-        "blocked": 4,
+        "approved": 4,
+        "blocked": 3,
         "current": 1,
         "decided": 9,
-        "draft": 1,
         "in-progress": 3,
         "missing": 8,
         "partial": 2,
         "passing": 1,
-        "ready": 1,
+        "ready": 2,
         "verified": 9
       },
       "scope": null,
@@ -129209,19 +129198,19 @@
         }
       ],
       "rollup": {
-        "approved": 36,
-        "blocked": 30,
+        "approved": 37,
+        "blocked": 29,
         "current": 5,
         "decided": 41,
         "delivered": 21,
         "done": 58,
-        "draft": 22,
+        "draft": 21,
         "in-progress": 50,
         "missing": 157,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
-        "ready": 2,
+        "ready": 3,
         "reference": 32,
         "todo": 6,
         "verified": 45
@@ -129906,7 +129895,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -130022,11 +130011,11 @@
         "s73",
         "s74"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "A person's work identity comes from the companies they belong to: an employee of Acme Studio, an advisor to Northstar, a speaker an organizer brought into their business account. A company shows…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/shared-rings",
         "layer/business"
       ],
