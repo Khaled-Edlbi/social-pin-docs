@@ -13,6 +13,8 @@ tags: [backend-delivery, backend-delivery/in-progress, module/events, layer/back
 
 # 🟡 Event Ring Auto-creation · Backend Delivery
 
+> ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): the registration creates a temporary EVENT Ring owned by the attendee, its window the event's dates; the event is linked by EventParticipant and the organizer is never a member of it. For /backend
+
 **Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** In progress · **Integration guide:** [[Event Ring Auto-creation Backend Integration]] · **Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **QA:** [[Event Ring Auto-creation QA Backend]]
 
 What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the *Tasks* table below).

@@ -16,6 +16,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Post-Event · User Story
 
+> ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): each attendee owns their own Event Ring; keep, merge or let go are the attendee's as its owner, and the organizer never reads it. For /pm
+
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
 
 **Feature:** [[F-25 Post-Event]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **API Integration:** not yet (backend not built)
