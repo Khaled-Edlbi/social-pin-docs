@@ -217,7 +217,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [FR-15 Companies Frontend Requirements](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/FR-15%20Companies%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
       - 🟡 [BD-15 Companies Backend Delivery](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/BD-15%20Companies%20Backend%20Delivery.md) (Backend Delivery, 3 pending notes, Critical)
       - 🔵 [BI-21 Companies Backend Integration](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/BI-21%20Companies%20Backend%20Integration.md) (Backend Integration, Critical)
-      - ✏️ [QB-20 Companies QA Backend](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/QB-20%20Companies%20QA%20Backend.md) (QA Backend, Critical)
+      - 🟢 [QB-20 Companies QA Backend](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/QB-20%20Companies%20QA%20Backend.md) (QA Backend, Critical)
       - ⬜ [FD-20 Companies Frontend Delivery](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/FD-20%20Companies%20Frontend%20Delivery.md) (Frontend Delivery, Critical)
       - ∅ _Companies QA Frontend_ (QA Frontend, blocked by FD-20 Companies Frontend Delivery)
       - ✅ [ND-04 Ring settings](social-pin/needs-decisions/ND-04%20Ring%20settings.md) (Needs decision)

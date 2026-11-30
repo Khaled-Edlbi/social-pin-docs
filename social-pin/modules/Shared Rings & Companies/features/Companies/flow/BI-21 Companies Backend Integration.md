@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/shared-rings, la
 
 # 🔌 Companies · Backend Integration
 
+> ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-11-30): QB-20 ran on backend main 5260b55 (B1-B80 passing). Two things differ from this note: the error body carries the code, as errorCode (E_BUSINESS_01, 02, 04, 05, 06 seen), where Errors to handle says it is not on the body until Error Contract ships; and an owner whose business has no Ring reads peopleCount null on the list, a case the line on 0 for an allowed empty count does not mention. For /backend
+
 **Feature:** [[F-15 Companies]] · **Backend:** [[BD-15 Companies Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 How the app calls My companies (s72) and Company detail (s73), as on backend `main` `5260b55`. All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
