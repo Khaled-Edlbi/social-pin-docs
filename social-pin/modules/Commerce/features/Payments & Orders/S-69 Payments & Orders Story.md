@@ -3,31 +3,27 @@ id: S-69
 type: story
 module: commerce
 feature: payments
-status: approved
+status: draft
 scope: feature
 screens: [s50, s51, s53, s68]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
-owner: "khaled"
-depends: ["ND-07 Payment provider"]
+owner: "Omar Fostok"
+depends: ["D-44 Paid tickets use a simulated checkout until Stripe is connected"]
 affects: ["F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation"]
-related: ["D-07 Stripe for all four flows", "F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation", "F-28 Subscription (Free vs Pro)", "F-30 Audit Log", "S-49 Events Before Story", "S-53 Events During Story"]
+related: ["D-07 Stripe for all four flows", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation", "F-28 Subscription (Free vs Pro)", "F-30 Audit Log", "S-49 Events Before Story", "S-47 Event Ring Auto-creation Story", "S-53 Events During Story", "F-47 Tickets & Registration"]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [story, story/approved, module/commerce, layer/business]
+updated: 2026-11-30
+tags: [story, story/draft, module/commerce, layer/business]
 ---
 
 # Payments & Orders · User Story
 
-> ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): a simulated checkout ("Test payment: no money moves", Pay succeeds, Fail tests the failure) on development and staging until Stripe; a real order, items and price frozen, marked simulated in the app, the Dashboard and reports; production shows paid events as not on sale; no payout screen yet. For /pm
+**Feature:** [[F-27 Payments & Orders]] · **Status:** Draft, updated 2026-11-30 for D-44 and the decisions of that day, for Omar Fostok's review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
-**Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
-
-A visitor has picked a package, a sub-event or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled and by whom; Stripe's webhook completes the registration and, in the same transaction, grants the Event Ring. The provider is Stripe ([[D-07 Stripe for all four flows]]); the schema is complete and no endpoint exists.
+A visitor has picked a level, a session or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled. The provider is Stripe ([[D-07 Stripe for all four flows]]), but **until the Stripe account exists, paid orders go through a simulated checkout** on development and staging builds only ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); a production build shows paid tickets as not on sale. When Stripe is connected, only the checkout step changes. The schema is complete and no endpoint exists.
 
 ## Persona
 
-Visitor (User A) paying on s51, from s50 or from an in-event upgrade on s53, then reading their orders under Me (s68). An exhibitor (User B) pays for their package the same way and sees payment status in the organizer touchpoints ([[S-59 Exhibitor Story]] S5). The organizer (User C) sees the orders placed for its event.
+Visitor (User A) paying on s51, from s50 or from an in-event upgrade on s53, then reading their orders under Me (s68). A visitor booking for their team pays once for everyone ([[S-49 Events Before Story|S-49 S4]]). An exhibitor (User B) pays for their package the same way ([[S-59 Exhibitor Story]] S5). The organizer sees the orders placed for its event in the Dashboard ([[F-47 Tickets & Registration]]), each marked simulated where it is.
 
 ## Stories
 
@@ -36,45 +32,49 @@ Visitor (User A) paying on s51, from s50 or from an in-event upgrade on s53, the
 **As a** visitor, **I want** "Continue · $160" to create an order for exactly what I selected, **so that** the price I saw is the price I pay.
 
 Acceptance criteria:
-- [ ] One order per attempt with one line per selected item (package, sub-event, upgrade), each line a price snapshot (`OrderItem`); the total shown comes from the server's response, not from the client's sum.
-- [ ] Submitting twice reuses the same order (client idempotency key); a changed selection creates a new order and abandons the previous one.
-- [ ] A sold-out item at order time fails the whole order; the client refetches packages and keeps the rest of the selection.
-- [ ] A free selection creates no payment and goes straight to s52 ([[S-49 Events Before Story]] S4).
-- [ ] Not available yet ([[S-49 Events Before Story|Events Before · S9]]).
+- [ ] One order per attempt with one line per selected item (level, session, upgrade), each line a price snapshot (`OrderItem`); the total shown comes from the server's answer, not from the app's sum.
+- [ ] **A team booking is one order, paid once** ([[S-49 Events Before Story|S-49 S4]]): one line per teammate's pass, one buyer; each teammate is registered only when they accept their invitation.
+- [ ] Submitting twice reuses the same order (an idempotency key per attempt); a changed selection creates a new order and abandons the previous one.
+- [ ] A sold-out item at order time fails the whole order; the app reads the levels again and keeps the rest of the selection.
+- [ ] **A free RSVP makes no order** (decided by Omar Fostok 2026-11-30): a registration and the Event Ring only ([[S-49 Events Before Story|S-49 S6]]). Orders exist only when there is money, real or simulated.
+- [ ] Not available yet.
 
-### S2 · Pay on s51 ([[Screen Index#s51|s51]])
+### S2 · One checkout ([[Screen Index#s51|s51]])
 
 **As a** visitor, **I want** to pay for my order without leaving the flow, **so that** I am registered in one go.
 
 Acceptance criteria:
-- [ ] s51 shows the order's items and total in its currency and hands the order to Stripe's hosted checkout; the card details never touch Social Pin.
-- [ ] The methods offered come from the server, never from a list hard-coded in the client; which methods an organizer may offer is not decided (open questions).
-- [ ] The screen says who collects ("Paid to the organizer" vs "Paid to Social Pin", `Payment.collectedBy`) once that is decided.
+- [ ] s51 shows the order's items and total in its currency, and **one checkout** (decided by Omar Fostok 2026-11-30): **no choice of payment method, no card or invoice choice, and no promo or partner code.**
+- [ ] **Until Stripe is connected**, on development and staging builds only ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]): a simulated checkout, **"Test payment: no money moves"**, with **Pay** (succeeds) and **Fail** (to test the failure state). No money moves, and no card details are asked for.
+- [ ] **In production**, until Stripe is connected, paid tickets are **not on sale**: s51 is never reached for a paid level ([[S-49 Events Before Story|S-49 S2]]).
+- [ ] **Once Stripe is connected**, only the checkout step becomes Stripe's hosted checkout; the card details never touch Social Pin. The order, its states and what it grants stay the same.
 
-### S3 · Pending, failed, succeeded ([[Screen Index#s51|s51]])
+### S3 · Paying, failed, succeeded ([[Screen Index#s51|s51]])
 
-**As a** visitor, **I want** a clear state while Stripe confirms, **so that** I do not pay twice or give up early.
+**As a** visitor, **I want** a clear state while the payment is confirmed, **so that** I do not pay twice or give up early.
 
 Acceptance criteria:
-- [ ] Pending: progress with "Waiting for confirmation"; the client polls the order status; leaving and coming back resumes the same order.
-- [ ] Failed: Stripe's user-facing reason and "Try again" on the same order.
-- [ ] Succeeded: proceed to [[Screen Index#s52|s52]] only once the server reports the registration complete and the Event Ring readable ([[S-47 Event Ring Auto-creation Story]] S1).
+- [ ] Paying: "Paying…"; leaving and coming back resumes the same order.
+- [ ] Failed (Fail on the simulated checkout, or Stripe's refusal): the reason and "Try again" **on the same order**.
+- [ ] Succeeded: on to [[Screen Index#s52|s52]] only once the server reports the registration complete and the Event Ring readable ([[S-47 Event Ring Auto-creation Story]] S1, S2).
 
-### S4 · Webhook completes the registration ([[Screen Index#s52|s52]])
+### S4 · The payment completes the registration ([[Screen Index#s52|s52]])
 
 **As a** visitor, **I want** my registration to complete even if I close the app after paying, **so that** a flaky connection does not lose my ticket.
 
 Acceptance criteria:
-- [ ] Stripe's webhook, not the client, marks the payment succeeded; a replayed webhook is harmless (`providerReference` unique).
-- [ ] If the app was closed, the next open shows the event under "My events" with the Event Ring in the hub; a notification "Registration confirmed" deep-links to s52 once [[F-39 Notifications]] exist.
-- [ ] Not available yet ([[S-69 Payments & Orders Story|Payments & Orders · S7]]).
+- [ ] A succeeded payment, simulated or real, **grants the registration and the Event Ring as a real payment would**; the Ring is the attendee's own ([[D-45 Each attendee owns their own Event Ring]]).
+- [ ] **A simulated payment** is completed by the server when Pay is chosen; **a real one** by Stripe's webhook, never by the app; a replayed webhook is harmless (`providerReference` unique).
+- [ ] If the app was closed, the next open shows the event under My events with the Event Ring in the hub; a "Registration confirmed" notification deep-links to s52 once [[F-39 Notifications]] exist.
+- [ ] Every payment action is audited ([[F-30 Audit Log]]).
+- [ ] Not available yet.
 
 ### S5 · In-event upgrade ([[Screen Index#s53|s53]])
 
 **As a** visitor at the event, **I want** to buy a lounge or an upgrade without leaving event mode, **so that** the door opens now.
 
 Acceptance criteria:
-- [ ] Same order and payment flow as S1–S3 in a sheet over s53; on success the mini-event state flips to owned ([[S-53 Events During Story]] S7).
+- [ ] Same order and checkout as S1–S3 in a sheet over s53, simulated until Stripe; on success the mini-event state flips to owned ([[S-53 Events During Story]] S7).
 - [ ] Pro any-lounge access shows no price; it is a subscription, not an order ([[S-71 Subscription (Free vs Pro) Story]]).
 - [ ] Not available yet ([[S-53 Events During Story|Events During · S12]]).
 
@@ -83,33 +83,30 @@ Acceptance criteria:
 **As a** user, **I want** my orders and receipts under Me, **so that** I can expense a ticket.
 
 Acceptance criteria:
-- [ ] Orders listed newest first with status, items, total, method and collector; the receipt reference Stripe gives when there is one.
-- [ ] Refunds are read-only here; the organizer handles them on the web.
-
-### S7 · Orders, payments and the provider webhook
-
-*From T-047 (status then: Needs a decision), merged 2026-10-27.*
-
-Provider undecided. Webhook idempotent on `providerReference`. Audit every payment action.
-
-Screens: [[Screen Index#s51|s51]] Payment
+- [ ] Orders listed newest first with status, items and total; the receipt reference Stripe gives when there is one.
+- [ ] **Every simulated order is marked simulated** here, in the Dashboard and in reports ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]]); no receipt is issued for one.
+- [ ] Refunds are read-only here; their rules are still open (Open questions).
 
 ## States and motion the design asks for
 
-- State: payment pending / failed / succeeded; sold out and tier unavailable at order time (brief §7.3); locked / owned / purchasable for upgrades (brief §8.3).
+- State: test payment (simulated); paying / failed / succeeded; not on sale (production, until Stripe); sold out and tier unavailable at order time (brief §7.3); locked / owned / purchasable for upgrades (brief §8.3); simulated order.
 - Motion: success flows into the **Event Ring joining the carousel** (brief §7.3); an in-event purchase flips the lounge tile in place.
 
 ## Rules the backend already enforces
 
 - One buyer per order (CHECK constraint); `OrderItem` holds a price snapshot so historical totals never derive from mutable prices.
 - `Payment.providerReference` is unique: a replayed webhook updates rather than duplicates.
-- `PAYMENT_METHOD` covers cash, card, bank and wallet; `Payment.collectedBy` records `ORGANIZER` vs `SOCIAL_PIN`. Modelled, not decided: which methods are offered, and who collects per organizer.
-- The registration transaction (participant + order + payment intent) and the Event Ring creation are one `@Transactional` unit on webhook success ([[S-49 Events Before Story|Events Before · S9]], [[S-47 Event Ring Auto-creation Story|Event Ring Auto-creation · S6]]).
+- `PAYMENT_METHOD` (cash, card, bank, wallet) and `Payment.collectedBy` (`ORGANIZER` vs `SOCIAL_PIN`) are modelled; the app offers one checkout with no method choice (2026-11-30).
 - `AuditLog` exists for every payment action; no service writes it yet ([[F-30 Audit Log]]).
 
 ## Open questions
 
-- Which payment methods s51 offers (card only through Stripe's checkout, or more, per organizer): not raised yet; S2 is drawn so either answer fits.
-- Whether an unpaid order holds its items against sold-out while it is paid, and for how long: not raised yet; S1's sold-out handling follows the answer ([[S-49 Events Before Story|Events Before · S8]]).
-- Whether a free RSVP creates a zero-total order (one history for everything) or no order at all.
-- Who collects (organizer or Social Pin) per organizer: not raised yet.
+- **Decided 2026-11-30:** the simulated checkout until Stripe, production not on sale ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); one checkout, no method choice, no promo or partner codes; a free RSVP makes no order; a team booking is one order paid once.
+- Whether an unpaid order holds its items against sold-out while it is paid, and for how long: not raised yet; S1's sold-out handling follows the answer.
+- Who collects (the organizer or Social Pin), per organizer: not raised yet; no payout screen yet (D-44).
+- Social Pin's fee on paid tickets, and the refund rules: each on its own card when its feature needs it (D-44, *Still open*).
+
+## Log
+
+- 2026-11-30 · `tickets/pm/M-07-commerce/F-27-payments/S-69-d44-draft` · updated for [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] and Omar Fostok's decisions of 2026-11-30: the simulated checkout on development and staging until Stripe ("Test payment: no money moves", Pay, Fail), each order frozen and marked simulated, granting the registration and the Event Ring as a real payment would; production not on sale; one checkout with no method choice and no promo or partner codes (S2); a free RSVP makes no order (S1); a team booking is one order paid once (S1, [[S-49 Events Before Story|S-49 S4]]). The old task block S7 ("provider undecided") folded into S2 and S4; the methods and free-RSVP open questions closed. The D-44 flag cleared. Back to `draft` for Omar Fostok's review.
+- 2026-11-30 · [[S-71 Subscription (Free vs Pro) Story]]'s link to the old S7 repointed to S2; flagged [[FR-27 Payments & Orders Frontend Requirements]] (the story's changes) and [[FR-28 Subscription (Free vs Pro) Frontend Requirements]] (its S7 link); for `/frontend`.

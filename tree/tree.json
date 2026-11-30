@@ -8339,7 +8339,7 @@
     }
   },
   "counts": {
-    "blocked": 28,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8365,7 +8365,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10792,
+    "edges": 10795,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -11084,6 +11084,11 @@
       "to": "frontend-requirements:organizers-oversight"
     },
     {
+      "from": "story:payments",
+      "kind": "blocks",
+      "to": "frontend-requirements:payments"
+    },
+    {
       "from": "story:tickets-registration",
       "kind": "blocks",
       "to": "frontend-requirements:tickets-registration"
@@ -12386,7 +12391,7 @@
     {
       "from": "story:payments",
       "kind": "depends",
-      "to": "needs-decision:ND-07"
+      "to": "decision:D-44"
     },
     {
       "from": "backend-delivery:account",
@@ -62080,11 +62085,6 @@
     {
       "from": "story:event-ring-auto",
       "kind": "related",
-      "to": "story:payments"
-    },
-    {
-      "from": "story:event-ring-auto",
-      "kind": "related",
       "to": "story:post-event"
     },
     {
@@ -62175,6 +62175,16 @@
     {
       "from": "story:payments",
       "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:payments",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "story:payments",
+      "kind": "related",
       "to": "feature:audit-log"
     },
     {
@@ -62196,6 +62206,16 @@
       "from": "story:payments",
       "kind": "related",
       "to": "feature:subscription"
+    },
+    {
+      "from": "story:payments",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "story:payments",
+      "kind": "related",
+      "to": "story:event-ring-auto"
     },
     {
       "from": "story:payments",
@@ -85963,11 +85983,6 @@
       "to": "story:events-before"
     },
     {
-      "from": "decision:D-44",
-      "kind": "wikilink",
-      "to": "story:payments"
-    },
-    {
       "from": "decision:D-45",
       "kind": "wikilink",
       "to": "backend-delivery:event-ring-auto"
@@ -87316,11 +87331,6 @@
       "from": "frontend-requirements:subscription",
       "kind": "wikilink",
       "to": "story:gemma"
-    },
-    {
-      "from": "frontend-requirements:subscription",
-      "kind": "wikilink",
-      "to": "story:payments"
     },
     {
       "from": "frontend-requirements:subscription",
@@ -90636,6 +90646,11 @@
       "from": "story:payments",
       "kind": "wikilink",
       "to": "feature:notifications"
+    },
+    {
+      "from": "story:payments",
+      "kind": "wikilink",
+      "to": "frontend-requirements:subscription"
     },
     {
       "from": "story:payments",
@@ -103963,6 +103978,7 @@
         "needs-decision:ND-44",
         "decision:D-07",
         "decision:D-45",
+        "story:payments",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "frontend-delivery:events-before",
@@ -104033,6 +104049,7 @@
         "decision:D-43",
         "decision:D-44",
         "feature:exhibitor",
+        "story:payments",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-before"
@@ -106884,8 +106901,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "blocked": 2,
         "decided": 2,
         "draft": 1,
         "missing": 4,
@@ -107884,6 +107900,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "story:payments",
         "frontend-requirements:events-before",
         "story:events-before"
       ],
@@ -114996,14 +115013,20 @@
     },
     "frontend-requirements:payments": {
       "affects": [],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "story:payments",
+          "title": "S-69 Payments & Orders Story",
+          "why": "S-69 Payments & Orders Story is draft"
+        }
+      ],
       "card": "FR-27",
       "children": [],
       "code": "payments",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "payments",
       "foundOn": null,
@@ -117085,8 +117108,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
-        "blocked": 2,
+        "approved": 1,
+        "blocked": 3,
         "decided": 3,
         "draft": 2,
         "in-progress": 2,
@@ -130040,8 +130063,8 @@
         }
       ],
       "rollup": {
-        "approved": 40,
-        "blocked": 28,
+        "approved": 39,
+        "blocked": 29,
         "current": 5,
         "decided": 42,
         "delivered": 21,
@@ -131675,6 +131698,7 @@
         "task:B-13",
         "task:B-16",
         "needs-decision:ND-45",
+        "story:payments",
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
@@ -131685,7 +131709,6 @@
         "story:events-before",
         "story:events-during",
         "story:post-event",
-        "story:payments",
         "feature:event-setup",
         "decision:D-43",
         "project:ring-access-model",
@@ -132634,9 +132657,9 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [
-        "needs-decision:ND-07"
+        "decision:D-44"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "payments",
       "foundOn": null,
@@ -132658,15 +132681,18 @@
       "priority": null,
       "related": [
         "decision:D-07",
+        "decision:D-44",
+        "decision:D-45",
         "feature:events-before",
         "feature:events-during",
         "feature:event-ring-auto",
         "feature:subscription",
         "feature:audit-log",
         "story:events-before",
+        "story:event-ring-auto",
         "story:events-during",
-        "frontend-requirements:event-ring-auto",
-        "story:event-ring-auto"
+        "feature:tickets-registration",
+        "frontend-requirements:event-ring-auto"
       ],
       "release": null,
       "resolution": null,
@@ -132677,18 +132703,18 @@
         "s53",
         "s68"
       ],
-      "status": "approved",
-      "summary": "A visitor has picked a package, a sub-event or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled and by whom; Stripe's…",
+      "status": "draft",
+      "summary": "A visitor has picked a level, a session or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled. The provider is Stripe…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/commerce",
         "layer/business"
       ],
       "task": null,
       "title": "S-69 Payments & Orders Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "story:photo-library": {
       "affects": [],
@@ -133643,7 +133669,7 @@
       "task": null,
       "title": "S-71 Subscription (Free vs Pro) Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "story:tickets-registration": {
       "affects": [],

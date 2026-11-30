@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/commerce, laye
 
 # Subscription (Free vs Pro) · Frontend Requirements
 
+> ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-11-30): Payments & Orders · S7 (the provider task) is gone, folded into S2 and S4; the provider is Stripe, with a simulated checkout until it is connected (D-44); repoint the "Payments & Orders · S7" link in the billing channel row. For /frontend
+
 > ⚠ Affected by [[D-40 The bell count, the tab cross-fade and Go Pro coming soon stay]] (2026-11-12): "Go Pro" on s70 stays "coming soon" with no price in the MVP; no purchase call
 
 **Feature:** [[F-28 Subscription (Free vs Pro)]] · **Status:** Draft · **Story:** [[S-71 Subscription (Free vs Pro) Story]] · **API Integration:** not yet (backend not built)

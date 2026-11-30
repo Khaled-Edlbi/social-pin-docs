@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/commerce, laye
 
 # Payments & Orders · Frontend Requirements
 
+> ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-11-30): back to draft for Omar Fostok's review, for D-44: the simulated checkout on development and staging until Stripe ("Test payment: no money moves", Pay, Fail), orders frozen and marked simulated, granting the registration and the Event Ring; production not on sale; one checkout, no method choice, no promo or partner codes; a free RSVP makes no order; a team booking is one order paid once. The old S7 task is folded into S2 and S4. For /frontend, once it is approved
+
 > ⚠ Affected by [[D-07 Stripe for all four flows]] (2026-10-21): the provider is Stripe, paid through its hosted checkout on s51; "the provider is undecided" is no longer true. Which methods s51 offers is still open ([[S-69 Payments & Orders Story]] S2).
 
 **Feature:** [[F-27 Payments & Orders]] · **Status:** Draft · **Story:** [[S-69 Payments & Orders Story]] · **API Integration:** not yet (backend not built)
