@@ -18,11 +18,11 @@ A module is the sum of its features; a feature is the sum of its cards, and all 
 
 | Feature | Backend | Story | Frontend req. | Backend | Frontend | QA |
 |---|---|---|---|---|---|---|
+| [[F-42 Operator Panel]] | 🟡 In progress | [[S-117 Operator Panel Story\|Story]] | [[Operator Panel Frontend Requirements\|Req.]] | [[Operator Panel Backend Delivery\|Delivery]] · [[Operator Panel Backend Integration\|Integration]] | [[Operator Panel Frontend Delivery\|Delivery]] | [[Operator Panel QA Backend\|Backend]] · [[Operator Panel QA Frontend\|Frontend]] |
 
-No feature is in this module yet. The candidates, in the order the product needs them:
+[[F-42 Operator Panel]] is the **Admin Console**, moved here from [[M-08 Platform & Cross-cutting Module]] (decided by Omar Fostok 2026-11-30). Next, in the order the product needs it:
 
-1. **Admin Console**: [[F-42 Operator Panel]] moves here from [[M-08 Platform & Cross-cutting Module]] (decided by Omar Fostok 2026-11-30: the Operator Panel is the Dashboard's Admin Console). Staff need it first: an organizer can only be approved from it.
-2. **Organizer Workspace**: not written yet. An approved company creates its events and runs them; it builds on the approval the Admin Console gives.
+- **Organizer Workspace**: not written yet. An approved company creates its events and runs them; it builds on the approval the Admin Console gives.
 
 ## Product rules
 
@@ -35,3 +35,4 @@ No feature is in this module yet. The candidates, in the order the product needs
 ## Log
 
 - 2026-11-30 · created on Omar Fostok's word, after the `modules[]` entry (`09b60ee6`); M-10, since M-09 stays retired. [[F-42 Operator Panel]] moves in next, by `/admin`.
+- 2026-11-30 · [[F-42 Operator Panel]] moved in from [[M-08 Platform & Cross-cutting Module]], with [[S-117 Operator Panel Story]]; the name and the code kept · `/admin`

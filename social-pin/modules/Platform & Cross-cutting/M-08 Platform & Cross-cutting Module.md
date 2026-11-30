@@ -3,14 +3,14 @@ id: M-08
 type: module
 module: platform
 created: 2026-10-18
-updated: 2026-11-11
+updated: 2026-11-30
 tags: [module, module/platform]
 ---
 
 # Platform & Cross-cutting · Module
 
-Notifications, Gemma, devices, interests, code delivery, errors, jobs, tests,
-the operator panel. DevOps and CI/CD are not part of this project.
+Notifications, Gemma, devices, interests, code delivery, errors, jobs, tests.
+The operator panel is the Admin Console of [[M-10 Dashboard Module]]. DevOps and CI/CD are not part of this project.
 
 A module is the sum of its features; a feature is the sum of its tasks. Each feature below is a business note with one child note per layer (story, frontend requirements, backend delivery and integration, frontend delivery, QA backend and frontend). Statuses roll up in [[Docs Tree|the docs tree]].
 
@@ -29,7 +29,6 @@ A module is the sum of its features; a feature is the sum of its tasks. Each fea
 | [[F-37 Interests]] | 🟡 Partial | [[S-92 Interests Story\|Story]] | [[FR-37 Interests Frontend Requirements\|Req.]] | [[BD-37 Interests Backend Delivery\|Delivery]] · [[Interests Backend Integration\|Integration]] | [[FD-22 Interests Frontend Delivery\|Delivery]] | [[Interests QA Backend\|Backend]] · [[Interests QA Frontend\|Frontend]] |
 | [[F-38 Linked Accounts (OAuth)]] | 🟡 Partial | [[S-94 Linked Accounts (OAuth) Story\|Story]] | [[FR-38 Linked Accounts (OAuth) Frontend Requirements\|Req.]] | [[BD-38 Linked Accounts (OAuth) Backend Delivery\|Delivery]] · [[Linked Accounts (OAuth) Backend Integration\|Integration]] | [[Linked Accounts (OAuth) Frontend Delivery\|Delivery]] | [[Linked Accounts (OAuth) QA Backend\|Backend]] · [[Linked Accounts (OAuth) QA Frontend\|Frontend]] |
 | [[F-39 Notifications]] | ⬜ To do | [[S-96 Notifications Story\|Story]] | [[FR-39 Notifications Frontend Requirements\|Req.]] | [[BD-39 Notifications Backend Delivery\|Delivery]] · [[Notifications Backend Integration\|Integration]] | [[FD-23 Notifications Frontend Delivery\|Delivery]] | [[Notifications QA Backend\|Backend]] · [[Notifications QA Frontend\|Frontend]] |
-| [[F-42 Operator Panel]] | 🟡 In progress | [[S-117 Operator Panel Story\|Story]] | [[Operator Panel Frontend Requirements\|Req.]] | [[Operator Panel Backend Delivery\|Delivery]] · [[Operator Panel Backend Integration\|Integration]] | [[Operator Panel Frontend Delivery\|Delivery]] | [[Operator Panel QA Backend\|Backend]] · [[Operator Panel QA Frontend\|Frontend]] |
 
 ## Cross-cutting rules
 
@@ -42,3 +41,4 @@ A module is the sum of its features; a feature is the sum of its tasks. Each fea
 - 2026-10-26 · [[F-42 Operator Panel]] added, with Operator Panel · S3 to Operator Panel · S7 under it
 - 2026-10-26 · F-43 Build & Deploy added for the pipeline that already shipped (GitLab pipeline and Docker setup)
 - 2026-11-11 · F-43 Build & Deploy removed: DevOps and CI/CD are not part of this project (decided by khaled); the GitLab pipeline stays in the backend repo, undocumented here
+- 2026-11-30 · [[F-42 Operator Panel]] moved to [[M-10 Dashboard Module]] (decided by Omar Fostok 2026-11-30: the Operator Panel is the Dashboard's Admin Console) · `/admin`
