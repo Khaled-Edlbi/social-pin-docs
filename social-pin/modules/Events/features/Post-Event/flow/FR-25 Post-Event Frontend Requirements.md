@@ -17,7 +17,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/
 
 # 📨 Post-Event · Frontend Requirements
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers ❌ ([[BD-25 Post-Event Backend Delivery]]) · **Delivery:** [[Post-Event Frontend Delivery]]
+**Feature:** [[F-25 Post-Event]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers ❌ ([[BD-25 Post-Event Backend Delivery]]) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
 
 What the client needs from the backend to build every part of [[S-62 Post-Event Story]], S1 to S5, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and Omar Fostok's decisions of that day.
 
