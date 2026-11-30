@@ -13,6 +13,8 @@ tags: [backend-delivery, backend-delivery/todo, module/events, layer/backend]
 
 # ⬜ Events Before · Backend Delivery
 
+> ⚠ Affected by [[FR-22 Events Before Frontend Requirements]] (2026-11-30): rewritten as a draft (the story S-49 is still a draft): GET /events, /events/:id, /levels, /questions; a free RSVP as a registration and Event Ring with no order; a paid order with the price frozen and a simulated flag, Pay or Fail through POST /orders/:id/simulated-payment until Stripe (D-44), not on sale in production; team bookings with an invitation per teammate who answers the questions; eventRingId on every registration's answer (FR-21); proposed E_EVENT_01 to 05. For /backend, once it is ready
+
 **Feature:** [[F-22 Events Before]] · **Status:** To do · **Integration guide:** [[Events Before Backend Integration]] · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **QA:** [[Events Before QA Backend]]
 
 What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the *Tasks* table below).

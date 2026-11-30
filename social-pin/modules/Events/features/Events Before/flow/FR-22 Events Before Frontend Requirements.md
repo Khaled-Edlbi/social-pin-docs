@@ -6,88 +6,131 @@ feature: events-before
 status: draft
 scope: feature
 screens: [s48, s49, s50, s51, s52]
+owner: "Omar Fostok"
+depends: ["S-49 Events Before Story"]
+affects: ["BD-22 Events Before Backend Delivery"]
+related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "D-45 Each attendee owns their own Event Ring", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "FD-26 Events Before Frontend Delivery", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration"]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-11-30
 tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/frontend]
 ---
 
 # Events Before · Frontend Requirements
 
-> ⚠ Affected by [[S-49 Events Before Story]] (2026-11-30): still a draft, with Omar Fostok's decisions: S4 team booking in v1 (one payment, an invitation per teammate, who answers the questions themselves); S7 one checkout, no method choice, no codes; S6 a free RSVP makes no order. For /frontend, once it is approved
+**Feature:** [[F-22 Events Before]] · **Status:** Draft, rewritten 2026-11-30 for review · **Story:** [[S-49 Events Before Story]] (draft, 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
 
-> ⚠ Affected by [[S-49 Events Before Story]] (2026-11-30): rewritten as a draft for Omar Fostok's review, as one set of parts S1–S8 against the app as built: S4 booking for my team and S5 the organizer's questions are new; free events as RSVP and the simulated checkout on development and staging, not on sale in production (D-44); interests never pre-filled (S-89); the organizer's side is in the Dashboard (F-46, F-47). For /frontend, once it is approved
+What the client needs from the backend to build every part of [[S-49 Events Before Story]], S1 to S8, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day. Written while the story is still a draft, on Omar Fostok's word; the list stays `draft` until the story is approved.
 
-> ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
+**Four rules that shape every row below:**
 
-> ⚠ Affected by [[D-07 Stripe for all four flows]] (2026-10-21): the payment provider is Stripe; s51 is its hosted checkout. Which methods it offers is still open ([[S-69 Payments & Orders Story]] S2).
-
-**Feature:** [[F-22 Events Before]] · **Status:** Draft · **Story:** [[S-49 Events Before Story]] · **API Integration:** not yet (backend not built)
-
-What the client needs to build the events tab, landing page, ticket selection, payment and confirmation, and whether each need is met today. Nothing event-specific is available; the schema is complete.
+1. **Only what the organizer published** ([[F-46 Event Setup & Publishing]], [[F-47 Tickets & Registration]]): the app lists published events and shows the levels, capacity and questions the organizer set; it never edits them.
+2. **Money only where there is money** (S6, S7): a free RSVP makes a registration and the Event Ring, **no order**; a paid level makes an order and goes through **one checkout**: the simulated one ("Test payment: no money moves") on development and staging until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]), Stripe's after ([[D-07 Stripe for all four flows]]). No method choice, no card or invoice choice, no promo or partner code. In production, paid levels read **not on sale** until Stripe is connected.
+3. **The organizer gets only the registration** ([[D-43 An organizer sees only what the attendee gave at registration]]): my name, email, ticket and answers; **my interests are never pre-filled and never sent** ([[S-89 Gemma AI Story|S-89 S4]]).
+4. **The registration answers with my Event Ring** ([[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]], [[D-45 Each attendee owns their own Event Ring|D-45]]): `eventRingId` on its answer, `null` while the Ring is written.
 
 ## Per screen
 
-### [[Screen Index#s48|s48]] Events tab
+### [[Screen Index#s48|s48]] Events tab (S1)
 
-- Needs: paginated events with `name`, cover, `startsAt` / `endsAt`, location name and city, my participation flag, "contacts going" count and avatars; filters by date range, location and contacts-going; separate "my events" list.
-- Source today: not yet ([[S-49 Events Before Story|Events Before · S7]]).
+- `GET /events?view=discover|mine&q=&category=&city=&from=&to=&maxPrice=&limit=&skip=` ❌ → `{ data: EventCard[], meta: { total } }`, `limit` ≤ 50. Discover: published upcoming events, soonest first; mine: the events I'm registered for, past ones last with `isPast`.
+- `EventCard`: `id`, `name`, `coverUrl` (signed, D-16), `startsAt`, `endsAt`, `timezone`, `venueName`, `city`, `category`, `fromPrice` (`null` when free), `currency`, `topics`, `myLevel` (`null` unless registered), `contactsGoing: { count, faces[≤3] }` (my connections going, only people I may see, [[S-23 Connections Story|Connections · S8]]; `null` when none).
+- *My events · N* from `meta.total` of `view=mine`.
+- No match: "No events match. Try another search, or take a filter off."
 
-### [[Screen Index#s49|s49]] Event landing
+### [[Screen Index#s49|s49]] Event landing (S2)
 
-- Needs: event detail with description, cover, location (coordinates for the map, `timezone`), schedule, mini-events, lounges, exhibitor preview, my participation and package, capacity summary for the CTA.
-- Source today: not yet (Events Before · S7 for detail and schedule, [[S-49 Events Before Story|Events Before · S8]] for the capacity state).
+- `GET /events/:id` ❌ → the card's fields plus `description`, `schedule` (per day: time, room, title, speakers, `passLevels`), the tiles' counts (booths, sessions), `lounges`, `myRegistration { level, badgeNumber, eventRingId } | null`, `onSale` (`false` in a production build until Stripe), `allSoldOut`, `amExhibitor` (the "You exhibit" panel only when true).
+- The bottom action from those: **Get tickets** (from price) / **RSVP** (free) / **Registered · Enter event mode** (`myRegistration`) / **Sold out** (`allSoldOut`) / **not on sale yet** (`onSale: false`).
+- Dates and times in the event's `timezone`, never the phone's.
 
-### [[Screen Index#s50|s50]] Tickets & levels
+### [[Screen Index#s50|s50]] Choose access: levels and sessions (S3)
 
-- Needs: packages with price, currency, level, entitlements (mini-events / lounges), remaining capacity, availability per account type; the registration form's pre-fill from the base profile.
-- Source today: not yet (Events Before · S8). Pre-fill from the existing profile endpoint is available.
+- `GET /events/:id/levels` ❌ → each level: `id`, `name`, `includes`, `price`, `wasPrice`, `currency`, `taxIncluded`, `pill` (early bird with its end, popular), `capacityLeft`, `soldOut`, `buyable` (**`false` for the exhibitor level**: it's reached through *Exhibiting?* → *Set up*, s63, never bought here), and the compare matrix; paid sessions with `includedIn`.
+- "Continue · {total}" or "Register · Free"; the total shown is the app's, the one charged is the server's (the price frozen on the order).
 
-### [[Screen Index#s51|s51]] Payment
+### [[Screen Index#s50|s50]] Booking for my team (S4)
 
-- Needs: order creation from a package, accepted methods, provider hand-off, order and payment status.
-- Source today: not yet ([[S-49 Events Before Story|Events Before · S9]], [[S-69 Payments & Orders Story|Payments & Orders · S7]]). See [[FR-27 Payments & Orders Frontend Requirements]].
+- *My team*: I pick people from one of my Rings (`GET /rings`, `GET /rings/:ringId/members` ✅), see the summary, and **pay once** for all (S7).
+- `POST /events/:id/team-bookings { levelId, sessionIds, memberUserIds }` ❌ → the order (`simulated` flag) and one **invitation per teammate**.
+- Each teammate accepts their invitation, **answers the organizer's questions themselves** (S5), and only then is registered with their own Event Ring: `GET /events/invitations/mine` ❌, `POST /events/invitations/:id/accept { answers }` ❌ → `{ registrationId, eventRingId }`.
+- I never answer for a teammate; the booker sees each invitation's state (`PENDING`, `ACCEPTED`, `DECLINED`).
 
-### [[Screen Index#s52|s52]] Event Ring granted
+### [[Screen Index#s50|s50]] The organizer's questions (S5)
 
-- Needs: the Ring id from the registration response. See [[FR-21 Event Ring Auto-creation Frontend Requirements]].
+- `GET /events/:id/questions` ❌ → the questions the organizer set ([[F-47 Tickets & Registration|F-47]]): `id`, `text`, `kind` (text, choice, multi-choice), `options`, `required`, and `prefillFrom` (`company`, `role`, `headline` or none).
+- Work answers pre-filled from my Pin (`GET /profiles` ✅), marked "From your Pin" or "Not on your Pin yet"; editable for this registration only. **A question about interests is never pre-filled**, and the app never sends my interests.
+- The answers go with the registration (S6, S7); nothing is sent before.
+
+### Free RSVP (S6)
+
+- `POST /events/:id/registrations { levelId, answers }` ❌ → `{ registrationId, eventRingId }`: a registration and the Event Ring, **no order**. Then s52.
+- One idempotency key per attempt (`Idempotency-Key`), reused on retry: a second tap never registers twice.
+
+### [[Screen Index#s51|s51]] Pay (S7)
+
+- `POST /events/:id/orders { levelId, sessionIds, answers }` ❌ → `{ orderId, total, currency, simulated }`, with the price frozen; same idempotency key rule.
+- **Until Stripe** (development and staging): "Test payment: no money moves", **Pay** → `POST /orders/:id/simulated-payment { outcome: SUCCEEDED }`, **Fail** → `{ outcome: FAILED }` ❌; "Paying…" while it runs; on success `{ registrationId, eventRingId }` → s52; on failure the failure state with a retry **on the same order**. In production the app never reaches s51 for a paid level (`onSale: false`). Orders and payments in detail: [[FR-27 Payments & Orders Frontend Requirements|FR-27]].
+- **After Stripe**: only the checkout step becomes Stripe's; the order and the answer stay the same.
+- Every simulated order carries `simulated: true`, and the app marks it simulated wherever it shows it.
+- Leaving while paying keeps the order; coming back resumes it (`GET /orders/:id` ❌).
+
+### [[Screen Index#s52|s52]] Registered (S8)
+
+- From `eventRingId`: [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]] (the setting-up state, the Ring, its dates, "Your Event Ring ends after the event.", the two buttons, no referral link).
+- My level and badge number from the registration (`GET /events/:id`, `myRegistration`).
 
 ## Endpoints required
 
-| Need | Endpoint | Available | Task / decision |
+| Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Events list with filters and "contacts going" | — | ❌ | [[S-49 Events Before Story|Events Before · S7]] (contacts going also needs [[S-23 Connections Story|Connections · S19–S24]]) |
-| Event detail, schedule, mini-events | — | ❌ | [[S-49 Events Before Story|Events Before · S7]] |
-| Packages, levels, entitlements, capacity / sold out | — | ❌ | [[S-49 Events Before Story|Events Before · S8]] |
-| Register (participant + order + payment intent) | — | ❌ | [[S-49 Events Before Story|Events Before · S9]] |
-| Payment methods, status, webhook completion | — | ❌ | [[S-69 Payments & Orders Story|Payments & Orders · S7]] |
-| Event Ring created on success | — | ❌ | [[S-47 Event Ring Auto-creation Story|Event Ring Auto-creation · S6]] |
-| Registered Ring in the hub after success | `GET /rings` | ✅ | — |
+| Published events, Discover and mine, filters, contacts going | `GET /events` | ❌ | S1 · [[S-23 Connections Story\|S-23 S8]] |
+| Event detail, schedule, my registration, on sale, sold out, am I an exhibitor | `GET /events/:id` | ❌ | S2 |
+| Levels, sessions, capacity, sold out, the exhibitor level not buyable | `GET /events/:id/levels` | ❌ | S3 · F-47 |
+| The organizer's questions | `GET /events/:id/questions` | ❌ | S5 · F-47 |
+| Free RSVP: a registration and the Event Ring, no order | `POST /events/:id/registrations` | ❌ | S6 · D-45 |
+| A paid order, price frozen, simulated flag | `POST /events/:id/orders`, `GET /orders/:id` | ❌ | S7 · D-44 · [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
+| The simulated payment, Pay or Fail (development and staging) | `POST /orders/:id/simulated-payment` | ❌ | S7 · D-44 |
+| A team booking, one payment, an invitation per teammate | `POST /events/:id/team-bookings` | ❌ | S4 |
+| My event invitations, accept with my own answers | `GET /events/invitations/mine`, `POST /events/invitations/:id/accept` | ❌ | S4, S5 |
+| `eventRingId` on every registration's answer | the three calls above | ❌ | S6–S8 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
+| My Rings and their members, for the team picker | `GET /rings`, `GET /rings/:ringId/members` | ✅ | S4 |
+| My Pin, for the work answers and s51 | `GET /profiles` | ✅ | S5, S7 |
 
 ## Behaviour expectations
 
-- Refetch / realtime: refetch the event detail when s49 regains focus (capacity changes); refetch packages on entering s50; after s51 reports succeeded, invalidate `events:mine`, `event:{id}` and `rings:list` before opening s52. Poll the order status on s51 while pending (interval set by Payments & Orders · S7).
-- Caching keys: `events:list:{filters}`, `events:mine`, `event:{id}`, `event:{id}:packages`, `order:{id}`.
-- Pagination / ordering: events list is paginated (`limit`, `skip`; `TABLE_MAX_LIMIT = 50`), default `limit` 20, ordered by `startsAt` ascending for Discover and descending for past "my events"; `meta.total` is the unpaginated count. Filters that are absent are not sent (the builder treats `undefined` as "no filter", `false` as a real value).
-- Idempotency: one client-generated key per registration attempt, reused on retry; a second tap on "Pay" while pending is ignored by the client.
-- Timezones: render `startsAt` / `endsAt` in `Event.timezone`, and show the user's zone only as a secondary line when it differs.
+- **Refetch:** s49 when it regains focus (capacity, my registration); s50's levels on entering; after a registration or a succeeded payment, drop `events:mine`, `event:{id}` and `rings:list` before s52.
+- **Caching keys:** `events:list:{filters}`, `events:mine`, `event:{id}`, `event:{id}:levels`, `event:{id}:questions`, `order:{id}`.
+- **Idempotency:** one key per registration or order attempt, reused on retry; a second tap on *Pay* while paying is ignored.
+- **Timezones:** the event's `timezone`; the phone's only as a second line when it differs.
+- **Never sent:** my interests; a promo code; a payment method.
 
 ## Error states the UI must handle
 
-`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]); branch on status and endpoint until it is.
+`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]); branch on status and endpoint until it is. The codes are **proposed**.
 
-| Status | ErrorCode | Show |
-|---|---|---|
-| 404 event | to be defined by [[S-49 Events Before Story|Events Before · S7]] | "This event is no longer available", back to s48 |
-| 409 sold out / capacity reached at order time | to be defined by [[S-49 Events Before Story|Events Before · S8]] | "Sold out while you were deciding", refetch packages, stay on s50 |
-| 409 already registered | to be defined by [[S-49 Events Before Story|Events Before · S9]] | "You are already registered", CTA becomes "Enter event mode" |
-| 402 / payment failed | to be defined by [[S-69 Payments & Orders Story|Payments & Orders · S7]] | Failed state on s51 with retry on the same order |
-| 401 | `E_AUTH_04` | Sign in again; keep the selected package locally so the user resumes on s50 |
+| Status | ErrorCode | Where | Show |
+|---|---|---|---|
+| 404 | `E_EVENT_01` no such event, or not published | s49 | "This event is no longer available", back to s48 |
+| 409 | `E_EVENT_02` sold out at order time | registration, order | "Sold out while you were deciding", refetch levels, stay on s50 |
+| 409 | `E_EVENT_03` already registered | registration, order | "You're already registered", the action becomes *Enter event mode* |
+| 403 | `E_EVENT_04` not on sale (production, until Stripe) | order | "Not on sale yet", back to s49 |
+| 400 | `E_EVENT_05` the exhibitor level is not bought here | order | never shown: the app doesn't offer it |
+| — | simulated payment failed | s51 | the failure state, retry on the same order |
+| 401 | `E_AUTH_04` | all | sign in again; the chosen level is kept so I come back to s50 |
 
 ## Blocked by
 
-- No decision note. Upstream tasks:
-- [[S-49 Events Before Story|Events Before · S7]] — s48, s49; unblocks everything else here.
-- [[S-49 Events Before Story|Events Before · S8]] — s50; waits on Events Before · S7.
-- [[S-49 Events Before Story|Events Before · S9]] — s51, s52; waits on Events Before · S8 and Payments & Orders · S7.
-- [[S-69 Payments & Orders Story|Payments & Orders · S7]] — payment provider undecided; s51.
-- [[S-23 Connections Story|Connections · S19–S24]] — the "contacts going" filter on s48.
+- [[S-49 Events Before Story|S-49]]: still a draft; this list stays `draft` until it is approved.
+- [[BD-22 Events Before Backend Delivery|BD-22]]: every events route above.
+- [[FR-27 Payments & Orders Frontend Requirements|FR-27]]: the order and its simulated payment, shared with Payments & Orders.
+- [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]: `eventRingId` and the Event Ring itself.
+- [[F-47 Tickets & Registration|F-47]]: the levels, capacity and questions the organizer sets.
+- [[S-87 Error Contract Story|Error Contract · S4–S8]]: the codes above are by status until then.
+
+## Sign-off
+
+- Approved by: — · on: —
+
+## Log
+
+- 2026-11-30 · `tickets/frontend/M-05-events/F-22-events-before/FR-22-rewrite-draft` · rewritten from the [[S-49 Events Before Story]] draft of 2026-11-30, on Omar Fostok's word while the story is still a draft: published events only; levels and sold out, the exhibitor level never bought here; team booking (one payment, an invitation per teammate who answers the questions themselves); the organizer's questions (work answers from the Pin, interests never pre-filled or sent); a free RSVP as a registration and Event Ring with no order; paid levels through the simulated checkout until Stripe (D-44, D-07), no method choice and no codes, not on sale in production; `eventRingId` on the registration's answer (FR-21). The undecided-provider lines and the old task links dropped; its four flags cleared (S-49 twice, S-23, D-07). `draft` for review; flagged [[BD-22 Events Before Backend Delivery]]
