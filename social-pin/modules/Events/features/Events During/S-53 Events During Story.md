@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events During · User Story
 
+> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-11-30): what an exhibitor learns about who opened their stand is settled: a count, never a name; only connecting or meeting makes a lead (S3's open point). For /pm
+
 **Feature:** [[F-23 Events During]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions · **Frontend Requirements:** [[FR-23 Events During Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 The visitor is at the venue with their Event Ring active. They need their pass at the door, the schedule, the floor map, the exhibitors and their products, people worth meeting, and a way into the lounges and sessions their ticket allows. Every list in event mode is a question to the access engine: what may this attendee see of this event, right now?

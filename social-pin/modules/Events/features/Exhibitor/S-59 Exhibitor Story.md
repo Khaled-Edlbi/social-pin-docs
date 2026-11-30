@@ -16,6 +16,10 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Exhibitor · User Story
 
+> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-11-30): booth analytics are counts (scans, Ring opens, deck and video views), never names; a lead is only someone who connected or met; the leads CSV holds the name, Pin name, only the fields their card shows the exhibitor, connected or met and when, no email unless shown. For /pm
+
+> ⚠ Affected by [[D-52 Each stand team member gets their own Event Ring and pass]] (2026-11-30): adding someone to the stand team registers them for the event as an exhibitor, with their own Event Ring and pass ("Exhibitor · {company}"), no ticket bought. For /pm
+
 > ⚠ Affected by [[S-29 Companies Story]] (2026-11-15): P12 added: whoever accepts the owner's team invitation (S2) is part of the company and listed on their s72 even while in none of its Rings; S2's acceptance should say the colleague becomes a company member before any Ring
 
 > ⚠ Affected by [[S-29 Companies Story]] (2026-11-05): S-29 was rewritten as S1–S14 with its product rules decided inside the story (P1–P8, no decision cards). The old Companies · S6 (merged T-029) is gone: the list is S2, company detail S5, leave S9, and the business ↔ Ring link is decided as P2 (every company Ring carries its business; setup creates both). The domain shows as acme.co without Verified in the MVP (P6). Repoint the links that name Companies · S6.

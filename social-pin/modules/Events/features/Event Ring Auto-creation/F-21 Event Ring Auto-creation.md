@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Event Ring Auto-creation
 
+> ⚠ Affected by [[D-52 Each stand team member gets their own Event Ring and pass]] (2026-11-30): an exhibitor registration (a stand team member, no ticket bought) also makes that member's own Event Ring and pass, level "Exhibitor · {company}". For /pm: the Decisions list
+
 **Backend:** Partial (needs more) · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-47 Event Ring Auto-creation Story|Story]] · [[FR-21 Event Ring Auto-creation Frontend Requirements|Frontend Requirements]] · [[BD-21 Event Ring Auto-creation Backend Delivery|Backend Delivery]] · [[Event Ring Auto-creation Backend Integration|Backend Integration]] · [[FD-25 Event Ring Auto-creation Frontend Delivery|Frontend Delivery]] · [[Event Ring Auto-creation QA Backend|QA Backend]] · [[Event Ring Auto-creation QA Frontend|QA Frontend]]

@@ -9,6 +9,8 @@ tags: [project, core]
 
 # Ring Access Model
 
+> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-11-30): opening an exhibitor's Ring, scanning their badge or viewing their deck or video records a count, never who; the exhibitor's leads are only those who connected or met, and the leads export carries only what each lead's card shows the exhibitor. For /backend
+
 > ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): an Event Ring is the attendee's own; an event's organizer is linked by the registration (EventParticipant), never a member, and reads nothing of it. For /backend
 
 > ⚠ Affected by [[D-43 An organizer sees only what the attendee gave at registration]] (2026-11-30): an event's organizer sees only what an attendee gave at registration, payment and check-in status, and counts that point to no one; registering makes the organizer no viewer of the attendee's Rings, and who connected with whom at an event is never shown. For /backend

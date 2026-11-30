@@ -175,6 +175,8 @@
     "D-43 An organizer sees only what the attendee gave at registration": "decision:D-43",
     "D-44 Paid tickets use a simulated checkout until Stripe is connected": "decision:D-44",
     "D-45 Each attendee owns their own Event Ring": "decision:D-45",
+    "D-51 A lead is someone who connected or met": "decision:D-51",
+    "D-52 Each stand team member gets their own Event Ring and pass": "decision:D-52",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -356,6 +358,8 @@
     "ND-48 Member count for a content admin": "needs-decision:ND-48",
     "ND-49 Admin rights when a membership window runs out": "needs-decision:ND-49",
     "ND-50 The unused FULL admin level": "needs-decision:ND-50",
+    "ND-51 What an exhibitor sees of the people at their booth": "needs-decision:ND-51",
+    "ND-52 What an exhibitor's stand team gets": "needs-decision:ND-52",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -573,6 +577,8 @@
     "D-43": "decision:D-43",
     "D-44": "decision:D-44",
     "D-45": "decision:D-45",
+    "D-51": "decision:D-51",
+    "D-52": "decision:D-52",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -741,6 +747,8 @@
     "ND-48": "needs-decision:ND-48",
     "ND-49": "needs-decision:ND-49",
     "ND-50": "needs-decision:ND-50",
+    "ND-51": "needs-decision:ND-51",
+    "ND-52": "needs-decision:ND-52",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -8044,7 +8052,8 @@
       "containers": [
         "feature:event-ring-auto",
         "feature:events-before",
-        "needs-decision:ND-45"
+        "needs-decision:ND-45",
+        "needs-decision:ND-52"
       ],
       "kind": "screen",
       "notes": [
@@ -8057,6 +8066,7 @@
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-before",
         "needs-decision:ND-45",
+        "needs-decision:ND-52",
         "story:event-ring-auto",
         "story:events-before"
       ],
@@ -8116,7 +8126,8 @@
       "containers": [
         "feature:badge-qr",
         "feature:event-ring-auto",
-        "feature:events-during"
+        "feature:events-during",
+        "needs-decision:ND-52"
       ],
       "kind": "screen",
       "notes": [
@@ -8131,6 +8142,7 @@
         "frontend-requirements:badge-qr",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-during",
+        "needs-decision:ND-52",
         "qa-backend:badge-qr",
         "story:badge-qr",
         "story:event-ring-auto",
@@ -8262,7 +8274,8 @@
     "s63": {
       "containers": [
         "feature:companies",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "needs-decision:ND-52"
       ],
       "kind": "screen",
       "notes": [
@@ -8270,6 +8283,7 @@
         "feature:exhibitor",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
+        "needs-decision:ND-52",
         "story:companies",
         "story:exhibitor"
       ],
@@ -8295,13 +8309,15 @@
     },
     "s65": {
       "containers": [
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "needs-decision:ND-51"
       ],
       "kind": "screen",
       "notes": [
         "backend-delivery:exhibitor",
         "feature:exhibitor",
         "frontend-requirements:exhibitor",
+        "needs-decision:ND-51",
         "story:exhibitor"
       ],
       "owner": null
@@ -8616,12 +8632,12 @@
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 17,
-      "decision": 42,
+      "decision": 44,
       "feature": 48,
       "frontend-delivery": 24,
       "frontend-requirements": 39,
       "module": 9,
-      "needs-decision": 48,
+      "needs-decision": 50,
       "project": 28,
       "qa-backend": 16,
       "qa-frontend": 6,
@@ -8630,21 +8646,21 @@
     },
     "byLayer": {
       "backend": 64,
-      "business": 216,
+      "business": 220,
       "frontend": 67,
       "qa": 22,
       "shared": 10
     },
     "concepts": 411,
-    "decisions": 48,
-    "edges": 11099,
+    "decisions": 50,
+    "edges": 11146,
     "features": 48,
     "layerNotes": 181,
     "modules": 9,
-    "notes": 411,
+    "notes": 415,
     "partial": 15,
     "placeholders": 153,
-    "records": 42
+    "records": 44
   },
   "deadlines": {
     "missed": {
@@ -9874,6 +9890,71 @@
       "from": "decision:D-45",
       "kind": "affects",
       "to": "story:post-event"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "story:events-during"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "affects",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "affects",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "affects",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "affects",
+      "to": "story:exhibitor"
     },
     {
       "from": "feature:attendees",
@@ -11979,6 +12060,26 @@
       "from": "needs-decision:ND-50",
       "kind": "decision",
       "to": "feature:delegated-admins"
+    },
+    {
+      "from": "needs-decision:ND-51",
+      "kind": "decision",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "needs-decision:ND-51",
+      "kind": "decision",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "decision",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "decision",
+      "to": "feature:exhibitor"
     },
     {
       "from": "backend-delivery:badge-qr",
@@ -31403,6 +31504,26 @@
       "to": "needs-decision:ND-45"
     },
     {
+      "from": "decision:D-51",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "related",
+      "to": "needs-decision:ND-51"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "related",
+      "to": "needs-decision:ND-52"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -48483,6 +48604,36 @@
       "from": "needs-decision:ND-50",
       "kind": "related",
       "to": "story:delegated-admins"
+    },
+    {
+      "from": "needs-decision:ND-51",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "needs-decision:ND-51",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "needs-decision:ND-51",
+      "kind": "related",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "related",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "related",
+      "to": "story:exhibitor"
     },
     {
       "from": "project:admin-agent",
@@ -85461,6 +85612,11 @@
     {
       "from": "feature:event-analytics",
       "kind": "tree",
+      "to": "needs-decision:ND-51"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
       "to": "qa-backend:event-analytics"
     },
     {
@@ -85497,6 +85653,11 @@
       "from": "feature:event-ring-auto",
       "kind": "tree",
       "to": "needs-decision:ND-45"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "tree",
+      "to": "needs-decision:ND-52"
     },
     {
       "from": "feature:event-ring-auto",
@@ -85647,6 +85808,16 @@
       "from": "feature:exhibitor",
       "kind": "tree",
       "to": "frontend-requirements:exhibitor"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "tree",
+      "to": "needs-decision:ND-51"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "tree",
+      "to": "needs-decision:ND-52"
     },
     {
       "from": "feature:exhibitor",
@@ -87279,6 +87450,16 @@
       "to": "decision:D-45"
     },
     {
+      "from": "needs-decision:ND-51",
+      "kind": "tree",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "tree",
+      "to": "decision:D-52"
+    },
+    {
       "from": "root",
       "kind": "tree",
       "to": "group:backend"
@@ -88549,6 +88730,31 @@
       "to": "story:post-event"
     },
     {
+      "from": "decision:D-51",
+      "kind": "wikilink",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "wikilink",
+      "to": "story:events-during"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "wikilink",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "wikilink",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-52",
+      "kind": "wikilink",
+      "to": "story:exhibitor"
+    },
+    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -88744,6 +88950,11 @@
       "to": "decision:D-43"
     },
     {
+      "from": "feature:event-analytics",
+      "kind": "wikilink",
+      "to": "decision:D-51"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -88752,6 +88963,11 @@
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-45"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "wikilink",
+      "to": "decision:D-52"
     },
     {
       "from": "feature:event-ring-auto",
@@ -88811,12 +89027,42 @@
     {
       "from": "feature:exhibitor",
       "kind": "wikilink",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "wikilink",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "wikilink",
       "to": "module:dashboard"
     },
     {
       "from": "feature:exhibitor",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-51"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-52"
     },
     {
       "from": "feature:gemma",
@@ -91292,6 +91538,11 @@
       "from": "needs-decision:ND-50",
       "kind": "wikilink",
       "to": "feature:delegated-admins"
+    },
+    {
+      "from": "needs-decision:ND-52",
+      "kind": "wikilink",
+      "to": "story:events-before"
     },
     {
       "from": "project:admin-agent",
@@ -94028,6 +94279,14 @@
       "name": "D-45 Each attendee owns their own Event Ring",
       "type": "decision"
     },
+    "social-pin/decisions/D-51 A lead is someone who connected or met.md": {
+      "name": "D-51 A lead is someone who connected or met",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-52 Each stand team member gets their own Event Ring and pass.md": {
+      "name": "D-52 Each stand team member gets their own Event Ring and pass",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -95210,6 +95469,14 @@
     },
     "social-pin/needs-decisions/ND-50 The unused FULL admin level.md": {
       "name": "ND-50 The unused FULL admin level",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-51 What an exhibitor sees of the people at their booth.md": {
+      "name": "ND-51 What an exhibitor sees of the people at their booth",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-52 What an exhibitor's stand team gets.md": {
+      "name": "ND-52 What an exhibitor's stand team gets",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -106797,8 +107064,10 @@
       "priority": null,
       "related": [
         "needs-decision:ND-45",
+        "needs-decision:ND-51",
         "needs-decision:ND-43",
         "decision:D-45",
+        "decision:D-51",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
         "frontend-delivery:events-before",
@@ -106939,10 +107208,12 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-52",
         "needs-decision:ND-45",
         "decision:D-43",
         "decision:D-44",
         "feature:exhibitor",
+        "decision:D-52",
         "story:payments",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
@@ -106962,6 +107233,131 @@
       ],
       "task": null,
       "title": "D-45 Each attendee owns their own Event Ring",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "decision:D-51": {
+      "affects": [
+        "feature:exhibitor",
+        "story:exhibitor",
+        "feature:event-analytics",
+        "feature:exhibitors-booths",
+        "decision:D-43",
+        "story:events-during",
+        "project:ring-access-model"
+      ],
+      "blockedBy": [],
+      "card": "D-51",
+      "children": [],
+      "code": "D-51",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decidedAt": "2026-11-30",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-51",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-analytics",
+        "exhibitor"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-51",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-51"
+      ],
+      "path": "social-pin/decisions/D-51 A lead is someone who connected or met.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-51",
+        "decision:D-43"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-51 A lead is someone who connected or met",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "decision:D-52": {
+      "affects": [
+        "feature:exhibitor",
+        "story:exhibitor",
+        "feature:event-ring-auto",
+        "story:event-ring-auto",
+        "feature:exhibitors-booths",
+        "decision:D-45"
+      ],
+      "blockedBy": [],
+      "card": "D-52",
+      "children": [],
+      "code": "D-52",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decidedAt": "2026-11-30",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-52",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-ring-auto",
+        "exhibitor"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-52",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-52"
+      ],
+      "path": "social-pin/decisions/D-52 Each stand team member gets their own Event Ring and pass.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-52",
+        "decision:D-45"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-52 Each stand team member gets their own Event Ring and pass",
       "unmet": [],
       "updated": "2026-11-30"
     },
@@ -108395,7 +108791,8 @@
         "qa-backend:event-analytics",
         "frontend-delivery:event-analytics",
         "qa-frontend:event-analytics",
-        "needs-decision:ND-43"
+        "needs-decision:ND-43",
+        "needs-decision:ND-51"
       ],
       "code": "event-analytics",
       "created": "2026-11-30",
@@ -108441,9 +108838,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 1,
+        "decided": 2,
         "missing": 7,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -108470,7 +108867,8 @@
         "qa-backend:event-ring-auto",
         "frontend-delivery:event-ring-auto",
         "qa-frontend:event-ring-auto",
-        "needs-decision:ND-45"
+        "needs-decision:ND-45",
+        "needs-decision:ND-52"
       ],
       "code": "event-ring-auto",
       "created": "2026-10-15",
@@ -108519,10 +108917,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 2,
-        "decided": 1,
+        "decided": 2,
         "missing": 3,
         "ready": 1,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -108806,7 +109204,9 @@
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
         "frontend-delivery:exhibitor",
-        "qa-frontend:exhibitor"
+        "qa-frontend:exhibitor",
+        "needs-decision:ND-51",
+        "needs-decision:ND-52"
       ],
       "code": "exhibitor",
       "created": "2026-10-15",
@@ -108857,8 +109257,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
+        "decided": 2,
         "draft": 1,
-        "missing": 4
+        "missing": 4,
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -120220,12 +120622,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 4,
+        "decided": 5,
         "draft": 1,
         "in-progress": 7,
         "missing": 62,
         "todo": 2,
-        "verified": 4
+        "verified": 5
       },
       "scope": null,
       "screens": [],
@@ -120347,12 +120749,12 @@
       "rollup": {
         "approved": 5,
         "blocked": 8,
-        "decided": 3,
+        "decided": 5,
         "draft": 2,
         "in-progress": 5,
         "missing": 17,
         "ready": 3,
-        "verified": 3
+        "verified": 5
       },
       "scope": null,
       "screens": [],
@@ -124036,6 +124438,138 @@
       "unmet": [],
       "updated": "2026-11-30"
     },
+    "needs-decision:ND-51": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:exhibitor",
+        "feature:event-analytics"
+      ],
+      "card": "ND-51",
+      "children": [
+        "decision:D-51"
+      ],
+      "code": "ND-51",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-analytics",
+        "exhibitor"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-51",
+      "id": "needs-decision:ND-51",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor",
+        "feature:event-analytics"
+      ],
+      "path": "social-pin/needs-decisions/ND-51 What an exhibitor sees of the people at their booth.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-43",
+        "story:exhibitor",
+        "project:ring-access-model",
+        "decision:D-51"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [
+        "s65"
+      ],
+      "status": "needs-decision",
+      "summary": "Who counts as an exhibitor's lead, and what an exhibitor learns about the people who came by. F-24 Exhibitor's booth analytics and leads export (s65), and the leads per exhibitor in F-51 Event…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-51 What an exhibitor sees of the people at their booth",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "needs-decision:ND-52": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:exhibitor",
+        "feature:event-ring-auto"
+      ],
+      "card": "ND-52",
+      "children": [
+        "decision:D-52"
+      ],
+      "code": "ND-52",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-ring-auto",
+        "exhibitor"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-52",
+      "id": "needs-decision:ND-52",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor",
+        "feature:event-ring-auto"
+      ],
+      "path": "social-pin/needs-decisions/ND-52 What an exhibitor's stand team gets.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-45",
+        "story:exhibitor",
+        "story:event-ring-auto",
+        "decision:D-52"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [
+        "s52",
+        "s56",
+        "s63"
+      ],
+      "status": "needs-decision",
+      "summary": "Whether the people working an exhibitor's stand are attendees with their own Event Ring and pass, or act only through the company's booth. F-24 Exhibitor can't say what its stand team gets, and…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-52 What an exhibitor's stand team gets",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "project:admin-agent": {
       "affects": [],
       "blockedBy": [],
@@ -125820,6 +126354,7 @@
         "feature:ring-invitations",
         "needs-decision:ND-43",
         "needs-decision:ND-45",
+        "needs-decision:ND-51",
         "decision:D-04",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -133417,7 +133952,7 @@
         "approved": 40,
         "blocked": 29,
         "current": 6,
-        "decided": 42,
+        "decided": 44,
         "delivered": 21,
         "done": 58,
         "draft": 18,
@@ -133429,7 +133964,7 @@
         "ready": 4,
         "reference": 32,
         "todo": 5,
-        "verified": 46
+        "verified": 48
       },
       "scope": null,
       "screens": [],
@@ -135060,6 +135595,7 @@
         "task:B-13",
         "task:B-16",
         "needs-decision:ND-45",
+        "needs-decision:ND-52",
         "story:payments",
         "backend-integration:connections",
         "frontend-requirements:connections",
@@ -135339,6 +135875,8 @@
       "related": [
         "task:B-13",
         "task:B-16",
+        "needs-decision:ND-51",
+        "needs-decision:ND-52",
         "frontend-delivery:events-before",
         "story:events-before",
         "story:events-during",
