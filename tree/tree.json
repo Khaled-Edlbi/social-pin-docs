@@ -8339,7 +8339,7 @@
     }
   },
   "counts": {
-    "blocked": 30,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8365,7 +8365,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10794,
+    "edges": 10793,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -11057,11 +11057,6 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "story:events-before",
-      "kind": "blocks",
-      "to": "frontend-requirements:events-before"
     },
     {
       "from": "story:events-during",
@@ -105777,7 +105772,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 3,
+        "approved": 1,
+        "blocked": 2,
         "decided": 2,
         "draft": 1,
         "missing": 3,
@@ -113948,13 +113944,7 @@
       "affects": [
         "backend-delivery:events-before"
       ],
-      "blockedBy": [
-        {
-          "id": "story:events-before",
-          "title": "S-49 Events Before Story",
-          "why": "S-49 Events Before Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-22",
       "children": [],
       "code": "events-before",
@@ -113963,7 +113953,7 @@
       "depends": [
         "story:events-before"
       ],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -117356,8 +117346,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 8,
+        "approved": 5,
+        "blocked": 7,
         "decided": 3,
         "draft": 4,
         "in-progress": 5,
@@ -130061,8 +130051,8 @@
         }
       ],
       "rollup": {
-        "approved": 38,
-        "blocked": 30,
+        "approved": 39,
+        "blocked": 29,
         "current": 5,
         "decided": 42,
         "delivered": 21,
@@ -131803,7 +131793,7 @@
         "decision:D-44",
         "decision:D-43"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -131849,11 +131839,11 @@
         "s51",
         "s52"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "A visitor browses upcoming events, opens one, chooses their access, answers the organizer's questions, registers for free or pays, and ends with an Event Ring in their hub. This story is the…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/events",
         "layer/business"
       ],
