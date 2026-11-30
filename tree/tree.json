@@ -8824,7 +8824,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 28,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8850,7 +8850,7 @@
     },
     "concepts": 423,
     "decisions": 50,
-    "edges": 11329,
+    "edges": 11328,
     "features": 48,
     "layerNotes": 183,
     "modules": 9,
@@ -11677,11 +11677,6 @@
       "from": "story:payments",
       "kind": "blocks",
       "to": "frontend-requirements:payments"
-    },
-    {
-      "from": "story:post-event",
-      "kind": "blocks",
-      "to": "frontend-requirements:post-event"
     },
     {
       "from": "story:tickets-registration",
@@ -112181,7 +112176,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 2,
+        "approved": 1,
+        "blocked": 1,
         "decided": 1,
         "draft": 1,
         "missing": 4,
@@ -120573,20 +120569,14 @@
     },
     "frontend-requirements:post-event": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:post-event",
-          "title": "S-62 Post-Event Story",
-          "why": "S-62 Post-Event Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-25",
       "children": [],
       "code": "post-event",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "post-event",
       "foundOn": null,
@@ -122552,8 +122542,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 6,
-        "blocked": 8,
+        "approved": 7,
+        "blocked": 7,
         "decided": 5,
         "draft": 2,
         "in-progress": 7,
@@ -135857,8 +135847,8 @@
         }
       ],
       "rollup": {
-        "approved": 41,
-        "blocked": 29,
+        "approved": 42,
+        "blocked": 28,
         "current": 6,
         "decided": 44,
         "delivered": 21,
@@ -138758,7 +138748,7 @@
         "decision:D-45",
         "decision:D-51"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "post-event",
       "foundOn": null,
@@ -138839,11 +138829,11 @@
         "s14",
         "s46"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "The event is over and the attendee's Event Ring has ended. They get one recap of what the event was worth, a way into the connection requests still waiting on them, and the one question a…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/events",
         "layer/business"
       ],
