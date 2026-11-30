@@ -1683,6 +1683,7 @@
       "kind": "error",
       "notes": [
         "backend-delivery:events-before",
+        "backend-delivery:events-during",
         "frontend-requirements:events-before",
         "frontend-requirements:events-during"
       ],
@@ -1705,6 +1706,7 @@
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:events-during",
         "frontend-requirements:events-before",
         "frontend-requirements:events-during"
       ],
@@ -3114,9 +3116,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:events-during",
         "frontend-requirements:events-during"
       ],
-      "owner": null
+      "owner": "feature:events-during"
     },
     "GET /events/:id/questions": {
       "containers": [
@@ -3746,9 +3749,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:events-during",
         "frontend-requirements:events-during"
       ],
-      "owner": null
+      "owner": "feature:events-during"
     },
     "GET /rings/:id": {
       "containers": [
@@ -3770,6 +3774,7 @@
       "notes": [
         "backend-delivery:counts",
         "backend-delivery:delegated-admins",
+        "backend-delivery:events-during",
         "backend-delivery:rings",
         "backend-integration:counts",
         "backend-integration:rings",
@@ -5878,9 +5883,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:events-during",
         "frontend-requirements:events-during"
       ],
-      "owner": null
+      "owner": "feature:events-during"
     },
     "POST /events/invitations/:id/accept": {
       "containers": [
@@ -6401,6 +6407,7 @@
         "decision:D-12",
         "feature:badge-qr",
         "feature:connections",
+        "feature:events-during",
         "feature:view-as",
         "needs-decision:ND-11",
         "project:spec-map"
@@ -6408,6 +6415,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:badge-qr",
+        "backend-delivery:events-during",
         "backend-delivery:view-as",
         "backend-integration:badge-qr",
         "decision:D-11",
@@ -8255,6 +8263,7 @@
       ],
       "kind": "screen",
       "notes": [
+        "backend-delivery:events-during",
         "backend-delivery:gemma",
         "feature:gemma",
         "frontend-delivery:events-during",
@@ -8688,7 +8697,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 28,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8714,7 +8723,7 @@
     },
     "concepts": 414,
     "decisions": 50,
-    "edges": 11220,
+    "edges": 11247,
     "features": 48,
     "layerNotes": 182,
     "modules": 9,
@@ -11383,11 +11392,6 @@
       "to": "backend-delivery:events-before"
     },
     {
-      "from": "frontend-requirements:events-during",
-      "kind": "blocks",
-      "to": "backend-delivery:events-during"
-    },
-    {
       "from": "frontend-requirements:exhibitor",
       "kind": "blocks",
       "to": "backend-delivery:exhibitor"
@@ -12241,6 +12245,16 @@
       "from": "backend-delivery:discover-hub",
       "kind": "depends",
       "to": "story:discover-hub"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "depends",
+      "to": "frontend-requirements:events-during"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "depends",
+      "to": "story:events-during"
     },
     {
       "from": "backend-delivery:pincast",
@@ -14477,6 +14491,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:badge-qr",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "POST /rings/:ringId/qr"
       ]
     },
     {
@@ -16853,6 +16875,14 @@
     {
       "from": "backend-delivery:counts",
       "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:counts",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "GET /rings"
@@ -18273,6 +18303,56 @@
       "via": [
         "GET /views/pin/:pinName"
       ]
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:events-before"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:gemma"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "project:ring-access-model"
     },
     {
       "from": "backend-delivery:files",
@@ -23098,6 +23178,14 @@
     {
       "from": "backend-integration:badge-qr",
       "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "backend-integration:badge-qr",
+      "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
         "E_RING_02",
@@ -25763,6 +25851,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:counts",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -33621,6 +33717,14 @@
     {
       "from": "frontend-delivery:badge-qr",
       "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "frontend-delivery:badge-qr",
+      "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
         "E_RING_02",
@@ -40954,6 +41058,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -50075,6 +50187,14 @@
     {
       "from": "qa-backend:badge-qr",
       "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "qa-backend:badge-qr",
+      "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
         "E_RING_02",
@@ -52412,6 +52532,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:counts",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -59425,6 +59553,14 @@
     {
       "from": "qa-backend:rings",
       "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
       "to": "backend-delivery:post-event",
       "via": [
         "POST /rings/:id/disposition"
@@ -62346,6 +62482,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-frontend:counts",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -71750,6 +71894,14 @@
     {
       "from": "decision:D-11",
       "kind": "shares",
+      "to": "feature:events-during",
+      "via": [
+        "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "decision:D-11",
+      "kind": "shares",
       "to": "feature:view-as",
       "via": [
         "POST /rings/:ringId/qr"
@@ -71786,6 +71938,14 @@
       "to": "feature:connections",
       "via": [
         "GET /views/qr/:token",
+        "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "decision:D-12",
+      "kind": "shares",
+      "to": "feature:events-during",
+      "via": [
         "POST /rings/:ringId/qr"
       ]
     },
@@ -74511,7 +74671,8 @@
       "kind": "shares",
       "to": "feature:events-during",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings/:ringId/qr"
       ]
     },
     {
@@ -76030,7 +76191,8 @@
       "kind": "shares",
       "to": "feature:events-during",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings/:ringId/qr"
       ]
     },
     {
@@ -79251,7 +79413,16 @@
       "kind": "shares",
       "to": "feature:view-as",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
+      "to": "needs-decision:ND-11",
+      "via": [
+        "POST /rings/:ringId/qr"
       ]
     },
     {
@@ -79292,6 +79463,14 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
+      "to": "project:spec-map",
+      "via": [
+        "POST /rings/:ringId/qr"
       ]
     },
     {
@@ -88540,17 +88719,27 @@
     {
       "from": "backend-delivery:events-during",
       "kind": "wikilink",
-      "to": "feature:badge-qr"
+      "to": "backend-delivery:error-contract"
     },
     {
       "from": "backend-delivery:events-during",
       "kind": "wikilink",
-      "to": "feature:subscription"
+      "to": "backend-delivery:rings"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "wikilink",
+      "to": "frontend-requirements:events-before"
     },
     {
       "from": "backend-delivery:events-during",
       "kind": "wikilink",
       "to": "frontend-requirements:events-during"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "wikilink",
+      "to": "story:events-during"
     },
     {
       "from": "backend-delivery:exhibitor",
@@ -96933,6 +97122,7 @@
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
         "story:badge-qr",
+        "backend-delivery:events-during",
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "project:spec-map",
@@ -97661,6 +97851,7 @@
         "project:frontend-api-guide",
         "project:frontend-contract",
         "needs-decision:ND-47",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:meetings",
         "needs-decision:ND-14",
@@ -98303,7 +98494,8 @@
       "pending": [],
       "priority": null,
       "related": [
-        "frontend-delivery:event-ring-auto"
+        "frontend-delivery:event-ring-auto",
+        "backend-delivery:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -98408,7 +98600,8 @@
       "pending": [],
       "priority": null,
       "related": [
-        "frontend-delivery:events-before"
+        "frontend-delivery:events-before",
+        "backend-delivery:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -98435,20 +98628,17 @@
     },
     "backend-delivery:events-during": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:events-during",
-          "title": "FR-23 Events During Frontend Requirements",
-          "why": "FR-23 Events During Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-23",
       "children": [],
       "code": "events-during",
       "created": "2026-10-18",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "blocked",
+      "depends": [
+        "frontend-requirements:events-during",
+        "story:events-during"
+      ],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -98469,7 +98659,27 @@
       "pending": [],
       "priority": null,
       "related": [
-        "frontend-delivery:events-during"
+        "backend-delivery:badge-qr",
+        "backend-integration:badge-qr",
+        "frontend-delivery:badge-qr",
+        "qa-backend:badge-qr",
+        "backend-delivery:event-ring-auto",
+        "backend-delivery:events-before",
+        "backend-delivery:payments",
+        "backend-delivery:gemma",
+        "decision:D-44",
+        "decision:D-45",
+        "decision:D-51",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
+        "project:ring-access-model",
+        "frontend-delivery:events-during",
+        "backend-delivery:counts",
+        "backend-integration:counts",
+        "qa-backend:counts",
+        "qa-frontend:counts",
+        "qa-backend:rings",
+        "frontend-requirements:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -98480,20 +98690,21 @@
         "s55",
         "s56",
         "s57",
-        "s58"
+        "s58",
+        "s60"
       ],
-      "status": "todo",
-      "summary": "What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the Tasks table below).",
+      "status": "in-progress",
+      "summary": "What the backend has for this feature today, as it is on main @ 5260b55, and what FR-23 Events During Frontend Requirements asks of it. Nothing of this feature has shipped: there is no events…",
       "tags": [
         "backend-delivery",
-        "backend-delivery/todo",
+        "backend-delivery/in-progress",
         "module/events",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-23 Events During Backend Delivery",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "backend-delivery:exhibitor": {
       "affects": [],
@@ -98730,7 +98941,9 @@
       "path": "social-pin/modules/Platform & Cross-cutting/features/Gemma AI/flow/BD-36 Gemma AI Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "backend-delivery:events-during"
+      ],
       "release": null,
       "resolution": null,
       "scope": "feature",
@@ -99239,7 +99452,9 @@
       "path": "social-pin/modules/Commerce/features/Payments & Orders/flow/BD-27 Payments & Orders Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "backend-delivery:events-during"
+      ],
       "release": null,
       "resolution": null,
       "scope": "feature",
@@ -101193,6 +101408,7 @@
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
         "story:badge-qr",
+        "backend-delivery:events-during",
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "project:spec-map",
@@ -101918,6 +102134,7 @@
         "project:frontend-contract",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:meetings",
         "feature:rings",
@@ -102529,7 +102746,7 @@
         {
           "id": "backend-delivery:events-during",
           "title": "BD-23 Events During Backend Delivery",
-          "why": "BD-23 Events During Backend Delivery is blocked"
+          "why": "BD-23 Events During Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -107840,6 +108057,7 @@
         "frontend-requirements:event-ring-auto",
         "frontend-delivery:events-before",
         "frontend-requirements:events-before",
+        "backend-delivery:events-during",
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
@@ -107916,6 +108134,7 @@
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-before",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
         "story:exhibitor"
@@ -107981,7 +108200,8 @@
       "priority": null,
       "related": [
         "needs-decision:ND-51",
-        "decision:D-43"
+        "decision:D-43",
+        "backend-delivery:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -109698,6 +109918,7 @@
         "story:event-ring-auto",
         "frontend-requirements:events-before",
         "story:events-before",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during"
       ],
@@ -109870,10 +110091,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
-        "missing": 3,
-        "ready": 1
+        "approved": 2,
+        "blocked": 1,
+        "in-progress": 1,
+        "missing": 3
       },
       "scope": null,
       "screens": [
@@ -110035,6 +110256,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
         "story:exhibitor"
@@ -112606,6 +112828,7 @@
         "decision:D-05",
         "needs-decision:ND-11",
         "qa-backend:badge-qr",
+        "backend-delivery:events-during",
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "project:spec-map",
@@ -117368,6 +117591,7 @@
         "project:spec-map",
         "project:status-report-2026-10-15",
         "project:frontend-api-guide",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:meetings",
         "story:ring-access",
@@ -118139,7 +118363,7 @@
       "depends": [
         "story:events-during"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -118198,11 +118422,11 @@
         "s58",
         "s60"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-53 Events During Story, S1 to S7, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day and…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/events",
         "layer/frontend"
       ],
@@ -121463,13 +121687,13 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 5,
-        "blocked": 8,
+        "approved": 6,
+        "blocked": 7,
         "decided": 5,
         "draft": 2,
-        "in-progress": 5,
+        "in-progress": 6,
         "missing": 17,
-        "ready": 3,
+        "ready": 2,
         "verified": 5
       },
       "scope": null,
@@ -127087,6 +127311,7 @@
         "story:pincast",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
         "story:exhibitor",
@@ -127902,6 +128127,7 @@
         "story:error-contract",
         "needs-decision:ND-11",
         "story:badge-qr",
+        "backend-delivery:events-during",
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "project:spec-map",
@@ -128604,6 +128830,7 @@
         "project:frontend-contract",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:meetings",
         "feature:rings",
@@ -129241,7 +129468,7 @@
         {
           "id": "backend-delivery:events-during",
           "title": "BD-23 Events During Backend Delivery",
-          "why": "BD-23 Events During Backend Delivery is blocked"
+          "why": "BD-23 Events During Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -131444,6 +131671,7 @@
         "story:companies",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:meetings",
         "needs-decision:ND-46",
@@ -132685,6 +132913,7 @@
         "project:frontend-contract",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
+        "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:meetings",
         "feature:rings",
@@ -134749,19 +134978,19 @@
         }
       ],
       "rollup": {
-        "approved": 40,
-        "blocked": 29,
+        "approved": 41,
+        "blocked": 28,
         "current": 6,
         "decided": 44,
         "delivered": 21,
         "done": 58,
         "draft": 18,
-        "in-progress": 52,
+        "in-progress": 53,
         "missing": 152,
         "needs-decision": 6,
         "partial": 15,
         "passing": 19,
-        "ready": 4,
+        "ready": 3,
         "reference": 32,
         "todo": 5,
         "verified": 48
