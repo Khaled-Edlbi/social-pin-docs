@@ -8482,7 +8482,7 @@
     }
   },
   "counts": {
-    "blocked": 30,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8508,7 +8508,7 @@
     },
     "concepts": 409,
     "decisions": 43,
-    "edges": 10819,
+    "edges": 10818,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -11205,11 +11205,6 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "story:events-during",
-      "kind": "blocks",
-      "to": "frontend-requirements:events-during"
     },
     {
       "from": "story:exhibitors-booths",
@@ -106149,7 +106144,7 @@
       "deadline": null,
       "depends": [],
       "dir": "social-pin/modules/Events/features/Events During",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -106195,7 +106190,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 2,
+        "approved": 1,
+        "blocked": 1,
         "draft": 1,
         "missing": 4
       },
@@ -114389,13 +114385,7 @@
       "affects": [
         "backend-delivery:events-during"
       ],
-      "blockedBy": [
-        {
-          "id": "story:events-during",
-          "title": "S-53 Events During Story",
-          "why": "S-53 Events During Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-23",
       "children": [],
       "code": "events-during",
@@ -114404,7 +114394,7 @@
       "depends": [
         "story:events-during"
       ],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -117698,14 +117688,13 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 8,
+        "approved": 5,
+        "blocked": 7,
         "decided": 3,
         "draft": 3,
-        "in-progress": 4,
+        "in-progress": 5,
         "missing": 18,
         "ready": 2,
-        "todo": 1,
         "verified": 3
       },
       "scope": null,
@@ -130403,21 +130392,21 @@
         }
       ],
       "rollup": {
-        "approved": 38,
-        "blocked": 30,
+        "approved": 39,
+        "blocked": 29,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
         "draft": 19,
-        "in-progress": 52,
+        "in-progress": 53,
         "missing": 155,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
         "ready": 4,
         "reference": 32,
-        "todo": 5,
+        "todo": 4,
         "verified": 46
       },
       "scope": null,
@@ -132217,7 +132206,7 @@
       "depends": [
         "story:event-ring-auto"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -132272,11 +132261,11 @@
         "s60",
         "s61"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "The visitor is at the venue with their Event Ring active. They need their pass at the door, the schedule, the floor map, the exhibitors and their products, people worth meeting, and a way into the…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/events",
         "layer/business"
       ],

@@ -3,20 +3,22 @@ id: S-53
 type: story
 module: events
 feature: events-during
-status: draft
+status: approved
 scope: feature
 screens: [s53, s54, s55, s56, s57, s58, s59, s60, s61]
+approvedBy: "Omar Fostok"
+approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["S-47 Event Ring Auto-creation Story"]
 related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "D-45 Each attendee owns their own Event Ring", "S-45 PinCast & Nearby Story", "S-49 Events Before Story", "S-59 Exhibitor Story", "S-62 Post-Event Story", "S-64 Meetings Story", "S-69 Payments & Orders Story", "S-89 Gemma AI Story", "F-46 Event Setup & Publishing", "F-49 Exhibitors & Booths", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [story, story/draft, module/events, layer/business]
+tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Events During · User Story
 
-**Feature:** [[F-23 Events During]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and Omar Fostok's decisions of that day, for his review · **Frontend Requirements:** [[FR-23 Events During Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-23 Events During]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions · **Frontend Requirements:** [[FR-23 Events During Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 The visitor is at the venue with their Event Ring active. They need their pass at the door, the schedule, the floor map, the exhibitors and their products, people worth meeting, and a way into the lounges and sessions their ticket allows. Every list in event mode is a question to the access engine: what may this attendee see of this event, right now?
 
