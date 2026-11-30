@@ -1,0 +1,48 @@
+---
+id: F-48
+type: feature
+module: dashboard
+feature: attendees
+screens: []
+owner: "Omar Fostok"
+depends: ["F-47 Tickets & Registration"]
+affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
+related: ["F-27 Payments & Orders"]
+created: 2026-11-30
+updated: 2026-11-30
+tags: [feature, module/dashboard]
+---
+
+# Attendees
+
+**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+
+**Layers:** [[Attendees Story|Story]] · [[Attendees Frontend Requirements|Frontend Requirements]] · [[Attendees Backend Delivery|Backend Delivery]] · [[Attendees Backend Integration|Backend Integration]] · [[Attendees Frontend Delivery|Frontend Delivery]] · [[Attendees QA Backend|QA Backend]] · [[Attendees QA Frontend|QA Frontend]]
+
+The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment status and whether they have checked in. From here the organizer gives free tickets and sends invitations, refunds a ticket, and exports the list.
+
+## Design reference
+
+No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30); the screens are still to be designed.
+
+## Product rules
+
+- The organizer sees only what an attendee gave at registration, their payment status and their check-in; nothing else of their Social Pin profile or Rings.
+- The export carries the same, and nothing more.
+
+## Decisions
+
+- None yet.
+
+## Related
+
+- [[F-47 Tickets & Registration]] — the tickets and the registration questions the list comes from.
+- [[F-27 Payments & Orders]] — the payment status and refunds.
+- [[F-50 Check-in]] — the check-in shown on each attendee.
+- [[F-51 Event Analytics & Reports]] — the counts built on this list.
+
+Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]] · [[Spec Map]]
+
+## Log
+
+- 2026-11-30 · created on Omar Fostok's word, with the Dashboard's Organizer Workspace features
