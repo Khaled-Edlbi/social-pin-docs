@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/discovery, layer/fronte
 
 # ✅ Badge & QR · Frontend Delivery
 
+> ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7. Repoint the links that name Events During · S8–S12. For /frontend
+
 **Feature:** [[F-18 Badge & QR]] · **Status:** Done · **Built from:** [[BI-15 Badge & QR Backend Integration]] · **Against:** [[S-37 Badge & QR Story]] · **Requirements:** [[FR-18 Badge & QR Frontend Requirements]] · **QA:** [[Badge & QR QA Frontend]]
 
 What the client shipped for the badge, the scanner and the scanned card, on `social_pin` `rings/F-11/honest-rings` @ `0005f00` (2026-11-09), on `main` since 2026-11-24 at `866240a`: the badge work came in `875d8ee`, Connect, Block and the relationship by the scanned code in `d4cbd1f`, the polish (Pin name on the card, Pro hides the rotate note, the join QR to s74, Save contact, the motion, token redaction in the debug logs) in `0005f00`. Against backend `main` `1c460b0` for the badge routes; Connect by `{ qrToken }` waits on `ebdca36` being deployed (Not done yet). Packages: `qr_flutter`, `mobile_scanner`, `gal`, `flutter_contacts`. Unit and widget tests only so far; not yet tried on a device.

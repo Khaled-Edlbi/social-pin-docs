@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/commerce, laye
 
 # Subscription (Free vs Pro) · Frontend Requirements
 
+> ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7, and event lounges and sessions are now reached by ticket level or upgrade only, never "with Pro"; Smart Match is open to every attendee in v1. The old parts moved: S8 → S3, S9 → S2, S10 → S4, S11 → S5, S12 → S7; repoint the links that name Events During · S8–S12. For /frontend
+
 > ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-11-30): Payments & Orders · S7 (the provider task) is gone, folded into S2 and S4; the provider is Stripe, with a simulated checkout until it is connected (D-44); repoint the "Payments & Orders · S7" link in the billing channel row. For /frontend
 
 > ⚠ Affected by [[D-40 The bell count, the tab cross-fade and Go Pro coming soon stay]] (2026-11-12): "Go Pro" on s70 stays "coming soon" with no price in the MVP; no purchase call
