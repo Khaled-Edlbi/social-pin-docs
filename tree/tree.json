@@ -290,6 +290,7 @@
     "M-06 Meetings Module": "module:meetings",
     "M-07 Commerce Module": "module:commerce",
     "M-08 Platform & Cross-cutting Module": "module:platform",
+    "M-10 Dashboard Module": "module:dashboard",
     "MVP Order": "project:mvp-order",
     "ND-01 Passwordless login": "needs-decision:ND-01",
     "ND-02 Base profile work fields": "needs-decision:ND-02",
@@ -650,6 +651,7 @@
     "M-06": "module:meetings",
     "M-07": "module:commerce",
     "M-08": "module:platform",
+    "M-10": "module:dashboard",
     "ND-01": "needs-decision:ND-01",
     "ND-02": "needs-decision:ND-02",
     "ND-03": "needs-decision:ND-03",
@@ -8097,7 +8099,7 @@
       "feature": 40,
       "frontend-delivery": 21,
       "frontend-requirements": 39,
-      "module": 8,
+      "module": 9,
       "needs-decision": 39,
       "project": 28,
       "qa-backend": 16,
@@ -8114,11 +8116,11 @@
     },
     "concepts": 379,
     "decisions": 39,
-    "edges": 10449,
+    "edges": 10454,
     "features": 40,
     "layerNotes": 177,
     "modules": 9,
-    "notes": 385,
+    "notes": 386,
     "partial": 14,
     "placeholders": 101,
     "records": 38
@@ -8178,7 +8180,6 @@
   "diagnostics": {
     "errors": [],
     "warnings": [
-      "social-pin/modules/Dashboard: no module note yet (create social-pin/modules/Dashboard/M-NN Dashboard Module.md from templates/Module Template.md, M-NN the next free module code)",
       "social-pin/modules/Discovery/features/Discover Hub & Search/flow/FD-18 Discover Hub & Search Frontend Delivery.md: wikilink [[Discover Hub & Search QA Frontend]]: the card is named with its code now, write [[QF-06 Discover Hub & Search QA Frontend]]"
     ]
   },
@@ -85511,6 +85512,31 @@
       "to": "story:connections"
     },
     {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "module:platform"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "project:architecture"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "project:frontend-contract"
+    },
+    {
       "from": "module:discovery",
       "kind": "wikilink",
       "to": "backend-delivery:badge-qr"
@@ -89536,6 +89562,10 @@
     "social-pin/modules/Connections/features/Connections/flow/QB-15 Connections QA Backend.md": {
       "name": "QB-15 Connections QA Backend",
       "type": "qa-backend"
+    },
+    "social-pin/modules/Dashboard/M-10 Dashboard Module.md": {
+      "name": "M-10 Dashboard Module",
+      "type": "module"
     },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
@@ -112583,10 +112613,10 @@
     "module:dashboard": {
       "affects": [],
       "blockedBy": [],
-      "card": null,
+      "card": "M-10",
       "children": [],
       "code": null,
-      "created": null,
+      "created": "2026-11-30",
       "deadline": null,
       "depends": [],
       "effectiveStatus": "todo",
@@ -112607,22 +112637,26 @@
       "parents": [
         "root"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/M-10 Dashboard Module.md",
       "pending": [],
       "priority": null,
       "related": [],
       "release": null,
+      "resolution": null,
       "rollup": {},
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "The web console: the Admin Console for Social Pin staff (super admin and operators) and the Organizer Workspace where an approved company creates and runs its events.",
-      "tags": [],
+      "summary": "The web console, used at a desk rather than on the phone. Two kinds of people work here: Social Pin staff (the super admin and the operators), who run the platform from the Admin Console, and an…",
+      "tags": [
+        "module",
+        "module/dashboard"
+      ],
       "task": null,
-      "template": "templates/Module Template.md",
-      "title": "Dashboard Module",
+      "template": null,
+      "title": "M-10 Dashboard Module",
       "unmet": [],
-      "updated": null
+      "updated": "2026-11-30"
     },
     "module:discovery": {
       "affects": [],
