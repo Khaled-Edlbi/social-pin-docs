@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Delegated Admins · Frontend Requirements
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): GET /businesses/:id (backend main 5260b55) sends the stored admin level as it is: myAdminLevel and adminRights.level are MEMBER_MANAGER, CONTENT_MANAGER or FULL, three levels where S-31 names two in words. Which words each level reads as on s73 is this list's to say
+
 **Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-11-30 by khaled · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no admin routes: [[BD-16 Delegated Admins Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-31 Delegated Admins Story]], S1 to S9, and whether each need is met today. **Rewritten 2026-11-16** against the story as updated that day and its rules A1–A8 ([[S-31 Delegated Admins Story#Decided in this story|Decided in this story]]): the old two-screen layout (s26 Edit · access, s27 Edit · permissions), the picker over connections and the links to the old *Delegated Admins · S6* are gone; the six settings exist, so the ND-04 block is gone too.
