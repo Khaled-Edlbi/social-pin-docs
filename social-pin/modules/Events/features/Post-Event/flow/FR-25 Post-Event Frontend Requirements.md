@@ -3,72 +3,94 @@ id: FR-25
 type: frontend-requirements
 module: events
 feature: post-event
-status: draft
+status: ready
 scope: feature
-screens: [s62]
+screens: [s62, s16, s14, s46]
+owner: "Omar Fostok"
+depends: ["S-62 Post-Event Story"]
+affects: ["BD-25 Post-Event Backend Delivery"]
+related: ["D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "FR-11 Rings Frontend Requirements", "FR-14 Connections Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-24 Exhibitor Frontend Requirements", "BI-08 Rings Backend Integration", "S-23 Connections Story", "S-59 Exhibitor Story"]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/frontend]
+updated: 2026-11-30
+tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
 ---
 
-# Post-Event · Frontend Requirements
+# 📨 Post-Event · Frontend Requirements
 
-> ⚠ Affected by [[S-62 Post-Event Story]] (2026-11-30): rewritten as a draft (S1–S5) for Omar Fostok's review; the old S6 is folded into S1 and S2. Decided: the recap's Keep / Merge / Let go is the real "Event ended" flow and its `POST /rings/:id/disposition` (wording "Keep it", "Merge into…", "Let it go"), the attendee's alone (D-45); no certificate, no LinkedIn; follow-ups only "Review N pending requests" opening s46, no Gemma; the numbers new connections, meetings held, badge scans of me, all counts; the exhibitor's scans, meetings and leads (D-51), no disposition for the business Ring. This settles your S-59 and S-23 flags (the S-59 links now read S1 and S6; the accept sheet is Connections · S5); they're yours to clear. For /frontend, once it is approved
+**Feature:** [[F-25 Post-Event]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers ❌ ([[BD-25 Post-Event Backend Delivery]]) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
 
-> ⚠ Affected by [[S-59 Exhibitor Story]] (2026-11-30): rewritten as S1–S6: the old S7 (setup) is now S1 and S8 (analytics and the leads CSV) S6; repoint the links that name Exhibitor · S7 or S8. Leads are only who connected or met (D-51). For /frontend
+What the client needs from the backend to build every part of [[S-62 Post-Event Story]], S1 to S5, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and Omar Fostok's decisions of that day.
 
-> ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
+**Three rules that shape every row below:**
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Draft · **Story:** [[S-62 Post-Event Story]] · **API Integration:** not yet (backend not built)
-
-What the client needs for the post-event summary and the Ring disposition sheet, and whether each need is met today. The disposition is built; the summary and follow-ups are not.
+1. **Counts from the server, never worked out on the phone** (S1, S5): the recap's numbers come from the stored event summary; none of them names a person.
+2. **One choice, the real one** (S3): the recap's Keep / Merge / Let go is the "Event ended" flow and its call, the attendee's alone ([[D-45 Each attendee owns their own Event Ring|D-45]]), read through the owner's path, never *View as*.
+3. **Only what v1 has** (S1, S2): no certificate, no LinkedIn, no Gemma suggestions.
 
 ## Per screen
 
-### [[Screen Index#s62|s62]] Post-event summary
+### [[Screen Index#s62|s62]] The recap (S1, S5)
 
-- Needs: the lapsed Ring (id, name, `isTemporary`, `expiresAt`, `disposition`); the event's name; counters (connections, meetings, scans; leads for an exhibitor); follow-up suggestions with a count of pending connection requests; my other Rings as merge targets; the three disposition actions.
-- Actions: Confirm (one disposition call), Review N (→ s46), Later (→ s11), Export leads (exhibitor).
-- Source today: `GET /rings/:id` and `GET /rings` for the Ring and the merge targets, `POST /rings/:id/disposition` for the choice (all available); counters and suggestions not yet ([[S-62 Post-Event Story|Post-Event · S6]]).
+- `GET /events/:id/summary` ❌ → `{ status: PENDING|READY, newConnections, meetingsHeld, badgeScansOfMe, pendingRequests }` for the attendee; for an exhibitor of the event also `{ booth: { scans, meetings, leads } }`, **leads only who connected or met** ([[D-51 A lead is someone who connected or met|D-51]]). All counts, from the stored `EventSummary`; never names.
+- "Your {event}", "{dates} · {level}"; **three tiles**: New connections, Meetings held, Badge scans of you; for an exhibitor: Scans, Meetings, Leads, with *Export leads* ([[FR-24 Exhibitor Frontend Requirements|FR-24]]'s `…/leads.csv`).
+- `PENDING`: "Your numbers are on their way"; the follow-ups and the Ring choice still show (S2, S3).
+- No certificate, no "Download PDF", no "Share to LinkedIn".
+
+### [[Screen Index#s62|s62]] → [[Screen Index#s46|s46]] Follow-ups (S2)
+
+- Only the connection requests **from the event** still waiting on me: `pendingRequests` above, and the list `GET /connections/requests?direction=incoming&eventId=` ❌ (the event filter on [[FR-14 Connections Frontend Requirements|FR-14]]'s incoming requests, ✅ without it).
+- "Waiting on you", "{count} people from the event asked to connect…", *Review* → the accept sheet ([[Screen Index#s46|s46]], [[S-23 Connections Story|Connections · S5]]). Hidden at 0. *Later* closes without deciding. No Gemma suggestion.
+
+### [[Screen Index#s62|s62]], "Event ended" Keep, merge or let go (S3, S4)
+
+- **The real flow** ([[FR-11 Rings Frontend Requirements|FR-11]]): "Keep it", "Merge into…", "Let it go", nothing picked to start with; the merge targets from `GET /rings` ✅ (my other live Rings, not Public); the confirmations; `POST /rings/:id/disposition` ✅ with `{ disposition: KEEP }`, `{ disposition: MERGE, mergedIntoRingId }` or `{ disposition: AUTO_DELETE }`; then the motion, `GET /rings` refreshed, the message.
+- The recap's choice **calls the same disposition** for the attendee's Event Ring (`eventRingId` from [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]); no second choice.
+- **Read through the owner's path:** `GET /rings/:id` ✅; never `GET /views/ring/:ringId` (404 `E_RING_ACCESS_02` once ended).
+- Offered only while the Ring is undecided (`dispositionPending`); where it shows: the recap, My Rings "Decide", the Ring page's banner.
+- **The business Ring gets no choice** (S5): only the member's own Event Ring.
 
 ## Endpoints required
 
-| Need | Endpoint | Available | Task / decision |
+| Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The lapsed Ring, owner view (works after expiry) | `GET /rings/:id` | ✅ | — |
-| My Rings as merge targets | `GET /rings` (`type`, `isTemporary` filters) | ✅ | — |
-| Keep / merge / auto-delete | `POST /rings/:id/disposition` (`disposition`, `mergedIntoRingId` for MERGE) | ✅ | — |
-| Connections, meetings, scans counters (`EventSummary`) | — | ❌ | [[S-62 Post-Event Story|Post-Event · S6]] |
-| Scan counts feeding the summary | — | ❌ | [[S-37 Badge & QR Story|Badge & QR · S19]] |
-| Connections made during the event | — | ❌ | [[S-23 Connections Story|Connections · S19–S24]] |
-| Meetings held during the event | — | ❌ | [[S-64 Meetings Story|Meetings · S11]] |
-| Follow-up suggestions (Gemma) | — | ❌ | [[S-62 Post-Event Story|Post-Event · S6]], [[S-89 Gemma AI Story|Gemma AI · S7]] |
-| Pending requests for "Review N" | — | ❌ | [[S-23 Connections Story|Connections · S8–S12]] |
-| Leads export (exhibitor) | — | ❌ | [[S-59 Exhibitor Story|Exhibitor · S8]] |
+| The recap's counts from the stored event summary; the exhibitor's scans, meetings, leads | `GET /events/:id/summary` | ❌ | S1, S5 · D-51 |
+| The event's pending connection requests | `GET /connections/requests?direction=incoming&eventId=` | ❌ (✅ without the event filter) | S2 · [[FR-14 Connections Frontend Requirements\|FR-14]] |
+| Accept into a Ring | [[FR-14 Connections Frontend Requirements\|FR-14]]'s accept | ✅ | S2 · s46 |
+| The owner's read of an ended Ring | `GET /rings/:id` | ✅ | S3, S4 |
+| Merge targets | `GET /rings` | ✅ | S3 |
+| Keep, merge or let go | `POST /rings/:id/disposition` | ✅ | S3 · D-45 · [[BI-08 Rings Backend Integration\|BI-08]] |
+| Export leads (exhibitor) | [[FR-24 Exhibitor Frontend Requirements\|FR-24]]'s `…/leads.csv` | ❌ | S5 · D-51 |
 
 ## Behaviour expectations
 
-- Refetch / realtime: open s62 from a local trigger when the active Event Ring's `expiresAt` passes, or from the "event ended" notification once [[F-39 Notifications]] exist. Refetch `GET /rings/:id` on open; refetch the summary on focus until it is ready. After a disposition, invalidate `rings:list`, `ring:{id}` and the target Ring's member count.
-- Caching keys: `ring:{id}`, `rings:list`, `eventSummary:{eventId}`, `followUps:{eventId}`. The summary is immutable once computed and may be cached for the session.
-- Pagination / ordering: merge targets use `GET /rings` ordering (default first, then newest), excluding the lapsed Ring and other `EVENT` / `MEETING` Rings by default; the list is small and unpaginated in the UI.
-- Idempotency: one disposition call per Confirm; disable the button while in flight. A second call on a decided Ring is not sent.
-- Never call `GET /views/ring/:ringId` for the lapsed Ring; it returns 404 `E_RING_ACCESS_02` to the owner as well.
+- **When the recap opens:** after the Event Ring's end, from My Rings "Decide", the Ring page's banner, or the "event ended" notification once [[F-39 Notifications]] exist.
+- **Refetch:** the summary on open and while `PENDING` (on focus, not polled); `GET /rings` after a disposition.
+- **Caching keys:** `event:{id}:summary`, `rings:list`, `ring:{id}`; `ringView:{id}` never used here.
+- **Never:** work out a count on the phone; name who scanned me; call *View as* for an ended Ring; offer a disposition for the business Ring; show a certificate, LinkedIn or a Gemma suggestion.
 
 ## Error states the UI must handle
 
-`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]); branch on status and endpoint until it is.
+`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]) for the new routes; the disposition's codes are on it.
 
-| Status | ErrorCode | Show |
-|---|---|---|
-| 404 on `GET /rings/:id` or the disposition (also for a non-owner: the lookup is by owner, so a delegated admin gets the same 404) | `E_RING_02` | "This Ring no longer exists", back to s11 |
-| 400 on MERGE without a target, or target = source | `E_RING_07` | "Pick another of your Rings to merge into", reopen the target picker |
-| 404 on `GET /views/ring/:ringId` | `E_RING_ACCESS_02` | Never shown; the client does not make this call here |
-| summary not ready | to be defined by [[S-62 Post-Event Story|Post-Event · S6]] | "Summary coming" placeholder; the Ring choice stays available |
-| 401 | `E_AUTH_04` | Sign in again; return to s62 afterwards |
+| Status | ErrorCode | Where | Show |
+|---|---|---|---|
+| 400 | `E_RING_07` | merge | "That Ring can't take them. Choose another of your Rings."; Merge stays picked, the target cleared |
+| 404 | `E_RING_02` | the disposition, the owner's read | "This Ring is no longer available"; My Rings refreshes |
+| 409 | `E_RING_10` | the disposition | already decided: refresh My Rings, the standard message |
+| 404 | `E_EVENT_01` (proposed) | the summary | the recap without numbers; the Ring choice still works |
+| 401 | `E_AUTH_04` | all | sign in again |
 
 ## Blocked by
 
-- No decision note. Upstream tasks:
-- [[S-62 Post-Event Story|Post-Event · S6]] — the counters and suggestions; waits on [[S-37 Badge & QR Story|Badge & QR · S19]], [[S-23 Connections Story|Connections · S19–S24]], [[S-64 Meetings Story|Meetings · S11]].
-- [[S-47 Event Ring Auto-creation Story|Event Ring Auto-creation · S6]] — without an Event Ring there is nothing to dispose of on s62; the disposition endpoint can be exercised today only on a manually created temporary Ring.
-- [[S-76 Cleanup Jobs Story|Cleanup Jobs · S4]] — the purge of `AUTO_DELETE` Rings; the client sees an archived Ring until it runs.
+- [[BD-25 Post-Event Backend Delivery|BD-25]]: `GET /events/:id/summary` and the stored `EventSummary`.
+- [[FR-14 Connections Frontend Requirements|FR-14]]: the event filter on incoming requests.
+- [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]: a real Event Ring to decide; [[FR-24 Exhibitor Frontend Requirements|FR-24]]: the leads export.
+- [[S-87 Error Contract Story|Error Contract · S4–S8]]: the new codes are by status until then.
+
+## Sign-off
+
+- Approved by: — · on: —
+
+## Log
+
+- 2026-11-30 · `tickets/frontend/M-05-events/F-25-post-event/FR-25-rewrite-ready` · rewritten from [[S-62 Post-Event Story]] (approved 2026-11-30) and Omar Fostok's decisions: the recap's three counts (new connections, meetings held, badge scans of me; the exhibitor's scans, meetings and leads, D-51) from the stored event summary; the follow-up only the event's pending connection requests, opening s46; the Event Ring choice the real "Event ended" flow on `POST /rings/:id/disposition`, the attendee's alone (D-45), read through `GET /rings/:id`; no choice for the business Ring; no certificate, LinkedIn or Gemma. The old lines and the links to the old Post-Event · S6, S-59 · S4 and Connections · S19–S24 dropped; its three flags cleared (S-62, S-59, S-23). Set `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-25 Post-Event Backend Delivery]]
