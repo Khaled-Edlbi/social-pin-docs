@@ -18,6 +18,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, 
 
 # 📨 Delegated Admins · Frontend Requirements
 
+> ⚠ Affected by [[S-31 Delegated Admins Story]] (2026-11-30): back to draft for Omar Fostok's review: a "Can also manage who's in it" admin also approves and declines join requests ("Waiting on you" on s15) and withdraws invitations (S6, A4); A9 admins per Ring, no company-wide admins in the MVP; A10 Ring admins and the Dashboard's organizer roles give no rights to each other; A1 kept. For /frontend, once it is approved
+
 **Feature:** [[F-16 Delegated Admins]] · **Status:** Ready, 2026-11-16 (waiting on the backend's review) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-16) · **Backend Integration:** not yet (no admin routes: [[BD-16 Delegated Admins Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-31 Delegated Admins Story]], S1 to S9, and whether each need is met today. **Rewritten 2026-11-16** against the story as updated that day and its rules A1–A8 ([[S-31 Delegated Admins Story#Decided in this story|Decided in this story]]): the old two-screen layout (s26 Edit · access, s27 Edit · permissions), the picker over connections and the links to the old *Delegated Admins · S6* are gone; the six settings exist, so the ND-04 block is gone too.

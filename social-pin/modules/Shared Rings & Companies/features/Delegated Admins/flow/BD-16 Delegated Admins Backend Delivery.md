@@ -13,6 +13,8 @@ tags: [backend-delivery, backend-delivery/in-progress, module/shared-rings, laye
 
 # 🟡 Delegated Admins · Backend Delivery
 
+> ⚠ Affected by [[S-31 Delegated Admins Story]] (2026-11-30): a MEMBER_MANAGER admin may approve and decline join requests and withdraw invitations on their Ring (S6, A4, as S-33); admins stay per Ring (A9); a Ring admin has no Dashboard rights and an organizer role no Ring admin rights (A10). For /backend
+
 > ⚠ Affected by [[FR-16 Delegated Admins Frontend Requirements]] (2026-11-16): FR-16 is `ready` for review, rewritten to S-31 approved 2026-11-16: `GET` / `POST /rings/:ringId/admins`, `PATCH` / `DELETE /rings/:ringId/admins/:userId` (owner only, company Rings, members only, each saved at once); `GET /rings/managed` (or a flag on `GET /rings`) with `myLevel`; `GET /rings/:id` for an admin with `myLevel`; settings by level on `PATCH /rings/:id`; FR-17's join-code and invitation routes for `MEMBER_MANAGER`; proposed `E_RING_ADMIN_01`–`04`
 
 > ⚠ Affected by [[S-31 Delegated Admins Story]] (2026-11-16): A8: each admin add, level change and removal is its own call that saves at once (People tab s15). Settings by level (item 5): today a `CONTENT_MANAGER` changes all six settings through `PATCH /rings/:id` (BD-11); A4 allows only `MEMBER_MANAGER` on the joining settings (`joinPolicy`, `requiresApproval`, `membersCanInvite`) and the join codes (D-32), and `purpose`, `membersCanSeeEachOther`, `membersCanSaveAttachments` stay owner-only. No work email domain (D-33)
