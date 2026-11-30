@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/platform, laye
 
 # Gemma AI · Frontend Requirements
 
+> ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7: Smart Match (S6) is open to every attendee in v1, not Pro, with Strong / Good / Weak and general reasons. The old parts moved: S8 → S3, S9 → S2, S10 → S4, S11 → S5, S12 → S7; repoint the links that name Events During · S8–S12. For /frontend
+
 > ⚠ Affected by [[D-06 Yearly rename, old name freed, case-insensitive]] (2026-10-25): ND-06 decided, a Pin name can be changed once a year, the old name is free at once, names ignore capitals, suggestions come only from the person's own name.
 
 **Feature:** [[F-36 Gemma AI]] · **Status:** Draft · **Story:** [[S-89 Gemma AI Story]] · **API Integration:** not yet (backend not built)
