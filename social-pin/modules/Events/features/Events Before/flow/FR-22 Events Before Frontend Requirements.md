@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Events Before · Frontend Requirements
 
+> ⚠ Affected by [[S-49 Events Before Story]] (2026-11-30): still a draft, with Omar Fostok's decisions: S4 team booking in v1 (one payment, an invitation per teammate, who answers the questions themselves); S7 one checkout, no method choice, no codes; S6 a free RSVP makes no order. For /frontend, once it is approved
+
 > ⚠ Affected by [[S-49 Events Before Story]] (2026-11-30): rewritten as a draft for Omar Fostok's review, as one set of parts S1–S8 against the app as built: S4 booking for my team and S5 the organizer's questions are new; free events as RSVP and the simulated checkout on development and staging, not on sale in production (D-44); interests never pre-filled (S-89); the organizer's side is in the Dashboard (F-46, F-47). For /frontend, once it is approved
 
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
