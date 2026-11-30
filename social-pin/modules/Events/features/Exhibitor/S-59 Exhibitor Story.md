@@ -3,20 +3,22 @@ id: S-59
 type: story
 module: events
 feature: exhibitor
-status: draft
+status: approved
 scope: feature
 screens: [s63, s64, s65, s72, s73]
+approvedBy: "Omar Fostok"
+approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-42 An organizer is an approved company"]
 related: ["S-29 Companies Story", "S-33 Ring Invitations & Join Story", "S-47 Event Ring Auto-creation Story", "S-49 Events Before Story", "S-53 Events During Story", "S-64 Meetings Story", "S-69 Payments & Orders Story", "S-89 Gemma AI Story", "F-49 Exhibitors & Booths", "F-51 Event Analytics & Reports", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-43 An organizer sees only what the attendee gave at registration", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [story, story/draft, module/events, layer/business]
+tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Exhibitor · User Story
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and Omar Fostok's decisions of that day, for his review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 An exhibitor is a **company** ([[D-42 An organizer is an approved company|D-42]]): the same company may exhibit at one event and organize another. Its owner sets up a business account once, which creates the company and its first company Ring; the team joins it; an organizer invites the company to an event, the owner accepts and pays for the booth, and at the event the stand team handles meetings and sees how the booth did. This story is the exhibitor's side in the app; the organizer's side is in the Dashboard ([[F-49 Exhibitors & Booths]]).
 

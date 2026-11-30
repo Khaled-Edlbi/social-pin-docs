@@ -8688,7 +8688,7 @@
     }
   },
   "counts": {
-    "blocked": 30,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8714,7 +8714,7 @@
     },
     "concepts": 414,
     "decisions": 50,
-    "edges": 11221,
+    "edges": 11220,
     "features": 48,
     "layerNotes": 182,
     "modules": 9,
@@ -11516,11 +11516,6 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "story:exhibitor",
-      "kind": "blocks",
-      "to": "frontend-requirements:exhibitor"
     },
     {
       "from": "story:exhibitors-booths",
@@ -109962,7 +109957,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 2,
+        "approved": 1,
+        "blocked": 1,
         "decided": 2,
         "draft": 1,
         "missing": 4,
@@ -118217,20 +118213,14 @@
     },
     "frontend-requirements:exhibitor": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:exhibitor",
-          "title": "S-59 Exhibitor Story",
-          "why": "S-59 Exhibitor Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-24",
       "children": [],
       "code": "exhibitor",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -121473,8 +121463,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 9,
+        "approved": 5,
+        "blocked": 8,
         "decided": 5,
         "draft": 2,
         "in-progress": 5,
@@ -134759,8 +134749,8 @@
         }
       ],
       "rollup": {
-        "approved": 39,
-        "blocked": 30,
+        "approved": 40,
+        "blocked": 29,
         "current": 6,
         "decided": 44,
         "delivered": 21,
@@ -136669,7 +136659,7 @@
         "decision:D-52",
         "decision:D-42"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -136723,11 +136713,11 @@
         "s72",
         "s73"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "An exhibitor is a company (D-42): the same company may exhibit at one event and organize another. Its owner sets up a business account once, which creates the company and its first company Ring;…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/events",
         "layer/business"
       ],
