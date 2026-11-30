@@ -3,9 +3,11 @@ id: FR-21
 type: frontend-requirements
 module: events
 feature: event-ring-auto
-status: draft
+status: approved
 scope: feature
 screens: [s52, s16, s53, s56]
+approvedBy: "Omar Fostok"
+approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: ["S-47 Event Ring Auto-creation Story"]
 affects: ["BD-21 Event Ring Auto-creation Backend Delivery"]
@@ -17,7 +19,7 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Event Ring Auto-creation · Frontend Requirements
 
-**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Draft, rewritten 2026-11-30 for review · **Story:** [[S-47 Event Ring Auto-creation Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-21 Event Ring Auto-creation Backend Delivery]]) · **Delivery:** [[FD-25 Event Ring Auto-creation Frontend Delivery]] (demo only)
+**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Approved 2026-11-30 by Omar Fostok (rewritten that day) · **Story:** [[S-47 Event Ring Auto-creation Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-21 Event Ring Auto-creation Backend Delivery]]) · **Delivery:** [[FD-25 Event Ring Auto-creation Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-47 Event Ring Auto-creation Story]], S1 to S6, and whether each need is met today. **Rewritten 2026-11-30** against the approved story and the decisions of that day.
 
