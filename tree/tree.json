@@ -8102,7 +8102,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 30,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8128,7 +8128,7 @@
     },
     "concepts": 377,
     "decisions": 42,
-    "edges": 10725,
+    "edges": 10728,
     "features": 48,
     "layerNotes": 177,
     "modules": 9,
@@ -10770,6 +10770,11 @@
       "from": "story:check-in",
       "kind": "blocks",
       "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "story:companies",
+      "kind": "blocks",
+      "to": "frontend-requirements:companies"
     },
     {
       "from": "story:event-analytics",
@@ -61256,6 +61261,21 @@
     {
       "from": "story:companies",
       "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
       "to": "project:ring-access-model"
     },
     {
@@ -85349,11 +85369,6 @@
       "to": "feature:discover-hub"
     },
     {
-      "from": "decision:D-42",
-      "kind": "wikilink",
-      "to": "story:companies"
-    },
-    {
       "from": "decision:D-43",
       "kind": "wikilink",
       "to": "project:ring-access-model"
@@ -103229,7 +103244,8 @@
       "priority": null,
       "related": [
         "needs-decision:ND-42",
-        "decision:D-39"
+        "decision:D-39",
+        "story:companies"
       ],
       "release": null,
       "resolution": null,
@@ -104170,11 +104186,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
+        "blocked": 3,
         "decided": 3,
+        "draft": 1,
         "missing": 3,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -106035,7 +106050,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:companies"
       ],
       "release": null,
       "resolution": null,
@@ -106110,7 +106126,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:companies"
       ],
       "release": null,
       "resolution": null,
@@ -111845,7 +111862,13 @@
       "affects": [
         "backend-delivery:companies"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "story:companies",
+          "title": "S-29 Companies Story",
+          "why": "S-29 Companies Story is draft"
+        }
+      ],
       "card": "FR-15",
       "children": [],
       "code": "companies",
@@ -111854,7 +111877,7 @@
       "depends": [
         "story:companies"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -116817,15 +116840,16 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 3,
+        "approved": 3,
+        "blocked": 4,
         "current": 1,
         "decided": 9,
+        "draft": 1,
         "in-progress": 3,
         "missing": 8,
         "partial": 2,
         "passing": 1,
-        "ready": 2,
+        "ready": 1,
         "verified": 9
       },
       "scope": null,
@@ -129185,19 +129209,19 @@
         }
       ],
       "rollup": {
-        "approved": 37,
-        "blocked": 29,
+        "approved": 36,
+        "blocked": 30,
         "current": 5,
         "decided": 41,
         "delivered": 21,
         "done": 58,
-        "draft": 21,
+        "draft": 22,
         "in-progress": 50,
         "missing": 157,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
-        "ready": 3,
+        "ready": 2,
         "reference": 32,
         "todo": 6,
         "verified": 45
@@ -129882,7 +129906,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -129964,6 +129988,9 @@
         "decision:D-34",
         "decision:D-35",
         "decision:D-36",
+        "decision:D-42",
+        "feature:organizers-oversight",
+        "feature:organizer-account",
         "backend-integration:ring-invitations",
         "decision:D-02",
         "story:profiles",
@@ -129995,18 +130022,18 @@
         "s73",
         "s74"
       ],
-      "status": "approved",
+      "status": "draft",
       "summary": "A person's work identity comes from the companies they belong to: an employee of Acme Studio, an advisor to Northstar, a speaker an organizer brought into their business account. A company shows…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/shared-rings",
         "layer/business"
       ],
       "task": null,
       "title": "S-29 Companies Story",
       "unmet": [],
-      "updated": "2026-11-15"
+      "updated": "2026-11-30"
     },
     "story:connections": {
       "affects": [
