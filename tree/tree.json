@@ -8154,7 +8154,7 @@
     }
   },
   "counts": {
-    "blocked": 31,
+    "blocked": 30,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8180,7 +8180,7 @@
     },
     "concepts": 380,
     "decisions": 43,
-    "edges": 10761,
+    "edges": 10760,
     "features": 48,
     "layerNotes": 178,
     "modules": 9,
@@ -10862,11 +10862,6 @@
       "from": "story:event-analytics",
       "kind": "blocks",
       "to": "frontend-requirements:event-analytics"
-    },
-    {
-      "from": "story:event-ring-auto",
-      "kind": "blocks",
-      "to": "frontend-requirements:event-ring-auto"
     },
     {
       "from": "story:event-setup",
@@ -105191,7 +105186,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 3,
+        "approved": 1,
+        "blocked": 2,
         "decided": 1,
         "draft": 1,
         "missing": 3,
@@ -113335,20 +113331,14 @@
     },
     "frontend-requirements:event-ring-auto": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:event-ring-auto",
-          "title": "S-47 Event Ring Auto-creation Story",
-          "why": "S-47 Event Ring Auto-creation Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-21",
       "children": [],
       "code": "event-ring-auto",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -116862,8 +116852,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
-        "blocked": 9,
+        "approved": 3,
+        "blocked": 8,
         "decided": 3,
         "draft": 5,
         "in-progress": 4,
@@ -129561,8 +129551,8 @@
         }
       ],
       "rollup": {
-        "approved": 36,
-        "blocked": 31,
+        "approved": 37,
+        "blocked": 30,
         "current": 5,
         "decided": 42,
         "delivered": 21,
@@ -131171,7 +131161,7 @@
         "decision:D-45",
         "decision:D-44"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -131233,11 +131223,11 @@
         "s53",
         "s56"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "A visitor has just registered for an event. Registering doesn't end in a receipt but in a new Ring: an Event Ring of their own, for the event's dates, which is how they show themselves at the…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/events",
         "layer/business"
       ],
