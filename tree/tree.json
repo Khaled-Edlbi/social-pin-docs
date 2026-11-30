@@ -8157,7 +8157,7 @@
     }
   },
   "counts": {
-    "blocked": 30,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8183,7 +8183,7 @@
     },
     "concepts": 380,
     "decisions": 43,
-    "edges": 10766,
+    "edges": 10765,
     "features": 48,
     "layerNotes": 178,
     "modules": 9,
@@ -10750,11 +10750,6 @@
       "from": "frontend-requirements:event-analytics",
       "kind": "blocks",
       "to": "backend-delivery:event-analytics"
-    },
-    {
-      "from": "frontend-requirements:event-ring-auto",
-      "kind": "blocks",
-      "to": "backend-delivery:event-ring-auto"
     },
     {
       "from": "frontend-requirements:event-setup",
@@ -94190,20 +94185,14 @@
     },
     "backend-delivery:event-ring-auto": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-ring-auto",
-          "title": "FR-21 Event Ring Auto-creation Frontend Requirements",
-          "why": "FR-21 Event Ring Auto-creation Frontend Requirements is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-21",
       "children": [],
       "code": "event-ring-auto",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -98183,7 +98172,7 @@
         {
           "id": "backend-delivery:event-ring-auto",
           "title": "BD-21 Event Ring Auto-creation Backend Delivery",
-          "why": "BD-21 Event Ring Auto-creation Backend Delivery is blocked"
+          "why": "BD-21 Event Ring Auto-creation Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -105223,10 +105212,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
+        "approved": 2,
+        "blocked": 1,
         "decided": 1,
-        "draft": 1,
+        "in-progress": 1,
         "missing": 3,
         "verified": 1
       },
@@ -113379,7 +113368,7 @@
       "depends": [
         "story:event-ring-auto"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -113466,7 +113455,7 @@
         "s53",
         "s56"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-47 Event Ring Auto-creation Story, S1 to S6, and whether each need is met today. Rewritten 2026-11-30 against the approved story and…",
       "tags": [
         "frontend-requirements",
@@ -116908,11 +116897,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 3,
-        "blocked": 8,
+        "approved": 4,
+        "blocked": 7,
         "decided": 3,
-        "draft": 5,
-        "in-progress": 4,
+        "draft": 4,
+        "in-progress": 5,
         "missing": 19,
         "todo": 1,
         "verified": 3
@@ -123994,7 +123983,7 @@
         {
           "id": "backend-delivery:event-ring-auto",
           "title": "BD-21 Event Ring Auto-creation Backend Delivery",
-          "why": "BD-21 Event Ring Auto-creation Backend Delivery is blocked"
+          "why": "BD-21 Event Ring Auto-creation Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -129608,14 +129597,14 @@
         }
       ],
       "rollup": {
-        "approved": 37,
-        "blocked": 30,
+        "approved": 38,
+        "blocked": 29,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
-        "draft": 21,
-        "in-progress": 51,
+        "draft": 20,
+        "in-progress": 52,
         "missing": 156,
         "needs-decision": 1,
         "partial": 14,
