@@ -249,6 +249,7 @@
     "FD-24 PinCast & Nearby Frontend Delivery": "frontend-delivery:pincast",
     "FD-25 Event Ring Auto-creation Frontend Delivery": "frontend-delivery:event-ring-auto",
     "FD-26 Events Before Frontend Delivery": "frontend-delivery:events-before",
+    "FD-27 Events During Frontend Delivery": "frontend-delivery:events-during",
     "FR-01 Account Frontend Requirements": "frontend-requirements:account",
     "FR-02 Auth & Sign-up Frontend Requirements": "frontend-requirements:auth",
     "FR-03 Counts Frontend Requirements": "frontend-requirements:counts",
@@ -636,6 +637,7 @@
     "FD-24": "frontend-delivery:pincast",
     "FD-25": "frontend-delivery:event-ring-auto",
     "FD-26": "frontend-delivery:events-before",
+    "FD-27": "frontend-delivery:events-during",
     "FR-01": "frontend-requirements:account",
     "FR-02": "frontend-requirements:auth",
     "FR-03": "frontend-requirements:counts",
@@ -7963,6 +7965,7 @@
         "backend-delivery:events-during",
         "feature:events-during",
         "frontend-delivery:event-ring-auto",
+        "frontend-delivery:events-during",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-during",
         "needs-decision:ND-45",
@@ -7980,6 +7983,7 @@
       "notes": [
         "backend-delivery:events-during",
         "feature:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during"
       ],
@@ -7993,6 +7997,7 @@
       "notes": [
         "backend-delivery:events-during",
         "feature:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during"
       ],
@@ -8013,6 +8018,7 @@
         "feature:events-during",
         "frontend-delivery:badge-qr",
         "frontend-delivery:event-ring-auto",
+        "frontend-delivery:events-during",
         "frontend-requirements:badge-qr",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-during",
@@ -8031,6 +8037,7 @@
       "notes": [
         "backend-delivery:events-during",
         "feature:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during"
       ],
@@ -8044,6 +8051,7 @@
       "notes": [
         "backend-delivery:events-during",
         "feature:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during"
       ],
@@ -8058,6 +8066,7 @@
       "notes": [
         "backend-delivery:meetings",
         "feature:meetings",
+        "frontend-delivery:events-during",
         "frontend-requirements:meetings",
         "story:events-during",
         "story:meetings"
@@ -8073,6 +8082,7 @@
       "notes": [
         "backend-delivery:gemma",
         "feature:gemma",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:gemma",
         "story:events-during",
@@ -8089,6 +8099,7 @@
       "notes": [
         "backend-delivery:meetings",
         "feature:meetings",
+        "frontend-delivery:events-during",
         "frontend-requirements:meetings",
         "story:events-during",
         "story:meetings"
@@ -8487,14 +8498,14 @@
     }
   },
   "counts": {
-    "blocked": 28,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 16,
       "decision": 42,
       "feature": 48,
-      "frontend-delivery": 23,
+      "frontend-delivery": 24,
       "frontend-requirements": 39,
       "module": 9,
       "needs-decision": 43,
@@ -8507,19 +8518,19 @@
     "byLayer": {
       "backend": 63,
       "business": 211,
-      "frontend": 66,
+      "frontend": 67,
       "qa": 22,
       "shared": 10
     },
     "concepts": 409,
     "decisions": 43,
-    "edges": 10843,
+    "edges": 10854,
     "features": 48,
-    "layerNotes": 179,
+    "layerNotes": 180,
     "modules": 9,
-    "notes": 404,
+    "notes": 405,
     "partial": 14,
-    "placeholders": 155,
+    "placeholders": 154,
     "records": 42
   },
   "deadlines": {
@@ -34382,6 +34393,51 @@
       "from": "frontend-delivery:events-before",
       "kind": "related",
       "to": "story:gemma"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:events-during"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-delivery:event-ring-auto"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-delivery:events-before"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-requirements:events-during"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "story:events-during"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "story:gemma"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "story:meetings"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "story:pincast"
     },
     {
       "from": "frontend-delivery:files",
@@ -87103,6 +87159,11 @@
       "to": "frontend-delivery:rings"
     },
     {
+      "from": "frontend-delivery:events-during",
+      "kind": "wikilink",
+      "to": "story:event-ring-auto"
+    },
+    {
       "from": "frontend-delivery:profiles",
       "kind": "wikilink",
       "to": "story:ring-projection"
@@ -88236,6 +88297,11 @@
       "from": "module:events",
       "kind": "wikilink",
       "to": "frontend-delivery:events-before"
+    },
+    {
+      "from": "module:events",
+      "kind": "wikilink",
+      "to": "frontend-delivery:events-during"
     },
     {
       "from": "module:events",
@@ -92276,6 +92342,10 @@
       "name": "BD-23 Events During Backend Delivery",
       "type": "backend-delivery"
     },
+    "social-pin/modules/Events/features/Events During/flow/FD-27 Events During Frontend Delivery.md": {
+      "name": "FD-27 Events During Frontend Delivery",
+      "type": "frontend-delivery"
+    },
     "social-pin/modules/Events/features/Events During/flow/FR-23 Events During Frontend Requirements.md": {
       "name": "FR-23 Events During Frontend Requirements",
       "type": "frontend-requirements"
@@ -95329,7 +95399,9 @@
       "path": "social-pin/modules/Events/features/Events During/flow/BD-23 Events During Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "frontend-delivery:events-during"
+      ],
       "release": null,
       "resolution": null,
       "scope": "feature",
@@ -104552,6 +104624,7 @@
         "frontend-requirements:event-ring-auto",
         "frontend-delivery:events-before",
         "frontend-requirements:events-before",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during"
       ],
@@ -106443,8 +106516,8 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "blocked": 1,
-        "missing": 4,
+        "blocked": 2,
+        "missing": 3,
         "ready": 1
       },
       "scope": null,
@@ -110212,7 +110285,8 @@
         "decision:D-44",
         "story:events-before",
         "story:events-during",
-        "frontend-delivery:events-before"
+        "frontend-delivery:events-before",
+        "frontend-delivery:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -110327,7 +110401,8 @@
         "decision:D-44",
         "decision:D-43",
         "story:gemma",
-        "story:exhibitor"
+        "story:exhibitor",
+        "frontend-delivery:events-during"
       ],
       "release": null,
       "resolution": null,
@@ -110361,13 +110436,14 @@
           "why": "Events During Backend Integration is not written yet"
         }
       ],
-      "card": null,
+      "card": "FD-27",
       "children": [],
       "code": "events-during",
-      "created": null,
+      "created": "2026-11-30",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "deployedTo": [],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -110384,21 +110460,46 @@
       "parents": [
         "feature:events-during"
       ],
-      "path": null,
+      "path": "social-pin/modules/Events/features/Events During/flow/FD-27 Events During Frontend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "story:events-during",
+        "frontend-requirements:events-during",
+        "backend-delivery:events-during",
+        "frontend-delivery:event-ring-auto",
+        "frontend-delivery:events-before",
+        "story:meetings",
+        "decision:D-44",
+        "story:pincast",
+        "story:gemma"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
-      "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery events-during",
-      "tags": [],
+      "screens": [
+        "s53",
+        "s54",
+        "s55",
+        "s56",
+        "s57",
+        "s58",
+        "s59",
+        "s60",
+        "s61"
+      ],
+      "status": "todo",
+      "summary": "What the client has for the visitor at the event, on socialpin main: event mode (s53), the pass (s56), exhibitors (s54, s55), the floor map (s57), the catalogue (s58), Smart Match (s60), and, from…",
+      "tags": [
+        "frontend-delivery",
+        "frontend-delivery/todo",
+        "module/events",
+        "layer/frontend"
+      ],
       "task": null,
-      "template": "templates/Frontend Delivery Template.md",
-      "title": "Events During Frontend Delivery",
+      "title": "FD-27 Events During Frontend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-11-30"
     },
     "frontend-delivery:exhibitor": {
       "affects": [],
@@ -114670,6 +114771,7 @@
       "related": [
         "task:B-03",
         "frontend-requirements:event-ring-auto",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-before",
         "frontend-requirements:payments",
         "frontend-requirements:gemma",
@@ -117946,11 +118048,11 @@
       "resolution": null,
       "rollup": {
         "approved": 5,
-        "blocked": 7,
+        "blocked": 8,
         "decided": 3,
         "draft": 2,
         "in-progress": 5,
-        "missing": 18,
+        "missing": 17,
         "ready": 3,
         "verified": 3
       },
@@ -129181,8 +129283,8 @@
       "blockedBy": [
         {
           "id": "frontend-delivery:events-during",
-          "title": "Events During Frontend Delivery",
-          "why": "Events During Frontend Delivery is not written yet"
+          "title": "FD-27 Events During Frontend Delivery",
+          "why": "FD-27 Events During Frontend Delivery is blocked"
         }
       ],
       "card": null,
@@ -130658,14 +130760,14 @@
       ],
       "rollup": {
         "approved": 40,
-        "blocked": 28,
+        "blocked": 29,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
         "draft": 18,
         "in-progress": 54,
-        "missing": 155,
+        "missing": 154,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
@@ -132499,6 +132601,7 @@
         "frontend-delivery:event-ring-auto",
         "story:event-ring-auto",
         "story:events-before",
+        "frontend-delivery:events-during",
         "decision:D-44",
         "decision:D-43",
         "decision:D-40",
@@ -132775,6 +132878,7 @@
         "frontend-delivery:events-before",
         "frontend-requirements:events-before",
         "story:events-before",
+        "frontend-delivery:events-during",
         "story:events-during",
         "frontend-requirements:profiles",
         "story:profiles",
@@ -132958,6 +133062,7 @@
         "task:B-13",
         "task:B-15",
         "task:B-16",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
         "qa-backend:photo-library",
@@ -133474,6 +133579,7 @@
         "story:gemma",
         "feature:cleanup-jobs",
         "project:ring-access-model",
+        "frontend-delivery:events-during",
         "story:events-during"
       ],
       "release": "mvp",
