@@ -19,13 +19,15 @@ tags: [frontend-delivery, frontend-delivery/todo, module/shared-rings, layer/fro
 
 # ⬜ Companies · Frontend Delivery
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): The Companies API is on backend main 5260b55 and BI-21 Companies Backend Integration is current: GET /businesses/mine (meta.ownedBusinessId beside ownsBusiness), GET /businesses/:id, POST /businesses/:id/leave, POST /businesses/:id/organizer-request; codes E_BUSINESS_01, 02, 04, 05 as proposed and a new 409 E_BUSINESS_06 (already approved). Differs from FR-15's text: any admin level reads the roster, an allowed empty count is 0, only ACTIVE businesses are listed. Nothing creates a business yet, so the list is empty until F-24's setup. For /frontend
+
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): FR-15 is approved by the backend. GET /businesses/mine will answer the owned business's id in meta (null when I own none) beside ownsBusiness, so s72's Business account row can open my business; not built yet, the field's name comes with the Backend Integration. For /frontend
 
-> Blocked by default until [[Companies Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+> Blocked by default until [[BI-21 Companies Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-15 Companies]] · **Status:** To do · **Built from:** [[Companies Backend Integration]] (not written: no company Ring API yet) · **Against:** [[S-29 Companies Story]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[Companies QA Frontend]]
+**Feature:** [[F-15 Companies]] · **Status:** To do · **Built from:** [[BI-21 Companies Backend Integration]] (not written: no company Ring API yet) · **Against:** [[S-29 Companies Story]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[Companies QA Frontend]]
 
-What the client has for companies, on `social_pin` `rings/F-11/honest-rings` (on `main` since 2026-11-24 at `866240a`): s72 My companies, s73 Company detail and s74 Join a company Ring, **on demo data only** (`my_companies_data.dart`, the TechSummit '26 demo world of `e03ddf9`). There is no company Ring API, so nothing here is delivered against a backend: the note stays `todo` and blocked by the flow until [[Companies Backend Integration]] exists, and records what the demo screens show so the story, the requirements and QA can read it. Recorded in [[FD-15 Ring Invitations & Join Frontend Delivery|FD-15]] until 2026-11-15; built in `dbef63e` and `778d9b4` (at `778d9b4`: `dart analyze` 0 errors, `flutter test` 1752 passed).
+What the client has for companies, on `social_pin` `rings/F-11/honest-rings` (on `main` since 2026-11-24 at `866240a`): s72 My companies, s73 Company detail and s74 Join a company Ring, **on demo data only** (`my_companies_data.dart`, the TechSummit '26 demo world of `e03ddf9`). There is no company Ring API, so nothing here is delivered against a backend: the note stays `todo` and blocked by the flow until [[BI-21 Companies Backend Integration]] exists, and records what the demo screens show so the story, the requirements and QA can read it. Recorded in [[FD-15 Ring Invitations & Join Frontend Delivery|FD-15]] until 2026-11-15; built in `dbef63e` and `778d9b4` (at `778d9b4`: `dart analyze` 0 errors, `flutter test` 1752 passed).
 
 ## Screens shipped
 
