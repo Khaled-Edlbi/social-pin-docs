@@ -474,7 +474,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ∅ _Operator Panel QA Backend_ (QA Backend, blocked by Operator Panel Backend Delivery)
       - ∅ _Operator Panel Frontend Delivery_ (Frontend Delivery, blocked by Operator Panel Backend Integration)
       - ∅ _Operator Panel QA Frontend_ (QA Frontend, blocked by Operator Panel Frontend Delivery)
-  - ⬜ _Dashboard Module_
+  - ⬜ [M-10 Dashboard Module](social-pin/modules/Dashboard/M-10%20Dashboard%20Module.md)
   - 📘 _Business docs_ (Docs)
     - 📘 [Feature Graph](social-pin/business/Feature%20Graph.md) (P-01, Map)
     - 📘 [Feature Tree](social-pin/business/Feature%20Tree.md) (P-02, Map)

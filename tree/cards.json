@@ -195,6 +195,7 @@
     "frontend-requirements:widgets": "FR-13",
     "module:commerce": "M-07",
     "module:connections": "M-02",
+    "module:dashboard": "M-10",
     "module:discovery": "M-04",
     "module:events": "M-05",
     "module:identity": "M-01",
