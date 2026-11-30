@@ -2455,7 +2455,7 @@
         "frontend-requirements:delegated-admins",
         "story:companies"
       ],
-      "owner": null
+      "owner": "feature:companies"
     },
     "GET /businesses/mine": {
       "containers": [
@@ -2467,7 +2467,7 @@
         "frontend-requirements:companies",
         "story:companies"
       ],
-      "owner": null
+      "owner": "feature:companies"
     },
     "GET /businesses/mine?limit=&skip=": {
       "containers": [
@@ -5462,9 +5462,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:companies",
         "frontend-requirements:companies"
       ],
-      "owner": null
+      "owner": "feature:companies"
     },
     "POST /businesses/:id/organizer-request": {
       "containers": [
@@ -5472,9 +5473,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:companies",
         "frontend-requirements:companies"
       ],
-      "owner": null
+      "owner": "feature:companies"
     },
     "POST /connections/requests": {
       "containers": [
@@ -8347,7 +8349,7 @@
     }
   },
   "counts": {
-    "blocked": 31,
+    "blocked": 30,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8373,7 +8375,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10806,
+    "edges": 10805,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -10920,11 +10922,6 @@
       "from": "frontend-requirements:code-delivery",
       "kind": "blocks",
       "to": "backend-delivery:code-delivery"
-    },
-    {
-      "from": "frontend-requirements:companies",
-      "kind": "blocks",
-      "to": "backend-delivery:companies"
     },
     {
       "from": "frontend-requirements:delegated-admins",
@@ -93782,20 +93779,14 @@
     },
     "backend-delivery:companies": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:companies",
-          "title": "FR-15 Companies Frontend Requirements",
-          "why": "FR-15 Companies Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-15",
       "children": [],
       "code": "companies",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -93829,18 +93820,18 @@
         "s72",
         "s73"
       ],
-      "status": "todo",
+      "status": "in-progress",
       "summary": "What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the Tasks table below).",
       "tags": [
         "backend-delivery",
-        "backend-delivery/todo",
+        "backend-delivery/in-progress",
         "module/shared-rings",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-15 Companies Backend Delivery",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "backend-delivery:connections": {
       "affects": [
@@ -97885,7 +97876,7 @@
         {
           "id": "backend-delivery:companies",
           "title": "BD-15 Companies Backend Delivery",
-          "why": "BD-15 Companies Backend Delivery is blocked"
+          "why": "BD-15 Companies Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -105011,11 +105002,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
+        "approved": 2,
+        "blocked": 1,
         "decided": 3,
+        "in-progress": 1,
         "missing": 3,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -112752,7 +112743,7 @@
       "depends": [
         "story:companies"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -112937,11 +112928,11 @@
         "s73",
         "s74"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-29 Companies Story, S1 to S15, and whether each need is met today. Rewritten 2026-11-05 against the approved story and its decisions…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/shared-rings",
         "layer/frontend"
       ],
@@ -117769,15 +117760,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 3,
+        "approved": 5,
+        "blocked": 2,
         "current": 1,
         "decided": 9,
-        "in-progress": 3,
+        "in-progress": 4,
         "missing": 8,
         "partial": 2,
         "passing": 1,
-        "ready": 2,
+        "ready": 1,
         "verified": 9
       },
       "scope": null,
@@ -123738,7 +123729,7 @@
         {
           "id": "backend-delivery:companies",
           "title": "BD-15 Companies Backend Delivery",
-          "why": "BD-15 Companies Backend Delivery is blocked"
+          "why": "BD-15 Companies Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -130211,19 +130202,19 @@
         }
       ],
       "rollup": {
-        "approved": 37,
-        "blocked": 31,
+        "approved": 38,
+        "blocked": 30,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
         "draft": 19,
-        "in-progress": 51,
+        "in-progress": 52,
         "missing": 155,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
-        "ready": 5,
+        "ready": 4,
         "reference": 32,
         "todo": 5,
         "verified": 46

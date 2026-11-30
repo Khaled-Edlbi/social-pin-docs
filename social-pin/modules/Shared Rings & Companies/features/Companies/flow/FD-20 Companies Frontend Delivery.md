@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/shared-rings, layer/fro
 
 # ⬜ Companies · Frontend Delivery
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): FR-15 is approved by the backend. GET /businesses/mine will answer the owned business's id in meta (null when I own none) beside ownsBusiness, so s72's Business account row can open my business; not built yet, the field's name comes with the Backend Integration. For /frontend
+
 > Blocked by default until [[Companies Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-15 Companies]] · **Status:** To do · **Built from:** [[Companies Backend Integration]] (not written: no company Ring API yet) · **Against:** [[S-29 Companies Story]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[Companies QA Frontend]]

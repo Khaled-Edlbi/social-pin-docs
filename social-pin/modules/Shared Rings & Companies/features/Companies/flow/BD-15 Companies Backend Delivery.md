@@ -3,15 +3,15 @@ id: BD-15
 type: backend-delivery
 module: shared-rings
 feature: companies
-status: todo
+status: in-progress
 scope: feature
 screens: [s72, s73]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [backend-delivery, backend-delivery/todo, module/shared-rings, layer/backend]
+updated: 2026-11-30
+tags: [backend-delivery, backend-delivery/in-progress, module/shared-rings, layer/backend]
 ---
 
-# ⬜ Companies · Backend Delivery
+# 🟡 Companies · Backend Delivery
 
 > ⚠ Affected by [[FR-15 Companies Frontend Requirements]] (2026-11-30): new asks from S-29 S15 (D-42): POST /businesses/:id/organizer-request (owner only, one open request at a time, 201; 409 E_BUSINESS_04 when one is open, 403 E_BUSINESS_05 for a non-owner, both proposed) and organizerStatus (NONE, PENDING, APPROVED, DECLINED) on GET /businesses/:id for the owner, null for others; APPROVED also when a super admin made the company an organizer directly (F-44); the same request as the Dashboard's (F-45). meta.ownsBusiness now drives s72's Business account row. For /backend
 
@@ -25,7 +25,7 @@ tags: [backend-delivery, backend-delivery/todo, module/shared-rings, layer/backe
 
 > ⚠ Affected by [[S-29 Companies Story]] (2026-11-05): S-29 added P9 (every company member reads the company's card Ring, through the access engine) and P11 (the title shows only on the company matching the profile's company).
 
-**Feature:** [[F-15 Companies]] · **Status:** To do · **Integration guide:** [[Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[Companies QA Backend]]
+**Feature:** [[F-15 Companies]] · **Status:** In progress · **Integration guide:** [[Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[Companies QA Backend]]
 
 What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the *Tasks* table below).
 
@@ -44,7 +44,14 @@ What the backend shipped for this feature and how it works. The sum of this feat
 - List my companies, company detail, leave company.
 - Company Rings (`CORPORATE` with `parentRingId` hierarchy: public / employees / c-suite) and their admins.
 - Overlaps with [[F-24 Exhibitor]] business account setup.
+- Everything [[FR-15 Companies Frontend Requirements]] marks ❌ (approved 2026-11-30): the business ↔ Ring link, team members as company members, `GET /businesses/mine`, `GET /businesses/:id`, `POST /businesses/:id/leave`, `POST /businesses/:id/organizer-request` with `organizerStatus`, the business error codes, logos on the business routes.
+
+### Decided by the backend
+
+- **The owned business's id on `GET /businesses/mine`** (2026-11-30, on khaled's word when FR-15 was approved): the list asks for `meta.ownsBusiness` only, and s72's *Business account* row has to open the business I own, which may not be on the page the app holds. The route will answer the owned business's id in `meta`, `null` when I own none, beside `ownsBusiness`. Not built yet; the field's name is set when the route ships and goes into the integration note.
 
 ## Log
 
 - 2026-10-18 · split out of [[F-15 Companies]] when the vault moved to layers
+- 2026-11-30 · `tickets/backend/M-03-shared-rings/F-15-companies/FR-15-accepted` · [[FR-15 Companies Frontend Requirements]] approved by the backend, so this note is picked up: `todo` → `in-progress`. Nothing shipped yet (backend `main` `198d76f` has no business route). Recorded the backend's choice to answer the owned business's id in `meta` of `GET /businesses/mine`
+- 2026-11-30 · flagged [[FD-20 Companies Frontend Delivery]]: FR-15 is approved by the backend. GET /businesses/mine will answer the owned business's id in meta (null when I own none) beside ownsBusiness, so s72's Business account row can open my business; not built yet, the field's name comes with the Backend Integration. For /frontend

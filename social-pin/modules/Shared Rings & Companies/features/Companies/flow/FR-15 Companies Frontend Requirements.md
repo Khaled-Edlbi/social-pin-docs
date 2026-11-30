@@ -3,9 +3,11 @@ id: FR-15
 type: frontend-requirements
 module: shared-rings
 feature: companies
-status: ready
+status: approved
 scope: feature
 screens: [s14, s15, s26, s38, s63, s68, s72, s73, s74]
+approvedBy: "khaled"
+approvedAt: 2026-11-30
 blockedBy: []
 depends: ["S-29 Companies Story"]
 affects: ["BD-15 Companies Backend Delivery"]
@@ -13,12 +15,12 @@ related: ["S-29 Companies Story", "D-02 One main profile every Ring starts from"
 pending: []
 created: 2026-10-18
 updated: 2026-11-30
-tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/shared-rings, layer/frontend]
 ---
 
 # 📨 Companies · Frontend Requirements
 
-**Feature:** [[F-15 Companies]] · **Status:** Ready, updated 2026-11-30 to the story's decisions of that day (waiting on the backend's review) · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no business routes: [[BD-15 Companies Backend Delivery]])
+**Feature:** [[F-15 Companies]] · **Status:** Approved by the backend 2026-11-30 · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no business routes: [[BD-15 Companies Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-29 Companies Story]], S1 to S15, and whether each need is met today. **Rewritten 2026-11-05** against the approved story and its decisions P1–P11 ([[S-29 Companies Story#Decided in this story|Decided in this story]]). **Brought back to `draft` 2026-11-15** to match the story as of that day: P12 (a team member in no Ring is listed), D-39 (the title switch and "Verified · {domain}" are shown), D-33 (no verified work email, S12 not in this version), D-36 (no "who it's for" for a member), the owner's line in place of *Leave*, "YOUR COLLEAGUES · {n}", the domain from the business's website (P6), and a new `ownsBusiness` need for *Create a business account*. Rows the backend has built since are marked ✅.
 
@@ -267,7 +269,7 @@ The story is approved and its decisions P1–P12 are in it, so this list isn't b
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-11-30
 
 ## Log
 
@@ -285,3 +287,4 @@ The story is approved and its decisions P1–P12 are in it, so this list isn't b
   Cleared the sent-back line. Kept `draft`
 - 2026-11-18 · `tickets/frontend/M-03-shared-rings/F-15-companies/FR-15-ready` · set `ready` (📨) on Omar Fostok's word, handed back to the backend; flagged [[BD-15 Companies Backend Delivery]]
 - 2026-11-30 · `tickets/frontend/M-03-shared-rings/F-15-companies/FR-15-s29-2026-11-30` · brought in line with [[S-29 Companies Story]] as approved 2026-11-30 (decisions by Omar Fostok): (1) s72's YOUR BUSINESS ACCOUNT section for everyone, opening the setup or my business from `meta.ownsBusiness` (no *Create a business account* on Me); (2) new s73 section for S15: `POST /businesses/:id/organizer-request` (proposed, owner only, one open request at a time, 201) and `organizerStatus` (`NONE`, `PENDING`, `APPROVED`, `DECLINED`) on `GET /businesses/:id` for the owner, with what s73 shows for each and the proposed `E_BUSINESS_04` / `E_BUSINESS_05` ([[D-42 An organizer is an approved company|D-42]], [[F-44 Organizers & Events Oversight|F-44]], [[F-45 Organizer Account & Team|F-45]]); (3) *Join a company Ring* through S-33's join flow and endpoints, no company-specific call; the S1 count, the S2 empty state and footnote, and P11 built with the Companies API. The S-29 flag cleared. Stays `ready` for the backend's review; flagged [[BD-15 Companies Backend Delivery]]
+- 2026-11-30 · `tickets/backend/M-03-shared-rings/F-15-companies/FR-15-accepted` · backend review of the `ready` list against S-29 (approved 2026-11-30, S1–S15, P1–P12) and backend `main` `198d76f`: `ready` → `approved` by khaled. The four points of 2026-11-16 are in, the additions of 2026-11-30 match the story, every ✅ row exists on `main` as described and every ❌ row is still to build. One point left to the backend, on khaled's word: the *Business account* row on s72 opens the business I own, which a boolean can't name on a paged list, so `GET /businesses/mine` will also answer the owned business's id in `meta` (`null` when I own none), beside `ownsBusiness`; the field's name comes with the delivery ([[BD-15 Companies Backend Delivery]], now `in-progress`). No row changed
