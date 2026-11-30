@@ -3,102 +3,112 @@ id: S-62
 type: story
 module: events
 feature: post-event
-status: approved
+status: draft
 scope: feature
-screens: [s62]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
-owner: "khaled"
+screens: [s62, s16, s14, s46]
+owner: "Omar Fostok"
+depends: ["D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met"]
+related: ["S-47 Event Ring Auto-creation Story", "S-53 Events During Story", "S-59 Exhibitor Story", "S-23 Connections Story", "S-64 Meetings Story", "S-18 Rings Story", "D-43 An organizer sees only what the attendee gave at registration", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [story, story/approved, module/events, layer/business]
+updated: 2026-11-30
+tags: [story, story/draft, module/events, layer/business]
 ---
 
 # Post-Event · User Story
 
-> ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): each attendee owns their own Event Ring; keep, merge or let go are the attendee's as its owner, and the organizer never reads it. For /pm
+**Feature:** [[F-25 Post-Event]] · **Status:** Draft, rewritten 2026-11-30 against the app as built and Omar Fostok's decisions of that day, for his review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **API Integration:** the disposition exists (`POST /rings/:id/disposition`); the recap's numbers don't
 
-> ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
+The event is over and the attendee's Event Ring has ended. They get one recap of what the event was worth, a way into the connection requests still waiting on them, and the one question a temporary Ring leaves: keep it, merge it into another Ring, or let it go. **The Event Ring is the attendee's own** ([[D-45 Each attendee owns their own Event Ring]]), so the choice is theirs alone; the organizer never reads it.
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **API Integration:** not yet (backend not built)
-
-The event has ended and the Event Ring has lapsed. The visitor gets one screen that tells them what the event was worth (connections, meetings, scans), proposes follow-ups, and asks the one identity question a temporary Ring leaves behind: keep it, merge it into another Ring, or let it go. The disposition endpoint exists; the summary does not.
+**What the app shows today** (`social_pin` `main`): the recap s62 ("Your TechSummit") is a **demo** with no call; the **"Event ended"** screen in the Rings feature is **real**: it resolves an ended temporary Ring through `POST /rings/:id/disposition`. Each part says what the app shows today.
 
 ## Persona
 
-Visitor (User A) or exhibitor (User B) after the event's `expiresAt`, arriving from a notification, from the hub, or from the event-mode exit. The same screen serves a lapsed meeting Ring with smaller numbers ([[S-64 Meetings Story]] S7).
+Visitor (User A) or exhibitor (User B) after the event has ended, arriving from the recap, from My Rings ("Decide") or from the ended Ring's own page. The same "Event ended" choice serves any ended temporary Ring, a meeting Ring too ([[S-64 Meetings Story]]).
 
 ## Stories
 
-### S1 · Summary assembles ([[Screen Index#s62|s62]])
+### S1 · The recap ([[Screen Index#s62|s62]])
 
-**As a** visitor whose event ended, **I want** a summary of connections made, meetings held and scans received, **so that** I know how I used the event.
-
-Acceptance criteria:
-- [ ] Three counters (connections, meetings, scans) for the event window, taken from the stored `EventSummary`, never recomputed on the client.
-- [ ] The summary builds up from the user's activity with the continuous-build motion; reduced-motion shows the final numbers at once.
-- [ ] If the summary is not computed yet, the screen shows the Ring choice (S3) with a "summary coming" placeholder; the choice is never blocked by the stats.
-
-### S2 · Follow-up suggestions ([[Screen Index#s62|s62]])
-
-**As a** visitor, **I want** suggested follow-ups ("Review 4 pending requests", "Thank the people you met"), **so that** the event turns into connections.
+**As a** visitor whose event ended, **I want** to see how I used the event **so that** I know what it was worth.
 
 Acceptance criteria:
-- [ ] "Review N" opens the accept sheet ([[Screen Index#s46|s46]]) for the pending connection requests received during the event.
-- [ ] Suggestions come from Gemma over what I may see; nothing suggests a person who is not already visible to me ([[F-36 Gemma AI]]).
-- [ ] "Later" dismisses without deciding; the screen can be reopened from the hub until a disposition is chosen.
+- [ ] "Your {event}", "{dates} · {level}".
+- [ ] **The numbers, all counts** (decided by Omar Fostok 2026-11-30): **new connections**, **meetings held**, **badge scans of me**; worked out by the server, never on the phone. They never name who scanned me.
+- [ ] **No certificate of attendance and no LinkedIn sharing in v1** (decided 2026-11-30).
+- [ ] If the numbers aren't ready yet, the recap shows the follow-ups (S2) and the Ring choice (S3) with "Your numbers are on their way"; the choice is never held up by them.
+- [ ] The numbers build up with the continuous-build motion; reduced motion shows them at once.
 
-### S3 · Keep, merge or let go ([[Screen Index#s62|s62]])
+**Today:** a demo with four tiles (New connections 14, Meetings held 3, Badge scans of you 27, **Follow-ups suggested 5**), a **certificate of attendance** with "Download PDF" (Coming soon) and **"Share to LinkedIn"**, against the second criterion; no call is made.
 
-**As a** visitor, **I want** to choose what happens to my Event Ring, **so that** the people I met land in the Ring I want them in.
+### S2 · Follow-ups ([[Screen Index#s62|s62]] → [[Screen Index#s46|s46]])
 
-Acceptance criteria:
-- [ ] Three options with the design's motion: keep (stays, loses its expiry), merge (two Rings combine into a chosen one of mine), delete (collapses out).
-- [ ] Merge asks for a target Ring from `GET /rings` (my own, excluding this one); the call is `POST /rings/:id/disposition` with `disposition: MERGE` and `mergedIntoRingId`.
-- [ ] "Confirm" sends one call and returns to [[Screen Index#s11|s11]]; the Ring carousel reflects the result (kept Ring now permanent, merged Ring gone, target unchanged in count until refetched).
-- [ ] The choice is only offered while the Ring's disposition is `UNDECIDED`; a decided Ring reopens the summary without the sheet.
-
-### S4 · The Ring is unreadable, still mine ([[Screen Index#s62|s62]])
-
-**As a** visitor, **I want** the post-event screen to work even though the Event Ring has lapsed, **so that** I am not locked out of my own decision.
+**As a** visitor, **I want** the connection requests from the event that still wait on me **so that** the event turns into connections.
 
 Acceptance criteria:
-- [ ] The screen reads the Ring via `GET /rings/:id` (owner path), never via `GET /views/ring/:ringId`, which returns 404 for an expired Ring even to the owner.
-- [ ] Members of the lapsed Ring see nothing from it from `expiresAt` on; the summary never shows them what they lost access to.
+- [ ] **Only "Review N pending requests"** (decided 2026-11-30): the connection requests waiting on me from the event; it opens the accept sheet ([[Screen Index#s46|s46]], [[S-23 Connections Story|Connections · S5]]). Hidden at 0.
+- [ ] **No Gemma suggestions in v1.**
+- [ ] *Later* closes the recap without deciding anything; it can be opened again until the Ring is decided.
 
-### S5 · Exhibitor's post-event ([[Screen Index#s62|s62]])
+**Today:** a "Follow-ups Gemma suggests" panel ("Move 5 people from the Event Ring into Clients — they asked for your booking link.") with *Review 5*, which opens the requests list, and *Later* ("We'll remind you tomorrow"), against the second criterion.
 
-**As an** exhibitor, **I want** the same summary with leads instead of connections, **so that** my team can follow up.
+### S3 · Keep, merge or let go ([[Screen Index#s62|s62]], "Event ended")
+
+**As a** visitor, **I want** to decide what happens to my Event Ring **so that** the people I met land where I want them.
 
 Acceptance criteria:
-- [ ] Counters read scans, meetings and leads; "Export leads" reuses [[S-59 Exhibitor Story]] S4.
-- [ ] The business Ring is permanent and gets no disposition sheet; only the Event Ring does.
+- [ ] **The recap's choice is the real "Event ended" flow**, its wording and its API, not a second choice (decided by Omar Fostok 2026-11-30): "The event for {ring} is over. Choose what happens to the Ring and the people in it."
+  - **Keep it**: "It stays as a regular Ring, with no end date. Everyone in it stays."
+  - **Merge into…**: "Everyone moves to another of your Rings, with the same access dates. This Ring is archived." It lists my other live Rings (not Public); with none, "You have no other Ring to merge into yet."; confirming with none chosen reads "Choose the Ring to merge into."
+  - **Let it go**: "It's archived now, and everyone in it loses access."
+- [ ] Nothing is picked to start with; the button reads "Choose one" until a choice is made, then *Keep it*, *Merge* or *Let it go*. *Later* leaves without deciding.
+- [ ] Confirming: *Merge* asks "Merge {ring} into {target}?"; *Let it go* asks "Let {ring} go?", "…This can't be undone in the app."; *Keep it* asks nothing.
+- [ ] One call: `POST /rings/:id/disposition` with `KEEP`, `MERGE` and `mergedIntoRingId`, or `AUTO_DELETE`; then the motion (keep pulses, merge slides into the target, let go collapses; a fade with reduced motion), My Rings refreshed, and "{ring} is a regular Ring now." / "{ring} merged into {target}." / "{ring} was let go."
+- [ ] **The choice is the attendee's alone**, as the Ring's owner ([[D-45 Each attendee owns their own Event Ring|D-45]]); offered only while the Ring is undecided. Where it shows: the recap, My Rings ("Decide") and the ended Ring's page ("This event has ended — decide what happens").
+- [ ] Whatever is chosen, the people stay in my contacts; only their access changes.
 
-### S6 · Post-event summary and follow-ups
+**Today:** the **"Event ended" screen is built on the real API** as above (My Rings "Decide", the Ring page's banner). The recap's own choice is a **separate demo**: "Keep it", "Merge into Clients" (a fixed target) and **"Let it expire"** (preselected); *Confirm* just goes home and nothing is saved, against the first criterion.
 
-*From T-050 (status then: Blocked), merged 2026-10-27.*
+### S4 · My ended Ring, still mine
 
-Compute `EventSummary` (connections, meetings, scans); follow-up suggestions.
+**As a** visitor, **I want** the choice to work after the Ring has ended **so that** I'm never locked out of my own decision.
 
-Screens: [[Screen Index#s62|s62]] Post-event summary
+Acceptance criteria:
+- [ ] The Ring is read through the owner's path (`GET /rings/:id`), never through *View as* (`GET /views/ring/:ringId`, 404 `E_RING_ACCESS_02` once ended, even for the owner).
+- [ ] The members of the ended Ring see nothing from it from its end on; the recap never shows them what they lost.
+- [ ] A Ring already decided, or gone, reads as such: `E_RING_10` refreshes My Rings; a 404 leaves the screen with "This Ring is no longer available".
+
+**Today:** built on the "Event ended" screen (the owner's Rings; `E_RING_07`, `E_RING_02`, `E_RING_10` handled).
+
+### S5 · The exhibitor's recap ([[Screen Index#s62|s62]])
+
+**As an** exhibitor, **I want** the same recap with my booth's numbers **so that** my team can follow up.
+
+Acceptance criteria:
+- [ ] The numbers read **scans, meetings and leads**, all counts; **leads are only who connected or met** ([[D-51 A lead is someone who connected or met|D-51]]); **Export leads** is [[S-59 Exhibitor Story|S-59 S6]]'s.
+- [ ] **The business Ring gets no disposition**: it is permanent; only the member's own Event Ring is decided (S3).
+
+**Today:** not present: the recap has no exhibitor version.
 
 ## States and motion the design asks for
 
-- Motion: the summary **assembles from the user's event activity** (brief §8.5).
-- Motion: the lifecycle choice animates keep (stays), merge (two Rings combine), delete (collapses out) (brief §8.5, signature motion 9).
-- State: summary pending, summary ready, disposition undecided / decided, "Later".
+- Motion: the numbers **assemble from the event activity** (brief §8.5). **Today:** not built.
+- Motion: keep (stays), merge (two Rings combine), let go (collapses out) (brief §8.5, signature motion 9). **Today:** built on "Event ended" (650 ms, a fade with reduced motion).
+- States: numbers on their way, numbers ready; follow-ups 0 or N; undecided, deciding, decided; no Ring to merge into; already decided; gone.
 
 ## Rules the backend already enforces
 
-- `POST /rings/:id/disposition` runs `UNDECIDED → KEEP | MERGE | AUTO_DELETE` in one transaction. `KEEP` clears the expiry and the temporary flag; `MERGE` needs another Ring of the same owner (400 `E_RING_07`), moves every active member into the target with their window and archives the source with `mergedIntoRingId`; `AUTO_DELETE` archives and sets `expiresAt` to now, leaving the purge to the retention job ([[F-11 Rings]], [[F-31 Cleanup Jobs]]).
-- Owner editing ignores expiry (`assertCanAdminister`), so the choice stays possible after the event ([[Ring Access Model]]).
-- The owner's "View as" of an expired Ring is 404 `E_RING_ACCESS_02`; s62 must not use it to preview.
-- The backend never writes `RING_STATUS.EXPIRED`; expiry is evaluated live from the timestamps.
-- `EventSummary` and `FollowUpAutomation` (unique `dedupeKey`) are modelled; nothing computes or sends them yet.
+- `POST /rings/:id/disposition` runs `UNDECIDED → KEEP | MERGE | AUTO_DELETE` in one transaction: `KEEP` clears the end date and the temporary flag; `MERGE` needs another Ring of the same owner (400 `E_RING_07`), moves every active member into it with their window and archives the source; `AUTO_DELETE` archives it and ends it now. A Ring already decided answers 409 `E_RING_10`.
+- Owner editing ignores the end date (`assertCanAdminister`), so the choice stays possible after the event ([[Ring Access Model]]).
+- The owner's *View as* of an ended Ring is 404 `E_RING_ACCESS_02`.
+- `EventSummary` is modelled; nothing works out the numbers yet.
 
 ## Open questions
 
-- No decision note exists. Open points:
-- [[S-62 Post-Event Story|Post-Event · S6]] — waits on [[S-37 Badge & QR Story|Badge & QR · S19]], [[S-23 Connections Story|Connections · S19–S24]] and [[S-64 Meetings Story|Meetings · S11]]; S1 and S2.
-- Who triggers the summary (a job at `expiresAt`, or the first open of s62) decides how long S1's placeholder lasts.
-- Whether "delete" on s62 should read "expire" (the Screen Index note says keep / merge / expire) is copy, not behaviour: the call is `AUTO_DELETE` either way.
+- **Decided 2026-11-30 by Omar Fostok:** the recap's choice is the real "Event ended" flow (S3); no certificate and no LinkedIn in v1 (S1); follow-ups only "Review N pending requests", no Gemma (S2); the numbers as counts, the exhibitor's leads per D-51, no disposition for the business Ring (S1, S5).
+- What starts the numbers (a job at the event's end, or the first open of the recap) decides how long "on their way" lasts.
+
+## Log
+
+- 2026-11-30 · `tickets/pm/M-05-events/F-25-post-event/S-62-rewrite-draft` · rewritten as one set of parts (S1–S5) against the app as built (`social_pin` `main`: the demo recap s62 and the real "Event ended" screen on `POST /rings/:id/disposition`) and Omar Fostok's decisions of 2026-11-30: the old task block S6 (the summary and follow-ups) folded into S1 and S2; (1) the recap's Keep / Merge / Let go is the real "Event ended" flow with its wording and API; (2) no certificate and no LinkedIn in v1; (3) follow-ups only "Review N pending requests", opening s46, no Gemma; (4) the numbers as counts; for an exhibitor scans, meetings and leads (D-51), "Export leads" from S-59, no disposition for the business Ring; the choice the attendee's alone (D-45). What the app shows today per part. Cleared the D-45 and S-23 flags (S-23's part numbers: the accept sheet is Connections · S5). Back to `draft` for Omar Fostok's review.
+- 2026-11-30 · [[F-25 Post-Event]]'s *Decisions* list written (D-45, D-51), its D-45 flag cleared; flagged [[FR-25 Post-Event Frontend Requirements]] (its S-59 and S-23 flags are `/frontend`'s to clear).
