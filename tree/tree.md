@@ -336,7 +336,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ∅ _Events During QA Frontend_ (QA Frontend, blocked by FD-27 Events During Frontend Delivery)
     - 🔵 [F-24 Exhibitor](social-pin/modules/Events/features/Exhibitor/F-24%20Exhibitor.md) (release No release)
       - 👍 [S-59 Exhibitor Story](social-pin/modules/Events/features/Exhibitor/S-59%20Exhibitor%20Story.md) (User Story)
-      - ✏️ [FR-24 Exhibitor Frontend Requirements](social-pin/modules/Events/features/Exhibitor/flow/FR-24%20Exhibitor%20Frontend%20Requirements.md) (Frontend Requirements)
+      - 📨 [FR-24 Exhibitor Frontend Requirements](social-pin/modules/Events/features/Exhibitor/flow/FR-24%20Exhibitor%20Frontend%20Requirements.md) (Frontend Requirements)
       - ⛔ [BD-24 Exhibitor Backend Delivery](social-pin/modules/Events/features/Exhibitor/flow/BD-24%20Exhibitor%20Backend%20Delivery.md) (Backend Delivery, blocked by FR-24 Exhibitor Frontend Requirements)
       - ∅ _Exhibitor Backend Integration_ (Backend Integration, blocked by BD-24 Exhibitor Backend Delivery)
       - ∅ _Exhibitor QA Backend_ (QA Backend, blocked by BD-24 Exhibitor Backend Delivery)
