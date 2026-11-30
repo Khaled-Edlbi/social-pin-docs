@@ -3,7 +3,7 @@ id: FR-23
 type: frontend-requirements
 module: events
 feature: events-during
-status: draft
+status: ready
 scope: feature
 screens: [s53, s54, s55, s56, s57, s58, s60]
 owner: "Omar Fostok"
@@ -12,14 +12,14 @@ affects: ["BD-23 Events During Backend Delivery"]
 related: ["FR-21 Event Ring Auto-creation Frontend Requirements", "FR-22 Events Before Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "FR-36 Gemma AI Frontend Requirements", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "S-47 Event Ring Auto-creation Story", "S-64 Meetings Story", "F-46 Event Setup & Publishing", "F-49 Exhibitors & Booths", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
 ---
 
-# Events During · Frontend Requirements
+# 📨 Events During · Frontend Requirements
 
-**Feature:** [[F-23 Events During]] · **Status:** Draft, rewritten 2026-11-30 (to go `ready` once [[S-53 Events During Story|S-53]] is approved) · **Story:** [[S-53 Events During Story]] (draft, 2026-11-30) · **API Integration:** not yet (no events API: [[BD-23 Events During Backend Delivery]])
+**Feature:** [[F-23 Events During]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-53 Events During Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-23 Events During Backend Delivery]])
 
-What the client needs from the backend to build every part of [[S-53 Events During Story]], S1 to S7, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day and Omar Fostok's decisions. Written while the story is a draft, on his word; it stays `draft` until the story is approved.
+What the client needs from the backend to build every part of [[S-53 Events During Story]], S1 to S7, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day and Omar Fostok's decisions. Checked again against the story as approved on 2026-11-30: unchanged.
 
 **Four rules that shape every row below:**
 
@@ -115,7 +115,6 @@ What the client needs from the backend to build every part of [[S-53 Events Duri
 
 ## Blocked by
 
-- [[S-53 Events During Story|S-53]]: still a draft; this list goes `ready` once it is approved.
 - [[BD-23 Events During Backend Delivery|BD-23]]: every events route above.
 - [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]: the Event Ring and the active-Ring switch; [[FR-18 Badge & QR Frontend Requirements|FR-18]]: the badge's token, reused for the pass.
 - [[FR-27 Payments & Orders Frontend Requirements|FR-27]]: the order and the simulated payment for upgrades.
@@ -130,3 +129,4 @@ What the client needs from the backend to build every part of [[S-53 Events Duri
 ## Log
 
 - 2026-11-30 · `tickets/frontend/M-05-events/F-23-events-during/FR-23-rewrite` · rewritten from the [[S-53 Events During Story]] draft of 2026-11-30 and Omar Fostok's decisions, on his word while the story is a draft: event mode as S-47 S4; the pass the Event Ring's 60 s code, refetched before it lapses, offline "may be expired"; exhibitors scoped by my Event Ring; the floor map with halls, booths, entrance and saved booths only; Smart Match for every attendee; lounges and sessions by ticket level or upgrade, upgrades for the difference through the simulated checkout (D-44); no Nearby by Ring; the catalogue's approved products (F-49) and agenda sessions (F-46); meetings linked to S-64. The old task links, the Pro lock and the Pro error row dropped; the S-53 flag cleared. Kept `draft`: it goes `ready` once S-53 is approved. Flagged [[BD-23 Events During Backend Delivery]]
+- 2026-11-30 · `tickets/frontend/M-05-events/F-23-events-during/FR-23-ready` · [[S-53 Events During Story]] approved by Omar Fostok 2026-11-30; checked again: the approval changed only its sign-off, so every row stands. Set `ready` (📨) on his word, handed to the backend; flagged [[BD-23 Events During Backend Delivery]]
