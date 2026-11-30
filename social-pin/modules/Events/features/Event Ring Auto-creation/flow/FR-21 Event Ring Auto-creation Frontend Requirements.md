@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Event Ring Auto-creation · Frontend Requirements
 
+> ⚠ Affected by [[S-47 Event Ring Auto-creation Story]] (2026-11-30): rewritten as a draft for Omar Fostok's review, S1–S6: the attendee owns the Event Ring (D-45), made at registration after a free RSVP or a succeeded payment (D-44), never by scanning the pass; s52 has no referral link and reads "Your Event Ring ends after the event."; Enter event mode switches the phone's active Ring and Exit switches back; the pass line says the Ring came with the registration. For /frontend, once it is approved
+
 **Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Draft · **Story:** [[S-47 Event Ring Auto-creation Story]] · **API Integration:** not yet (backend not built)
 
 What the client needs from the backend to build s52 and the two screens the granted Ring flows into, and whether each need is met today. The Ring lifecycle endpoints exist; the creation does not.
