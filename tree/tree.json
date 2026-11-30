@@ -8339,7 +8339,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 28,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8365,7 +8365,7 @@
     },
     "concepts": 397,
     "decisions": 43,
-    "edges": 10793,
+    "edges": 10792,
     "features": 48,
     "layerNotes": 179,
     "modules": 9,
@@ -10942,11 +10942,6 @@
       "from": "frontend-requirements:event-setup",
       "kind": "blocks",
       "to": "backend-delivery:event-setup"
-    },
-    {
-      "from": "frontend-requirements:events-before",
-      "kind": "blocks",
-      "to": "backend-delivery:events-before"
     },
     {
       "from": "frontend-requirements:events-during",
@@ -94671,20 +94666,14 @@
     },
     "backend-delivery:events-before": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:events-before",
-          "title": "FR-22 Events Before Frontend Requirements",
-          "why": "FR-22 Events Before Frontend Requirements is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-22",
       "children": [],
       "code": "events-before",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "todo",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -98660,7 +98649,7 @@
         {
           "id": "backend-delivery:events-before",
           "title": "BD-22 Events Before Backend Delivery",
-          "why": "BD-22 Events Before Backend Delivery is blocked"
+          "why": "BD-22 Events Before Backend Delivery is to do"
         }
       ],
       "card": null,
@@ -105772,11 +105761,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
+        "approved": 2,
+        "blocked": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 3,
+        "todo": 1,
         "verified": 2
       },
       "scope": null,
@@ -113953,7 +113942,7 @@
       "depends": [
         "story:events-before"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -114032,7 +114021,7 @@
         "s51",
         "s52"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-49 Events Before Story, S1 to S8, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day.…",
       "tags": [
         "frontend-requirements",
@@ -117346,13 +117335,13 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 5,
-        "blocked": 7,
+        "approved": 6,
+        "blocked": 6,
         "decided": 3,
-        "draft": 4,
+        "draft": 3,
         "in-progress": 5,
         "missing": 18,
-        "todo": 1,
+        "todo": 2,
         "verified": 3
       },
       "scope": null,
@@ -124529,7 +124518,7 @@
         {
           "id": "backend-delivery:events-before",
           "title": "BD-22 Events Before Backend Delivery",
-          "why": "BD-22 Events Before Backend Delivery is blocked"
+          "why": "BD-22 Events Before Backend Delivery is to do"
         }
       ],
       "card": null,
@@ -130051,13 +130040,13 @@
         }
       ],
       "rollup": {
-        "approved": 39,
-        "blocked": 29,
+        "approved": 40,
+        "blocked": 28,
         "current": 5,
         "decided": 42,
         "delivered": 21,
         "done": 58,
-        "draft": 20,
+        "draft": 19,
         "in-progress": 52,
         "missing": 155,
         "needs-decision": 1,
@@ -130065,7 +130054,7 @@
         "passing": 18,
         "ready": 3,
         "reference": 32,
-        "todo": 5,
+        "todo": 6,
         "verified": 46
       },
       "scope": null,
