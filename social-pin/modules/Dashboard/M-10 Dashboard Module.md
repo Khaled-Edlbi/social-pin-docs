@@ -20,9 +20,21 @@ A module is the sum of its features; a feature is the sum of its cards, and all 
 |---|---|---|---|---|---|---|
 | [[F-42 Operator Panel]] | 🟡 In progress | [[S-117 Operator Panel Story\|Story]] | [[Operator Panel Frontend Requirements\|Req.]] | [[Operator Panel Backend Delivery\|Delivery]] · [[Operator Panel Backend Integration\|Integration]] | [[Operator Panel Frontend Delivery\|Delivery]] | [[Operator Panel QA Backend\|Backend]] · [[Operator Panel QA Frontend\|Frontend]] |
 
-[[F-42 Operator Panel]] is the **Admin Console**, moved here from [[M-08 Platform & Cross-cutting Module]] (decided by Omar Fostok 2026-11-30). Next, in the order the product needs it:
+| [[F-44 Organizers & Events Oversight]] | ⬜ To do | [[Organizers & Events Oversight Story\|Story]] | [[Organizers & Events Oversight Frontend Requirements\|Req.]] | [[Organizers & Events Oversight Backend Delivery\|Delivery]] · [[Organizers & Events Oversight Backend Integration\|Integration]] | [[Organizers & Events Oversight Frontend Delivery\|Delivery]] | [[Organizers & Events Oversight QA Backend\|Backend]] · [[Organizers & Events Oversight QA Frontend\|Frontend]] |
+| [[F-45 Organizer Account & Team]] | ⬜ To do | [[Organizer Account & Team Story\|Story]] | [[Organizer Account & Team Frontend Requirements\|Req.]] | [[Organizer Account & Team Backend Delivery\|Delivery]] · [[Organizer Account & Team Backend Integration\|Integration]] | [[Organizer Account & Team Frontend Delivery\|Delivery]] | [[Organizer Account & Team QA Backend\|Backend]] · [[Organizer Account & Team QA Frontend\|Frontend]] |
+| [[F-46 Event Setup & Publishing]] | ⬜ To do | [[Event Setup & Publishing Story\|Story]] | [[Event Setup & Publishing Frontend Requirements\|Req.]] | [[Event Setup & Publishing Backend Delivery\|Delivery]] · [[Event Setup & Publishing Backend Integration\|Integration]] | [[Event Setup & Publishing Frontend Delivery\|Delivery]] | [[Event Setup & Publishing QA Backend\|Backend]] · [[Event Setup & Publishing QA Frontend\|Frontend]] |
+| [[F-47 Tickets & Registration]] | ⬜ To do | [[Tickets & Registration Story\|Story]] | [[Tickets & Registration Frontend Requirements\|Req.]] | [[Tickets & Registration Backend Delivery\|Delivery]] · [[Tickets & Registration Backend Integration\|Integration]] | [[Tickets & Registration Frontend Delivery\|Delivery]] | [[Tickets & Registration QA Backend\|Backend]] · [[Tickets & Registration QA Frontend\|Frontend]] |
+| [[F-48 Attendees]] | ⬜ To do | [[Attendees Story\|Story]] | [[Attendees Frontend Requirements\|Req.]] | [[Attendees Backend Delivery\|Delivery]] · [[Attendees Backend Integration\|Integration]] | [[Attendees Frontend Delivery\|Delivery]] | [[Attendees QA Backend\|Backend]] · [[Attendees QA Frontend\|Frontend]] |
+| [[F-49 Exhibitors & Booths]] | ⬜ To do | [[Exhibitors & Booths Story\|Story]] | [[Exhibitors & Booths Frontend Requirements\|Req.]] | [[Exhibitors & Booths Backend Delivery\|Delivery]] · [[Exhibitors & Booths Backend Integration\|Integration]] | [[Exhibitors & Booths Frontend Delivery\|Delivery]] | [[Exhibitors & Booths QA Backend\|Backend]] · [[Exhibitors & Booths QA Frontend\|Frontend]] |
+| [[F-50 Check-in]] | ⬜ To do | [[Check-in Story\|Story]] | [[Check-in Frontend Requirements\|Req.]] | [[Check-in Backend Delivery\|Delivery]] · [[Check-in Backend Integration\|Integration]] | [[Check-in Frontend Delivery\|Delivery]] | [[Check-in QA Backend\|Backend]] · [[Check-in QA Frontend\|Frontend]] |
+| [[F-51 Event Analytics & Reports]] | ⬜ To do | [[Event Analytics & Reports Story\|Story]] | [[Event Analytics & Reports Frontend Requirements\|Req.]] | [[Event Analytics & Reports Backend Delivery\|Delivery]] · [[Event Analytics & Reports Backend Integration\|Integration]] | [[Event Analytics & Reports Frontend Delivery\|Delivery]] | [[Event Analytics & Reports QA Backend\|Backend]] · [[Event Analytics & Reports QA Frontend\|Frontend]] |
 
-- **Organizer Workspace**: not written yet. An approved company creates its events and runs them; it builds on the approval the Admin Console gives.
+One web app, two workspaces (decided by Omar Fostok 2026-11-30):
+
+- **Admin Console**, for Social Pin staff (super admin and operators): [[F-42 Operator Panel]] (accounts, roles, audit, stats; moved here from [[M-08 Platform & Cross-cutting Module]]) and [[F-44 Organizers & Events Oversight]].
+- **Organizer Workspace**, for an approved company: [[F-45 Organizer Account & Team]] → [[F-46 Event Setup & Publishing]] → [[F-47 Tickets & Registration]] → [[F-48 Attendees]], [[F-49 Exhibitors & Booths]] → [[F-50 Check-in]] → [[F-51 Event Analytics & Reports]].
+
+The mobile side of events stays in [[M-05 Events Module]] (F-21 to F-25); the organizer's side of those features is here. No prototype screens exist for the Dashboard yet.
 
 ## Product rules
 
@@ -36,3 +48,4 @@ A module is the sum of its features; a feature is the sum of its cards, and all 
 
 - 2026-11-30 · created on Omar Fostok's word, after the `modules[]` entry (`09b60ee6`); M-10, since M-09 stays retired. [[F-42 Operator Panel]] moves in next, by `/admin`.
 - 2026-11-30 · [[F-42 Operator Panel]] moved in from [[M-08 Platform & Cross-cutting Module]], with [[S-117 Operator Panel Story]]; the name and the code kept · `/admin`
+- 2026-11-30 · F-44 to F-51 created on Omar Fostok's word: the Admin Console's organizer oversight and the seven Organizer Workspace features; the module is one web app with two workspaces, and the mobile side of events stays in [[M-05 Events Module]]

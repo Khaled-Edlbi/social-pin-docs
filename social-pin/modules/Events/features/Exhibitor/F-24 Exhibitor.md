@@ -6,7 +6,7 @@ feature: exhibitor
 screens: [s63, s64, s65]
 related: ["F-12 View As & Pin Views"]
 created: 2026-10-15
-updated: 2026-11-01
+updated: 2026-11-30
 tags: [feature, module/events]
 ---
 
@@ -17,6 +17,8 @@ tags: [feature, module/events]
 **Layers:** [[S-59 Exhibitor Story|Story]] · [[FR-24 Exhibitor Frontend Requirements|Frontend Requirements]] · [[BD-24 Exhibitor Backend Delivery|Backend Delivery]] · [[Exhibitor Backend Integration|Backend Integration]] · [[Exhibitor Frontend Delivery|Frontend Delivery]] · [[Exhibitor QA Backend|QA Backend]] · [[Exhibitor QA Frontend|QA Frontend]]
 
 Business account setup and business Ring (s63), team on the stand, "Discoverable via Gemma" toggle, booth analytics and leads CSV export (s65), organizer touchpoints (invitation, requested files, booth and payment status).
+
+**Organizer's side:** in [[M-10 Dashboard Module]] since 2026-11-30 (decided by Omar Fostok): inviting exhibitors, booths and catalogue approval in [[F-49 Exhibitors & Booths]], leads per exhibitor in the organizer's reports in [[F-51 Event Analytics & Reports]]. This card keeps the exhibitor's own side.
 
 ## Design reference
 

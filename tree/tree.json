@@ -214,6 +214,14 @@
     "F-38 Linked Accounts (OAuth)": "feature:linked-accounts",
     "F-39 Notifications": "feature:notifications",
     "F-42 Operator Panel": "feature:operator-panel",
+    "F-44 Organizers & Events Oversight": "feature:organizers-oversight",
+    "F-45 Organizer Account & Team": "feature:organizer-account",
+    "F-46 Event Setup & Publishing": "feature:event-setup",
+    "F-47 Tickets & Registration": "feature:tickets-registration",
+    "F-48 Attendees": "feature:attendees",
+    "F-49 Exhibitors & Booths": "feature:exhibitors-booths",
+    "F-50 Check-in": "feature:check-in",
+    "F-51 Event Analytics & Reports": "feature:event-analytics",
     "FD-04 Account Frontend Delivery": "frontend-delivery:account",
     "FD-05 Auth & Sign-up Frontend Delivery": "frontend-delivery:auth",
     "FD-06 Counts Frontend Delivery": "frontend-delivery:counts",
@@ -583,6 +591,14 @@
     "F-38": "feature:linked-accounts",
     "F-39": "feature:notifications",
     "F-42": "feature:operator-panel",
+    "F-44": "feature:organizers-oversight",
+    "F-45": "feature:organizer-account",
+    "F-46": "feature:event-setup",
+    "F-47": "feature:tickets-registration",
+    "F-48": "feature:attendees",
+    "F-49": "feature:exhibitors-booths",
+    "F-50": "feature:check-in",
+    "F-51": "feature:event-analytics",
     "FD-04": "frontend-delivery:account",
     "FD-05": "frontend-delivery:auth",
     "FD-06": "frontend-delivery:counts",
@@ -8096,7 +8112,7 @@
       "backend-delivery": 39,
       "backend-integration": 16,
       "decision": 38,
-      "feature": 40,
+      "feature": 48,
       "frontend-delivery": 21,
       "frontend-requirements": 39,
       "module": 9,
@@ -8109,20 +8125,20 @@
     },
     "byLayer": {
       "backend": 63,
-      "business": 195,
+      "business": 203,
       "frontend": 64,
       "qa": 22,
       "shared": 10
     },
     "concepts": 379,
     "decisions": 39,
-    "edges": 10454,
-    "features": 40,
+    "edges": 10654,
+    "features": 48,
     "layerNotes": 177,
     "modules": 9,
-    "notes": 386,
+    "notes": 394,
     "partial": 14,
-    "placeholders": 101,
+    "placeholders": 157,
     "records": 38
   },
   "deadlines": {
@@ -9210,6 +9226,56 @@
       "to": "story:discover-hub"
     },
     {
+      "from": "feature:attendees",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
       "from": "frontend-requirements:badge-qr",
       "kind": "affects",
       "to": "backend-delivery:badge-qr"
@@ -9845,6 +9911,16 @@
       "to": "backend-integration:pincast"
     },
     {
+      "from": "backend-delivery:attendees",
+      "kind": "blocks",
+      "to": "backend-integration:attendees"
+    },
+    {
+      "from": "backend-delivery:attendees",
+      "kind": "blocks",
+      "to": "qa-backend:attendees"
+    },
+    {
       "from": "backend-delivery:audit-log",
       "kind": "blocks",
       "to": "backend-integration:audit-log"
@@ -9853,6 +9929,16 @@
       "from": "backend-delivery:audit-log",
       "kind": "blocks",
       "to": "qa-backend:audit-log"
+    },
+    {
+      "from": "backend-delivery:check-in",
+      "kind": "blocks",
+      "to": "backend-integration:check-in"
+    },
+    {
+      "from": "backend-delivery:check-in",
+      "kind": "blocks",
+      "to": "qa-backend:check-in"
     },
     {
       "from": "backend-delivery:cleanup-jobs",
@@ -9925,6 +10011,16 @@
       "to": "qa-backend:error-contract"
     },
     {
+      "from": "backend-delivery:event-analytics",
+      "kind": "blocks",
+      "to": "backend-integration:event-analytics"
+    },
+    {
+      "from": "backend-delivery:event-analytics",
+      "kind": "blocks",
+      "to": "qa-backend:event-analytics"
+    },
+    {
       "from": "backend-delivery:event-ring-auto",
       "kind": "blocks",
       "to": "backend-integration:event-ring-auto"
@@ -9933,6 +10029,16 @@
       "from": "backend-delivery:event-ring-auto",
       "kind": "blocks",
       "to": "qa-backend:event-ring-auto"
+    },
+    {
+      "from": "backend-delivery:event-setup",
+      "kind": "blocks",
+      "to": "backend-integration:event-setup"
+    },
+    {
+      "from": "backend-delivery:event-setup",
+      "kind": "blocks",
+      "to": "qa-backend:event-setup"
     },
     {
       "from": "backend-delivery:events-before",
@@ -9963,6 +10069,16 @@
       "from": "backend-delivery:exhibitor",
       "kind": "blocks",
       "to": "qa-backend:exhibitor"
+    },
+    {
+      "from": "backend-delivery:exhibitors-booths",
+      "kind": "blocks",
+      "to": "backend-integration:exhibitors-booths"
+    },
+    {
+      "from": "backend-delivery:exhibitors-booths",
+      "kind": "blocks",
+      "to": "qa-backend:exhibitors-booths"
     },
     {
       "from": "backend-delivery:gemma",
@@ -10035,6 +10151,26 @@
       "to": "qa-backend:operator-panel"
     },
     {
+      "from": "backend-delivery:organizer-account",
+      "kind": "blocks",
+      "to": "backend-integration:organizer-account"
+    },
+    {
+      "from": "backend-delivery:organizer-account",
+      "kind": "blocks",
+      "to": "qa-backend:organizer-account"
+    },
+    {
+      "from": "backend-delivery:organizers-oversight",
+      "kind": "blocks",
+      "to": "backend-integration:organizers-oversight"
+    },
+    {
+      "from": "backend-delivery:organizers-oversight",
+      "kind": "blocks",
+      "to": "qa-backend:organizers-oversight"
+    },
+    {
       "from": "backend-delivery:payments",
       "kind": "blocks",
       "to": "backend-integration:payments"
@@ -10065,6 +10201,16 @@
       "to": "qa-backend:subscription"
     },
     {
+      "from": "backend-delivery:tickets-registration",
+      "kind": "blocks",
+      "to": "backend-integration:tickets-registration"
+    },
+    {
+      "from": "backend-delivery:tickets-registration",
+      "kind": "blocks",
+      "to": "qa-backend:tickets-registration"
+    },
+    {
       "from": "backend-delivery:widgets",
       "kind": "blocks",
       "to": "backend-integration:widgets"
@@ -10075,9 +10221,19 @@
       "to": "qa-backend:widgets"
     },
     {
+      "from": "backend-integration:attendees",
+      "kind": "blocks",
+      "to": "frontend-delivery:attendees"
+    },
+    {
       "from": "backend-integration:audit-log",
       "kind": "blocks",
       "to": "frontend-delivery:audit-log"
+    },
+    {
+      "from": "backend-integration:check-in",
+      "kind": "blocks",
+      "to": "frontend-delivery:check-in"
     },
     {
       "from": "backend-integration:cleanup-jobs",
@@ -10115,9 +10271,19 @@
       "to": "frontend-delivery:error-contract"
     },
     {
+      "from": "backend-integration:event-analytics",
+      "kind": "blocks",
+      "to": "frontend-delivery:event-analytics"
+    },
+    {
       "from": "backend-integration:event-ring-auto",
       "kind": "blocks",
       "to": "frontend-delivery:event-ring-auto"
+    },
+    {
+      "from": "backend-integration:event-setup",
+      "kind": "blocks",
+      "to": "frontend-delivery:event-setup"
     },
     {
       "from": "backend-integration:events-before",
@@ -10133,6 +10299,11 @@
       "from": "backend-integration:exhibitor",
       "kind": "blocks",
       "to": "frontend-delivery:exhibitor"
+    },
+    {
+      "from": "backend-integration:exhibitors-booths",
+      "kind": "blocks",
+      "to": "frontend-delivery:exhibitors-booths"
     },
     {
       "from": "backend-integration:gemma",
@@ -10170,6 +10341,16 @@
       "to": "frontend-delivery:operator-panel"
     },
     {
+      "from": "backend-integration:organizer-account",
+      "kind": "blocks",
+      "to": "frontend-delivery:organizer-account"
+    },
+    {
+      "from": "backend-integration:organizers-oversight",
+      "kind": "blocks",
+      "to": "frontend-delivery:organizers-oversight"
+    },
+    {
       "from": "backend-integration:payments",
       "kind": "blocks",
       "to": "frontend-delivery:payments"
@@ -10185,14 +10366,29 @@
       "to": "frontend-delivery:subscription"
     },
     {
+      "from": "backend-integration:tickets-registration",
+      "kind": "blocks",
+      "to": "frontend-delivery:tickets-registration"
+    },
+    {
       "from": "backend-integration:widgets",
       "kind": "blocks",
       "to": "frontend-delivery:widgets"
     },
     {
+      "from": "frontend-delivery:attendees",
+      "kind": "blocks",
+      "to": "qa-frontend:attendees"
+    },
+    {
       "from": "frontend-delivery:audit-log",
       "kind": "blocks",
       "to": "qa-frontend:audit-log"
+    },
+    {
+      "from": "frontend-delivery:check-in",
+      "kind": "blocks",
+      "to": "qa-frontend:check-in"
     },
     {
       "from": "frontend-delivery:cleanup-jobs",
@@ -10230,9 +10426,19 @@
       "to": "qa-frontend:error-contract"
     },
     {
+      "from": "frontend-delivery:event-analytics",
+      "kind": "blocks",
+      "to": "qa-frontend:event-analytics"
+    },
+    {
       "from": "frontend-delivery:event-ring-auto",
       "kind": "blocks",
       "to": "qa-frontend:event-ring-auto"
+    },
+    {
+      "from": "frontend-delivery:event-setup",
+      "kind": "blocks",
+      "to": "qa-frontend:event-setup"
     },
     {
       "from": "frontend-delivery:events-before",
@@ -10248,6 +10454,11 @@
       "from": "frontend-delivery:exhibitor",
       "kind": "blocks",
       "to": "qa-frontend:exhibitor"
+    },
+    {
+      "from": "frontend-delivery:exhibitors-booths",
+      "kind": "blocks",
+      "to": "qa-frontend:exhibitors-booths"
     },
     {
       "from": "frontend-delivery:gemma",
@@ -10285,6 +10496,16 @@
       "to": "qa-frontend:operator-panel"
     },
     {
+      "from": "frontend-delivery:organizer-account",
+      "kind": "blocks",
+      "to": "qa-frontend:organizer-account"
+    },
+    {
+      "from": "frontend-delivery:organizers-oversight",
+      "kind": "blocks",
+      "to": "qa-frontend:organizers-oversight"
+    },
+    {
       "from": "frontend-delivery:payments",
       "kind": "blocks",
       "to": "qa-frontend:payments"
@@ -10300,14 +10521,29 @@
       "to": "qa-frontend:subscription"
     },
     {
+      "from": "frontend-delivery:tickets-registration",
+      "kind": "blocks",
+      "to": "qa-frontend:tickets-registration"
+    },
+    {
       "from": "frontend-delivery:widgets",
       "kind": "blocks",
       "to": "qa-frontend:widgets"
     },
     {
+      "from": "frontend-requirements:attendees",
+      "kind": "blocks",
+      "to": "backend-delivery:attendees"
+    },
+    {
       "from": "frontend-requirements:audit-log",
       "kind": "blocks",
       "to": "backend-delivery:audit-log"
+    },
+    {
+      "from": "frontend-requirements:check-in",
+      "kind": "blocks",
+      "to": "backend-delivery:check-in"
     },
     {
       "from": "frontend-requirements:cleanup-jobs",
@@ -10340,9 +10576,19 @@
       "to": "backend-delivery:e2e-tests"
     },
     {
+      "from": "frontend-requirements:event-analytics",
+      "kind": "blocks",
+      "to": "backend-delivery:event-analytics"
+    },
+    {
       "from": "frontend-requirements:event-ring-auto",
       "kind": "blocks",
       "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "frontend-requirements:event-setup",
+      "kind": "blocks",
+      "to": "backend-delivery:event-setup"
     },
     {
       "from": "frontend-requirements:events-before",
@@ -10358,6 +10604,11 @@
       "from": "frontend-requirements:exhibitor",
       "kind": "blocks",
       "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "frontend-requirements:exhibitors-booths",
+      "kind": "blocks",
+      "to": "backend-delivery:exhibitors-booths"
     },
     {
       "from": "frontend-requirements:gemma",
@@ -10395,6 +10646,16 @@
       "to": "backend-delivery:operator-panel"
     },
     {
+      "from": "frontend-requirements:organizer-account",
+      "kind": "blocks",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
+      "from": "frontend-requirements:organizers-oversight",
+      "kind": "blocks",
+      "to": "backend-delivery:organizers-oversight"
+    },
+    {
       "from": "frontend-requirements:payments",
       "kind": "blocks",
       "to": "backend-delivery:payments"
@@ -10410,6 +10671,11 @@
       "to": "backend-delivery:subscription"
     },
     {
+      "from": "frontend-requirements:tickets-registration",
+      "kind": "blocks",
+      "to": "backend-delivery:tickets-registration"
+    },
+    {
       "from": "frontend-requirements:widgets",
       "kind": "blocks",
       "to": "backend-delivery:widgets"
@@ -10420,9 +10686,34 @@
       "to": "story:onboarding-imports"
     },
     {
+      "from": "story:attendees",
+      "kind": "blocks",
+      "to": "frontend-requirements:attendees"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "blocks",
+      "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "blocks",
+      "to": "frontend-requirements:event-analytics"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "blocks",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
       "from": "story:events-during",
       "kind": "blocks",
       "to": "frontend-requirements:events-during"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "blocks",
+      "to": "frontend-requirements:exhibitors-booths"
     },
     {
       "from": "story:gemma",
@@ -10433,6 +10724,21 @@
       "from": "story:operator-panel",
       "kind": "blocks",
       "to": "frontend-requirements:operator-panel"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "blocks",
+      "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "blocks",
+      "to": "frontend-requirements:organizers-oversight"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "blocks",
+      "to": "frontend-requirements:tickets-registration"
     },
     {
       "from": "needs-decision:ND-01",
@@ -11153,6 +11459,81 @@
       "from": "backend-integration:ring-projection",
       "kind": "depends",
       "to": "backend-delivery:ring-projection"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "depends",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "depends",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "depends",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "depends",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "depends",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "depends",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "depends",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "depends",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "depends",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "depends",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "depends",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "depends",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "depends",
+      "to": "feature:payments"
     },
     {
       "from": "frontend-delivery:auth",
@@ -29360,6 +29741,46 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:audit-log",
       "kind": "related",
       "to": "feature:auth"
@@ -29481,6 +29902,41 @@
     },
     {
       "from": "feature:badge-qr",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:check-in",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -29810,6 +30266,41 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "related",
       "to": "feature:events-before"
@@ -29851,6 +30342,51 @@
     },
     {
       "from": "feature:event-ring-auto",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:event-setup",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -29981,6 +30517,41 @@
     },
     {
       "from": "feature:exhibitor",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:exhibitors-booths",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -30248,6 +30819,71 @@
       "from": "feature:operator-panel",
       "kind": "related",
       "to": "story:delegated-admins"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "related",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "related",
+      "to": "project:spec-map"
     },
     {
       "from": "feature:payments",
@@ -30661,6 +31297,36 @@
     },
     {
       "from": "feature:subscription",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:tickets-registration",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -80862,6 +81528,41 @@
       "to": "story:app-shell"
     },
     {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "backend-delivery:attendees"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "backend-integration:attendees"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "frontend-delivery:attendees"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "frontend-requirements:attendees"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "qa-backend:attendees"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "qa-frontend:attendees"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
+      "to": "story:attendees"
+    },
+    {
       "from": "feature:audit-log",
       "kind": "tree",
       "to": "backend-delivery:audit-log"
@@ -80970,6 +81671,41 @@
       "from": "feature:badge-qr",
       "kind": "tree",
       "to": "story:badge-qr"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "backend-delivery:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "backend-integration:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "frontend-delivery:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "qa-backend:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "qa-frontend:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "story:check-in"
     },
     {
       "from": "feature:cleanup-jobs",
@@ -81332,6 +82068,41 @@
       "to": "story:error-contract"
     },
     {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "backend-delivery:event-analytics"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "backend-integration:event-analytics"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "frontend-delivery:event-analytics"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "frontend-requirements:event-analytics"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "qa-backend:event-analytics"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "qa-frontend:event-analytics"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
+      "to": "story:event-analytics"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "tree",
       "to": "backend-delivery:event-ring-auto"
@@ -81365,6 +82136,41 @@
       "from": "feature:event-ring-auto",
       "kind": "tree",
       "to": "story:event-ring-auto"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "backend-integration:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "frontend-delivery:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "qa-backend:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "qa-frontend:event-setup"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "story:event-setup"
     },
     {
       "from": "feature:events-before",
@@ -81470,6 +82276,41 @@
       "from": "feature:exhibitor",
       "kind": "tree",
       "to": "story:exhibitor"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "backend-delivery:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "backend-integration:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "frontend-delivery:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "qa-backend:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "qa-frontend:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "story:exhibitors-booths"
     },
     {
       "from": "feature:files",
@@ -81765,6 +82606,76 @@
       "from": "feature:operator-panel",
       "kind": "tree",
       "to": "story:operator-panel"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "backend-integration:organizer-account"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "frontend-delivery:organizer-account"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "qa-backend:organizer-account"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "qa-frontend:organizer-account"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "backend-delivery:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "backend-integration:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "frontend-delivery:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "frontend-requirements:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "qa-backend:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "qa-frontend:organizers-oversight"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "story:organizers-oversight"
     },
     {
       "from": "feature:payments",
@@ -82207,6 +83118,41 @@
       "to": "story:subscription"
     },
     {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "backend-delivery:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "backend-integration:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "frontend-delivery:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "qa-backend:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "qa-frontend:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "feature:view-as",
       "kind": "tree",
       "to": "backend-delivery:view-as"
@@ -82489,7 +83435,47 @@
     {
       "from": "module:dashboard",
       "kind": "tree",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
       "to": "feature:operator-panel"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:tickets-registration"
     },
     {
       "from": "module:discovery",
@@ -84259,7 +85245,17 @@
     {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
+      "to": "module:dashboard"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "wikilink",
+      "to": "module:dashboard"
     },
     {
       "from": "feature:events-before",
@@ -84269,7 +85265,17 @@
     {
       "from": "feature:events-during",
       "kind": "wikilink",
+      "to": "module:dashboard"
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "wikilink",
+      "to": "module:dashboard"
     },
     {
       "from": "feature:exhibitor",
@@ -84345,6 +85351,11 @@
       "from": "feature:pincast",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "wikilink",
+      "to": "module:dashboard"
     },
     {
       "from": "feature:post-event",
@@ -85510,6 +86521,11 @@
       "from": "module:connections",
       "kind": "wikilink",
       "to": "story:connections"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "module:events"
     },
     {
       "from": "module:dashboard",
@@ -89567,6 +90583,26 @@
       "name": "M-10 Dashboard Module",
       "type": "module"
     },
+    "social-pin/modules/Dashboard/features/Attendees/F-48 Attendees.md": {
+      "name": "F-48 Attendees",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Check-in/F-50 Check-in.md": {
+      "name": "F-50 Check-in",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Event Analytics & Reports/F-51 Event Analytics & Reports.md": {
+      "name": "F-51 Event Analytics & Reports",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Event Setup & Publishing/F-46 Event Setup & Publishing.md": {
+      "name": "F-46 Event Setup & Publishing",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Exhibitors & Booths/F-49 Exhibitors & Booths.md": {
+      "name": "F-49 Exhibitors & Booths",
+      "type": "feature"
+    },
     "social-pin/modules/Dashboard/features/Operator Panel/F-42 Operator Panel.md": {
       "name": "F-42 Operator Panel",
       "type": "feature"
@@ -89574,6 +90610,18 @@
     "social-pin/modules/Dashboard/features/Operator Panel/S-117 Operator Panel Story.md": {
       "name": "S-117 Operator Panel Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Organizer Account & Team/F-45 Organizer Account & Team.md": {
+      "name": "F-45 Organizer Account & Team",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Organizers & Events Oversight/F-44 Organizers & Events Oversight.md": {
+      "name": "F-44 Organizers & Events Oversight",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md": {
+      "name": "F-47 Tickets & Registration",
+      "type": "feature"
     },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
@@ -91065,6 +92113,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "backend-delivery:attendees": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:attendees",
+          "title": "Attendees Frontend Requirements",
+          "why": "Attendees Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:attendees",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Attendees Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:audit-log": {
       "affects": [],
       "blockedBy": [
@@ -91402,6 +92498,54 @@
       "title": "BD-18 Badge & QR Backend Delivery",
       "unmet": [],
       "updated": "2026-11-09"
+    },
+    "backend-delivery:check-in": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:check-in",
+          "title": "Check-in Frontend Requirements",
+          "why": "Check-in Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:check-in",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Check-in Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:cleanup-jobs": {
       "affects": [],
@@ -92393,6 +93537,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "backend-delivery:event-analytics": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:event-analytics",
+          "title": "Event Analytics & Reports Frontend Requirements",
+          "why": "Event Analytics & Reports Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:event-analytics",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Event Analytics & Reports Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:event-ring-auto": {
       "affects": [],
       "blockedBy": [
@@ -92447,6 +93639,54 @@
       "title": "BD-21 Event Ring Auto-creation Backend Delivery",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "backend-delivery:event-setup": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:event-setup",
+          "title": "Event Setup & Publishing Frontend Requirements",
+          "why": "Event Setup & Publishing Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:event-setup",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Event Setup & Publishing Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:events-before": {
       "affects": [],
@@ -92623,6 +93863,54 @@
       "title": "BD-24 Exhibitor Backend Delivery",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "backend-delivery:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:exhibitors-booths",
+          "title": "Exhibitors & Booths Frontend Requirements",
+          "why": "Exhibitors & Booths Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:exhibitors-booths",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Exhibitors & Booths Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:files": {
       "affects": [],
@@ -93129,6 +94417,102 @@
       "task": null,
       "template": "templates/Backend Delivery Template.md",
       "title": "Operator Panel Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-delivery:organizer-account": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:organizer-account",
+          "title": "Organizer Account & Team Frontend Requirements",
+          "why": "Organizer Account & Team Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:organizer-account",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Organizer Account & Team Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-delivery:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:organizers-oversight",
+          "title": "Organizers & Events Oversight Frontend Requirements",
+          "why": "Organizers & Events Oversight Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:organizers-oversight",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Organizers & Events Oversight Backend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -94495,6 +95879,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "backend-delivery:tickets-registration": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:tickets-registration",
+          "title": "Tickets & Registration Frontend Requirements",
+          "why": "Tickets & Registration Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:tickets-registration",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Tickets & Registration Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:view-as": {
       "affects": [],
       "blockedBy": [],
@@ -94806,6 +96238,54 @@
       "title": "BI-01 Account Backend Integration",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "backend-integration:attendees": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:attendees",
+          "title": "Attendees Backend Delivery",
+          "why": "Attendees Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:attendees",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Attendees Backend Integration",
+      "unmet": [],
+      "updated": null
     },
     "backend-integration:audit-log": {
       "affects": [],
@@ -95128,6 +96608,54 @@
       "title": "BI-15 Badge & QR Backend Integration",
       "unmet": [],
       "updated": "2026-11-09"
+    },
+    "backend-integration:check-in": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:check-in",
+          "title": "Check-in Backend Delivery",
+          "why": "Check-in Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:check-in",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Check-in Backend Integration",
+      "unmet": [],
+      "updated": null
     },
     "backend-integration:cleanup-jobs": {
       "affects": [],
@@ -95999,6 +97527,54 @@
       "unmet": [],
       "updated": null
     },
+    "backend-integration:event-analytics": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-analytics",
+          "title": "Event Analytics & Reports Backend Delivery",
+          "why": "Event Analytics & Reports Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:event-analytics",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Event Analytics & Reports Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:event-ring-auto": {
       "affects": [],
       "blockedBy": [
@@ -96044,6 +97620,54 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Event Ring Auto-creation Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:event-setup": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-setup",
+          "title": "Event Setup & Publishing Backend Delivery",
+          "why": "Event Setup & Publishing Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:event-setup",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Event Setup & Publishing Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -96188,6 +97812,54 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Exhibitor Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:exhibitors-booths",
+          "title": "Exhibitors & Booths Backend Delivery",
+          "why": "Exhibitors & Booths Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:exhibitors-booths",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Exhibitors & Booths Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -96623,6 +98295,102 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Operator Panel Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:organizer-account": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:organizer-account",
+          "title": "Organizer Account & Team Backend Delivery",
+          "why": "Organizer Account & Team Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:organizer-account",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Organizer Account & Team Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:organizers-oversight",
+          "title": "Organizers & Events Oversight Backend Delivery",
+          "why": "Organizers & Events Oversight Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:organizers-oversight",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Organizers & Events Oversight Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -97816,6 +99584,54 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Subscription (Free vs Pro) Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:tickets-registration": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:tickets-registration",
+          "title": "Tickets & Registration Backend Delivery",
+          "why": "Tickets & Registration Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:tickets-registration",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Tickets & Registration Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -101160,6 +102976,78 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:attendees": {
+      "affects": [
+        "feature:check-in",
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-48",
+      "children": [
+        "story:attendees",
+        "frontend-requirements:attendees",
+        "backend-delivery:attendees",
+        "backend-integration:attendees",
+        "qa-backend:attendees",
+        "frontend-delivery:attendees",
+        "qa-frontend:attendees"
+      ],
+      "code": "attendees",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:tickets-registration"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Attendees",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:attendees",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Attendees",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Attendees/F-48 Attendees.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:payments",
+        "feature:tickets-registration",
+        "feature:check-in",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment status and whether they have checked in. From here the organizer gives…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-48 Attendees",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "feature:audit-log": {
       "affects": [],
       "blockedBy": [],
@@ -101425,6 +103313,78 @@
       "unmet": [],
       "updated": "2026-11-08"
     },
+    "feature:check-in": {
+      "affects": [
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-50",
+      "children": [
+        "story:check-in",
+        "frontend-requirements:check-in",
+        "backend-delivery:check-in",
+        "backend-integration:check-in",
+        "qa-backend:check-in",
+        "frontend-delivery:check-in",
+        "qa-frontend:check-in"
+      ],
+      "code": "check-in",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:attendees",
+        "feature:events-during"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Check-in",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:check-in",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Check-in",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Check-in/F-50 Check-in.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:attendees",
+        "feature:organizer-account",
+        "feature:events-during",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "At the door, the organizer's door scanners scan each attendee's event pass, the 60-second rotating code the app shows (F-23 Events During, s56), and let them in. The organizer watches live counts…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-50 Check-in",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "feature:cleanup-jobs": {
       "affects": [],
       "blockedBy": [],
@@ -101614,6 +103574,9 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "feature:exhibitors-booths",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
         "feature:exhibitor",
         "feature:ring-members",
         "feature:ring-invitations",
@@ -102249,6 +104212,78 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:event-analytics": {
+      "affects": [],
+      "blockedBy": [],
+      "card": "F-51",
+      "children": [
+        "story:event-analytics",
+        "frontend-requirements:event-analytics",
+        "backend-delivery:event-analytics",
+        "backend-integration:event-analytics",
+        "qa-backend:event-analytics",
+        "frontend-delivery:event-analytics",
+        "qa-frontend:event-analytics"
+      ],
+      "code": "event-analytics",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:attendees",
+        "feature:check-in",
+        "feature:post-event"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Event Analytics & Reports",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:event-analytics",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Event Analytics & Reports",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Event Analytics & Reports/F-51 Event Analytics & Reports.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:attendees",
+        "feature:check-in",
+        "feature:exhibitors-booths",
+        "feature:exhibitor",
+        "feature:post-event",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "How an event went, for its organizer: registrations, attendance, the activity at the event in aggregate, the leads each exhibitor collected, and the post-event report. Everything here is a count;…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-51 Event Analytics & Reports",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "feature:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
@@ -102290,6 +104325,7 @@
       "priority": null,
       "related": [
         "feature:payments",
+        "feature:event-setup",
         "feature:view-as",
         "feature:rings",
         "feature:events-before",
@@ -102324,7 +104360,81 @@
       "task": null,
       "title": "F-21 Event Ring Auto-creation",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
+    },
+    "feature:event-setup": {
+      "affects": [
+        "feature:tickets-registration",
+        "feature:exhibitors-booths"
+      ],
+      "blockedBy": [],
+      "card": "F-46",
+      "children": [
+        "story:event-setup",
+        "frontend-requirements:event-setup",
+        "backend-delivery:event-setup",
+        "backend-integration:event-setup",
+        "qa-backend:event-setup",
+        "frontend-delivery:event-setup",
+        "qa-frontend:event-setup"
+      ],
+      "code": "event-setup",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:organizer-account"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Event Setup & Publishing",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:event-setup",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Event Setup & Publishing",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Event Setup & Publishing/F-46 Event Setup & Publishing.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:events-before",
+        "feature:event-ring-auto",
+        "feature:organizer-account",
+        "feature:tickets-registration",
+        "feature:exhibitors-booths",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map",
+        "feature:organizers-oversight"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "An approved organizer's team creates an event: its details, venue, dates, agenda and speakers. The event moves through draft, published and ended; only a published event is seen by people in the…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-46 Event Setup & Publishing",
+      "unmet": [],
+      "updated": "2026-11-30"
     },
     "feature:events-before": {
       "affects": [],
@@ -102367,6 +104477,8 @@
       "priority": null,
       "related": [
         "feature:payments",
+        "feature:event-setup",
+        "feature:tickets-registration",
         "feature:event-ring-auto",
         "feature:rings",
         "feature:events-during",
@@ -102405,7 +104517,7 @@
       "task": null,
       "title": "F-22 Events Before",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
     },
     "feature:events-during": {
       "affects": [],
@@ -102448,6 +104560,8 @@
       "priority": null,
       "related": [
         "feature:subscription",
+        "feature:check-in",
+        "feature:exhibitors-booths",
         "feature:badge-qr",
         "feature:event-ring-auto",
         "feature:events-before",
@@ -102491,7 +104605,7 @@
       "task": null,
       "title": "F-23 Events During",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
     },
     "feature:exhibitor": {
       "affects": [],
@@ -102533,6 +104647,8 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:event-analytics",
+        "feature:exhibitors-booths",
         "feature:events-during",
         "feature:view-as",
         "feature:companies",
@@ -102567,7 +104683,80 @@
       "task": null,
       "title": "F-24 Exhibitor",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
+    },
+    "feature:exhibitors-booths": {
+      "affects": [
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-49",
+      "children": [
+        "story:exhibitors-booths",
+        "frontend-requirements:exhibitors-booths",
+        "backend-delivery:exhibitors-booths",
+        "backend-integration:exhibitors-booths",
+        "qa-backend:exhibitors-booths",
+        "frontend-delivery:exhibitors-booths",
+        "qa-frontend:exhibitors-booths"
+      ],
+      "code": "exhibitors-booths",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup",
+        "feature:exhibitor"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Exhibitors & Booths",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:exhibitors-booths",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Exhibitors & Booths",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Exhibitors & Booths/F-49 Exhibitors & Booths.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:event-analytics",
+        "feature:event-setup",
+        "feature:events-during",
+        "feature:companies",
+        "feature:exhibitor",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The organizer brings exhibitors to an event: invites exhibitor companies, assigns their booths, draws the floor map, approves what each exhibitor puts in the catalogue, and sets up the lounges.…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-49 Exhibitors & Booths",
+      "unmet": [],
+      "updated": "2026-11-30"
     },
     "feature:files": {
       "affects": [],
@@ -103191,7 +105380,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "feature:organizers-oversight"
       ],
       "release": null,
       "resolution": null,
@@ -103209,6 +105399,151 @@
       ],
       "task": null,
       "title": "F-42 Operator Panel",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "feature:organizer-account": {
+      "affects": [
+        "feature:event-setup",
+        "feature:check-in"
+      ],
+      "blockedBy": [],
+      "card": "F-45",
+      "children": [
+        "story:organizer-account",
+        "frontend-requirements:organizer-account",
+        "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
+        "qa-backend:organizer-account",
+        "frontend-delivery:organizer-account",
+        "qa-frontend:organizer-account"
+      ],
+      "code": "organizer-account",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:companies",
+        "feature:organizers-oversight"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Organizer Account & Team",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:organizer-account",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Organizer Account & Team",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Organizer Account & Team/F-45 Organizer Account & Team.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:check-in",
+        "feature:event-setup",
+        "feature:companies",
+        "feature:organizers-oversight",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The way into the Organizer Workspace. A company owner turns on \"Organize events\" for their company and signs in to the Dashboard with the same Social Pin account they use in the app; there is no…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-45 Organizer Account & Team",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "feature:organizers-oversight": {
+      "affects": [
+        "feature:organizer-account"
+      ],
+      "blockedBy": [],
+      "card": "F-44",
+      "children": [
+        "story:organizers-oversight",
+        "frontend-requirements:organizers-oversight",
+        "backend-delivery:organizers-oversight",
+        "backend-integration:organizers-oversight",
+        "qa-backend:organizers-oversight",
+        "frontend-delivery:organizers-oversight",
+        "qa-frontend:organizers-oversight"
+      ],
+      "code": "organizers-oversight",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:operator-panel",
+        "feature:companies"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Organizers & Events Oversight",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:organizers-oversight",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Organizers & Events Oversight",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Organizers & Events Oversight/F-44 Organizers & Events Oversight.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:organizer-account",
+        "feature:event-setup",
+        "feature:operator-panel",
+        "feature:companies",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "Social Pin staff, in the Admin Console, decide which companies may organize events and keep watch over the events that run. A company asks to organize; staff approve or decline the request, or…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-44 Organizers & Events Oversight",
       "unmet": [],
       "updated": "2026-11-30"
     },
@@ -103260,6 +105595,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:attendees",
+        "feature:tickets-registration",
         "needs-decision:ND-07",
         "story:events-before"
       ],
@@ -103494,6 +105831,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:event-analytics",
         "feature:event-ring-auto",
         "feature:view-as",
         "feature:rings",
@@ -103527,7 +105865,7 @@
       "task": null,
       "title": "F-25 Post-Event",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
     },
     "feature:profiles": {
       "affects": [],
@@ -104208,6 +106546,78 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:tickets-registration": {
+      "affects": [
+        "feature:attendees"
+      ],
+      "blockedBy": [],
+      "card": "F-47",
+      "children": [
+        "story:tickets-registration",
+        "frontend-requirements:tickets-registration",
+        "backend-delivery:tickets-registration",
+        "backend-integration:tickets-registration",
+        "qa-backend:tickets-registration",
+        "frontend-delivery:tickets-registration",
+        "qa-frontend:tickets-registration"
+      ],
+      "code": "tickets-registration",
+      "created": "2026-11-30",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup",
+        "feature:payments"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Tickets & Registration",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:tickets-registration",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Tickets & Registration",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:attendees",
+        "feature:event-setup",
+        "feature:events-before",
+        "feature:payments",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The organizer decides how people get into an event: free tickets (RSVP) and paid levels and packages, their prices, the capacity of each and when it is sold out, and the questions people answer…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-47 Tickets & Registration",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "feature:view-as": {
       "affects": [],
       "blockedBy": [],
@@ -104584,6 +106994,54 @@
       "unmet": [],
       "updated": "2026-11-24"
     },
+    "frontend-delivery:attendees": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:attendees",
+          "title": "Attendees Backend Integration",
+          "why": "Attendees Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:attendees",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Attendees Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:audit-log": {
       "affects": [],
       "blockedBy": [
@@ -104932,6 +107390,54 @@
       "title": "FD-16 Badge & QR Frontend Delivery",
       "unmet": [],
       "updated": "2026-11-24"
+    },
+    "frontend-delivery:check-in": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:check-in",
+          "title": "Check-in Backend Integration",
+          "why": "Check-in Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:check-in",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Check-in Frontend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "frontend-delivery:cleanup-jobs": {
       "affects": [],
@@ -105729,6 +108235,54 @@
       "unmet": [],
       "updated": null
     },
+    "frontend-delivery:event-analytics": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:event-analytics",
+          "title": "Event Analytics & Reports Backend Integration",
+          "why": "Event Analytics & Reports Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:event-analytics",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Event Analytics & Reports Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:event-ring-auto": {
       "affects": [],
       "blockedBy": [
@@ -105774,6 +108328,54 @@
       "task": null,
       "template": "templates/Frontend Delivery Template.md",
       "title": "Event Ring Auto-creation Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:event-setup": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:event-setup",
+          "title": "Event Setup & Publishing Backend Integration",
+          "why": "Event Setup & Publishing Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:event-setup",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Event Setup & Publishing Frontend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -105918,6 +108520,54 @@
       "task": null,
       "template": "templates/Frontend Delivery Template.md",
       "title": "Exhibitor Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:exhibitors-booths",
+          "title": "Exhibitors & Booths Backend Integration",
+          "why": "Exhibitors & Booths Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:exhibitors-booths",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Exhibitors & Booths Frontend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -106387,6 +109037,102 @@
       "task": null,
       "template": "templates/Frontend Delivery Template.md",
       "title": "Operator Panel Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:organizer-account": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:organizer-account",
+          "title": "Organizer Account & Team Backend Integration",
+          "why": "Organizer Account & Team Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:organizer-account",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Organizer Account & Team Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:organizers-oversight",
+          "title": "Organizers & Events Oversight Backend Integration",
+          "why": "Organizers & Events Oversight Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:organizers-oversight",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Organizers & Events Oversight Frontend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -107463,6 +110209,54 @@
       "unmet": [],
       "updated": null
     },
+    "frontend-delivery:tickets-registration": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:tickets-registration",
+          "title": "Tickets & Registration Backend Integration",
+          "why": "Tickets & Registration Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:tickets-registration",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Tickets & Registration Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:view-as": {
       "affects": [],
       "blockedBy": [],
@@ -107907,6 +110701,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "frontend-requirements:attendees": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:attendees",
+          "title": "Attendees Story",
+          "why": "Attendees Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:attendees",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Attendees Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:audit-log": {
       "affects": [],
       "blockedBy": [],
@@ -108207,6 +111049,54 @@
       "title": "FR-18 Badge & QR Frontend Requirements",
       "unmet": [],
       "updated": "2026-11-15"
+    },
+    "frontend-requirements:check-in": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:check-in",
+          "title": "Check-in Story",
+          "why": "Check-in Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:check-in",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Check-in Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:cleanup-jobs": {
       "affects": [],
@@ -109501,6 +112391,54 @@
       "unmet": [],
       "updated": "2026-11-15"
     },
+    "frontend-requirements:event-analytics": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:event-analytics",
+          "title": "Event Analytics & Reports Story",
+          "why": "Event Analytics & Reports Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:event-analytics",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Event Analytics & Reports Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
@@ -109595,6 +112533,54 @@
       "title": "FR-21 Event Ring Auto-creation Frontend Requirements",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "frontend-requirements:event-setup": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:event-setup",
+          "title": "Event Setup & Publishing Story",
+          "why": "Event Setup & Publishing Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:event-setup",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Event Setup & Publishing Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:events-before": {
       "affects": [],
@@ -109845,6 +112831,54 @@
       "title": "FR-24 Exhibitor Frontend Requirements",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "frontend-requirements:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:exhibitors-booths",
+          "title": "Exhibitors & Booths Story",
+          "why": "Exhibitors & Booths Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:exhibitors-booths",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Exhibitors & Booths Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:files": {
       "affects": [
@@ -110485,6 +113519,102 @@
       "task": null,
       "template": "templates/Frontend Requirements Template.md",
       "title": "Operator Panel Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-requirements:organizer-account": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:organizer-account",
+          "title": "Organizer Account & Team Story",
+          "why": "Organizer Account & Team Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:organizer-account",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Organizer Account & Team Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-requirements:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:organizers-oversight",
+          "title": "Organizers & Events Oversight Story",
+          "why": "Organizers & Events Oversight Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:organizers-oversight",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Organizers & Events Oversight Frontend Requirements",
       "unmet": [],
       "updated": null
     },
@@ -111990,6 +115120,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "frontend-requirements:tickets-registration": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:tickets-registration",
+          "title": "Tickets & Registration Story",
+          "why": "Tickets & Registration Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:tickets-registration",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Tickets & Registration Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:view-as": {
       "affects": [
         "backend-delivery:view-as"
@@ -112615,7 +115793,15 @@
       "blockedBy": [],
       "card": "M-10",
       "children": [
-        "feature:operator-panel"
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
+        "feature:operator-panel",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:tickets-registration"
       ],
       "code": null,
       "created": "2026-11-30",
@@ -112647,8 +115833,8 @@
       "resolution": null,
       "rollup": {
         "draft": 1,
-        "missing": 6,
-        "todo": 1
+        "missing": 62,
+        "todo": 9
       },
       "scope": null,
       "screens": [],
@@ -116110,7 +119296,15 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
         "feature:operator-panel",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -116227,7 +119421,15 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
         "feature:operator-panel",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -117583,7 +120785,15 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
         "feature:operator-panel",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -117688,7 +120898,15 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-setup",
+        "feature:exhibitors-booths",
         "feature:operator-panel",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -118114,6 +121332,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "qa-backend:attendees": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:attendees",
+          "title": "Attendees Backend Delivery",
+          "why": "Attendees Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:attendees",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Attendees QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:audit-log": {
       "affects": [],
       "blockedBy": [
@@ -118497,6 +121763,54 @@
       "title": "QB-16 Badge & QR QA Backend",
       "unmet": [],
       "updated": "2026-11-10"
+    },
+    "qa-backend:check-in": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:check-in",
+          "title": "Check-in Backend Delivery",
+          "why": "Check-in Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:check-in",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Check-in QA Backend",
+      "unmet": [],
+      "updated": null
     },
     "qa-backend:cleanup-jobs": {
       "affects": [],
@@ -119400,6 +122714,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-backend:event-analytics": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-analytics",
+          "title": "Event Analytics & Reports Backend Delivery",
+          "why": "Event Analytics & Reports Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:event-analytics",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Event Analytics & Reports QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:event-ring-auto": {
       "affects": [],
       "blockedBy": [
@@ -119445,6 +122807,54 @@
       "task": null,
       "template": "templates/QA Backend Template.md",
       "title": "Event Ring Auto-creation QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:event-setup": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-setup",
+          "title": "Event Setup & Publishing Backend Delivery",
+          "why": "Event Setup & Publishing Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:event-setup",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Event Setup & Publishing QA Backend",
       "unmet": [],
       "updated": null
     },
@@ -119589,6 +122999,54 @@
       "task": null,
       "template": "templates/QA Backend Template.md",
       "title": "Exhibitor QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:exhibitors-booths",
+          "title": "Exhibitors & Booths Backend Delivery",
+          "why": "Exhibitors & Booths Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:exhibitors-booths",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Exhibitors & Booths QA Backend",
       "unmet": [],
       "updated": null
     },
@@ -120087,6 +123545,102 @@
       "task": null,
       "template": "templates/QA Backend Template.md",
       "title": "Operator Panel QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:organizer-account": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:organizer-account",
+          "title": "Organizer Account & Team Backend Delivery",
+          "why": "Organizer Account & Team Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:organizer-account",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Organizer Account & Team QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:organizers-oversight",
+          "title": "Organizers & Events Oversight Backend Delivery",
+          "why": "Organizers & Events Oversight Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:organizers-oversight",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Organizers & Events Oversight QA Backend",
       "unmet": [],
       "updated": null
     },
@@ -121647,6 +125201,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-backend:tickets-registration": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:tickets-registration",
+          "title": "Tickets & Registration Backend Delivery",
+          "why": "Tickets & Registration Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:tickets-registration",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Tickets & Registration QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:view-as": {
       "affects": [
         "backend-integration:view-as"
@@ -122071,6 +125673,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:attendees": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:attendees",
+          "title": "Attendees Frontend Delivery",
+          "why": "Attendees Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:attendees",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Attendees QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:audit-log": {
       "affects": [],
       "blockedBy": [
@@ -122339,6 +125989,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Badge & QR QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:check-in": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:check-in",
+          "title": "Check-in Frontend Delivery",
+          "why": "Check-in Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:check-in",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Check-in QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -123017,6 +126715,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:event-analytics": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:event-analytics",
+          "title": "Event Analytics & Reports Frontend Delivery",
+          "why": "Event Analytics & Reports Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:event-analytics",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Event Analytics & Reports QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:event-ring-auto": {
       "affects": [],
       "blockedBy": [
@@ -123062,6 +126808,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Event Ring Auto-creation QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:event-setup": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:event-setup",
+          "title": "Event Setup & Publishing Frontend Delivery",
+          "why": "Event Setup & Publishing Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:event-setup",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Event Setup & Publishing QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -123206,6 +127000,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Exhibitor QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:exhibitors-booths",
+          "title": "Exhibitors & Booths Frontend Delivery",
+          "why": "Exhibitors & Booths Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:exhibitors-booths",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Exhibitors & Booths QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -123584,6 +127426,102 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Operator Panel QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:organizer-account": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:organizer-account",
+          "title": "Organizer Account & Team Frontend Delivery",
+          "why": "Organizer Account & Team Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:organizer-account",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Organizer Account & Team QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:organizers-oversight",
+          "title": "Organizers & Events Oversight Frontend Delivery",
+          "why": "Organizers & Events Oversight Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:organizers-oversight",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Organizers & Events Oversight QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -124240,6 +128178,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:tickets-registration": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:tickets-registration",
+          "title": "Tickets & Registration Frontend Delivery",
+          "why": "Tickets & Registration Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:tickets-registration",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Tickets & Registration QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:view-as": {
       "affects": [],
       "blockedBy": [],
@@ -124397,7 +128383,7 @@
           "done": 0,
           "id": null,
           "partial": 0,
-          "total": 12
+          "total": 20
         }
       ],
       "rollup": {
@@ -124409,13 +128395,13 @@
         "done": 58,
         "draft": 21,
         "in-progress": 43,
-        "missing": 101,
+        "missing": 157,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
         "ready": 3,
         "reference": 32,
-        "todo": 5,
+        "todo": 13,
         "verified": 42
       },
       "scope": null,
@@ -124592,6 +128578,48 @@
       "title": "S-73 App Shell & Onboarding Narrative Story",
       "unmet": [],
       "updated": "2026-11-12"
+    },
+    "story:attendees": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "attendees",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "attendees",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:attendees",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story attendees",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Attendees Story",
+      "unmet": [],
+      "updated": null
     },
     "story:audit-log": {
       "affects": [],
@@ -124877,6 +128905,48 @@
       "title": "S-37 Badge & QR Story",
       "unmet": [],
       "updated": "2026-11-12"
+    },
+    "story:check-in": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "check-in",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "check-in",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:check-in",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:check-in"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story check-in",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Check-in Story",
+      "unmet": [],
+      "updated": null
     },
     "story:cleanup-jobs": {
       "affects": [],
@@ -125869,6 +129939,48 @@
       "unmet": [],
       "updated": "2026-11-12"
     },
+    "story:event-analytics": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "event-analytics",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-analytics",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:event-analytics",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-analytics"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story event-analytics",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Event Analytics & Reports Story",
+      "unmet": [],
+      "updated": null
+    },
     "story:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
@@ -125953,6 +130065,48 @@
       "title": "S-47 Event Ring Auto-creation Story",
       "unmet": [],
       "updated": "2026-11-11"
+    },
+    "story:event-setup": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "event-setup",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-setup",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:event-setup",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story event-setup",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Event Setup & Publishing Story",
+      "unmet": [],
+      "updated": null
     },
     "story:events-before": {
       "affects": [],
@@ -126130,6 +130284,48 @@
       "title": "S-59 Exhibitor Story",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "story:exhibitors-booths": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "exhibitors-booths",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitors-booths",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:exhibitors-booths",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story exhibitors-booths",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Exhibitors & Booths Story",
+      "unmet": [],
+      "updated": null
     },
     "story:files": {
       "affects": [],
@@ -126658,6 +130854,90 @@
       "title": "S-117 Operator Panel Story",
       "unmet": [],
       "updated": "2026-11-30"
+    },
+    "story:organizer-account": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "organizer-account",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizer-account",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:organizer-account",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story organizer-account",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Organizer Account & Team Story",
+      "unmet": [],
+      "updated": null
+    },
+    "story:organizers-oversight": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "organizers-oversight",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "organizers-oversight",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:organizers-oversight",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story organizers-oversight",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Organizers & Events Oversight Story",
+      "unmet": [],
+      "updated": null
     },
     "story:payments": {
       "affects": [
@@ -127679,6 +131959,48 @@
       "title": "S-71 Subscription (Free vs Pro) Story",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "story:tickets-registration": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "tickets-registration",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "tickets-registration",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:tickets-registration",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story tickets-registration",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Tickets & Registration Story",
+      "unmet": [],
+      "updated": null
     },
     "story:view-as": {
       "affects": [],
