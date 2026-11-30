@@ -30,18 +30,44 @@ What the backend has for this feature today, as it is on `main` @ `198d76f`, and
 
 ### How it works
 
-`assertCanAdminister(ringId, actor, minimumLevel)` is the one write decision ([[Ring Access Model]]): the owner always passes; anyone else needs a `RingAdmin` row at or above the level asked, else 403 `E_RING_05`; a Ring that does not exist answers 404 `E_RING_02`. It does not look at the Ring's end date. `MEMBER_MANAGER` includes `CONTENT_MANAGER`.
+`assertCanAdminister(ringId, actor, minimumLevel)` is the one write decision ([[Ring Access Model]]): the owner always passes; anyone else needs a `RingAdmin` row at or above the level asked, else 403 `E_RING_05`; a Ring that does not exist answers 404 `E_RING_02`. It does not look at the Ring's end date.
+
+**The level order on `main` is the reverse of S-31 A3.** `main` ranks `MEMBER_MANAGER` lowest, `CONTENT_MANAGER` above it and a third level, `FULL`, on top. So on `main` a `CONTENT_MANAGER` passes every member check, and a `MEMBER_MANAGER` is refused on `PATCH /rings/:id` and the projection. The story says the opposite: `MEMBER_MANAGER` includes `CONTENT_MANAGER`. It has no effect yet, because nothing on `main` can create a `RingAdmin` row. Corrected on the branch below.
 
 ### What exists
 
-Routes of other features that already accept a delegated admin:
+Routes of other features that ask for an admin level, as `main` ranks the levels:
 
-| What | Level asked | Where |
-|---|---|---|
-| `PATCH /rings/:id`: the Ring's fields and all six settings alike | `CONTENT_MANAGER`+ | [[BD-11 Rings Backend Delivery]] |
-| The projection, *What this Ring shows* | `CONTENT_MANAGER`+ | [[BI-07 Ring Projection Backend Integration]] |
-| Member reads and writes, reassign | `MEMBER_MANAGER`+ | [[BD-09 Ring Members Backend Delivery]] |
-| Join codes; invitations (list, withdraw); join requests (list, approve, decline) | `MEMBER_MANAGER`+ | [[BD-17 Ring Invitations & Join Backend Delivery]] |
+| What | Level asked | Who passes on `main` | Where |
+|---|---|---|---|
+| `PATCH /rings/:id`: the Ring's fields and all six settings alike | `CONTENT_MANAGER` | the owner, `CONTENT_MANAGER`; not `MEMBER_MANAGER` | [[BD-11 Rings Backend Delivery]] |
+| The projection, *What this Ring shows* | `CONTENT_MANAGER` | the owner, `CONTENT_MANAGER`; not `MEMBER_MANAGER` | [[BI-07 Ring Projection Backend Integration]] |
+| Member reads and writes, reassign | `MEMBER_MANAGER` | the owner, both levels | [[BD-09 Ring Members Backend Delivery]] |
+| Join codes; invitations (list, withdraw); join requests (list, approve, decline) | `MEMBER_MANAGER` | the owner, both levels | [[BD-17 Ring Invitations & Join Backend Delivery]] |
+
+### Built, not on `main` yet
+
+Branch `ring/F-16/admin-routes` @ `c306644` in the backend repository, cut from `main` @ `198d76f`: committed, **not merged, not pushed**. Type check, build and the 1319 unit tests pass; the e2e suite was not run. Nothing below is available to the client until the branch is on `main`; the *Gaps* list stays as it is until then.
+
+What the branch holds:
+
+- **The level order of S-31 A3**: `CONTENT_MANAGER`, then `MEMBER_MANAGER` (which includes it). `FULL` stays in the database enum; no route gives it, and a row holding it acts as `MEMBER_MANAGER`.
+- **The admin routes**, owner only: `GET` / `POST /rings/:ringId/admins`, `PATCH` / `DELETE /rings/:ringId/admins/:userId`.
+- **`GET /rings/managed`**, a route of its own rather than a flag on `GET /rings`: `id`, `name`, `colorHex`, `style`, `ownerDisplayName`, `myLevel`.
+- **`GET /rings/:id` for the owner or an admin**, with `myLevel`; 404 `E_RING_02` for anyone else.
+- **Settings by level on `PATCH /rings/:id`**; one field above the caller's level refuses the whole request (403 `E_RING_05`).
+- **The codes** `E_RING_ADMIN_01` (400, not a company Ring), `E_RING_ADMIN_02` (400, not a current member, or the owner), `E_RING_ADMIN_03` (404, not an admin), `E_RING_ADMIN_04` (409, already an admin).
+- **Ending the rights**: the rights need the `RingAdmin` row, a live membership, no block with the owner and an owner whose account exists. The row is removed in the same step on remove, leave, reassign, Ring delete or merge, a block either way, removal from the owner's contacts, and deletion of either account.
+
+Choices made on the branch that the story does not state, each waiting on a word from the PM or the owner before the merge:
+
+1. `parentRingId`, `profileId` and `isTemporary` on `PATCH /rings/:id` are unchanged: any admin can still send them. → [[ND-46 Ring fields an admin may not change]]
+2. A `CONTENT_MANAGER` reads the six settings and `purpose` on `GET /rings/:id`, read-only. → [[ND-47 What a content admin reads of a Ring's settings]]
+3. `memberCount` on `GET /rings/:id` is `null` for a `CONTENT_MANAGER`. → [[ND-48 Member count for a content admin]]
+4. A membership window that runs out ends the admin rights too, and they do not return if the membership is renewed. → [[ND-49 Admin rights when a membership window runs out]]
+5. `FULL` is kept in the enum; dropping it needs a migration. → [[ND-50 The unused FULL admin level]]
+
+Not built on the branch: leaving a company and `adminRights` (no company module); the appointment notification (no notifications module).
 
 ### Gaps
 
@@ -60,3 +86,5 @@ What FR-16 asks and is not there:
 
 - 2026-10-18 · split out of [[F-16 Delegated Admins]] when the vault moved to layers
 - 2026-11-30 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted` · [[FR-16 Delegated Admins Frontend Requirements]] approved by the backend; this note brought to the code on `main` @ `198d76f` and to S-31 as approved 2026-11-30: *How it works*, the routes that already accept an admin, and the gaps FR-16 asks for. Cleared the S-31 flags (2026-11-05, 2026-11-16, 2026-11-30) and the FR-16 flags (2026-11-16, 2026-11-30). No code shipped; stays `in-progress`
+- 2026-11-30 · `ring/F-16/admin-routes` @ `c306644` (backend repository, not merged, not pushed) · S-31 S2–S8 built on the branch: the admin routes, `GET /rings/managed`, the admin read with `myLevel`, settings by level, the rights ending with the membership, `E_RING_ADMIN_01`–`04`. Found while building: `main` ranks the two levels the reverse of S-31 A3; *How it works* and *What exists* corrected to say so (the 2026-11-30 text above read the levels the story's way). Five choices listed for the PM or the owner. Flagged [[FR-16 Delegated Admins Frontend Requirements]]. Stays `in-progress` until the merge
+- 2026-11-30 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-open-choices` · the five choices raised as needs-decision cards for the owner, `open`: ND-46 to ND-50. This note is Blocked on them until each is decided
