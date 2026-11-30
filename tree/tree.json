@@ -253,6 +253,7 @@
     "FD-25 Event Ring Auto-creation Frontend Delivery": "frontend-delivery:event-ring-auto",
     "FD-26 Events Before Frontend Delivery": "frontend-delivery:events-before",
     "FD-27 Events During Frontend Delivery": "frontend-delivery:events-during",
+    "FD-28 Exhibitor Frontend Delivery": "frontend-delivery:exhibitor",
     "FR-01 Account Frontend Requirements": "frontend-requirements:account",
     "FR-02 Auth & Sign-up Frontend Requirements": "frontend-requirements:auth",
     "FR-03 Counts Frontend Requirements": "frontend-requirements:counts",
@@ -652,6 +653,7 @@
     "FD-25": "frontend-delivery:event-ring-auto",
     "FD-26": "frontend-delivery:events-before",
     "FD-27": "frontend-delivery:events-during",
+    "FD-28": "frontend-delivery:exhibitor",
     "FR-01": "frontend-requirements:account",
     "FR-02": "frontend-requirements:auth",
     "FR-03": "frontend-requirements:counts",
@@ -8427,6 +8429,7 @@
       "notes": [
         "backend-delivery:exhibitor",
         "feature:exhibitor",
+        "frontend-delivery:exhibitor",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
         "needs-decision:ND-52",
@@ -8446,6 +8449,7 @@
         "backend-delivery:meetings",
         "feature:exhibitor",
         "feature:meetings",
+        "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-requirements:meetings",
         "story:exhibitor",
@@ -8462,6 +8466,7 @@
       "notes": [
         "backend-delivery:exhibitor",
         "feature:exhibitor",
+        "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "needs-decision:ND-51",
         "story:exhibitor"
@@ -8781,14 +8786,14 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 30,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 17,
       "decision": 44,
       "feature": 48,
-      "frontend-delivery": 24,
+      "frontend-delivery": 25,
       "frontend-requirements": 39,
       "module": 9,
       "needs-decision": 50,
@@ -8801,19 +8806,19 @@
     "byLayer": {
       "backend": 64,
       "business": 220,
-      "frontend": 67,
+      "frontend": 68,
       "qa": 23,
       "shared": 10
     },
     "concepts": 422,
     "decisions": 50,
-    "edges": 11239,
+    "edges": 11248,
     "features": 48,
-    "layerNotes": 182,
+    "layerNotes": 183,
     "modules": 9,
-    "notes": 416,
+    "notes": 417,
     "partial": 15,
-    "placeholders": 152,
+    "placeholders": 151,
     "records": 44
   },
   "deadlines": {
@@ -35844,6 +35849,46 @@
       "from": "frontend-delivery:events-during",
       "kind": "related",
       "to": "story:pincast"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:companies"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:events-before"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "related",
+      "to": "story:meetings"
     },
     {
       "from": "frontend-delivery:files",
@@ -91372,6 +91417,11 @@
     {
       "from": "module:events",
       "kind": "wikilink",
+      "to": "frontend-delivery:exhibitor"
+    },
+    {
+      "from": "module:events",
+      "kind": "wikilink",
       "to": "frontend-requirements:event-ring-auto"
     },
     {
@@ -95501,6 +95551,10 @@
       "name": "BD-24 Exhibitor Backend Delivery",
       "type": "backend-delivery"
     },
+    "social-pin/modules/Events/features/Exhibitor/flow/FD-28 Exhibitor Frontend Delivery.md": {
+      "name": "FD-28 Exhibitor Frontend Delivery",
+      "type": "frontend-delivery"
+    },
     "social-pin/modules/Events/features/Exhibitor/flow/FR-24 Exhibitor Frontend Requirements.md": {
       "name": "FR-24 Exhibitor Frontend Requirements",
       "type": "frontend-requirements"
@@ -98746,7 +98800,9 @@
       "path": "social-pin/modules/Events/features/Exhibitor/flow/BD-24 Exhibitor Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "frontend-delivery:exhibitor"
+      ],
       "release": null,
       "resolution": null,
       "scope": "feature",
@@ -108201,6 +108257,7 @@
       "related": [
         "needs-decision:ND-51",
         "decision:D-43",
+        "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor"
       ],
       "release": null,
@@ -108264,6 +108321,7 @@
       "related": [
         "needs-decision:ND-52",
         "decision:D-45",
+        "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor"
       ],
       "release": null,
@@ -110179,9 +110237,9 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "blocked": 1,
+        "blocked": 2,
         "decided": 2,
-        "missing": 4,
+        "missing": 3,
         "ready": 1,
         "verified": 2
       },
@@ -113111,6 +113169,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "frontend-delivery:exhibitor",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -113983,7 +114042,8 @@
         "decision:D-43",
         "story:gemma",
         "story:exhibitor",
-        "frontend-delivery:events-during"
+        "frontend-delivery:events-during",
+        "frontend-delivery:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -114091,13 +114151,14 @@
           "why": "Exhibitor Backend Integration is not written yet"
         }
       ],
-      "card": null,
+      "card": "FD-28",
       "children": [],
       "code": "exhibitor",
-      "created": null,
+      "created": "2026-11-30",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "deployedTo": [],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -114114,21 +114175,39 @@
       "parents": [
         "feature:exhibitor"
       ],
-      "path": null,
+      "path": "social-pin/modules/Events/features/Exhibitor/flow/FD-28 Exhibitor Frontend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "story:exhibitor",
+        "frontend-requirements:exhibitor",
+        "backend-delivery:exhibitor",
+        "decision:D-51",
+        "decision:D-52",
+        "frontend-delivery:companies",
+        "frontend-delivery:events-before",
+        "story:meetings"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
-      "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery exhibitor",
-      "tags": [],
+      "screens": [
+        "s63",
+        "s64",
+        "s65"
+      ],
+      "status": "todo",
+      "summary": "What the client has for the exhibitor, on socialpin main: the business account (s63), meeting requests (s64), booth analytics (s65) and the exhibitor tools, on demo data only (booth A07, demo…",
+      "tags": [
+        "frontend-delivery",
+        "frontend-delivery/todo",
+        "module/events",
+        "layer/frontend"
+      ],
       "task": null,
-      "template": "templates/Frontend Delivery Template.md",
-      "title": "Exhibitor Frontend Delivery",
+      "title": "FD-28 Exhibitor Frontend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-11-30"
     },
     "frontend-delivery:exhibitors-booths": {
       "affects": [],
@@ -118480,6 +118559,7 @@
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
+        "frontend-delivery:exhibitor",
         "decision:D-51",
         "decision:D-52",
         "decision:D-42",
@@ -121712,11 +121792,11 @@
       "resolution": null,
       "rollup": {
         "approved": 5,
-        "blocked": 8,
+        "blocked": 9,
         "decided": 5,
         "draft": 1,
         "in-progress": 5,
-        "missing": 17,
+        "missing": 16,
         "ready": 4,
         "verified": 5
       },
@@ -133568,8 +133648,8 @@
       "blockedBy": [
         {
           "id": "frontend-delivery:exhibitor",
-          "title": "Exhibitor Frontend Delivery",
-          "why": "Exhibitor Frontend Delivery is not written yet"
+          "title": "FD-28 Exhibitor Frontend Delivery",
+          "why": "FD-28 Exhibitor Frontend Delivery is blocked"
         }
       ],
       "card": null,
@@ -134997,14 +135077,14 @@
       ],
       "rollup": {
         "approved": 40,
-        "blocked": 29,
+        "blocked": 30,
         "current": 6,
         "decided": 44,
         "delivered": 21,
         "done": 58,
         "draft": 17,
         "in-progress": 52,
-        "missing": 152,
+        "missing": 151,
         "needs-decision": 6,
         "partial": 15,
         "passing": 19,
@@ -136934,6 +137014,7 @@
         "frontend-delivery:events-before",
         "story:events-before",
         "story:events-during",
+        "frontend-delivery:exhibitor",
         "story:companies",
         "story:ring-invitations",
         "story:event-ring-auto",
@@ -137337,6 +137418,7 @@
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
+        "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "story:exhibitor",
         "qa-backend:photo-library",

@@ -17,7 +17,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/
 
 # 📨 Exhibitor · Frontend Requirements
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[Exhibitor Frontend Delivery]] (demo only)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].
 
