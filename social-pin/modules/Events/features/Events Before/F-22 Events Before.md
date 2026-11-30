@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Events Before
 
+> ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): free events (RSVP) are real; paid events go through a simulated checkout on development and staging and read as not on sale in production until Stripe is connected. For /pm: the Decisions list
+
 **Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[Events Before Backend Integration|Backend Integration]] · [[Events Before Frontend Delivery|Frontend Delivery]] · [[Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]

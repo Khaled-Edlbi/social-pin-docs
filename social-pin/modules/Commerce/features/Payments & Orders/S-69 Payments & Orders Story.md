@@ -19,6 +19,8 @@ tags: [story, story/approved, module/commerce, layer/business]
 
 # Payments & Orders · User Story
 
+> ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): a simulated checkout ("Test payment: no money moves", Pay succeeds, Fail tests the failure) on development and staging until Stripe; a real order, items and price frozen, marked simulated in the app, the Dashboard and reports; production shows paid events as not on sale; no payout screen yet. For /pm
+
 **Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor has picked a package, a sub-event or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled and by whom; Stripe's webhook completes the registration and, in the same transaction, grants the Event Ring. The provider is Stripe ([[D-07 Stripe for all four flows]]); the schema is complete and no endpoint exists.

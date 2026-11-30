@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Event Ring Auto-creation
 
+> ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): a simulated payment (development and staging, until Stripe) grants the registration and the Event Ring as a real payment would. For /pm
+
 > ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-10-25): when the registration carries a payment, the Ring on s52 is granted only after the payment is succeeded, never on pending or failed (S3, S4).
 
 **Backend:** Partial (needs more) · **Module:** [[M-05 Events Module|Events]]

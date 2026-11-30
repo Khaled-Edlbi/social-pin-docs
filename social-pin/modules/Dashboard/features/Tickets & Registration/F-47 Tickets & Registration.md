@@ -32,7 +32,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet.
+- [[ND-44 Payments until a Stripe account exists]] → [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (decided 2026-11-30): free events are real; paid ones sell through a simulated checkout on development and staging, and are not on sale in production until Stripe is connected.
 
 ## Related
 

@@ -32,7 +32,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet.
+- [[ND-42 Who may organize events]] → [[D-42 An organizer is an approved company]] (decided 2026-11-30): an organizer is a company a super admin approved, on its request or directly.
 
 ## Related
 

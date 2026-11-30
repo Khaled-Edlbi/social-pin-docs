@@ -170,6 +170,9 @@
     "D-39 The company domain and the title switch show in the MVP": "decision:D-39",
     "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay": "decision:D-40",
     "D-41 Discover searches people by part of their Pin name": "decision:D-41",
+    "D-42 An organizer is an approved company": "decision:D-42",
+    "D-43 An organizer sees only what the attendee gave at registration": "decision:D-43",
+    "D-44 Paid tickets use a simulated checkout until Stripe is connected": "decision:D-44",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -339,6 +342,9 @@
     "ND-39 Whether the company domain and the title switch show in the MVP": "needs-decision:ND-39",
     "ND-40 Which app choices the MVP keeps as they are": "needs-decision:ND-40",
     "ND-41 Who Discover finds by part of a Pin name": "needs-decision:ND-41",
+    "ND-42 Who may organize events": "needs-decision:ND-42",
+    "ND-43 What an organizer sees of attendees": "needs-decision:ND-43",
+    "ND-44 Payments until a Stripe account exists": "needs-decision:ND-44",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -551,6 +557,9 @@
     "D-39": "decision:D-39",
     "D-40": "decision:D-40",
     "D-41": "decision:D-41",
+    "D-42": "decision:D-42",
+    "D-43": "decision:D-43",
+    "D-44": "decision:D-44",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -707,6 +716,9 @@
     "ND-39": "needs-decision:ND-39",
     "ND-40": "needs-decision:ND-40",
     "ND-41": "needs-decision:ND-41",
+    "ND-42": "needs-decision:ND-42",
+    "ND-43": "needs-decision:ND-43",
+    "ND-44": "needs-decision:ND-44",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -7538,7 +7550,8 @@
     "s50": {
       "containers": [
         "feature:events-before",
-        "feature:payments"
+        "feature:payments",
+        "needs-decision:ND-44"
       ],
       "kind": "screen",
       "notes": [
@@ -7548,6 +7561,7 @@
         "feature:payments",
         "frontend-requirements:events-before",
         "frontend-requirements:payments",
+        "needs-decision:ND-44",
         "story:events-before",
         "story:payments"
       ],
@@ -7557,7 +7571,8 @@
       "containers": [
         "feature:events-before",
         "feature:payments",
-        "needs-decision:ND-07"
+        "needs-decision:ND-07",
+        "needs-decision:ND-44"
       ],
       "kind": "screen",
       "notes": [
@@ -7568,6 +7583,7 @@
         "frontend-requirements:events-before",
         "frontend-requirements:payments",
         "needs-decision:ND-07",
+        "needs-decision:ND-44",
         "story:events-before",
         "story:payments"
       ],
@@ -8111,12 +8127,12 @@
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 16,
-      "decision": 38,
+      "decision": 41,
       "feature": 48,
       "frontend-delivery": 21,
       "frontend-requirements": 39,
       "module": 9,
-      "needs-decision": 39,
+      "needs-decision": 42,
       "project": 28,
       "qa-backend": 16,
       "qa-frontend": 6,
@@ -8125,21 +8141,21 @@
     },
     "byLayer": {
       "backend": 63,
-      "business": 203,
+      "business": 209,
       "frontend": 64,
       "qa": 22,
       "shared": 10
     },
     "concepts": 379,
-    "decisions": 39,
-    "edges": 10654,
+    "decisions": 42,
+    "edges": 10719,
     "features": 48,
     "layerNotes": 177,
     "modules": 9,
-    "notes": 394,
+    "notes": 400,
     "partial": 14,
     "placeholders": 157,
-    "records": 38
+    "records": 41
   },
   "deadlines": {
     "missed": {
@@ -9224,6 +9240,86 @@
       "from": "decision:D-41",
       "kind": "affects",
       "to": "story:discover-hub"
+    },
+    {
+      "from": "decision:D-42",
+      "kind": "affects",
+      "to": "feature:companies"
+    },
+    {
+      "from": "decision:D-42",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-42",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-42",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "decision:D-42",
+      "kind": "affects",
+      "to": "story:companies"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "affects",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "affects",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "affects",
+      "to": "feature:payments"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "affects",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "affects",
+      "to": "story:payments"
     },
     {
       "from": "feature:attendees",
@@ -11209,6 +11305,46 @@
       "from": "needs-decision:ND-41",
       "kind": "decision",
       "to": "story:discover-hub"
+    },
+    {
+      "from": "needs-decision:ND-42",
+      "kind": "decision",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-42",
+      "kind": "decision",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "needs-decision:ND-43",
+      "kind": "decision",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "needs-decision:ND-43",
+      "kind": "decision",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "needs-decision:ND-43",
+      "kind": "decision",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "decision",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "decision",
+      "to": "feature:payments"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "decision",
+      "to": "feature:tickets-registration"
     },
     {
       "from": "backend-delivery:badge-qr",
@@ -29671,6 +29807,31 @@
       "to": "needs-decision:ND-41"
     },
     {
+      "from": "decision:D-42",
+      "kind": "related",
+      "to": "decision:D-39"
+    },
+    {
+      "from": "decision:D-42",
+      "kind": "related",
+      "to": "needs-decision:ND-42"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "related",
+      "to": "needs-decision:ND-43"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "related",
+      "to": "decision:D-07"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "related",
+      "to": "needs-decision:ND-44"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -46100,6 +46261,46 @@
       "from": "needs-decision:ND-41",
       "kind": "related",
       "to": "story:connections"
+    },
+    {
+      "from": "needs-decision:ND-42",
+      "kind": "related",
+      "to": "decision:D-39"
+    },
+    {
+      "from": "needs-decision:ND-42",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "needs-decision:ND-42",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-43",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-43",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "related",
+      "to": "decision:D-07"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "related",
+      "to": "feature:payments"
     },
     {
       "from": "project:admin-agent",
@@ -81550,6 +81751,11 @@
     {
       "from": "feature:attendees",
       "kind": "tree",
+      "to": "needs-decision:ND-43"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "tree",
       "to": "qa-backend:attendees"
     },
     {
@@ -81691,6 +81897,11 @@
       "from": "feature:check-in",
       "kind": "tree",
       "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "tree",
+      "to": "needs-decision:ND-43"
     },
     {
       "from": "feature:check-in",
@@ -82090,6 +82301,11 @@
     {
       "from": "feature:event-analytics",
       "kind": "tree",
+      "to": "needs-decision:ND-43"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
       "to": "qa-backend:event-analytics"
     },
     {
@@ -82191,6 +82407,11 @@
       "from": "feature:events-before",
       "kind": "tree",
       "to": "frontend-requirements:events-before"
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "tree",
+      "to": "needs-decision:ND-44"
     },
     {
       "from": "feature:events-before",
@@ -82630,6 +82851,11 @@
     {
       "from": "feature:organizer-account",
       "kind": "tree",
+      "to": "needs-decision:ND-42"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
       "to": "qa-backend:organizer-account"
     },
     {
@@ -82665,6 +82891,11 @@
     {
       "from": "feature:organizers-oversight",
       "kind": "tree",
+      "to": "needs-decision:ND-42"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
       "to": "qa-backend:organizers-oversight"
     },
     {
@@ -82696,6 +82927,11 @@
       "from": "feature:payments",
       "kind": "tree",
       "to": "frontend-requirements:payments"
+    },
+    {
+      "from": "feature:payments",
+      "kind": "tree",
+      "to": "needs-decision:ND-44"
     },
     {
       "from": "feature:payments",
@@ -83136,6 +83372,11 @@
       "from": "feature:tickets-registration",
       "kind": "tree",
       "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "needs-decision:ND-44"
     },
     {
       "from": "feature:tickets-registration",
@@ -83846,6 +84087,21 @@
       "from": "needs-decision:ND-41",
       "kind": "tree",
       "to": "decision:D-41"
+    },
+    {
+      "from": "needs-decision:ND-42",
+      "kind": "tree",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "needs-decision:ND-43",
+      "kind": "tree",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "tree",
+      "to": "decision:D-44"
     },
     {
       "from": "root",
@@ -85068,6 +85324,26 @@
       "to": "feature:discover-hub"
     },
     {
+      "from": "decision:D-42",
+      "kind": "wikilink",
+      "to": "story:companies"
+    },
+    {
+      "from": "decision:D-43",
+      "kind": "wikilink",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "wikilink",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-44",
+      "kind": "wikilink",
+      "to": "story:payments"
+    },
+    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -85076,6 +85352,11 @@
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-02"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "wikilink",
+      "to": "decision:D-43"
     },
     {
       "from": "feature:audit-log",
@@ -85133,6 +85414,11 @@
       "to": "project:status-report-2026-10-15"
     },
     {
+      "from": "feature:check-in",
+      "kind": "wikilink",
+      "to": "decision:D-43"
+    },
+    {
       "from": "feature:cleanup-jobs",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
@@ -85156,6 +85442,11 @@
       "from": "feature:companies",
       "kind": "wikilink",
       "to": "decision:D-18"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "wikilink",
+      "to": "decision:D-42"
     },
     {
       "from": "feature:companies",
@@ -85243,6 +85534,16 @@
       "to": "project:agent-rules"
     },
     {
+      "from": "feature:event-analytics",
+      "kind": "wikilink",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "wikilink",
+      "to": "decision:D-44"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "module:dashboard"
@@ -85251,6 +85552,11 @@
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "wikilink",
+      "to": "decision:D-44"
     },
     {
       "from": "feature:events-before",
@@ -85271,6 +85577,16 @@
       "from": "feature:events-during",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "wikilink",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "wikilink",
+      "to": "decision:D-43"
     },
     {
       "from": "feature:exhibitor",
@@ -85326,6 +85642,21 @@
       "from": "feature:onboarding-imports",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "wikilink",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "wikilink",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "feature:payments",
+      "kind": "wikilink",
+      "to": "decision:D-44"
     },
     {
       "from": "feature:payments",
@@ -85491,6 +85822,11 @@
       "from": "feature:subscription",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-44"
     },
     {
       "from": "feature:widgets",
@@ -87721,6 +88057,11 @@
       "from": "needs-decision:ND-35",
       "kind": "wikilink",
       "to": "needs-decision:ND-32"
+    },
+    {
+      "from": "needs-decision:ND-44",
+      "kind": "wikilink",
+      "to": "feature:event-ring-auto"
     },
     {
       "from": "project:admin-agent",
@@ -90471,6 +90812,18 @@
       "name": "D-41 Discover searches people by part of their Pin name",
       "type": "decision"
     },
+    "social-pin/decisions/D-42 An organizer is an approved company.md": {
+      "name": "D-42 An organizer is an approved company",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-43 An organizer sees only what the attendee gave at registration.md": {
+      "name": "D-43 An organizer sees only what the attendee gave at registration",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-44 Paid tickets use a simulated checkout until Stripe is connected.md": {
+      "name": "D-44 Paid tickets use a simulated checkout until Stripe is connected",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -91601,6 +91954,18 @@
     },
     "social-pin/needs-decisions/ND-41 Who Discover finds by part of a Pin name.md": {
       "name": "ND-41 Who Discover finds by part of a Pin name",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-42 Who may organize events.md": {
+      "name": "ND-42 Who may organize events",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-43 What an organizer sees of attendees.md": {
+      "name": "ND-43 What an organizer sees of attendees",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-44 Payments until a Stripe account exists.md": {
+      "name": "ND-44 Payments until a Stripe account exists",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -100373,7 +100738,9 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-44",
         "needs-decision:ND-07",
+        "decision:D-44",
         "story:payments"
       ],
       "release": null,
@@ -102642,8 +103009,10 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-42",
         "needs-decision:ND-39",
         "feature:companies",
+        "decision:D-42",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "story:companies"
@@ -102804,6 +103173,191 @@
       "title": "D-41 Discover searches people by part of their Pin name",
       "unmet": [],
       "updated": "2026-11-17"
+    },
+    "decision:D-42": {
+      "affects": [
+        "feature:organizers-oversight",
+        "feature:organizer-account",
+        "feature:companies",
+        "feature:exhibitor",
+        "story:companies"
+      ],
+      "blockedBy": [],
+      "card": "D-42",
+      "children": [],
+      "code": "D-42",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decidedAt": "2026-11-30",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-42",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "organizer-account",
+        "organizers-oversight"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-42",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-42"
+      ],
+      "path": "social-pin/decisions/D-42 An organizer is an approved company.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-42",
+        "decision:D-39"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-42 An organizer is an approved company",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "decision:D-43": {
+      "affects": [
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "feature:exhibitor"
+      ],
+      "blockedBy": [],
+      "card": "D-43",
+      "children": [],
+      "code": "D-43",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decidedAt": "2026-11-30",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-43",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "attendees",
+        "check-in",
+        "event-analytics"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-43",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-43"
+      ],
+      "path": "social-pin/decisions/D-43 An organizer sees only what the attendee gave at registration.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-43"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-43 An organizer sees only what the attendee gave at registration",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "decision:D-44": {
+      "affects": [
+        "feature:tickets-registration",
+        "feature:payments",
+        "feature:events-before",
+        "story:payments",
+        "story:events-before",
+        "feature:event-ring-auto"
+      ],
+      "blockedBy": [],
+      "card": "D-44",
+      "children": [],
+      "code": "D-44",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decidedAt": "2026-11-30",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-44",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "events-before",
+        "payments",
+        "tickets-registration"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-44",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-44"
+      ],
+      "path": "social-pin/decisions/D-44 Paid tickets use a simulated checkout until Stripe is connected.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-44",
+        "decision:D-07"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-44 Paid tickets use a simulated checkout until Stripe is connected",
+      "unmet": [],
+      "updated": "2026-11-30"
     },
     "feature:account": {
       "affects": [],
@@ -102990,7 +103544,8 @@
         "backend-integration:attendees",
         "qa-backend:attendees",
         "frontend-delivery:attendees",
-        "qa-frontend:attendees"
+        "qa-frontend:attendees",
+        "needs-decision:ND-43"
       ],
       "code": "attendees",
       "created": "2026-11-30",
@@ -102999,7 +103554,7 @@
         "feature:tickets-registration"
       ],
       "dir": "social-pin/modules/Dashboard/features/Attendees",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,
@@ -103033,7 +103588,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -103326,7 +103883,8 @@
         "backend-integration:check-in",
         "qa-backend:check-in",
         "frontend-delivery:check-in",
-        "qa-frontend:check-in"
+        "qa-frontend:check-in",
+        "needs-decision:ND-43"
       ],
       "code": "check-in",
       "created": "2026-11-30",
@@ -103336,7 +103894,7 @@
         "feature:events-during"
       ],
       "dir": "social-pin/modules/Dashboard/features/Check-in",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -103370,7 +103928,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -103589,6 +104149,7 @@
         "needs-decision:ND-18",
         "needs-decision:ND-33",
         "needs-decision:ND-39",
+        "needs-decision:ND-42",
         "decision:D-33",
         "decision:D-37",
         "decision:D-39",
@@ -104223,7 +104784,8 @@
         "backend-integration:event-analytics",
         "qa-backend:event-analytics",
         "frontend-delivery:event-analytics",
-        "qa-frontend:event-analytics"
+        "qa-frontend:event-analytics",
+        "needs-decision:ND-43"
       ],
       "code": "event-analytics",
       "created": "2026-11-30",
@@ -104234,7 +104796,7 @@
         "feature:post-event"
       ],
       "dir": "social-pin/modules/Dashboard/features/Event Analytics & Reports",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -104269,7 +104831,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -104447,7 +105011,8 @@
         "backend-integration:events-before",
         "qa-backend:events-before",
         "frontend-delivery:events-before",
-        "qa-frontend:events-before"
+        "qa-frontend:events-before",
+        "needs-decision:ND-44"
       ],
       "code": "events-before",
       "created": "2026-10-15",
@@ -104488,6 +105053,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "needs-decision:ND-44",
         "story:payments"
       ],
       "release": null,
@@ -104495,10 +105061,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
-        "decided": 1,
+        "decided": 2,
         "draft": 1,
         "missing": 4,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -104658,7 +105224,9 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "needs-decision:ND-42",
+        "needs-decision:ND-43"
       ],
       "release": null,
       "resolution": null,
@@ -105416,7 +105984,8 @@
         "backend-integration:organizer-account",
         "qa-backend:organizer-account",
         "frontend-delivery:organizer-account",
-        "qa-frontend:organizer-account"
+        "qa-frontend:organizer-account",
+        "needs-decision:ND-42"
       ],
       "code": "organizer-account",
       "created": "2026-11-30",
@@ -105426,7 +105995,7 @@
         "feature:organizers-oversight"
       ],
       "dir": "social-pin/modules/Dashboard/features/Organizer Account & Team",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -105460,7 +106029,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -105488,7 +106059,8 @@
         "backend-integration:organizers-oversight",
         "qa-backend:organizers-oversight",
         "frontend-delivery:organizers-oversight",
-        "qa-frontend:organizers-oversight"
+        "qa-frontend:organizers-oversight",
+        "needs-decision:ND-42"
       ],
       "code": "organizers-oversight",
       "created": "2026-11-30",
@@ -105498,7 +106070,7 @@
         "feature:companies"
       ],
       "dir": "social-pin/modules/Dashboard/features/Organizers & Events Oversight",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -105532,7 +106104,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -105558,7 +106132,8 @@
         "backend-integration:payments",
         "qa-backend:payments",
         "frontend-delivery:payments",
-        "qa-frontend:payments"
+        "qa-frontend:payments",
+        "needs-decision:ND-44"
       ],
       "code": "payments",
       "created": "2026-10-15",
@@ -105598,6 +106173,7 @@
         "feature:attendees",
         "feature:tickets-registration",
         "needs-decision:ND-07",
+        "needs-decision:ND-44",
         "story:events-before"
       ],
       "release": null,
@@ -105605,10 +106181,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
-        "decided": 1,
+        "decided": 2,
         "draft": 1,
         "missing": 4,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -106559,7 +107135,8 @@
         "backend-integration:tickets-registration",
         "qa-backend:tickets-registration",
         "frontend-delivery:tickets-registration",
-        "qa-frontend:tickets-registration"
+        "qa-frontend:tickets-registration",
+        "needs-decision:ND-44"
       ],
       "code": "tickets-registration",
       "created": "2026-11-30",
@@ -106569,7 +107146,7 @@
         "feature:payments"
       ],
       "dir": "social-pin/modules/Dashboard/features/Tickets & Registration",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -106603,7 +107180,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -115709,11 +116288,11 @@
       "rollup": {
         "approved": 2,
         "blocked": 2,
-        "decided": 2,
+        "decided": 3,
         "draft": 2,
         "in-progress": 2,
         "missing": 8,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -115807,7 +116386,7 @@
       "created": "2026-11-30",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": null,
       "foundOn": null,
@@ -115832,9 +116411,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "decided": 3,
         "draft": 1,
+        "in-progress": 6,
         "missing": 62,
-        "todo": 9
+        "todo": 3,
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -115956,12 +116538,12 @@
       "rollup": {
         "approved": 4,
         "blocked": 6,
-        "decided": 1,
+        "decided": 2,
         "draft": 5,
         "in-progress": 4,
         "missing": 20,
         "todo": 1,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -119053,6 +119635,203 @@
       "unmet": [],
       "updated": "2026-11-17"
     },
+    "needs-decision:ND-42": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:organizers-oversight",
+        "feature:organizer-account"
+      ],
+      "card": "ND-42",
+      "children": [
+        "decision:D-42"
+      ],
+      "code": "ND-42",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "organizer-account",
+        "organizers-oversight"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-42",
+      "id": "needs-decision:ND-42",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizers-oversight",
+        "feature:organizer-account"
+      ],
+      "path": "social-pin/needs-decisions/ND-42 Who may organize events.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:companies",
+        "feature:exhibitor",
+        "decision:D-39",
+        "decision:D-42"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Who an organizer is in Social Pin, and how one comes to be. F-44 Organizers & Events Oversight cannot say what staff approve, and F-45 Organizer Account & Team cannot say how a company gets into…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-42 Who may organize events",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "needs-decision:ND-43": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics"
+      ],
+      "card": "ND-43",
+      "children": [
+        "decision:D-43"
+      ],
+      "code": "ND-43",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "attendees",
+        "check-in",
+        "event-analytics"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-43",
+      "id": "needs-decision:ND-43",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics"
+      ],
+      "path": "social-pin/needs-decisions/ND-43 What an organizer sees of attendees.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "project:ring-access-model",
+        "feature:exhibitor",
+        "decision:D-43"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "How much an organizer learns about the people coming to its event. The attendee list (F-48 Attendees), the door (F-50 Check-in) and the reports (F-51 Event Analytics & Reports) all show people or…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-43 What an organizer sees of attendees",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
+    "needs-decision:ND-44": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:tickets-registration",
+        "feature:payments",
+        "feature:events-before"
+      ],
+      "card": "ND-44",
+      "children": [
+        "decision:D-44"
+      ],
+      "code": "ND-44",
+      "created": "2026-11-30",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "events-before",
+        "payments",
+        "tickets-registration"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-44",
+      "id": "needs-decision:ND-44",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:tickets-registration",
+        "feature:payments",
+        "feature:events-before"
+      ],
+      "path": "social-pin/needs-decisions/ND-44 Payments until a Stripe account exists.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-07",
+        "feature:payments",
+        "feature:events-before",
+        "decision:D-44"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [
+        "s50",
+        "s51"
+      ],
+      "status": "needs-decision",
+      "summary": "How paid tickets work while Social Pin has no Stripe account. D-07 Stripe for all four flows chose Stripe, but the account does not exist yet; F-47 Tickets & Registration, F-27 Payments & Orders…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-44 Payments until a Stripe account exists",
+      "unmet": [],
+      "updated": "2026-11-30"
+    },
     "project:admin-agent": {
       "affects": [],
       "blockedBy": [],
@@ -120830,6 +121609,7 @@
         "feature:companies",
         "feature:delegated-admins",
         "feature:ring-invitations",
+        "needs-decision:ND-43",
         "decision:D-04",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -128390,19 +129170,19 @@
         "approved": 38,
         "blocked": 28,
         "current": 5,
-        "decided": 38,
+        "decided": 41,
         "delivered": 21,
         "done": 58,
         "draft": 21,
-        "in-progress": 43,
+        "in-progress": 50,
         "missing": 157,
         "needs-decision": 1,
         "partial": 14,
         "passing": 18,
         "ready": 3,
         "reference": 32,
-        "todo": 13,
-        "verified": 42
+        "todo": 6,
+        "verified": 45
       },
       "scope": null,
       "screens": [],

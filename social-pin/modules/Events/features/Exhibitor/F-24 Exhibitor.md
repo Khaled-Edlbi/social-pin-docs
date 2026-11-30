@@ -12,6 +12,10 @@ tags: [feature, module/events]
 
 # Exhibitor
 
+> ⚠ Affected by [[D-42 An organizer is an approved company]] (2026-11-30): exhibitors are companies, and one company may organize one event and exhibit at another. For /pm: the Decisions list
+
+> ⚠ Affected by [[D-43 An organizer sees only what the attendee gave at registration]] (2026-11-30): an organizer sees only what an attendee gave at registration; exhibitor leads stay open, to be decided with the Exhibitor story. For /pm
+
 **Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-59 Exhibitor Story|Story]] · [[FR-24 Exhibitor Frontend Requirements|Frontend Requirements]] · [[BD-24 Exhibitor Backend Delivery|Backend Delivery]] · [[Exhibitor Backend Integration|Backend Integration]] · [[Exhibitor Frontend Delivery|Frontend Delivery]] · [[Exhibitor QA Backend|QA Backend]] · [[Exhibitor QA Frontend|QA Frontend]]
