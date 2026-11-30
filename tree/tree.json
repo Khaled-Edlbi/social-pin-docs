@@ -82487,6 +82487,11 @@
       "to": "feature:connections"
     },
     {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:operator-panel"
+    },
+    {
       "from": "module:discovery",
       "kind": "tree",
       "to": "feature:badge-qr"
@@ -82650,11 +82655,6 @@
       "from": "module:platform",
       "kind": "tree",
       "to": "feature:notifications"
-    },
-    {
-      "from": "module:platform",
-      "kind": "tree",
-      "to": "feature:operator-panel"
     },
     {
       "from": "module:shared-rings",
@@ -85514,16 +85514,6 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
-      "to": "feature:operator-panel"
-    },
-    {
-      "from": "module:dashboard",
-      "kind": "wikilink",
-      "to": "module:platform"
-    },
-    {
-      "from": "module:dashboard",
-      "kind": "wikilink",
       "to": "project:api-conventions"
     },
     {
@@ -85535,6 +85525,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "project:frontend-contract"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "story:operator-panel"
     },
     {
       "from": "module:discovery",
@@ -86269,6 +86264,11 @@
     {
       "from": "module:platform",
       "kind": "wikilink",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "module:platform",
+      "kind": "wikilink",
       "to": "frontend-delivery:app-shell"
     },
     {
@@ -86335,6 +86335,11 @@
       "from": "module:platform",
       "kind": "wikilink",
       "to": "frontend-requirements:notifications"
+    },
+    {
+      "from": "module:platform",
+      "kind": "wikilink",
+      "to": "module:dashboard"
     },
     {
       "from": "module:platform",
@@ -86415,11 +86420,6 @@
       "from": "module:platform",
       "kind": "wikilink",
       "to": "story:notifications"
-    },
-    {
-      "from": "module:platform",
-      "kind": "wikilink",
-      "to": "story:operator-panel"
     },
     {
       "from": "module:shared-rings",
@@ -89567,6 +89567,14 @@
       "name": "M-10 Dashboard Module",
       "type": "module"
     },
+    "social-pin/modules/Dashboard/features/Operator Panel/F-42 Operator Panel.md": {
+      "name": "F-42 Operator Panel",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Operator Panel/S-117 Operator Panel Story.md": {
+      "name": "S-117 Operator Panel Story",
+      "type": "story"
+    },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
       "type": "module"
@@ -90322,14 +90330,6 @@
     "social-pin/modules/Platform & Cross-cutting/features/Notifications/flow/FR-39 Notifications Frontend Requirements.md": {
       "name": "FR-39 Notifications Frontend Requirements",
       "type": "frontend-requirements"
-    },
-    "social-pin/modules/Platform & Cross-cutting/features/Operator Panel/F-42 Operator Panel.md": {
-      "name": "F-42 Operator Panel",
-      "type": "feature"
-    },
-    "social-pin/modules/Platform & Cross-cutting/features/Operator Panel/S-117 Operator Panel Story.md": {
-      "name": "S-117 Operator Panel Story",
-      "type": "story"
     },
     "social-pin/modules/Shared Rings & Companies/M-03 Shared Rings & Companies Module.md": {
       "name": "M-03 Shared Rings & Companies Module",
@@ -93110,7 +93110,7 @@
       "label": "Backend Delivery",
       "labels": [],
       "layer": "backend",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
@@ -96604,7 +96604,7 @@
       "label": "Backend Integration",
       "labels": [],
       "layer": "backend",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
@@ -101029,6 +101029,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "feature:operator-panel",
         "feature:badge-qr",
         "feature:auth",
         "feature:counts",
@@ -101040,7 +101041,6 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:interests",
-        "feature:operator-panel",
         "task:B-23",
         "needs-decision:ND-25",
         "decision:D-25",
@@ -101201,6 +101201,7 @@
       "priority": null,
       "related": [
         "feature:payments",
+        "feature:operator-panel",
         "feature:auth",
         "feature:ring-members",
         "feature:gemma",
@@ -101208,7 +101209,6 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "feature:operator-panel",
         "story:payments"
       ],
       "release": null,
@@ -101273,6 +101273,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "feature:operator-panel",
         "feature:account",
         "feature:profiles",
         "feature:rings",
@@ -101287,7 +101288,6 @@
         "feature:cleanup-jobs",
         "feature:devices",
         "feature:e2e-tests",
-        "feature:operator-panel",
         "needs-decision:ND-30",
         "decision:D-30",
         "frontend-requirements:onboarding-imports",
@@ -101895,9 +101895,9 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "feature:operator-panel",
         "feature:ring-members",
         "feature:rings",
-        "feature:operator-panel",
         "feature:companies",
         "feature:ring-access",
         "project:ring-access-model",
@@ -103159,7 +103159,7 @@
       "created": "2026-10-26",
       "deadline": null,
       "depends": [],
-      "dir": "social-pin/modules/Platform & Cross-cutting/features/Operator Panel",
+      "dir": "social-pin/modules/Dashboard/features/Operator Panel",
       "effectiveStatus": "todo",
       "effort": null,
       "feature": "operator-panel",
@@ -103171,14 +103171,14 @@
       "label": "Feature",
       "labels": [],
       "layer": "business",
-      "module": "platform",
+      "module": "dashboard",
       "name": "Operator Panel",
       "openBugs": [],
       "parentTask": null,
       "parents": [
-        "module:platform"
+        "module:dashboard"
       ],
-      "path": "social-pin/modules/Platform & Cross-cutting/features/Operator Panel/F-42 Operator Panel.md",
+      "path": "social-pin/modules/Dashboard/features/Operator Panel/F-42 Operator Panel.md",
       "pending": [],
       "priority": null,
       "related": [
@@ -103205,12 +103205,12 @@
       "summary": "How the team that runs Social Pin operates it: find an account, see its state, suspend or reactivate it, say what an operator may do (the platform role and the scoped grants in userroles), read…",
       "tags": [
         "feature",
-        "module/platform"
+        "module/dashboard"
       ],
       "task": null,
       "title": "F-42 Operator Panel",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-30"
     },
     "feature:payments": {
       "affects": [],
@@ -106368,7 +106368,7 @@
       "label": "Frontend Delivery",
       "labels": [],
       "layer": "frontend",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
@@ -110466,7 +110466,7 @@
       "label": "Frontend Requirements",
       "labels": [],
       "layer": "frontend",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
@@ -112614,7 +112614,9 @@
       "affects": [],
       "blockedBy": [],
       "card": "M-10",
-      "children": [],
+      "children": [
+        "feature:operator-panel"
+      ],
       "code": null,
       "created": "2026-11-30",
       "deadline": null,
@@ -112643,7 +112645,11 @@
       "related": [],
       "release": null,
       "resolution": null,
-      "rollup": {},
+      "rollup": {
+        "draft": 1,
+        "missing": 6,
+        "todo": 1
+      },
       "scope": null,
       "screens": [],
       "status": null,
@@ -112933,8 +112939,7 @@
         "feature:gemma",
         "feature:interests",
         "feature:linked-accounts",
-        "feature:notifications",
-        "feature:operator-panel"
+        "feature:notifications"
       ],
       "code": null,
       "created": "2026-10-18",
@@ -112969,16 +112974,15 @@
         "blocked": 12,
         "decided": 4,
         "done": 2,
-        "draft": 11,
+        "draft": 10,
         "in-progress": 12,
-        "missing": 45,
-        "todo": 1,
+        "missing": 39,
         "verified": 4
       },
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "Notifications, Gemma, devices, interests, code delivery, errors, jobs, tests, the operator panel. DevOps and CI/CD are not part of this project.",
+      "summary": "Notifications, Gemma, devices, interests, code delivery, errors, jobs, tests. The operator panel is the Admin Console of M-10 Dashboard Module. DevOps and CI/CD are not part of this project.",
       "tags": [
         "module",
         "module/platform"
@@ -112987,7 +112991,7 @@
       "template": null,
       "title": "M-08 Platform & Cross-cutting Module",
       "unmet": [],
-      "updated": "2026-11-11"
+      "updated": "2026-11-30"
     },
     "module:shared-rings": {
       "affects": [],
@@ -116106,6 +116110,7 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:operator-panel",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -116139,7 +116144,6 @@
         "feature:interests",
         "feature:linked-accounts",
         "feature:notifications",
-        "feature:operator-panel",
         "feature:companies",
         "feature:delegated-admins",
         "feature:ring-invitations",
@@ -116223,6 +116227,7 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:operator-panel",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -116256,7 +116261,6 @@
         "feature:interests",
         "feature:linked-accounts",
         "feature:notifications",
-        "feature:operator-panel",
         "feature:companies",
         "feature:delegated-admins",
         "feature:ring-invitations",
@@ -117579,6 +117583,7 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:operator-panel",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -117612,7 +117617,6 @@
         "feature:interests",
         "feature:linked-accounts",
         "feature:notifications",
-        "feature:operator-panel",
         "feature:companies",
         "feature:delegated-admins",
         "feature:ring-invitations",
@@ -117684,6 +117688,7 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:operator-panel",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -117717,7 +117722,6 @@
         "feature:interests",
         "feature:linked-accounts",
         "feature:notifications",
-        "feature:operator-panel",
         "feature:companies",
         "feature:delegated-admins",
         "feature:ring-invitations",
@@ -120064,7 +120068,7 @@
       "label": "QA Backend",
       "labels": [],
       "layer": "qa",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
@@ -123561,7 +123565,7 @@
       "label": "QA Frontend",
       "labels": [],
       "layer": "qa",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
@@ -126626,13 +126630,13 @@
       "label": "User Story",
       "labels": [],
       "layer": "business",
-      "module": "platform",
+      "module": "dashboard",
       "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:operator-panel"
       ],
-      "path": "social-pin/modules/Platform & Cross-cutting/features/Operator Panel/S-117 Operator Panel Story.md",
+      "path": "social-pin/modules/Dashboard/features/Operator Panel/S-117 Operator Panel Story.md",
       "pending": [],
       "priority": null,
       "related": [
@@ -126647,13 +126651,13 @@
       "tags": [
         "story",
         "story/draft",
-        "module/platform",
+        "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-117 Operator Panel Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-30"
     },
     "story:payments": {
       "affects": [

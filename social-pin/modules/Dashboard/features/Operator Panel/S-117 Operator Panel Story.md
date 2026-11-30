@@ -1,7 +1,7 @@
 ---
 id: S-117
 type: story
-module: platform
+module: dashboard
 feature: operator-panel
 status: draft
 scope: feature
@@ -13,8 +13,8 @@ affects: []
 related: []
 pending: []
 created: 2026-10-27
-updated: 2026-10-29
-tags: [story, story/draft, module/platform, layer/business]
+updated: 2026-11-30
+tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Operator Panel · User Story
