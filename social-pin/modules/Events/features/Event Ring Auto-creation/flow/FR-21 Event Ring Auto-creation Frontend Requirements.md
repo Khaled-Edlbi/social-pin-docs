@@ -14,7 +14,7 @@ affects: ["BD-21 Event Ring Auto-creation Backend Delivery"]
 related: ["D-45 Each attendee owns their own Event Ring", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "FR-22 Events Before Frontend Requirements", "FR-23 Events During Frontend Requirements", "FD-25 Event Ring Auto-creation Frontend Delivery", "S-49 Events Before Story", "S-62 Post-Event Story", "S-69 Payments & Orders Story", "Ring Access Model"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
 # Event Ring Auto-creation · Frontend Requirements

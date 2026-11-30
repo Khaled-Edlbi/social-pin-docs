@@ -113872,7 +113872,7 @@
       "summary": "What the client needs from the backend to build every part of S-47 Event Ring Auto-creation Story, S1 to S6, and whether each need is met today. Rewritten 2026-11-30 against the approved story and…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/draft",
+        "frontend-requirements/approved",
         "module/events",
         "layer/frontend"
       ],
@@ -114025,7 +114025,7 @@
       "summary": "What the client needs from the backend to build every part of S-49 Events Before Story, S1 to S8, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day.…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/draft",
+        "frontend-requirements/approved",
         "module/events",
         "layer/frontend"
       ],
