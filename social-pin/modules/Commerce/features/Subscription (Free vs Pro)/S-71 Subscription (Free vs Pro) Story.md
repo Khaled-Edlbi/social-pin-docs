@@ -10,7 +10,7 @@ approvedBy: "khaled"
 approvedAt: 2026-10-25
 owner: "khaled"
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-11-30
 tags: [story, story/approved, module/commerce, layer/business]
 ---
 
@@ -99,6 +99,6 @@ Screens: [[Screen Index#s70|s70]] Subscription
 ## Open questions
 
 - No decision note exists. Open points:
-- [[S-71 Subscription (Free vs Pro) Story|Subscription (Free vs Pro) · S6]] — billing channel (app store vs the payment provider of [[S-69 Payments & Orders Story|Payments & Orders · S7]]) and receipt storage; S3 and S5 depend on it.
+- [[S-71 Subscription (Free vs Pro) Story|Subscription (Free vs Pro) · S6]] — billing channel (app store vs the payment provider of [[S-69 Payments & Orders Story|Payments & Orders · S2]]: Stripe, with a simulated checkout until it is connected, D-44) and receipt storage; S3 and S5 depend on it.
 - Whether the AI assistant entry on s53 ("AI assistant (Pro)" in the brief) is a gate of its own or part of "Gemma automation"; S2's list has four items until decided.
 - Whether an exhibitor's business account carries its own plan or inherits the owner's.
