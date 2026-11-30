@@ -31,7 +31,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet.
+- [[ND-52 What an exhibitor's stand team gets]] → [[D-52 Each stand team member gets their own Event Ring and pass]] (decided 2026-11-30): each stand team member is registered as an exhibitor of the event, with their own Event Ring and pass ("Exhibitor · {company}"), no ticket bought.
+- [[ND-51 What an exhibitor sees of the people at their booth]] → [[D-51 A lead is someone who connected or met]] (decided 2026-11-30): a lead is only someone who connected or met; everything else is a count.
 
 ## Related
 
