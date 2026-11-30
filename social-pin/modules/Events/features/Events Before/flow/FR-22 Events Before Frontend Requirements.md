@@ -3,7 +3,7 @@ id: FR-22
 type: frontend-requirements
 module: events
 feature: events-before
-status: ready
+status: draft
 scope: feature
 screens: [s48, s49, s50, s51, s52]
 owner: "Omar Fostok"
@@ -12,12 +12,12 @@ affects: ["BD-22 Events Before Backend Delivery"]
 related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "D-45 Each attendee owns their own Event Ring", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "FD-26 Events Before Frontend Delivery", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration"]
 created: 2026-10-18
 updated: 2026-11-30
-tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/frontend]
 ---
 
-# 📨 Events Before · Frontend Requirements
+# Events Before · Frontend Requirements
 
-**Feature:** [[F-22 Events Before]] · **Status:** Ready, 2026-11-30 (rewritten that day; waiting on the backend's review) · **Story:** [[S-49 Events Before Story]] (draft, 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
+**Feature:** [[F-22 Events Before]] · **Status:** Draft, 2026-11-30 (sent back by the backend's review that day: see *Sent back by the backend* below) · **Story:** [[S-49 Events Before Story]] (draft, 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-49 Events Before Story]], S1 to S8, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day. Written while the story is still a draft, on Omar Fostok's word; the list stays `draft` until the story is approved.
 
@@ -127,6 +127,17 @@ What the client needs from the backend to build every part of [[S-49 Events Befo
 - [[F-47 Tickets & Registration|F-47]]: the levels, capacity and questions the organizer sets.
 - [[S-87 Error Contract Story|Error Contract · S4–S8]]: the codes above are by status until then.
 
+## Sent back by the backend
+
+2026-11-30 · for `/frontend`: the list holds for S1 to S3 and S5 to S8; back to `draft` for S4 and three lines. Set it `ready` again once these are settled.
+
+1. **S4, the booker's view:** the list says the booker sees each invitation's state (`PENDING`, `ACCEPTED`, `DECLINED`) but asks for no endpoint or field that returns it. Name the call (its own route, or a field on the team booking's or the order's answer) and add its row to *Endpoints required*.
+2. **S4, declining:** `DECLINED` is a state, but only `POST /events/invitations/:id/accept` is asked for. Add the decline call, or drop the state. What happens to a paid seat when a teammate declines is not in [[S-49 Events Before Story|S-49 S4]]: raise a needs-decision card if the screen depends on it.
+3. **Stale lines:** the first line (*Story … (draft, 2026-11-30)*), the intro ("the list stays `draft` until the story is approved") and the first *Blocked by* entry still say S-49 is a draft; it was approved 2026-11-30.
+4. **`E_EVENT_03`** is proposed here as "already registered" and in [[FR-23 Events During Frontend Requirements|FR-23]] as "already at that level": one meaning per code.
+
+Not blocking, the backend settles them in [[BD-22 Events Before Backend Delivery|BD-22]]: the `Idempotency-Key` header is new to [[API Conventions]]; the order rows lean on [[FR-27 Payments & Orders Frontend Requirements|FR-27]], still a draft; a team booking on a free level has no answer without an order.
+
 ## Sign-off
 
 - Approved by: — · on: —
@@ -135,3 +146,4 @@ What the client needs from the backend to build every part of [[S-49 Events Befo
 
 - 2026-11-30 · `tickets/frontend/M-05-events/F-22-events-before/FR-22-rewrite-draft` · rewritten from the [[S-49 Events Before Story]] draft of 2026-11-30, on Omar Fostok's word while the story is still a draft: published events only; levels and sold out, the exhibitor level never bought here; team booking (one payment, an invitation per teammate who answers the questions themselves); the organizer's questions (work answers from the Pin, interests never pre-filled or sent); a free RSVP as a registration and Event Ring with no order; paid levels through the simulated checkout until Stripe (D-44, D-07), no method choice and no codes, not on sale in production; `eventRingId` on the registration's answer (FR-21). The undecided-provider lines and the old task links dropped; its four flags cleared (S-49 twice, S-23, D-07). `draft` for review; flagged [[BD-22 Events Before Backend Delivery]]
 - 2026-11-30 · `docs/admin/project/fr-21-fr-22-back-to-ready` · `/admin` undid the owner's approval of 2026-11-30 (`3fd6968a`): it skipped the backend's review, and the rules have the backend set `approved`. Decided by Omar Fostok 2026-11-30: back to `ready` (📨) for the backend to review; `approvedBy` and `approvedAt` cleared, the Sign-off line left empty. The content is unchanged.
+- 2026-11-30 · `tickets/backend/M-05-events/F-22-events-before/FR-22-sent-back` · `/backend` reviewed the `ready` list against [[S-49 Events Before Story]] (approved 2026-11-30) and sent it back to `draft`: S4 names no call for the booker's view of the invitations nor for declining one; three lines still say the story is a draft; `E_EVENT_03` clashes with [[FR-23 Events During Frontend Requirements|FR-23]]. The rest holds. What is missing: *Sent back by the backend*.

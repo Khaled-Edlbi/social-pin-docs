@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Event Ring Auto-creation · User Story
 
+> ⚠ Affected by [[FR-21 Event Ring Auto-creation Frontend Requirements]] (2026-11-30): the backend's review: POST /rings refuses EVENT with 400 E_RING_11, not E_RING_01 (the 409 name clash; split on backend main 2026-11-11, cbe617c). S1's fifth criterion and the first line of Rules the backend already enforces. For /pm
+
 > ⚠ Affected by [[D-52 Each stand team member gets their own Event Ring and pass]] (2026-11-30): a stand team member registered as an exhibitor gets their own Event Ring and pass like any attendee, level "Exhibitor · {company}", with no ticket and no payment (S1's persona and what D-45 left open). For /pm
 
 **Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **API Integration:** not yet (backend not built)
