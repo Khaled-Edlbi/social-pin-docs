@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Event Ring Auto-creation · User Story
 
+> ⚠ Affected by [[BD-21 Event Ring Auto-creation Backend Delivery]] (2026-12-01): S1 shipped for a free RSVP on backend main 01de38d (local, not pushed): the attendee's own temporary EVENT Ring, the event's dates, named "{event} Event Ring" (" (2)", " (3)" on a name the owner already uses, kept on the user's word 2026-12-01), the organizer never a member and not read; one registration, one Ring. After a succeeded payment: not built (BD-27). Registrations made before it have no Ring (no backfill). For /pm
+
 > ⚠ Affected by [[FR-21 Event Ring Auto-creation Frontend Requirements]] (2026-11-30): the backend's review: POST /rings refuses EVENT with 400 E_RING_11, not E_RING_01 (the 409 name clash; split on backend main 2026-11-11, cbe617c). S1's fifth criterion and the first line of Rules the backend already enforces. For /pm
 
 > ⚠ Affected by [[D-52 Each stand team member gets their own Event Ring and pass]] (2026-11-30): a stand team member registered as an exhibitor gets their own Event Ring and pass like any attendee, level "Exhibitor · {company}", with no ticket and no payment (S1's persona and what D-45 left open). For /pm

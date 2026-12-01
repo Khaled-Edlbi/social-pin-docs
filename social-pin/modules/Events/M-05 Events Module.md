@@ -3,7 +3,7 @@ id: M-05
 type: module
 module: events
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-12-01
 tags: [module, module/events]
 ---
 
@@ -17,7 +17,7 @@ A module is the sum of its features; a feature is the sum of its tasks. Each fea
 
 | Feature | Backend | Story | Frontend req. | Backend | Frontend | QA |
 |---|---|---|---|---|---|---|
-| [[F-21 Event Ring Auto-creation]] | 🟡 Partial | [[S-47 Event Ring Auto-creation Story\|Story]] | [[FR-21 Event Ring Auto-creation Frontend Requirements\|Req.]] | [[BD-21 Event Ring Auto-creation Backend Delivery\|Delivery]] · [[Event Ring Auto-creation Backend Integration\|Integration]] | [[FD-25 Event Ring Auto-creation Frontend Delivery\|Delivery]] | [[Event Ring Auto-creation QA Backend\|Backend]] · [[Event Ring Auto-creation QA Frontend\|Frontend]] |
+| [[F-21 Event Ring Auto-creation]] | 🟡 Partial | [[S-47 Event Ring Auto-creation Story\|Story]] | [[FR-21 Event Ring Auto-creation Frontend Requirements\|Req.]] | [[BD-21 Event Ring Auto-creation Backend Delivery\|Delivery]] · [[BI-25 Event Ring Auto-creation Backend Integration\|Integration]] | [[FD-25 Event Ring Auto-creation Frontend Delivery\|Delivery]] | [[Event Ring Auto-creation QA Backend\|Backend]] · [[Event Ring Auto-creation QA Frontend\|Frontend]] |
 | [[F-22 Events Before]] | ⬜ To do | [[S-49 Events Before Story\|Story]] | [[FR-22 Events Before Frontend Requirements\|Req.]] | [[BD-22 Events Before Backend Delivery\|Delivery]] · [[Events Before Backend Integration\|Integration]] | [[FD-26 Events Before Frontend Delivery\|Delivery]] | [[Events Before QA Backend\|Backend]] · [[Events Before QA Frontend\|Frontend]] |
 | [[F-23 Events During]] | ⬜ To do | [[S-53 Events During Story\|Story]] | [[FR-23 Events During Frontend Requirements\|Req.]] | [[BD-23 Events During Backend Delivery\|Delivery]] · [[Events During Backend Integration\|Integration]] | [[FD-27 Events During Frontend Delivery\|Delivery]] | [[Events During QA Backend\|Backend]] · [[Events During QA Frontend\|Frontend]] |
 | [[F-24 Exhibitor]] | ⬜ To do | [[S-59 Exhibitor Story\|Story]] | [[FR-24 Exhibitor Frontend Requirements\|Req.]] | [[BD-24 Exhibitor Backend Delivery\|Delivery]] · [[Exhibitor Backend Integration\|Integration]] | [[FD-28 Exhibitor Frontend Delivery\|Delivery]] | [[Exhibitor QA Backend\|Backend]] · [[Exhibitor QA Frontend\|Frontend]] |

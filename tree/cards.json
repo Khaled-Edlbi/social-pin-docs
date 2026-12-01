@@ -46,6 +46,7 @@
     "backend-integration:connections": "BI-16",
     "backend-integration:counts": "BI-14",
     "backend-integration:discover-hub": "BI-19",
+    "backend-integration:event-ring-auto": "BI-25",
     "backend-integration:files": "BI-03",
     "backend-integration:photo-library": "BI-13",
     "backend-integration:pincast": "BI-20",
