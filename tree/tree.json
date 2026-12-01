@@ -100145,11 +100145,6 @@
           "to": null
         },
         {
-          "person": "khaled",
-          "text": "backend main 20c596c (the owner's unfinished business, c6b111a) is local only: push it",
-          "to": null
-        },
-        {
           "person": null,
           "text": "S-29 P14: one company per person: the setup refuses a second business with 409 E_BUSINESS_07; lands with the setup route (BD-24 Exhibitor Backend Delivery), and the list then never has several owned businesses to choose from",
           "to": "frontend-requirements:companies"
@@ -100214,7 +100209,7 @@
         "s73"
       ],
       "status": "done",
-      "summary": "What the backend shipped for S-29 Companies Story S1, S2, S5–S11 and S15 and how it works, as on backend main 20c596c (local, not pushed yet): 5260b55 (the merge of…",
+      "summary": "What the backend shipped for S-29 Companies Story S1, S2, S5–S11 and S15 and how it works, as on backend main 20c596c (pushed to both remotes on 2026-12-01, with main at ea0648f): 5260b55 (the…",
       "tags": [
         "backend-delivery",
         "backend-delivery/done",
@@ -104598,7 +104593,7 @@
         "s73"
       ],
       "status": "current",
-      "summary": "How the app calls My companies (s72) and Company detail (s73), as on backend main 20c596c (local, not pushed yet; the routes since 5260b55, the owner's unfinished business on the list's meta since…",
+      "summary": "How the app calls My companies (s72) and Company detail (s73), as on backend main 20c596c (pushed to both remotes on 2026-12-01; the routes since 5260b55, the owner's unfinished business on the…",
       "tags": [
         "backend-integration",
         "backend-integration/current",

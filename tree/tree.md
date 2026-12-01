@@ -215,7 +215,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
         - ✅ [ND-39 Whether the company domain and the title switch show in the MVP](social-pin/needs-decisions/ND-39%20Whether%20the%20company%20domain%20and%20the%20title%20switch%20show%20in%20the%20MVP.md) (Needs decision)
           - ⚖️ [D-39 The company domain and the title switch show in the MVP](social-pin/decisions/D-39%20The%20company%20domain%20and%20the%20title%20switch%20show%20in%20the%20MVP.md) (Decision)
       - 👍 [FR-15 Companies Frontend Requirements](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/FR-15%20Companies%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
-      - 🟡 [BD-15 Companies Backend Delivery](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/BD-15%20Companies%20Backend%20Delivery.md) (Backend Delivery, 4 pending notes, Critical)
+      - 🟡 [BD-15 Companies Backend Delivery](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/BD-15%20Companies%20Backend%20Delivery.md) (Backend Delivery, 3 pending notes, Critical)
       - 🔵 [BI-21 Companies Backend Integration](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/BI-21%20Companies%20Backend%20Integration.md) (Backend Integration, Critical)
       - 🟢 [QB-20 Companies QA Backend](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/QB-20%20Companies%20QA%20Backend.md) (QA Backend, Critical)
       - ⬜ [FD-20 Companies Frontend Delivery](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Companies/flow/FD-20%20Companies%20Frontend%20Delivery.md) (Frontend Delivery, Critical)
