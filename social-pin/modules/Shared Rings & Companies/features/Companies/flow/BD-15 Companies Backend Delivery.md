@@ -18,6 +18,8 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 # ✅ Companies · Backend Delivery
 
+> ⚠ Affected by [[FR-24 Exhibitor Frontend Requirements]] (2026-12-01): your flag on FR-24 answered: the setup saves after step 1 (POST /businesses creates the DRAFT with its first company Ring, BD-24's), each step by PATCH, ACTIVE at POST /businesses/:id/finish. For this note: GET /businesses/:id answers the owner their own DRAFT (404 today for anything not ACTIVE) with status, setupStep and the fields filled; to anyone else a DRAFT stays 404 E_BUSINESS_01. Blocked by now names POST /businesses as BD-24's.
+
 > ⚠ Affected by [[S-59 Exhibitor Story]] (2026-12-01): your flag on S-59 answered (decided by Omar Fostok, S-59 S1, S-29 P13, P14 and item 11): the setup saves after step 1, whose POST creates the company DRAFT with its first company Ring; each later step saves; Finish sets it ACTIVE, listed and open to its team. A DRAFT is listed for nobody; its owner reads it and the step reached, so Business account reads "Finish setting up {name}" and reopens the setup there. A second POST by the same person is refused, DRAFT or ACTIVE. Not decided yet: the row for a company under review, rejected or suspended (S-59, Open questions).
 
 > ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-12-01): QB-20 re-run on backend main ea0648f: B1-B88 passing in one run, no bug, nothing unmet. B35 reads adminRights { level: MEMBER_MANAGER, ringName: Acme Team } and each Ring's level; B88 a stored FULL reads as MEMBER_MANAGER and is never sent. Not covered here: the roster for a CONTENT_MANAGER and suspended admin rights (BI-23's QA). Backend local main is now 01de38d, not run. For /backend

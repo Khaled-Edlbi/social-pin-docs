@@ -11,23 +11,19 @@ depends: ["S-59 Exhibitor Story"]
 affects: ["BD-24 Exhibitor Backend Delivery"]
 related: ["D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-16 Files load from signed links that expire in 15 minutes", "FR-15 Companies Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-22 Events Before Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "BD-15 Companies Backend Delivery", "S-64 Meetings Story", "F-49 Exhibitors & Booths"]
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
 ---
 
 # 📨 Exhibitor · Frontend Requirements
 
-> ⚠ Affected by [[S-59 Exhibitor Story]] (2026-12-01): S1 now says how the setup saves (decided by Omar Fostok): step 1 saves and creates the company as a draft with its first company Ring; each later step saves; Finish makes it active, listed and open to its team, and the Ring forms then. Stopping halfway keeps the draft, listed for nobody; My companies' Business account row reads "Finish setting up {name}" and reopens the setup at the step where the owner stopped (S-29 P13). One business per person: a second creation is refused (S-29 P14). Open: the row for a company under review, rejected or suspended, and whether a draft's Ring shows in My Rings.
-
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved with S-29 P13 and P14. Two things for this list: (1) P13 has the owner of an unfinished business read DRAFT on GET /businesses/mine and reopen the setup where they stopped, but the setup here is one POST /businesses that creates the business ACTIVE at once, with no way to save or reopen an unfinished one, so nothing can produce that state: say how a setup is saved part-way, or that it is not; (2) POST /businesses is this feature's route (BD-24), not BD-15's as Blocked by says; its 409 E_BUSINESS_07 for a second business is kept as named. For /frontend
-
-**Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-12-01 (waiting on the backend's review; the setup saving step by step added that day) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].
 
 **Four rules that shape every row below:**
 
-1. **An exhibitor is a company** ([[D-42 An organizer is an approved company|D-42]]): the setup creates the company and its first company Ring in one step ([[S-29 Companies Story|S-29 P2]]); the app never creates the Ring on its own.
+1. **An exhibitor is a company** ([[D-42 An organizer is an approved company|D-42]]): the setup's step 1 creates the company, as `DRAFT`, and its first company Ring in one transaction ([[S-29 Companies Story|S-29 P2]]); each later step saves; *Finish* makes it `ACTIVE` ([[S-59 Exhibitor Story|S-59 S1]], [[S-29 Companies Story|S-29 P13]], decided by Omar Fostok 2026-12-01). The app never creates the Ring on its own.
 2. **Counts, never names; leads only who connected or met** ([[D-51 A lead is someone who connected or met|D-51]]): the server never sends who scanned, opened the Ring or watched the deck or video; the leads CSV carries only what each lead's card shows the exhibitor.
 3. **Money through the shared checkout** (S3): the booth is paid like a ticket order, simulated until Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]]); a free booth skips payment.
 4. **The organizer is in the Dashboard** ([[F-49 Exhibitors & Booths]]): the app reads the invitation, the booth, the payment status and the file requests; there is **no "Message the organizer"** call.
@@ -37,9 +33,13 @@ What the client needs from the backend to build every part of [[S-59 Exhibitor S
 ### [[Screen Index#s63|s63]] Business account setup (S1)
 
 - Reached from YOUR BUSINESS ACCOUNT on s72 ([[FR-15 Companies Frontend Requirements|FR-15]], `meta.ownsBusiness` ✅ on `GET /businesses/mine`) and from *Exhibiting?* → *Set up* on s50 ([[FR-22 Events Before Frontend Requirements|FR-22]]).
-- `POST /businesses` ❌ `{ name, industry, activity, tags[], address, phone, email, website, poBox, socialLinks[], about, logoFileId, videoUrl, fileIds[] }` → **the company and its first company Ring, in one transaction**: `Business.ringId` and the Ring's `businessId` set together, the business `ACTIVE`, me its owner and the Ring's owner (as [[BD-15 Companies Backend Delivery|BD-15]] asks); answers `{ businessId, ringId }`. Files and the logo upload first (`POST /files` ✅).
-- After it: refetch `GET /businesses/mine` ✅ (the company, `OWNER`, `ownsBusiness: true`) and `GET /rings` ✅; the Ring-forming motion once (a fade with reduced motion).
-- Editing later: `PATCH /businesses/:id` ❌ (the owner only).
+The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
+
+- **Step 1, `POST /businesses`** ❌ with step 1's fields, **`name` and `website` at least** (`industry`, `activity` when step 1 has them) → **the company as `DRAFT` and its first company Ring, in one transaction**: `Business.ringId` and the Ring's `businessId` set together, me its owner and the Ring's owner; answers `{ businessId, ringId }`. Both or neither. **One business per person** ([[S-29 Companies Story|S-29 P14]]): a second `POST`, whether the first is `DRAFT` or `ACTIVE`, is 409 `E_BUSINESS_07`.
+- **Each later step, `PATCH /businesses/:id`** ❌ with that step's fields (`tags[]`, `address`, `phone`, `email`, `poBox`, `socialLinks[]`, `about`, `logoFileId`, `videoUrl`, `fileIds[]`), and the step reached (`setupStep`); saved when the step is done. The same route edits the company later, once `ACTIVE`. **The owner only** (403 `E_BUSINESS_05`). Files and the logo upload first (`POST /files` ✅).
+- **The last step, *Finish*: `POST /businesses/:id/finish`** ❌ → `ACTIVE`: listed, and open to its team. A required field still empty is **400 `E_BUSINESS_08`** with `missing: [field…]`; the app takes the owner to the step that holds the first one. Which fields *Finish* requires is the backend's to name in [[BD-24 Exhibitor Backend Delivery|BD-24]]; the app shows whatever `missing` lists. *Finish* on a company already `ACTIVE` changes nothing.
+- **Reopening a draft:** `GET /businesses/:id` ❌ answers **the owner their own `DRAFT`** (today it is 404 for anything not `ACTIVE`) with `status`, `setupStep` and the fields filled, so the setup reopens at the step after the last one saved. To anyone else a `DRAFT` stays 404 `E_BUSINESS_01`, listed for nobody. The s72 row that reads "Finish setting up {name}" comes from `GET /businesses/mine` ([[FR-15 Companies Frontend Requirements|FR-15]], [[S-29 Companies Story|S-29 P13]]).
+- After *Finish*: refetch `GET /businesses/mine` ✅ (the company, `OWNER`, `ownsBusiness: true`) and `GET /rings` ✅; the Ring-forming motion once (a fade with reduced motion).
 
 ### [[Screen Index#s63|s63]] The team on the stand (S2)
 
@@ -78,8 +78,10 @@ What the client needs from the backend to build every part of [[S-59 Exhibitor S
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Create the company and its first company Ring together, `ACTIVE` | `POST /businesses` | ❌ | S1 · S-29 P2, D-42 · [[BD-15 Companies Backend Delivery\|BD-15]] |
-| Edit the company | `PATCH /businesses/:id` | ❌ | S1 |
+| Step 1: create the company `DRAFT` and its first company Ring together; a second refused | `POST /businesses` | ❌ | S1 · S-29 P2, P14, D-42 |
+| Save each later step while `DRAFT`, edit later when `ACTIVE`, the owner only | `PATCH /businesses/:id` | ❌ | S1 · S-29 P13 |
+| *Finish*: make it `ACTIVE`, or the missing fields | `POST /businesses/:id/finish` | ❌ | S1 · S-29 P13 |
+| The owner reads their own `DRAFT`, with the step reached and the fields filled | `GET /businesses/:id` | 🟡 (✅ for `ACTIVE`; a `DRAFT` is 404 today) | S1 · S-29 P13 · [[BD-15 Companies Backend Delivery\|BD-15]] |
 | Whether I own a company (the s72 row) | `meta.ownsBusiness` on `GET /businesses/mine` | ✅ | S1 · [[FR-15 Companies Frontend Requirements\|FR-15]] |
 | Invite the team | S-33's invitations | ✅ | S2 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
 | The stand team for an event, each with their own Event Ring and pass | `GET` / `PUT /events/:id/exhibitors/:businessId/team` | ❌ | S2 · D-52 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
@@ -93,7 +95,8 @@ What the client needs from the backend to build every part of [[S-59 Exhibitor S
 
 ## Behaviour expectations
 
-- **Refetch:** s63 after the setup; the booth on focus (the organizer can assign it or request a file at any time); analytics and leads on focus and on pull.
+- **Saving the setup:** each step saves when it's done, never on every keystroke; leaving mid-step keeps what the last save holds. A step that fails to save stays open with "Couldn't save. Try again."
+- **Refetch:** s63 when it reopens a draft (`GET /businesses/:id`) and after *Finish*; the booth on focus (the organizer can assign it or request a file at any time); analytics and leads on focus and on pull.
 - **Caching keys:** `business:{id}`, `business:{id}:eventInvitations`, `booth:{businessId}:{eventId}:analytics:{day}`, `booth:{businessId}:{eventId}:leads`. Dropped on sign-out.
 - **Never:** create a Ring for the company on its own; show a name for a scan, a Ring open or a view; put an email in the CSV the card doesn't show; send a meeting request for the exhibitor; message the organizer.
 - **Offline:** nothing queued; each write says it couldn't be sent.
@@ -106,7 +109,8 @@ What the client needs from the backend to build every part of [[S-59 Exhibitor S
 |---|---|---|---|
 | 404 | `E_BUSINESS_01` | any company read | "You're no longer part of this company" |
 | 403 | `E_BUSINESS_05` | setup edits, the stand team, accepting, analytics | the owner's controls hidden |
-| 409 | `E_BUSINESS_07` already own a company | setup | "You already have a business account", open it |
+| 409 | `E_BUSINESS_07` already own a company | setup, step 1 | "You already have a business account", open it (or reopen its draft) |
+| 400 | `E_BUSINESS_08` setup not complete, with `missing` | *Finish* | go to the step holding the first missing field, each one marked |
 | 409 | `E_EXHIBITOR_01` invitation already answered | accept, decline | refetch, no error |
 | 400 | `E_FILE_04` not my file | file request upload | "Choose a file you uploaded" |
 | — | simulated payment failed | accept | the failure state, retry on the same order ([[FR-27 Payments & Orders Frontend Requirements\|FR-27]]) |
@@ -115,7 +119,7 @@ What the client needs from the backend to build every part of [[S-59 Exhibitor S
 
 ## Blocked by
 
-- [[BD-24 Exhibitor Backend Delivery|BD-24]]: every exhibitor route above; [[BD-15 Companies Backend Delivery|BD-15]]: `POST /businesses` writing both links and `ACTIVE`.
+- [[BD-24 Exhibitor Backend Delivery|BD-24]]: every exhibitor route above, the setup's included: `POST /businesses` (the `DRAFT` and both links), `PATCH /businesses/:id`, `POST /businesses/:id/finish`. [[BD-15 Companies Backend Delivery|BD-15]]: `GET /businesses/:id` answering the owner their own `DRAFT`.
 - [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]: the stand team's Event Rings; [[FR-27 Payments & Orders Frontend Requirements|FR-27]]: the booth's order and the simulated payment.
 - [[F-49 Exhibitors & Booths|F-49]]: the organizer's invitation, booth assignment and file requests in the Dashboard.
 - [[S-64 Meetings Story|S-64]]: the meeting routes.
@@ -128,3 +132,4 @@ What the client needs from the backend to build every part of [[S-59 Exhibitor S
 ## Log
 
 - 2026-11-30 · `tickets/frontend/M-05-events/F-24-exhibitor/FR-24-rewrite-ready` · rewritten from [[S-59 Exhibitor Story]] (approved 2026-11-30), [[D-51 A lead is someone who connected or met|D-51]] and [[D-52 Each stand team member gets their own Event Ring and pass|D-52]]: the setup creating the company and its first Ring together (S-29 P2, as BD-15 asks: `Business.ringId` and `Ring.businessId` in one transaction, `ACTIVE`); the team through S-33 invitations; the stand team registered as exhibitors with their own Event Ring and pass; the booth invited, accepted and paid through the shared checkout (simulated until Stripe, free skips), its booth, payment status and file requests with an upload per item; incoming meetings linked to S-64; "Discoverable via Gemma" a suggestion switch only; analytics as counts, leads only who connected or met, the CSV with what each lead's card shows; no "Message the organizer". The old lines dropped; its four flags cleared (S-59, BD-15, S-53, S-29). Set `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-24 Exhibitor Backend Delivery]]
+- 2026-12-01 · `tickets/frontend/M-05-events/F-24-exhibitor/FR-24-setup-saves` · S-59's decision of 2026-12-01 applied (the setup saves as it goes): step 1's `POST /businesses` (`name`, `website` at least) creates the company `DRAFT` with its first company Ring in one transaction, `{ businessId, ringId }`, a second 409 `E_BUSINESS_07`; `PATCH /businesses/:id` saves each later step with `setupStep` while `DRAFT` and edits later, owner only; `POST /businesses/:id/finish` makes it `ACTIVE`, or 400 `E_BUSINESS_08` (proposed) with `missing`; `GET /businesses/:id` answers the owner their own `DRAFT` with `setupStep` and the fields filled. Blocked by fixed: `POST /businesses` is BD-24's, not BD-15's. The S-59 and BD-15 flags cleared. Stays `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-24 Exhibitor Backend Delivery]] and [[BD-15 Companies Backend Delivery]].

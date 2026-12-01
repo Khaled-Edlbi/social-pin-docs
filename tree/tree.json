@@ -1692,6 +1692,17 @@
       ],
       "owner": null
     },
+    "E_BUSINESS_08": {
+      "containers": [
+        "feature:exhibitor"
+      ],
+      "kind": "error",
+      "notes": [
+        "backend-delivery:exhibitor",
+        "frontend-requirements:exhibitor"
+      ],
+      "owner": null
+    },
     "E_CONNECTION_01": {
       "containers": [
         "feature:connections",
@@ -2721,6 +2732,7 @@
       "containers": [
         "feature:companies",
         "feature:delegated-admins",
+        "feature:exhibitor",
         "project:frontend-api-guide"
       ],
       "kind": "endpoint",
@@ -2732,6 +2744,7 @@
         "feature:companies",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
+        "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
         "qa-backend:companies",
         "story:companies"
@@ -6143,6 +6156,16 @@
       ],
       "owner": null
     },
+    "POST /businesses/:id/finish": {
+      "containers": [
+        "feature:exhibitor"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:exhibitor"
+      ],
+      "owner": null
+    },
     "POST /businesses/:id/leave": {
       "containers": [
         "feature:companies",
@@ -9234,7 +9257,7 @@
       "qa": 23,
       "shared": 10
     },
-    "concepts": 441,
+    "concepts": 443,
     "decisions": 51,
     "edges": 12095,
     "features": 48,
@@ -26615,6 +26638,7 @@
       "via": [
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "GET /businesses/:id",
         "GET /businesses/mine"
       ]
     },
@@ -47213,6 +47237,7 @@
       "via": [
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "GET /businesses/:id",
         "GET /businesses/mine"
       ]
     },
@@ -56710,6 +56735,7 @@
       "via": [
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "GET /businesses/:id",
         "GET /businesses/mine"
       ]
     },
@@ -82723,6 +82749,7 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "E_BUSINESS_07",
+        "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings",
         "POST /businesses",
@@ -84295,6 +84322,7 @@
       "via": [
         "E_AUTH_04",
         "E_FILE_04",
+        "GET /businesses/:id",
         "GET /rings"
       ]
     },
@@ -86929,6 +86957,7 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "E_EVENT_04",
+        "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /events/:id",
         "GET /rings"
@@ -127604,7 +127633,7 @@
       "task": null,
       "title": "FR-24 Exhibitor Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "frontend-requirements:exhibitors-booths": {
       "affects": [],
