@@ -13,7 +13,7 @@ updated: 2026-11-30
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ❓ ND-49 · Admin rights when a membership window runs out
+# ✅ ND-49 · Admin rights when a membership window runs out
 
 **Status:** open · **Decider:** the owner (Omar Fostok) · **Raised:** 2026-11-30 · **Needed by:** [[BD-16 Delegated Admins Backend Delivery]] · **Feature:** [[F-16 Delegated Admins]]
 
@@ -42,4 +42,4 @@ An admin's membership of the Ring can have an end date (its window). When that d
 
 ## Decision
 
-— (answered on its decision card, never written here: the PM or the owner, on the user's word, runs `node scripts/build-tree.mjs --scaffold decision ND-49 "<the answer>"`, fills the decision card D-NN (what was decided, why, what it changes with every feature and card in its `affects`, what stays open) and sets it `decided` with `decidedBy` and `decidedAt`; this card then shows Fulfilled by itself; the H1 gets ✅, and this line is replaced by "Fulfilled by" and a wikilink to the decision card, then "decided 2026-11-30 by <who>: option <n>"; then `--impact D-NN` and flag the notes it lists)
+Fulfilled by [[D-49 A lapsed membership suspends admin rights until it is renewed]] — decided 2026-12-01 by Omar Fostok: option 2
