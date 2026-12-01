@@ -8,21 +8,15 @@ scope: feature
 screens: [s15, s16, s22, s69, s73]
 depends: ["FR-16 Delegated Admins Frontend Requirements", "S-31 Delegated Admins Story"]
 affects: []
-related: ["BD-08 Ring Access Engine Backend Delivery", "BD-09 Ring Members Backend Delivery", "BD-11 Rings Backend Delivery", "BD-17 Ring Invitations & Join Backend Delivery", "BI-07 Ring Projection Backend Integration", "Ring Access Model"]
+related: ["BD-08 Ring Access Engine Backend Delivery", "BD-09 Ring Members Backend Delivery", "BD-11 Rings Backend Delivery", "BD-15 Companies Backend Delivery", "BD-17 Ring Invitations & Join Backend Delivery", "BI-07 Ring Projection Backend Integration", "D-46 Parent Ring, profile and temporary stay the owner's", "D-47 Every admin reads the joining settings, the owner the rest", "D-48 Every admin of a Ring sees its member count", "D-49 A lapsed membership suspends admin rights until it is renewed", "D-50 FULL stays unused until a later part adds levels", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [backend-delivery, backend-delivery/in-progress, module/shared-rings, layer/backend]
 ---
 
 # 🟡 Delegated Admins · Backend Delivery
 
-> ⚠ Affected by [[FR-16 Delegated Admins Frontend Requirements]] (2026-12-01): back to `ready` for your review with D-46 to D-50: the admin read of GET /rings/:id carries the joining settings and memberCount (a number for every admin) but not purpose or the two privacy settings, and never FULL; PATCH /rings/:id refuses parentRingId, profileId and isTemporary from an admin with 403 E_RING_05; rights suspended while the membership has lapsed, back at the same level when renewed. Three new endpoint rows. For /backend
-
-> ⚠ Affected by [[D-46 Parent Ring, profile and temporary stay the owner's]] (2026-12-01): ND-46, ND-47, ND-49 and ND-50 decided by Omar Fostok. D-46: parentRingId, profileId and isTemporary are the owner's only, 403 E_RING_05 for an admin. D-47 ([[D-47 Every admin reads the joining settings, the owner the rest]]): every admin reads the three joining settings; purpose and the two privacy settings go to the owner only. D-49 ([[D-49 A lapsed membership suspends admin rights until it is renewed]]): a lapsed membership suspends the rights; renewed, the same level returns; the row ends only on leaving, removal, a block or deletion. D-50 ([[D-50 FULL stays unused until a later part adds levels]]): FULL stays unused, no migration. Change ring/F-16/admin-routes for D-46, D-47 and D-49 before the merge. For /backend
-
-> ⚠ Affected by [[D-48 Every admin of a Ring sees its member count]] (2026-12-01): ND-48 decided, option 2: memberCount on GET /rings/:id is the number for an admin at any level, CONTENT_MANAGER included (not null), as the Companies API does; the roster and names stay with the owner and MEMBER_MANAGER. Change it on ring/F-16/admin-routes before the merge. For /backend
-
-**Feature:** [[F-16 Delegated Admins]] · **Status:** In progress · **Integration guide:** [[Delegated Admins Backend Integration]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] (approved 2026-11-30) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30, A1–A10) · **QA:** [[Delegated Admins QA Backend]]
+**Feature:** [[F-16 Delegated Admins]] · **Status:** In progress · **Integration guide:** [[Delegated Admins Backend Integration]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] (approved 2026-12-01, with D-46 to D-50) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30, A1–A10) · **QA:** [[Delegated Admins QA Backend]]
 
 What the backend has for this feature today, as it is on `main` @ `198d76f`, and what [[FR-16 Delegated Admins Frontend Requirements]] still asks of it. Nothing of this feature's own has shipped yet: the levels are enforced, but no route makes, changes or removes an admin.
 
@@ -65,15 +59,19 @@ What the branch holds:
 - **The codes** `E_RING_ADMIN_01` (400, not a company Ring), `E_RING_ADMIN_02` (400, not a current member, or the owner), `E_RING_ADMIN_03` (404, not an admin), `E_RING_ADMIN_04` (409, already an admin).
 - **Ending the rights**: the rights need the `RingAdmin` row, a live membership, no block with the owner and an owner whose account exists. The row is removed in the same step on remove, leave, reassign, Ring delete or merge, a block either way, removal from the owner's contacts, and deletion of either account.
 
-Choices made on the branch that the story does not state, each waiting on a word from the PM or the owner before the merge:
+**To change on the branch before the merge.** The five choices the branch made were decided by Omar Fostok on 2026-12-01; four differ from what `c306644` does:
 
-1. `parentRingId`, `profileId` and `isTemporary` on `PATCH /rings/:id` are unchanged: any admin can still send them. → [[ND-46 Ring fields an admin may not change]]
-2. A `CONTENT_MANAGER` reads the six settings and `purpose` on `GET /rings/:id`, read-only. → [[ND-47 What a content admin reads of a Ring's settings]]
-3. `memberCount` on `GET /rings/:id` is `null` for a `CONTENT_MANAGER`. → [[ND-48 Member count for a content admin]]
-4. A membership window that runs out ends the admin rights too, and they do not return if the membership is renewed. → [[ND-49 Admin rights when a membership window runs out]]
-5. `FULL` is kept in the enum; dropping it needs a migration. → [[ND-50 The unused FULL admin level]]
+| Decision | Decided | The branch @ `c306644` | To do |
+|---|---|---|---|
+| [[D-46 Parent Ring, profile and temporary stay the owner's\|D-46]] | `parentRingId`, `profileId`, `isTemporary` are the owner's only; 403 `E_RING_05` for an admin | any admin can send them | refuse them from an admin |
+| [[D-47 Every admin reads the joining settings, the owner the rest\|D-47]] | an admin's `GET /rings/:id` carries the three joining settings; `purpose` and the two privacy settings go to the owner only | sends all six and `purpose` to every admin | leave the three out for an admin |
+| [[D-48 Every admin of a Ring sees its member count\|D-48]] | `memberCount` is the number for an admin at any level | `null` for a `CONTENT_MANAGER` | send the number |
+| [[D-49 A lapsed membership suspends admin rights until it is renewed\|D-49]] | a lapsed membership suspends the rights; renewed, the same level returns; the row ends only on leaving, removal, a block or deletion | the rights end for good, as the building session reports it | suspend, keep the row |
+| [[D-50 FULL stays unused until a later part adds levels\|D-50]] | `FULL` stays in the database, unused; it never reaches the app | as decided, for Rings | nothing on the Ring routes |
 
-Not built on the branch: leaving a company and `adminRights` (no company module); the appointment notification (no notifications module).
+One more, from D-50: `GET /businesses/:id`, on the backend's `main` since `5260b55` ([[BD-15 Companies Backend Delivery]]), sends the stored level as it is, `FULL` included. It should read as `MEMBER_MANAGER` there too.
+
+Not built on the branch: the rights ending when the admin leaves the company (the branch was cut before the companies module reached `main`); the appointment notification (no notifications module).
 
 ### Gaps
 
@@ -86,7 +84,8 @@ What FR-16 asks and is not there:
 - **Ending the rights** (S8, A6): nothing removes a `RingAdmin` row when the admin leaves the Ring, is removed from it or leaves the company; the row goes only with the Ring's or the user's database row.
 - **Error codes**: none for admins yet; FR-16 proposes `E_RING_ADMIN_01`–`04`.
 - **The notification** on appointment (S9, A7): waits on [[S-96 Notifications Story]].
-- `adminRights` on the company's detail (s73) belongs to Companies ([[FR-15 Companies Frontend Requirements]]); there is no company module yet.
+- **The decisions of 2026-12-01** (D-46, D-47, D-48, D-49): the four changes in the table above, none on `main`.
+- `adminRights` on the company's detail (s73) belongs to Companies ([[BD-15 Companies Backend Delivery]]); it can send `FULL`, which D-50 rules out.
 
 ## Log
 
@@ -94,3 +93,4 @@ What FR-16 asks and is not there:
 - 2026-11-30 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted` · [[FR-16 Delegated Admins Frontend Requirements]] approved by the backend; this note brought to the code on `main` @ `198d76f` and to S-31 as approved 2026-11-30: *How it works*, the routes that already accept an admin, and the gaps FR-16 asks for. Cleared the S-31 flags (2026-11-05, 2026-11-16, 2026-11-30) and the FR-16 flags (2026-11-16, 2026-11-30). No code shipped; stays `in-progress`
 - 2026-11-30 · `ring/F-16/admin-routes` @ `c306644` (backend repository, not merged, not pushed) · S-31 S2–S8 built on the branch: the admin routes, `GET /rings/managed`, the admin read with `myLevel`, settings by level, the rights ending with the membership, `E_RING_ADMIN_01`–`04`. Found while building: `main` ranks the two levels the reverse of S-31 A3; *How it works* and *What exists* corrected to say so (the 2026-11-30 text above read the levels the story's way). Five choices listed for the PM or the owner. Flagged [[FR-16 Delegated Admins Frontend Requirements]]. Stays `in-progress` until the merge
 - 2026-11-30 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-open-choices` · the five choices raised as needs-decision cards for the owner, `open`: ND-46 to ND-50. This note is Blocked on them until each is decided
+- 2026-12-01 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted-decisions` · ND-46 to ND-50 decided by Omar Fostok (D-46 to D-50); [[FR-16 Delegated Admins Frontend Requirements]], back at `ready` with them, approved again by the backend. The list of choices replaced by what each decision asks of `ring/F-16/admin-routes`: four changes before the merge (D-46, D-47, D-48, D-49), and `FULL` on `GET /businesses/:id` (D-50). Cleared the FR-16, D-46 and D-48 flags of 2026-12-01. No code shipped; stays `in-progress`

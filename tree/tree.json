@@ -2668,6 +2668,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:companies",
+        "backend-delivery:delegated-admins",
         "backend-integration:companies",
         "feature:companies",
         "frontend-requirements:companies",
@@ -8977,7 +8978,7 @@
     }
   },
   "counts": {
-    "blocked": 29,
+    "blocked": 28,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -9003,7 +9004,7 @@
     },
     "concepts": 433,
     "decisions": 51,
-    "edges": 11527,
+    "edges": 11529,
     "features": 48,
     "layerNotes": 184,
     "modules": 9,
@@ -11760,11 +11761,6 @@
       "from": "frontend-requirements:code-delivery",
       "kind": "blocks",
       "to": "backend-delivery:code-delivery"
-    },
-    {
-      "from": "frontend-requirements:delegated-admins",
-      "kind": "blocks",
-      "to": "backend-delivery:delegated-admins"
     },
     {
       "from": "frontend-requirements:devices",
@@ -15817,6 +15813,14 @@
     {
       "from": "backend-delivery:companies",
       "kind": "related",
+      "to": "backend-delivery:delegated-admins",
+      "via": [
+        "GET /businesses/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
       "to": "backend-integration:companies",
       "via": [
         "E_BUSINESS_01",
@@ -18131,6 +18135,31 @@
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
       "to": "backend-delivery:ring-invitations"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-46"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-47"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-48"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-49"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-50"
     },
     {
       "from": "backend-delivery:delegated-admins",
@@ -24635,6 +24664,14 @@
       "to": "task:B-30",
       "via": [
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
+      "to": "backend-delivery:delegated-admins",
+      "via": [
+        "GET /businesses/:id"
       ]
     },
     {
@@ -52328,6 +52365,14 @@
       "to": "task:B-30",
       "via": [
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "qa-backend:companies",
+      "kind": "related",
+      "to": "backend-delivery:delegated-admins",
+      "via": [
+        "GET /businesses/:id"
       ]
     },
     {
@@ -91821,17 +91866,7 @@
     {
       "from": "decision:D-46",
       "kind": "wikilink",
-      "to": "backend-delivery:delegated-admins"
-    },
-    {
-      "from": "decision:D-46",
-      "kind": "wikilink",
       "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-47",
-      "kind": "wikilink",
-      "to": "backend-delivery:delegated-admins"
     },
     {
       "from": "decision:D-47",
@@ -91841,17 +91876,7 @@
     {
       "from": "decision:D-48",
       "kind": "wikilink",
-      "to": "backend-delivery:delegated-admins"
-    },
-    {
-      "from": "decision:D-48",
-      "kind": "wikilink",
       "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-49",
-      "kind": "wikilink",
-      "to": "backend-delivery:delegated-admins"
     },
     {
       "from": "decision:D-49",
@@ -91862,11 +91887,6 @@
       "from": "decision:D-49",
       "kind": "wikilink",
       "to": "frontend-requirements:delegated-admins"
-    },
-    {
-      "from": "decision:D-50",
-      "kind": "wikilink",
-      "to": "backend-delivery:delegated-admins"
     },
     {
       "from": "decision:D-50",
@@ -99803,6 +99823,7 @@
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "frontend-delivery:companies",
         "project:frontend-api-guide",
@@ -100225,13 +100246,7 @@
     },
     "backend-delivery:delegated-admins": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:delegated-admins",
-          "title": "FR-16 Delegated Admins Frontend Requirements",
-          "why": "FR-16 Delegated Admins Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-16",
       "children": [
         "needs-decision:ND-46",
@@ -100247,7 +100262,7 @@
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -100313,9 +100328,17 @@
         "qa-backend:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-delivery:companies",
+        "backend-integration:companies",
         "frontend-requirements:companies",
+        "qa-backend:companies",
         "backend-delivery:ring-access",
         "backend-delivery:ring-invitations",
+        "decision:D-46",
+        "decision:D-47",
+        "decision:D-48",
+        "decision:D-49",
+        "decision:D-50",
         "project:ring-access-model",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
@@ -100341,7 +100364,7 @@
       "task": null,
       "title": "BD-16 Delegated Admins Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "backend-delivery:devices": {
       "affects": [],
@@ -104112,6 +104135,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:companies",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "task:B-11",
         "needs-decision:ND-10",
@@ -104564,7 +104588,7 @@
         {
           "id": "backend-delivery:delegated-admins",
           "title": "BD-16 Delegated Admins Backend Delivery",
-          "why": "BD-16 Delegated Admins Backend Delivery is blocked"
+          "why": "BD-16 Delegated Admins Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -110602,6 +110626,7 @@
         "frontend-requirements:rings",
         "qa-backend:rings",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "qa-backend:ring-invitations"
@@ -110668,6 +110693,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "qa-backend:rings",
+        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
@@ -110734,6 +110760,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "qa-backend:rings",
+        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
@@ -110793,6 +110820,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-49",
+        "backend-delivery:delegated-admins",
         "story:delegated-admins"
       ],
       "release": null,
@@ -110850,6 +110878,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-50",
+        "backend-delivery:delegated-admins",
         "story:delegated-admins"
       ],
       "release": null,
@@ -112144,11 +112173,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 6,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 6
       },
       "scope": null,
@@ -120345,7 +120373,7 @@
       "depends": [
         "story:delegated-admins"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -120507,11 +120535,11 @@
         "s69",
         "s73"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-31 Delegated Admins Story, S1 to S9, and whether each need is met today. Rewritten 2026-11-16 against the story as updated that day…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/shared-rings",
         "layer/frontend"
       ],
@@ -124901,15 +124929,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
-        "blocked": 1,
+        "approved": 5,
         "current": 2,
         "decided": 14,
-        "in-progress": 3,
+        "in-progress": 4,
         "missing": 6,
         "partial": 3,
         "passing": 2,
-        "ready": 2,
+        "ready": 1,
         "todo": 1,
         "verified": 14
       },
@@ -131514,6 +131541,7 @@
         "feature:companies",
         "frontend-requirements:exhibitor",
         "story:companies",
+        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -131966,7 +131994,7 @@
         {
           "id": "backend-delivery:delegated-admins",
           "title": "BD-16 Delegated Admins Backend Delivery",
-          "why": "BD-16 Delegated Admins Backend Delivery is blocked"
+          "why": "BD-16 Delegated Admins Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -138058,19 +138086,19 @@
         }
       ],
       "rollup": {
-        "approved": 40,
-        "blocked": 29,
+        "approved": 41,
+        "blocked": 28,
         "current": 6,
         "decided": 50,
         "delivered": 21,
         "done": 58,
         "draft": 16,
-        "in-progress": 54,
+        "in-progress": 55,
         "missing": 150,
         "needs-decision": 1,
         "partial": 15,
         "passing": 19,
-        "ready": 6,
+        "ready": 5,
         "reference": 32,
         "todo": 5,
         "verified": 54
