@@ -18,6 +18,8 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 # ✅ Companies · Backend Delivery
 
+> ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-12-01): QB-20 re-run on backend main ea0648f: B1-B88 passing in one run, no bug, nothing unmet. B35 reads adminRights { level: MEMBER_MANAGER, ringName: Acme Team } and each Ring's level; B88 a stored FULL reads as MEMBER_MANAGER and is never sent. Not covered here: the roster for a CONTENT_MANAGER and suspended admin rights (BI-23's QA). Backend local main is now 01de38d, not run. For /backend
+
 > ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-12-01): QB-20 re-run on backend commit 20c596c: B1-B87 passing in one run (B8, B9, B14, B21 with the new meta fields, B81-B87 new), no bug, nothing unmet; the owner's unfinished business reads as BI-21 says. The run exported 20c596c because the backend's main had moved to a186503 (events read API), which was not run. Not covered: GET /businesses/:id for an owner whose business is PENDING_REVIEW, REJECTED or SUSPENDED. For /backend
 
 **Feature:** [[F-15 Companies]] · **Status:** Done · **Integration guide:** [[BI-21 Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[QB-20 Companies QA Backend]]

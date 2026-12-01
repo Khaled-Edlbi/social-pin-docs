@@ -8,7 +8,7 @@ scope: feature
 screens: [s68, s72, s73]
 depends: ["BD-15 Companies Backend Delivery", "BI-21 Companies Backend Integration", "S-29 Companies Story"]
 affects: ["S-29 Companies Story"]
-related: ["FR-15 Companies Frontend Requirements", "BI-17 Ring Invitations & Join Backend Integration", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-18 Ring names shown when joined knowingly", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "Ring Access Model", "GET /businesses/mine", "GET /businesses/:id", "POST /businesses/:id/leave", "POST /businesses/:id/organizer-request", "GET /rings/invitations/mine", "GET /rings/join-requests/mine", "E_BUSINESS_01", "E_BUSINESS_02", "E_BUSINESS_04", "E_BUSINESS_05", "E_BUSINESS_06"]
+related: ["FR-15 Companies Frontend Requirements", "BI-17 Ring Invitations & Join Backend Integration", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-18 Ring names shown when joined knowingly", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "D-50 FULL stays unused until a later part adds levels", "BD-16 Delegated Admins Backend Delivery", "Ring Access Model", "GET /businesses/mine", "GET /businesses/:id", "POST /businesses/:id/leave", "POST /businesses/:id/organizer-request", "GET /rings/invitations/mine", "GET /rings/join-requests/mine", "E_BUSINESS_01", "E_BUSINESS_02", "E_BUSINESS_04", "E_BUSINESS_05", "E_BUSINESS_06"]
 pending: []
 unmet: []
 created: 2026-11-30
@@ -18,9 +18,7 @@ tags: [qa-backend, qa-backend/passing, module/shared-rings, layer/qa]
 
 # 🧪 Companies · QA Backend
 
-> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f: on GET /businesses/:id myAdminLevel and adminRights.level are CONTENT_MANAGER or MEMBER_MANAGER, a stored FULL reads as MEMBER_MANAGER, and adminRights is the highest with MEMBER_MANAGER over CONTENT_MANAGER (B35's expectation changes). Leaving the company ends admin rights through the engine, same behaviour. For /qa: re-run on ea0648f
-
-**Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend commit `20c596c`, 2026-12-01: B1–B87, all as expected (first run: `5260b55`, 2026-11-30, B1–B80)
+**Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend `main` `ea0648f`, 2026-12-01: B1–B88, all as expected (earlier: `20c596c`, 2026-12-01, B1–B87; first run `5260b55`, 2026-11-30, B1–B80)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -63,6 +61,12 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 - **Writes and reads:** the first run's 28 writes and 26 reads, row for row, plus 7 writes and 5 reads for the new rows: Loop's status through the other three values and back (B82), "Loop Two" written `ACTIVE` with no card Ring (B84), and `deleted_at` on Loop Two, then Loop (B85).
 - **One run:** B1–B87 ran once, in order, 233 HTTP calls; no row was re-run.
 - **Choices where a row left it open:** B3 moved *Acme Leads* itself (made with no parent, then put under *Acme*); *Acme Leads* takes a join with a code at once; B23's second business has no card Ring; B71 wrote the block both ways.
+
+**The third run, 2026-12-01,** on backend `main` `ea0648f` (the merge of `ring/F-16/admin-routes`, [[BD-16 Delegated Admins Backend Delivery]], which changed the admin levels this table reads), the whole table again, B1–B88:
+- **The build:** the backend's local `main` had moved on to `01de38d` (the free RSVP registration), so `ea0648f` was exported with `git archive`, installed from the lockfile, built and started from that copy on `localhost:3115` (`API_PREFIX=api` passed as for the earlier runs' `.env`). `pnpm typecheck` was clean and `pnpm test` gave 63 suites, 1,516 tests passing. `01de38d` was not run.
+- **The database:** `social_pin_qa_f15`, created fresh, 15 migrations applied with `prisma migrate deploy` (`20261201120000_events_read` the last), not seeded, dropped after the run.
+- **Writes and reads:** the second run's, row for row, plus 2 writes and 2 reads for B88 (Ali's `FULL` admin row, written and removed; his membership and the blocks with Ola, read). 37 writes, 33 reads in all.
+- **One run:** B1–B88 ran once, in order, 235 HTTP calls; no row was re-run.
 
 **The fixture.** People sign up through the OTP flow. Rings are made with `POST /rings`, invitations, codes and adds with their own routes.
 
@@ -153,7 +157,7 @@ Rows run in order: later rows build on earlier ones. "Baseline" is the fixture a
 | B32 | Jon | `GET /businesses/:id` | `rings` in order: *Acme Team* (named), then the Ring he was placed in with `name: null` | ✅ |
 | B33 | Ola | `GET /businesses/:id` | `rings`: *Acme* first, then *Acme Leads*, *Acme Team*, all named; *Acme Pop-up* (ended) not listed; `myAdminLevel: null` on each; `adminRights: null`; `myBadge: OWNER` | ✅ |
 | B34 | Dia | `GET /businesses/:id` | *Acme Leads* with `myAdminLevel: MEMBER_MANAGER`; `adminRights: { level: MEMBER_MANAGER, ringName: "Acme Leads" }` | ✅ |
-| B35 | Jon is made `CONTENT_MANAGER` on *Acme Leads* and `MEMBER_MANAGER` on *Acme Team* (written directly) | Jon `GET /businesses/:id` | `adminRights: { level: CONTENT_MANAGER, ringName: null }` (the highest, on a Ring not named to him); *Acme Leads* `peopleCount: 2`; `myBadge: ADMIN`. The two admin rows are removed after this row | ✅ |
+| B35 | Jon is made `CONTENT_MANAGER` on *Acme Leads* and `MEMBER_MANAGER` on *Acme Team* (written directly) | Jon `GET /businesses/:id` | `adminRights: { level: MEMBER_MANAGER, ringName: "Acme Team" }` (the highest, `MEMBER_MANAGER` over `CONTENT_MANAGER` since `ea0648f`, on a Ring named to him); *Acme Leads* `myAdminLevel: CONTENT_MANAGER`, *Acme Team* `myAdminLevel: MEMBER_MANAGER`; *Acme Leads* `peopleCount: 2`; `myBadge: ADMIN`. The two admin rows are removed after this row | ✅ |
 | B36 | Kim | `GET /businesses/:id` | `cardRingId` is *Acme*'s id | ✅ |
 | B37 | Hal's invitation carried an end date | Hal `GET /businesses/:id` | the *Acme Leads* row's `myExpiresAt` is that date | ✅ |
 | B38 | Cem | `GET /businesses/:id` | `rings: []`, `adminRights: null`, `colleagues: null`, `peopleCount: null`, `cardRingId` set | ✅ |
@@ -239,6 +243,14 @@ Rows B81–B87 run after B80, on the state the rows above leave. B8, B9, B14 and
 | B86 | Ali, in two companies, owner of none | `GET /businesses/mine` | `ownedBusinessId`, `ownedBusinessStatus` and `ownedBusinessName` are null: nothing about a business he doesn't own | ✅ |
 | B87 | Nia, owner of Northstar | `GET /businesses/mine?limit=1&skip=5` | `data: []`, and `meta` still names Northstar, `ACTIVE`: the owned business is told whatever the page | ✅ |
 
+### The two admin levels (D-50) · added 2026-12-01
+
+Runs after B87, on the state the rows above leave.
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B88 | Ali, a live member of *Acme Team* by invitation, holds a stored `FULL` admin row on it (written directly: no route gives `FULL`) | Ali `GET /businesses/:id` | *Acme Team* `myAdminLevel: "MEMBER_MANAGER"`; `adminRights: { level: "MEMBER_MANAGER", ringName: "Acme Team" }`; `myBadge: "ADMIN"`; `FULL` nowhere in the body. The row is removed after | ✅ |
+
 ## State diagram
 
 ```mermaid
@@ -289,9 +301,11 @@ stateDiagram-v2
 
 ## Verdict
 
-- **Run on:** 2026-12-01 · **build:** backend commit `20c596c` (`typecheck` clean, `pnpm test` 1,283/1,283) · **result:** **passing**, B1–B87 as expected, in one run. The new fields read as BI-21 says: `meta` carries exactly `total`, `ownsBusiness`, `ownedBusinessId`, `ownedBusinessStatus`, `ownedBusinessName`; a `DRAFT` owner reads his business's id, status and name with `ownsBusiness: false` (B14); the other routes still answer 404 `E_BUSINESS_01` for it (B47, B81).
+- **Run on:** 2026-12-01 · **build:** backend `main` `ea0648f` (`typecheck` clean, `pnpm test` 63 suites, 1,516/1,516) · **result:** **passing**, B1–B88 as expected, in one run. The admin levels read as BI-21 says after the F-16 merge: `adminRights.level` is the highest with `MEMBER_MANAGER` over `CONTENT_MANAGER` and names that Ring (B35); a stored `FULL` reads as `MEMBER_MANAGER` and is never sent (B88). Every other row read as on `20c596c`.
+- **Not the newest `main`:** the backend's local `main` is now `01de38d` (the free RSVP registration, with a migration); it was not run.
+- **Not covered by a row:** the roster for a `CONTENT_MANAGER` (403 `E_RING_05`, BI-21 *Flow* 3) and admin rights suspended by a lapsed membership: they belong to [[BI-23 Delegated Admins Backend Integration]], whose QA Backend note is not written yet.
+- **Second run:** 2026-12-01 · backend commit `20c596c` (`typecheck` clean, `pnpm test` 1,283/1,283) · passing, B1–B87 as expected, in one run. The new fields read as BI-21 says: `meta` carries exactly `total`, `ownsBusiness`, `ownedBusinessId`, `ownedBusinessStatus`, `ownedBusinessName`; a `DRAFT` owner reads his business's id, status and name with `ownsBusiness: false` (B14); the other routes still answer 404 `E_BUSINESS_01` for it (B47, B81).
 - **Earlier run:** 2026-11-30 · backend `main` `5260b55` (`pnpm test` 1,268/1,268) · passing, B1–B80 as expected, in one run. The lines below were written for it and held again on the second run unless they say otherwise.
-- **Not the newest `main`:** the verdict is for `20c596c`. The backend's `main` is now `a186503`, which adds the events read API and a migration; nothing here says how the Companies routes behave there.
 - **Failing rows:** none · **story parts unmet:** none · **bugs:** none.
 - **Error bodies:** every domain error carried its code as `errorCode` and the message of the row: `E_BUSINESS_01` "You are not part of this company" (one body on every 404 row but for path and time), `E_BUSINESS_02`, `E_BUSINESS_04`, `E_BUSINESS_05`, `E_BUSINESS_06`. The 400s and 401s carry no code.
 - **Delivery:** matches [[BD-15 Companies Backend Delivery]] and [[BI-21 Companies Backend Integration]] on everything run, with two notes:
@@ -299,7 +313,7 @@ stateDiagram-v2
   - An owner whose business has **no Ring** reads `peopleCount: null` on the list (seen on B23's second business), where a Ring that is allowed and empty reads 0 (B30). BD-15 says null "when I may see none", so it is as delivered; BI-21's line on 0 does not mention the case. No row covers it; named in the same flag.
 - **Not proven by the run:** B70 got one 201 and one 409 from two requests sent together, but the run cannot tell whether the 409 came from the status read or from the unique index.
 - **Waiting:**
-  - BD-15's `pending`: logos as signed links, the migration on the real databases, the push of the backend's `main`, and the setup refusing a second business (P14: B23, B83 and B84 change then). The PM's word on the readings came on 2026-12-01 and the rows that pin them stand.
+  - BD-15's `pending`: logos as signed links, the migration on the real databases, and the setup refusing a second business (P14: B23, B83 and B84 change then). The PM's word on the readings came on 2026-12-01 and the rows that pin them stand.
   - Rows for S13, the team invitation, a super admin's answer and the company's card for every member come when those are built (*Not covered*).
   - S-29 also needs [[Companies QA Frontend]] before it can be fulfilled.
 
@@ -310,3 +324,5 @@ stateDiagram-v2
 - 2026-11-30 · flagged [[BD-15 Companies Backend Delivery]]: QB-20 Companies QA Backend written and passing on backend main 5260b55 (B1-B80, one run, no bug, nothing unmet). The migration 20261130120000_companies applied cleanly on an empty database with prisma migrate deploy (its first run on a database; the backfill had no rows to move). B14, B47, B23, B30 and B35 pin the readings still waiting on the PM. For /backend
 - 2026-12-01 · `docs/qa/M-03-shared-rings/F-15-companies/QB-20-rerun-20c596c` · re-run on backend commit `20c596c` after the owner's unfinished business shipped (S-29 P13): B8, B9, B14 and B21 now expect the new `meta` fields, B81–B87 added; B1–B87 passing in one run, no bug, nothing unmet. Cleared BD-15's two flags of 2026-12-01
 - 2026-12-01 · flagged [[BD-15 Companies Backend Delivery]]: QB-20 re-run on backend commit 20c596c: B1-B87 passing in one run (B8, B9, B14, B21 with the new meta fields, B81-B87 new), no bug, nothing unmet; the owner's unfinished business reads as BI-21 says. The run exported 20c596c because the backend's main had moved to a186503 (events read API), which was not run. Not covered: GET /businesses/:id for an owner whose business is PENDING_REVIEW, REJECTED or SUSPENDED. For /backend
+- 2026-12-01 · `docs/qa/M-03-shared-rings/F-15-companies/QB-20-rerun-ea0648f` · re-run on backend `main` `ea0648f` after the F-16 merge ([[BD-16 Delegated Admins Backend Delivery]]): B35 now expects `adminRights: { level: MEMBER_MANAGER, ringName: "Acme Team" }` and each Ring's level; B88 added (a stored `FULL` reads as `MEMBER_MANAGER`); B1–B88 passing in one run, no bug, nothing unmet. Cleared the BD-16 flag of 2026-12-01
+- 2026-12-01 · flagged [[BD-15 Companies Backend Delivery]]: QB-20 re-run on backend main ea0648f: B1-B88 passing in one run, no bug, nothing unmet. B35 reads adminRights { level: MEMBER_MANAGER, ringName: Acme Team } and each Ring's level; B88 a stored FULL reads as MEMBER_MANAGER and is never sent. Not covered here: the roster for a CONTENT_MANAGER and suspended admin rights (BI-23's QA). Backend local main is now 01de38d, not run. For /backend
