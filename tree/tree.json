@@ -1657,11 +1657,14 @@
     },
     "E_BUSINESS_07": {
       "containers": [
+        "feature:companies",
         "feature:exhibitor"
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:companies",
         "backend-delivery:exhibitor",
+        "frontend-requirements:companies",
         "frontend-requirements:exhibitor"
       ],
       "owner": null
@@ -5846,10 +5849,12 @@
     },
     "POST /businesses": {
       "containers": [
+        "feature:companies",
         "feature:exhibitor"
       ],
       "kind": "endpoint",
       "notes": [
+        "frontend-requirements:companies",
         "frontend-requirements:exhibitor"
       ],
       "owner": null
@@ -77014,8 +77019,10 @@
         "E_AUTH_04",
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "E_BUSINESS_07",
         "GET /businesses/mine",
         "GET /rings",
+        "POST /businesses",
         "POST /rings"
       ]
     },
@@ -110607,12 +110614,13 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "current": 1,
         "decided": 3,
         "missing": 1,
         "partial": 1,
         "passing": 1,
+        "ready": 1,
         "todo": 1,
         "verified": 3
       },
@@ -118498,7 +118506,7 @@
       "depends": [
         "story:companies"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -118688,18 +118696,18 @@
         "s73",
         "s74"
       ],
-      "status": "approved",
+      "status": "ready",
       "summary": "What the client needs from the backend to build every part of S-29 Companies Story, S1 to S15, and whether each need is met today. Rewritten 2026-11-05 against the approved story and its decisions…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/shared-rings",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-15 Companies Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "frontend-requirements:connections": {
       "affects": [
@@ -123628,7 +123636,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 6,
+        "approved": 5,
         "blocked": 1,
         "current": 2,
         "decided": 10,
@@ -123637,6 +123645,7 @@
         "needs-decision": 4,
         "partial": 3,
         "passing": 2,
+        "ready": 1,
         "todo": 1,
         "verified": 10
       },
@@ -136690,7 +136699,7 @@
         }
       ],
       "rollup": {
-        "approved": 42,
+        "approved": 41,
         "blocked": 29,
         "current": 6,
         "decided": 45,
@@ -136702,7 +136711,7 @@
         "needs-decision": 5,
         "partial": 15,
         "passing": 19,
-        "ready": 3,
+        "ready": 4,
         "reference": 32,
         "todo": 5,
         "verified": 49
