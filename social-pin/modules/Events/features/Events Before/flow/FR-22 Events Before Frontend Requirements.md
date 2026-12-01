@@ -3,21 +3,23 @@ id: FR-22
 type: frontend-requirements
 module: events
 feature: events-before
-status: ready
+status: approved
 scope: feature
 screens: [s48, s49, s50, s51, s52]
+approvedBy: "khaled"
+approvedAt: 2026-12-01
 owner: "Omar Fostok"
 depends: ["S-49 Events Before Story"]
 affects: ["BD-22 Events Before Backend Delivery"]
 related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "D-45 Each attendee owns their own Event Ring", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "FD-26 Events Before Frontend Delivery", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration"]
 created: 2026-10-18
 updated: 2026-12-01
-tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
-# 📨 Events Before · Frontend Requirements
+# Events Before · Frontend Requirements
 
-**Feature:** [[F-22 Events Before]] · **Status:** Ready, 2026-12-01 (the backend's four points of 2026-11-30 answered) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
+**Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-12-01 by khaled (backend) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-49 Events Before Story]], S1 to S8, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day. The story was approved on 2026-11-30, and S4's freed seat added on 2026-12-01 ([[D-53 A freed team seat is reassigned or released and refunded|D-53]]).
 
@@ -155,7 +157,7 @@ Not blocking, the backend settles them in [[BD-22 Events Before Backend Delivery
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled (backend) · on: 2026-12-01
 
 ## Log
 
@@ -163,3 +165,4 @@ Not blocking, the backend settles them in [[BD-22 Events Before Backend Delivery
 - 2026-11-30 · `docs/admin/project/fr-21-fr-22-back-to-ready` · `/admin` undid the owner's approval of 2026-11-30 (`3fd6968a`): it skipped the backend's review, and the rules have the backend set `approved`. Decided by Omar Fostok 2026-11-30: back to `ready` (📨) for the backend to review; `approvedBy` and `approvedAt` cleared, the Sign-off line left empty. The content is unchanged.
 - 2026-11-30 · `tickets/backend/M-05-events/F-22-events-before/FR-22-sent-back` · `/backend` reviewed the `ready` list against [[S-49 Events Before Story]] (approved 2026-11-30) and sent it back to `draft`: S4 names no call for the booker's view of the invitations nor for declining one; three lines still say the story is a draft; `E_EVENT_03` clashes with [[FR-23 Events During Frontend Requirements|FR-23]]. The rest holds. What is missing: *Sent back by the backend*.
 - 2026-12-01 · `tickets/frontend/M-05-events/F-22-events-before/FR-22-backend-points` · the backend's four points answered: (1) the booker's view, `GET /events/team-bookings/:id` and `…/mine`, each seat with `PENDING` / `ACCEPTED` / `DECLINED` / `EXPIRED`, `expiresAt`, `releaseBy`; (2) the teammate's decline, and the booker's reassign and release on a freed seat per [[D-53 A freed team seat is reassigned or released and refunded|D-53]] (refund simulated until Stripe, back on sale; the expiry and the automatic release the server's); a free-level team booking answers with `order: null`; (3) the three "draft" lines now say S-49 is approved; (4) `E_EVENT_03` keeps "already registered", FR-23's "already at that level" moves to `E_EVENT_06`; two new codes, `E_EVENT_07` and `E_EVENT_08`, and the code list across FR-22, FR-23 and FR-24. The D-53 flag cleared. Set `ready` (📨) again on Omar Fostok's word; flagged [[BD-22 Events Before Backend Delivery]]
+- 2026-12-01 · `tickets/backend/M-05-events/F-22-events-before/FR-22-accepted` · approved by the backend (khaled), second review, against [[S-49 Events Before Story]] (approved 2026-11-30, S4 as of 2026-12-01) and the API on `main` @ `5260b55`: the four points of 2026-11-30 are answered, every part S1 to S8 has its rows, and the ✅ / ❌ column is right (`GET /rings`, `GET /rings/:ringId/members` and `GET /profiles` exist; no events or orders route does). No row changed. What the backend settles when it builds is in [[BD-22 Events Before Backend Delivery]], now `in-progress`. For `/frontend`: in *Error states*, the "One meaning per code" paragraph sits inside the table and cuts its last two rows off; move it below the table.
