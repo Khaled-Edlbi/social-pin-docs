@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/shared-rings, layer/qa]
 
 # 🧪 Companies · QA Backend
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved with two new asks, not built yet (backend main is still 5260b55): meta.ownedBusinessStatus and meta.ownedBusinessName on GET /businesses/mine for the owner of an unfinished business (S-29 P13), and the setup refusing a second business with 409 E_BUSINESS_07 (P14, with BD-24). Rows for them when they ship. The PM confirmed the readings B14, B47, B30 and B35 pin (P13, P15); B23 (several owned businesses) changes once the setup refuses a second. BI-21 now says the error body carries errorCode and names the no-Ring null count: your flag there is answered. For /qa
+
 **Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend `main` `5260b55`, 2026-11-30: B1–B80, all as expected
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.

@@ -3,9 +3,11 @@ id: FR-15
 type: frontend-requirements
 module: shared-rings
 feature: companies
-status: ready
+status: approved
 scope: feature
 screens: [s14, s15, s26, s38, s63, s68, s72, s73, s74]
+approvedBy: "khaled"
+approvedAt: 2026-12-01
 blockedBy: []
 depends: ["S-29 Companies Story"]
 affects: ["BD-15 Companies Backend Delivery"]
@@ -13,12 +15,12 @@ related: ["S-29 Companies Story", "D-02 One main profile every Ring starts from"
 pending: []
 created: 2026-10-18
 updated: 2026-12-01
-tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/shared-rings, layer/frontend]
 ---
 
 # 📨 Companies · Frontend Requirements
 
-**Feature:** [[F-15 Companies]] · **Status:** Ready, 2026-12-01 (approved by the backend 2026-11-30; back for review with S-29 P13 and P14) · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no business routes: [[BD-15 Companies Backend Delivery]])
+**Feature:** [[F-15 Companies]] · **Status:** Approved by the backend 2026-12-01 (first approved 2026-11-30; again with S-29 P13 and P14) · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** [[BI-21 Companies Backend Integration]] (backend `main` `5260b55`)
 
 What the client needs from the backend to build every part of [[S-29 Companies Story]], S1 to S15, and whether each need is met today. **Rewritten 2026-11-05** against the approved story and its decisions P1–P11 ([[S-29 Companies Story#Decided in this story|Decided in this story]]). **Brought back to `draft` 2026-11-15** to match the story as of that day: P12 (a team member in no Ring is listed), D-39 (the title switch and "Verified · {domain}" are shown), D-33 (no verified work email, S12 not in this version), D-36 (no "who it's for" for a member), the owner's line in place of *Leave*, "YOUR COLLEAGUES · {n}", the domain from the business's website (P6), and a new `ownsBusiness` need for *Create a business account*. Rows the backend has built since are marked ✅.
 
@@ -60,7 +62,7 @@ What the client needs from the backend to build every part of [[S-29 Companies S
 - Empty: "You're not part of a company yet", with *Join a company Ring*.
 - Footnote: "Leaving a company removes its shared Rings. Connections you made stay yours."
 - The empty state, the footnote and the title on a row (P11) are built together with the Companies API, not before (S-29, 2026-11-30).
-- **YOUR BUSINESS ACCOUNT** (S1, 2026-11-30): a section at the end of s72, **shown to everyone**, with one row, *Business account*. It opens **the setup** ([[Screen Index#s63|s63]], [[FR-24 Exhibitor Frontend Requirements|FR-24]]) when I own no business, or **the business I own** (its s73) when I do. Which one needs **`ownsBusiness`** (boolean) in the `meta` of `GET /businesses/mine` ❌: the list is paged, and one page can't tell whether I own a business on another, so the app can't work it out from `myBadge`.
+- **YOUR BUSINESS ACCOUNT** (S1, 2026-11-30): a section at the end of s72, **shown to everyone**, with one row, *Business account*. It opens **the setup** ([[Screen Index#s63|s63]], [[FR-24 Exhibitor Frontend Requirements|FR-24]]) when I own no business, or **the business I own** (its s73) when I do. Which one needs **`ownsBusiness`** (boolean) in the `meta` of `GET /businesses/mine` ✅ (with `ownedBusinessId`): the list is paged, and one page can't tell whether I own a business on another, so the app can't work it out from `myBadge`.
 - **An unfinished setup** ([[S-29 Companies Story|S-29 P13]], 2026-12-01): the draft business is listed for nobody, but `GET /businesses/mine` tells its owner about it ❌: `meta.ownedBusinessId` **and `meta.ownedBusinessStatus`** (`DRAFT` | `ACTIVE`, or `null` when I own none). With `DRAFT` the row reads **"Finish setting up {name}"** (`meta.ownedBusinessName`) and opens the setup where it stopped ([[FR-24 Exhibitor Frontend Requirements|FR-24]]); with `ACTIVE` it opens my company's s73; with `null`, the setup.
 - **One company per person** in the MVP ([[S-29 Companies Story|S-29 P14]]): the row never lists several; the setup refuses a second business with **409 `E_BUSINESS_07`** (proposed, as in FR-24) → "You already have a business account", and the row opens the one I have.
 - Refetch on open, on pull, after leave, and when coming back from s74.
@@ -274,7 +276,7 @@ The story is approved and its decisions P1–P12 are in it, so this list isn't b
 
 ## Sign-off
 
-- Approved by: — · on: — (approved by khaled 2026-11-30; back to `ready` 2026-12-01 for the two new rows, see *Log*)
+- Approved by: khaled · on: 2026-12-01 (first approved 2026-11-30; back to `ready` 2026-12-01 for the two new rows, see *Log*)
 
 ## Log
 
@@ -295,3 +297,4 @@ The story is approved and its decisions P1–P12 are in it, so this list isn't b
 - 2026-11-30 · `tickets/backend/M-03-shared-rings/F-15-companies/FR-15-accepted` · backend review of the `ready` list against S-29 (approved 2026-11-30, S1–S15, P1–P12) and backend `main` `198d76f`: `ready` → `approved` by khaled. The four points of 2026-11-16 are in, the additions of 2026-11-30 match the story, every ✅ row exists on `main` as described and every ❌ row is still to build. One point left to the backend, on khaled's word: the *Business account* row on s72 opens the business I own, which a boolean can't name on a paged list, so `GET /businesses/mine` will also answer the owned business's id in `meta` (`null` when I own none), beside `ownsBusiness`; the field's name comes with the delivery ([[BD-15 Companies Backend Delivery]], now `in-progress`). No row changed
 - 2026-11-30 · `docs/backend/M-03-shared-rings/F-15-companies/BD-15-companies-api-shipped` · backend `main` `5260b55` ([[BD-15 Companies Backend Delivery]], [[BI-21 Companies Backend Integration]]) delivers the business rows → ✅: the business ↔ Ring link, `GET /businesses/mine` (with `meta.ownedBusinessId` beside `ownsBusiness`), `GET /businesses/:id`, `POST /businesses/:id/leave`, `POST /businesses/:id/organizer-request` and `organizerStatus`. The proposed codes `E_BUSINESS_01`, `_02`, `_04`, `_05` are kept as named; `E_BUSINESS_06` (409, already approved) is added. On the wire, and different from what is asked above: any admin level reads a Ring's people, not only `MEMBER_MANAGER`; a count that is allowed and empty is 0, not null; only `ACTIVE` businesses are listed. Still ❌ or 🟡: logos as signed links, the team invitation, `APPROVED` / `DECLINED` (F-44), the company-member read of the card Ring (P9), admin levels in words (FR-16), the setup (FR-24). The per-screen text above still says the roster is for the member level only: for `/frontend`
 - 2026-12-01 · `tickets/frontend/M-03-shared-rings/F-15-companies/FR-15-readings-2026-12-01` · Omar Fostok's decisions of 2026-12-01 ([[S-29 Companies Story|S-29]] P13, P14): (1) the owner of an unfinished business is told about it on `GET /businesses/mine` though it isn't listed (`meta.ownedBusinessStatus` `DRAFT` / `ACTIVE` / `null`, `meta.ownedBusinessName`), so the *Business account* row reads "Finish setting up {name}" and opens the setup where it stopped; (2) one company per person: the setup refuses a second with 409 `E_BUSINESS_07` (proposed, as in FR-24), and the row never lists several. Noted QB-20's finding: the error body already carries the code as `errorCode`; the app reads it when present. Everything else stays as the backend approved it on 2026-11-30. The S-29 flag cleared. From `approved` back to `ready` (📨) on Omar Fostok's word, for the backend's review of the two new rows; flagged [[BD-15 Companies Backend Delivery]]
+- 2026-12-01 · `tickets/backend/M-03-shared-rings/F-15-companies/FR-15-accepted-p13-p14` · backend review of the two new rows against S-29 P13 and P14 and backend `main` `5260b55`: `ready` → `approved` by khaled. Both hold and both are still ❌: they are now `pending` on [[BD-15 Companies Backend Delivery]] (which stays `done`, shown Partial). `E_BUSINESS_07` is kept as named. Left to the backend at delivery, on khaled's word: (1) `ownedBusinessStatus` sends the stored status, which also has `PENDING_REVIEW`, `REJECTED` and `SUSPENDED` beside `DRAFT` and `ACTIVE`: the app treats `DRAFT` as "Finish setting up" and what the row reads for the other three is not asked yet; (2) `ownsBusiness` stays true only for an `ACTIVE` business, while `ownedBusinessId` is also filled for an unfinished one; (3) the refusal of a second business sits on the setup route, which is [[FR-24 Exhibitor Frontend Requirements|FR-24]]'s and not built. One thing outside this list: FR-24 has the setup create the business `ACTIVE` in one call and names no way to save or reopen an unfinished setup, so nothing can produce the `DRAFT` state this row reads; flagged FR-24 and S-59. The stale ❌ on `ownsBusiness` in *s72* marked ✅; no other row changed

@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/
 
 # 📨 Exhibitor · Frontend Requirements
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved with S-29 P13 and P14. Two things for this list: (1) P13 has the owner of an unfinished business read DRAFT on GET /businesses/mine and reopen the setup where they stopped, but the setup here is one POST /businesses that creates the business ACTIVE at once, with no way to save or reopen an unfinished one, so nothing can produce that state: say how a setup is saved part-way, or that it is not; (2) POST /businesses is this feature's route (BD-24), not BD-15's as Blocked by says; its 409 E_BUSINESS_07 for a second business is kept as named. For /frontend
+
 **Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].

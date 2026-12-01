@@ -11,13 +11,11 @@ affects: ["FR-15 Companies Frontend Requirements", "FD-20 Companies Frontend Del
 related: ["S-29 Companies Story", "BI-04 Profiles & Pin Name Backend Integration", "BI-06 Ring Members Backend Integration", "BI-07 Ring Projection Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-17 Ring Invitations & Join Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "GET /businesses/mine", "GET /businesses/:id", "POST /businesses/:id/leave", "POST /businesses/:id/organizer-request", "GET /views/ring/:ringId", "GET /rings/:ringId/members", "GET /rings/:ringId/colleagues", "E_BUSINESS_01", "E_BUSINESS_02", "E_BUSINESS_04", "E_BUSINESS_05", "E_BUSINESS_06"]
 pending: []
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [backend-integration, backend-integration/current, module/shared-rings, layer/backend]
 ---
 
 # 🔌 Companies · Backend Integration
-
-> ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-11-30): QB-20 ran on backend main 5260b55 (B1-B80 passing). Two things differ from this note: the error body carries the code, as errorCode (E_BUSINESS_01, 02, 04, 05, 06 seen), where Errors to handle says it is not on the body until Error Contract ships; and an owner whose business has no Ring reads peopleCount null on the list, a case the line on 0 for an allowed empty count does not mention. For /backend
 
 **Feature:** [[F-15 Companies]] · **Backend:** [[BD-15 Companies Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
@@ -89,7 +87,7 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
 }
 ```
 
-- `peopleCount` (row and Ring) and `colleagues` are **null** when I may not see the people: show nothing. Where I may and there is nobody, the count is **0**, not null.
+- `peopleCount` (row and Ring) and `colleagues` are **null** when I may not see the people: show nothing. Where I may and there is nobody, the count is **0**, not null. One case reads null for the owner: a business with no Ring at all has no people to count, so its row's `peopleCount` is null.
 - `rings[].name` is null for a Ring I was placed in or moved into: show "{Company} card". `adminRights.ringName` is null the same way.
 - `rings` is `[]` for a team member in no Ring: hide RINGS IT SHARES WITH YOU.
 - `adminRights` is null for a member and for the owner. `myAdminLevel` is null for a plain member and for the owner (`myBadge` says `OWNER`).
@@ -106,7 +104,7 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
 
 ## Errors to handle
 
-The code is not on the body until [[S-87 Error Contract Story|Error Contract]] ships: branch on the status and the endpoint ([[Frontend API Guide#Error shape]]).
+On backend `main` `5260b55` a domain error's body carries its code as **`errorCode`** (`{ statusCode, errorCode, message, error, path, timestamp }`), as [[QB-20 Companies QA Backend]] saw on every row below. Read `errorCode` when it is there and fall back to the status and the endpoint when it is not: a validation 400 and a 401 carry none. [[Frontend API Guide#Error shape]] still describes the body without the code; that section is [[S-87 Error Contract Story|Error Contract]]'s to bring up to date.
 
 | Status | ErrorCode | Meaning | Show |
 |---|---|---|---|
@@ -131,6 +129,8 @@ The two 409s on organize events share a status: both are answered by a refetch, 
 ## Not available yet
 
 - **A business to list:** nothing creates one or makes it `ACTIVE` → [[F-24 Exhibitor]] ([[S-29 Companies Story|Companies · S13]]). Only `ACTIVE` businesses are listed; a draft is listed for nobody and its owner reads `ownsBusiness: false`.
+- **"Finish setting up {name}"** ([[S-29 Companies Story|Companies · S1]], P13): `meta.ownedBusinessStatus` and `meta.ownedBusinessName` are not sent yet, and the owner of an unfinished business reads `ownsBusiness: false` and `ownedBusinessId: null`. Asked in [[FR-15 Companies Frontend Requirements|FR-15]], approved 2026-12-01, pending on [[BD-15 Companies Backend Delivery|BD-15]]. When built: the status is the stored one (`DRAFT`, `PENDING_REVIEW`, `ACTIVE`, `REJECTED`, `SUSPENDED`, or null), and `ownsBusiness` stays true only for `ACTIVE`.
+- **One company per person** (P14): the setup's 409 `E_BUSINESS_07` does not exist yet; it comes with the setup route.
 - **Team members:** nothing puts someone on a company's team yet → [[S-59 Exhibitor Story|Exhibitor · S2]].
 - **`APPROVED` and `DECLINED`** on `organizerStatus`: no route answers a request yet → [[F-44 Organizers & Events Oversight]]. Today it reads `NONE` or `PENDING`.
 - **The company's card for every company member** (P9): `GET /views/ring/:cardRingId` answers only members of that Ring; anyone else gets 404 `E_RING_ACCESS_01` → [[S-15 Ring Access Engine Story]].

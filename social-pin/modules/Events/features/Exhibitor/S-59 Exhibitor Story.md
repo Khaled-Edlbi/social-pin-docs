@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Exhibitor · User Story
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): S-29 P13 (2026-12-01) has an owner whose setup is not finished see Finish setting up {name} and reopen the setup where they stopped. This story and FR-24 describe the setup as one step that creates the company active at once, with nothing saved before that, so there is no unfinished setup to reopen. For /pm: say whether the setup can be left part-way and saved, and what the row reads if a company is later under review, rejected or suspended (the stored status has those too)
+
 **Feature:** [[F-24 Exhibitor]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 An exhibitor is a **company** ([[D-42 An organizer is an approved company|D-42]]): the same company may exhibit at one event and organize another. Its owner sets up a business account once, which creates the company and its first company Ring; the team joins it; an organizer invites the company to an event, the owner accepts and pays for the booth, and at the event the stand team handles meetings and sees how the booth did. This story is the exhibitor's side in the app; the organizer's side is in the Dashboard ([[F-49 Exhibitors & Booths]]).

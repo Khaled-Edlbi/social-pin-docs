@@ -1676,8 +1676,11 @@
       "notes": [
         "backend-delivery:companies",
         "backend-delivery:exhibitor",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "frontend-requirements:companies",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "qa-backend:companies"
       ],
       "owner": null
     },
@@ -90901,11 +90904,6 @@
     {
       "from": "backend-delivery:companies",
       "kind": "wikilink",
-      "to": "story:exhibitor"
-    },
-    {
-      "from": "backend-delivery:companies",
-      "kind": "wikilink",
       "to": "story:ring-access"
     },
     {
@@ -96556,6 +96554,11 @@
     {
       "from": "story:exhibitor",
       "kind": "wikilink",
+      "to": "backend-delivery:companies"
+    },
+    {
+      "from": "story:exhibitor",
+      "kind": "wikilink",
       "to": "decision:D-42"
     },
     {
@@ -99774,13 +99777,18 @@
         },
         {
           "person": "khaled",
-          "text": "the migration 20261130120000_companies has not been run on any database yet (pnpm prisma:deploy), and pnpm test:e2e was not run",
+          "text": "the migration 20261130120000_companies has run only on QB-20's disposable database: apply it to the real ones (pnpm prisma:deploy), where its backfill has rows to move; pnpm test:e2e was not run",
           "to": null
         },
         {
-          "person": "pm",
-          "text": "confirm or change the readings the code took where S-29 was open (listed under Readings the code took): only ACTIVE businesses are listed, several owned businesses are possible, any admin level sees a Ring's people, an allowed count that is empty is 0",
-          "to": null
+          "person": null,
+          "text": "S-29 P13: GET /businesses/mine tells the owner about their own unfinished business though it is listed for nobody: meta.ownedBusinessStatus and meta.ownedBusinessName, with ownedBusinessId filled for it too",
+          "to": "frontend-requirements:companies"
+        },
+        {
+          "person": null,
+          "text": "S-29 P14: one company per person: the setup refuses a second business with 409 E_BUSINESS_07; lands with the setup route (BD-24 Exhibitor Backend Delivery), and the list then never has several owned businesses to choose from",
+          "to": "frontend-requirements:companies"
         }
       ],
       "priority": "critical",
@@ -99852,7 +99860,7 @@
       "task": null,
       "title": "BD-15 Companies Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "backend-delivery:connections": {
       "affects": [
@@ -104189,7 +104197,7 @@
       "task": null,
       "title": "BI-21 Companies Backend Integration",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "backend-integration:connections": {
       "affects": [
@@ -111896,13 +111904,12 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "current": 1,
         "decided": 3,
         "missing": 1,
         "partial": 1,
         "passing": 1,
-        "ready": 1,
         "todo": 1,
         "verified": 3
       },
@@ -119790,7 +119797,7 @@
       "depends": [
         "story:companies"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -119981,11 +119988,11 @@
         "s73",
         "s74"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-29 Companies Story, S1 to S15, and whether each need is met today. Rewritten 2026-11-05 against the approved story and its decisions…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/shared-rings",
         "layer/frontend"
       ],
@@ -124929,14 +124936,13 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 5,
+        "approved": 6,
         "current": 2,
         "decided": 14,
         "in-progress": 4,
         "missing": 6,
         "partial": 3,
         "passing": 2,
-        "ready": 1,
         "todo": 1,
         "verified": 14
       },
@@ -138086,7 +138092,7 @@
         }
       ],
       "rollup": {
-        "approved": 41,
+        "approved": 42,
         "blocked": 28,
         "current": 6,
         "decided": 50,
@@ -138098,7 +138104,7 @@
         "needs-decision": 1,
         "partial": 15,
         "passing": 19,
-        "ready": 5,
+        "ready": 4,
         "reference": 32,
         "todo": 5,
         "verified": 54
