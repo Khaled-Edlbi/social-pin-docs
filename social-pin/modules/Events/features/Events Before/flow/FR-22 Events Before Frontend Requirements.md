@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/events, lay
 
 # Events Before · Frontend Requirements
 
+> ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): five rows now ✅ (the four reads and the free RSVP; eventRingId on the free RSVP), on the backend's local main @ 01de38d, not pushed. The first line's API Integration segment can point at BI-22. E_EVENT_01, 02, 03, 05 ship as proposed. For /frontend
+
 **Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-12-01 by khaled (backend) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-49 Events Before Story]], S1 to S8, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day. The story was approved on 2026-11-30, and S4's freed seat added on 2026-12-01 ([[D-53 A freed team seat is reassigned or released and refunded|D-53]]).
@@ -34,20 +36,20 @@ What the client needs from the backend to build every part of [[S-49 Events Befo
 
 ### [[Screen Index#s48|s48]] Events tab (S1)
 
-- `GET /events?view=discover|mine&q=&category=&city=&from=&to=&maxPrice=&limit=&skip=` ❌ → `{ data: EventCard[], meta: { total } }`, `limit` ≤ 50. Discover: published upcoming events, soonest first; mine: the events I'm registered for, past ones last with `isPast`.
+- `GET /events?view=discover|mine&q=&category=&city=&from=&to=&maxPrice=&limit=&skip=` ✅ → `{ data: EventCard[], meta: { total } }`, `limit` ≤ 50. Discover: published upcoming events, soonest first; mine: the events I'm registered for, past ones last with `isPast`.
 - `EventCard`: `id`, `name`, `coverUrl` (signed, D-16), `startsAt`, `endsAt`, `timezone`, `venueName`, `city`, `category`, `fromPrice` (`null` when free), `currency`, `topics`, `myLevel` (`null` unless registered), `contactsGoing: { count, faces[≤3] }` (my connections going, only people I may see, [[S-23 Connections Story|Connections · S8]]; `null` when none).
 - *My events · N* from `meta.total` of `view=mine`.
 - No match: "No events match. Try another search, or take a filter off."
 
 ### [[Screen Index#s49|s49]] Event landing (S2)
 
-- `GET /events/:id` ❌ → the card's fields plus `description`, `schedule` (per day: time, room, title, speakers, `passLevels`), the tiles' counts (booths, sessions), `lounges`, `myRegistration { level, badgeNumber, eventRingId } | null`, `onSale` (`false` in a production build until Stripe), `allSoldOut`, `amExhibitor` (the "You exhibit" panel only when true).
+- `GET /events/:id` ✅ → the card's fields plus `description`, `schedule` (per day: time, room, title, speakers, `passLevels`), the tiles' counts (booths, sessions), `lounges`, `myRegistration { level, badgeNumber, eventRingId } | null`, `onSale` (`false` in a production build until Stripe), `allSoldOut`, `amExhibitor` (the "You exhibit" panel only when true).
 - The bottom action from those: **Get tickets** (from price) / **RSVP** (free) / **Registered · Enter event mode** (`myRegistration`) / **Sold out** (`allSoldOut`) / **not on sale yet** (`onSale: false`).
 - Dates and times in the event's `timezone`, never the phone's.
 
 ### [[Screen Index#s50|s50]] Choose access: levels and sessions (S3)
 
-- `GET /events/:id/levels` ❌ → each level: `id`, `name`, `includes`, `price`, `wasPrice`, `currency`, `taxIncluded`, `pill` (early bird with its end, popular), `capacityLeft`, `soldOut`, `buyable` (**`false` for the exhibitor level**: it's reached through *Exhibiting?* → *Set up*, s63, never bought here), and the compare matrix; paid sessions with `includedIn`.
+- `GET /events/:id/levels` ✅ → each level: `id`, `name`, `includes`, `price`, `wasPrice`, `currency`, `taxIncluded`, `pill` (early bird with its end, popular), `capacityLeft`, `soldOut`, `buyable` (**`false` for the exhibitor level**: it's reached through *Exhibiting?* → *Set up*, s63, never bought here), and the compare matrix; paid sessions with `includedIn`.
 - "Continue · {total}" or "Register · Free"; the total shown is the app's, the one charged is the server's (the price frozen on the order).
 
 ### [[Screen Index#s50|s50]] Booking for my team (S4)
@@ -64,13 +66,13 @@ What the client needs from the backend to build every part of [[S-49 Events Befo
 
 ### [[Screen Index#s50|s50]] The organizer's questions (S5)
 
-- `GET /events/:id/questions` ❌ → the questions the organizer set ([[F-47 Tickets & Registration|F-47]]): `id`, `text`, `kind` (text, choice, multi-choice), `options`, `required`, and `prefillFrom` (`company`, `role`, `headline` or none).
+- `GET /events/:id/questions` ✅ → the questions the organizer set ([[F-47 Tickets & Registration|F-47]]): `id`, `text`, `kind` (text, choice, multi-choice), `options`, `required`, and `prefillFrom` (`company`, `role`, `headline` or none).
 - Work answers pre-filled from my Pin (`GET /profiles` ✅), marked "From your Pin" or "Not on your Pin yet"; editable for this registration only. **A question about interests is never pre-filled**, and the app never sends my interests.
 - The answers go with the registration (S6, S7); nothing is sent before.
 
 ### Free RSVP (S6)
 
-- `POST /events/:id/registrations { levelId, answers }` ❌ → `{ registrationId, eventRingId }`: a registration and the Event Ring, **no order**. Then s52.
+- `POST /events/:id/registrations { levelId, answers }` ✅ → `{ registrationId, eventRingId }`: a registration and the Event Ring, **no order**. Then s52.
 - One idempotency key per attempt (`Idempotency-Key`), reused on retry: a second tap never registers twice.
 
 ### [[Screen Index#s51|s51]] Pay (S7)
@@ -90,11 +92,11 @@ What the client needs from the backend to build every part of [[S-49 Events Befo
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Published events, Discover and mine, filters, contacts going | `GET /events` | ❌ | S1 · [[S-23 Connections Story\|S-23 S8]] |
-| Event detail, schedule, my registration, on sale, sold out, am I an exhibitor | `GET /events/:id` | ❌ | S2 |
-| Levels, sessions, capacity, sold out, the exhibitor level not buyable | `GET /events/:id/levels` | ❌ | S3 · F-47 |
-| The organizer's questions | `GET /events/:id/questions` | ❌ | S5 · F-47 |
-| Free RSVP: a registration and the Event Ring, no order | `POST /events/:id/registrations` | ❌ | S6 · D-45 |
+| Published events, Discover and mine, filters, contacts going | `GET /events` | ✅ | S1 · [[S-23 Connections Story\|S-23 S8]] |
+| Event detail, schedule, my registration, on sale, sold out, am I an exhibitor | `GET /events/:id` | ✅ | S2 |
+| Levels, sessions, capacity, sold out, the exhibitor level not buyable | `GET /events/:id/levels` | ✅ | S3 · F-47 |
+| The organizer's questions | `GET /events/:id/questions` | ✅ | S5 · F-47 |
+| Free RSVP: a registration and the Event Ring, no order | `POST /events/:id/registrations` | ✅ | S6 · D-45 |
 | A paid order, price frozen, simulated flag | `POST /events/:id/orders`, `GET /orders/:id` | ❌ | S7 · D-44 · [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
 | The simulated payment, Pay or Fail (development and staging) | `POST /orders/:id/simulated-payment` | ❌ | S7 · D-44 |
 | A team booking, one payment, an invitation per teammate | `POST /events/:id/team-bookings` | ❌ | S4 |
@@ -104,7 +106,7 @@ What the client needs from the backend to build every part of [[S-49 Events Befo
 | Reassign a freed seat to someone else from my Rings | `POST /events/team-bookings/:id/seats/:seatId/reassign` | ❌ | S4 · D-53 |
 | Release a freed seat: refund that seat's price (simulated until Stripe), back on sale | `POST /events/team-bookings/:id/seats/:seatId/release` | ❌ | S4 · D-53 · [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
 | The expiry and the automatic release | server side | ❌ | S4 · D-53 |
-| `eventRingId` on every registration's answer | the three calls above | ❌ | S6–S8 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
+| `eventRingId` on every registration's answer | the three calls above | ✅ free RSVP · ❌ accept, payment | S6–S8 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
 | My Rings and their members, for the team picker | `GET /rings`, `GET /rings/:ringId/members` | ✅ | S4 |
 | My Pin, for the work answers and s51 | `GET /profiles` | ✅ | S5, S7 |
 
