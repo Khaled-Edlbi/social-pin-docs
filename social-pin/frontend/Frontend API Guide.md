@@ -3,7 +3,7 @@ id: P-07
 type: project
 layer: frontend
 created: 2026-10-15
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [project]
 ---
 # Frontend API guide
@@ -350,7 +350,7 @@ so the list is empty for everyone until it is.
 
 | Method | Path | |
 |---|---|---|
-| GET | `/businesses/mine` | My companies, A to Z, paged (`limit` default 20, max 50): `{ data: [{ id, name, logoFileId, myBadge, peopleCount, joinedAt }], meta: { total, ownsBusiness, ownedBusinessId } }` |
+| GET | `/businesses/mine` | My companies, A to Z, paged (`limit` default 20, max 50): `{ data: [{ id, name, logoFileId, myBadge, peopleCount, joinedAt }], meta: { total, ownsBusiness, ownedBusinessId, ownedBusinessStatus, ownedBusinessName } }`; the three `owned…` fields tell you about your own business even when it is not `ACTIVE` and so in no list (`ownsBusiness` is true only for `ACTIVE`) |
 | GET | `/businesses/:id` | One company: the row above plus `domain`, `cardRingId`, `rings[]` (`ringId`, `name`, `myExpiresAt`, `peopleCount`, `myAdminLevel`), `adminRights`, `colleagues`, `organizerStatus` |
 | POST | `/businesses/:id/leave` | Leave the company in one step: its Rings, your admin rights, your pending join requests, your place on its team (201, no body; 409 `E_BUSINESS_02` for the owner) |
 | POST | `/businesses/:id/organizer-request` | The owner asks to organize events (201, no body; 403 `E_BUSINESS_05` if not the owner; 409 `E_BUSINESS_04` while one is open; 409 `E_BUSINESS_06` once approved) |
@@ -597,6 +597,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-01 · backend local `main` `20c596c` (not pushed yet; the merge of `shared-rings/F-15/owned-business-status`, [[BD-15 Companies Backend Delivery]]) · *Companies*: `GET /businesses/mine` gains `meta.ownedBusinessStatus` and `meta.ownedBusinessName`, and fills `meta.ownedBusinessId` for a business that is not `ACTIVE` (S-29 P13). No route added.
 - 2026-11-30 · backend `main` `5260b55`, the merge of `shared-rings/F-15/companies-api` ([[BD-15 Companies Backend Delivery]], [[BI-21 Companies Backend Integration]]) · a *Companies* section: four `/businesses` routes; `business` on the invitation and join-request rows now filled for every Ring of a company; the codes `E_BUSINESS_01` (404), `E_BUSINESS_02` (409), `E_BUSINESS_04` (409), `E_BUSINESS_05` (403), `E_BUSINESS_06` (409); two computed enums and `RING_ADMIN_LEVEL`. *Not yet available* names the business setup instead of businesses. Flagged [[Frontend Contract]] (/frontend).
 - 2026-11-23 · backend `main` `ecd93c0`, the merge of `BD-20/pincast/pincast-routes` ([[BD-20 PinCast & Nearby Backend Delivery]], [[BI-20 PinCast & Nearby Backend Integration]]) · a *PinCast* section: eight `/pincasts` routes and `GET /views/pincast/:token` (nine more endpoints); `pincastToken` on `POST /connections/requests`, `GET /connections/relationship` and `POST /blocks`; the codes `E_PINCAST_01` (409), `E_PINCAST_02` (404), `E_PINCAST_03` (400), `E_PINCAST_04` (404). *Not yet available* no longer lists PinCast. Flagged [[Frontend Contract]] for the endpoint table, its count and the four codes (/frontend).
 - 2026-11-23 · backend `main`, the merge of `BD-19/search/pin-name-search` `c5bc838` ([[BD-19 Discover Hub & Search Backend Delivery]]) · a *Search* section: `GET /search/pin-names` (one more endpoint), `findableByPinName` on `GET` / `PATCH /users/me`, the codes `E_SEARCH_01` (400) and `E_SEARCH_02` (429); "no user search" in *Account* replaced. Flagged [[Frontend Contract]] for the endpoint table, its count and the two codes (/frontend).

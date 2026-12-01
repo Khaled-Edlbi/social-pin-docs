@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/shared-rings, la
 
 **Feature:** [[F-15 Companies]] · **Backend:** [[BD-15 Companies Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-How the app calls My companies (s72) and Company detail (s73), as on backend `main` `5260b55`. All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
+How the app calls My companies (s72) and Company detail (s73), as on backend `main` `20c596c` (local, not pushed yet; the routes since `5260b55`, the owner's unfinished business on the list's `meta` since `20c596c`). All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
 
 ## Screens → calls
 
@@ -27,7 +27,7 @@ How the app calls My companies (s72) and Company detail (s73), as on backend `ma
 |---|---|---|
 | [[Screen Index#s68|s68]] Me | sees "Companies · 2" | `GET /businesses/mine?limit=1` → `meta.total`; no number at 0 |
 | [[Screen Index#s72|s72]] My companies | opens, pulls to refresh, comes back from s73 or s74 | `GET /businesses/mine?limit=&skip=` |
-| s72 | taps *Business account* | nothing new: `meta.ownsBusiness` false → the setup (s63); true → s73 for `meta.ownedBusinessId` |
+| s72 | reads and taps *Business account* | nothing new, from `meta.ownedBusinessStatus`: `null` → the setup (s63); `ACTIVE` → s73 for `meta.ownedBusinessId`; `DRAFT` → the row reads "Finish setting up {`meta.ownedBusinessName`}" and opens the setup for `meta.ownedBusinessId` |
 | s72 | sees what's waiting | `GET /rings/invitations/mine`, `GET /rings/join-requests/mine` ([[BI-17 Ring Invitations & Join Backend Integration]]); `business` is now filled for every Ring of a company |
 | [[Screen Index#s73|s73]] Company detail | opens a company | `GET /businesses/:id` |
 | s73 | taps the header | `GET /views/ring/:cardRingId` ([[BI-09 View As & Pin Views Backend Integration]]); hidden when `cardRingId` is null |
@@ -40,7 +40,7 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
 
 ## Flow
 
-1. **s72.** `GET /businesses/mine` returns the companies I am part of, A to Z. The server decides which: never group Rings into companies on the phone. Read `meta.ownsBusiness` and `meta.ownedBusinessId` for the *Business account* row; they hold whatever page the owned business is on.
+1. **s72.** `GET /businesses/mine` returns the companies I am part of, A to Z. The server decides which: never group Rings into companies on the phone. Read `meta.ownedBusinessStatus`, `meta.ownedBusinessId` and `meta.ownedBusinessName` for the *Business account* row; they hold whatever page the owned business is on, and also when it is on no page because it is not `ACTIVE`. A business that is not `ACTIVE` is never in `data` or `total`, and `GET /businesses/:id` answers 404 for it, its owner included: its id is for the setup, not for s73.
 2. **s73.** One call, `GET /businesses/:id`. A 404 `E_BUSINESS_01` means I am not part of it any more: show "You're no longer part of this company", go back to s72 and refetch it.
 3. **Colleagues, per Ring, from `rings[]` alone.** A Ring whose `peopleCount` is null: nothing. Otherwise the roster `GET /rings/:ringId/members` when `myBadge` is `OWNER` or that Ring's `myAdminLevel` is not null; the colleagues list `GET /rings/:ringId/colleagues` when `myAdminLevel` is null. Never call either to find out.
 4. **Leave.** `POST /businesses/:id/leave` → 201 with no body. Then drop the businesses list, that business, Shared with me and the views of its Rings, and go back to s72. A 404 `E_BUSINESS_01` is treated as left.
@@ -62,7 +62,13 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
       "joinedAt": "2026-02-12T09:00:00.000Z"
     }
   ],
-  "meta": { "total": 2, "ownsBusiness": true, "ownedBusinessId": "uuid | null" }
+  "meta": {
+    "total": 2,
+    "ownsBusiness": true,
+    "ownedBusinessId": "uuid | null",
+    "ownedBusinessStatus": "DRAFT | PENDING_REVIEW | ACTIVE | REJECTED | SUSPENDED | null",
+    "ownedBusinessName": "Acme Studio | null"
+  }
 }
 ```
 
@@ -88,6 +94,9 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
 ```
 
 - `peopleCount` (row and Ring) and `colleagues` are **null** when I may not see the people: show nothing. Where I may and there is nobody, the count is **0**, not null. One case reads null for the owner: a business with no Ring at all has no people to count, so its row's `peopleCount` is null.
+- `meta.ownsBusiness` is true only when the business I own is `ACTIVE`. For an unfinished one it is false while `ownedBusinessId`, `ownedBusinessStatus` and `ownedBusinessName` are set: read the status, not the boolean, to tell "none" from "not finished". All three are null when I own none.
+- `meta.ownedBusinessStatus` is the stored status. `DRAFT` is the unfinished setup. `PENDING_REVIEW`, `REJECTED` and `SUSPENDED` are sent too and are just as unlisted; what the row reads for them is not decided yet.
+- With several owned businesses (possible until the setup refuses a second), `meta` names an `ACTIVE` one first, then the one created first.
 - `rings[].name` is null for a Ring I was placed in or moved into: show "{Company} card". `adminRights.ringName` is null the same way.
 - `rings` is `[]` for a team member in no Ring: hide RINGS IT SHARES WITH YOU.
 - `adminRights` is null for a member and for the owner. `myAdminLevel` is null for a plain member and for the owner (`myBadge` says `OWNER`).
@@ -129,7 +138,7 @@ The two 409s on organize events share a status: both are answered by a refetch, 
 ## Not available yet
 
 - **A business to list:** nothing creates one or makes it `ACTIVE` → [[F-24 Exhibitor]] ([[S-29 Companies Story|Companies · S13]]). Only `ACTIVE` businesses are listed; a draft is listed for nobody and its owner reads `ownsBusiness: false`.
-- **"Finish setting up {name}"** ([[S-29 Companies Story|Companies · S1]], P13): `meta.ownedBusinessStatus` and `meta.ownedBusinessName` are not sent yet, and the owner of an unfinished business reads `ownsBusiness: false` and `ownedBusinessId: null`. Asked in [[FR-15 Companies Frontend Requirements|FR-15]], approved 2026-12-01, pending on [[BD-15 Companies Backend Delivery|BD-15]]. When built: the status is the stored one (`DRAFT`, `PENDING_REVIEW`, `ACTIVE`, `REJECTED`, `SUSPENDED`, or null), and `ownsBusiness` stays true only for `ACTIVE`.
+- **An unfinished setup to finish** ([[S-29 Companies Story|Companies · S1]], P13): the `meta` fields are sent, but nothing saves a setup part-way or reopens it, so no business is ever `DRAFT` through the API today → [[FR-24 Exhibitor Frontend Requirements|FR-24]], [[S-59 Exhibitor Story|Exhibitor · S1]].
 - **One company per person** (P14): the setup's 409 `E_BUSINESS_07` does not exist yet; it comes with the setup route.
 - **Team members:** nothing puts someone on a company's team yet → [[S-59 Exhibitor Story|Exhibitor · S2]].
 - **`APPROVED` and `DECLINED`** on `organizerStatus`: no route answers a request yet → [[F-44 Organizers & Events Oversight]]. Today it reads `NONE` or `PENDING`.
@@ -141,7 +150,7 @@ The two 409s on organize events share a status: both are answered by a refetch, 
 ## Checklist
 
 - [ ] s72 lists from `GET /businesses/mine` only, and hides the count where `peopleCount` is null
-- [ ] *Business account* opens the setup or `meta.ownedBusinessId`
+- [ ] *Business account* reads `meta.ownedBusinessStatus`: the setup for `null`, s73 for `ACTIVE`, "Finish setting up {name}" for `DRAFT`
 - [ ] s73 handles `rings: []`, `name: null`, `colleagues: null`, `domain: null`, `cardRingId: null`
 - [ ] The roster or the colleagues list is chosen from `rings[]`, never by trying
 - [ ] Leave waits for the 201, then drops the caches listed above
