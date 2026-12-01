@@ -3,9 +3,11 @@ id: FR-16
 type: frontend-requirements
 module: shared-rings
 feature: delegated-admins
-status: ready
+status: approved
 scope: feature
 screens: [s15, s16, s22, s69, s73]
+approvedBy: "khaled"
+approvedAt: 2026-12-01
 blockedBy: []
 depends: ["S-31 Delegated Admins Story"]
 affects: ["BD-16 Delegated Admins Backend Delivery"]
@@ -13,7 +15,7 @@ related: ["S-31 Delegated Admins Story", "D-04 Ring settings at launch and their
 pending: []
 created: 2026-10-18
 updated: 2026-12-01
-tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/shared-rings, layer/frontend]
 ---
 
 # 📨 Delegated Admins · Frontend Requirements
@@ -22,7 +24,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, 
 
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): GET /businesses/:id (backend main 5260b55) sends the stored admin level as it is: myAdminLevel and adminRights.level are MEMBER_MANAGER, CONTENT_MANAGER or FULL, three levels where S-31 names two in words. Which words each level reads as on s73 is this list's to say
 
-**Feature:** [[F-16 Delegated Admins]] · **Status:** Ready, 2026-12-01 (approved by khaled 2026-11-30; back for review with D-46 to D-50) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no admin routes: [[BD-16 Delegated Admins Backend Delivery]])
+**Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-12-01 by khaled, with D-46 to D-50 (first approved 2026-11-30) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no admin routes: [[BD-16 Delegated Admins Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-31 Delegated Admins Story]], S1 to S9, and whether each need is met today. **Rewritten 2026-11-16** against the story as updated that day and its rules A1–A8 ([[S-31 Delegated Admins Story#Decided in this story|Decided in this story]]): the old two-screen layout (s26 Edit · access, s27 Edit · permissions), the picker over connections and the links to the old *Delegated Admins · S6* are gone; the six settings exist, so the ND-04 block is gone too.
 
@@ -181,7 +183,7 @@ Rows wait on:
 
 ## Sign-off
 
-- Approved by: — · on: — (approved by khaled 2026-11-30; back to `ready` 2026-12-01 for the decisions D-46 to D-50, see *Log*)
+- Approved by: khaled (backend) · on: 2026-12-01 (first approved 2026-11-30; back to `ready` 2026-12-01 for the decisions D-46 to D-50, see *Log*)
 
 ## Log
 
@@ -190,3 +192,4 @@ Rows wait on:
 - 2026-11-30 · `tickets/frontend/M-03-shared-rings/F-16-delegated-admins/FR-16-s31-2026-11-30` · brought in line with [[S-31 Delegated Admins Story]] as /pm updated it that day (decisions by Omar Fostok), while the story is a draft, on his word: (1) a `MEMBER_MANAGER` on the People tab also approves and declines join requests ("Waiting on you") and withdraws invitations; FR-17's routes asked to accept a `MEMBER_MANAGER` (❌, ✅ for the owner); (2) *What this Ring shows* (s24) as `CONTENT_MANAGER`+: the projection, photo, link and field switches and attachments already accept such an admin ([[BI-07 Ring Projection Backend Integration|BI-07]], ✅), with two limits named (no edit or delete of a link or field; the photo must be the admin's own upload); a row in Endpoints required; (3) rule 4: A9 per Ring only, no company-wide admin call; A10 no Dashboard role read here. The S-31 flag cleared. Stays `ready` for the backend's review; flagged [[BD-16 Delegated Admins Backend Delivery]]
 - 2026-11-30 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted` · reviewed by the backend against S-31 (approved 2026-11-30) and the API on `main` @ `198d76f`: **approved** by khaled. Rows corrected: join codes and invitations, and join requests (list, approve, decline) and withdrawing an invitation, already accept the owner or `MEMBER_MANAGER`+ (✅, BI-17); the field is `requireApproval`, not `requiresApproval`; the two stale *Rows wait on* lines (FR-17, S-31 as a draft) removed. Still ❌ and now BD-16's work: the four admin routes, Rings I manage, the admin read of a Ring with `myLevel`, settings by level, ending the rights, the admin error codes
 - 2026-12-01 · `tickets/frontend/M-03-shared-rings/F-16-delegated-admins/FR-16-decisions-2026-12-01` · the decisions of 2026-12-01 ([[S-31 Delegated Admins Story|S-31]] A3, A4, A6): (1) [[D-47 Every admin reads the joining settings, the owner the rest|D-47]]: an admin's `GET /rings/:id` carries the three joining settings, never `purpose` or the two privacy settings, which the app treats as absent; (2) [[D-46 Parent Ring, profile and temporary stay the owner's|D-46]]: Edit Ring never offers the parent Ring, the profile or the temporary switch to an admin (403 `E_RING_05` if sent); (3) [[D-48 Every admin of a Ring sees its member count|D-48]]: `memberCount` a number for every admin; (4) [[D-49 A lapsed membership suspends admin rights until it is renewed|D-49]]: a lapsed admin gets 403 / 404 like any non-admin (the existing handling), and the Ring reappears in *Rings you manage* when renewed; (5) [[D-50 FULL stays unused until a later part adds levels|D-50]]: `FULL` never reaches the app. Three endpoint rows added. The D-46 and D-48 flags cleared (the BD-16 and BD-15 flags stay: other questions). From `approved` back to `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-16 Delegated Admins Backend Delivery]]
+- 2026-12-01 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted-decisions` · reviewed by the backend against D-46 to D-50: the additions match the five decisions and the three new rows are rightly ❌; **approved** by khaled. The four changes they ask of `ring/F-16/admin-routes` (D-46, D-47, D-48, D-49) are listed in [[BD-16 Delegated Admins Backend Delivery]]. The BD-15 flag stays: `GET /businesses/:id` on the backend's `main` can still send `FULL`, which D-50 rules out; it is BD-16's to fix on the server, no change asked of this list
