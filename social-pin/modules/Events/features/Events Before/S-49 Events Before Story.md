@@ -12,13 +12,11 @@ owner: "Omar Fostok"
 depends: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration"]
 related: ["F-27 Payments & Orders", "F-21 Event Ring Auto-creation", "S-47 Event Ring Auto-creation Story", "S-69 Payments & Orders Story", "S-53 Events During Story", "S-59 Exhibitor Story", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "D-07 Stripe for all four flows"]
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Events Before · User Story
-
-> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): S4 gains the freed seat: seats taken from capacity when the booking is paid; freed when a teammate declines or the invitation expires unanswered (7 days after it was sent, never later than 3 days before the event); the booker is told and may invite someone else from their Rings or release it (refunded to the booker, simulated until Stripe, back on sale); released automatically after 3 days, never later than 1 day before the event; on a free level it just goes back. For /pm
 
 **Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
@@ -84,8 +82,14 @@ Acceptance criteria:
 - [ ] My team (in v1, decided by Omar Fostok 2026-11-30): I pick the people from one of my Rings, see the summary, and **pay once for the whole team** (S7's checkout).
 - [ ] **Each teammate gets an invitation** to accept; only once they accept are they registered, with their own Event Ring ([[S-47 Event Ring Auto-creation Story]]).
 - [ ] **Each teammate answers the organizer's questions themselves** (S5), when they accept; I don't answer for them.
+- [ ] **The seats are taken from the level's capacity when the booking is paid** ([[D-53 A freed team seat is reassigned or released and refunded|D-53]], decided by Omar Fostok 2026-12-01).
+- [ ] Each teammate can **accept or decline** their invitation. **An unanswered invitation expires 7 days after it was sent, and never later than 3 days before the event.**
+- [ ] **A freed seat** (declined or expired) goes back to me, the booker: I'm told, and I may **invite someone else from my Rings** to it, or **release it**: its price is **refunded to me** (simulated until Stripe, [[S-69 Payments & Orders Story|S-69]]) and the seat **goes back on sale**.
+- [ ] **Untouched for 3 days**, a freed seat is **released automatically**, and **never later than 1 day before the event**.
+- [ ] **On a free level**, a freed seat simply goes back to the event; there is nothing to refund.
+- [ ] I see **each invitation's state**: **pending**, **accepted**, **declined**, **expired**.
 
-**Today:** both choices are built; My team goes to a Ring picker and a summary that pays through the simulated checkout (`4912ec8`). The teammates' invitations and their own questions are not built.
+**Today:** both choices are built; My team goes to a Ring picker and a summary that pays through the simulated checkout (`4912ec8`). The teammates' invitations, their own questions, the freed seat and the invitation states are not built.
 
 ### S5 · The organizer's questions ([[Screen Index#s50|s50]], registration questions)
 
@@ -164,3 +168,4 @@ Acceptance criteria:
 - 2026-11-30 · cleared the flags from [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (S2, S6, S7), [[S-89 Gemma AI Story]] (2026-11-11, interests never pre-filled or sent, S5) and [[S-23 Connections Story]] (2026-11-04, the part numbers: contacts now Connections · S8).
 - 2026-11-30 · flagged [[FR-22 Events Before Frontend Requirements]]: the story rewritten as a draft (S4, S5 new; D-44; S-89; the organizer's side in the Dashboard); for `/frontend` once approved.
 - 2026-11-30 · `tickets/pm/M-05-events/F-22-events-before/S-49-decisions-4912ec8` · decided by Omar Fostok: (1) S4 booking for my team stays in v1: one person pays once for the team, each teammate gets an invitation to accept and answers the organizer's questions themselves; (2) S7 one checkout, no codes: no payment method choice, no card or invoice choice, no promo or partner code; (3) S6 a free RSVP makes a registration and the Event Ring with no order, orders only when there is money, real or simulated; (4) the Today lines brought to `social_pin` `main` `4912ec8` (local, not pushed): the simulated checkout on s51 and the team summary, the Exhibitor team level no longer bought on s50, no interests picked and an empty "hoping" answer on the questions, the "You exhibit" panel only for an exhibitor; (5) S8: the referral link removed in `4432a60`, "Your Event Ring ends after the event." The four matching Open questions closed. Still `draft` for Omar Fostok's review; flagged [[FR-22 Events Before Frontend Requirements]] again.
+- 2026-12-01 · `tickets/pm/M-05-events/F-22-events-before/S-49-freed-seat` · S4 gains [[D-53 A freed team seat is reassigned or released and refunded]] (decided by Omar Fostok 2026-12-01): the seats taken from capacity when paid; each teammate accepts or declines; an unanswered invitation expires 7 days after it was sent, never later than 3 days before the event; a freed seat goes back to the booker, who is told and may invite someone else from their Rings or release it (refunded, simulated until Stripe, back on sale); untouched for 3 days it is released automatically, never later than 1 day before the event; on a free level it goes back to the event; the booker sees each invitation's state (pending, accepted, declined, expired). The D-53 flag cleared. The story stays approved (it records a decision on a part already approved).
