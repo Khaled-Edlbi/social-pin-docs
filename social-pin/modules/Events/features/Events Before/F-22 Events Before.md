@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Events Before
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking's seat is freed when the teammate declines or the invitation expires unanswered (7 days, never later than 3 days before the event); the booker may reassign it or release it (refunded, back on sale); released automatically after 3 days, never later than 1 day before. For /pm: the Decisions list
+
 **Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[Events Before Backend Integration|Backend Integration]] · [[FD-26 Events Before Frontend Delivery|Frontend Delivery]] · [[Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]

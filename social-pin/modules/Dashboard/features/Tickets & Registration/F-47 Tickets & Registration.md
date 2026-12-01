@@ -33,6 +33,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-44 Payments until a Stripe account exists]] → [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (decided 2026-11-30): free events are real; paid ones sell through a simulated checkout on development and staging, and are not on sale in production until Stripe is connected.
+- [[ND-53 A team booking's freed seat]] → [[D-53 A freed team seat is reassigned or released and refunded]] (decided 2026-12-01): a team booking takes its seats from the level's capacity when paid; a freed seat the booker releases (or that is released automatically) is refunded and goes back on sale; on a free level it just goes back to the event.
 
 ## Related
 

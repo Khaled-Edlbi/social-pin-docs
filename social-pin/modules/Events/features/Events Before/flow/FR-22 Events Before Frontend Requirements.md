@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/events, layer/
 
 # Events Before · Frontend Requirements
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking's freed seat (declined, or unanswered after 7 days and no later than 3 days before the event): the booker is told and may invite someone else from their Rings or release the seat (refunded, back on sale); released automatically after 3 days, no later than 1 day before; on a free level it goes back to the event. For /frontend
+
 **Feature:** [[F-22 Events Before]] · **Status:** Draft, 2026-11-30 (sent back by the backend's review that day: see *Sent back by the backend* below) · **Story:** [[S-49 Events Before Story]] (draft, 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-49 Events Before Story]], S1 to S8, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day. Written while the story is still a draft, on Omar Fostok's word; the list stays `draft` until the story is approved.

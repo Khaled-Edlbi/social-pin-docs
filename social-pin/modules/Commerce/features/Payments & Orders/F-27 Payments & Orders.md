@@ -11,6 +11,8 @@ tags: [feature, module/commerce]
 
 # Payments & Orders
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a released team seat's price is refunded to the booker (simulated until Stripe); the first refund decided; the general refund rules stay open (D-44). For /pm: the Decisions list
+
 > ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): until the Stripe account exists, paid tickets use a simulated checkout ("Test payment: no money moves", Pay / Fail) on development and staging only; it makes a real order, items and price frozen, marked simulated everywhere; production shows paid events as not on sale; only the checkout step changes for Stripe (D-07 stands). For /pm: the Decisions list
 
 > ⚠ Affected by [[ND-07 Payment provider]] (2026-10-21): the provider is Stripe; the order, its payment on s51 through Stripe's hosted checkout and the settlement webhook are this feature's.

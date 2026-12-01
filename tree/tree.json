@@ -182,6 +182,7 @@
     "D-50 FULL stays unused until a later part adds levels": "decision:D-50",
     "D-51 A lead is someone who connected or met": "decision:D-51",
     "D-52 Each stand team member gets their own Event Ring and pass": "decision:D-52",
+    "D-53 A freed team seat is reassigned or released and refunded": "decision:D-53",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -367,6 +368,7 @@
     "ND-50 The unused FULL admin level": "needs-decision:ND-50",
     "ND-51 What an exhibitor sees of the people at their booth": "needs-decision:ND-51",
     "ND-52 What an exhibitor's stand team gets": "needs-decision:ND-52",
+    "ND-53 A team booking's freed seat": "needs-decision:ND-53",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -592,6 +594,7 @@
     "D-50": "decision:D-50",
     "D-51": "decision:D-51",
     "D-52": "decision:D-52",
+    "D-53": "decision:D-53",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -764,6 +767,7 @@
     "ND-50": "needs-decision:ND-50",
     "ND-51": "needs-decision:ND-51",
     "ND-52": "needs-decision:ND-52",
+    "ND-53": "needs-decision:ND-53",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -8251,7 +8255,8 @@
       "containers": [
         "feature:events-before",
         "feature:payments",
-        "needs-decision:ND-44"
+        "needs-decision:ND-44",
+        "needs-decision:ND-53"
       ],
       "kind": "screen",
       "notes": [
@@ -8263,6 +8268,7 @@
         "frontend-requirements:events-before",
         "frontend-requirements:payments",
         "needs-decision:ND-44",
+        "needs-decision:ND-53",
         "story:events-before",
         "story:payments"
       ],
@@ -8890,12 +8896,12 @@
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 17,
-      "decision": 49,
+      "decision": 50,
       "feature": 48,
       "frontend-delivery": 26,
       "frontend-requirements": 39,
       "module": 9,
-      "needs-decision": 50,
+      "needs-decision": 51,
       "project": 28,
       "qa-backend": 17,
       "qa-frontend": 6,
@@ -8904,21 +8910,21 @@
     },
     "byLayer": {
       "backend": 64,
-      "business": 225,
+      "business": 227,
       "frontend": 69,
       "qa": 23,
       "shared": 10
     },
     "concepts": 425,
-    "decisions": 50,
-    "edges": 11498,
+    "decisions": 51,
+    "edges": 11526,
     "features": 48,
     "layerNotes": 184,
     "modules": 9,
-    "notes": 423,
+    "notes": 425,
     "partial": 15,
     "placeholders": 150,
-    "records": 49
+    "records": 50
   },
   "deadlines": {
     "missed": {
@@ -10283,6 +10289,46 @@
       "from": "decision:D-52",
       "kind": "affects",
       "to": "story:exhibitor"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "backend-delivery:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "feature:payments"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "frontend-requirements:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "frontend-requirements:payments"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "affects",
+      "to": "story:payments"
     },
     {
       "from": "feature:attendees",
@@ -12393,6 +12439,21 @@
       "from": "needs-decision:ND-52",
       "kind": "decision",
       "to": "feature:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "decision",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "decision",
+      "to": "feature:payments"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "decision",
+      "to": "feature:tickets-registration"
     },
     {
       "from": "backend-delivery:badge-qr",
@@ -32468,6 +32529,16 @@
       "to": "needs-decision:ND-52"
     },
     {
+      "from": "decision:D-53",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "related",
+      "to": "needs-decision:ND-53"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -50197,6 +50268,21 @@
       "from": "needs-decision:ND-52",
       "kind": "related",
       "to": "story:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "related",
+      "to": "story:events-before"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "related",
+      "to": "story:payments"
     },
     {
       "from": "project:admin-agent",
@@ -88603,6 +88689,11 @@
     {
       "from": "feature:events-before",
       "kind": "tree",
+      "to": "needs-decision:ND-53"
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "tree",
       "to": "qa-backend:events-before"
     },
     {
@@ -89133,6 +89224,11 @@
     {
       "from": "feature:payments",
       "kind": "tree",
+      "to": "needs-decision:ND-53"
+    },
+    {
+      "from": "feature:payments",
+      "kind": "tree",
       "to": "qa-backend:payments"
     },
     {
@@ -89579,6 +89675,11 @@
       "from": "feature:tickets-registration",
       "kind": "tree",
       "to": "needs-decision:ND-44"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "tree",
+      "to": "needs-decision:ND-53"
     },
     {
       "from": "feature:tickets-registration",
@@ -90344,6 +90445,11 @@
       "from": "needs-decision:ND-52",
       "kind": "tree",
       "to": "decision:D-52"
+    },
+    {
+      "from": "needs-decision:ND-53",
+      "kind": "tree",
+      "to": "decision:D-53"
     },
     {
       "from": "root",
@@ -91706,6 +91812,31 @@
       "to": "story:exhibitor"
     },
     {
+      "from": "decision:D-53",
+      "kind": "wikilink",
+      "to": "backend-delivery:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "wikilink",
+      "to": "frontend-requirements:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "wikilink",
+      "to": "frontend-requirements:payments"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "wikilink",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-53",
+      "kind": "wikilink",
+      "to": "story:payments"
+    },
+    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -91948,6 +92079,11 @@
     {
       "from": "feature:events-before",
       "kind": "wikilink",
+      "to": "decision:D-53"
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "wikilink",
       "to": "module:dashboard"
     },
     {
@@ -92074,6 +92210,11 @@
       "from": "feature:payments",
       "kind": "wikilink",
       "to": "decision:D-44"
+    },
+    {
+      "from": "feature:payments",
+      "kind": "wikilink",
+      "to": "decision:D-53"
     },
     {
       "from": "feature:payments",
@@ -92259,6 +92400,11 @@
       "from": "feature:tickets-registration",
       "kind": "wikilink",
       "to": "decision:D-44"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-53"
     },
     {
       "from": "feature:widgets",
@@ -97198,6 +97344,10 @@
       "name": "D-52 Each stand team member gets their own Event Ring and pass",
       "type": "decision"
     },
+    "social-pin/decisions/D-53 A freed team seat is reassigned or released and refunded.md": {
+      "name": "D-53 A freed team seat is reassigned or released and refunded",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -98400,6 +98550,10 @@
     },
     "social-pin/needs-decisions/ND-52 What an exhibitor's stand team gets.md": {
       "name": "ND-52 What an exhibitor's stand team gets",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-53 A team booking's freed seat.md": {
+      "name": "ND-53 A team booking's freed seat",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -110178,9 +110332,11 @@
       "priority": null,
       "related": [
         "needs-decision:ND-45",
+        "needs-decision:ND-53",
         "needs-decision:ND-44",
         "decision:D-07",
         "decision:D-45",
+        "decision:D-53",
         "story:payments",
         "backend-delivery:event-ring-auto",
         "frontend-delivery:event-ring-auto",
@@ -110750,6 +110906,71 @@
       "title": "D-52 Each stand team member gets their own Event Ring and pass",
       "unmet": [],
       "updated": "2026-11-30"
+    },
+    "decision:D-53": {
+      "affects": [
+        "feature:events-before",
+        "story:events-before",
+        "feature:payments",
+        "story:payments",
+        "feature:tickets-registration",
+        "frontend-requirements:events-before",
+        "frontend-requirements:payments",
+        "backend-delivery:events-before"
+      ],
+      "blockedBy": [],
+      "card": "D-53",
+      "children": [],
+      "code": "D-53",
+      "created": "2026-12-01",
+      "deadline": null,
+      "decidedAt": "2026-12-01",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-53",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "events-before",
+        "payments",
+        "tickets-registration"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-53",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-53"
+      ],
+      "path": "social-pin/decisions/D-53 A freed team seat is reassigned or released and refunded.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-53",
+        "decision:D-44"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-53 A freed team seat is reassigned or released and refunded",
+      "unmet": [],
+      "updated": "2026-12-01"
     },
     "feature:account": {
       "affects": [],
@@ -112426,7 +112647,8 @@
         "qa-backend:events-before",
         "frontend-delivery:events-before",
         "qa-frontend:events-before",
-        "needs-decision:ND-44"
+        "needs-decision:ND-44",
+        "needs-decision:ND-53"
       ],
       "code": "events-before",
       "created": "2026-10-15",
@@ -112475,10 +112697,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 2,
-        "decided": 2,
+        "decided": 3,
         "draft": 1,
         "missing": 3,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [
@@ -113564,7 +113786,8 @@
         "qa-backend:payments",
         "frontend-delivery:payments",
         "qa-frontend:payments",
-        "needs-decision:ND-44"
+        "needs-decision:ND-44",
+        "needs-decision:ND-53"
       ],
       "code": "payments",
       "created": "2026-10-15",
@@ -113611,10 +113834,10 @@
       "resolution": null,
       "rollup": {
         "blocked": 2,
-        "decided": 2,
+        "decided": 3,
         "draft": 1,
         "missing": 4,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [
@@ -114569,7 +114792,8 @@
         "qa-backend:tickets-registration",
         "frontend-delivery:tickets-registration",
         "qa-frontend:tickets-registration",
-        "needs-decision:ND-44"
+        "needs-decision:ND-44",
+        "needs-decision:ND-53"
       ],
       "code": "tickets-registration",
       "created": "2026-11-30",
@@ -114616,9 +114840,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 1,
+        "decided": 2,
         "missing": 7,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -124075,11 +124299,11 @@
       "rollup": {
         "approved": 1,
         "blocked": 3,
-        "decided": 3,
+        "decided": 4,
         "draft": 2,
         "in-progress": 2,
         "missing": 8,
-        "verified": 3
+        "verified": 4
       },
       "scope": null,
       "screens": [],
@@ -124198,12 +124422,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 5,
+        "decided": 6,
         "draft": 1,
         "in-progress": 7,
         "missing": 62,
         "todo": 2,
-        "verified": 5
+        "verified": 6
       },
       "scope": null,
       "screens": [],
@@ -124325,12 +124549,12 @@
       "rollup": {
         "approved": 7,
         "blocked": 8,
-        "decided": 5,
+        "decided": 6,
         "draft": 1,
         "in-progress": 7,
         "missing": 15,
         "ready": 2,
-        "verified": 5
+        "verified": 6
       },
       "scope": null,
       "screens": [],
@@ -128165,6 +128389,74 @@
       "title": "ND-52 What an exhibitor's stand team gets",
       "unmet": [],
       "updated": "2026-11-30"
+    },
+    "needs-decision:ND-53": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "feature:events-before",
+        "feature:payments",
+        "feature:tickets-registration"
+      ],
+      "card": "ND-53",
+      "children": [
+        "decision:D-53"
+      ],
+      "code": "ND-53",
+      "created": "2026-12-01",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "events-before",
+        "payments",
+        "tickets-registration"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-53",
+      "id": "needs-decision:ND-53",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:events-before",
+        "feature:payments",
+        "feature:tickets-registration"
+      ],
+      "path": "social-pin/needs-decisions/ND-53 A team booking's freed seat.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "story:events-before",
+        "story:payments",
+        "decision:D-44",
+        "decision:D-53"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [
+        "s50"
+      ],
+      "status": "needs-decision",
+      "summary": "What happens to a seat in a team booking that its teammate never takes. One person pays once for the team, and each teammate accepts their own invitation (S-49 S4); a teammate may decline or never…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-53 A team booking's freed seat",
+      "unmet": [],
+      "updated": "2026-12-01"
     },
     "project:admin-agent": {
       "affects": [],
@@ -137678,7 +137970,7 @@
         "approved": 40,
         "blocked": 29,
         "current": 6,
-        "decided": 49,
+        "decided": 50,
         "delivered": 21,
         "done": 58,
         "draft": 17,
@@ -137690,7 +137982,7 @@
         "ready": 5,
         "reference": 32,
         "todo": 5,
-        "verified": 53
+        "verified": 54
       },
       "scope": null,
       "screens": [],
@@ -139462,6 +139754,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-53",
         "story:payments",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
@@ -140368,6 +140661,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-53",
         "decision:D-07",
         "decision:D-44",
         "decision:D-45",

@@ -17,6 +17,8 @@ tags: [story, story/draft, module/commerce, layer/business]
 
 # Payments & Orders · User Story
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking's freed seat, when the booker releases it or it is released automatically, is refunded to the booker for that seat's price (simulated until Stripe) and goes back on sale; S1's team booking and S6's receipts follow; the general refund rules stay open. For /pm
+
 **Feature:** [[F-27 Payments & Orders]] · **Status:** Draft, updated 2026-11-30 for D-44 and the decisions of that day, for Omar Fostok's review (approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor has picked a level, a session or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled. The provider is Stripe ([[D-07 Stripe for all four flows]]), but **until the Stripe account exists, paid orders go through a simulated checkout** on development and staging builds only ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); a production build shows paid tickets as not on sale. When Stripe is connected, only the checkout step changes. The schema is complete and no endpoint exists.
