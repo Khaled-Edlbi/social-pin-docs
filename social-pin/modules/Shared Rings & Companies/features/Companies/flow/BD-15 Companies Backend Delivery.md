@@ -18,6 +18,8 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 # ✅ Companies · Backend Delivery
 
+> ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-12-01): QB-20 re-run on backend commit 20c596c: B1-B87 passing in one run (B8, B9, B14, B21 with the new meta fields, B81-B87 new), no bug, nothing unmet; the owner's unfinished business reads as BI-21 says. The run exported 20c596c because the backend's main had moved to a186503 (events read API), which was not run. Not covered: GET /businesses/:id for an owner whose business is PENDING_REVIEW, REJECTED or SUSPENDED. For /backend
+
 **Feature:** [[F-15 Companies]] · **Status:** Done · **Integration guide:** [[BI-21 Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[QB-20 Companies QA Backend]]
 
 What the backend shipped for [[S-29 Companies Story]] S1, S2, S5–S11 and S15 and how it works, as on backend `main` `20c596c` (local, not pushed yet): `5260b55` (the merge of `shared-rings/F-15/companies-api`: `63a8935` the business ↔ Ring link and the migration, `a095576` the API), then `20c596c` (the merge of `shared-rings/F-15/owned-business-status` @ `c6b111a`: the owner's unfinished business on the list's `meta`, S-29 P13). What S-29 asks that is not there is in *Gaps* and in `pending`. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s), so on a real database the list is empty for everyone until that ships.
