@@ -16,6 +16,8 @@ tags: [backend-delivery, backend-delivery/in-progress, module/shared-rings, laye
 
 # 🟡 Delegated Admins · Backend Delivery
 
+> ⚠ Affected by [[D-48 Every admin of a Ring sees its member count]] (2026-12-01): ND-48 decided, option 2: memberCount on GET /rings/:id is the number for an admin at any level, CONTENT_MANAGER included (not null), as the Companies API does; the roster and names stay with the owner and MEMBER_MANAGER. Change it on ring/F-16/admin-routes before the merge. For /backend
+
 **Feature:** [[F-16 Delegated Admins]] · **Status:** In progress · **Integration guide:** [[Delegated Admins Backend Integration]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] (approved 2026-11-30) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30, A1–A10) · **QA:** [[Delegated Admins QA Backend]]
 
 What the backend has for this feature today, as it is on `main` @ `198d76f`, and what [[FR-16 Delegated Admins Frontend Requirements]] still asks of it. Nothing of this feature's own has shipped yet: the levels are enforced, but no route makes, changes or removes an admin.
