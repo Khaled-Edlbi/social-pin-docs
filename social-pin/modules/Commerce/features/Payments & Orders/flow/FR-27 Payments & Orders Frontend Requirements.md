@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/commerce, laye
 
 # Payments & Orders · Frontend Requirements
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a released team seat is refunded to the booker for that seat's price (simulated until Stripe); the order shows the refund. For /frontend
+
 > ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7 (an upgrade charges the difference through the simulated checkout). Repoint the links that name Events During · S8–S12. For /frontend
 
 > ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-11-30): back to draft for Omar Fostok's review, for D-44: the simulated checkout on development and staging until Stripe ("Test payment: no money moves", Pay, Fail), orders frozen and marked simulated, granting the registration and the Event Ring; production not on sale; one checkout, no method choice, no promo or partner codes; a free RSVP makes no order; a team booking is one order paid once. The old S7 task is folded into S2 and S4. For /frontend, once it is approved

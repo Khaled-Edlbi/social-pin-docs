@@ -13,6 +13,8 @@ tags: [backend-delivery, backend-delivery/todo, module/events, layer/backend]
 
 # ⬜ Events Before · Backend Delivery
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking takes its seats from the level's capacity when paid; a teammate's invitation expires 7 days after it was sent and never later than 3 days before the event; a declined or expired seat is freed and the booker told; reassigned (a new invitation) or released (that seat's price refunded to the booker, simulated until Stripe, the seat back on sale); released automatically 3 days after it was freed and never later than 1 day before the event; a free level's seat just goes back. For /backend
+
 > ⚠ Affected by [[FR-22 Events Before Frontend Requirements]] (2026-11-30): rewritten as a draft (the story S-49 is still a draft): GET /events, /events/:id, /levels, /questions; a free RSVP as a registration and Event Ring with no order; a paid order with the price frozen and a simulated flag, Pay or Fail through POST /orders/:id/simulated-payment until Stripe (D-44), not on sale in production; team bookings with an invitation per teammate who answers the questions; eventRingId on every registration's answer (FR-21); proposed E_EVENT_01 to 05. For /backend, once it is ready
 
 **Feature:** [[F-22 Events Before]] · **Status:** To do · **Integration guide:** [[Events Before Backend Integration]] · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **QA:** [[Events Before QA Backend]]

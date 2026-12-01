@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events Before · User Story
 
+> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): S4 gains the freed seat: seats taken from capacity when the booking is paid; freed when a teammate declines or the invitation expires unanswered (7 days after it was sent, never later than 3 days before the event); the booker is told and may invite someone else from their Rings or release it (refunded to the booker, simulated until Stripe, back on sale); released automatically after 3 days, never later than 1 day before the event; on a free level it just goes back. For /pm
+
 **Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor browses upcoming events, opens one, chooses their access, answers the organizer's questions, registers for free or pays, and ends with an Event Ring in their hub. This story is the visitor's path in the app, from "I heard about this event" to "I am registered".
