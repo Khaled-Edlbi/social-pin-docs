@@ -1746,6 +1746,7 @@
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:events-before",
         "backend-delivery:events-during",
         "frontend-requirements:events-before",
         "frontend-requirements:events-during"
@@ -1772,6 +1773,39 @@
       ],
       "kind": "error",
       "notes": [
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "E_EVENT_06": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "error",
+      "notes": [
+        "backend-delivery:events-before",
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "E_EVENT_07": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "error",
+      "notes": [
+        "backend-delivery:events-before",
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "E_EVENT_08": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "error",
+      "notes": [
+        "backend-delivery:events-before",
         "frontend-requirements:events-before"
       ],
       "owner": null
@@ -3257,6 +3291,26 @@
       "owner": null
     },
     "GET /events/invitations/mine": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "GET /events/team-bookings/:id": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "GET /events/team-bookings/mine": {
       "containers": [
         "feature:events-before"
       ],
@@ -6047,6 +6101,36 @@
       "owner": "feature:events-during"
     },
     "POST /events/invitations/:id/accept": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "POST /events/invitations/:id/decline": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "POST /events/team-bookings/:id/seats/:seatId/reassign": {
+      "containers": [
+        "feature:events-before"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:events-before"
+      ],
+      "owner": null
+    },
+    "POST /events/team-bookings/:id/seats/:seatId/release": {
       "containers": [
         "feature:events-before"
       ],
@@ -8915,9 +8999,9 @@
       "qa": 23,
       "shared": 10
     },
-    "concepts": 425,
+    "concepts": 433,
     "decisions": 51,
-    "edges": 11526,
+    "edges": 11527,
     "features": 48,
     "layerNotes": 184,
     "modules": 9,
@@ -92754,6 +92838,11 @@
     {
       "from": "frontend-requirements:events-before",
       "kind": "wikilink",
+      "to": "feature:notifications"
+    },
+    {
+      "from": "frontend-requirements:events-before",
+      "kind": "wikilink",
       "to": "project:api-conventions"
     },
     {
@@ -100816,7 +100905,7 @@
         {
           "id": "frontend-requirements:events-before",
           "title": "FR-22 Events Before Frontend Requirements",
-          "why": "FR-22 Events Before Frontend Requirements is draft"
+          "why": "FR-22 Events Before Frontend Requirements is ready"
         }
       ],
       "card": "BD-22",
@@ -112698,8 +112787,8 @@
         "approved": 1,
         "blocked": 2,
         "decided": 3,
-        "draft": 1,
         "missing": 3,
+        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -121056,7 +121145,7 @@
       "depends": [
         "story:events-before"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "events-before",
       "foundOn": null,
@@ -121138,18 +121227,18 @@
         "s51",
         "s52"
       ],
-      "status": "draft",
-      "summary": "What the client needs from the backend to build every part of S-49 Events Before Story, S1 to S8, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day.…",
+      "status": "ready",
+      "summary": "What the client needs from the backend to build every part of S-49 Events Before Story, S1 to S8, and whether each need is met today. Rewritten 2026-11-30 from the story's draft of that day. The…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/draft",
+        "frontend-requirements/ready",
         "module/events",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-22 Events Before Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "frontend-requirements:events-during": {
       "affects": [
@@ -124550,10 +124639,9 @@
         "approved": 7,
         "blocked": 8,
         "decided": 6,
-        "draft": 1,
         "in-progress": 7,
         "missing": 15,
-        "ready": 2,
+        "ready": 3,
         "verified": 6
       },
       "scope": null,
@@ -137973,13 +138061,13 @@
         "decided": 50,
         "delivered": 21,
         "done": 58,
-        "draft": 17,
+        "draft": 16,
         "in-progress": 54,
         "missing": 150,
         "needs-decision": 1,
         "partial": 15,
         "passing": 19,
-        "ready": 5,
+        "ready": 6,
         "reference": 32,
         "todo": 5,
         "verified": 54
