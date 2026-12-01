@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events Before · User Story
 
+> ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): S1, S2, S3, S5 and S6 shipped on backend main 01de38d (local, not pushed); S4 and S7 not built, the badge number always null. Readings the code took, for the PM to confirm or change: myRegistration.level is the level's name; a topic matches whole; the compare matrix is the entitlements, so "expo hall" and "days" are only in a level's includes; contacts going is my live, unblocked connections with no switch to hide it; an ended event opens on reads but refuses a registration (404 E_EVENT_01); a paid level on the free route is 400; a new registration is REGISTERED / VISITOR; a cancelled or no-show registration is taken up again with its Ring (the last five kept on the user's word 2026-12-01). For /pm
+
 **Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-22 Events Before Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor browses upcoming events, opens one, chooses their access, answers the organizer's questions, registers for free or pays, and ends with an Event Ring in their hub. This story is the visitor's path in the app, from "I heard about this event" to "I am registered".

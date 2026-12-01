@@ -8,7 +8,7 @@ scope: feature
 screens: [s52, s16, s53, s56]
 depends: ["BD-21 Event Ring Auto-creation Backend Delivery"]
 affects: ["FR-21 Event Ring Auto-creation Frontend Requirements", "FD-25 Event Ring Auto-creation Frontend Delivery"]
-related: ["S-47 Event Ring Auto-creation Story", "BD-22 Events Before Backend Delivery", "BI-08 Rings Backend Integration", "D-45 Each attendee owns their own Event Ring", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "POST /events/:id/registrations", "GET /events/:id", "GET /rings", "GET /rings/:id", "GET /views/ring/:ringId", "POST /rings/:id/disposition", "E_RING_02", "E_RING_11"]
+related: ["S-47 Event Ring Auto-creation Story", "BI-22 Events Before Backend Integration", "BI-08 Rings Backend Integration", "D-45 Each attendee owns their own Event Ring", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "POST /events/:id/registrations", "GET /events/:id", "GET /rings", "GET /rings/:id", "GET /views/ring/:ringId", "POST /rings/:id/disposition", "E_RING_02", "E_RING_11"]
 pending: []
 created: 2026-12-01
 updated: 2026-12-01
@@ -25,7 +25,7 @@ How the app gets and shows the attendee's own Event Ring (s52, s16, s53), as on 
 
 | Screen | The user does | Calls |
 |---|---|---|
-| s50 → [[Screen Index#s52|s52]] | taps *Register · Free* | `POST /events/:id/registrations` → `{ registrationId, eventRingId }` (BI-24, the Events Before Backend Integration ([[BD-22 Events Before Backend Delivery|BD-22]])) |
+| s50 → [[Screen Index#s52|s52]] | taps *Register · Free* | `POST /events/:id/registrations` → `{ registrationId, eventRingId }` ([[BI-22 Events Before Backend Integration]]) |
 | s52 You're registered | sees the Ring, its dates | `GET /rings/:eventRingId` (owner view) |
 | s52, s49 | comes back later | `GET /events/:id` → `myRegistration.eventRingId` |
 | [[Screen Index#s16|s16]] My Rings | sees the Event Ring among the others | `GET /rings` ([[BI-08 Rings Backend Integration]]) |
@@ -71,7 +71,7 @@ When I already own a Ring of that name, the new one is "… Event Ring (2)", the
 | 404 | `E_RING_ACCESS_02` | `GET /views/ring/:ringId` after the event | the Ring's window is over | "This event has ended" and what happens next (s62) |
 | 400 | `E_RING_11` | `POST /rings` with `type = EVENT` | made by its own flow | never shown: the app never makes this call |
 
-The registration's own errors (`E_EVENT_01`, `_02`, `_03`, `_05`) are in BI-24, the Events Before Backend Integration ([[BD-22 Events Before Backend Delivery|BD-22]]).
+The registration's own errors (`E_EVENT_01`, `_02`, `_03`, `_05`) are in [[BI-22 Events Before Backend Integration]].
 
 ## Rules the UI must respect
 
