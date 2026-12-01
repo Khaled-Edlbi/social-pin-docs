@@ -8885,7 +8885,7 @@
     }
   },
   "counts": {
-    "blocked": 28,
+    "blocked": 29,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -8911,7 +8911,7 @@
     },
     "concepts": 425,
     "decisions": 50,
-    "edges": 11496,
+    "edges": 11498,
     "features": 48,
     "layerNotes": 184,
     "modules": 9,
@@ -11628,6 +11628,11 @@
       "from": "frontend-requirements:code-delivery",
       "kind": "blocks",
       "to": "backend-delivery:code-delivery"
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "blocks",
+      "to": "backend-delivery:delegated-admins"
     },
     {
       "from": "frontend-requirements:devices",
@@ -92553,6 +92558,11 @@
     {
       "from": "frontend-requirements:delegated-admins",
       "kind": "wikilink",
+      "to": "decision:D-50"
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "wikilink",
       "to": "feature:organizer-account"
     },
     {
@@ -99969,7 +99979,13 @@
     },
     "backend-delivery:delegated-admins": {
       "affects": [],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:delegated-admins",
+          "title": "FR-16 Delegated Admins Frontend Requirements",
+          "why": "FR-16 Delegated Admins Frontend Requirements is ready"
+        }
+      ],
       "card": "BD-16",
       "children": [
         "needs-decision:ND-46",
@@ -99985,7 +100001,7 @@
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -104302,7 +104318,7 @@
         {
           "id": "backend-delivery:delegated-admins",
           "title": "BD-16 Delegated Admins Backend Delivery",
-          "why": "BD-16 Delegated Admins Backend Delivery is in progress"
+          "why": "BD-16 Delegated Admins Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -111815,10 +111831,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
+        "blocked": 1,
         "decided": 6,
-        "in-progress": 1,
         "missing": 4,
+        "ready": 1,
         "verified": 6
       },
       "scope": null,
@@ -120012,7 +120029,7 @@
       "depends": [
         "story:delegated-admins"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -120174,18 +120191,18 @@
         "s69",
         "s73"
       ],
-      "status": "approved",
+      "status": "ready",
       "summary": "What the client needs from the backend to build every part of S-31 Delegated Admins Story, S1 to S9, and whether each need is met today. Rewritten 2026-11-16 against the story as updated that day…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/shared-rings",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-16 Delegated Admins Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "frontend-requirements:devices": {
       "affects": [],
@@ -124569,14 +124586,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 5,
+        "approved": 4,
+        "blocked": 1,
         "current": 2,
         "decided": 14,
-        "in-progress": 4,
+        "in-progress": 3,
         "missing": 6,
         "partial": 3,
         "passing": 2,
-        "ready": 1,
+        "ready": 2,
         "todo": 1,
         "verified": 14
       },
@@ -131565,7 +131583,7 @@
         {
           "id": "backend-delivery:delegated-admins",
           "title": "BD-16 Delegated Admins Backend Delivery",
-          "why": "BD-16 Delegated Admins Backend Delivery is in progress"
+          "why": "BD-16 Delegated Admins Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -137657,19 +137675,19 @@
         }
       ],
       "rollup": {
-        "approved": 41,
-        "blocked": 28,
+        "approved": 40,
+        "blocked": 29,
         "current": 6,
         "decided": 49,
         "delivered": 21,
         "done": 58,
         "draft": 17,
-        "in-progress": 55,
+        "in-progress": 54,
         "missing": 150,
         "needs-decision": 1,
         "partial": 15,
         "passing": 19,
-        "ready": 4,
+        "ready": 5,
         "reference": 32,
         "todo": 5,
         "verified": 53
