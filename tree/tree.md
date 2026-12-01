@@ -323,7 +323,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [S-49 Events Before Story](social-pin/modules/Events/features/Events%20Before/S-49%20Events%20Before%20Story.md) (User Story)
         - ✅ [ND-07 Payment provider](social-pin/needs-decisions/ND-07%20Payment%20provider.md) (Needs decision)
           - ⚖️ [D-07 Stripe for all four flows](social-pin/decisions/D-07%20Stripe%20for%20all%20four%20flows.md) (Decision)
-      - ✏️ [FR-22 Events Before Frontend Requirements](social-pin/modules/Events/features/Events%20Before/flow/FR-22%20Events%20Before%20Frontend%20Requirements.md) (Frontend Requirements)
+      - 📨 [FR-22 Events Before Frontend Requirements](social-pin/modules/Events/features/Events%20Before/flow/FR-22%20Events%20Before%20Frontend%20Requirements.md) (Frontend Requirements)
       - ⛔ [BD-22 Events Before Backend Delivery](social-pin/modules/Events/features/Events%20Before/flow/BD-22%20Events%20Before%20Backend%20Delivery.md) (Backend Delivery, blocked by FR-22 Events Before Frontend Requirements)
       - ∅ _Events Before Backend Integration_ (Backend Integration, blocked by BD-22 Events Before Backend Delivery)
       - ∅ _Events Before QA Backend_ (QA Backend, blocked by BD-22 Events Before Backend Delivery)
