@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/shared-rings, la
 
 **Feature:** [[F-15 Companies]] · **Backend:** [[BD-15 Companies Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-How the app calls My companies (s72) and Company detail (s73), as on backend `main` `20c596c` (local, not pushed yet; the routes since `5260b55`, the owner's unfinished business on the list's `meta` since `20c596c`). All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
+How the app calls My companies (s72) and Company detail (s73), as on backend `main` `20c596c` (pushed to both remotes on 2026-12-01; the routes since `5260b55`, the owner's unfinished business on the list's `meta` since `20c596c`). All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
 
 ## Screens → calls
 
