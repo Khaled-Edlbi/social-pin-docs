@@ -47,6 +47,7 @@
     "backend-integration:counts": "BI-14",
     "backend-integration:delegated-admins": "BI-23",
     "backend-integration:discover-hub": "BI-19",
+    "backend-integration:events-before": "BI-22",
     "backend-integration:files": "BI-03",
     "backend-integration:photo-library": "BI-13",
     "backend-integration:pincast": "BI-20",

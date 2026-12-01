@@ -19,9 +19,11 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Events Before · Frontend Delivery
 
-> Blocked by default until [[Events Before Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+> ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): the reads (GET /events, /events/:id, /levels, /questions) and the free RSVP (POST /events/:id/registrations, eventRingId) are on the backend's local main @ 01de38d, not pushed; how to call them: BI-22 (draft until BD-22 is done). Pay (S7) and team booking (S4) not built. For /frontend
 
-**Feature:** [[F-22 Events Before]] · **Status:** To do · **Built from:** [[Events Before Backend Integration]] (not written: no events API yet) · **Against:** [[S-49 Events Before Story]] (draft, 2026-11-30) · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **QA:** [[Events Before QA Frontend]]
+> Blocked by default until [[BI-22 Events Before Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+
+**Feature:** [[F-22 Events Before]] · **Status:** To do · **Built from:** [[BI-22 Events Before Backend Integration]] (not written: no events API yet) · **Against:** [[S-49 Events Before Story]] (draft, 2026-11-30) · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **QA:** [[Events Before QA Frontend]]
 
 What the client has for the visitor's path before an event, on `social_pin` `main`: the Events tab (s48), the event landing (s49), choosing access (s50: levels, team booking, the organizer's questions), paying (s51) and "You're registered" (s52), **on demo data only** (one sample event, TechSummit '26; `DemoWorld`, `Summit`, `SummitSession` in memory, nothing stored). The events data source is empty: no events, registration, order or payment endpoint exists. Nothing here is delivered against a backend: the note stays `todo` and blocked by the flow. `4432a60` and `4912ec8` (2026-11-30) brought the screens in line with S-49; both are on the local `main` and **not pushed to `origin/main` yet**.
 

@@ -6,7 +6,7 @@ feature: events-before
 screens: [s48, s49, s50, s51, s52]
 related: ["F-11 Rings"]
 created: 2026-10-15
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [feature, module/events]
 ---
 
@@ -14,9 +14,9 @@ tags: [feature, module/events]
 
 > ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking's seat is freed when the teammate declines or the invitation expires unanswered (7 days, never later than 3 days before the event); the booker may reassign it or release it (refunded, back on sale); released automatically after 3 days, never later than 1 day before. For /pm: the Decisions list
 
-**Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
+**Backend:** Partial: the reads (S1–S3, S5) and the free RSVP with the Event Ring (S6, S8) on the backend's local `main` @ `01de38d`, not pushed; pay (S7) and team booking (S4) not built ([[BD-22 Events Before Backend Delivery|BD-22]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[Events Before Backend Integration|Backend Integration]] · [[FD-26 Events Before Frontend Delivery|Frontend Delivery]] · [[Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]
+**Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[BI-22 Events Before Backend Integration|Backend Integration]] · [[FD-26 Events Before Frontend Delivery|Frontend Delivery]] · [[Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]
 
 Events list with filters and "your contacts are going" (s48), event landing page and schedule (s49), tickets, access levels, sub-events, sold out (s50), payment (s51), Event Ring granted on registration (s52).
 
