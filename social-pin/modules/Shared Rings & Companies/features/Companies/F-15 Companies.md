@@ -17,7 +17,7 @@ tags: [feature, module/shared-rings, priority/critical, release/mvp]
 
 > ⚠ Affected by [[D-42 An organizer is an approved company]] (2026-11-30): an organizer is a company a super admin approved (on its owner's request, or directly), not a new kind of account; a company may organize one event and exhibit at another. For /pm: the Decisions list
 
-**Backend:** Partial (the four `/businesses` routes on backend `main` `5260b55`; nothing creates a business until [[F-24 Exhibitor]]'s setup; three asks pending on [[BD-15 Companies Backend Delivery]]) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]
+**Backend:** Partial (the four `/businesses` routes on backend `main` `5260b55`; nothing creates a business until [[F-24 Exhibitor]]'s setup; four entries pending on [[BD-15 Companies Backend Delivery]], two of them the asks of S-29 P13 and P14, approved 2026-12-01) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]
 
 **Layers:** [[S-29 Companies Story|Story]] · [[FR-15 Companies Frontend Requirements|Frontend Requirements]] · [[BD-15 Companies Backend Delivery|Backend Delivery]] · [[BI-21 Companies Backend Integration|Backend Integration]] · [[FD-20 Companies Frontend Delivery|Frontend Delivery]] · [[QB-20 Companies QA Backend|QA Backend]] · [[Companies QA Frontend|QA Frontend]]
 
