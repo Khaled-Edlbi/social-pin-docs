@@ -12,15 +12,13 @@ owner: "Omar Fostok"
 depends: ["D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-42 An organizer is an approved company"]
 related: ["S-29 Companies Story", "S-33 Ring Invitations & Join Story", "S-47 Event Ring Auto-creation Story", "S-49 Events Before Story", "S-53 Events During Story", "S-64 Meetings Story", "S-69 Payments & Orders Story", "S-89 Gemma AI Story", "F-49 Exhibitors & Booths", "F-51 Event Analytics & Reports", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-43 An organizer sees only what the attendee gave at registration", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [story, story/approved, module/events, layer/business]
 ---
 
 # Exhibitor · User Story
 
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): S-29 P13 (2026-12-01) has an owner whose setup is not finished see Finish setting up {name} and reopen the setup where they stopped. This story and FR-24 describe the setup as one step that creates the company active at once, with nothing saved before that, so there is no unfinished setup to reopen. For /pm: say whether the setup can be left part-way and saved, and what the row reads if a company is later under review, rejected or suspended (the stored status has those too)
-
-**Feature:** [[F-24 Exhibitor]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled); how the setup saves added 2026-12-01 on his decision · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 An exhibitor is a **company** ([[D-42 An organizer is an approved company|D-42]]): the same company may exhibit at one event and organize another. Its owner sets up a business account once, which creates the company and its first company Ring; the team joins it; an organizer invites the company to an event, the owner accepts and pays for the booth, and at the event the stand team handles meetings and sees how the booth did. This story is the exhibitor's side in the app; the organizer's side is in the Dashboard ([[F-49 Exhibitors & Booths]]).
 
@@ -39,8 +37,13 @@ The company's **owner** (User B), who sets up the business account and accepts t
 Acceptance criteria:
 - [ ] Reached from **YOUR BUSINESS ACCOUNT** on My companies ([[Screen Index#s72|s72]], [[S-29 Companies Story|S-29 S1]]) and from "Exhibiting?" → *Set up* on the tickets screen ([[S-49 Events Before Story|S-49 S3]]); "Set up once, use at every event".
 - [ ] The setup asks for the company: name, industry and activity, address, phone and email, website (its domain is what s73 shows, [[S-29 Companies Story|S-29 P6]]), social links, about, logo, a video and files (PDF, PPT or links).
-- [ ] **Create business Ring** creates **the company and its first company Ring together** ([[S-29 Companies Story|S-29 P2]]): the person becomes the company's owner and the Ring's owner; the Ring forms in the hub with the Ring-creation motion; the company appears on s72 as *Owner* ([[S-29 Companies Story|S-29 S13]]).
-- [ ] The app never creates the Ring on its own: the setup makes both in one step, or neither.
+- [ ] **The setup saves as it goes** (decided by Omar Fostok 2026-12-01):
+  - **Step 1 saves** and creates **the company, as a draft, together with its first company Ring** ([[S-29 Companies Story|S-29 P2]]): the person becomes the company's owner and the Ring's owner. Both or neither.
+  - **Each later step saves** when it's done.
+  - **The last step, *Finish*, makes the company active**: listed, and open to its team. The Ring forms in the hub with the Ring-creation motion; the company appears on s72 as *Owner* ([[S-29 Companies Story|S-29 S13]]).
+- [ ] **Stopping halfway** keeps the draft, listed for nobody. My companies' *Business account* row reads **"Finish setting up {name}"** and reopens the setup **at the step where I stopped** ([[S-29 Companies Story|S-29 P13]]).
+- [ ] **One business per person** ([[S-29 Companies Story|S-29 P14]]): once I have one, draft or active, the setup doesn't start a second, and the server refuses a second creation.
+- [ ] The app never creates the Ring on its own: only the setup's step 1 makes it, with the company.
 
 **Today:** built as a demo: the name and several rows come from my own Pin, every row and the uploads say "Coming soon", there's no logo upload, and *Create business Ring* only shows "Business Ring created" and opens the meeting requests; no company and no Ring are created.
 
@@ -111,7 +114,8 @@ Acceptance criteria:
 
 ## States and motion the design asks for
 
-- Motion: creating the business account **forms the company Ring** with the Ring-creation motion (brief §9.1). **Today:** a snackbar only.
+- Motion: finishing the business account **forms the company Ring** with the Ring-creation motion (brief §9.1). **Today:** a snackbar only.
+- States: the setup new, saved part-way (a draft, "Finish setting up {name}"), finished (active).
 - States: requests need action, accepted, declined, none (brief §9.2); invitation received, booth paid or free, booth assigned, files requested and uploaded (brief §9.3); analytics with and without leads.
 
 ## Rules the backend already enforces
@@ -124,6 +128,8 @@ Acceptance criteria:
 ## Open questions
 
 - **Decided 2026-11-30:** leads and counts ([[D-51 A lead is someone who connected or met|D-51]]); the stand team's Event Rings and passes ([[D-52 Each stand team member gets their own Event Ring and pass|D-52]]); exhibitors are companies ([[D-42 An organizer is an approved company|D-42]]); the booth's invitation, payment and assignment (S3); no "Message the organizer" in v1; "Discoverable via Gemma" only lets Smart Match suggest.
+- **Decided 2026-12-01:** the setup saves after step 1 (a draft company with its first Ring), then step by step; *Finish* makes it active (S1, [[S-29 Companies Story|S-29 P13, P14]]).
+- What *Business account* reads if a company is later **under review, rejected or suspended** (the stored status has those too), and whether a draft's Ring shows in My Rings before *Finish*: not decided (asked by [[BD-15 Companies Backend Delivery]], 2026-12-01).
 - Booth prices and Social Pin's fee on them: with the fee and refund cards ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]], *Still open*).
 
 ## Log
@@ -131,3 +137,4 @@ Acceptance criteria:
 - 2026-11-30 · `tickets/pm/M-05-events/F-24-exhibitor/S-59-rewrite-draft` · rewritten as one set of parts (S1–S6, plus the exhibitor tools) against the app as built (`social_pin` `main`, demo data) and Omar Fostok's decisions of 2026-11-30: the old task blocks S7 (setup → company and Ring) and S8 (analytics and CSV) folded into S1 and S6; D-51 (leads only who connected or met; counts; the CSV with what each lead's card shows), D-52 (the stand team with their own Event Ring and pass), D-42 (exhibitors are companies), S-29 P2 (the setup creates the company and its Ring), S-33 invitations for the team; S3 the booth: invited in the Dashboard (F-49), accepted and paid in the app through the simulated checkout (D-44; free skips payment), then assigned; file requests with an upload per item; no "Message the organizer" in v1; S5 "Discoverable via Gemma" never sends requests by itself; S4 links the Meetings story. What the app shows today per part. Cleared the D-51, D-52 and two S-29 flags. Back to `draft` for Omar Fostok's review.
 - 2026-11-30 · F-24's *Decisions* list written (D-42, D-43, D-51, D-52), its four flags cleared; flagged [[FR-24 Exhibitor Frontend Requirements]] (its own three flags are `/frontend`'s).
 - 2026-11-30 · [[S-29 Companies Story]]'s two links to the old S7 repointed to S1; flagged [[FR-25 Post-Event Frontend Requirements]] for its S7 / S8 links; for `/frontend`.
+- 2026-12-01 · `tickets/pm/M-05-events/F-24-exhibitor/S-59-setup-saves` · decided by Omar Fostok: how the business account setup saves (S1). Step 1 saves and creates the company as a draft with its first company Ring; each later step saves; *Finish* makes it active, listed and open to its team. An owner who stops halfway keeps the draft, listed for nobody, and *Business account* reads "Finish setting up {name}", reopening the setup at the step where they stopped (S-29 P13); one business per person, a second creation refused (S-29 P14). The BD-15 flag cleared; its other question (the row for a company under review, rejected or suspended) is under *Open questions*, with whether a draft's Ring shows in My Rings. The story stays approved (it records Omar Fostok's decision). Flagged [[FR-24 Exhibitor Frontend Requirements]] and [[BD-15 Companies Backend Delivery]].

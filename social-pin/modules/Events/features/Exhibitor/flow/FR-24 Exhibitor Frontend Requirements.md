@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/
 
 # 📨 Exhibitor · Frontend Requirements
 
+> ⚠ Affected by [[S-59 Exhibitor Story]] (2026-12-01): S1 now says how the setup saves (decided by Omar Fostok): step 1 saves and creates the company as a draft with its first company Ring; each later step saves; Finish makes it active, listed and open to its team, and the Ring forms then. Stopping halfway keeps the draft, listed for nobody; My companies' Business account row reads "Finish setting up {name}" and reopens the setup at the step where the owner stopped (S-29 P13). One business per person: a second creation is refused (S-29 P14). Open: the row for a company under review, rejected or suspended, and whether a draft's Ring shows in My Rings.
+
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved with S-29 P13 and P14. Two things for this list: (1) P13 has the owner of an unfinished business read DRAFT on GET /businesses/mine and reopen the setup where they stopped, but the setup here is one POST /businesses that creates the business ACTIVE at once, with no way to save or reopen an unfinished one, so nothing can produce that state: say how a setup is saved part-way, or that it is not; (2) POST /businesses is this feature's route (BD-24), not BD-15's as Blocked by says; its 409 E_BUSINESS_07 for a second business is kept as named. For /frontend
 
 **Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)

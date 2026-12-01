@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Companies · Frontend Requirements
 
+> ⚠ Affected by [[S-29 Companies Story]] (2026-12-01): P13, S1 and S13 now say how the setup saves (decided by Omar Fostok): step 1 creates the company as a draft with its first company Ring, each later step saves, Finish makes it active; "Finish setting up {name}" reopens the setup at the step where the owner stopped. P14: a second creation is refused, draft or active.
+
 > ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f: on GET /businesses/:id myAdminLevel and adminRights.level are CONTENT_MANAGER or MEMBER_MANAGER, never FULL (D-50); adminRights is the highest, MEMBER_MANAGER over CONTENT_MANAGER. The roster GET /rings/:ringId/members answers the owner and a MEMBER_MANAGER only: a CONTENT_MANAGER gets 403 E_RING_05 and sees the count, not the names. The colleagues list answers them only while the Ring lets members see each other, which rings[] does not say (404 E_RING_ACCESS_01 otherwise). BI-21 Flow 3 says how to choose. For /frontend
 
 **Feature:** [[F-15 Companies]] · **Status:** Approved by the backend 2026-12-01 (first approved 2026-11-30; again with S-29 P13 and P14) · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** [[BI-21 Companies Backend Integration]] (backend `main` `5260b55`)
