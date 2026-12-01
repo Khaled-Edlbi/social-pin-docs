@@ -2750,6 +2750,16 @@
       ],
       "owner": null
     },
+    "GET /businesses/mine?limit=1&skip=5": {
+      "containers": [
+        "feature:companies"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:companies"
+      ],
+      "owner": null
+    },
     "GET /businesses/mine?limit=20&skip=0": {
       "containers": [
         "feature:companies"
@@ -9017,7 +9027,7 @@
       "qa": 23,
       "shared": 10
     },
-    "concepts": 433,
+    "concepts": 434,
     "decisions": 51,
     "edges": 11575,
     "features": 48,
@@ -132004,7 +132014,7 @@
       "task": null,
       "title": "QB-20 Companies QA Backend",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "qa-backend:connections": {
       "affects": [

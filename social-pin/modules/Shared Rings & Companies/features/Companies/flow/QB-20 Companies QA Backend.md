@@ -12,17 +12,13 @@ related: ["FR-15 Companies Frontend Requirements", "BI-17 Ring Invitations & Joi
 pending: []
 unmet: []
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [qa-backend, qa-backend/passing, module/shared-rings, layer/qa]
 ---
 
 # 🧪 Companies · QA Backend
 
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): Shipped on backend main 20c596c (local, not pushed yet): GET /businesses/mine sends meta.ownedBusinessStatus and meta.ownedBusinessName, and meta.ownedBusinessId for a business that is not ACTIVE; ownsBusiness stays true only for ACTIVE; with several owned businesses an ACTIVE one first, then the one created first. B8, B9, B14, B21 and B23 read meta and need the new fields; rows for a DRAFT owner are new. The other routes still answer 404 for a business that is not ACTIVE. For /qa: re-run on 20c596c
-
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved with two new asks, not built yet (backend main is still 5260b55): meta.ownedBusinessStatus and meta.ownedBusinessName on GET /businesses/mine for the owner of an unfinished business (S-29 P13), and the setup refusing a second business with 409 E_BUSINESS_07 (P14, with BD-24). Rows for them when they ship. The PM confirmed the readings B14, B47, B30 and B35 pin (P13, P15); B23 (several owned businesses) changes once the setup refuses a second. BI-21 now says the error body carries errorCode and names the no-Ring null count: your flag there is answered. For /qa
-
-**Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend `main` `5260b55`, 2026-11-30: B1–B80, all as expected
+**Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend commit `20c596c`, 2026-12-01: B1–B87, all as expected (first run: `5260b55`, 2026-11-30, B1–B80)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -46,7 +42,9 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 - **"All or nothing" on leave** (P5): a failure in the middle of the transaction cannot be caused over HTTP. B52–B57 check that everything ended together when it succeeds.
 - **The migration's backfill:** the run migrates an empty database, so the backfill of `rings.business_id` and `joined_at` has no rows to move. B1 checks only that the migration applies.
 - **`ErrorCode` beyond these routes:** on this build the error body carries the code, as `errorCode`, so each error row checked the status, the message and the code. BI-21 still says the code is not on the body ([[S-87 Error Contract Story|Error Contract]]): flagged, see *Verdict*.
-- **The readings waiting on the PM** (BD-15's `pending`): B14 and B47, B23, B35 and B30 check what was built (only `ACTIVE` businesses, the first owned business, any admin level sees the people, an allowed empty count is 0). If the PM decides otherwise, those rows change.
+- **The readings the PM decided** (S-29 P13–P17, 2026-12-01): B14 and B47, B35 and B30 check readings he confirmed (only `ACTIVE` businesses listed, any admin level sees the people, an allowed empty count is 0). B23, B83 and B84 check what the API does with several owned businesses; P14 says a person has one, so those rows change when the setup refuses a second (409 `E_BUSINESS_07`, not built).
+- **A setup left unfinished** (P13): nothing saves or reopens one, so the `DRAFT` business of B14 and B81–B85 is written directly; the rows check what its owner is told, not how it comes to be.
+- **The detail for the owner of a business under review, rejected or suspended:** B47 checks the 404 for `DRAFT` only; B82 checks the list's `meta` for the other three statuses, not `GET /businesses/:id`.
 - **The screens:** BI-21's *Checklist* is the client's. That belongs to [[Companies QA Frontend]].
 
 **How the run was made:** over HTTP against backend `main` `5260b55` (the merge of `shared-rings/F-15/companies-api`), 2026-11-30.
@@ -56,6 +54,12 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 - **Writes to the database** (28): everything went through the API except what no route does yet, each named in its row: the businesses with `ring_id` and their card Rings' `business_id`; Cem's and Gus's team rows (and Cem's back to `ACTIVE` for B76); Dia's admin row and Jon's two for B35; *Acme Pop-up*'s and *Acme*'s end dates (B79); the website values of B40; the request states of B67–B69; the block rows of B71, B72 and B74.
 - **Reads from the database** (26): the migrations table (B1), `business_id` (B2, B3), dates (B12, B17, B23), membership, admin, team and join-request rows after a leave (B51–B58, B61), and the organizer request rows (B62–B70).
 - **One run:** B1–B80 ran once, in order; no row was re-run.
+
+**The second run, 2026-12-01,** on backend commit `20c596c` (the merge of `shared-rings/F-15/owned-business-status` @ `c6b111a`), the whole table again, B1–B87:
+- **The build:** by the time of the run the backend's `main` had moved on to `a186503` (the events read API), so `20c596c` was exported with `git archive`, installed from the lockfile, built and started from that copy on `localhost:3115`. `pnpm typecheck` was clean and `pnpm test` gave 56 suites, 1,283 tests passing. `a186503` itself was not run.
+- **The database:** `social_pin_qa_f15` again, created fresh, 14 migrations applied with `prisma migrate deploy`, not seeded, dropped after the run.
+- **Writes and reads:** the first run's 28 writes and 26 reads, row for row, plus 7 writes and 5 reads for the new rows: Loop's status through the other three values and back (B82), "Loop Two" written `ACTIVE` with no card Ring (B84), and `deleted_at` on Loop Two, then Loop (B85).
+- **One run:** B1–B87 ran once, in order, 233 HTTP calls; no row was re-run.
 - **Choices where a row left it open:** B3 moved *Acme Leads* itself (made with no parent, then put under *Acme*); *Acme Leads* takes a join with a code at once; B23's second business has no card Ring; B71 wrote the block both ways.
 
 **The fixture.** People sign up through the OTP flow. Rings are made with `POST /rings`, invitations, codes and adds with their own routes.
@@ -105,13 +109,13 @@ Rows run in order: later rows build on earlier ones. "Baseline" is the fixture a
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B8 | Eli | `GET /businesses/mine` | 200 `{ data: [], meta: { total: 0, ownsBusiness: false, ownedBusinessId: null } }` | ✅ |
-| B9 | Ola | `GET /businesses/mine` | one row, Acme Studio, `myBadge: OWNER`; `meta.ownsBusiness: true`, `meta.ownedBusinessId` = its id | ✅ |
+| B8 | Eli | `GET /businesses/mine` | 200 `{ data: [], meta: { total: 0, ownsBusiness: false, ownedBusinessId: null, ownedBusinessStatus: null, ownedBusinessName: null } }` | ✅ |
+| B9 | Ola | `GET /businesses/mine` | one row, Acme Studio, `myBadge: OWNER`; `meta.ownsBusiness: true`, `meta.ownedBusinessId` = its id, `meta.ownedBusinessStatus: "ACTIVE"`, `meta.ownedBusinessName: "Acme Studio"` | ✅ |
 | B10 | Kim | `GET /businesses/mine` | Acme Studio, `myBadge: MEMBER`; `id`, `name`, `logoFileId`, `myBadge`, `peopleCount`, `joinedAt` and nothing else on the row | ✅ |
 | B11 | Bea, placed only | `GET /businesses/mine` | `data: []`, `total: 0` | ✅ |
 | B12 | Cem, on the team in no Ring | `GET /businesses/mine` | Acme Studio, `MEMBER`, `peopleCount: null`; `joinedAt` is his team `joined_at` | ✅ |
 | B13 | Gus, invited to the team only | `GET /businesses/mine` | `data: []` | ✅ |
-| B14 | Lou, owner of a `DRAFT` business | `GET /businesses/mine` | `data: []`, `ownsBusiness: false`, `ownedBusinessId: null` | ✅ |
+| B14 | Lou, owner of a `DRAFT` business | `GET /businesses/mine` | `data: []`, `total: 0`, `ownsBusiness: false`; and, told to him alone (P13): `ownedBusinessId` = Loop's id, `ownedBusinessStatus: "DRAFT"`, `ownedBusinessName: "Loop"` | ✅ |
 | B15 | Ivy, whose only Ring *Acme Pop-up* has ended | `GET /businesses/mine` | `data: []` | ✅ |
 | B16 | Dia, admin of *Acme Leads* | `GET /businesses/mine` | Acme Studio, `myBadge: ADMIN` | ✅ |
 | B17 | Ola's `joinedAt` | read on B9 | equals the business's `created_at` | ✅ |
@@ -123,7 +127,7 @@ Rows run in order: later rows build on earlier ones. "Baseline" is the fixture a
 | B18 | Ali, in Acme Studio and Northstar | `GET /businesses/mine` | two rows, Acme Studio then Northstar; `total: 2`; `ownsBusiness: false` | ✅ |
 | B19 | Ali | `GET /businesses/mine?limit=1` | one row, Acme Studio; `total: 2` | ✅ |
 | B20 | Ali | `GET /businesses/mine?limit=1&skip=1` | one row, Northstar; `total: 2` | ✅ |
-| B21 | Nia, owner of Northstar and a member of Acme Studio | `GET /businesses/mine?limit=1` | the one row is Acme Studio, and `meta.ownedBusinessId` is Northstar's id | ✅ |
+| B21 | Nia, owner of Northstar and a member of Acme Studio | `GET /businesses/mine?limit=1` | the one row is Acme Studio, and `meta.ownedBusinessId` is Northstar's id, `meta.ownedBusinessStatus: "ACTIVE"`, `meta.ownedBusinessName: "Northstar"` | ✅ |
 | B22 | anyone | `GET /businesses/mine?limit=51` | 400, validation | ✅ |
 | B23 | Ola also owns a second `ACTIVE` business, created later (written directly) | `GET /businesses/mine` | both listed; `ownedBusinessId` is Acme Studio, the one created first | ✅ |
 
@@ -219,6 +223,20 @@ Rows run in order: later rows build on earlier ones. "Baseline" is the fixture a
 |---|---|---|---|---|
 | B80 | no token | each of the four routes | 401 | ✅ |
 
+### My own business, told to me alone (S1, P13) · added 2026-12-01
+
+Rows B81–B87 run after B80, on the state the rows above leave. B8, B9, B14 and B21 also read the new fields.
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B81 | Lou, owner of Loop, a `DRAFT` business | `POST /businesses/:id/leave` and `POST /businesses/:id/organizer-request` for Loop | 404 on both, the body of B42: being told about it opens no other route | ✅ |
+| B82 | Loop's status set to `PENDING_REVIEW`, then `REJECTED`, then `SUSPENDED` (written directly) | Lou `GET /businesses/mine` each time | `ownedBusinessStatus` reads each as stored; `ownedBusinessId` and `ownedBusinessName` stay Loop's; `ownsBusiness: false`; `data: []`, `total: 0`. Set back to `DRAFT` after | ✅ |
+| B83 | Ola owns two `ACTIVE` businesses (B23) | Ola `GET /businesses/mine` | `ownedBusinessId`, `ownedBusinessName` and `ownedBusinessStatus` are Acme Studio's, the one created first; `ownsBusiness: true` | ✅ |
+| B84 | Lou also owns an `ACTIVE` business, "Loop Two", created after Loop (written directly) | Lou `GET /businesses/mine` | `meta` names Loop Two, the `ACTIVE` one, though Loop was created first: `ownedBusinessStatus: "ACTIVE"`, `ownsBusiness: true`; `data` lists Loop Two only, `total: 1` | ✅ |
+| B85 | Loop Two is deleted (its `deleted_at` set directly) | Lou `GET /businesses/mine` | `meta` names Loop again, `DRAFT`, `ownsBusiness: false`; `data: []`. Then Loop is deleted too: all three `owned…` fields are null | ✅ |
+| B86 | Ali, in two companies, owner of none | `GET /businesses/mine` | `ownedBusinessId`, `ownedBusinessStatus` and `ownedBusinessName` are null: nothing about a business he doesn't own | ✅ |
+| B87 | Nia, owner of Northstar | `GET /businesses/mine?limit=1&skip=5` | `data: []`, and `meta` still names Northstar, `ACTIVE`: the owned business is told whatever the page | ✅ |
+
 ## State diagram
 
 ```mermaid
@@ -269,7 +287,9 @@ stateDiagram-v2
 
 ## Verdict
 
-- **Run on:** 2026-11-30 · **build:** backend `main` `5260b55` (`typecheck` clean, `pnpm test` 1,268/1,268) · **result:** **passing**, B1–B80 as expected, in one run.
+- **Run on:** 2026-12-01 · **build:** backend commit `20c596c` (`typecheck` clean, `pnpm test` 1,283/1,283) · **result:** **passing**, B1–B87 as expected, in one run. The new fields read as BI-21 says: `meta` carries exactly `total`, `ownsBusiness`, `ownedBusinessId`, `ownedBusinessStatus`, `ownedBusinessName`; a `DRAFT` owner reads his business's id, status and name with `ownsBusiness: false` (B14); the other routes still answer 404 `E_BUSINESS_01` for it (B47, B81).
+- **Earlier run:** 2026-11-30 · backend `main` `5260b55` (`pnpm test` 1,268/1,268) · passing, B1–B80 as expected, in one run. The lines below were written for it and held again on the second run unless they say otherwise.
+- **Not the newest `main`:** the verdict is for `20c596c`. The backend's `main` is now `a186503`, which adds the events read API and a migration; nothing here says how the Companies routes behave there.
 - **Failing rows:** none · **story parts unmet:** none · **bugs:** none.
 - **Error bodies:** every domain error carried its code as `errorCode` and the message of the row: `E_BUSINESS_01` "You are not part of this company" (one body on every 404 row but for path and time), `E_BUSINESS_02`, `E_BUSINESS_04`, `E_BUSINESS_05`, `E_BUSINESS_06`. The 400s and 401s carry no code.
 - **Delivery:** matches [[BD-15 Companies Backend Delivery]] and [[BI-21 Companies Backend Integration]] on everything run, with two notes:
@@ -277,7 +297,7 @@ stateDiagram-v2
   - An owner whose business has **no Ring** reads `peopleCount: null` on the list (seen on B23's second business), where a Ring that is allowed and empty reads 0 (B30). BD-15 says null "when I may see none", so it is as delivered; BI-21's line on 0 does not mention the case. No row covers it; named in the same flag.
 - **Not proven by the run:** B70 got one 201 and one 409 from two requests sent together, but the run cannot tell whether the 409 came from the status read or from the unique index.
 - **Waiting:**
-  - BD-15's `pending`: the PM's word on the readings (B14, B47, B23, B30 and B35 change if it differs), logos as signed links, and the migration on the real databases.
+  - BD-15's `pending`: logos as signed links, the migration on the real databases, the push of the backend's `main`, and the setup refusing a second business (P14: B23, B83 and B84 change then). The PM's word on the readings came on 2026-12-01 and the rows that pin them stand.
   - Rows for S13, the team invitation, a super admin's answer and the company's card for every member come when those are built (*Not covered*).
   - S-29 also needs [[Companies QA Frontend]] before it can be fulfilled.
 
@@ -286,3 +306,5 @@ stateDiagram-v2
 - 2026-11-30 · `docs/qa/M-03-shared-rings/F-15-companies/BI-21-qb-first-run` · written (B1–B80) and run on backend `main` `5260b55`: passing, no bug, nothing unmet
 - 2026-11-30 · flagged [[BI-21 Companies Backend Integration]]: QB-20 ran on backend main 5260b55 (B1-B80 passing). Two things differ from this note: the error body carries the code, as errorCode (E_BUSINESS_01, 02, 04, 05, 06 seen), where Errors to handle says it is not on the body until Error Contract ships; and an owner whose business has no Ring reads peopleCount null on the list, a case the line on 0 for an allowed empty count does not mention. For /backend
 - 2026-11-30 · flagged [[BD-15 Companies Backend Delivery]]: QB-20 Companies QA Backend written and passing on backend main 5260b55 (B1-B80, one run, no bug, nothing unmet). The migration 20261130120000_companies applied cleanly on an empty database with prisma migrate deploy (its first run on a database; the backfill had no rows to move). B14, B47, B23, B30 and B35 pin the readings still waiting on the PM. For /backend
+- 2026-12-01 · `docs/qa/M-03-shared-rings/F-15-companies/QB-20-rerun-20c596c` · re-run on backend commit `20c596c` after the owner's unfinished business shipped (S-29 P13): B8, B9, B14 and B21 now expect the new `meta` fields, B81–B87 added; B1–B87 passing in one run, no bug, nothing unmet. Cleared BD-15's two flags of 2026-12-01
+- 2026-12-01 · flagged [[BD-15 Companies Backend Delivery]]: QB-20 re-run on backend commit 20c596c: B1-B87 passing in one run (B8, B9, B14, B21 with the new meta fields, B81-B87 new), no bug, nothing unmet; the owner's unfinished business reads as BI-21 says. The run exported 20c596c because the backend's main had moved to a186503 (events read API), which was not run. Not covered: GET /businesses/:id for an owner whose business is PENDING_REVIEW, REJECTED or SUSPENDED. For /backend
