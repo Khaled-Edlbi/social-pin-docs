@@ -5870,7 +5870,8 @@
         "backend-integration:companies",
         "feature:companies",
         "frontend-requirements:companies",
-        "qa-backend:companies"
+        "qa-backend:companies",
+        "story:companies"
       ],
       "owner": "feature:companies"
     },
@@ -5884,7 +5885,8 @@
         "backend-integration:companies",
         "feature:companies",
         "frontend-requirements:companies",
-        "qa-backend:companies"
+        "qa-backend:companies",
+        "story:companies"
       ],
       "owner": "feature:companies"
     },
@@ -15767,7 +15769,9 @@
       "to": "story:companies",
       "via": [
         "GET /businesses/:id",
-        "GET /businesses/mine"
+        "GET /businesses/mine",
+        "POST /businesses/:id/leave",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -24704,7 +24708,9 @@
         "GET /businesses/mine",
         "GET /rings/:ringId/colleagues",
         "GET /rings/:ringId/members",
-        "GET /views/ring/:ringId"
+        "GET /views/ring/:ringId",
+        "POST /businesses/:id/leave",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -52012,7 +52018,9 @@
         "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings/invitations/mine",
-        "GET /rings/join-requests/mine"
+        "GET /rings/join-requests/mine",
+        "POST /businesses/:id/leave",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -137243,7 +137251,7 @@
       "task": null,
       "title": "S-29 Companies Story",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "story:connections": {
       "affects": [

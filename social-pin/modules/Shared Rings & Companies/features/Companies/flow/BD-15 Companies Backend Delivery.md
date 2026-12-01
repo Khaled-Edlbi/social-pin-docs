@@ -18,6 +18,8 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 # ✅ Companies · Backend Delivery
 
+> ⚠ Affected by [[S-29 Companies Story]] (2026-12-01): your `@pm` item is answered, decided by Omar Fostok (S-29 P13–P17). Confirmed as built: only ACTIVE companies listed; any admin level, the owner, and members while the Ring lets them see each other see the people count, and an allowed empty count is 0; a block with the owner removes the company, team members included; the badge from owning or administering. Changed: (1) the owner reads their unfinished (DRAFT) company so the Business account row reads "Finish setting up {name}" and reopens the setup where they stopped, still listed for nobody; (2) one company per person in the MVP, the setup refuses a second (S-29 backend item 11). Clear the `@pm` item; for /backend
+
 > ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-11-30): QB-20 Companies QA Backend written and passing on backend main 5260b55 (B1-B80, one run, no bug, nothing unmet). The migration 20261130120000_companies applied cleanly on an empty database with prisma migrate deploy (its first run on a database; the backfill had no rows to move). B14, B47, B23, B30 and B35 pin the readings still waiting on the PM. For /backend
 
 **Feature:** [[F-15 Companies]] · **Status:** Done · **Integration guide:** [[BI-21 Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[QB-20 Companies QA Backend]]
