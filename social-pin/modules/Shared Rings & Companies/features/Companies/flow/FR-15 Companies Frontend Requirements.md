@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Companies · Frontend Requirements
 
+> ⚠ Affected by [[S-29 Companies Story]] (2026-12-01): decided by Omar Fostok: the Business account row on s72 reads "Finish setting up {name}" while the owner's setup isn't finished, and reopens it where they stopped (P13); one company per person, the setup refuses a second (P14); the people count shows for any admin level, an allowed empty count reads "0 people" (P15). For /frontend
+
 **Feature:** [[F-15 Companies]] · **Status:** Approved by the backend 2026-11-30 · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no business routes: [[BD-15 Companies Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-29 Companies Story]], S1 to S15, and whether each need is met today. **Rewritten 2026-11-05** against the approved story and its decisions P1–P11 ([[S-29 Companies Story#Decided in this story|Decided in this story]]). **Brought back to `draft` 2026-11-15** to match the story as of that day: P12 (a team member in no Ring is listed), D-39 (the title switch and "Verified · {domain}" are shown), D-33 (no verified work email, S12 not in this version), D-36 (no "who it's for" for a member), the owner's line in place of *Leave*, "YOUR COLLEAGUES · {n}", the domain from the business's website (P6), and a new `ownsBusiness` need for *Create a business account*. Rows the backend has built since are marked ✅.

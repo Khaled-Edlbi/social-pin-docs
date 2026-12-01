@@ -14,13 +14,11 @@ affects: ["S-33 Ring Invitations & Join Story", "S-59 Exhibitor Story", "S-31 De
 related: ["D-39 The company domain and the title switch show in the MVP", "D-31 An invitation is its own record", "D-33 Work email joining waits for real emails and Companies", "D-34 A member shows one of their own Rings", "D-35 A join code can be shown as a QR", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "BD-09 Ring Members Backend Delivery", "BI-17 Ring Invitations & Join Backend Integration", "D-02 One main profile every Ring starts from", "S-14 Profiles & Pin Name Story", "S-15 Ring Access Engine Story", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "Ring Access Model"]
 pending: []
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [story, story/approved, module/shared-rings, layer/business]
 ---
 
 # Companies · User Story
-
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): The Companies API shipped on backend main 5260b55. Where the story was open the code took these readings, for /pm to confirm or change: only ACTIVE businesses are listed, so a draft business is listed for nobody and its owner reads ownsBusiness false; one person may own several businesses and Business account opens the one created first; any admin level of a Ring sees and counts its people, not only the member level; a count that is allowed and empty is 0; a block with the owner removes the company for a team member too; the badge Admin comes from administering one of its Rings, BusinessMember.role is not read. The Not available yet lines for S2, S5, S7 and S9 are answered
 
 **Feature:** [[F-15 Companies]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-05 by Omar Fostok) · **Frontend Requirements:** [[FR-15 Companies Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[QB-20 Companies QA Backend]], [[Companies QA Frontend]]
 
@@ -57,7 +55,13 @@ Decided 2026-11-05 by Omar Fostok. Each is a rule the design needs and no card h
 | P11 | **My title on a company row** (s72) | With one *Company & role* field (P4), my title shows **only on the company whose name matches my profile's company**; the other companies' rows show no title. Never a title per company. Built together with the Companies API, not before (Omar Fostok, 2026-11-30). | S2, S4 |
 | P12 | **A team member in no Ring** (P1 against S2) | Someone who accepted the owner's invitation to the team ([[S-59 Exhibitor Story\|Exhibitor · S2]]) is part of the company **and listed on s72**, even while in none of its Rings. Their row has no Rings on s73 (RINGS IT SHARES WITH YOU hidden) until they're added to one. | S2, S5, S10 |
 
-Added 2026-11-05 by Omar Fostok: P9, P10, P11. Added 2026-11-15 by Omar Fostok: P12.
+| P13 | **Which companies are listed** | Only **active** companies, for everyone, the owner included. A company whose setup isn't finished is listed for nobody; **its owner sees "Finish setting up {name}"** on My companies' *Business account* row, which opens the setup where they stopped (S1). | S1, S2 |
+| P14 | **How many companies a person may own** | **One, in the MVP**: the setup refuses a second one. | S1 |
+| P15 | **Who sees a company's people count** | Where I'm the owner, **an admin of one of its Rings at any level**, or in one of its Rings while it lets members see each other (S2, S7). A count I may see that is empty reads **0**; one I may not see isn't shown. | S2, S6, S7 |
+| P16 | **A block with the owner** | Removes the company from my list, **team members included** (S10). | S10 |
+| P17 | **Where the badge comes from** | *Owner* from owning the company; *Admin* from administering one of its Rings; otherwise none. Nothing else sets it. | S2, S5, S11 |
+
+Added 2026-11-05 by Omar Fostok: P9, P10, P11. Added 2026-11-15 by Omar Fostok: P12. Added 2026-12-01 by Omar Fostok, on the readings the backend took ([[BD-15 Companies Backend Delivery]], *Readings the code took*): P13 to P17; P13's "Finish setting up" and P14 are changes, the rest confirm what was built.
 
 ## Stories
 
@@ -69,6 +73,8 @@ Acceptance criteria:
 - [ ] **Companies** on Discover (s38) and a **Companies** row on Me (s68) open My companies (s72).
 - [ ] Me shows the number of companies on the row ("Companies · 2") when there are any; nothing when there are none. Built together with the Companies API, not before (decided by Omar Fostok 2026-11-30): until then the row has no number.
 - [ ] The business account's entry is a **YOUR BUSINESS ACCOUNT** section on My companies (s72), **shown to everyone**, with a *Business account* row that opens the setup ([[Screen Index#s63|s63]], [[S-59 Exhibitor Story|Exhibitor · S1]]), as the app has it (decided by Omar Fostok 2026-11-30). Me has no *Create a business account* row.
+- [ ] **An unfinished setup:** while my company's setup isn't finished, the row reads **"Finish setting up {name}"** and opens the setup where I stopped; the draft company is listed for nobody until it's active (P13, decided by Omar Fostok 2026-12-01).
+- [ ] **One company per person** in the MVP: once I own one, the row opens it, and the setup refuses a second (P14).
 
 ### S2 · My companies ([[Screen Index#s72|s72]])
 
@@ -77,13 +83,13 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] Title "My companies", "Where your work identity comes from". A **MEMBER OF · N** section lists my companies (P1), by name.
 - [ ] Each row: the company's logo (its initial until files load, [[D-16 Files load from signed links that expire in 15 minutes]]), its name, **my title** ("Design lead") only on the company matching my profile's company (P11), and a badge: *Owner*, *Admin*, or none for a member. No verified email line in this version (D-33).
-- [ ] **The people count** on a row ("22 people") shows only where I may see them: I'm the owner or an admin of one of its Rings, or one of its Rings I'm in has "members can see each other" on ([[D-04 Ring settings at launch and their defaults]]). Otherwise no count.
+- [ ] **The people count** on a row ("22 people") shows only where I may see them: I'm the owner or an admin of one of its Rings (at any level), or one of its Rings I'm in has "members can see each other" on ([[D-04 Ring settings at launch and their defaults]]). An allowed count that is empty reads "0 people"; otherwise no count (P15).
 - [ ] A row opens Company detail (s73).
 - [ ] A company is listed while I have **at least one live membership** in its Rings, **or** I'm on its team (P12). A company whose Rings I'm in have all ended, or that removed me, leaves the list (S10), unless I'm still on its team.
 - [ ] Empty: "You're not part of a company yet", with *Join a company Ring* (s74, [[S-33 Ring Invitations & Join Story]]). The empty state and the footnote below are built together with the Companies API, not before (decided by Omar Fostok 2026-11-30).
 - [ ] *+ Join a company Ring*, "Invitation, code or a join QR", always at the end of the list → s74 with nothing picked: it opens the existing join flow of [[S-33 Ring Invitations & Join Story]] (invitation, code, join QR), not a separate company screen (decided by Omar Fostok 2026-11-30). Each way in follows [[S-33 Ring Invitations & Join Story]] (invitation: S2; code: S3; join QR shown by the company: S9, [[D-35 A join code can be shown as a QR|D-35]]; my join requests: S5). No work email way in this version, and nothing names it as coming soon ([[D-33 Work email joining waits for real emails and Companies|D-33]]).
 - [ ] The footnote: "Leaving a company removes its shared Rings. Connections you made stay yours."
-- [ ] Refetches when the screen opens (an invitation, an approval or a removal can happen without me doing anything). Not available yet: the route.
+- [ ] Refetches when the screen opens (an invitation, an approval or a removal can happen without me doing anything). Available: `GET /businesses/mine` ([[BD-15 Companies Backend Delivery]]).
 
 ### S3 · Waiting: invitations and my join requests ([[Screen Index#s72|s72]])
 
@@ -118,7 +124,7 @@ Acceptance criteria:
 - [ ] Tapping the header opens the company's **public card** (its top Ring, s14), which every member of the company may read, whichever of its Rings they're in (P9; not available yet: today a view answers only members of that Ring), where its about text, address, contacts, links and files are. **s73 doesn't repeat them** (they belong to the business Ring the setup made, [[S-59 Exhibitor Story|Exhibitor · S1]]).
 - [ ] Sections, in order: **RINGS IT SHARES WITH YOU** (S6), **PEOPLE** (S7), **MY ROLE HERE** (S8), *Leave company* (S9).
 - [ ] Opening a company I'm no longer part of (removed while the screen was open, a stale link) reads "You're no longer part of this company" and goes back to s72.
-- [ ] Not available yet: the route.
+- [ ] Available: `GET /businesses/:id` ([[BD-15 Companies Backend Delivery]]).
 
 ### S6 · The company's Rings I'm in, named or not ([[Screen Index#s73|s73]] → [[Screen Index#s14|s14]])
 
@@ -145,7 +151,7 @@ Acceptance criteria:
 - [ ] Each person is counted once however many of its Rings we share; I'm not counted.
 - [ ] "**14 already in one of your Rings**": how many of those colleagues are in one of my own Rings, a number only; shown with the section, hidden at 0.
 - [ ] Someone in a block with me, either way, is neither listed nor counted ([[Ring Access Model]]).
-- [ ] Available: the setting (`membersCanSeeEachOther`, [[S-18 Rings Story|Rings · S9]]), names on the owner's and admins' roster (`GET /rings/:ringId/members`, with `?name=`), and the members-facing list (`GET /rings/:ringId/colleagues`, each colleague as the card of the Ring they picked, [[D-34 A member shows one of their own Rings|D-34]]). Not available yet: the colleagues of a whole company counted once, and the "already in your Rings" count (both on `GET /businesses/:id`).
+- [ ] Available: the setting (`membersCanSeeEachOther`, [[S-18 Rings Story|Rings · S9]]), names on the owner's and admins' roster (`GET /rings/:ringId/members`, with `?name=`), and the members-facing list (`GET /rings/:ringId/colleagues`, each colleague as the card of the Ring they picked, [[D-34 A member shows one of their own Rings|D-34]]). Available too: the colleagues of a whole company counted once, and the "already in your Rings" count (both on `GET /businesses/:id`, [[BD-15 Companies Backend Delivery]]).
 
 ### S8 · My role here ([[Screen Index#s73|s73]])
 
@@ -164,7 +170,7 @@ Acceptance criteria:
 - [ ] *Leave company* at the bottom, destructive, with a confirmation that says what ends (P5): "Leave {company}?" and
   - for an admin: "You leave its {n} Rings and lose your admin rights there. The connections you made stay yours." ("its Ring" for one);
   - for a member, with no admin clause: "You leave its {n} Rings. The connections you made stay yours."
-- [ ] In **one step**: every membership of mine in its Rings ends, my admin rights on them end, my pending join requests to it close, my place in the company ends. All or nothing. Not available yet.
+- [ ] In **one step**: every membership of mine in its Rings ends, my admin rights on them end, my pending join requests to it close, my place in the company ends. All or nothing. Available: `POST /businesses/:id/leave` ([[BD-15 Companies Backend Delivery]]).
 - [ ] My **connections stay**, and nothing changes in my own Rings (the colleagues I put in them stay there).
 - [ ] The company's owner and admins keep the record that I was there; they aren't notified.
 - [ ] After leaving, s72 reloads without it (the row collapses out; reduced motion: a fade), and its Rings leave Shared with me on the next refetch.
@@ -272,16 +278,19 @@ Acceptance criteria:
 
 Not available yet, in the order the journey needs them:
 
-1. **The business ↔ Ring link** (P2): a company Ring carries its business; the setup creates both in one step ([[S-59 Exhibitor Story|Exhibitor · S1]] uses it).
+*Since 2026-11-30, items 1, 3, 4, 6, 9 and 10 (the owner's side) are built on backend `main` `5260b55` ([[BD-15 Companies Backend Delivery]]); the setup that writes the link is [[S-59 Exhibitor Story|Exhibitor · S1]]'s.*
+
+1. ~~**The business ↔ Ring link**~~ (P2): built (`Business.ringId`, `Ring.businessId`); the setup creates both in one step ([[S-59 Exhibitor Story|Exhibitor · S1]], not built yet).
 2. ~~**How a membership was made**~~: built (`RingMember.origin`, backend `main` `1c460b0`, [[BD-09 Ring Members Backend Delivery]]).
-3. **My companies:** `GET /businesses/mine`: each company with name, logo, my badge (owner / admin / member), joined date, and the people count only where I may see it; team members with no Ring included (P12).
-4. **Company detail:** `GET /businesses/:id`: the above, plus the company Rings I'm in (named or not, ordered top first, each with its end date for me), my admin level per Ring, the colleague count and the "already in your Rings" count where allowed; the business's website domain (P6).
+3. ~~**My companies**~~ (built): `GET /businesses/mine`: each company with name, logo, my badge (owner / admin / member), joined date, and the people count only where I may see it; team members with no Ring included (P12).
+4. ~~**Company detail**~~ (built): `GET /businesses/:id`: the above, plus the company Rings I'm in (named or not, ordered top first, each with its end date for me), my admin level per Ring, the colleague count and the "already in your Rings" count where allowed; the business's website domain (P6).
 5. ~~**Waiting**~~: built ([[BI-17 Ring Invitations & Join Backend Integration]]); its rows group by company once item 1 exists.
-6. **Leave:** one call that ends every membership, admin right and pending request of mine in the company, and my place on its team (P5); refused for the owner.
+6. ~~**Leave**~~ (built, `POST /businesses/:id/leave`): one call that ends every membership, admin right and pending request of mine in the company, and my place on its team (P5); refused for the owner.
 7. **The required work email domain** and joining by verified work email: **not in this version** (D-33; [[S-33 Ring Invitations & Join Story|Ring Invitations & Join · S4]]).
 8. ~~**Colleagues for a plain member**~~ and names on the roster: built (`GET /rings/:ringId/colleagues`, `GET /rings/:ringId/members` with names, [[BD-09 Ring Members Backend Delivery]]). The company-wide count stays on item 4.
-9. **Business error codes** (none defined yet): no such company or not part of it, the owner can't leave.
-10. **The request to organize events** (S15, [[D-42 An organizer is an approved company]]): the owner sends it, reads its state (pending, approved, declined) and may send it again after a decline; a super admin approves, declines, or makes a company an organizer directly ([[F-44 Organizers & Events Oversight]]).
+9. ~~**Business error codes**~~ (built, `E_BUSINESS_*`): no such company or not part of it, the owner can't leave.
+10. **The request to organize events** (S15, [[D-42 An organizer is an approved company]]): the owner sends it, reads its state (pending, approved, declined) and may send it again after a decline; a super admin approves, declines, or makes a company an organizer directly ([[F-44 Organizers & Events Oversight]]). The owner's side is built (`POST /businesses/:id/organizer-request`, `organizerStatus`); the super admin's side waits on F-44.
+11. **An unfinished setup and one company per person** (P13, P14, decided 2026-12-01): the owner reads the draft company they're setting up (so the *Business account* row reads "Finish setting up {name}" and reopens it where they stopped), while it stays listed for nobody; the setup refuses a second company.
 
 ## Rules the backend already enforces
 
@@ -319,3 +328,4 @@ Not available yet, in the order the journey needs them:
 - 2026-11-15 · `tickets/pm/M-03-shared-rings/F-15-companies/S-29-decisions-applied` · criteria brought in line with decisions already made: D-33 (no verified email on S2, S4, S8, S9, persona, P1, P5; S12 marked not in this version), D-35 ("Invitation, code or a join QR"), D-36 (no "who it's for" on the S3 invitation row or under each Ring in S6), D-34 (colleagues as the card they picked); P6's domain is the business's website, not S12; "not available yet" refreshed against the backend (invitations and join requests, `RingMember.origin`, roster names, `membersCanSeeEachOther`, `GET /rings/:ringId/colleagues` built), Delegated Admins · S6 repointed to S-31; **P12 added, decided by Omar Fostok 2026-11-15**: a team member with no Ring is listed on s72 (closes P1 against S2). Cleared the D-31, D-33, D-34, D-35, D-36 and S-31 flags. Status kept `approved` (records decisions already made; P12 is Omar Fostok's own call)
 - 2026-11-30 · `tickets/pm/M-03-shared-rings/F-15-companies/S-29-decisions-2026-11-30` · decided by Omar Fostok: (1) S1, the business account entry is a YOUR BUSINESS ACCOUNT section on My companies (s72), shown to everyone, as the app has it; *Create a business account* on Me removed (and from the backend's item 3); (2) **S15 added** from [[D-42 An organizer is an approved company]]: the owner asks to organize events from *Organize events* on s73 (owner only) or *Ask to organize events* in the Dashboard, the same request; s73 shows Pending, Approved ("You can create events in the Dashboard") or Declined (may ask again, never why); a super admin approves it or makes the company an organizer directly ([[F-44 Organizers & Events Oversight]]); S11 and the backend's item 10 follow; (3) S2 / S3, *Join a company Ring* and *Review* open S-33's existing join flow (invitation, code, join QR), not a separate company screen; (4) the S1 count on Me, the S2 empty state and footnote, and P11 are built together with the Companies API, not before. The D-42 flag cleared. Back to `draft` for Omar Fostok's review (S15 is new scope).
 - 2026-11-30 · flagged [[FR-15 Companies Frontend Requirements]]: S1's business account section on s72 (none on Me), S15 *Organize events* on s73 with its three states, S2 / S3 through S-33's join flow, and what waits for the Companies API; for `/frontend` once the story is approved.
+- 2026-12-01 · `tickets/pm/M-03-shared-rings/F-15-companies/S-29-readings-2026-12-01` · decided by Omar Fostok on the readings the backend took ([[BD-15 Companies Backend Delivery]], *Readings the code took*), recorded as P13–P17. **Confirmed as built:** only active companies are listed (P13); any admin level of a Ring, the owner, and members while the Ring lets them see each other see its people count, and an allowed count that is empty reads 0 (P15); a block with the owner removes the company, team members included (P16); the badge comes from owning the company or administering one of its Rings (P17). **Changed:** (1) an owner whose setup isn't finished sees "Finish setting up {name}" on My companies' *Business account* row, opening the setup where they stopped, the draft still listed for nobody (P13, S1); (2) one company per person in the MVP, the setup refuses a second (P14, S1). The "Not available yet" lines of S2, S5, S7 and S9 now name the shipped routes; the backend list marks items 1, 3, 4, 6, 9 and 10 (owner's side) built and adds item 11. The BD-15 flag cleared. The story stays approved (it records decisions on what was built). Flagged [[BD-15 Companies Backend Delivery]] (its `@pm` item is answered, and item 11 is new) and [[FR-15 Companies Frontend Requirements]] (the "Finish setting up" row).
