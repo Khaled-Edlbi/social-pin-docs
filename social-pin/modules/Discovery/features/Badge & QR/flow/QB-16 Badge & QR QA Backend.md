@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/discovery, layer/qa]
 
 # 🧪 Badge & QR · QA Backend
 
+> ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): backend main f8b2e2f: ring_qr_tokens has a purpose (BADGE, PASS); every badge query asks BADGE, so a pass code never resolves as a badge, never revokes it, and is not counted in scanCount. No badge route's shape changed; worth a re-run. For /qa
+
 **Feature:** [[F-18 Badge & QR]] · **Verifies:** [[BD-18 Badge & QR Backend Delivery]] against [[S-37 Badge & QR Story]] and [[FR-18 Badge & QR Frontend Requirements]], with the shapes and errors of [[BI-15 Badge & QR Backend Integration]] · **Verdict:** ✅ Passing · re-run 2026-11-10 · `main @ 3024dcc · localhost:3100, Node 22.22.2` (first run 2026-11-09 on `ebdca36`)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.

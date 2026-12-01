@@ -19,9 +19,11 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Events During · Frontend Delivery
 
-> Blocked by default until [[Events During Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+> ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): the hub, the pass, exhibitors and the stand, saving, the catalogue's sessions and Smart Match are on the backend's main @ f8b2e2f (pushed); how to call them: BI-26 (current). The pass is POST /rings/:eventRingId/pass, not GET. Before startsAt every event-mode read is 404 E_RING_ACCESS_01 and the pass E_RING_ACCESS_02: call nothing until the event starts. Floor map, products and upgrades not built. For /frontend
 
-**Feature:** [[F-23 Events During]] · **Status:** To do · **Built from:** [[Events During Backend Integration]] (not written: no events API yet) · **Against:** [[S-53 Events During Story]] (approved 2026-11-30) · **Requirements:** [[FR-23 Events During Frontend Requirements]] · **QA:** [[Events During QA Frontend]]
+> Blocked by default until [[BI-26 Events During Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+
+**Feature:** [[F-23 Events During]] · **Status:** To do · **Built from:** [[BI-26 Events During Backend Integration]] (not written: no events API yet) · **Against:** [[S-53 Events During Story]] (approved 2026-11-30) · **Requirements:** [[FR-23 Events During Frontend Requirements]] · **QA:** [[Events During QA Frontend]]
 
 What the client has for the visitor at the event, on `social_pin` `main`: event mode (s53), the pass (s56), exhibitors (s54, s55), the floor map (s57), the catalogue (s58), Smart Match (s60), and, from the Meetings flow, *Pick a slot* (s59) and *My meetings* (s61), **on demo data only** (one sample event, TechSummit '26; `DemoWorld`, `SummitSession` in memory, nothing stored). The events data source is empty: no events endpoint exists. Nothing here is delivered against a backend: the note stays `todo` and blocked by the flow. `e7def59` (2026-11-30, pushed to `origin/main`) brought event mode, the floor map and Smart Match in line with S-53.
 

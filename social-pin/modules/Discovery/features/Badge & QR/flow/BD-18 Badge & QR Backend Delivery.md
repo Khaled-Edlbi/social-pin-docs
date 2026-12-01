@@ -10,7 +10,7 @@ depends: ["FR-18 Badge & QR Frontend Requirements", "S-37 Badge & QR Story", "D-
 affects: ["FR-18 Badge & QR Frontend Requirements", "BD-14 Connections Backend Delivery"]
 related: ["POST /rings/:ringId/qr", "POST /rings/:ringId/qr/reset", "GET /rings/:ringId/qr/scans", "GET /views/qr/:token", "GET /views/ring/:ringId", "E_RING_02", "E_RING_03", "E_BADGE_01", "POST /connections/requests", "POST /blocks", "GET /connections/relationship", "DELETE /users/me", "BD-01 Account Backend Delivery", "D-25 A deleted account's connections, requests and blocks end silently", "D-22 The public page only says the Pin exists", "D-35 A join code can be shown as a QR", "Ring Access Model", "F-28 Subscription (Free vs Pro)", "F-23 Events During"]
 created: 2026-10-18
-updated: 2026-11-09
+updated: 2026-12-01
 tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 ---
 
@@ -33,7 +33,9 @@ What the backend shipped for this feature and how it works. **On backend `main` 
 | `GET /rings/:ringId/qr/scans` | the Ring's owner | `{ scanCount }`: counted scans across every code the Ring has had | S10, S13 |
 | `GET /views/qr/:token` | any signed-in viewer | the scanned code's card: `GET /views/ring/:ringId`'s body plus the code's `expiresAt` | S6, S8 |
 
-**Tables / models:** `RingQrToken` (`ring_qr_tokens`), unchanged: no migration. `NfcToken` is F-33's.
+**Tables / models:** `RingQrToken` (`ring_qr_tokens`). Since backend `main` `f8b2e2f` (2026-12-01, migration `20261201170000_qr_token_purpose`, additive): `purpose` (`QR_TOKEN_PURPOSE`: `BADGE`, `PASS`; default `BADGE`, so every earlier code is a badge code) and an index `(ring_id, purpose, revoked_at)`. `NfcToken` is F-33's.
+
+**Badge codes and pass codes (since `f8b2e2f`).** The event pass ([[BD-23 Events During Backend Delivery]]) keeps its 60 s codes in the same table as `PASS` rows, issued by `BadgeService.issuePass` (`PASS_CODE_TTL_MS` 60 000, `PASS_REUSE_MIN_LEFT_MS` 15 000). Every badge query asks `purpose = BADGE`: the issue's live-code lookup, the reset's revoke, `scanCount` and `GET /views/qr/:token` (so `resolveCode` and `resolvePresenter` too). So a pass scanned as a badge is the one `E_RING_ACCESS_01` body and opens no card, showing the pass never revokes the Ring's 24 h badge code, and `scanCount` counts badge scans only. No badge route's shape changed.
 
 **Code:** `src/modules/badge/` (`badge.service.ts`, `badge-token.service.ts`, `badge-rate-limit.service.ts`, `badge.controller.ts`, `badge-scan.controller.ts`, `entities/`); one new method in `src/modules/ring-access/ring-access.service.ts` (`assertRingPresented`); config `QR_TOKEN_SECRET`, `QR_LINK_BASE_URL` (both optional). Since 2026-11-09: `BadgeService.resolvePresenter`, `BadgeRateLimitService.assertWithinLimit`; `ConnectionModule` imports `BadgeModule`.
 
@@ -91,3 +93,4 @@ On backend `main` (`1c460b0`):
 - 2026-11-08 · flagged [[S-23 Connections Story]]: GET /views/qr/:token exists on backend main 1c460b0 ('What exists today' and S1 By scan); Connect by { qrToken } is still not accepted by POST /connections/requests
 - 2026-11-08 · flagged [[FR-14 Connections Frontend Requirements]]: GET /views/qr/:token is on backend main 1c460b0: the 'By scan' and 'The card by scanned code' rows can read ✅ (BI-15); Connect by { qrToken } is still ❌
 - 2026-11-08 · flagged [[BD-14 Connections Backend Delivery]]: BadgeService.resolveCode (BadgeModule export, main 1c460b0) is the token lookup and access decision for POST /connections/requests { qrToken }; the 'By scan waits on the QR resolve' gap can now be built
+- 2026-12-01 · backend `main` `f8b2e2f` (merge of `BD-23/events/*`, pushed; slice `BD-23/events/event-pass`, `675975f`, `dfcf9e3`) · F-23's event pass shares `ring_qr_tokens`: migration `20261201170000_qr_token_purpose` adds `purpose` (`BADGE`, `PASS`, default `BADGE`); every badge query now asks `BADGE`, so a pass never opens a card, never revokes the badge and is not counted as a scan; `BadgeService.issuePass` added. No badge route's shape changed; the badge e2e cases pass ([[BD-23 Events During Backend Delivery]])

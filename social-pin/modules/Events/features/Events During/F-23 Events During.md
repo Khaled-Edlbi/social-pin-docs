@@ -6,15 +6,15 @@ feature: events-during
 screens: [s53, s54, s55, s56, s57, s58]
 related: ["F-11 Rings", "F-12 View As & Pin Views"]
 created: 2026-10-15
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [feature, module/events]
 ---
 
 # Events During
 
-**Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
+**Backend:** Partial · the hub, the pass, exhibitors and the stand, the catalogue's sessions, Smart Match on `main` @ `f8b2e2f`; the floor map, products and upgrades wait on F-49 and F-27 ([[BD-23 Events During Backend Delivery|BD-23]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-53 Events During Story|Story]] · [[FR-23 Events During Frontend Requirements|Frontend Requirements]] · [[BD-23 Events During Backend Delivery|Backend Delivery]] · [[Events During Backend Integration|Backend Integration]] · [[FD-27 Events During Frontend Delivery|Frontend Delivery]] · [[Events During QA Backend|QA Backend]] · [[Events During QA Frontend|QA Frontend]]
+**Layers:** [[S-53 Events During Story|Story]] · [[FR-23 Events During Frontend Requirements|Frontend Requirements]] · [[BD-23 Events During Backend Delivery|Backend Delivery]] · [[BI-26 Events During Backend Integration|Backend Integration]] · [[FD-27 Events During Frontend Delivery|Frontend Delivery]] · [[Events During QA Backend|QA Backend]] · [[Events During QA Frontend|QA Frontend]]
 
 Event mode hub (s53), exhibitors list and detail (s54, s55), event pass with a 60-second rotating code (s56), floor map and booths (s57), catalogue of products and talks (s58), lounges and upgrades.
 

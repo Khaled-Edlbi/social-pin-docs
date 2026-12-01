@@ -49,6 +49,7 @@
     "backend-integration:discover-hub": "BI-19",
     "backend-integration:event-ring-auto": "BI-25",
     "backend-integration:events-before": "BI-22",
+    "backend-integration:events-during": "BI-26",
     "backend-integration:files": "BI-03",
     "backend-integration:photo-library": "BI-13",
     "backend-integration:pincast": "BI-20",

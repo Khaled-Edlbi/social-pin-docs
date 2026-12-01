@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/events, lay
 
 # 📨 Events During · Frontend Requirements
 
+> ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): rows set by the backend from main f8b2e2f (see its log): left for /frontend, the per-screen ❌ marks of the shipped routes, the first line's API Integration segment (BI-26), the pass's method (POST), and what to show before startsAt (the reads answer E_RING_ACCESS_01 and the pass E_RING_ACCESS_02 until the event starts; decided by the user 2026-12-01). For /frontend
+
 **Feature:** [[F-23 Events During]] · **Status:** Approved 2026-11-30 by khaled · **Story:** [[S-53 Events During Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-23 Events During Backend Delivery]])
 
 What the client needs from the backend to build every part of [[S-53 Events During Story]], S1 to S7, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day and Omar Fostok's decisions. Checked again against the story as approved on 2026-11-30: unchanged.
@@ -81,15 +83,15 @@ What the client needs from the backend to build every part of [[S-53 Events Duri
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
 | The Event Ring and its window | `GET /rings/:id` | ✅ | S1 |
-| The hub's counts and states | `GET /events/:id/mode` | ❌ | S1 |
-| The pass: the Event Ring's 60 s code, ticket, access | `GET /rings/:eventRingId/pass` | ❌ | S2 · S-47 S5 |
-| Exhibitors, scoped by my Event Ring | `GET /events/:id/exhibitors` | ❌ | S3 |
-| An exhibitor's stand as a Ring view | `GET /events/:id/exhibitors/:exhibitorId` | ❌ | S3 |
-| Save a stand | `PUT` / `DELETE …/exhibitors/:exhibitorId/save` | ❌ | S3, S4 |
+| The hub's counts and states | `GET /events/:id/mode` | ✅ (`meetings` always `null` until S-64) | S1 |
+| The pass: the Event Ring's 60 s code, ticket, access | `POST /rings/:eventRingId/pass` (shipped as `POST`, not `GET`) | ✅ (`ticket.orderRef`, `simulated`, `access.halls` wait on F-27, F-46) | S2 · S-47 S5 |
+| Exhibitors, scoped by my Event Ring | `GET /events/:id/exhibitors` | ✅ | S3 |
+| An exhibitor's stand as a Ring view | `GET /events/:id/exhibitors/:exhibitorId` | ✅ (`people` always empty until F-24 / F-49) | S3 |
+| Save a stand | `PUT` / `DELETE …/exhibitors/:exhibitorId/save` | ✅ | S3, S4 |
 | The floor map: halls, booths, entrance, my saved booths | `GET /events/:id/floor-map` | ❌ | S4 · F-49 |
-| The catalogue: approved products, agenda sessions | `GET /events/:id/catalogue` | ❌ | S5 · F-46, F-49 |
-| Save a session | `PUT` / `DELETE …/sessions/:sessionId/save` | ❌ | S5 |
-| Smart Match for every attendee, Strong / Good / Weak | `GET /events/:id/smart-match` | ❌ | S6 · [[FR-36 Gemma AI Frontend Requirements\|FR-36]] |
+| The catalogue: approved products, agenda sessions | `GET /events/:id/catalogue` | ✅ sessions; ❌ products (always empty until F-49) | S5 · F-46, F-49 |
+| Save a session | `PUT` / `DELETE …/sessions/:sessionId/save` | ✅ | S5 |
+| Smart Match for every attendee, Strong / Good / Weak | `GET /events/:id/smart-match` (paged) | ✅ (empty until [[FR-36 Gemma AI Frontend Requirements\|FR-36]] fills it) | S6 · [[FR-36 Gemma AI Frontend Requirements\|FR-36]] |
 | An upgrade order for the difference, simulated until Stripe | `POST /events/:id/upgrades`, then FR-27's simulated payment | ❌ | S7 · D-44 |
 | Requesting a meeting | [[S-64 Meetings Story\|S-64]]'s calls | — | linked, not here |
 
@@ -106,9 +108,11 @@ What the client needs from the backend to build every part of [[S-53 Events Duri
 
 | Status | ErrorCode | Where | Show |
 |---|---|---|---|
-| 404 | `E_RING_ACCESS_01` | a stand, any event-scoped read | "Not available for this event", the same for every cause |
-| 404 | `E_RING_ACCESS_02` | after the Event Ring ends | "This event has ended", what happens next (s62) |
+| 404 | `E_RING_ACCESS_01` | a stand, any event-scoped read; also **before the event starts** and after it ends | "Not available for this event", the same for every cause |
+| 404 | `E_RING_ACCESS_02` | the pass, outside the Event Ring's window: **before `startsAt`** or after the end | after the end: "This event has ended", what happens next (s62) |
+| 404 | `E_RING_02` | the pass: not my Event Ring | leave event mode |
 | 404 | `E_EVENT_01` | the event | "This event is no longer available", leave event mode |
+| 404 | `E_EVENT_09` | save a session: not a session of this event, or a lounge | refetch the catalogue |
 | — | offline, pass | s56 | the last code with "may be expired", retry |
 | 403 | `E_EVENT_04` not on sale (production) | upgrade | "Not on sale yet" |
 | 409 | `E_EVENT_06` already at that level | upgrade | refetch the states, no error |
@@ -134,3 +138,4 @@ What the client needs from the backend to build every part of [[S-53 Events Duri
 - 2026-11-30 · `tickets/frontend/M-05-events/F-23-events-during/FR-23-ready` · [[S-53 Events During Story]] approved by Omar Fostok 2026-11-30; checked again: the approval changed only its sign-off, so every row stands. Set `ready` (📨) on his word, handed to the backend; flagged [[BD-23 Events During Backend Delivery]]
 - 2026-11-30 · `tickets/backend/M-05-events/F-23-events-during/FR-23-accepted` · approved by the backend (khaled), reviewed against [[S-53 Events During Story]] (approved 2026-11-30) and the API on `main` @ `5260b55`: every part S1 to S7 has its rows, and the ✅ / ❌ column is right (`GET /rings/:id` exists; no events route does). No row changed. What the backend settles when it builds, none of it a change to what is asked, is in [[BD-23 Events During Backend Delivery]]: the error codes as the code will spell them, which 404 an ended Event Ring gets, paging of the catalogue's products, the pass route's method
 - 2026-12-01 · `tickets/frontend/M-05-events/F-22-events-before/FR-22-backend-points` · one meaning per code, agreed with [[FR-22 Events Before Frontend Requirements|FR-22]] (the backend's point 4 there): the upgrade's "already at that level" is now `E_EVENT_06`; `E_EVENT_03` means "already registered" everywhere. The code list is on FR-22's error table. Nothing else changes; the status stays as it is.
+- 2026-12-01 · `docs/backend/M-05-events/F-23-events-during/BD-23-shipped` · rows by the backend, from its `main` @ `f8b2e2f` (pushed): ✅ the hub, the pass, the exhibitors, the stand, saving a stand and a session, the catalogue's sessions, Smart Match, each with what it still leaves out; the pass shipped as `POST /rings/:eventRingId/pass`; still ❌ the floor map, the catalogue's products and the upgrade. Error rows: `E_RING_ACCESS_01` and the pass's `E_RING_ACCESS_02` also answer **before the event starts** (decided by the user 2026-12-01: event mode stays inside the Event Ring's window); `E_RING_02` and the new `E_EVENT_09` added. How to call it: [[BI-26 Events During Backend Integration]]. The per-screen ❌ marks, the first line and what to show before `startsAt` are the frontend's (flagged)
