@@ -20,6 +20,8 @@ tags: [story, story/approved, module/shared-rings, layer/business]
 
 # Delegated Admins · User Story
 
+> ⚠ Affected by [[D-46 Parent Ring, profile and temporary stay the owner's]] (2026-12-01): with [[D-47 Every admin reads the joining settings, the owner the rest]], [[D-49 A lapsed membership suspends admin rights until it is renewed]] and [[D-50 FULL stays unused until a later part adds levels]]: A4's owner-only list adds the parent Ring, the profile and the temporary switch; S6: an admin reads the joining settings, never who it's for or the privacy settings (D-36 kept); A6: a lapsed membership pauses the rights, back at the same level when renewed; A3 keeps two levels (FULL unused). For /pm
+
 > ⚠ Affected by [[D-48 Every admin of a Ring sees its member count]] (2026-12-01): a "Can edit what the Ring shows" admin sees the Ring's member count (any admin level does), never the names; S6 to say so. For /pm
 
 **Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-16 by Omar Fostok; first approved 2026-10-25 by khaled, rewritten 2026-11-05, updated 2026-11-16) · **Frontend Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[Delegated Admins QA Backend]], [[Delegated Admins QA Frontend]]

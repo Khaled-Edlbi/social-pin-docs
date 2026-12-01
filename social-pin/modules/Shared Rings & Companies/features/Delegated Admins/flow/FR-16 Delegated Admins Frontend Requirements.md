@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Delegated Admins · Frontend Requirements
 
+> ⚠ Affected by [[D-46 Parent Ring, profile and temporary stay the owner's]] (2026-12-01): with [[D-47 Every admin reads the joining settings, the owner the rest]] and [[D-49 A lapsed membership suspends admin rights until it is renewed]]: Edit Ring hides the parent Ring, the profile and the temporary switch for an admin (403 E_RING_05 if sent); the admin read leaves out purpose and the two privacy settings (optional in the response); a lapsed admin's Ring leaves Rings you manage and comes back when renewed, at the same level. For /frontend
+
 > ⚠ Affected by [[D-48 Every admin of a Ring sees its member count]] (2026-12-01): every admin of a Ring, "Can edit what the Ring shows" included, sees its member count (memberCount on GET /rings/:id); the roster stays with the owner and "Can also manage who's in it". For /frontend
 
 > ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-11-30): the level order on `main` is the reverse of S-31 A3: a `MEMBER_MANAGER` is refused on `PATCH /rings/:id` and the projection, and a `CONTENT_MANAGER` passes the member, join-code, invitation and join-request checks. The rows marked ✅ for `MEMBER_MANAGER`+ and `CONTENT_MANAGER`+ hold in the story's sense only once `ring/F-16/admin-routes` (`c306644`, not merged) is on `main`; no admin can exist before then

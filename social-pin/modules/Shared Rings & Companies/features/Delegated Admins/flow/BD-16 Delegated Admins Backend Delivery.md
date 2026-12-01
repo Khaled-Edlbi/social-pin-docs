@@ -16,6 +16,8 @@ tags: [backend-delivery, backend-delivery/in-progress, module/shared-rings, laye
 
 # 🟡 Delegated Admins · Backend Delivery
 
+> ⚠ Affected by [[D-46 Parent Ring, profile and temporary stay the owner's]] (2026-12-01): ND-46, ND-47, ND-49 and ND-50 decided by Omar Fostok. D-46: parentRingId, profileId and isTemporary are the owner's only, 403 E_RING_05 for an admin. D-47 ([[D-47 Every admin reads the joining settings, the owner the rest]]): every admin reads the three joining settings; purpose and the two privacy settings go to the owner only. D-49 ([[D-49 A lapsed membership suspends admin rights until it is renewed]]): a lapsed membership suspends the rights; renewed, the same level returns; the row ends only on leaving, removal, a block or deletion. D-50 ([[D-50 FULL stays unused until a later part adds levels]]): FULL stays unused, no migration. Change ring/F-16/admin-routes for D-46, D-47 and D-49 before the merge. For /backend
+
 > ⚠ Affected by [[D-48 Every admin of a Ring sees its member count]] (2026-12-01): ND-48 decided, option 2: memberCount on GET /rings/:id is the number for an admin at any level, CONTENT_MANAGER included (not null), as the Companies API does; the roster and names stay with the owner and MEMBER_MANAGER. Change it on ring/F-16/admin-routes before the merge. For /backend
 
 **Feature:** [[F-16 Delegated Admins]] · **Status:** In progress · **Integration guide:** [[Delegated Admins Backend Integration]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] (approved 2026-11-30) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30, A1–A10) · **QA:** [[Delegated Admins QA Backend]]

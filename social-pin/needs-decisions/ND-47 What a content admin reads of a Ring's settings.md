@@ -13,7 +13,7 @@ updated: 2026-11-30
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ❓ ND-47 · What a content admin reads of a Ring's settings
+# ✅ ND-47 · What a content admin reads of a Ring's settings
 
 **Status:** open · **Decider:** the owner (Omar Fostok) · **Raised:** 2026-11-30 · **Needed by:** [[BD-16 Delegated Admins Backend Delivery]] · **Feature:** [[F-16 Delegated Admins]]
 
@@ -41,4 +41,4 @@ When a **"Can edit what the Ring shows"** admin (`CONTENT_MANAGER`) opens a Ring
 
 ## Decision
 
-— (answered on its decision card, never written here: the PM or the owner, on the user's word, runs `node scripts/build-tree.mjs --scaffold decision ND-47 "<the answer>"`, fills the decision card D-NN (what was decided, why, what it changes with every feature and card in its `affects`, what stays open) and sets it `decided` with `decidedBy` and `decidedAt`; this card then shows Fulfilled by itself; the H1 gets ✅, and this line is replaced by "Fulfilled by" and a wikilink to the decision card, then "decided 2026-11-30 by <who>: option <n>"; then `--impact D-NN` and flag the notes it lists)
+Fulfilled by [[D-47 Every admin reads the joining settings, the owner the rest]] — decided 2026-12-01 by Omar Fostok: option 3
