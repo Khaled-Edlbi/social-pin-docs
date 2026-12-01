@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/shared-rings, layer/fro
 
 # ⬜ Companies · Frontend Delivery
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): Now available on backend main 20c596c (local, not pushed yet): meta.ownedBusinessStatus (the stored status, or null), meta.ownedBusinessName and meta.ownedBusinessId for a business that is not ACTIVE, on GET /businesses/mine; BI-21 has the shape and the Business account row's three cases. Still not available: a setup that can be left unfinished, and the 409 E_BUSINESS_07. For /frontend
+
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved again (2026-12-01). Not built yet, so not to rely on: meta.ownedBusinessStatus and meta.ownedBusinessName for Finish setting up {name}, and the setup's 409 E_BUSINESS_07. When built, ownedBusinessStatus sends the stored status (DRAFT, PENDING_REVIEW, ACTIVE, REJECTED, SUSPENDED or null) and ownsBusiness stays true only for ACTIVE. Available today: the error body carries errorCode (BI-21). For /frontend
 
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): The Companies API is on backend main 5260b55 and BI-21 Companies Backend Integration is current: GET /businesses/mine (meta.ownedBusinessId beside ownsBusiness), GET /businesses/:id, POST /businesses/:id/leave, POST /businesses/:id/organizer-request; codes E_BUSINESS_01, 02, 04, 05 as proposed and a new 409 E_BUSINESS_06 (already approved). Differs from FR-15's text: any admin level reads the roster, an allowed empty count is 0, only ACTIVE businesses are listed. Nothing creates a business yet, so the list is empty until F-24's setup. For /frontend

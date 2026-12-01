@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/shared-rings, layer/qa]
 
 # 🧪 Companies · QA Backend
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): Shipped on backend main 20c596c (local, not pushed yet): GET /businesses/mine sends meta.ownedBusinessStatus and meta.ownedBusinessName, and meta.ownedBusinessId for a business that is not ACTIVE; ownsBusiness stays true only for ACTIVE; with several owned businesses an ACTIVE one first, then the one created first. B8, B9, B14, B21 and B23 read meta and need the new fields; rows for a DRAFT owner are new. The other routes still answer 404 for a business that is not ACTIVE. For /qa: re-run on 20c596c
+
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved with two new asks, not built yet (backend main is still 5260b55): meta.ownedBusinessStatus and meta.ownedBusinessName on GET /businesses/mine for the owner of an unfinished business (S-29 P13), and the setup refusing a second business with 409 E_BUSINESS_07 (P14, with BD-24). Rows for them when they ship. The PM confirmed the readings B14, B47, B30 and B35 pin (P13, P15); B23 (several owned businesses) changes once the setup refuses a second. BI-21 now says the error body carries errorCode and names the no-Ring null count: your flag there is answered. For /qa
 
 **Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend `main` `5260b55`, 2026-11-30: B1–B80, all as expected

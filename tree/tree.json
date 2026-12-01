@@ -2700,7 +2700,8 @@
     "GET /businesses/mine": {
       "containers": [
         "feature:companies",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
@@ -2709,6 +2710,7 @@
         "feature:companies",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
+        "project:frontend-api-guide",
         "qa-backend:companies",
         "story:companies"
       ],
@@ -15967,7 +15969,8 @@
         "E_BUSINESS_02",
         "E_BUSINESS_04",
         "E_BUSINESS_05",
-        "E_BUSINESS_06"
+        "E_BUSINESS_06",
+        "GET /businesses/mine"
       ]
     },
     {
@@ -25032,6 +25035,7 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "GET /businesses/mine",
         "GET /rings/:ringId/colleagues",
         "GET /views/ring/:ringId"
       ]
@@ -52737,7 +52741,8 @@
         "E_BUSINESS_02",
         "E_BUSINESS_04",
         "E_BUSINESS_05",
-        "E_BUSINESS_06"
+        "E_BUSINESS_06",
+        "GET /businesses/mine"
       ]
     },
     {
@@ -78469,6 +78474,7 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "GET /businesses/mine",
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
@@ -82211,6 +82217,7 @@
         "E_AUTH_04",
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "GET /businesses/mine",
         "GET /rings"
       ]
     },
@@ -100128,9 +100135,9 @@
           "to": null
         },
         {
-          "person": null,
-          "text": "S-29 P13: GET /businesses/mine tells the owner about their own unfinished business though it is listed for nobody: meta.ownedBusinessStatus and meta.ownedBusinessName, with ownedBusinessId filled for it too",
-          "to": "frontend-requirements:companies"
+          "person": "khaled",
+          "text": "backend main 20c596c (the owner's unfinished business, c6b111a) is local only: push it",
+          "to": null
         },
         {
           "person": null,
@@ -100178,10 +100185,10 @@
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
+        "project:frontend-api-guide",
         "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "frontend-delivery:companies",
-        "project:frontend-api-guide",
         "project:frontend-contract",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -100197,7 +100204,7 @@
         "s73"
       ],
       "status": "done",
-      "summary": "What the backend shipped for S-29 Companies Story S1, S2, S5–S11 and S15 and how it works, as on backend main 5260b55 (the merge of shared-rings/F-15/companies-api: 63a8935 the business ↔ Ring…",
+      "summary": "What the backend shipped for S-29 Companies Story S1, S2, S5–S11 and S15 and how it works, as on backend main 20c596c (local, not pushed yet): 5260b55 (the merge of…",
       "tags": [
         "backend-delivery",
         "backend-delivery/done",
@@ -104536,6 +104543,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:companies",
         "qa-backend:companies",
+        "project:frontend-api-guide",
         "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "task:B-11",
@@ -104560,7 +104568,6 @@
         "qa-backend:ring-invitations",
         "project:spec-map",
         "project:status-report-2026-10-15",
-        "project:frontend-api-guide",
         "project:frontend-contract",
         "backend-delivery:events-before",
         "frontend-requirements:events-before",
@@ -104581,7 +104588,7 @@
         "s73"
       ],
       "status": "current",
-      "summary": "How the app calls My companies (s72) and Company detail (s73), as on backend main 5260b55. All routes are under /api/v1, signed in (Authorization: Bearer <access token>), open to any signed-in…",
+      "summary": "How the app calls My companies (s72) and Company detail (s73), as on backend main 20c596c (local, not pushed yet; the routes since 5260b55, the owner's unfinished business on the list's meta since…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -130179,7 +130186,7 @@
       "task": null,
       "title": "Frontend API Guide",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "project:frontend-contract": {
       "affects": [],
@@ -131967,6 +131974,7 @@
         "feature:companies",
         "frontend-requirements:exhibitor",
         "story:companies",
+        "project:frontend-api-guide",
         "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
@@ -131975,7 +131983,6 @@
         "qa-backend:ring-invitations",
         "story:ring-invitations",
         "frontend-delivery:companies",
-        "project:frontend-api-guide",
         "project:frontend-contract"
       ],
       "release": "mvp",
