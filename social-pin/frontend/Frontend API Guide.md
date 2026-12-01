@@ -368,6 +368,35 @@ Anything you are not part of is one 404, `E_BUSINESS_01`, whatever the reason.
 Joining a company Ring is the Ring join flow above, never a route here. Details:
 [[BI-21 Companies Backend Integration]].
 
+### Events — `/events`
+
+The visitor's side of an event before it ([[F-22 Events Before]]): published
+events only, read the same by every signed-in user, and the free RSVP, which
+also makes your own Event Ring ([[F-21 Event Ring Auto-creation]]). Nothing on
+the organizer's side exists yet; the one event is seeded demo data, and none of
+its levels is free.
+
+| Method | Path | |
+|---|---|---|
+| GET | `/events` | `view=discover` (default: published, not ended, soonest first) or `view=mine` (my registrations, upcoming then past, `isPast`); filters `q`, `category`, `city`, `from`, `to`, `maxPrice`; paged (`limit` default 20, max 50): `{ data: EventCard[], meta: { total } }`; `contactsGoing` is `null` or `{ count, faces[≤3] }` |
+| GET | `/events/:id` | The card plus `description`, `schedule` (by day, in the event's `timezone`), `counts`, `lounges`, `myRegistration { levelId, level, badgeNumber, eventRingId } \| null`, `onSale`, `allSoldOut`, `amExhibitor`; an `ENDED` event still opens |
+| GET | `/events/:id/levels` | `{ levels, sessions }`, not paged: each level with `price` (`"0.00"` free), `wasPrice`, `pill`, `capacityLeft`, `soldOut`, `buyable` (false for the exhibitor level), `onSale`, `features`; paid sessions with `includedIn` |
+| GET | `/events/:id/questions` | `{ data: [{ id, text, kind, options, required, prefillFrom }], meta: { total } }`, in order, not paged |
+| POST | `/events/:id/registrations` | The free RSVP: `{ levelId, answers?: [{ questionId, values[] }] }`, optional header `Idempotency-Key` → 201 `{ registrationId, eventRingId }` (a registration and your Event Ring in one transaction, **no order**; `eventRingId` never `null` here). 404 `E_EVENT_01` (no such event, not published, or ended), 409 `E_EVENT_02` (sold out), 409 `E_EVENT_03` (already registered), 400 `E_EVENT_05` (the exhibitor level); a paid level or a bad answer is 400 with no code |
+
+**One key per attempt.** Make an `Idempotency-Key` (a UUID) when the person taps
+*Register* and send the same key on every retry: a retry with it gets the same
+201 and nothing is written twice; a second registration with another key, or
+none, is 409 `E_EVENT_03`. The rule is in `API Conventions`.
+
+Money is a decimal string with two places (`"120.00"`). Never send interests:
+only the answers to the organizer's questions. Take the Event Ring from
+`eventRingId`, never from `GET /rings`. Leave empty filters out (`limit=` and
+`skip=` empty are 400, as on every list). Not yet: the team booking, paid
+levels and orders (`E_EVENT_04`), the badge number (`badgeNumber` is always
+`null`). Details: [[BI-22 Events Before Backend Integration]],
+[[BI-25 Event Ring Auto-creation Backend Integration]].
+
 ### Ring projection — `/rings/:ringId/projection`
 
 The owner's editing surface. Responses include the `isVisible` flags and hidden
@@ -582,11 +611,13 @@ Worth knowing up front:
 - `JOIN_CODE_STATE` (computed): `ACTIVE`, `OFF`, `ENDED`, `USED_UP`; `JOIN_CODE_OUTCOME`: `JOINED`, `REQUESTED`
 - `BUSINESS_BADGE` (computed): `OWNER`, `ADMIN`, `MEMBER`; `BUSINESS_ORGANIZER_STATUS` (computed): `NONE`, `PENDING`, `APPROVED`, `DECLINED`
 - `RING_ADMIN_APPOINTABLE_LEVEL` (on the wire): `CONTENT_MANAGER`, `MEMBER_MANAGER` (which includes the first). The stored `RING_ADMIN_LEVEL` also has `FULL`, which is never sent: it reads as `MEMBER_MANAGER` (D-50)
+- `EVENT_CATEGORY`: `CONFERENCE`, `MEETUP`, `EXPO`, `WORKSHOP`, `OTHER`; `EVENT_QUESTION_KIND`: `TEXT`, `CHOICE`, `MULTI_CHOICE`; `EVENT_QUESTION_PREFILL`: `COMPANY`, `ROLE`, `HEADLINE`; `MINI_EVENT_TYPE`: `SEMINAR`, `WORKSHOP`, `LOUNGE`, `VIP_SESSION`, `NETWORKING`, `KEYNOTE`, `OTHER`
 
 ## Not yet available
 
-Schema exists, endpoints do not: events and
-participation, exhibitors and booths, mini-events, meetings and availability
+Schema exists, endpoints do not: the event team booking, its invitations and
+anything for the organizer (reading events and the free RSVP are available, see
+*Events* above), exhibitors and booths, meetings and availability
 slots, nearby discovery by ring (the radar), the business setup and its team
 (reading and leaving a company is available, see *Companies* above), orders and payments,
 notifications, analytics, and Gemma. See `Spec Map.md` for the current state of
@@ -603,6 +634,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-01 · backend local `main` `01de38d` (not pushed; the reads since `a186503`, pushed with `ea0648f`; the free RSVP the merge of `events/F-22/free-rsvp-registration`, [[BD-22 Events Before Backend Delivery]], [[BD-21 Event Ring Auto-creation Backend Delivery]]) · new *Events* section: `GET /events`, `GET /events/:id`, `GET /events/:id/levels`, `GET /events/:id/questions`, `POST /events/:id/registrations` (five routes) with the `Idempotency-Key` header; new codes `E_EVENT_01`, `E_EVENT_02`, `E_EVENT_03`, `E_EVENT_05`; four enums; events leave *Not yet available* except the team booking, orders and the organizer's side. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-01 · backend `main` `ea0648f` (pushed), the merge of `ring/F-16/admin-routes` ([[BD-16 Delegated Admins Backend Delivery]], [[BI-23 Delegated Admins Backend Integration]]) · *Rings*: five more endpoints, `GET /rings/managed` and the four `/rings/:ringId/admins` routes; `GET /rings/:id` answers a live admin too, with `myLevel`; `PATCH /rings/:id` by level; the codes `E_RING_ADMIN_01` (400), `_02` (400), `_03` (404), `_04` (409). *Ring members*: the roster is the owner's and a `MEMBER_MANAGER`'s only. Enums: the two levels on the wire, `FULL` never sent, `myAdminLevel` and `adminRights.level` on `GET /businesses/:id` included. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-01 · backend local `main` `20c596c` (not pushed yet; the merge of `shared-rings/F-15/owned-business-status`, [[BD-15 Companies Backend Delivery]]) · *Companies*: `GET /businesses/mine` gains `meta.ownedBusinessStatus` and `meta.ownedBusinessName`, and fills `meta.ownedBusinessId` for a business that is not `ACTIVE` (S-29 P13). No route added.
 - 2026-11-30 · backend `main` `5260b55`, the merge of `shared-rings/F-15/companies-api` ([[BD-15 Companies Backend Delivery]], [[BI-21 Companies Backend Integration]]) · a *Companies* section: four `/businesses` routes; `business` on the invitation and join-request rows now filled for every Ring of a company; the codes `E_BUSINESS_01` (404), `E_BUSINESS_02` (409), `E_BUSINESS_04` (409), `E_BUSINESS_05` (403), `E_BUSINESS_06` (409); two computed enums and `RING_ADMIN_LEVEL`. *Not yet available* names the business setup instead of businesses. Flagged [[Frontend Contract]] (/frontend).

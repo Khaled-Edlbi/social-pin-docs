@@ -10,7 +10,7 @@ depends: ["FR-23 Events During Frontend Requirements", "S-53 Events During Story
 affects: []
 related: ["BD-21 Event Ring Auto-creation Backend Delivery", "BD-22 Events Before Backend Delivery", "BD-27 Payments & Orders Backend Delivery", "BD-18 Badge & QR Backend Delivery", "BD-36 Gemma AI Backend Delivery", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "F-46 Event Setup & Publishing", "F-49 Exhibitors & Booths", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [backend-delivery, backend-delivery/in-progress, module/events, layer/backend]
 ---
 
@@ -18,7 +18,7 @@ tags: [backend-delivery, backend-delivery/in-progress, module/events, layer/back
 
 **Feature:** [[F-23 Events During]] · **Status:** In progress · **Integration guide:** [[Events During Backend Integration]] · **Requirements:** [[FR-23 Events During Frontend Requirements]] (approved 2026-11-30) · **Story:** [[S-53 Events During Story]] (approved 2026-11-30, S1–S7) · **QA:** [[Events During QA Backend]]
 
-What the backend has for this feature today, as it is on `main` @ `5260b55`, and what [[FR-23 Events During Frontend Requirements]] asks of it. **Nothing of this feature has shipped:** there is no events module in the API, only tables. No code work has started; the note is `in-progress` because its requirements are approved.
+What the backend has for this feature today, as it is on `main` @ `5260b55`, and what [[FR-23 Events During Frontend Requirements]] asks of it. **Nothing of this feature has shipped.** Since backend `main` `01de38d` (2026-12-01, local, not pushed) the events module exists with the visitor's reads, the free RSVP and the attendee's own Event Ring ([[BD-22 Events Before Backend Delivery|BD-22]], [[BD-21 Event Ring Auto-creation Backend Delivery|BD-21]]); nothing for during the event. No code work has started; the note is `in-progress` because its requirements are approved.
 
 ## Endpoints, tables and code
 
@@ -26,7 +26,7 @@ What the backend has for this feature today, as it is on `main` @ `5260b55`, and
 
 **Tables / models** (`prisma/schema/event.prisma`, no service reads or writes them yet): `Event`, `EventParticipant`, `EventPackage` (the ticket level), `PackageEntitlement`, `Exhibitor`, `ExhibitorDocument`, `Booth`, `MiniEvent` (sessions and lounges), `MiniEventAccess`; `MatchResult` (`discovery.prisma`: `strength` `STRONG` / `GOOD` / `WEAK`, `reasons`); `RingQrToken` (`ring.prisma`, the badge's code).
 
-**Code:** none (`src/modules/` has no events module).
+**Code:** none of this feature's. `src/modules/event/` holds BD-22's reads and registration and BD-21's `EventRingService`; this feature's routes go there.
 
 ### What exists
 
@@ -62,3 +62,4 @@ FR-23 was approved as written. These are the backend's to settle when it builds;
 
 - 2026-10-18 · split out of [[F-23 Events During]] when the vault moved to layers
 - 2026-11-30 · `tickets/backend/M-05-events/F-23-events-during/FR-23-accepted` · [[FR-23 Events During Frontend Requirements]] approved by the backend; this note brought to the code on `main` @ `5260b55` and to S-53 as approved 2026-11-30: what exists (tables only), the gaps by story part, and what the review settled. The old gap "lounges gate on package and Pro" dropped (S7: never Pro). Cleared the two FR-23 flags of 2026-11-30. `todo` → `in-progress`; no code shipped
+- 2026-12-01 · `docs/backend/M-05-events/F-22-events-before/BD-22-free-rsvp` · two lines brought to backend `main` `01de38d`: the events module now exists (BD-22's reads and free RSVP, BD-21's Event Ring), nothing of this feature in it. Still no code shipped

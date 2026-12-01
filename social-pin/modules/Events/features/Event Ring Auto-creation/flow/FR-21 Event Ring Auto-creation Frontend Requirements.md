@@ -13,7 +13,7 @@ depends: ["S-47 Event Ring Auto-creation Story"]
 affects: ["BD-21 Event Ring Auto-creation Backend Delivery"]
 related: ["D-45 Each attendee owns their own Event Ring", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "FR-22 Events Before Frontend Requirements", "FR-23 Events During Frontend Requirements", "FD-25 Event Ring Auto-creation Frontend Delivery", "S-49 Events Before Story", "S-62 Post-Event Story", "S-69 Payments & Orders Story", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
@@ -33,7 +33,7 @@ What the client needs from the backend to build every part of [[S-47 Event Ring 
 
 ### Registration → [[Screen Index#s52|s52]] (S1, S2)
 
-- **The registration answers with the Ring:** the call that registers me (a free RSVP, or the payment's success, [[FR-22 Events Before Frontend Requirements|FR-22]], [[S-69 Payments & Orders Story|S-69]]) returns `eventRingId` ❌, `null` while the Ring is still being written. The app never guesses the Ring from `GET /rings`.
+- **The registration answers with the Ring:** the call that registers me (a free RSVP, or the payment's success, [[FR-22 Events Before Frontend Requirements|FR-22]], [[S-69 Payments & Orders Story|S-69]]) returns `eventRingId` ✅ (`POST /events/:id/registrations`; the payment's success not built), `null` while the Ring is still being written. The app never guesses the Ring from `GET /rings`.
 - **"Setting up your Ring…"** while `eventRingId` is `null` or `GET /rings/:eventRingId` answers 404: the app reads again (every 2 s, up to 30 s), then "We couldn't find your Event Ring yet" with *See my Rings* (s16). s52 is never shown empty.
 - **Then s52**, from `GET /rings/:id` ✅ (owner view): "You're registered", "{event} Event Ring" (`name`), the dates (`startsAt`, `expiresAt`, shown in the event's timezone: the Ring carries none, it comes with the event, [[FR-22 Events Before Frontend Requirements|FR-22]]), "Your Event Ring ends after the event.", my level and badge number (from the registration, [[FR-22 Events Before Frontend Requirements|FR-22]]), the venue.
 - **Two buttons only:** *Enter event mode* (→ s53, S4) and *See it in my Ring hub* (→ s16, S3). **No referral link.** Both are hidden while the Ring is being set up.
@@ -67,14 +67,14 @@ What the client needs from the backend to build every part of [[S-47 Event Ring 
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The server makes the attendee's Event Ring in the registration (free RSVP or succeeded payment, simulated or real) | — (server side) | ❌ | S1 · D-45, D-44 |
-| The registration answers with `eventRingId` (`null` while it's written) | the registration call ([[FR-22 Events Before Frontend Requirements\|FR-22]]) | ❌ | S1, S2 |
+| The server makes the attendee's Event Ring in the registration (free RSVP or succeeded payment, simulated or real) | — (server side) | ✅ free RSVP (`POST /events/:id/registrations`); ❌ after a succeeded payment ([[BD-27 Payments & Orders Backend Delivery\|BD-27]]) | S1 · D-45, D-44 |
+| The registration answers with `eventRingId` (`null` while it's written) | `POST /events/:id/registrations`, and `myRegistration` on `GET /events/:id` ([[FR-22 Events Before Frontend Requirements\|FR-22]]) | ✅ | S1, S2 |
 | The Ring's name and window | `GET /rings/:id` | ✅ | S2 |
 | My Rings, the Event Ring in it | `GET /rings` (`type`, `isTemporary`) | ✅ | S3 |
 | *View as* | `GET /views/ring/:ringId` | ✅ | S3 |
 | Keep, merge or let go after the event | `POST /rings/:id/disposition` | ✅ | S3 · [[S-62 Post-Event Story\|S-62]] |
 | The pass for the Event Ring's id | [[FR-23 Events During Frontend Requirements\|FR-23]]'s pass route | ❌ | S5 |
-| The organizer never a member of the attendee's Ring | — (server side) | ❌ | S1, S6 · D-45, D-43 |
+| The organizer never a member of the attendee's Ring | — (server side) | ✅ | S1, S6 · D-45, D-43 |
 
 ## Behaviour expectations
 

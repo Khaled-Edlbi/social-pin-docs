@@ -19,9 +19,11 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Event Ring Auto-creation · Frontend Delivery
 
-> Blocked by default until [[Event Ring Auto-creation Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+> ⚠ Affected by [[BD-21 Event Ring Auto-creation Backend Delivery]] (2026-12-01): Shipped on backend main 01de38d (local, not pushed): the server makes my own Event Ring in the free RSVP POST /events/:id/registrations; eventRingId on its answer (never null after a free RSVP) and on GET /events/:id myRegistration; the organizer is never a member. BI-25 has the calls and is current, so this note is no longer blocked by the flow. Still not available: the Ring after a paid registration, the pass for the Ring's id. For /frontend
 
-**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** To do · **Built from:** [[Event Ring Auto-creation Backend Integration]] (not written: no events API yet) · **Against:** [[S-47 Event Ring Auto-creation Story]] (draft, 2026-11-30) · **Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **QA:** [[Event Ring Auto-creation QA Frontend]]
+> Blocked by default until [[BI-25 Event Ring Auto-creation Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+
+**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** To do · **Built from:** [[BI-25 Event Ring Auto-creation Backend Integration]] (not written: no events API yet) · **Against:** [[S-47 Event Ring Auto-creation Story]] (draft, 2026-11-30) · **Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] · **QA:** [[Event Ring Auto-creation QA Frontend]]
 
 What the client has for the Event Ring, on `social_pin` `main`: s52 "You're registered", event mode (s53) and the event pass (s56), **on demo data only** (one sample event, TechSummit '26; `SummitSession` and `DemoWorld` in memory, nothing stored). There is no events API, so no Event Ring is made and nothing here is delivered against a backend: the note stays `todo` and blocked by the flow. The last change, `4432a60` (2026-11-30), is on the local `main` and **not pushed to `origin/main` yet**.
 

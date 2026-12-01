@@ -3,7 +3,7 @@ id: P-10
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-10-29
+updated: 2026-12-01
 tags: [project]
 ---
 
@@ -34,6 +34,10 @@ Filters live in a `*QueryBuilderService extends AbstractQueryBuilder`, never inl
 ## Transactions
 
 Services inject `TransactionHost<PrismaTxAdapter>` and use `this.txHost.tx`; they never inject `PrismaService`. `@Transactional<PrismaTxAdapter>()` for read-then-write, parent + children, or any multi-write that must be all-or-nothing. Nested calls join the caller's transaction via CLS.
+
+## Idempotency-Key
+
+A create that must never happen twice takes an optional `Idempotency-Key` header (since backend `main` `01de38d`, 2026-12-01; first on `POST /events/:id/registrations`, [[BD-22 Events Before Backend Delivery]]). The client makes one key per attempt (a UUID) and sends the same key on every retry of that attempt. The server trims it, refuses one over 255 characters (400, no code), and **stores it on the row it creates**: a retry with the same key gets the same 2xx answer and writes nothing; another key, or none, against a row that already exists gets the route's conflict code (`E_EVENT_03` on a registration). A row made without a key is never replayed. Two requests racing with the same key: the unique index decides, and the loser answers as the replay would. Keys live with the row, not in a separate table, and do not expire. The orders route ([[BD-27 Payments & Orders Backend Delivery]]) is to follow the same rule.
 
 ## Errors
 
