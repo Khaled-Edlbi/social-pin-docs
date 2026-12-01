@@ -45,6 +45,7 @@
     "backend-integration:companies": "BI-21",
     "backend-integration:connections": "BI-16",
     "backend-integration:counts": "BI-14",
+    "backend-integration:delegated-admins": "BI-23",
     "backend-integration:discover-hub": "BI-19",
     "backend-integration:files": "BI-03",
     "backend-integration:photo-library": "BI-13",

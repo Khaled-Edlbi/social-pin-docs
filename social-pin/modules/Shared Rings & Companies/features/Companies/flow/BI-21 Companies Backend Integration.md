@@ -8,7 +8,7 @@ scope: feature
 screens: [s14, s15, s68, s72, s73]
 depends: ["BD-15 Companies Backend Delivery"]
 affects: ["FR-15 Companies Frontend Requirements", "FD-20 Companies Frontend Delivery"]
-related: ["S-29 Companies Story", "BI-04 Profiles & Pin Name Backend Integration", "BI-06 Ring Members Backend Integration", "BI-07 Ring Projection Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-17 Ring Invitations & Join Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "GET /businesses/mine", "GET /businesses/:id", "POST /businesses/:id/leave", "POST /businesses/:id/organizer-request", "GET /views/ring/:ringId", "GET /rings/:ringId/members", "GET /rings/:ringId/colleagues", "E_BUSINESS_01", "E_BUSINESS_02", "E_BUSINESS_04", "E_BUSINESS_05", "E_BUSINESS_06"]
+related: ["S-29 Companies Story", "BI-04 Profiles & Pin Name Backend Integration", "BI-06 Ring Members Backend Integration", "BI-07 Ring Projection Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-17 Ring Invitations & Join Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "D-50 FULL stays unused until a later part adds levels", "BI-23 Delegated Admins Backend Integration", "GET /businesses/mine", "GET /businesses/:id", "POST /businesses/:id/leave", "POST /businesses/:id/organizer-request", "GET /views/ring/:ringId", "GET /rings/:ringId/members", "GET /rings/:ringId/colleagues", "E_BUSINESS_01", "E_BUSINESS_02", "E_BUSINESS_04", "E_BUSINESS_05", "E_BUSINESS_06"]
 pending: []
 created: 2026-11-30
 updated: 2026-12-01
@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/shared-rings, la
 
 **Feature:** [[F-15 Companies]] · **Backend:** [[BD-15 Companies Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-How the app calls My companies (s72) and Company detail (s73), as on backend `main` `20c596c` (pushed to both remotes on 2026-12-01; the routes since `5260b55`, the owner's unfinished business on the list's `meta` since `20c596c`). All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
+How the app calls My companies (s72) and Company detail (s73), as on backend `main` `20c596c` (pushed to both remotes on 2026-12-01; the routes since `5260b55`, the owner's unfinished business on the list's `meta` since `20c596c`; the two admin levels and the roster for a `MEMBER_MANAGER` only since `ea0648f`, the merge of [[F-16 Delegated Admins]], [[BI-23 Delegated Admins Backend Integration|BI-23]]). All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s): until it ships, `GET /businesses/mine` answers an empty list for everyone, and the screens can be built against the shapes below.
 
 ## Screens → calls
 
@@ -42,7 +42,7 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
 
 1. **s72.** `GET /businesses/mine` returns the companies I am part of, A to Z. The server decides which: never group Rings into companies on the phone. Read `meta.ownedBusinessStatus`, `meta.ownedBusinessId` and `meta.ownedBusinessName` for the *Business account* row; they hold whatever page the owned business is on, and also when it is on no page because it is not `ACTIVE`. A business that is not `ACTIVE` is never in `data` or `total`, and `GET /businesses/:id` answers 404 for it, its owner included: its id is for the setup, not for s73.
 2. **s73.** One call, `GET /businesses/:id`. A 404 `E_BUSINESS_01` means I am not part of it any more: show "You're no longer part of this company", go back to s72 and refetch it.
-3. **Colleagues, per Ring, from `rings[]` alone.** A Ring whose `peopleCount` is null: nothing. Otherwise the roster `GET /rings/:ringId/members` when `myBadge` is `OWNER` or that Ring's `myAdminLevel` is not null; the colleagues list `GET /rings/:ringId/colleagues` when `myAdminLevel` is null. Never call either to find out.
+3. **Colleagues, per Ring, from `rings[]` alone.** A Ring whose `peopleCount` is null: nothing. Otherwise the roster `GET /rings/:ringId/members` when `myBadge` is `OWNER` or that Ring's `myAdminLevel` is `MEMBER_MANAGER`; the colleagues list `GET /rings/:ringId/colleagues` when `myAdminLevel` is null. A `CONTENT_MANAGER` may **not** read the roster (403 `E_RING_05`): show the count; the colleagues list answers them only while the Ring lets members see each other, which `rings[]` does not say, and a 404 `E_RING_ACCESS_01` there means "names not shown", not an error. Never call the roster to find out.
 4. **Leave.** `POST /businesses/:id/leave` → 201 with no body. Then drop the businesses list, that business, Shared with me and the views of its Rings, and go back to s72. A 404 `E_BUSINESS_01` is treated as left.
 5. **Organize events** (the owner). `POST /businesses/:id/organizer-request` → 201 with no body, then refetch s73: `organizerStatus` reads `PENDING`. On 409 `E_BUSINESS_04` or `E_BUSINESS_06`, refetch and show no error.
 
@@ -84,7 +84,7 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
       "name": "Acme Team",
       "myExpiresAt": "2026-11-12T00:00:00.000Z",
       "peopleCount": 22,
-      "myAdminLevel": "MEMBER_MANAGER | CONTENT_MANAGER | FULL | null"
+      "myAdminLevel": "MEMBER_MANAGER | CONTENT_MANAGER | null"
     }
   ],
   "adminRights": { "level": "MEMBER_MANAGER", "ringName": "Acme Team" },
@@ -100,6 +100,7 @@ Joining a company Ring has no call here: it is the Ring join flow of [[BI-17 Rin
 - `rings[].name` is null for a Ring I was placed in or moved into: show "{Company} card". `adminRights.ringName` is null the same way.
 - `rings` is `[]` for a team member in no Ring: hide RINGS IT SHARES WITH YOU.
 - `adminRights` is null for a member and for the owner. `myAdminLevel` is null for a plain member and for the owner (`myBadge` says `OWNER`).
+- `myAdminLevel` and `adminRights.level` are `CONTENT_MANAGER` or `MEMBER_MANAGER`; `FULL` is never sent ([[D-50 FULL stays unused until a later part adds levels|D-50]]). In words, as [[FR-16 Delegated Admins Frontend Requirements|FR-16]] has them: "Can edit what the Ring shows" and "Can also manage who's in it". `adminRights.level` is the highest I hold across the company's Rings: `MEMBER_MANAGER` over `CONTENT_MANAGER`.
 - `organizerStatus` is null for admins and members; only the owner gets a value.
 - `domain` is null when the business has no usable website: hide "Verified · {domain}".
 - `joinedAt` is always a date: for the owner, when the business was created.
@@ -123,6 +124,7 @@ On backend `main` `5260b55` a domain error's body carries its code as **`errorCo
 | 409 | `E_BUSINESS_06` | The company can already organize events | refetch s73, no error |
 | 403 | `E_BUSINESS_05` | Part of the company, but not its owner | hide the section |
 | 400 | validation | `:id` is not a uuid; `limit` over 50 | not reachable from the screens |
+| 403 | `E_RING_05` | The roster (`GET /rings/:ringId/members`) asked by a `CONTENT_MANAGER`, or by an admin whose level changed since s73 loaded | not reachable when the call follows *Flow* 3; otherwise refetch s73 |
 | 404 | `E_RING_ACCESS_01`, `E_RING_ACCESS_02` | A Ring's card or the company's card is not shared with me, or has ended | as in [[BI-09 View As & Pin Views Backend Integration]]; s73 refetches |
 
 The two 409s on organize events share a status: both are answered by a refetch, so the app does not need to tell them apart.
@@ -144,7 +146,6 @@ The two 409s on organize events share a status: both are answered by a refetch, 
 - **`APPROVED` and `DECLINED`** on `organizerStatus`: no route answers a request yet → [[F-44 Organizers & Events Oversight]]. Today it reads `NONE` or `PENDING`.
 - **The company's card for every company member** (P9): `GET /views/ring/:cardRingId` answers only members of that Ring; anyone else gets 404 `E_RING_ACCESS_01` → [[S-15 Ring Access Engine Story]].
 - **Logos as signed links** (D-16): `logoFileId` only.
-- **Admin levels in words:** `myAdminLevel` and `adminRights.level` carry the three stored levels; which words each reads as is [[FR-16 Delegated Admins Frontend Requirements|FR-16]]'s.
 - **The required work email domain** and joining by work email: not in this version ([[D-33 Work email joining waits for real emails and Companies|D-33]]).
 
 ## Checklist
@@ -152,6 +153,6 @@ The two 409s on organize events share a status: both are answered by a refetch, 
 - [ ] s72 lists from `GET /businesses/mine` only, and hides the count where `peopleCount` is null
 - [ ] *Business account* reads `meta.ownedBusinessStatus`: the setup for `null`, s73 for `ACTIVE`, "Finish setting up {name}" for `DRAFT`
 - [ ] s73 handles `rings: []`, `name: null`, `colleagues: null`, `domain: null`, `cardRingId: null`
-- [ ] The roster or the colleagues list is chosen from `rings[]`, never by trying
+- [ ] The roster or the colleagues list is chosen from `rings[]`, never by trying: the roster for the owner and a `MEMBER_MANAGER` only, never for a `CONTENT_MANAGER`
 - [ ] Leave waits for the 201, then drops the caches listed above
 - [ ] The organize-events section shows only when `organizerStatus` is not null
