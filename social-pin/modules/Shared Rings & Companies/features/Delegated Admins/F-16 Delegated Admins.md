@@ -8,15 +8,17 @@ release: mvp
 screens: [s26, s27]
 owner: "omar"
 created: 2026-10-15
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [feature, module/shared-rings, priority/critical, release/mvp]
 ---
 
 # Delegated Admins
 
-**Backend:** Partial (needs more) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]
+> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f has the admin routes: the summary line and Product rules ('no way to add, change or remove an admin', 'admins can change all settings') no longer hold; settings are by level (D-46, D-47). For /owner
 
-**Layers:** [[S-31 Delegated Admins Story|Story]] · [[FR-16 Delegated Admins Frontend Requirements|Frontend Requirements]] · [[BD-16 Delegated Admins Backend Delivery|Backend Delivery]] · [[Delegated Admins Backend Integration|Backend Integration]] · [[Delegated Admins Frontend Delivery|Frontend Delivery]] · [[Delegated Admins QA Backend|QA Backend]] · [[Delegated Admins QA Frontend|QA Frontend]]
+**Backend:** Done on `main` @ `ea0648f`, but for the notification on appointment (S-96) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]
+
+**Layers:** [[S-31 Delegated Admins Story|Story]] · [[FR-16 Delegated Admins Frontend Requirements|Frontend Requirements]] · [[BD-16 Delegated Admins Backend Delivery|Backend Delivery]] · [[BI-23 Delegated Admins Backend Integration|Backend Integration]] · [[Delegated Admins Frontend Delivery|Frontend Delivery]] · [[Delegated Admins QA Backend|QA Backend]] · [[Delegated Admins QA Frontend|QA Frontend]]
 
 Company Rings delegate administration at permission levels (`RingAdmin`). The rules are enforced by `assertCanAdminister`; there is no way to add, change or remove an admin.
 

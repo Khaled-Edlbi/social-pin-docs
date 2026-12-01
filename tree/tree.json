@@ -132,6 +132,7 @@
     "BI-19 Discover Hub & Search Backend Integration": "backend-integration:discover-hub",
     "BI-20 PinCast & Nearby Backend Integration": "backend-integration:pincast",
     "BI-21 Companies Backend Integration": "backend-integration:companies",
+    "BI-23 Delegated Admins Backend Integration": "backend-integration:delegated-admins",
     "Backend Agent": "project:backend-agent",
     "D-01 Code-only login": "decision:D-01",
     "D-02 One main profile every Ring starts from": "decision:D-02",
@@ -545,6 +546,7 @@
     "BI-19": "backend-integration:discover-hub",
     "BI-20": "backend-integration:pincast",
     "BI-21": "backend-integration:companies",
+    "BI-23": "backend-integration:delegated-admins",
     "D-01": "decision:D-01",
     "D-02": "decision:D-02",
     "D-03": "decision:D-03",
@@ -1078,6 +1080,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
@@ -2147,6 +2150,7 @@
         "backend-integration:badge-qr",
         "backend-integration:connections",
         "backend-integration:counts",
+        "backend-integration:delegated-admins",
         "backend-integration:pincast",
         "backend-integration:ring-members",
         "backend-integration:ring-projection",
@@ -2250,21 +2254,28 @@
         "feature:ring-projection",
         "feature:rings",
         "feature:widgets",
-        "needs-decision:ND-46"
+        "needs-decision:ND-46",
+        "project:frontend-api-guide"
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:companies",
         "backend-delivery:connections",
         "backend-delivery:delegated-admins",
         "backend-delivery:ring-access",
+        "backend-delivery:ring-members",
         "backend-delivery:ring-projection",
+        "backend-delivery:rings",
+        "backend-integration:companies",
         "backend-integration:connections",
+        "backend-integration:delegated-admins",
         "backend-integration:ring-access",
         "backend-integration:ring-invitations",
         "backend-integration:ring-members",
         "backend-integration:ring-projection",
         "backend-integration:rings",
         "decision:D-46",
+        "frontend-delivery:companies",
         "frontend-requirements:companies",
         "frontend-requirements:connections",
         "frontend-requirements:delegated-admins",
@@ -2276,6 +2287,7 @@
         "frontend-requirements:rings",
         "frontend-requirements:widgets",
         "needs-decision:ND-46",
+        "project:frontend-api-guide",
         "qa-backend:connections",
         "qa-backend:files",
         "qa-backend:photo-library",
@@ -2662,16 +2674,19 @@
     "GET /businesses/:id": {
       "containers": [
         "feature:companies",
-        "feature:delegated-admins"
+        "feature:delegated-admins",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:companies",
         "backend-delivery:delegated-admins",
         "backend-integration:companies",
+        "backend-integration:delegated-admins",
         "feature:companies",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
+        "project:frontend-api-guide",
         "qa-backend:companies",
         "story:companies"
       ],
@@ -3862,7 +3877,6 @@
       "notes": [
         "backend-delivery:companies",
         "backend-delivery:counts",
-        "backend-delivery:delegated-admins",
         "backend-delivery:event-ring-auto",
         "backend-delivery:events-before",
         "backend-delivery:profiles",
@@ -3966,7 +3980,8 @@
         "feature:ring-projection",
         "feature:rings",
         "needs-decision:ND-47",
-        "needs-decision:ND-48"
+        "needs-decision:ND-48",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
@@ -3976,6 +3991,7 @@
         "backend-delivery:events-during",
         "backend-delivery:rings",
         "backend-integration:counts",
+        "backend-integration:delegated-admins",
         "backend-integration:rings",
         "decision:D-47",
         "decision:D-48",
@@ -3992,6 +4008,7 @@
         "frontend-requirements:rings",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
+        "project:frontend-api-guide",
         "qa-backend:counts",
         "qa-backend:ring-access",
         "qa-backend:rings",
@@ -4034,8 +4051,30 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
+      ],
+      "owner": null
+    },
+    "GET /rings/:ringId/admins?limit=&skip=": {
+      "containers": [
+        "feature:delegated-admins"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:delegated-admins"
+      ],
+      "owner": "feature:delegated-admins"
+    },
+    "GET /rings/:ringId/admins?limit=50&skip=0": {
+      "containers": [
+        "feature:delegated-admins"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-integration:delegated-admins"
       ],
       "owner": null
     },
@@ -4049,6 +4088,7 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:companies",
         "backend-delivery:connections",
         "backend-delivery:ring-invitations",
         "backend-delivery:ring-members",
@@ -4122,6 +4162,7 @@
       "containers": [
         "feature:companies",
         "feature:counts",
+        "feature:delegated-admins",
         "feature:events-before",
         "feature:ring-access",
         "feature:ring-invitations",
@@ -4129,9 +4170,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:companies",
+        "backend-delivery:delegated-admins",
         "backend-delivery:events-before",
         "backend-delivery:ring-members",
         "backend-integration:companies",
+        "backend-integration:delegated-admins",
         "backend-integration:ring-members",
         "frontend-requirements:companies",
         "frontend-requirements:events-before",
@@ -4198,6 +4242,7 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins"
       ],
       "owner": null
@@ -4366,15 +4411,38 @@
     },
     "GET /rings/managed": {
       "containers": [
-        "feature:delegated-admins"
+        "feature:delegated-admins",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
+        "project:frontend-api-guide",
         "story:delegated-admins"
       ],
+      "owner": null
+    },
+    "GET /rings/managed?limit=&skip=": {
+      "containers": [
+        "feature:delegated-admins"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:delegated-admins"
+      ],
       "owner": "feature:delegated-admins"
+    },
+    "GET /rings/managed?limit=20&skip=0": {
+      "containers": [
+        "feature:delegated-admins"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-integration:delegated-admins"
+      ],
+      "owner": null
     },
     "GET /rings/not-a-uuid/members": {
       "containers": [
@@ -4414,6 +4482,7 @@
         "backend-integration:companies",
         "backend-integration:connections",
         "backend-integration:counts",
+        "backend-integration:delegated-admins",
         "backend-integration:ring-invitations",
         "backend-integration:rings",
         "decision:D-14",
@@ -5451,6 +5520,7 @@
         "feature:ring-invitations",
         "feature:rings",
         "needs-decision:ND-46",
+        "project:frontend-api-guide",
         "task:B-13",
         "task:B-14",
         "task:B-16"
@@ -5460,6 +5530,7 @@
         "backend-delivery:delegated-admins",
         "backend-delivery:ring-access",
         "backend-delivery:rings",
+        "backend-integration:delegated-admins",
         "backend-integration:rings",
         "decision:D-46",
         "frontend-delivery:rings",
@@ -5468,6 +5539,7 @@
         "frontend-requirements:ring-invitations",
         "frontend-requirements:rings",
         "needs-decision:ND-46",
+        "project:frontend-api-guide",
         "qa-backend:companies",
         "qa-backend:ring-access",
         "qa-backend:rings",
@@ -5491,6 +5563,16 @@
         "qa-backend:view-as"
       ],
       "owner": null
+    },
+    "PATCH /rings/:ringId/admins/:userId": {
+      "containers": [
+        "feature:delegated-admins"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:delegated-admins"
+      ],
+      "owner": "feature:delegated-admins"
     },
     "PATCH /rings/:ringId/members/:userId": {
       "containers": [
@@ -5968,12 +6050,15 @@
     },
     "POST /businesses/:id/leave": {
       "containers": [
-        "feature:companies"
+        "feature:companies",
+        "feature:delegated-admins"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:companies",
+        "backend-delivery:delegated-admins",
         "backend-integration:companies",
+        "backend-integration:delegated-admins",
         "feature:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
@@ -7317,6 +7402,7 @@
         "backend-delivery:ring-members",
         "backend-integration:companies",
         "backend-integration:connections",
+        "backend-integration:delegated-admins",
         "backend-integration:ring-invitations",
         "backend-integration:ring-members",
         "feature:ring-access",
@@ -7370,6 +7456,7 @@
         "backend-delivery:event-ring-auto",
         "backend-delivery:rings",
         "backend-integration:counts",
+        "backend-integration:delegated-admins",
         "backend-integration:rings",
         "feature:counts",
         "feature:ring-access",
@@ -7588,6 +7675,7 @@
       "notes": [
         "backend-delivery:delegated-admins",
         "backend-delivery:rings",
+        "backend-integration:delegated-admins",
         "backend-integration:rings",
         "feature:rings",
         "frontend-delivery:rings",
@@ -7642,6 +7730,7 @@
     },
     "s24": {
       "containers": [
+        "feature:delegated-admins",
         "feature:files",
         "feature:ring-projection",
         "needs-decision:ND-03",
@@ -7653,6 +7742,7 @@
       "kind": "screen",
       "notes": [
         "backend-delivery:ring-projection",
+        "backend-integration:delegated-admins",
         "backend-integration:ring-projection",
         "feature:files",
         "feature:ring-projection",
@@ -8930,6 +9020,7 @@
         "backend-delivery:companies",
         "backend-delivery:delegated-admins",
         "backend-integration:companies",
+        "backend-integration:delegated-admins",
         "feature:companies",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
@@ -9007,7 +9098,7 @@
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
-      "backend-integration": 17,
+      "backend-integration": 18,
       "decision": 50,
       "feature": 48,
       "frontend-delivery": 26,
@@ -9021,21 +9112,21 @@
       "task": 32
     },
     "byLayer": {
-      "backend": 64,
+      "backend": 65,
       "business": 227,
       "frontend": 69,
       "qa": 23,
       "shared": 10
     },
-    "concepts": 434,
+    "concepts": 439,
     "decisions": 51,
-    "edges": 11575,
+    "edges": 11757,
     "features": 48,
-    "layerNotes": 184,
+    "layerNotes": 185,
     "modules": 9,
-    "notes": 425,
-    "partial": 15,
-    "placeholders": 150,
+    "notes": 426,
+    "partial": 16,
+    "placeholders": 149,
     "records": 50
   },
   "deadlines": {
@@ -9158,6 +9249,21 @@
       "to": "frontend-requirements:counts"
     },
     {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "affects",
+      "to": "backend-delivery:companies"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "affects",
+      "to": "backend-integration:companies"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "affects",
+      "to": "backend-integration:delegated-admins"
+    },
+    {
       "from": "backend-delivery:discover-hub",
       "kind": "affects",
       "to": "backend-integration:discover-hub"
@@ -9271,6 +9377,11 @@
       "from": "backend-integration:counts",
       "kind": "affects",
       "to": "frontend-requirements:counts"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "affects",
+      "to": "frontend-requirements:delegated-admins"
     },
     {
       "from": "backend-integration:discover-hub",
@@ -11208,16 +11319,6 @@
       "to": "qa-backend:code-delivery"
     },
     {
-      "from": "backend-delivery:delegated-admins",
-      "kind": "blocks",
-      "to": "backend-integration:delegated-admins"
-    },
-    {
-      "from": "backend-delivery:delegated-admins",
-      "kind": "blocks",
-      "to": "qa-backend:delegated-admins"
-    },
-    {
       "from": "backend-delivery:devices",
       "kind": "blocks",
       "to": "backend-integration:devices"
@@ -11481,11 +11582,6 @@
       "from": "backend-integration:code-delivery",
       "kind": "blocks",
       "to": "frontend-delivery:code-delivery"
-    },
-    {
-      "from": "backend-integration:delegated-admins",
-      "kind": "blocks",
-      "to": "frontend-delivery:delegated-admins"
     },
     {
       "from": "backend-integration:devices",
@@ -12818,6 +12914,11 @@
       "to": "backend-delivery:counts"
     },
     {
+      "from": "backend-integration:delegated-admins",
+      "kind": "depends",
+      "to": "backend-delivery:delegated-admins"
+    },
+    {
       "from": "backend-integration:discover-hub",
       "kind": "depends",
       "to": "backend-delivery:discover-hub"
@@ -13506,6 +13607,11 @@
       "from": "backend-delivery:counts",
       "kind": "flow",
       "to": "qa-backend:counts"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "flow",
+      "to": "backend-integration:delegated-admins"
     },
     {
       "from": "backend-delivery:discover-hub",
@@ -14246,6 +14352,11 @@
       "from": "backend-delivery:connections",
       "kind": "pending",
       "to": "story:ring-invitations"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "pending",
+      "to": "story:notifications"
     },
     {
       "from": "backend-delivery:profiles",
@@ -15050,6 +15161,14 @@
     {
       "from": "backend-delivery:badge-qr",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:badge-qr",
+      "kind": "related",
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /connections/relationship",
@@ -15845,7 +15964,10 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
-        "GET /businesses/:id"
+        "E_RING_05",
+        "GET /businesses/:id",
+        "GET /rings/:ringId/members",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -15860,8 +15982,21 @@
         "E_BUSINESS_06",
         "GET /businesses/:id",
         "GET /businesses/mine",
+        "GET /rings/:ringId/colleagues",
+        "GET /rings/:ringId/members",
         "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
+      ]
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_05",
+        "GET /businesses/:id",
+        "GET /rings/:ringId/members",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -15903,6 +16038,11 @@
       "from": "backend-delivery:companies",
       "kind": "related",
       "to": "decision:D-42"
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
+      "to": "decision:D-50"
     },
     {
       "from": "backend-delivery:companies",
@@ -15954,9 +16094,12 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_RING_05",
         "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings",
+        "GET /rings/:ringId/colleagues",
+        "GET /rings/:ringId/members",
         "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
       ]
@@ -15966,8 +16109,10 @@
       "kind": "related",
       "to": "frontend-requirements:delegated-admins",
       "via": [
+        "E_RING_05",
         "GET /businesses/:id",
-        "GET /rings"
+        "GET /rings",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -15980,6 +16125,7 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "GET /businesses/:id",
         "GET /businesses/mine"
       ]
     },
@@ -16052,6 +16198,15 @@
         "GET /views/qr/:token",
         "POST /blocks",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "backend-delivery:connections",
+      "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/colleagues"
       ]
     },
     {
@@ -16148,7 +16303,8 @@
       "kind": "related",
       "to": "backend-delivery:rings",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -16187,6 +16343,7 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/colleagues"
       ]
     },
@@ -16229,6 +16386,15 @@
         "E_RING_02",
         "GET /connections",
         "GET /connections/count"
+      ]
+    },
+    {
+      "from": "backend-delivery:connections",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -16462,6 +16628,14 @@
         "GET /views/qr/:token",
         "POST /blocks",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "backend-delivery:connections",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -16913,6 +17087,7 @@
         "DELETE /users/me",
         "E_BADGE_01",
         "E_RING_02",
+        "E_RING_05",
         "GET /connections/relationship",
         "GET /rings/:ringId/colleagues",
         "GET /views/pin/:pinName",
@@ -17340,7 +17515,6 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "GET /rings",
         "GET /rings/:id"
       ]
     },
@@ -17444,6 +17618,16 @@
         "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count"
+      ]
+    },
+    {
+      "from": "backend-delivery:counts",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
+        "GET /rings/shared-with-me"
       ]
     },
     {
@@ -17892,6 +18076,7 @@
       "via": [
         "E_RING_02",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count"
       ]
@@ -18168,7 +18353,44 @@
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
-      "to": "backend-delivery:ring-access"
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:event-ring-auto",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:events-before",
+      "via": [
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:ring-access",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
     },
     {
       "from": "backend-delivery:delegated-admins",
@@ -18178,17 +18400,71 @@
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
-      "to": "decision:D-46"
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "DELETE /rings/:ringId/admins/:userId",
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/admins",
+        "GET /rings/:ringId/members",
+        "GET /rings/managed",
+        "PATCH /rings/:id",
+        "PATCH /rings/:ringId/admins/:userId",
+        "POST /businesses/:id/leave",
+        "POST /rings/:ringId/admins"
+      ]
     },
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
-      "to": "decision:D-47"
+      "to": "backend-integration:ring-access",
+      "via": [
+        "E_RING_05"
+      ]
     },
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
-      "to": "decision:D-48"
+      "to": "backend-integration:ring-invitations",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-integration:ring-members",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-46",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-48",
+      "via": [
+        "GET /rings/:id"
+      ]
     },
     {
       "from": "backend-delivery:delegated-admins",
@@ -18203,7 +18479,325 @@
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
+      "to": "feature:companies",
+      "via": [
+        "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:post-event",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:rings",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:cleanup-jobs",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:delegated-admins",
+      "via": [
+        "DELETE /rings/:ringId/admins/:userId",
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/admins",
+        "GET /rings/:ringId/members",
+        "GET /rings/managed",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:events-during",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:meetings",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:pincast",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:post-event",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:widgets",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "needs-decision:ND-46",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "needs-decision:ND-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "needs-decision:ND-48",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "project:agent-rules",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "project:api-conventions",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "project:docs-tree",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "project:frontend-agent-prompt",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/managed",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
       "to": "project:ring-access-model"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "qa-backend:ring-invitations",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:badge-qr",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:companies",
+      "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/members",
+        "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:connections",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:counts",
+      "via": [
+        "GET /rings/:id",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:delegated-admins",
+      "via": [
+        "DELETE /rings/:ringId/admins/:userId",
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/admins",
+        "GET /rings/managed",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:notifications"
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:post-event",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "task:B-15",
+      "via": [
+        "E_RING_02"
+      ]
     },
     {
       "from": "backend-delivery:discover-hub",
@@ -19618,6 +20212,14 @@
     {
       "from": "backend-delivery:pincast",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:pincast",
+      "kind": "related",
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /connections/relationship",
@@ -20850,6 +21452,17 @@
     {
       "from": "backend-delivery:ring-access",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-access",
+      "kind": "related",
       "to": "backend-integration:ring-invitations",
       "via": [
         "GET /rings/shared-with-me",
@@ -21269,8 +21882,17 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "GET /rings/:ringId/colleagues",
         "GET /rings/invitations/mine",
         "GET /rings/join-requests/mine"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-invitations",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "GET /rings/shared-with-me"
       ]
     },
     {
@@ -21635,10 +22257,20 @@
     {
       "from": "backend-delivery:ring-members",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-members",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05"
+        "E_RING_05",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -21696,6 +22328,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "E_RING_07"
       ]
     },
@@ -21712,6 +22345,7 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/colleagues",
         "GET /rings/:ringId/members"
       ]
@@ -21722,6 +22356,16 @@
       "to": "backend-integration:counts",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-members",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -21827,6 +22471,14 @@
       "to": "frontend-delivery:badge-qr",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-members",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -21941,27 +22593,10 @@
     {
       "from": "backend-delivery:ring-members",
       "kind": "related",
-      "to": "frontend-requirements:files",
-      "via": [
-        "E_RING_05"
-      ]
-    },
-    {
-      "from": "backend-delivery:ring-members",
-      "kind": "related",
       "to": "frontend-requirements:meetings",
       "via": [
         "E_RING_02",
         "E_RING_07"
-      ]
-    },
-    {
-      "from": "backend-delivery:ring-members",
-      "kind": "related",
-      "to": "frontend-requirements:photo-library",
-      "via": [
-        "E_RING_02",
-        "E_RING_05"
       ]
     },
     {
@@ -21979,17 +22614,6 @@
       "via": [
         "E_RING_02",
         "E_RING_07"
-      ]
-    },
-    {
-      "from": "backend-delivery:ring-members",
-      "kind": "related",
-      "to": "frontend-requirements:ring-access",
-      "via": [
-        "E_RING_02",
-        "E_RING_05",
-        "GET /connections/:userId",
-        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -22107,7 +22731,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -22130,40 +22755,9 @@
     {
       "from": "backend-delivery:ring-members",
       "kind": "related",
-      "to": "qa-backend:files",
-      "via": [
-        "E_RING_02",
-        "E_RING_05"
-      ]
-    },
-    {
-      "from": "backend-delivery:ring-members",
-      "kind": "related",
-      "to": "qa-backend:photo-library",
-      "via": [
-        "E_RING_02",
-        "E_RING_05"
-      ]
-    },
-    {
-      "from": "backend-delivery:ring-members",
-      "kind": "related",
       "to": "qa-backend:pincast",
       "via": [
         "E_RING_02"
-      ]
-    },
-    {
-      "from": "backend-delivery:ring-members",
-      "kind": "related",
-      "to": "qa-backend:ring-access",
-      "via": [
-        "DELETE /rings/:ringId/members/:userId",
-        "E_RING_02",
-        "E_RING_05",
-        "GET /rings/:ringId/members",
-        "POST /rings/:ringId/members",
-        "POST /rings/:ringId/members/:userId/reassign"
       ]
     },
     {
@@ -22320,6 +22914,14 @@
     {
       "from": "backend-delivery:ring-projection",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "related",
       "to": "backend-delivery:counts",
       "via": [
         "E_RING_02"
@@ -22365,6 +22967,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/projection"
       ]
     },
@@ -22387,9 +22990,26 @@
     {
       "from": "backend-delivery:ring-projection",
       "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "related",
       "to": "backend-integration:counts",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -22478,6 +23098,14 @@
       "to": "frontend-delivery:badge-qr",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -22717,7 +23345,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -22892,6 +23521,9 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
         "PATCH /rings/:id"
       ]
     },
@@ -22918,6 +23550,18 @@
       "via": [
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "backend-delivery:rings",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -23050,6 +23694,7 @@
       "to": "frontend-requirements:companies",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
@@ -23062,6 +23707,7 @@
       "to": "frontend-requirements:delegated-admins",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/:id",
         "GET /rings/shared-with-me",
@@ -23142,6 +23788,7 @@
         "E_RING_10",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
+        "PATCH /rings/:id",
         "POST /rings/:id/copy"
       ]
     },
@@ -23190,6 +23837,7 @@
       "to": "qa-backend:ring-invitations",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
       ]
@@ -23203,6 +23851,7 @@
         "E_RING_01",
         "E_RING_02",
         "E_RING_04",
+        "E_RING_05",
         "E_RING_06",
         "E_RING_07",
         "E_RING_08",
@@ -23985,6 +24634,14 @@
       "via": [
         "E_RING_02",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:badge-qr",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -24784,7 +25441,10 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
-        "GET /businesses/:id"
+        "E_RING_05",
+        "GET /businesses/:id",
+        "GET /rings/:ringId/members",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -24825,6 +25485,17 @@
     {
       "from": "backend-integration:companies",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_05",
+        "GET /businesses/:id",
+        "GET /rings/:ringId/members",
+        "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
         "GET /views/ring/:ringId"
@@ -24859,14 +25530,6 @@
     {
       "from": "backend-integration:companies",
       "kind": "related",
-      "to": "backend-integration:ring-projection",
-      "via": [
-        "GET /views/ring/:ringId"
-      ]
-    },
-    {
-      "from": "backend-integration:companies",
-      "kind": "related",
       "to": "decision:D-16"
     },
     {
@@ -24883,6 +25546,11 @@
       "from": "backend-integration:companies",
       "kind": "related",
       "to": "decision:D-42"
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
+      "to": "decision:D-50"
     },
     {
       "from": "backend-integration:companies",
@@ -24941,6 +25609,7 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_RING_05",
         "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings/:ringId/colleagues",
@@ -24956,6 +25625,7 @@
       "kind": "related",
       "to": "frontend-requirements:delegated-admins",
       "via": [
+        "E_RING_05",
         "GET /businesses/:id",
         "GET /rings/:ringId/members"
       ]
@@ -24984,14 +25654,6 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "GET /businesses/mine"
-      ]
-    },
-    {
-      "from": "backend-integration:companies",
-      "kind": "related",
-      "to": "frontend-requirements:files",
-      "via": [
-        "GET /views/ring/:ringId"
       ]
     },
     {
@@ -25045,6 +25707,7 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings/:ringId/colleagues",
         "GET /views/ring/:ringId"
@@ -25102,6 +25765,7 @@
       "kind": "related",
       "to": "qa-backend:ring-invitations",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/colleagues",
         "GET /rings/:ringId/members",
         "GET /rings/invitations/mine",
@@ -25226,6 +25890,7 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "E_RING_05",
         "GET /rings"
       ]
     },
@@ -25247,8 +25912,7 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05",
-        "GET /rings"
+        "E_RING_05"
       ]
     },
     {
@@ -25354,6 +26018,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/shared-with-me"
       ]
@@ -25393,6 +26058,14 @@
     {
       "from": "backend-integration:connections",
       "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
       "to": "backend-integration:counts",
       "via": [
         "E_RING_02",
@@ -25400,6 +26073,15 @@
         "GET /connections/count",
         "GET /rings",
         "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -25642,6 +26324,14 @@
         "GET /views/qr/:token",
         "POST /blocks",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -26166,6 +26856,7 @@
         "DELETE /users/me",
         "E_BADGE_01",
         "E_RING_02",
+        "E_RING_05",
         "GET /connections/relationship",
         "GET /rings",
         "GET /views/pin/:pinName",
@@ -26642,7 +27333,6 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "GET /rings",
         "GET /rings/:id"
       ]
     },
@@ -26722,6 +27412,16 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "backend-integration:counts",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
         "GET /rings/shared-with-me"
       ]
     },
@@ -27183,6 +27883,7 @@
       "via": [
         "E_RING_02",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count"
       ]
@@ -27452,6 +28153,402 @@
     },
     {
       "from": "backend-integration:counts",
+      "kind": "related",
+      "to": "task:B-15",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:event-ring-auto",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:events-before",
+      "via": [
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-integration:ring-access",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-integration:ring-invitations",
+      "via": [
+        "E_RING_05",
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-integration:ring-members",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-14"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-18"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-46",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-48",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-49"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-50"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:post-event",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:rings",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:cleanup-jobs",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:delegated-admins",
+      "via": [
+        "DELETE /rings/:ringId/admins/:userId",
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/admins",
+        "GET /rings/:ringId/members",
+        "GET /rings/managed",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:events-during",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:meetings",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:pincast",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:post-event",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "frontend-requirements:widgets",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "needs-decision:ND-46",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "needs-decision:ND-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "needs-decision:ND-48",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "project:agent-rules",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "project:api-conventions",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "project:docs-tree",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "project:frontend-agent-prompt",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/managed",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "qa-backend:ring-invitations",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members",
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:badge-qr",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:companies",
+      "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:connections",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:counts",
+      "via": [
+        "GET /rings/:id",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:delegated-admins",
+      "via": [
+        "DELETE /rings/:ringId/admins/:userId",
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/admins",
+        "GET /rings/managed",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:notifications"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:post-event",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
       "kind": "related",
       "to": "task:B-15",
       "via": [
@@ -28895,8 +29992,7 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
-        "E_RING_02",
-        "GET /rings"
+        "E_RING_02"
       ]
     },
     {
@@ -28974,6 +30070,14 @@
       "via": [
         "E_RING_02",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:pincast",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -30231,6 +31335,7 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "GET /rings/:ringId/colleagues",
         "GET /rings/invitations/mine",
         "GET /rings/join-requests/mine"
       ]
@@ -30483,8 +31588,17 @@
     {
       "from": "backend-integration:ring-projection",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:ring-projection",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
+        "E_RING_02",
         "E_RING_05"
       ]
     },
@@ -30501,6 +31615,7 @@
       "kind": "related",
       "to": "backend-delivery:rings",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/projection",
         "POST /rings/:id/copy"
       ]
@@ -30512,6 +31627,24 @@
       "via": [
         "GET /files/content/:token",
         "GET /rings/:ringId/projection"
+      ]
+    },
+    {
+      "from": "backend-integration:ring-projection",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "backend-integration:ring-projection",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -30576,6 +31709,14 @@
       "from": "backend-integration:ring-projection",
       "kind": "related",
       "to": "decision:D-46",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:ring-projection",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
       "via": [
         "E_RING_05"
       ]
@@ -30689,6 +31830,14 @@
       "from": "backend-integration:ring-projection",
       "kind": "related",
       "to": "needs-decision:ND-46",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-integration:ring-projection",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
       "via": [
         "E_RING_05"
       ]
@@ -30818,6 +31967,9 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
         "PATCH /rings/:id"
       ]
     },
@@ -30852,6 +32004,18 @@
       "via": [
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "backend-integration:rings",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -31061,6 +32225,7 @@
         "E_RING_10",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
+        "PATCH /rings/:id",
         "POST /rings/:id/copy"
       ]
     },
@@ -31299,6 +32464,14 @@
       "from": "backend-integration:view-as",
       "kind": "related",
       "to": "backend-integration:counts",
+      "via": [
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "backend-integration:view-as",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
       "via": [
         "GET /rings/shared-with-me"
       ]
@@ -34755,6 +35928,14 @@
     {
       "from": "frontend-delivery:badge-qr",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "frontend-delivery:badge-qr",
+      "kind": "related",
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /connections/relationship",
@@ -35496,7 +36677,10 @@
     {
       "from": "frontend-delivery:companies",
       "kind": "related",
-      "to": "frontend-requirements:companies"
+      "to": "frontend-requirements:companies",
+      "via": [
+        "E_RING_05"
+      ]
     },
     {
       "from": "frontend-delivery:companies",
@@ -35970,6 +37154,16 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "frontend-delivery:counts",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
         "GET /rings/shared-with-me"
       ]
     },
@@ -37068,14 +38262,6 @@
     {
       "from": "frontend-delivery:pincast",
       "kind": "related",
-      "to": "backend-delivery:delegated-admins",
-      "via": [
-        "GET /rings"
-      ]
-    },
-    {
-      "from": "frontend-delivery:pincast",
-      "kind": "related",
       "to": "backend-delivery:event-ring-auto",
       "via": [
         "GET /rings"
@@ -37838,6 +39024,7 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "GET /rings/:ringId/colleagues",
         "GET /rings/invitations/mine",
         "GET /rings/join-requests/mine"
       ]
@@ -37848,6 +39035,14 @@
       "to": "backend-delivery:ring-members",
       "via": [
         "GET /rings/:ringId/colleagues"
+      ]
+    },
+    {
+      "from": "frontend-delivery:ring-invitations",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "GET /rings/shared-with-me"
       ]
     },
     {
@@ -38100,7 +39295,9 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "GET /rings/:ringId/colleagues",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -38108,7 +39305,7 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
-        "GET /rings"
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -38169,6 +39366,14 @@
       "to": "backend-integration:companies",
       "via": [
         "GET /rings/:ringId/colleagues",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "frontend-delivery:ring-members",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
         "GET /rings/:ringId/members"
       ]
     },
@@ -38923,14 +40128,6 @@
       "from": "frontend-delivery:view-as",
       "kind": "related",
       "to": "backend-delivery:companies",
-      "via": [
-        "GET /rings"
-      ]
-    },
-    {
-      "from": "frontend-delivery:view-as",
-      "kind": "related",
-      "to": "backend-delivery:delegated-admins",
       "via": [
         "GET /rings"
       ]
@@ -39761,8 +40958,10 @@
       "via": [
         "E_RING_02",
         "E_RING_05",
-        "GET /rings",
-        "PATCH /rings/:id"
+        "GET /rings/:id",
+        "GET /rings/:ringId/members",
+        "PATCH /rings/:id",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -39819,6 +41018,19 @@
       "to": "backend-integration:account",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "frontend-requirements:companies",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/members",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -40263,10 +41475,12 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
-        "GET /views/ring/:ringId"
+        "GET /views/ring/:ringId",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -40548,6 +41762,7 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "E_RING_05",
         "GET /rings"
       ]
     },
@@ -40569,8 +41784,7 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05",
-        "GET /rings"
+        "E_RING_05"
       ]
     },
     {
@@ -40684,6 +41898,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/:ringId/projection",
         "GET /rings/shared-with-me"
@@ -40719,6 +41934,7 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
       ]
@@ -40731,6 +41947,16 @@
         "E_RING_02",
         "GET /connections/count",
         "GET /rings",
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "frontend-requirements:connections",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me"
       ]
     },
@@ -40975,6 +42201,14 @@
         "GET /views/qr/:token",
         "POST /blocks",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "frontend-requirements:connections",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -41447,6 +42681,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
@@ -41977,6 +43212,16 @@
     {
       "from": "frontend-requirements:counts",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "frontend-requirements:counts",
+      "kind": "related",
       "to": "backend-integration:ring-invitations",
       "via": [
         "GET /rings/shared-with-me"
@@ -42259,18 +43504,6 @@
     {
       "from": "frontend-requirements:delegated-admins",
       "kind": "related",
-      "to": "backend-delivery:delegated-admins",
-      "via": [
-        "E_RING_02",
-        "E_RING_05",
-        "GET /rings",
-        "GET /rings/:id",
-        "PATCH /rings/:id"
-      ]
-    },
-    {
-      "from": "frontend-requirements:delegated-admins",
-      "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
@@ -42399,6 +43632,14 @@
       "to": "frontend-delivery:auth",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -42589,7 +43830,10 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
-        "GET /rings"
+        "E_RING_05",
+        "GET /rings",
+        "GET /rings/:id",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -43605,6 +44849,14 @@
     {
       "from": "frontend-requirements:files",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_05"
@@ -43645,6 +44897,14 @@
     {
       "from": "frontend-requirements:files",
       "kind": "related",
+      "to": "backend-delivery:ring-members",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "E_FILE_04",
@@ -43658,6 +44918,7 @@
       "kind": "related",
       "to": "backend-delivery:rings",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/projection"
       ]
     },
@@ -43667,6 +44928,23 @@
       "to": "backend-delivery:view-as",
       "via": [
         "GET /rings/:ringId/projection"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -43758,6 +45036,14 @@
       "from": "frontend-requirements:files",
       "kind": "related",
       "to": "decision:D-46",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
       "via": [
         "E_RING_05"
       ]
@@ -43959,7 +45245,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_FILE_01"
+        "E_FILE_01",
+        "E_RING_05"
       ]
     },
     {
@@ -44285,6 +45572,14 @@
     {
       "from": "frontend-requirements:photo-library",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
@@ -44343,6 +45638,15 @@
     {
       "from": "frontend-requirements:photo-library",
       "kind": "related",
+      "to": "backend-delivery:ring-members",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "E_FILE_04",
@@ -44359,6 +45663,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/projection"
       ]
     },
@@ -44376,6 +45681,23 @@
       "to": "backend-integration:account",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -44464,6 +45786,14 @@
       "via": [
         "GET /profiles",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -44783,7 +46113,8 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -45083,14 +46414,6 @@
       "to": "backend-delivery:counts",
       "via": [
         "E_RING_02",
-        "GET /rings"
-      ]
-    },
-    {
-      "from": "frontend-requirements:pincast",
-      "kind": "related",
-      "to": "backend-delivery:delegated-admins",
-      "via": [
         "GET /rings"
       ]
     },
@@ -46149,10 +47472,20 @@
     {
       "from": "frontend-requirements:ring-access",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-access",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05"
+        "E_RING_05",
+        "GET /rings/:ringId/members",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -46182,6 +47515,17 @@
     {
       "from": "frontend-requirements:ring-access",
       "kind": "related",
+      "to": "backend-delivery:ring-members",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /connections/:userId",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-access",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "E_RING_02",
@@ -46194,6 +47538,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
         "PATCH /rings/:id",
@@ -46216,9 +47561,22 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/members",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-access",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -46352,6 +47710,14 @@
       "to": "feature:rings",
       "via": [
         "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-access",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -46641,6 +48007,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
         "GET /views/ring/:ringId",
@@ -46971,7 +48338,9 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
-        "GET /rings"
+        "E_RING_05",
+        "GET /rings",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -46981,7 +48350,7 @@
       "via": [
         "E_RING_02",
         "E_RING_05",
-        "GET /rings"
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -47041,6 +48410,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings"
       ]
     },
@@ -47049,7 +48419,18 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/colleagues",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-members",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/members"
       ]
     },
@@ -47182,6 +48563,14 @@
       "to": "frontend-delivery:auth",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-members",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -47477,6 +48866,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings"
       ]
     },
@@ -47715,10 +49105,19 @@
     {
       "from": "frontend-requirements:ring-projection",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-projection",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05"
+        "E_RING_05",
+        "GET /rings/:id"
       ]
     },
     {
@@ -47760,6 +49159,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/projection",
         "GET /views/ring/:ringId"
       ]
@@ -47778,7 +49178,18 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-projection",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id"
       ]
     },
     {
@@ -47859,6 +49270,14 @@
       "to": "frontend-delivery:account",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-projection",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -48130,6 +49549,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /views/ring/:ringId"
       ]
     },
@@ -48360,6 +49780,9 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
         "PATCH /rings/:id"
       ]
     },
@@ -48399,6 +49822,18 @@
       "via": [
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:rings",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -48589,7 +50024,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -48775,14 +50211,6 @@
       "from": "frontend-requirements:view-as",
       "kind": "related",
       "to": "backend-delivery:companies",
-      "via": [
-        "GET /rings"
-      ]
-    },
-    {
-      "from": "frontend-requirements:view-as",
-      "kind": "related",
-      "to": "backend-delivery:delegated-admins",
       "via": [
         "GET /rings"
       ]
@@ -51882,6 +53310,14 @@
     {
       "from": "qa-backend:badge-qr",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:badge-qr",
+      "kind": "related",
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /connections/relationship",
@@ -52635,7 +54071,9 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
-        "GET /businesses/:id"
+        "GET /businesses/:id",
+        "PATCH /rings/:id",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -52646,6 +54084,16 @@
         "GET /rings/invitations/mine",
         "GET /rings/join-requests/mine",
         "POST /rings/join-codes/resolve"
+      ]
+    },
+    {
+      "from": "qa-backend:companies",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "GET /businesses/:id",
+        "PATCH /rings/:id",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -52752,6 +54200,7 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "GET /businesses/:id",
         "GET /businesses/mine"
       ]
     },
@@ -52835,6 +54284,7 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "E_RING_05",
         "GET /rings"
       ]
     },
@@ -52856,8 +54306,7 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05",
-        "GET /rings"
+        "E_RING_05"
       ]
     },
     {
@@ -52957,6 +54406,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/shared-with-me"
       ]
@@ -52998,6 +54448,7 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me"
       ]
@@ -53011,6 +54462,16 @@
         "GET /connections",
         "GET /connections/count",
         "GET /rings",
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me"
       ]
     },
@@ -53260,6 +54721,14 @@
         "GET /views/qr/:token",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
+      ]
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -53735,6 +55204,7 @@
         "DELETE /users/me",
         "E_BADGE_01",
         "E_RING_02",
+        "E_RING_05",
         "GET /connections/relationship",
         "GET /rings",
         "GET /rings/shared-with-me",
@@ -54190,7 +55660,6 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "GET /rings",
         "GET /rings/:id"
       ]
     },
@@ -54292,6 +55761,16 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "qa-backend:counts",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
         "GET /rings/shared-with-me"
       ]
     },
@@ -54852,6 +56331,7 @@
         "DELETE /users/me",
         "E_RING_02",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
         "POST /blocks",
@@ -55877,8 +57357,17 @@
     {
       "from": "qa-backend:files",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
+        "E_RING_02",
         "E_RING_05"
       ]
     },
@@ -55914,6 +57403,15 @@
     {
       "from": "qa-backend:files",
       "kind": "related",
+      "to": "backend-delivery:ring-members",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "E_FILE_04",
@@ -55928,6 +57426,7 @@
       "kind": "related",
       "to": "backend-delivery:rings",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/projection"
       ]
     },
@@ -55938,6 +57437,23 @@
       "via": [
         "GET /rings/:ringId/projection",
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -56039,6 +57555,14 @@
       "to": "feature:discover-hub",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -56293,6 +57817,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_RING_05",
         "GET /views/pin/:pinName"
       ]
     },
@@ -56567,6 +58092,14 @@
     {
       "from": "qa-backend:photo-library",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
@@ -56632,6 +58165,15 @@
     {
       "from": "qa-backend:photo-library",
       "kind": "related",
+      "to": "backend-delivery:ring-members",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "E_FILE_04",
@@ -56650,6 +58192,7 @@
       "via": [
         "DELETE /rings/:id",
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/projection",
         "POST /rings"
       ]
@@ -56671,6 +58214,23 @@
       "to": "backend-integration:account",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -56797,6 +58357,14 @@
       "via": [
         "GET /profiles",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -57211,6 +58779,7 @@
       "via": [
         "E_FILE_01",
         "E_RING_02",
+        "E_RING_05",
         "GET /views/pin/:pinName"
       ]
     },
@@ -57716,6 +59285,14 @@
       "from": "qa-backend:pincast",
       "kind": "related",
       "to": "backend-integration:counts",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:pincast",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
       "via": [
         "E_RING_02"
       ]
@@ -58975,10 +60552,20 @@
     {
       "from": "qa-backend:ring-access",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-access",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
         "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/members",
         "PATCH /rings/:id"
       ]
     },
@@ -59018,6 +60605,19 @@
     {
       "from": "qa-backend:ring-access",
       "kind": "related",
+      "to": "backend-delivery:ring-members",
+      "via": [
+        "DELETE /rings/:ringId/members/:userId",
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:ringId/members",
+        "POST /rings/:ringId/members",
+        "POST /rings/:ringId/members/:userId/reassign"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-access",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "E_RING_02",
@@ -59033,6 +60633,7 @@
       "via": [
         "DELETE /rings/:id",
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
         "GET /views/ring/:ringId",
@@ -59057,9 +60658,23 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/:ringId/members",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-access",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/:ringId/members",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -59190,6 +60805,14 @@
       "to": "feature:rings",
       "via": [
         "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-access",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -59502,11 +61125,13 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
         "GET /views/pin/:pinName",
         "GET /views/ring/:ringId",
-        "GET /views/user/:userId/perspectives"
+        "GET /views/user/:userId/perspectives",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -59766,17 +61391,11 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/colleagues",
+        "GET /rings/:ringId/members",
         "GET /rings/invitations/mine",
         "GET /rings/join-requests/mine"
-      ]
-    },
-    {
-      "from": "qa-backend:ring-invitations",
-      "kind": "related",
-      "to": "backend-delivery:delegated-admins",
-      "via": [
-        "E_RING_02",
-        "E_RING_05"
       ]
     },
     {
@@ -59910,6 +61529,7 @@
       "kind": "related",
       "to": "frontend-delivery:companies",
       "via": [
+        "E_RING_05",
         "PUT /rings/:ringId/my-card"
       ]
     },
@@ -60133,6 +61753,7 @@
       "via": [
         "E_RING_02",
         "E_RING_03",
+        "E_RING_05",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
@@ -60326,10 +61947,20 @@
     {
       "from": "qa-backend:ring-members",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-members",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "E_RING_05"
+        "E_RING_05",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -60372,6 +62003,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "E_RING_07"
       ]
     },
@@ -60380,6 +62012,17 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
+        "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-members",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/members"
       ]
     },
@@ -60453,6 +62096,14 @@
       "from": "qa-backend:ring-members",
       "kind": "related",
       "to": "decision:D-46",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-members",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
       "via": [
         "E_RING_05"
       ]
@@ -60659,7 +62310,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -60798,6 +62450,14 @@
     {
       "from": "qa-backend:ring-projection",
       "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
@@ -60826,6 +62486,7 @@
       "to": "backend-delivery:rings",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings/:ringId/projection",
         "GET /views/ring/:ringId"
       ]
@@ -60845,7 +62506,17 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -60916,6 +62587,14 @@
       "from": "qa-backend:ring-projection",
       "kind": "related",
       "to": "decision:D-46",
+      "via": [
+        "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
       "via": [
         "E_RING_05"
       ]
@@ -61209,6 +62888,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /views/ring/:ringId"
       ]
     },
@@ -61409,6 +63089,7 @@
       "kind": "related",
       "to": "backend-delivery:companies",
       "via": [
+        "E_RING_05",
         "GET /rings"
       ]
     },
@@ -61419,7 +63100,6 @@
       "via": [
         "E_RING_02",
         "E_RING_05",
-        "GET /rings",
         "GET /rings/:id",
         "PATCH /rings/:id"
       ]
@@ -61500,8 +63180,21 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "E_RING_05",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "E_RING_05",
+        "GET /rings/:id",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -61642,6 +63335,14 @@
       "to": "frontend-delivery:auth",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_RING_05"
       ]
     },
     {
@@ -61976,12 +63677,15 @@
       "via": [
         "E_RING_01",
         "E_RING_02",
+        "E_RING_05",
         "E_RING_09",
         "E_RING_10",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
         "GET /views/ring/:ringId",
+        "PATCH /rings/:id",
         "POST /rings/:id/copy"
       ]
     },
@@ -63469,14 +65173,6 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
-      "to": "backend-delivery:delegated-admins",
-      "via": [
-        "GET /rings"
-      ]
-    },
-    {
-      "from": "qa-frontend:auth",
-      "kind": "related",
       "to": "backend-delivery:devices",
       "via": [
         "POST /auth/logout-everywhere"
@@ -64453,7 +66149,6 @@
       "to": "backend-delivery:delegated-admins",
       "via": [
         "E_RING_02",
-        "GET /rings",
         "GET /rings/:id"
       ]
     },
@@ -64550,6 +66245,16 @@
       "kind": "related",
       "to": "backend-integration:companies",
       "via": [
+        "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "qa-frontend:counts",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
         "GET /rings/shared-with-me"
       ]
     },
@@ -65011,6 +66716,7 @@
       "via": [
         "E_RING_02",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count"
       ]
@@ -65671,6 +67377,14 @@
       "from": "qa-frontend:photo-library",
       "kind": "related",
       "to": "backend-delivery:rings",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-frontend:photo-library",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
       "via": [
         "E_RING_02"
       ]
@@ -69450,7 +71164,6 @@
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
       "via": [
-        "GET /rings",
         "PATCH /rings/:id"
       ]
     },
@@ -69527,6 +71240,14 @@
       "to": "backend-integration:counts",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "task:B-13",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -69872,7 +71593,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -70156,6 +71878,14 @@
     {
       "from": "task:B-14",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "task:B-14",
+      "kind": "related",
       "to": "backend-integration:rings",
       "via": [
         "PATCH /rings/:id"
@@ -70214,6 +71944,14 @@
       "from": "task:B-14",
       "kind": "related",
       "to": "needs-decision:ND-46",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "task:B-14",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
       "via": [
         "PATCH /rings/:id"
       ]
@@ -70561,6 +72299,14 @@
     {
       "from": "task:B-16",
       "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "task:B-16",
+      "kind": "related",
       "to": "backend-integration:ring-projection",
       "via": [
         "POST /rings/:id/copy"
@@ -70703,6 +72449,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "PATCH /rings/:id",
         "POST /rings/:id/copy"
       ]
     },
@@ -75226,6 +76973,15 @@
     {
       "from": "decision:D-46",
       "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "decision:D-46",
+      "kind": "shares",
       "to": "task:B-13",
       "via": [
         "PATCH /rings/:id"
@@ -75352,6 +77108,14 @@
       ]
     },
     {
+      "from": "decision:D-47",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
       "from": "decision:D-48",
       "kind": "shares",
       "to": "feature:cleanup-jobs",
@@ -75443,6 +77207,14 @@
       "from": "decision:D-48",
       "kind": "shares",
       "to": "needs-decision:ND-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "decision:D-48",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
       "via": [
         "GET /rings/:id"
       ]
@@ -77882,7 +79654,8 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
-        "GET /rings"
+        "GET /rings",
+        "GET /rings/:id"
       ]
     },
     {
@@ -78118,9 +79891,11 @@
         "GET /businesses/:id",
         "GET /rings",
         "GET /rings/:id",
+        "GET /rings/:ringId/members",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
-        "PATCH /rings/:ringId/projection"
+        "PATCH /rings/:ringId/projection",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -78484,11 +80259,15 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_RING_05",
+        "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
+        "PATCH /rings/:id",
         "POST /rings/:ringId/leave",
         "PUT /rings/:ringId/my-card"
       ]
@@ -79116,6 +80895,7 @@
         "E_AUTH_04",
         "E_BADGE_01",
         "E_RING_02",
+        "E_RING_05",
         "GET /connections/relationship",
         "GET /rings",
         "GET /rings/:ringId/colleagues",
@@ -79314,6 +81094,7 @@
         "E_RING_02",
         "GET /rings",
         "GET /rings/:id",
+        "GET /rings/:ringId/members",
         "GET /rings/shared-with-me"
       ]
     },
@@ -79587,6 +81368,7 @@
         "DELETE /users/me",
         "E_RING_02",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count"
       ]
@@ -79713,7 +81495,8 @@
       "to": "feature:events-before",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "GET /rings/:ringId/members"
       ]
     },
     {
@@ -79843,6 +81626,7 @@
         "E_RING_05",
         "GET /rings",
         "GET /rings/:id",
+        "GET /rings/:ringId/members",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
         "PATCH /rings/:ringId/projection",
@@ -79860,6 +81644,7 @@
         "GET /rings",
         "GET /rings/:ringId/invitations",
         "GET /rings/:ringId/join-requests",
+        "GET /rings/:ringId/members",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id"
       ]
@@ -79875,6 +81660,7 @@
         "GET /rings",
         "GET /rings/:ringId/invitations",
         "GET /rings/:ringId/join-requests",
+        "GET /rings/:ringId/members",
         "GET /rings/:ringId/members?name=",
         "POST /rings/:ringId/members"
       ]
@@ -80025,8 +81811,13 @@
       "via": [
         "E_AUTH_04",
         "E_RING_02",
+        "E_RING_05",
+        "GET /businesses/:id",
         "GET /rings",
-        "GET /rings/shared-with-me"
+        "GET /rings/:id",
+        "GET /rings/managed",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -81550,6 +83341,7 @@
         "E_RING_01",
         "E_RING_02",
         "GET /rings",
+        "GET /rings/:id",
         "GET /views/ring/:ringId"
       ]
     },
@@ -82010,7 +83802,8 @@
       "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "GET /rings/:id"
       ]
     },
     {
@@ -82603,6 +84396,7 @@
       "via": [
         "E_FILE_01",
         "E_RING_02",
+        "E_RING_05",
         "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
@@ -83269,6 +85063,7 @@
       "via": [
         "E_RING_01",
         "E_RING_02",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId"
       ]
@@ -83826,7 +85621,8 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_05"
       ]
     },
     {
@@ -84398,6 +86194,7 @@
         "E_RING_02",
         "E_RING_10",
         "GET /rings",
+        "GET /rings/:id",
         "GET /views/ring/:ringId"
       ]
     },
@@ -84940,7 +86737,9 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
         "GET /views/pin",
@@ -84948,6 +86747,7 @@
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives",
+        "PATCH /rings/:id",
         "POST /blocks",
         "POST /rings/:id/copy"
       ]
@@ -85262,12 +87062,14 @@
         "E_AUTH_04",
         "E_RING_02",
         "E_RING_03",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
         "GET /views/pin",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives",
+        "PATCH /rings/:id",
         "POST /blocks",
         "POST /rings/:ringId/leave",
         "PUT /rings/:ringId/my-card"
@@ -85528,6 +87330,7 @@
       "via": [
         "DELETE /users/me",
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /views/pin/:pinName"
@@ -85749,7 +87552,9 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /rings",
+        "GET /rings/:id",
         "GET /views/ring/:ringId",
         "POST /rings/:id/copy"
       ]
@@ -86030,12 +87835,15 @@
       "via": [
         "E_RING_01",
         "E_RING_02",
+        "E_RING_05",
         "E_RING_09",
         "E_RING_10",
         "GET /rings",
+        "GET /rings/:id",
         "GET /rings/shared-with-me",
         "GET /rings/shared-with-me/count",
         "GET /views/ring/:ringId",
+        "PATCH /rings/:id",
         "POST /rings/:id/copy"
       ]
     },
@@ -86572,6 +88380,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "E_RING_05",
         "GET /views/ring/:ringId"
       ]
     },
@@ -87300,6 +89109,15 @@
     {
       "from": "needs-decision:ND-46",
       "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_RING_05",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-46",
+      "kind": "shares",
       "to": "task:B-13",
       "via": [
         "PATCH /rings/:id"
@@ -87325,6 +89143,22 @@
       "from": "needs-decision:ND-47",
       "kind": "shares",
       "to": "needs-decision:ND-48",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-47",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-48",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
       "via": [
         "GET /rings/:id"
       ]
@@ -87713,7 +89547,16 @@
       "kind": "shares",
       "to": "task:B-13",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "project:frontend-api-guide",
+      "kind": "shares",
+      "to": "task:B-14",
+      "via": [
+        "PATCH /rings/:id"
       ]
     },
     {
@@ -87730,6 +89573,7 @@
       "kind": "shares",
       "to": "task:B-16",
       "via": [
+        "PATCH /rings/:id",
         "POST /rings/:id/copy"
       ]
     },
@@ -91263,6 +93107,11 @@
     {
       "from": "backend-delivery:companies",
       "kind": "wikilink",
+      "to": "story:delegated-admins"
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "wikilink",
       "to": "story:ring-access"
     },
     {
@@ -91303,12 +93152,7 @@
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "wikilink",
-      "to": "story:delegated-admins"
-    },
-    {
-      "from": "backend-delivery:delegated-admins",
-      "kind": "wikilink",
-      "to": "story:notifications"
+      "to": "project:frontend-contract"
     },
     {
       "from": "backend-delivery:devices",
@@ -91558,11 +93402,6 @@
     {
       "from": "backend-delivery:ring-invitations",
       "kind": "wikilink",
-      "to": "feature:delegated-admins"
-    },
-    {
-      "from": "backend-delivery:ring-invitations",
-      "kind": "wikilink",
       "to": "feature:notifications"
     },
     {
@@ -91629,11 +93468,6 @@
       "from": "backend-delivery:rings",
       "kind": "wikilink",
       "to": "feature:cleanup-jobs"
-    },
-    {
-      "from": "backend-delivery:rings",
-      "kind": "wikilink",
-      "to": "feature:delegated-admins"
     },
     {
       "from": "backend-delivery:rings",
@@ -91783,6 +93617,11 @@
     {
       "from": "backend-integration:companies",
       "kind": "wikilink",
+      "to": "feature:delegated-admins"
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "wikilink",
       "to": "feature:exhibitor"
     },
     {
@@ -91814,6 +93653,11 @@
       "from": "backend-integration:connections",
       "kind": "wikilink",
       "to": "story:notifications"
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "wikilink",
+      "to": "project:frontend-contract"
     },
     {
       "from": "backend-integration:discover-hub",
@@ -94793,6 +96637,11 @@
     {
       "from": "module:shared-rings",
       "kind": "wikilink",
+      "to": "backend-integration:delegated-admins"
+    },
+    {
+      "from": "module:shared-rings",
+      "kind": "wikilink",
       "to": "backend-integration:ring-invitations"
     },
     {
@@ -95758,11 +97607,6 @@
     {
       "from": "project:frontend-api-guide",
       "kind": "wikilink",
-      "to": "backend-integration:ring-projection"
-    },
-    {
-      "from": "project:frontend-api-guide",
-      "kind": "wikilink",
       "to": "decision:D-10"
     },
     {
@@ -95799,11 +97643,6 @@
       "from": "project:frontend-api-guide",
       "kind": "wikilink",
       "to": "task:B-12"
-    },
-    {
-      "from": "project:frontend-api-guide",
-      "kind": "wikilink",
-      "to": "task:B-14"
     },
     {
       "from": "project:frontend-api-guide",
@@ -98799,6 +100638,10 @@
       "name": "BD-16 Delegated Admins Backend Delivery",
       "type": "backend-delivery"
     },
+    "social-pin/modules/Shared Rings & Companies/features/Delegated Admins/flow/BI-23 Delegated Admins Backend Integration.md": {
+      "name": "BI-23 Delegated Admins Backend Integration",
+      "type": "backend-integration"
+    },
     "social-pin/modules/Shared Rings & Companies/features/Delegated Admins/flow/FR-16 Delegated Admins Frontend Requirements.md": {
       "name": "FR-16 Delegated Admins Frontend Requirements",
       "type": "frontend-requirements"
@@ -99875,6 +101718,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
@@ -100155,6 +101999,7 @@
         "task:B-13",
         "needs-decision:ND-39",
         "decision:D-48",
+        "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
@@ -100167,8 +102012,20 @@
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "frontend-requirements:ring-access",
+        "qa-backend:ring-access",
+        "backend-delivery:ring-members",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
+        "qa-backend:ring-members",
+        "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
+        "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -100180,7 +102037,9 @@
         "decision:D-36",
         "decision:D-39",
         "decision:D-42",
+        "decision:D-50",
         "feature:delegated-admins",
+        "backend-delivery:delegated-admins",
         "feature:exhibitor",
         "feature:organizers-oversight",
         "feature:organizer-account",
@@ -100191,7 +102050,7 @@
         "qa-backend:companies",
         "story:companies",
         "project:frontend-api-guide",
-        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "frontend-delivery:companies",
         "project:frontend-contract",
@@ -100363,6 +102222,7 @@
         "qa-backend:account",
         "qa-frontend:account",
         "story:account",
+        "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
@@ -100392,6 +102252,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
@@ -100403,6 +102264,7 @@
         "backend-integration:ring-access",
         "story:ring-access",
         "backend-delivery:ring-projection",
+        "frontend-delivery:companies",
         "qa-frontend:pincast",
         "qa-frontend:counts",
         "qa-backend:profiles"
@@ -100540,7 +102402,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -100556,6 +102417,8 @@
         "frontend-requirements:events-during",
         "story:post-event",
         "frontend-requirements:meetings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
         "decision:D-18",
@@ -100613,7 +102476,11 @@
       "updated": "2026-11-24"
     },
     "backend-delivery:delegated-admins": {
-      "affects": [],
+      "affects": [
+        "backend-integration:delegated-admins",
+        "backend-delivery:companies",
+        "backend-integration:companies"
+      ],
       "blockedBy": [],
       "card": "BD-16",
       "children": [
@@ -100630,7 +102497,8 @@
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
-      "effectiveStatus": "in-progress",
+      "deployedTo": [],
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
@@ -100651,7 +102519,18 @@
         "feature:delegated-admins"
       ],
       "path": "social-pin/modules/Shared Rings & Companies/features/Delegated Admins/flow/BD-16 Delegated Admins Backend Delivery.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "S-31 S9, the notification on appointment: no notifications module; RingAdminService.add is the one place to send it from",
+          "to": "story:notifications"
+        },
+        {
+          "person": "khaled",
+          "text": "pnpm test:e2e was not run on ea0648f (it needs a disposable database)",
+          "to": null
+        }
+      ],
       "priority": "critical",
       "related": [
         "task:B-13",
@@ -100667,10 +102546,7 @@
         "qa-backend:badge-qr",
         "backend-delivery:pincast",
         "backend-integration:pincast",
-        "frontend-delivery:pincast",
-        "frontend-requirements:pincast",
         "qa-backend:pincast",
-        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -100694,8 +102570,6 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "frontend-delivery:view-as",
-        "frontend-requirements:view-as",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -100707,9 +102581,51 @@
         "decision:D-48",
         "decision:D-49",
         "decision:D-50",
+        "story:notifications",
         "project:ring-access-model",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
-        "qa-backend:ring-invitations"
+        "story:delegated-admins",
+        "project:frontend-api-guide",
+        "needs-decision:ND-47",
+        "needs-decision:ND-48",
+        "backend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto",
+        "backend-delivery:events-during",
+        "frontend-requirements:events-during",
+        "frontend-requirements:post-event",
+        "story:post-event",
+        "frontend-delivery:counts",
+        "frontend-requirements:counts",
+        "story:counts",
+        "frontend-requirements:meetings",
+        "frontend-requirements:cleanup-jobs",
+        "needs-decision:ND-46",
+        "story:ring-access",
+        "frontend-delivery:rings",
+        "story:rings",
+        "frontend-requirements:ring-invitations",
+        "backend-delivery:events-before",
+        "frontend-requirements:events-before",
+        "backend-integration:ring-members",
+        "story:companies",
+        "qa-backend:ring-invitations",
+        "feature:companies",
+        "task:B-15",
+        "story:connections",
+        "frontend-requirements:badge-qr",
+        "story:badge-qr",
+        "frontend-requirements:pincast",
+        "frontend-delivery:post-event",
+        "frontend-requirements:widgets",
+        "backend-delivery:error-contract",
+        "project:agent-rules",
+        "project:docs-tree",
+        "project:api-conventions",
+        "project:frontend-agent-prompt",
+        "backend-integration:ring-access",
+        "frontend-delivery:companies",
+        "backend-integration:ring-invitations"
       ],
       "release": "mvp",
       "resolution": null,
@@ -100721,11 +102637,11 @@
         "s69",
         "s73"
       ],
-      "status": "in-progress",
-      "summary": "What the backend has for this feature today, as it is on main @ 198d76f, and what FR-16 Delegated Admins Frontend Requirements still asks of it. Nothing of this feature's own has shipped yet: the…",
+      "status": "done",
+      "summary": "What the backend shipped for S-31 Delegated Admins Story S1–S8 and how it works, as on backend main @ ea0648f (2026-12-01, pushed to both remotes): the merge of ring/F-16/admin-routes, commits…",
       "tags": [
         "backend-delivery",
-        "backend-delivery/in-progress",
+        "backend-delivery/done",
         "module/shared-rings",
         "layer/backend"
       ],
@@ -101074,6 +102990,8 @@
         "qa-backend:rings",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -101221,6 +103139,8 @@
         "qa-backend:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -101372,6 +103292,8 @@
         "frontend-requirements:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -101451,6 +103373,8 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "qa-backend:rings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins"
       ],
       "release": null,
@@ -102494,6 +104418,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
@@ -102867,6 +104792,7 @@
         "story:counts",
         "frontend-delivery:rings",
         "story:rings",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -103012,6 +104938,7 @@
         "story:rings",
         "frontend-requirements:meetings",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-integration:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -103051,7 +104978,7 @@
       "task": null,
       "title": "BD-17 Ring Invitations & Join Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-01"
     },
     "backend-delivery:ring-members": {
       "affects": [
@@ -103102,20 +105029,27 @@
         "qa-backend:connections",
         "backend-delivery:counts",
         "qa-backend:counts",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "frontend-requirements:ring-access",
+        "qa-backend:ring-access",
         "backend-delivery:ring-invitations",
         "decision:D-18",
         "decision:D-29",
         "backend-delivery:events-before",
         "frontend-requirements:events-before",
         "story:counts",
-        "frontend-requirements:ring-access",
-        "qa-backend:ring-access",
         "backend-integration:ring-members",
         "frontend-requirements:ring-members",
         "qa-backend:ring-members",
+        "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
         "needs-decision:ND-14",
         "needs-decision:ND-15",
@@ -103148,9 +105082,6 @@
         "backend-integration:counts",
         "frontend-delivery:counts",
         "frontend-requirements:counts",
-        "qa-backend:files",
-        "frontend-requirements:photo-library",
-        "qa-backend:photo-library",
         "qa-frontend:photo-library",
         "backend-delivery:ring-access",
         "backend-integration:ring-projection",
@@ -103163,7 +105094,6 @@
         "frontend-requirements:meetings",
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
-        "backend-delivery:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
@@ -103172,10 +105102,10 @@
         "project:frontend-api-guide",
         "needs-decision:ND-46",
         "decision:D-46",
-        "frontend-requirements:files",
         "backend-integration:ring-access",
         "story:ring-access",
         "backend-delivery:ring-projection",
+        "frontend-delivery:companies",
         "backend-integration:ring-invitations",
         "story:rings",
         "frontend-delivery:view-as",
@@ -103199,7 +105129,7 @@
       "task": null,
       "title": "BD-09 Ring Members Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-01"
     },
     "backend-delivery:ring-projection": {
       "affects": [
@@ -103301,11 +105231,16 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "story:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
         "qa-backend:ring-invitations",
+        "project:frontend-api-guide",
         "task:B-15",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
@@ -103333,7 +105268,6 @@
         "project:docs-tree",
         "project:api-conventions",
         "project:frontend-agent-prompt",
-        "project:frontend-api-guide",
         "frontend-requirements:exhibitor",
         "frontend-delivery:photo-library",
         "story:photo-library",
@@ -103470,6 +105404,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -103525,7 +105460,7 @@
       "task": null,
       "title": "BD-11 Rings Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-08"
+      "updated": "2026-12-01"
     },
     "backend-delivery:subscription": {
       "affects": [],
@@ -104274,6 +106209,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
@@ -104504,6 +106440,7 @@
       "related": [
         "task:B-17",
         "backend-delivery:connections",
+        "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
         "backend-delivery:badge-qr",
@@ -104517,6 +106454,10 @@
         "frontend-requirements:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
@@ -104524,6 +106465,8 @@
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "qa-backend:ring-members",
+        "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
         "backend-delivery:rings",
@@ -104538,12 +106481,13 @@
         "story:companies",
         "backend-integration:profiles",
         "backend-integration:ring-members",
-        "backend-integration:ring-projection",
         "backend-integration:ring-invitations",
         "decision:D-16",
         "decision:D-18",
         "decision:D-36",
         "decision:D-42",
+        "decision:D-50",
+        "backend-integration:delegated-admins",
         "feature:companies",
         "frontend-requirements:exhibitor",
         "frontend-requirements:companies",
@@ -104561,7 +106505,6 @@
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:post-event",
         "story:post-event",
-        "frontend-requirements:files",
         "frontend-delivery:ring-access",
         "story:ring-access",
         "story:ring-projection",
@@ -104762,7 +106705,6 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:companies",
         "frontend-requirements:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
@@ -104781,6 +106723,8 @@
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
         "backend-delivery:error-contract",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
@@ -104791,6 +106735,8 @@
         "backend-integration:ring-access",
         "story:ring-access",
         "backend-delivery:ring-projection",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "story:companies",
         "qa-frontend:pincast"
       ],
@@ -104922,7 +106868,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -104940,6 +106885,8 @@
         "frontend-requirements:events-during",
         "story:post-event",
         "frontend-requirements:meetings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -104999,27 +106946,28 @@
       "updated": "2026-11-24"
     },
     "backend-integration:delegated-admins": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:delegated-admins",
-          "title": "BD-16 Delegated Admins Backend Delivery",
-          "why": "BD-16 Delegated Admins Backend Delivery is in progress"
-        }
+      "affects": [
+        "frontend-requirements:delegated-admins"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BI-23",
       "children": [],
       "code": "delegated-admins",
-      "created": null,
+      "created": "2026-12-01",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "backend-delivery:delegated-admins"
+      ],
+      "effectiveStatus": "current",
       "effort": null,
       "feature": "delegated-admins",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-integration:delegated-admins",
-      "inherits": {},
+      "inherits": {
+        "priority": "feature:delegated-admins",
+        "release": "feature:delegated-admins"
+      },
       "kind": "backend-integration",
       "label": "Backend Integration",
       "labels": [],
@@ -105030,21 +106978,128 @@
       "parents": [
         "feature:delegated-admins"
       ],
-      "path": null,
+      "path": "social-pin/modules/Shared Rings & Companies/features/Delegated Admins/flow/BI-23 Delegated Admins Backend Integration.md",
       "pending": [],
-      "priority": null,
-      "related": [],
-      "release": null,
+      "priority": "critical",
+      "related": [
+        "task:B-13",
+        "task:B-14",
+        "task:B-16",
+        "backend-delivery:connections",
+        "backend-integration:connections",
+        "frontend-requirements:connections",
+        "qa-backend:connections",
+        "backend-delivery:badge-qr",
+        "backend-integration:badge-qr",
+        "frontend-delivery:badge-qr",
+        "qa-backend:badge-qr",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
+        "qa-backend:pincast",
+        "backend-delivery:counts",
+        "backend-integration:counts",
+        "frontend-delivery:counts",
+        "frontend-requirements:counts",
+        "qa-backend:counts",
+        "qa-frontend:counts",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
+        "backend-delivery:ring-access",
+        "frontend-requirements:ring-access",
+        "qa-backend:ring-access",
+        "backend-delivery:ring-members",
+        "frontend-delivery:ring-members",
+        "frontend-requirements:ring-members",
+        "qa-backend:ring-members",
+        "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
+        "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
+        "backend-delivery:rings",
+        "backend-integration:rings",
+        "frontend-requirements:rings",
+        "qa-backend:rings",
+        "backend-integration:view-as",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-requirements:companies",
+        "qa-backend:companies",
+        "backend-delivery:delegated-admins",
+        "story:delegated-admins",
+        "backend-integration:ring-members",
+        "backend-integration:ring-invitations",
+        "decision:D-14",
+        "decision:D-18",
+        "decision:D-46",
+        "decision:D-47",
+        "decision:D-48",
+        "decision:D-49",
+        "decision:D-50",
+        "story:notifications",
+        "frontend-requirements:delegated-admins",
+        "project:frontend-api-guide",
+        "needs-decision:ND-47",
+        "needs-decision:ND-48",
+        "backend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto",
+        "backend-delivery:events-during",
+        "frontend-requirements:events-during",
+        "frontend-requirements:post-event",
+        "story:post-event",
+        "story:counts",
+        "frontend-requirements:meetings",
+        "frontend-requirements:cleanup-jobs",
+        "needs-decision:ND-46",
+        "story:ring-access",
+        "frontend-delivery:rings",
+        "story:rings",
+        "frontend-requirements:ring-invitations",
+        "backend-delivery:events-before",
+        "frontend-requirements:events-before",
+        "story:companies",
+        "qa-backend:ring-invitations",
+        "task:B-15",
+        "story:connections",
+        "frontend-requirements:badge-qr",
+        "story:badge-qr",
+        "frontend-requirements:pincast",
+        "frontend-delivery:post-event",
+        "frontend-requirements:widgets",
+        "backend-delivery:error-contract",
+        "project:agent-rules",
+        "project:docs-tree",
+        "project:api-conventions",
+        "project:frontend-agent-prompt",
+        "backend-integration:ring-access",
+        "frontend-delivery:companies",
+        "backend-delivery:ring-invitations",
+        "frontend-delivery:ring-invitations"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
-      "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration delegated-admins",
-      "tags": [],
+      "screens": [
+        "s15",
+        "s16",
+        "s22",
+        "s24",
+        "s73"
+      ],
+      "status": "current",
+      "summary": "How the app calls the admins of a company Ring (s15), Rings you manage (s16) and Edit Ring as an admin (s22), as on backend main @ ea0648f (2026-12-01, pushed). All routes are under /api/v1,…",
+      "tags": [
+        "backend-integration",
+        "backend-integration/current",
+        "module/shared-rings",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Integration Template.md",
-      "title": "Delegated Admins Backend Integration",
+      "title": "BI-23 Delegated Admins Backend Integration",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-01"
     },
     "backend-integration:devices": {
       "affects": [],
@@ -106481,7 +108536,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -106519,6 +108573,8 @@
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
         "backend-delivery:error-contract",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
@@ -106811,6 +108867,8 @@
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -106829,7 +108887,7 @@
       "task": null,
       "title": "BI-05 Ring Access Engine Backend Integration",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-01"
     },
     "backend-integration:ring-invitations": {
       "affects": [
@@ -106918,6 +108976,8 @@
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "story:ring-invitations",
@@ -107044,6 +109104,8 @@
         "qa-backend:rings",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -107192,12 +109254,16 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "story:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
         "qa-backend:ring-invitations",
-        "backend-integration:companies"
+        "project:frontend-api-guide"
       ],
       "release": "mvp",
       "resolution": null,
@@ -107334,6 +109400,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -107388,7 +109455,7 @@
       "task": null,
       "title": "BI-08 Rings Backend Integration",
       "unmet": [],
-      "updated": "2026-11-08"
+      "updated": "2026-12-01"
     },
     "backend-integration:subscription": {
       "affects": [],
@@ -107609,6 +109676,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -108660,6 +110728,7 @@
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-delivery:ring-invitations",
@@ -109062,6 +111131,7 @@
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-delivery:ring-invitations",
@@ -111050,6 +113120,7 @@
         "qa-backend:rings",
         "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "qa-backend:ring-invitations"
@@ -111117,6 +113188,7 @@
         "qa-frontend:counts",
         "qa-backend:rings",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
@@ -111184,6 +113256,7 @@
         "qa-frontend:counts",
         "qa-backend:rings",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins"
       ],
@@ -111244,6 +113317,7 @@
       "related": [
         "needs-decision:ND-49",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins"
       ],
       "release": null,
@@ -111301,7 +113375,10 @@
       "priority": null,
       "related": [
         "needs-decision:ND-50",
+        "backend-delivery:companies",
+        "backend-integration:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins"
       ],
       "release": null,
@@ -112315,6 +114392,7 @@
         "backend-delivery:companies",
         "backend-integration:companies",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
         "frontend-delivery:ring-invitations"
       ],
       "release": "mvp",
@@ -112597,9 +114675,10 @@
       "resolution": null,
       "rollup": {
         "approved": 2,
+        "current": 1,
         "decided": 6,
-        "in-progress": 1,
-        "missing": 4,
+        "missing": 3,
+        "partial": 1,
         "verified": 6
       },
       "scope": null,
@@ -112618,7 +114697,7 @@
       "task": null,
       "title": "F-16 Delegated Admins",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "feature:devices": {
       "affects": [],
@@ -116139,6 +118218,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
@@ -116356,7 +118436,25 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "backend-delivery:connections",
+        "backend-integration:connections",
+        "frontend-requirements:connections",
+        "qa-backend:connections",
         "frontend-delivery:exhibitor",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "frontend-requirements:ring-access",
+        "qa-backend:ring-access",
+        "backend-delivery:ring-members",
+        "frontend-requirements:ring-members",
+        "qa-backend:ring-members",
+        "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
+        "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
+        "qa-backend:rings",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -116368,6 +118466,9 @@
         "decision:D-36",
         "decision:D-39",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
+        "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
         "qa-backend:ring-invitations"
@@ -116634,6 +118735,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -116658,7 +118760,8 @@
         "qa-backend:ring-projection",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
-        "frontend-requirements:view-as"
+        "frontend-requirements:view-as",
+        "backend-delivery:delegated-admins"
       ],
       "release": "mvp",
       "resolution": null,
@@ -116686,13 +118789,7 @@
     },
     "frontend-delivery:delegated-admins": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-integration:delegated-admins",
-          "title": "Delegated Admins Backend Integration",
-          "why": "Delegated Admins Backend Integration is not written yet"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "delegated-admins",
@@ -118257,7 +120354,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -118380,6 +120476,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -118707,6 +120805,7 @@
         "frontend-delivery:rings",
         "story:rings",
         "frontend-requirements:meetings",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
         "project:spec-map",
         "project:status-report-2026-10-15",
@@ -118819,9 +120918,12 @@
         "qa-backend:ring-access",
         "backend-integration:ring-members",
         "qa-backend:ring-members",
+        "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
         "needs-decision:ND-14",
         "needs-decision:ND-15",
@@ -118864,8 +120966,6 @@
         "frontend-delivery:app-shell",
         "frontend-requirements:app-shell",
         "frontend-requirements:cleanup-jobs",
-        "backend-delivery:companies",
-        "backend-delivery:delegated-admins",
         "story:delegated-admins",
         "project:status-report-2026-10-15",
         "project:frontend-contract"
@@ -119072,6 +121172,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -119364,7 +121466,6 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
@@ -119977,6 +122078,8 @@
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -120121,6 +122224,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -120351,7 +122456,6 @@
         "frontend-requirements:app-shell",
         "frontend-requirements:cleanup-jobs",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
         "project:spec-map",
@@ -120362,12 +122466,14 @@
         "needs-decision:ND-18",
         "frontend-delivery:ring-access",
         "frontend-requirements:meetings",
+        "backend-integration:delegated-admins",
         "backend-delivery:ring-invitations",
         "qa-backend:ring-invitations",
         "story:ring-invitations",
         "task:B-14",
         "needs-decision:ND-46",
         "decision:D-46",
+        "backend-delivery:delegated-admins",
         "needs-decision:ND-10",
         "story:badge-qr",
         "story:post-event",
@@ -120575,7 +122681,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
@@ -120586,6 +122691,7 @@
         "frontend-requirements:meetings",
         "backend-integration:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "backend-delivery:ring-invitations",
         "qa-backend:ring-invitations",
         "story:ring-invitations",
@@ -120611,6 +122717,7 @@
         "qa-backend:photo-library",
         "qa-frontend:photo-library",
         "backend-delivery:error-contract",
+        "backend-delivery:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
@@ -120619,6 +122726,7 @@
         "decision:D-46",
         "backend-integration:ring-access",
         "story:ring-access",
+        "frontend-delivery:companies",
         "qa-frontend:pincast",
         "backend-delivery:account",
         "backend-integration:account",
@@ -120739,6 +122847,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -120764,7 +122873,8 @@
         "qa-backend:ring-projection",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
-        "frontend-requirements:view-as"
+        "frontend-requirements:view-as",
+        "backend-delivery:delegated-admins"
       ],
       "release": "mvp",
       "resolution": null,
@@ -120894,6 +123004,8 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "decision:D-04",
         "decision:D-14",
@@ -120931,7 +123043,6 @@
         "frontend-delivery:app-shell",
         "frontend-requirements:app-shell",
         "frontend-requirements:cleanup-jobs",
-        "backend-delivery:delegated-admins",
         "frontend-delivery:ring-invitations",
         "project:spec-map",
         "project:status-report-2026-10-15",
@@ -120954,6 +123065,7 @@
         "project:api-conventions",
         "project:frontend-agent-prompt",
         "backend-integration:ring-access",
+        "frontend-delivery:companies",
         "backend-delivery:ring-invitations"
       ],
       "release": "mvp",
@@ -121521,6 +123633,8 @@
         "qa-backend:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -121676,6 +123790,8 @@
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -121760,6 +123876,8 @@
         "qa-backend:rings",
         "frontend-requirements:view-as",
         "frontend-requirements:error-contract",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins"
       ],
       "release": null,
@@ -122052,19 +124170,22 @@
         "backend-integration:ring-access",
         "frontend-requirements:ring-access",
         "story:ring-access",
+        "backend-delivery:ring-members",
         "backend-integration:ring-members",
         "frontend-requirements:ring-members",
         "qa-backend:ring-members",
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "story:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
-        "qa-backend:ring-invitations",
-        "backend-delivery:ring-members",
-        "backend-integration:companies"
+        "qa-backend:ring-invitations"
       ],
       "release": "mvp",
       "resolution": null,
@@ -122366,6 +124487,8 @@
         "qa-backend:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -122898,6 +125021,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "qa-backend:ring-invitations",
         "project:agent-rules",
@@ -122908,9 +125032,12 @@
         "decision:D-46",
         "backend-integration:ring-access",
         "story:ring-access",
+        "backend-delivery:ring-members",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "story:companies",
-        "backend-integration:ring-invitations",
-        "backend-delivery:ring-members"
+        "backend-integration:ring-invitations"
       ],
       "release": "mvp",
       "resolution": null,
@@ -123046,7 +125173,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -123074,6 +125200,8 @@
         "backend-delivery:ring-projection",
         "qa-backend:ring-projection",
         "frontend-requirements:error-contract",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations"
       ],
       "release": "mvp",
@@ -123189,6 +125317,8 @@
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -123453,6 +125583,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -123495,9 +125626,12 @@
         "needs-decision:ND-15",
         "needs-decision:ND-46",
         "decision:D-46",
+        "backend-delivery:ring-members",
         "backend-integration:ring-members",
         "frontend-requirements:ring-members",
         "backend-delivery:ring-projection",
+        "backend-delivery:companies",
+        "frontend-delivery:companies",
         "backend-delivery:delegated-admins",
         "frontend-requirements:pincast",
         "frontend-delivery:post-event",
@@ -123507,7 +125641,6 @@
         "project:docs-tree",
         "project:api-conventions",
         "project:frontend-agent-prompt",
-        "backend-delivery:ring-members",
         "frontend-delivery:ring-members"
       ],
       "release": "mvp",
@@ -123619,6 +125752,8 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -123757,9 +125892,12 @@
         "backend-delivery:events-before",
         "frontend-requirements:events-before",
         "qa-backend:ring-members",
+        "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
         "needs-decision:ND-14",
         "needs-decision:ND-15",
@@ -123790,8 +125928,6 @@
         "frontend-delivery:app-shell",
         "frontend-requirements:app-shell",
         "frontend-requirements:cleanup-jobs",
-        "backend-delivery:companies",
-        "backend-delivery:delegated-admins",
         "backend-integration:ring-invitations",
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
@@ -123807,6 +125943,7 @@
         "backend-integration:ring-projection",
         "qa-backend:ring-projection",
         "frontend-requirements:widgets",
+        "frontend-delivery:companies",
         "task:B-15",
         "story:badge-qr",
         "story:post-event",
@@ -123996,7 +126133,10 @@
         "decision:D-46",
         "backend-integration:ring-access",
         "backend-integration:ring-members",
+        "backend-delivery:companies",
+        "frontend-delivery:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:post-event",
         "frontend-delivery:counts",
@@ -124139,6 +126279,7 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -124473,7 +126614,6 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
@@ -124590,6 +126730,8 @@
         "frontend-delivery:widgets",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -125367,11 +127509,11 @@
       "resolution": null,
       "rollup": {
         "approved": 6,
-        "current": 2,
+        "current": 3,
         "decided": 14,
-        "in-progress": 4,
-        "missing": 6,
-        "partial": 3,
+        "in-progress": 3,
+        "missing": 5,
+        "partial": 4,
         "passing": 2,
         "todo": 1,
         "verified": 14
@@ -128539,6 +130681,8 @@
         "frontend-requirements:rings",
         "qa-backend:rings",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations"
       ],
       "release": null,
@@ -128605,7 +130749,9 @@
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -128671,7 +130817,9 @@
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -129193,6 +131341,8 @@
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations",
         "project:admin-agent",
@@ -129330,6 +131480,8 @@
         "qa-backend:rings",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations",
         "project:backend-agent"
@@ -129799,6 +131951,8 @@
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations",
         "project:admin-agent",
@@ -130032,6 +132186,8 @@
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations",
         "project:agent-rules",
@@ -130088,6 +132244,7 @@
         "task:B-03",
         "task:B-05",
         "task:B-13",
+        "task:B-14",
         "task:B-16",
         "task:B-17",
         "task:B-18",
@@ -130153,6 +132310,7 @@
         "frontend-requirements:ring-members",
         "qa-backend:ring-members",
         "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
         "backend-delivery:rings",
@@ -130169,6 +132327,8 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -131715,6 +133875,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
@@ -131981,6 +134142,7 @@
         "story:companies",
         "project:frontend-api-guide",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -132162,7 +134324,6 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:companies",
         "frontend-requirements:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
@@ -132174,6 +134335,7 @@
         "frontend-requirements:meetings",
         "backend-integration:companies",
         "story:companies",
+        "backend-integration:delegated-admins",
         "story:ring-invitations",
         "backend-integration:account",
         "frontend-delivery:account",
@@ -132190,6 +134352,7 @@
         "qa-backend:ring-projection",
         "frontend-requirements:widgets",
         "backend-delivery:error-contract",
+        "backend-delivery:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
@@ -132199,7 +134362,8 @@
         "frontend-requirements:files",
         "backend-integration:ring-access",
         "story:ring-access",
-        "backend-delivery:ring-projection"
+        "backend-delivery:ring-projection",
+        "frontend-delivery:companies"
       ],
       "release": "mvp",
       "resolution": null,
@@ -132335,7 +134499,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -132353,6 +134516,8 @@
         "frontend-requirements:events-during",
         "story:post-event",
         "frontend-requirements:meetings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -132430,13 +134595,7 @@
     },
     "qa-backend:delegated-admins": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:delegated-admins",
-          "title": "BD-16 Delegated Admins Backend Delivery",
-          "why": "BD-16 Delegated Admins Backend Delivery is in progress"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "delegated-admins",
@@ -133253,17 +135412,21 @@
         "backend-delivery:ring-access",
         "backend-integration:ring-access",
         "story:ring-access",
+        "backend-delivery:ring-members",
         "backend-integration:ring-members",
         "frontend-requirements:ring-members",
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
         "story:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
-        "qa-backend:ring-invitations",
-        "backend-delivery:ring-members"
+        "qa-backend:ring-invitations"
       ],
       "release": "mvp",
       "resolution": null,
@@ -133937,6 +136100,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
         "project:agent-rules",
         "project:docs-tree",
@@ -133946,8 +136110,11 @@
         "decision:D-46",
         "backend-integration:ring-access",
         "story:ring-access",
-        "backend-integration:ring-invitations",
-        "backend-delivery:ring-members"
+        "backend-delivery:ring-members",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "frontend-delivery:companies",
+        "backend-integration:ring-invitations"
       ],
       "release": "mvp",
       "resolution": null,
@@ -134100,6 +136267,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
@@ -134504,6 +136672,7 @@
         "story:counts",
         "frontend-delivery:rings",
         "story:rings",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -134523,8 +136692,10 @@
         "project:docs-tree",
         "project:api-conventions",
         "project:frontend-agent-prompt",
-        "backend-delivery:ring-projection",
         "backend-delivery:ring-members",
+        "backend-delivery:ring-projection",
+        "backend-delivery:companies",
+        "frontend-delivery:companies",
         "frontend-delivery:ring-members"
       ],
       "release": "mvp",
@@ -134638,6 +136809,8 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -134695,7 +136868,6 @@
         "frontend-delivery:post-event",
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
-        "backend-delivery:delegated-admins",
         "story:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
@@ -134813,9 +136985,12 @@
         "backend-delivery:events-before",
         "frontend-requirements:events-before",
         "story:counts",
+        "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
         "needs-decision:ND-14",
         "needs-decision:ND-15",
@@ -134846,7 +137021,6 @@
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
         "frontend-requirements:cleanup-jobs",
-        "backend-delivery:delegated-admins",
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
@@ -134857,6 +137031,7 @@
         "backend-integration:ring-access",
         "story:ring-access",
         "backend-delivery:ring-projection",
+        "frontend-delivery:companies",
         "backend-integration:ring-invitations",
         "story:rings",
         "backend-integration:view-as",
@@ -135028,7 +137203,10 @@
         "decision:D-46",
         "backend-integration:ring-access",
         "backend-integration:ring-members",
+        "backend-delivery:companies",
+        "frontend-delivery:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "frontend-requirements:pincast",
         "frontend-delivery:post-event",
@@ -135192,7 +137370,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -135219,6 +137396,8 @@
         "frontend-requirements:events-during",
         "story:post-event",
         "frontend-requirements:meetings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "needs-decision:ND-46",
         "decision:D-46",
         "backend-delivery:post-event",
@@ -135246,6 +137425,7 @@
         "project:api-conventions",
         "project:frontend-agent-prompt",
         "backend-integration:ring-access",
+        "frontend-delivery:companies",
         "story:ring-members"
       ],
       "release": "mvp",
@@ -136043,7 +138223,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -136455,7 +138634,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-delivery:ring-invitations",
@@ -136472,6 +138650,8 @@
         "frontend-requirements:events-during",
         "story:post-event",
         "frontend-requirements:meetings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -137845,6 +140025,7 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "story:delegated-admins",
         "qa-backend:ring-invitations",
         "project:agent-rules",
@@ -138537,15 +140718,15 @@
       "rollup": {
         "approved": 43,
         "blocked": 27,
-        "current": 6,
+        "current": 7,
         "decided": 50,
         "delivered": 21,
         "done": 58,
         "draft": 16,
-        "in-progress": 56,
-        "missing": 150,
+        "in-progress": 55,
+        "missing": 149,
         "needs-decision": 1,
-        "partial": 15,
+        "partial": 16,
         "passing": 19,
         "ready": 3,
         "reference": 32,
@@ -139028,6 +141209,8 @@
         "qa-backend:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
@@ -139333,6 +141516,8 @@
         "decision:D-16",
         "decision:D-18",
         "project:ring-access-model",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-delivery:ring-invitations",
@@ -139519,6 +141704,8 @@
         "story:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -139640,6 +141827,8 @@
         "frontend-requirements:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -139763,6 +141952,8 @@
         "frontend-requirements:view-as",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "decision:D-46",
         "decision:D-47",
@@ -140961,6 +143152,8 @@
         "frontend-requirements:pincast",
         "story:pincast",
         "frontend-delivery:notifications",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "frontend-requirements:ring-invitations"
       ],
@@ -141516,6 +143709,8 @@
         "qa-backend:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -141723,6 +143918,8 @@
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -142148,6 +144345,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -143655,7 +145854,6 @@
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
-        "backend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "backend-integration:ring-invitations",
@@ -143683,6 +145881,8 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "story:ring-access",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "task:B-29",
         "qa-backend:photo-library"
       ],
@@ -143762,9 +145962,11 @@
         "story:rings",
         "qa-backend:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-requirements:ring-invitations",
+        "project:frontend-api-guide",
         "qa-backend:photo-library",
         "frontend-requirements:companies"
       ],
@@ -143876,6 +146078,8 @@
         "qa-backend:ring-members",
         "backend-delivery:ring-projection",
         "frontend-requirements:companies",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:ring-invitations"
       ],
@@ -143974,11 +146178,12 @@
         "qa-backend:ring-access",
         "story:ring-access",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
         "frontend-requirements:ring-invitations",
-        "backend-integration:ring-projection",
         "project:frontend-api-guide",
+        "backend-integration:ring-projection",
         "qa-backend:photo-library"
       ],
       "release": "mvp",

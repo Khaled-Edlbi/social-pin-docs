@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Delegated Admins · Frontend Requirements
 
+> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f (pushed) has F-16: the four admin routes, GET /rings/managed, GET /rings/:id for an admin with myLevel, PATCH /rings/:id by level, E_RING_ADMIN_01-04 as proposed, D-46 to D-50 applied; the Field map and Endpoints rows are ticked, shapes in BI-23. Your two flags above (level order, FULL on GET /businesses/:id) are answered: the order is S-31 A3's and FULL is never sent. Still stale here: the Status line's 'Backend Integration: not yet', What exists today, and the ❌ marks in the per-screen text. Not built: the notification (S-96). For /frontend
+
 > ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-11-30): the level order on `main` is the reverse of S-31 A3: a `MEMBER_MANAGER` is refused on `PATCH /rings/:id` and the projection, and a `CONTENT_MANAGER` passes the member, join-code, invitation and join-request checks. The rows marked ✅ for `MEMBER_MANAGER`+ and `CONTENT_MANAGER`+ hold in the story's sense only once `ring/F-16/admin-routes` (`c306644`, not merged) is on `main`; no admin can exist before then
 
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): GET /businesses/:id (backend main 5260b55) sends the stored admin level as it is: myAdminLevel and adminRights.level are MEMBER_MANAGER, CONTENT_MANAGER or FULL, three levels where S-31 names two in words. Which words each level reads as on s73 is this list's to say
@@ -113,38 +115,38 @@ What the client needs from the backend to build every part of [[S-31 Delegated A
 
 | Shown | Source | Available |
 |---|---|---|
-| ADMINS list: name, Pin name, photo, level | `GET /rings/:ringId/admins` | ❌ |
+| ADMINS list: name, Pin name, photo, level | `GET /rings/:ringId/admins` | ✅ ([[BI-23 Delegated Admins Backend Integration\|BI-23]]) |
 | The picker: this Ring's members, searchable | `GET /rings/:ringId/members?status=ACTIVE&name=` | ✅ |
-| Add, change, remove an admin | `POST` / `PATCH` / `DELETE /rings/:ringId/admins…` | ❌ |
-| Rings you manage, by name, owner, colour, my level | `GET /rings/managed` (or a flag on `GET /rings`) | ❌ |
-| My level on a Ring, for Edit Ring and s15 | `myLevel` on `GET /rings/:id` for an admin | ❌ |
-| The Ring's fields and six settings | `GET` / `PATCH /rings/:id` | ✅ for the owner |
-| Admin rights on s73 | `adminRights` on `GET /businesses/:id` | ❌ FR-15 |
+| Add, change, remove an admin | `POST` / `PATCH` / `DELETE /rings/:ringId/admins…` | ✅ |
+| Rings you manage, by name, owner, colour, my level | `GET /rings/managed` (`ownerDisplayName`, `myLevel`) | ✅ |
+| My level on a Ring, for Edit Ring and s15 | `myLevel` on `GET /rings/:id` for an admin | ✅ |
+| The Ring's fields and six settings | `GET` / `PATCH /rings/:id` | ✅ for the owner; ✅ by level for an admin |
+| Admin rights on s73 | `adminRights` on `GET /businesses/:id` | ✅ ([[BI-21 Companies Backend Integration\|BI-21]]: `CONTENT_MANAGER` or `MEMBER_MANAGER`, never `FULL`) |
 | The notification on appointment | — | ❌ S-96 |
 
 ## Endpoints required
 
 | Need | Endpoint | Available | Story part / rule |
 |---|---|---|---|
-| The admins of a Ring (owner only) | `GET /rings/:ringId/admins` | ❌ | S2 · A3, A8 |
-| Add an admin at a level; refused on a non-company Ring, a non-member, the owner | `POST /rings/:ringId/admins { userId, level }` | ❌ | S2 · A1, A2, A3 |
-| Change an admin's level | `PATCH /rings/:ringId/admins/:userId { level }` | ❌ | S3 · A3 |
-| Remove an admin (membership stays) | `DELETE /rings/:ringId/admins/:userId` | ❌ | S4 · A3, A6 |
-| The Rings I manage, with my level | `GET /rings/managed` (or a flag on `GET /rings`) | ❌ | S5 · A5 |
-| The admin read of a Ring, with `myLevel` | `GET /rings/:id` for an admin | ❌ | S6 |
-| The admin read carries the joining settings and `memberCount`, never `purpose` or the two privacy settings; `FULL` never sent | `GET /rings/:id` for an admin | ❌ | S6 · A4 · D-47, D-48, D-50 (2026-12-01) |
-| The parent Ring, profile and temporary refused from an admin (403 `E_RING_05`) | `PATCH /rings/:id` | ❌ | A4 · D-46 (2026-12-01) |
-| Admin rights suspended while the membership has lapsed, back at the same level when renewed | server side, read by the routes above | ❌ | A6 · D-49 (2026-12-01) |
-| Settings by level | `PATCH /rings/:id` (joining settings `MEMBER_MANAGER`+; `purpose`, the two privacy settings, delete, default owner only) | ❌ (today `CONTENT_MANAGER`+ for all six) | S6, S7 · A4 |
+| The admins of a Ring (owner only) | `GET /rings/:ringId/admins` | ✅ ([[BI-23 Delegated Admins Backend Integration\|BI-23]]) | S2 · A3, A8 |
+| Add an admin at a level; refused on a non-company Ring, a non-member, the owner | `POST /rings/:ringId/admins { userId, level }` | ✅ | S2 · A1, A2, A3 |
+| Change an admin's level | `PATCH /rings/:ringId/admins/:userId { level }` | ✅ | S3 · A3 |
+| Remove an admin (membership stays) | `DELETE /rings/:ringId/admins/:userId` | ✅ | S4 · A3, A6 |
+| The Rings I manage, with my level | `GET /rings/managed` | ✅ | S5 · A5 |
+| The admin read of a Ring, with `myLevel` | `GET /rings/:id` for an admin | ✅ | S6 |
+| The admin read carries the joining settings and `memberCount`, never `purpose` or the two privacy settings; `FULL` never sent | `GET /rings/:id` for an admin | ✅ (the three keys absent; the same on `PATCH`'s answer) | S6 · A4 · D-47, D-48, D-50 (2026-12-01) |
+| The parent Ring, profile and temporary refused from an admin (403 `E_RING_05`) | `PATCH /rings/:id` | ✅ | A4 · D-46 (2026-12-01) |
+| Admin rights suspended while the membership has lapsed, back at the same level when renewed | server side, read by the routes above | ✅ | A6 · D-49 (2026-12-01) |
+| Settings by level | `PATCH /rings/:id` (joining settings `MEMBER_MANAGER`+; `purpose`, the two privacy settings, delete, default owner only) | ✅ | S6, S7 · A4 |
 | Join codes and invitations for a `MEMBER_MANAGER` | FR-17's routes ([[BI-17 Ring Invitations & Join Backend Integration\|BI-17]]): every join-code, invitation and join-request write accepts the owner or `MEMBER_MANAGER`+ | ✅ | S6 · A4, D-32, D-35 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
 | Join requests (approve, decline) and withdrawing invitations for a `MEMBER_MANAGER` | `GET /rings/:ringId/join-requests`, `POST …/join-requests/:id/approve` / `decline`; `GET /rings/:ringId/invitations`, `POST …/invitations/:id/withdraw` | ✅ (the owner or `MEMBER_MANAGER`+, [[BI-17 Ring Invitations & Join Backend Integration\|BI-17]]) | S6 · A4 (2026-11-30) · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
 | *What this Ring shows* (s24) as `CONTENT_MANAGER`+: the projection, its photo, links and fields switched on or off, attachments | `GET` / `PATCH /rings/:ringId/projection`, `PATCH …/links/:linkId`, `PATCH …/info-blocks/:blockId`, `POST` / `DELETE …/attachments` | ✅ ([[BI-07 Ring Projection Backend Integration\|BI-07]]; editing or deleting a link or field stays the owner's; the photo must be the admin's own upload) | S6 · A3, A4 |
 | The picker over this Ring's members, with names and search | `GET /rings/:ringId/members?name=` | ✅ | S2 · A2 · [[FR-09 Ring Members Frontend Requirements\|FR-09]] |
 | Member writes as owner or `MEMBER_MANAGER` | `GET` / `POST /rings/:ringId/members`, `PATCH` / `DELETE …/:userId`, `POST …/:userId/reassign` | ✅ | S6 |
 | Edit the Ring's fields as owner or `CONTENT_MANAGER`+ | `PATCH /rings/:id` | ✅ | S6 |
-| Ending the rights with the membership, the company, the Ring, the account | server side | ❌ | S8 · A6 |
+| Ending the rights with the membership, the company, the Ring, the account | server side | ✅ (leaving the company included; no route removes someone from a company yet) | S8 · A6 |
 | The notification on appointment | — | ❌ | S9 · A7 · [[S-96 Notifications Story]] |
-| Admin error codes: not a company Ring, not a member, already an admin, not an admin | — | ❌ | S2–S4 |
+| Admin error codes: not a company Ring, not a member, already an admin, not an admin | `E_RING_ADMIN_01`–`04`, as proposed | ✅ | S2–S4 |
 
 ## Behaviour expectations
 

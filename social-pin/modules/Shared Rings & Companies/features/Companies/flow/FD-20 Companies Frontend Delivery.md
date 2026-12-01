@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/shared-rings, layer/fro
 
 # ⬜ Companies · Frontend Delivery
 
+> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f: on s73 call the roster only for the owner or a MEMBER_MANAGER; a CONTENT_MANAGER gets 403 E_RING_05 there (BI-21 Flow 3). myAdminLevel and adminRights.level are CONTENT_MANAGER or MEMBER_MANAGER, never FULL. For /frontend
+
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): Now available on backend main 20c596c (local, not pushed yet): meta.ownedBusinessStatus (the stored status, or null), meta.ownedBusinessName and meta.ownedBusinessId for a business that is not ACTIVE, on GET /businesses/mine; BI-21 has the shape and the Business account row's three cases. Still not available: a setup that can be left unfinished, and the 409 E_BUSINESS_07. For /frontend
 
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-01): FR-15 is approved again (2026-12-01). Not built yet, so not to rely on: meta.ownedBusinessStatus and meta.ownedBusinessName for Finish setting up {name}, and the setup's 409 E_BUSINESS_07. When built, ownedBusinessStatus sends the stored status (DRAFT, PENDING_REVIEW, ACTIVE, REJECTED, SUSPENDED or null) and ownsBusiness stays true only for ACTIVE. Available today: the error body carries errorCode (BI-21). For /frontend

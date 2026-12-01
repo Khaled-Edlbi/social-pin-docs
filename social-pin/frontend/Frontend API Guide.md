@@ -267,14 +267,19 @@ audience sees them is set per ring, not here.
 | GET | `/rings/shared-with-me` | The **people** who share with you, one row each: `{ ringId, pinName, displayName, avatarUrl, expiresAt, ringName, memberCount }`; pagination only (D-14). `ringName` only on a Ring you joined knowingly (an invitation, a code, an approved request, D-18), `memberCount` there only when its members may see each other; both `null` otherwise. On such a row, `myCardRingId` / `myCardRingName`: which of **your own** Rings its members see (D-34) |
 | GET | `/rings/shared-with-me/count` | `{ people }`, equal to the list's `meta.total` |
 | POST | `/rings` | PERSONAL or CORPORATE only; takes the six D-04 settings |
-| GET | `/rings/:id` | |
-| PATCH | `/rings/:id` | Owner, or an admin at CONTENT_MANAGER+; includes the settings |
+| GET | `/rings/managed` | The Rings **you administer** (not your own): `{ id, name, colorHex, style, ownerDisplayName, myLevel }`, A to Z; pagination only |
+| GET | `/rings/:id` | The owner or a live admin of the Ring, with `myLevel` (`OWNER`, `MEMBER_MANAGER`, `CONTENT_MANAGER`) and `memberCount`; for an admin the keys `purpose`, `membersCanSeeEachOther`, `membersCanSaveAttachments` are absent; 404 `E_RING_02` for anyone else |
+| PATCH | `/rings/:id` | By level: name, colour, style, dates for the owner and any admin; `joinPolicy`, `requireApproval`, `membersCanInvite` for the owner and a `MEMBER_MANAGER`; `purpose`, the two privacy settings, `parentRingId`, `profileId`, `isTemporary` for the owner only. One field above your level: 403 `E_RING_05`, nothing saved |
+| GET | `/rings/:ringId/admins` | The owner only: the admins of a company Ring, `{ userId, displayName, pinName, avatarUrl, level, createdAt }` |
+| POST | `/rings/:ringId/admins` | The owner only: `{ userId, level }` (`CONTENT_MANAGER` / `MEMBER_MANAGER`), a current member of a `CORPORATE` Ring; 400 `E_RING_ADMIN_01` / `_02`, 409 `E_RING_ADMIN_04` |
+| PATCH | `/rings/:ringId/admins/:userId` | The owner only: `{ level }`; 404 `E_RING_ADMIN_03` |
+| DELETE | `/rings/:ringId/admins/:userId` | The owner only; the membership stays (204); 404 `E_RING_ADMIN_03` |
 | POST | `/rings/:id/default` | Owner only; 409 `E_RING_09` on a temporary ring |
 | POST | `/rings/:id/copy` | Owner only; a new ring with the settings and what it shows, never the members (D-05) |
 | POST | `/rings/:id/disposition` | `KEEP` / `MERGE` / `AUTO_DELETE` for a temporary ring whose window has ended; 409 `E_RING_10` on any other ring, the default included |
 | DELETE | `/rings/:id` | 409 on the default |
 
-Filters on `GET /rings`: `name`, `type`, `status`, `isTemporary`. `GET /rings/shared-with-me` takes none (a 400): a filter on a Ring would tell a member which Ring they are in. Shapes and errors: [[BI-08 Rings Backend Integration]].
+Filters on `GET /rings`: `name`, `type`, `status`, `isTemporary`. `GET /rings/shared-with-me` takes none (a 400): a filter on a Ring would tell a member which Ring they are in. Shapes and errors: [[BI-08 Rings Backend Integration]]; the admins, *Rings you manage* and the admin read: [[BI-23 Delegated Admins Backend Integration]]. Admin rights need a live membership: a lapsed one suspends them (403 / 404 as for anyone else) until it is renewed.
 
 `EVENT`, `MINI_EVENT` and `MEETING` rings are created by their own flows and are
 rejected here with a 400 — they would otherwise exist with no context behind
@@ -282,8 +287,9 @@ them.
 
 ### Ring members — `/rings/:ringId/members`
 
-**Owner or delegated admin only — all of it.** A member cannot read this, not
-even their own row, because the row names the ring.
+**Owner or an admin at `MEMBER_MANAGER` only — all of it** (a `CONTENT_MANAGER`
+gets 403 `E_RING_05`). A member cannot read this, not even their own row,
+because the row names the ring.
 
 | Method | Path | |
 |---|---|---|
@@ -575,7 +581,7 @@ Worth knowing up front:
 - `RING_JOIN_REQUEST_STATUS`: `PENDING`, `APPROVED`, `DECLINED`, `CANCELLED`
 - `JOIN_CODE_STATE` (computed): `ACTIVE`, `OFF`, `ENDED`, `USED_UP`; `JOIN_CODE_OUTCOME`: `JOINED`, `REQUESTED`
 - `BUSINESS_BADGE` (computed): `OWNER`, `ADMIN`, `MEMBER`; `BUSINESS_ORGANIZER_STATUS` (computed): `NONE`, `PENDING`, `APPROVED`, `DECLINED`
-- `RING_ADMIN_LEVEL`: `MEMBER_MANAGER`, `CONTENT_MANAGER`, `FULL`
+- `RING_ADMIN_APPOINTABLE_LEVEL` (on the wire): `CONTENT_MANAGER`, `MEMBER_MANAGER` (which includes the first). The stored `RING_ADMIN_LEVEL` also has `FULL`, which is never sent: it reads as `MEMBER_MANAGER` (D-50)
 
 ## Not yet available
 
@@ -597,6 +603,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-01 · backend `main` `ea0648f` (pushed), the merge of `ring/F-16/admin-routes` ([[BD-16 Delegated Admins Backend Delivery]], [[BI-23 Delegated Admins Backend Integration]]) · *Rings*: five more endpoints, `GET /rings/managed` and the four `/rings/:ringId/admins` routes; `GET /rings/:id` answers a live admin too, with `myLevel`; `PATCH /rings/:id` by level; the codes `E_RING_ADMIN_01` (400), `_02` (400), `_03` (404), `_04` (409). *Ring members*: the roster is the owner's and a `MEMBER_MANAGER`'s only. Enums: the two levels on the wire, `FULL` never sent, `myAdminLevel` and `adminRights.level` on `GET /businesses/:id` included. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-01 · backend local `main` `20c596c` (not pushed yet; the merge of `shared-rings/F-15/owned-business-status`, [[BD-15 Companies Backend Delivery]]) · *Companies*: `GET /businesses/mine` gains `meta.ownedBusinessStatus` and `meta.ownedBusinessName`, and fills `meta.ownedBusinessId` for a business that is not `ACTIVE` (S-29 P13). No route added.
 - 2026-11-30 · backend `main` `5260b55`, the merge of `shared-rings/F-15/companies-api` ([[BD-15 Companies Backend Delivery]], [[BI-21 Companies Backend Integration]]) · a *Companies* section: four `/businesses` routes; `business` on the invitation and join-request rows now filled for every Ring of a company; the codes `E_BUSINESS_01` (404), `E_BUSINESS_02` (409), `E_BUSINESS_04` (409), `E_BUSINESS_05` (403), `E_BUSINESS_06` (409); two computed enums and `RING_ADMIN_LEVEL`. *Not yet available* names the business setup instead of businesses. Flagged [[Frontend Contract]] (/frontend).
 - 2026-11-23 · backend `main` `ecd93c0`, the merge of `BD-20/pincast/pincast-routes` ([[BD-20 PinCast & Nearby Backend Delivery]], [[BI-20 PinCast & Nearby Backend Integration]]) · a *PinCast* section: eight `/pincasts` routes and `GET /views/pincast/:token` (nine more endpoints); `pincastToken` on `POST /connections/requests`, `GET /connections/relationship` and `POST /blocks`; the codes `E_PINCAST_01` (409), `E_PINCAST_02` (404), `E_PINCAST_03` (400), `E_PINCAST_04` (404). *Not yet available* no longer lists PinCast. Flagged [[Frontend Contract]] for the endpoint table, its count and the four codes (/frontend).

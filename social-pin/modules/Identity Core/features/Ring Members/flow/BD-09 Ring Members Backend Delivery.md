@@ -11,7 +11,7 @@ affects: ["BI-06 Ring Members Backend Integration", "QB-11 Ring Members QA Backe
 related: ["BD-17 Ring Invitations & Join Backend Delivery", "D-18 Ring names shown when joined knowingly", "D-29 Connection detail opens a member who is not a connection", "GET /rings/:ringId/members", "POST /rings/:ringId/members", "PATCH /rings/:ringId/members/:userId", "DELETE /rings/:ringId/members/:userId", "POST /rings/:ringId/members/:userId/reassign", "GET /connections/:userId", E_RING_02, E_RING_05, E_RING_07]
 pending: []
 created: 2026-10-15
-updated: 2026-11-09
+updated: 2026-12-01
 tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 ---
 
@@ -52,7 +52,7 @@ What the backend shipped for this feature and how it works.
 - s15 "+ Add" picks from my connections (`GET /connections`, [[F-14 Connections]], on `main`) and adds through `POST /rings/:ringId/members`; "Scan someone in" is not in the MVP ([[D-28 Scan someone in is not in the MVP]]).
 - **The member-facing roster** ([[FR-09 Ring Members Frontend Requirements|FR-09]] S8) shipped on `main` `14c6916` under [[BD-17 Ring Invitations & Join Backend Delivery]] (S-33 S11): `GET /rings/:ringId/colleagues`, for any live member while `membersCanSeeEachOther` is on (else the not-shared 404), each colleague as the card of the Ring they picked ([[D-34 A member shows one of their own Rings]]). The owner's routes here are unchanged, except that every write that ends or re-makes a membership clears the member's card choice (`shown_ring_id`), which `RingMemberEntity` does not expose.
 - Search by name on a very large Ring reads every row and builds every card before paging (the card is computed per viewer, so it cannot be a SQL `where`); fine at today's sizes, the first thing to revisit if a Ring grows to thousands.
-- Delegated admins can already manage a roster when they hold a `RingAdmin` row at `MEMBER_MANAGER` or above, but nothing appoints one yet: [[S-31 Delegated Admins Story]], *What the backend has to build*.
+- Delegated admins: since backend `main` `ea0648f` the owner appoints them ([[BD-16 Delegated Admins Backend Delivery]]); the roster and every member write accept the owner and a `MEMBER_MANAGER` only, a `CONTENT_MANAGER` gets 403 `E_RING_05` (the levels were ranked the other way round before).
 
 ## Log
 
@@ -68,3 +68,4 @@ What the backend shipped for this feature and how it works.
 - 2026-11-09 · flagged [[FR-09 Ring Members Frontend Requirements]]: backend main 516a78f: GET /rings/:ringId/members rows now carry displayName, pinName, avatarUrl (as GET /connections/:userId answers) and take ?name= with paging, so s15's 'Names today' (one call per member), on-phone search and 'Source today' lines are stale; shapes in BI-06 (/frontend)
 - 2026-11-09 · S8's `pending` entry names backend branch `FR-17/ring-invitation/picked-ring-and-roster` @ `75fdabd` (not merged), where [[BD-17 Ring Invitations & Join Backend Delivery]] built the member-facing roster, `GET /rings/:ringId/colleagues`. The owner's routes are unchanged apart from every write that ends or re-makes a membership (`add`, `reassign`, `remove`) now also clearing the member's card choice (`shown_ring_id`, D-34); `RingMemberEntity` does not expose it. [[BI-06 Ring Members Backend Integration]] and FR-09's S8 row change with the merge.
 - 2026-11-09 · backend `main` `14c6916` (merge of `FR-17/ring-invitation/picked-ring-and-roster`) · S8 shipped with [[BD-17 Ring Invitations & Join Backend Delivery]]: the `pending` entry leaves (none left), *Gaps* says where the roster is. [[BI-06 Ring Members Backend Integration]] points to the route; FR-09's S8 row ✅.
+- 2026-12-01 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-merged` · backend `main` `ea0648f` (merge of `ring/F-16/admin-routes`, [[BD-16 Delegated Admins Backend Delivery]]): admins can be appointed, and the level order is S-31 A3's, so the roster and the member writes answer the owner and a `MEMBER_MANAGER`, no longer a `CONTENT_MANAGER`; every write that ends a membership also deletes the person's admin row (D-49). No route of this note changed shape. *Gaps* line corrected

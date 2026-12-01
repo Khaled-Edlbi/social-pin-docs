@@ -7,7 +7,7 @@ status: current
 scope: feature
 screens: []
 created: 2026-10-15
-updated: 2026-10-29
+updated: 2026-12-01
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -41,7 +41,7 @@ The engine has no endpoints of its own; it is what decides every `/views` answer
 
 ## Admin levels
 
-Delegated admins (`RingAdmin`, [[F-16 Delegated Admins]]) are checked per route: `MEMBER_MANAGER` for the roster, `CONTENT_MANAGER` for Ring edits and the projection, `FULL` above both. There are no endpoints to grant these yet ([[S-31 Delegated Admins Story|Delegated Admins · S6]]); until then only owners pass.
+Delegated admins (`RingAdmin`, [[F-16 Delegated Admins]]) are checked per route, in S-31 A3's order since backend `main` `ea0648f`: `CONTENT_MANAGER` for Ring edits and the projection, `MEMBER_MANAGER` (which includes it) for the roster, members, join codes, invitations, join requests and the joining settings. A stored `FULL` acts and reads as `MEMBER_MANAGER` and is never sent. Rights need a live membership on every request: a lapsed one suspends them. The owner appoints admins; routes, shapes and rules: [[BI-23 Delegated Admins Backend Integration]].
 
 ## What the client must never do
 
