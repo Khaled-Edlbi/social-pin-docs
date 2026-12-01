@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): Five new endpoints on backend main 01de38d (local, not pushed; the reads pushed with ea0648f), F-22 Events Before and F-21 Event Ring: GET /events, GET /events/:id, GET /events/:id/levels, GET /events/:id/questions, POST /events/:id/registrations (the free RSVP, with the attendee's own Event Ring, eventRingId on its answer). New codes E_EVENT_01, E_EVENT_02, E_EVENT_03, E_EVENT_05; a new optional Idempotency-Key header on the registration (API Conventions). Events leave "not yet available" except the team booking and paid orders. Frontend API Guide and BI-22 have the details. For /frontend
+
 > ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f (F-16): five new endpoints, GET /rings/managed and GET, POST /rings/:ringId/admins, PATCH, DELETE /rings/:ringId/admins/:userId; new codes E_RING_ADMIN_01 (400), _02 (400), _03 (404), _04 (409); GET /rings/:id answers a live admin with myLevel; PATCH /rings/:id by level; the roster is the owner's and a MEMBER_MANAGER's. Shapes in BI-23 and the Frontend API Guide. For /frontend
 
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): Four new endpoints on backend main 5260b55 (F-15 Companies): GET /businesses/mine, GET /businesses/:id, POST /businesses/:id/leave, POST /businesses/:id/organizer-request; codes E_BUSINESS_01 (404), E_BUSINESS_02 (409), E_BUSINESS_04 (409), E_BUSINESS_05 (403), E_BUSINESS_06 (409). The endpoint table and its count need updating; the Frontend API Guide has a Companies section (/frontend)

@@ -3,7 +3,7 @@ id: P-17
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [project]
 ---
 # Spec → code map
@@ -40,13 +40,13 @@ database/business concept."*
 | `connection_requests` | Critical | `ConnectionRequest` | `connection.prisma` | **schema + API** | `modules/connection/connection-request.service.ts`; addressed by `qrToken`, `pinName` or `againFor`, never a user id (D-10); one pending per pair (D-24, partial unique index) |
 | `businesses` | High | `Business` | `business.prisma` | **schema + API** (read, leave, organizer request; nothing creates one yet) | `modules/business/` ([[BD-15 Companies Backend Delivery]]); who is part of a company is `RingAccessService.companyMemberFilter`; every company Ring carries `businessId` |
 | `business_members` | High | `BusinessMember` | `business.prisma` | **schema + API** (read, and `LEFT` on leave; nothing invites or admits yet) | `modules/business/`; `joinedAt`; an `ACTIVE` row is a place on the team (S-29 P12) |
-| `events` | Critical | `Event` | `event.prisma` | schema | — |
-| `event_participants` | Critical | `EventParticipant` | `event.prisma` | schema | — |
-| `event_packages` | High | `EventPackage` | `event.prisma` | schema | — |
-| `package_entitlements` | High | `PackageEntitlement` | `event.prisma` | schema | — |
+| `events` | Critical | `Event` | `event.prisma` | **schema + API** (read: published events; nothing writes one yet, the demo event is seeded) | `modules/event/` ([[BD-22 Events Before Backend Delivery]]); `category`, `topics`; `ring_id` is **superseded** by D-45 (one Ring per event ruled out), never read or written, to be dropped |
+| `event_participants` | Critical | `EventParticipant` | `event.prisma` | **schema + API** (the free RSVP) | `modules/event/event-registration.service.ts`; `idempotencyKey`; `eventRingId` the attendee's own Event Ring (unique, `SET NULL`, [[BD-21 Event Ring Auto-creation Backend Delivery]], D-45) |
+| `event_packages` | High | `EventPackage` | `event.prisma` | **schema + API** (read) | `modules/event/event-levels.ts`; `includes`, `wasPrice`, `earlyBirdEndsAt`, `isPopular`, `taxIncluded`, `isBuyable` |
+| `package_entitlements` | High | `PackageEntitlement` | `event.prisma` | **schema + API** (read: what a pass includes) | `modules/event/event-levels.ts` |
 | `exhibitors` | High | `Exhibitor` | `event.prisma` | schema | — |
 | `booths` | High | `Booth` | `event.prisma` | schema | — |
-| `mini_events` | High | `MiniEvent` | `event.prisma` | schema | — |
+| `mini_events` | High | `MiniEvent` | `event.prisma` | **schema + API** (read: the schedule, lounges, paid sessions) | `modules/event/event.service.ts`; `price`, `currency` |
 | `mini_event_access` | High | `MiniEventAccess` | `event.prisma` | schema | — |
 | `availability_slots` | Critical | `AvailabilitySlot` | `meeting.prisma` | schema | — |
 | `meeting_requests` | Critical | `MeetingRequest` | `meeting.prisma` | schema | — |
@@ -98,6 +98,9 @@ feature in the features list needs it.
 | `BusinessTag`, `BusinessFile` | The business setup form's tags and uploads (§10). |
 | `BusinessOrganizerRequest` | The owner's request to let the company organize events (S-29 S15, [[D-42 An organizer is an approved company]]): `PENDING` / `APPROVED` / `DECLINED`, one `PENDING` per business. Owned by `src/modules/business`. |
 | `ExhibitorDocument` | "Upload requested files (exhibitor documents)" (§11). |
+| `MiniEventSpeaker` | A session's speakers, name and title, in order (S-49 S2). |
+| `EventQuestion` | The organizer's registration questions, text, choice or multi-choice, with what may pre-fill them from the Pin (S-49 S5, [[F-47 Tickets & Registration]]); never about interests (D-43). |
+| `EventRegistrationAnswer` | An attendee's answers to those questions, one row per registration and question, the values as `text[]` (S-49 S5, S6). |
 | `EventSummary` | "Post-event summary → Result" (§9). |
 | `NotificationPreference` | `notifications` says "Support notification preferences" without a table. |
 
@@ -254,7 +257,7 @@ Stated plainly, because a gap described as done is worse than a gap.
    Expiry is evaluated live from the timestamps on every access resolution,
    which is correct and race-free; those enum values are for a sweeper that
    would materialise the state for reporting.
-5. **Phases 3–8 are schema-only**, apart from connections (API since F-14) and the member's side of a business (`/businesses`, API since F-15: nothing creates a business yet). Events, meetings, PinCast,
+5. **Phases 3–8 are schema-only**, apart from connections (API since F-14), the member's side of a business (`/businesses`, API since F-15: nothing creates a business yet) and the visitor's side of an event before it (`/events` reads and the free RSVP, F-22, with the attendee's Event Ring, F-21; no order, no team booking, nothing for the organizer). Exhibitors, meetings, PinCast,
    businesses, commerce, chat, posts and Gemma have tables, constraints,
    indexes and documented intent — and no services or endpoints.
 6. **e2e specs need a seeded, disposable database.** They are written and

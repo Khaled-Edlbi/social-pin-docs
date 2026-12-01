@@ -3,17 +3,13 @@ id: P-16
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-11-08
+updated: 2026-12-01
 tags: [project, core]
 ---
 
 # Ring Access Model
 
 > ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-11-30): opening an exhibitor's Ring, scanning their badge or viewing their deck or video records a count, never who; the exhibitor's leads are only those who connected or met, and the leads export carries only what each lead's card shows the exhibitor. For /backend
-
-> ⚠ Affected by [[D-45 Each attendee owns their own Event Ring]] (2026-11-30): an Event Ring is the attendee's own; an event's organizer is linked by the registration (EventParticipant), never a member, and reads nothing of it. For /backend
-
-> ⚠ Affected by [[D-43 An organizer sees only what the attendee gave at registration]] (2026-11-30): an event's organizer sees only what an attendee gave at registration, payment and check-in status, and counts that point to no one; registering makes the organizer no viewer of the attendee's Rings, and who connected with whom at an event is never shown. For /backend
 
 The part of the codebase most likely to be broken by a well-meaning change. Read before touching any read path, and before building any TODO feature: events, meetings, PinCast, chat, posts and Gemma all route through it.
 
@@ -42,7 +38,9 @@ The part of the codebase most likely to be broken by a well-meaning change. Read
 | [[F-14 Connections]] | A request to a blocked user, or from one, gets the same 404 as views. Accepting adds a member; the engine then answers everything else. |
 | [[F-18 Badge & QR]] | **Shipped** (main `1c460b0`): `GET /views/qr/:token` asks `assertRingPresented`, since a valid badge code is its owner presenting that Ring: live Ring and no block either way, membership neither asked nor made ([[D-28 Scan someone in is not in the MVP\|D-28]]). Every refusal is the one `E_RING_ACCESS_01` body; the token never reveals the Ring id ([[BD-18 Badge & QR Backend Delivery]]). |
 | [[F-20 PinCast & Nearby]] | "Nearby by Ring" lists only people whose Ring the viewer is a live member of. Coordinates never reach a recipient. |
-| [[F-23 Events During]] | Exhibitor lists, the floor map and the catalogue are scoped by Event Ring membership. |
+| [[F-22 Events Before]] | **Shipped** (main `01de38d`, local, not pushed; [[BD-22 Events Before Backend Delivery]]). A published event is the organizer's publication and no Ring decides who reads it: `E_EVENT_01` is a publication check, not a decision about a person. *Contacts going* is the one people read: `resolveVisibleConnections` gives the viewer's `ACTIVE` connections with a live account and no block either way, and registrations are read only for those ids, never from the event's attendee list; each face is the card a Connections row shows, with no user id and no Ring id. The organizer gets the registration (level, answers) and nothing of the attendee's Pin or Rings ([[D-43 An organizer sees only what the attendee gave at registration\|D-43]]); no organizer route exists yet. |
+| [[F-21 Event Ring Auto-creation]] | **Shipped** for a free RSVP (main `01de38d`, local, not pushed; [[BD-21 Event Ring Auto-creation Backend Delivery]]). The Event Ring is the attendee's own temporary `EVENT` Ring ([[D-45 Each attendee owns their own Event Ring\|D-45]]): its owner is the only one who reads it; no member or admin row is written, and the organizer is linked by `EventParticipant` alone, so to them `GET /rings/:id` is 404 `E_RING_02` and no view of the attendee's Rings opens because they registered. `events.ring_id` (one Ring per event, members added) is superseded and never read. |
+| [[F-23 Events During]] | Exhibitor lists, the floor map and the catalogue are scoped by the viewer's registration and their own Event Ring's window, never by membership in a shared Event Ring (D-45). |
 | [[F-26 Meetings]] | The meeting Ring makes both parties visible to each other for the meeting window only. |
 | [[F-36 Gemma AI]] | Every suggestion is computed over what the asking user may see, nothing more. |
 | [[F-17 Ring Invitations & Join]] | **Shipped** (main `1c460b0`, [[BD-17 Ring Invitations & Join Backend Delivery]]). Who may invite is `assertCanInvite` (the owner, an admin at `MEMBER_MANAGER` or above, a live member while `membersCanInvite`); whether a code may join is `joinPolicyAllowsCodes` (never under `INVITATION_ONLY`) and `requireApproval` decides join-at-once or a request; "no longer valid" is `ringOpenFilter` / `isRingOpen` (active, not deleted, not past its end); invitations from a blocked owner are hidden through `ownerNotBlockedWithFilter`. A pending invitation or request grants nothing: only the membership `RingMemberService.admitKnowingly` writes does. Every refused code answers one body. |

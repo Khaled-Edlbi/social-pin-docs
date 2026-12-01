@@ -1729,7 +1729,10 @@
         "feature:event-ring-auto",
         "feature:events-before",
         "feature:events-during",
-        "feature:post-event"
+        "feature:post-event",
+        "project:frontend-api-guide",
+        "project:frontend-contract",
+        "project:ring-access-model"
       ],
       "kind": "error",
       "notes": [
@@ -1739,26 +1742,37 @@
         "backend-integration:events-before",
         "frontend-requirements:events-before",
         "frontend-requirements:events-during",
-        "frontend-requirements:post-event"
+        "frontend-requirements:post-event",
+        "project:frontend-api-guide",
+        "project:frontend-contract",
+        "project:ring-access-model",
+        "story:events-before"
       ],
       "owner": null
     },
     "E_EVENT_02": {
       "containers": [
-        "feature:events-before"
+        "feature:events-before",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
         "backend-delivery:events-before",
         "backend-integration:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "owner": null
     },
     "E_EVENT_03": {
       "containers": [
         "feature:events-before",
-        "feature:events-during"
+        "feature:events-during",
+        "project:api-conventions",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
@@ -1766,7 +1780,10 @@
         "backend-delivery:events-during",
         "backend-integration:events-before",
         "frontend-requirements:events-before",
-        "frontend-requirements:events-during"
+        "frontend-requirements:events-during",
+        "project:api-conventions",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "owner": null
     },
@@ -1774,7 +1791,8 @@
       "containers": [
         "feature:events-before",
         "feature:events-during",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide"
       ],
       "kind": "error",
       "notes": [
@@ -1782,19 +1800,24 @@
         "backend-integration:events-before",
         "frontend-requirements:events-before",
         "frontend-requirements:events-during",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "project:frontend-api-guide"
       ],
       "owner": null
     },
     "E_EVENT_05": {
       "containers": [
-        "feature:events-before"
+        "feature:events-before",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
         "backend-delivery:events-before",
         "backend-integration:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "owner": null
     },
@@ -2152,6 +2175,7 @@
         "project:docs-tree",
         "project:frontend-agent-prompt",
         "project:frontend-api-guide",
+        "project:ring-access-model",
         "task:B-15"
       ],
       "kind": "error",
@@ -2197,6 +2221,7 @@
         "project:docs-tree",
         "project:frontend-agent-prompt",
         "project:frontend-api-guide",
+        "project:ring-access-model",
         "qa-backend:badge-qr",
         "qa-backend:connections",
         "qa-backend:counts",
@@ -3211,13 +3236,15 @@
     },
     "GET /events": {
       "containers": [
-        "feature:events-before"
+        "feature:events-before",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:events-before",
         "backend-integration:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "project:frontend-api-guide"
       ],
       "owner": null
     },
@@ -3225,7 +3252,8 @@
       "containers": [
         "feature:event-ring-auto",
         "feature:events-before",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
@@ -3236,7 +3264,8 @@
         "feature:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:events-before",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "project:frontend-api-guide"
       ],
       "owner": "feature:event-ring-auto"
     },
@@ -3302,13 +3331,15 @@
     },
     "GET /events/:id/levels": {
       "containers": [
-        "feature:events-before"
+        "feature:events-before",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:events-before",
         "backend-integration:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "project:frontend-api-guide"
       ],
       "owner": null
     },
@@ -3325,13 +3356,15 @@
     },
     "GET /events/:id/questions": {
       "containers": [
-        "feature:events-before"
+        "feature:events-before",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:events-before",
         "backend-integration:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "project:frontend-api-guide"
       ],
       "owner": null
     },
@@ -4038,7 +4071,8 @@
         "feature:rings",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
-        "project:frontend-api-guide"
+        "project:frontend-api-guide",
+        "project:ring-access-model"
       ],
       "kind": "endpoint",
       "notes": [
@@ -4068,6 +4102,7 @@
         "needs-decision:ND-47",
         "needs-decision:ND-48",
         "project:frontend-api-guide",
+        "project:ring-access-model",
         "qa-backend:counts",
         "qa-backend:ring-access",
         "qa-backend:rings",
@@ -6243,7 +6278,9 @@
     "POST /events/:id/registrations": {
       "containers": [
         "feature:event-ring-auto",
-        "feature:events-before"
+        "feature:events-before",
+        "project:api-conventions",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
@@ -6253,7 +6290,9 @@
         "backend-integration:events-before",
         "feature:event-ring-auto",
         "frontend-requirements:event-ring-auto",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "project:api-conventions",
+        "project:frontend-api-guide"
       ],
       "owner": "feature:event-ring-auto"
     },
@@ -9197,7 +9236,7 @@
     },
     "concepts": 441,
     "decisions": 51,
-    "edges": 12029,
+    "edges": 12095,
     "features": 48,
     "layerNotes": 187,
     "modules": 9,
@@ -15801,6 +15840,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -17270,6 +17310,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -18256,6 +18297,15 @@
     {
       "from": "backend-delivery:counts",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:counts",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /connections",
@@ -18861,7 +18911,11 @@
     {
       "from": "backend-delivery:delegated-admins",
       "kind": "related",
-      "to": "project:ring-access-model"
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
     },
     {
       "from": "backend-delivery:delegated-admins",
@@ -20001,7 +20055,8 @@
       "kind": "related",
       "to": "project:api-conventions",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -20031,13 +20086,19 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
-        "GET /rings/:id"
+        "GET /events/:id",
+        "GET /rings/:id",
+        "POST /events/:id/registrations"
       ]
     },
     {
       "from": "backend-delivery:event-ring-auto",
       "kind": "related",
-      "to": "project:ring-access-model"
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
     },
     {
       "from": "backend-delivery:event-ring-auto",
@@ -20311,12 +20372,54 @@
     {
       "from": "backend-delivery:events-before",
       "kind": "related",
-      "to": "project:api-conventions"
+      "to": "project:api-conventions",
+      "via": [
+        "E_EVENT_03",
+        "POST /events/:id/registrations"
+      ]
     },
     {
       "from": "backend-delivery:events-before",
       "kind": "related",
-      "to": "project:ring-access-model"
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "GET /events",
+        "GET /events/:id",
+        "GET /events/:id/levels",
+        "GET /events/:id/questions",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-before",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-before",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-before",
+      "kind": "related",
+      "to": "story:events-before",
+      "via": [
+        "E_EVENT_01"
+      ]
     },
     {
       "from": "backend-delivery:events-during",
@@ -21450,7 +21553,10 @@
     {
       "from": "backend-delivery:pincast",
       "kind": "related",
-      "to": "project:ring-access-model"
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
     },
     {
       "from": "backend-delivery:pincast",
@@ -23534,6 +23640,14 @@
     {
       "from": "backend-delivery:ring-members",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-members",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "POST /rings/:ringId/members",
@@ -24167,6 +24281,14 @@
       "via": [
         "E_RING_02",
         "E_RING_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -25996,6 +26118,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -27737,6 +27860,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -28759,6 +28883,15 @@
     {
       "from": "backend-integration:counts",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:counts",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /connections/count",
@@ -29313,6 +29446,15 @@
         "GET /rings/:id",
         "GET /rings/managed",
         "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -30646,7 +30788,8 @@
       "kind": "related",
       "to": "project:api-conventions",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -30671,9 +30814,11 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_RING_02",
+        "GET /events/:id",
         "GET /rings",
         "GET /rings/:id",
-        "GET /views/ring/:ringId"
+        "GET /views/ring/:ringId",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -30684,6 +30829,15 @@
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "backend-integration:event-ring-auto",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -31248,9 +31402,27 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "project:api-conventions",
+      "via": [
+        "E_EVENT_03",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "GET /events",
+        "GET /events/:id",
+        "GET /events/:id/levels",
+        "GET /events/:id/questions",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -31258,7 +31430,11 @@
       "kind": "related",
       "to": "project:frontend-contract",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_05"
       ]
     },
     {
@@ -31267,6 +31443,14 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -31317,6 +31501,14 @@
       "to": "story:auth",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
+      "to": "story:events-before",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -32719,6 +32911,14 @@
         "E_PINCAST_03",
         "E_PINCAST_04",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:pincast",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -38560,6 +38760,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -43690,6 +43891,14 @@
     {
       "from": "frontend-requirements:companies",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "frontend-requirements:companies",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /rings",
@@ -44917,6 +45126,14 @@
     {
       "from": "frontend-requirements:connections",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "frontend-requirements:connections",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /rings",
@@ -46049,6 +46266,15 @@
       "to": "project:frontend-contract",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -48351,6 +48577,14 @@
     {
       "from": "frontend-requirements:photo-library",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "PATCH /rings/:ringId/projection"
@@ -50278,7 +50512,10 @@
     {
       "from": "frontend-requirements:ring-access",
       "kind": "related",
-      "to": "project:ring-access-model"
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
     },
     {
       "from": "frontend-requirements:ring-access",
@@ -51140,6 +51377,14 @@
     {
       "from": "frontend-requirements:ring-members",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-members",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /connections",
@@ -51819,6 +52064,14 @@
       "to": "project:frontend-contract",
       "via": [
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-projection",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -56070,6 +56323,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -57529,6 +57783,7 @@
       "kind": "related",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -58645,6 +58900,15 @@
       "via": [
         "GET /rings",
         "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "qa-backend:counts",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -61112,6 +61376,14 @@
     {
       "from": "qa-backend:photo-library",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /files/content/:token",
@@ -61974,6 +62246,14 @@
         "E_PINCAST_03",
         "E_PINCAST_04",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:pincast",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -63476,6 +63756,14 @@
     {
       "from": "qa-backend:ring-access",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-access",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /rings/shared-with-me",
@@ -64094,6 +64382,14 @@
     {
       "from": "qa-backend:ring-invitations",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-invitations",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /rings/shared-with-me",
@@ -64631,6 +64927,14 @@
       "via": [
         "E_RING_02",
         "E_RING_05"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-members",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -65218,6 +65522,14 @@
       "via": [
         "GET /views/ring/:ringId",
         "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -66025,6 +66337,15 @@
         "POST /rings",
         "POST /rings/:id/default",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -69057,6 +69378,15 @@
     {
       "from": "qa-frontend:counts",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-frontend:counts",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /connections/count",
@@ -70039,6 +70369,14 @@
       "to": "project:frontend-contract",
       "via": [
         "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:photo-library",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -79499,6 +79837,14 @@
       ]
     },
     {
+      "from": "decision:D-47",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
       "from": "decision:D-48",
       "kind": "shares",
       "to": "feature:cleanup-jobs",
@@ -79606,6 +79952,14 @@
       "from": "decision:D-48",
       "kind": "shares",
       "to": "project:frontend-api-guide",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "decision:D-48",
+      "kind": "shares",
+      "to": "project:ring-access-model",
       "via": [
         "GET /rings/:id"
       ]
@@ -81673,6 +82027,7 @@
       "kind": "shares",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -82057,6 +82412,15 @@
       "via": [
         "GET /rings",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "feature:cleanup-jobs",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -82689,6 +83053,14 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:companies",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -83331,6 +83703,7 @@
       "kind": "shares",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
         "GET /views/qr/:token"
       ]
     },
@@ -83777,6 +84150,15 @@
       "via": [
         "GET /rings",
         "GET /rings/shared-with-me"
+      ]
+    },
+    {
+      "from": "feature:counts",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -84234,6 +84616,15 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -85429,6 +85820,14 @@
     {
       "from": "feature:error-contract",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
       "to": "project:status-report-2026-10-15",
       "via": [
         "DELETE /rings/:id",
@@ -85720,7 +86119,8 @@
       "kind": "shares",
       "to": "project:api-conventions",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -85744,11 +86144,14 @@
       "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_EVENT_01",
         "E_RING_01",
         "E_RING_02",
+        "GET /events/:id",
         "GET /rings",
         "GET /rings/:id",
-        "GET /views/ring/:ringId"
+        "GET /views/ring/:ringId",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -85756,10 +86159,21 @@
       "kind": "shares",
       "to": "project:frontend-contract",
       "via": [
+        "E_EVENT_01",
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /rings",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -86031,11 +86445,30 @@
     {
       "from": "feature:events-before",
       "kind": "shares",
+      "to": "project:api-conventions",
+      "via": [
+        "E_EVENT_03",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04",
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_04",
+        "E_EVENT_05",
+        "GET /events",
+        "GET /events/:id",
+        "GET /events/:id/levels",
+        "GET /events/:id/questions",
         "GET /rings",
-        "GET /rings/:id"
+        "GET /rings/:id",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -86044,6 +86477,10 @@
       "to": "project:frontend-contract",
       "via": [
         "E_AUTH_04",
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_05",
         "GET /rings"
       ]
     },
@@ -86053,6 +86490,15 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01",
+        "GET /rings/:id"
       ]
     },
     {
@@ -86240,9 +86686,20 @@
     {
       "from": "feature:events-during",
       "kind": "shares",
+      "to": "project:api-conventions",
+      "via": [
+        "E_EVENT_03"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04",
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_04",
         "GET /rings/:id"
       ]
     },
@@ -86251,7 +86708,9 @@
       "kind": "shares",
       "to": "project:frontend-contract",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "E_EVENT_03"
       ]
     },
     {
@@ -86260,6 +86719,15 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01",
+        "GET /rings/:id"
       ]
     },
     {
@@ -86460,7 +86928,9 @@
         "E_AUTH_04",
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "E_EVENT_04",
         "GET /businesses/mine",
+        "GET /events/:id",
         "GET /rings"
       ]
     },
@@ -86850,6 +87320,14 @@
         "GET /views/ring/:ringId",
         "POST /files",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:files",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -87522,6 +88000,15 @@
     {
       "from": "feature:meetings",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "feature:meetings",
+      "kind": "shares",
       "to": "project:spec-map",
       "via": [
         "GET /rings/shared-with-me",
@@ -88076,6 +88563,14 @@
     {
       "from": "feature:photo-library",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "feature:photo-library",
+      "kind": "shares",
       "to": "project:spec-map",
       "via": [
         "GET /files?kind=image\\|document",
@@ -88367,6 +88862,14 @@
     {
       "from": "feature:pincast",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "feature:pincast",
+      "kind": "shares",
       "to": "project:spec-map",
       "via": [
         "GET /rings",
@@ -88631,6 +89134,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04",
+        "E_EVENT_01",
         "E_RING_02",
         "E_RING_10",
         "GET /rings",
@@ -88644,6 +89148,7 @@
       "to": "project:frontend-contract",
       "via": [
         "E_AUTH_04",
+        "E_EVENT_01",
         "E_RING_10",
         "GET /rings",
         "GET /views/ring/:ringId",
@@ -88656,6 +89161,16 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -89211,6 +89726,8 @@
       "kind": "shares",
       "to": "project:ring-access-model",
       "via": [
+        "E_RING_02",
+        "GET /rings/:id",
         "GET /views/qr/:token"
       ]
     },
@@ -89538,6 +90055,14 @@
     {
       "from": "feature:ring-invitations",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "feature:ring-invitations",
+      "kind": "shares",
       "to": "project:spec-map",
       "via": [
         "GET /rings",
@@ -89788,6 +90313,14 @@
     {
       "from": "feature:ring-members",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "feature:ring-members",
+      "kind": "shares",
       "to": "project:spec-map",
       "via": [
         "GET /connections",
@@ -90008,6 +90541,15 @@
         "GET /views/ring/:ringId",
         "POST /files",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:ring-projection",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -90308,6 +90850,15 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "POST /auth/login"
+      ]
+    },
+    {
+      "from": "feature:rings",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
       ]
     },
     {
@@ -90830,6 +91381,14 @@
       "to": "project:frontend-contract",
       "via": [
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "feature:widgets",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -91596,9 +92155,25 @@
       ]
     },
     {
+      "from": "needs-decision:ND-47",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
       "from": "needs-decision:ND-48",
       "kind": "shares",
       "to": "project:frontend-api-guide",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-48",
+      "kind": "shares",
+      "to": "project:ring-access-model",
       "via": [
         "GET /rings/:id"
       ]
@@ -91638,6 +92213,14 @@
     {
       "from": "project:agent-rules",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "project:agent-rules",
+      "kind": "shares",
       "to": "task:B-15",
       "via": [
         "E_RING_02"
@@ -91663,6 +92246,24 @@
       "from": "project:api-conventions",
       "kind": "shares",
       "to": "project:frontend-api-guide",
+      "via": [
+        "E_EVENT_03",
+        "E_RING_02",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "project:api-conventions",
+      "kind": "shares",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_EVENT_03"
+      ]
+    },
+    {
+      "from": "project:api-conventions",
+      "kind": "shares",
+      "to": "project:ring-access-model",
       "via": [
         "E_RING_02"
       ]
@@ -91812,6 +92413,14 @@
     {
       "from": "project:docs-tree",
       "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "project:docs-tree",
+      "kind": "shares",
       "to": "task:B-15",
       "via": [
         "E_RING_02"
@@ -91832,6 +92441,14 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "POST /auth/refresh"
+      ]
+    },
+    {
+      "from": "project:frontend-agent-prompt",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -91861,6 +92478,10 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_EVENT_01",
+        "E_EVENT_02",
+        "E_EVENT_03",
+        "E_EVENT_05",
         "E_PINCAST_01",
         "E_PINCAST_02",
         "E_PINCAST_03",
@@ -91896,6 +92517,9 @@
       "kind": "shares",
       "to": "project:ring-access-model",
       "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /rings/:id",
         "GET /views/qr/:token"
       ]
     },
@@ -92083,6 +92707,14 @@
         "E_AUTH_04",
         "GET /profiles/pin-name/:pinName/availability",
         "POST /auth/sign-up"
+      ]
+    },
+    {
+      "from": "project:frontend-contract",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -92321,6 +92953,14 @@
       "to": "project:spec-map",
       "via": [
         "GET /views/qr/:token"
+      ]
+    },
+    {
+      "from": "project:ring-access-model",
+      "kind": "shares",
+      "to": "task:B-15",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -95582,11 +96222,6 @@
     {
       "from": "backend-delivery:counts",
       "kind": "wikilink",
-      "to": "project:ring-access-model"
-    },
-    {
-      "from": "backend-delivery:counts",
-      "kind": "wikilink",
       "to": "story:ring-access"
     },
     {
@@ -95623,11 +96258,6 @@
       "from": "backend-delivery:events-before",
       "kind": "wikilink",
       "to": "frontend-requirements:payments"
-    },
-    {
-      "from": "backend-delivery:events-before",
-      "kind": "wikilink",
-      "to": "story:events-before"
     },
     {
       "from": "backend-delivery:events-during",
@@ -96108,11 +96738,6 @@
       "from": "backend-integration:events-before",
       "kind": "wikilink",
       "to": "decision:D-53"
-    },
-    {
-      "from": "backend-integration:events-before",
-      "kind": "wikilink",
-      "to": "story:events-before"
     },
     {
       "from": "backend-integration:pincast",
@@ -99497,6 +100122,11 @@
     {
       "from": "project:api-conventions",
       "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "project:api-conventions",
+      "kind": "wikilink",
       "to": "project:architecture"
     },
     {
@@ -99587,6 +100217,11 @@
     {
       "from": "project:database-migrations",
       "kind": "wikilink",
+      "to": "backend-delivery:events-before"
+    },
+    {
+      "from": "project:database-migrations",
+      "kind": "wikilink",
       "to": "decision:D-02"
     },
     {
@@ -99622,12 +100257,27 @@
     {
       "from": "project:database-migrations",
       "kind": "wikilink",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "project:database-migrations",
+      "kind": "wikilink",
       "to": "feature:companies"
     },
     {
       "from": "project:database-migrations",
       "kind": "wikilink",
       "to": "feature:discover-hub"
+    },
+    {
+      "from": "project:database-migrations",
+      "kind": "wikilink",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "project:database-migrations",
+      "kind": "wikilink",
+      "to": "feature:events-before"
     },
     {
       "from": "project:database-migrations",
@@ -100093,6 +100743,16 @@
       "from": "project:frontend-api-guide",
       "kind": "wikilink",
       "to": "feature:companies"
+    },
+    {
+      "from": "project:frontend-api-guide",
+      "kind": "wikilink",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "project:frontend-api-guide",
+      "kind": "wikilink",
+      "to": "feature:events-before"
     },
     {
       "from": "project:frontend-api-guide",
@@ -100598,6 +101258,16 @@
       "from": "project:spec-map",
       "kind": "wikilink",
       "to": "backend-delivery:companies"
+    },
+    {
+      "from": "project:spec-map",
+      "kind": "wikilink",
+      "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "project:spec-map",
+      "kind": "wikilink",
+      "to": "backend-delivery:events-before"
     },
     {
       "from": "project:spec-map",
@@ -104905,6 +105575,7 @@
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
+        "project:ring-access-model",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
         "decision:D-18",
@@ -105637,6 +106308,8 @@
         "frontend-requirements:event-ring-auto",
         "backend-integration:events-before",
         "frontend-requirements:events-before",
+        "project:api-conventions",
+        "project:frontend-api-guide",
         "frontend-requirements:exhibitor",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
@@ -105664,7 +106337,6 @@
         "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
         "story:delegated-admins",
-        "project:frontend-api-guide",
         "story:connections",
         "frontend-requirements:badge-qr",
         "story:badge-qr",
@@ -105685,7 +106357,6 @@
         "qa-backend:ring-invitations",
         "project:agent-rules",
         "project:docs-tree",
-        "project:api-conventions",
         "project:frontend-agent-prompt",
         "story:event-ring-auto",
         "frontend-delivery:event-ring-auto",
@@ -105850,11 +106521,14 @@
         "project:api-conventions",
         "project:ring-access-model",
         "frontend-requirements:events-before",
+        "project:frontend-api-guide",
         "feature:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:exhibitor",
+        "story:events-before",
         "frontend-requirements:events-during",
         "frontend-requirements:post-event",
+        "project:frontend-contract",
         "frontend-delivery:events-before",
         "qa-frontend:account",
         "qa-frontend:auth",
@@ -105978,7 +106652,7 @@
         "s60"
       ],
       "status": "in-progress",
-      "summary": "What the backend has for this feature today, as it is on main @ 5260b55, and what FR-23 Events During Frontend Requirements asks of it. Nothing of this feature has shipped: there is no events…",
+      "summary": "What the backend has for this feature today, as it is on main @ 5260b55, and what FR-23 Events During Frontend Requirements asks of it. Nothing of this feature has shipped. Since backend main…",
       "tags": [
         "backend-delivery",
         "backend-delivery/in-progress",
@@ -105988,7 +106662,7 @@
       "task": null,
       "title": "BD-23 Events During Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "backend-delivery:exhibitor": {
       "affects": [],
@@ -107013,8 +107687,8 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
-        "project:frontend-agent-prompt",
         "project:ring-access-model",
+        "project:frontend-agent-prompt",
         "feature:cleanup-jobs",
         "feature:notifications",
         "feature:ring-access",
@@ -107693,6 +108367,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "project:frontend-api-guide",
         "needs-decision:ND-46",
@@ -107866,6 +108541,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "frontend-requirements:exhibitor",
         "frontend-delivery:photo-library",
@@ -109497,6 +110173,7 @@
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
+        "project:ring-access-model",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -109664,6 +110341,7 @@
         "story:counts",
         "frontend-requirements:meetings",
         "frontend-requirements:cleanup-jobs",
+        "project:ring-access-model",
         "needs-decision:ND-46",
         "story:ring-access",
         "frontend-delivery:rings",
@@ -110121,15 +110799,17 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "story:event-ring-auto",
-        "backend-delivery:events-before",
+        "backend-integration:events-before",
         "backend-integration:rings",
         "decision:D-45",
         "decision:D-43",
         "decision:D-44",
         "feature:event-ring-auto",
         "frontend-requirements:event-ring-auto",
-        "backend-integration:events-before",
+        "backend-delivery:events-before",
         "frontend-requirements:events-before",
+        "project:api-conventions",
+        "project:frontend-api-guide",
         "frontend-requirements:exhibitor",
         "task:B-02",
         "frontend-delivery:connections",
@@ -110178,7 +110858,6 @@
         "frontend-requirements:ring-invitations",
         "project:spec-map",
         "project:status-report-2026-10-15",
-        "project:frontend-api-guide",
         "project:frontend-contract",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
@@ -110190,6 +110869,7 @@
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
+        "project:ring-access-model",
         "task:B-11",
         "needs-decision:ND-10",
         "story:badge-qr",
@@ -110220,7 +110900,6 @@
         "backend-delivery:error-contract",
         "project:agent-rules",
         "project:docs-tree",
-        "project:api-conventions",
         "project:frontend-agent-prompt",
         "backend-delivery:ring-members",
         "backend-delivery:ring-projection"
@@ -110350,11 +111029,16 @@
         "decision:D-44",
         "decision:D-45",
         "frontend-requirements:events-before",
+        "project:frontend-api-guide",
         "feature:event-ring-auto",
         "frontend-requirements:exhibitor",
+        "project:api-conventions",
+        "story:events-before",
         "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:post-event",
+        "project:ring-access-model",
+        "project:frontend-contract",
         "frontend-requirements:payments",
         "frontend-requirements:subscription",
         "backend-integration:badge-qr",
@@ -110382,8 +111066,6 @@
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
         "frontend-requirements:ring-invitations",
-        "project:frontend-api-guide",
-        "project:frontend-contract",
         "project:frontend-passwordless-migration",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -111408,6 +112090,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "story:notifications",
         "feature:cleanup-jobs",
@@ -125377,6 +126060,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "backend-integration:ring-access"
       ],
@@ -125601,6 +126285,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "needs-decision:ND-46",
         "decision:D-46",
@@ -125937,6 +126622,7 @@
         "frontend-requirements:events-during",
         "story:post-event",
         "frontend-requirements:meetings",
+        "project:ring-access-model",
         "decision:D-46",
         "story:ring-access",
         "qa-backend:ring-invitations",
@@ -127941,6 +128627,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "needs-decision:ND-46",
         "decision:D-46",
@@ -128880,6 +129567,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "backend-delivery:ring-invitations"
       ],
@@ -129077,6 +129765,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "frontend-requirements:exhibitor"
       ],
@@ -134411,6 +135100,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "backend-delivery:events-before",
+        "backend-integration:events-before",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -134447,7 +135137,7 @@
       "task": null,
       "title": "API Conventions",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-01"
     },
     "project:architecture": {
       "affects": [],
@@ -134739,7 +135429,7 @@
       "task": null,
       "title": "Database & Migrations",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "project:developer-guide": {
       "affects": [],
@@ -135235,6 +135925,7 @@
         "qa-frontend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "backend-delivery:events-before",
         "backend-integration:events-before",
         "backend-delivery:account",
         "backend-integration:account",
@@ -135372,6 +136063,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -135923,6 +136615,7 @@
         "decision:D-04",
         "backend-delivery:connections",
         "backend-integration:connections",
+        "frontend-requirements:connections",
         "qa-backend:connections",
         "story:connections",
         "backend-delivery:badge-qr",
@@ -135931,25 +136624,48 @@
         "qa-backend:badge-qr",
         "backend-delivery:discover-hub",
         "backend-delivery:pincast",
+        "backend-integration:pincast",
+        "qa-backend:pincast",
         "story:pincast",
         "backend-delivery:event-ring-auto",
+        "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
+        "backend-integration:events-before",
         "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
         "story:exhibitor",
         "story:post-event",
+        "backend-delivery:counts",
+        "backend-integration:counts",
+        "qa-backend:counts",
+        "qa-frontend:counts",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
         "frontend-requirements:ring-access",
+        "qa-backend:ring-access",
+        "backend-delivery:ring-members",
+        "frontend-requirements:ring-members",
+        "qa-backend:ring-members",
+        "backend-delivery:ring-projection",
+        "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
+        "qa-backend:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "backend-delivery:companies",
+        "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
         "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
+        "frontend-requirements:delegated-admins",
         "story:delegated-admins",
+        "qa-backend:ring-invitations",
         "project:backend-agent"
       ],
       "release": null,
@@ -135965,7 +136681,7 @@
       "task": null,
       "title": "Ring Access Model",
       "unmet": [],
-      "updated": "2026-11-08"
+      "updated": "2026-12-01"
     },
     "project:spec-map": {
       "affects": [],
@@ -136143,7 +136859,7 @@
       "task": null,
       "title": "Spec Map",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "project:status-report-2026-10-15": {
       "affects": [],
@@ -137502,6 +138218,7 @@
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
+        "project:ring-access-model",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -139083,6 +139800,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "needs-decision:ND-46",
         "decision:D-46",
@@ -139252,6 +139970,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "qa-frontend:counts",
         "qa-backend:profiles",
@@ -139673,6 +140392,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "backend-delivery:ring-members",
         "backend-delivery:ring-projection",
@@ -139855,6 +140575,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "needs-decision:ND-46",
         "decision:D-46",
@@ -140009,6 +140730,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "project:frontend-api-guide",
         "needs-decision:ND-46",
@@ -140205,6 +140927,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt"
       ],
       "release": "mvp",
@@ -140388,6 +141111,7 @@
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
+        "project:ring-access-model",
         "needs-decision:ND-46",
         "decision:D-46",
         "backend-delivery:post-event",
@@ -141648,6 +142372,7 @@
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
+        "project:ring-access-model",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -143029,6 +143754,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
+        "project:ring-access-model",
         "project:frontend-agent-prompt",
         "backend-delivery:ring-members"
       ],
@@ -145529,6 +146255,8 @@
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
         "frontend-delivery:events-before",
         "feature:payments",
         "feature:event-ring-auto",
