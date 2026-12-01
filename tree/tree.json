@@ -8911,7 +8911,7 @@
     },
     "concepts": 425,
     "decisions": 50,
-    "edges": 11495,
+    "edges": 11496,
     "features": 48,
     "layerNotes": 184,
     "modules": 9,
@@ -66263,6 +66263,31 @@
     {
       "from": "story:delegated-admins",
       "kind": "related",
+      "to": "decision:D-46"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-47"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-48"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-49"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "related",
+      "to": "decision:D-50"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "related",
       "to": "feature:organizer-account"
     },
     {
@@ -91606,11 +91631,6 @@
       "to": "feature:delegated-admins"
     },
     {
-      "from": "decision:D-46",
-      "kind": "wikilink",
-      "to": "story:delegated-admins"
-    },
-    {
       "from": "decision:D-47",
       "kind": "wikilink",
       "to": "backend-delivery:delegated-admins"
@@ -91621,11 +91641,6 @@
       "to": "feature:delegated-admins"
     },
     {
-      "from": "decision:D-47",
-      "kind": "wikilink",
-      "to": "story:delegated-admins"
-    },
-    {
       "from": "decision:D-48",
       "kind": "wikilink",
       "to": "backend-delivery:delegated-admins"
@@ -91634,11 +91649,6 @@
       "from": "decision:D-48",
       "kind": "wikilink",
       "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-48",
-      "kind": "wikilink",
-      "to": "story:delegated-admins"
     },
     {
       "from": "decision:D-49",
@@ -91656,11 +91666,6 @@
       "to": "frontend-requirements:delegated-admins"
     },
     {
-      "from": "decision:D-49",
-      "kind": "wikilink",
-      "to": "story:delegated-admins"
-    },
-    {
       "from": "decision:D-50",
       "kind": "wikilink",
       "to": "backend-delivery:delegated-admins"
@@ -91669,11 +91674,6 @@
       "from": "decision:D-50",
       "kind": "wikilink",
       "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-50",
-      "kind": "wikilink",
-      "to": "story:delegated-admins"
     },
     {
       "from": "decision:D-51",
@@ -96204,6 +96204,11 @@
       "from": "story:counts",
       "kind": "wikilink",
       "to": "story:rings"
+    },
+    {
+      "from": "story:delegated-admins",
+      "kind": "wikilink",
+      "to": "decision:D-36"
     },
     {
       "from": "story:delegated-admins",
@@ -110334,6 +110339,7 @@
         "qa-backend:rings",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
+        "story:delegated-admins",
         "qa-backend:ring-invitations"
       ],
       "release": null,
@@ -110398,7 +110404,8 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "qa-backend:rings",
-        "frontend-requirements:delegated-admins"
+        "frontend-requirements:delegated-admins",
+        "story:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -110463,7 +110470,8 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "qa-backend:rings",
-        "frontend-requirements:delegated-admins"
+        "frontend-requirements:delegated-admins",
+        "story:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -110520,7 +110528,8 @@
       "pending": [],
       "priority": null,
       "related": [
-        "needs-decision:ND-49"
+        "needs-decision:ND-49",
+        "story:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -110576,7 +110585,8 @@
       "pending": [],
       "priority": null,
       "related": [
-        "needs-decision:ND-50"
+        "needs-decision:ND-50",
+        "story:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -138876,6 +138886,11 @@
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
+        "decision:D-46",
+        "decision:D-47",
+        "decision:D-48",
+        "decision:D-49",
+        "decision:D-50",
         "feature:organizer-account",
         "story:ring-invitations",
         "decision:D-04",
@@ -138911,7 +138926,7 @@
       "task": null,
       "title": "S-31 Delegated Admins Story",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "story:devices": {
       "affects": [],
