@@ -1779,12 +1779,14 @@
     },
     "E_EVENT_06": {
       "containers": [
-        "feature:events-before"
+        "feature:events-before",
+        "feature:events-during"
       ],
       "kind": "error",
       "notes": [
         "backend-delivery:events-before",
-        "frontend-requirements:events-before"
+        "frontend-requirements:events-before",
+        "frontend-requirements:events-during"
       ],
       "owner": null
     },
@@ -81245,7 +81247,8 @@
         "E_AUTH_04",
         "E_EVENT_01",
         "E_EVENT_03",
-        "E_EVENT_04"
+        "E_EVENT_04",
+        "E_EVENT_06"
       ]
     },
     {
@@ -121323,7 +121326,7 @@
       "task": null,
       "title": "FR-23 Events During Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     "frontend-requirements:exhibitor": {
       "affects": [
