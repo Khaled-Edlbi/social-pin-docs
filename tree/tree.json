@@ -7642,6 +7642,7 @@
         "backend-integration:delegated-admins",
         "backend-integration:ring-invitations",
         "backend-integration:ring-members",
+        "feature:delegated-admins",
         "feature:ring-access",
         "feature:ring-members",
         "frontend-delivery:delegated-admins",
@@ -7698,6 +7699,7 @@
         "backend-integration:event-ring-auto",
         "backend-integration:rings",
         "feature:counts",
+        "feature:delegated-admins",
         "feature:ring-access",
         "feature:ring-members",
         "feature:rings",
@@ -7917,6 +7919,7 @@
         "backend-delivery:rings",
         "backend-integration:delegated-admins",
         "backend-integration:rings",
+        "feature:delegated-admins",
         "feature:rings",
         "frontend-delivery:delegated-admins",
         "frontend-delivery:rings",
@@ -8044,7 +8047,6 @@
         "backend-delivery:rings",
         "backend-integration:ring-invitations",
         "backend-integration:rings",
-        "feature:delegated-admins",
         "feature:ring-access",
         "feature:rings",
         "frontend-delivery:ring-invitations",
@@ -8081,7 +8083,6 @@
       ],
       "kind": "screen",
       "notes": [
-        "feature:delegated-admins",
         "feature:ring-access",
         "feature:rings",
         "frontend-delivery:rings",
@@ -9279,6 +9280,7 @@
         "backend-integration:companies",
         "backend-integration:delegated-admins",
         "feature:companies",
+        "feature:delegated-admins",
         "frontend-delivery:companies",
         "frontend-delivery:delegated-admins",
         "frontend-requirements:companies",
@@ -9377,7 +9379,7 @@
     },
     "concepts": 448,
     "decisions": 51,
-    "edges": 12364,
+    "edges": 12366,
     "features": 48,
     "layerNotes": 189,
     "modules": 9,
@@ -99501,26 +99503,6 @@
       "to": "story:post-event"
     },
     {
-      "from": "decision:D-46",
-      "kind": "wikilink",
-      "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-47",
-      "kind": "wikilink",
-      "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-48",
-      "kind": "wikilink",
-      "to": "feature:delegated-admins"
-    },
-    {
-      "from": "decision:D-49",
-      "kind": "wikilink",
-      "to": "feature:delegated-admins"
-    },
-    {
       "from": "decision:D-49",
       "kind": "wikilink",
       "to": "frontend-requirements:delegated-admins"
@@ -99663,6 +99645,11 @@
     {
       "from": "feature:companies",
       "kind": "wikilink",
+      "to": "backend-delivery:ring-members"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "wikilink",
       "to": "decision:D-04"
     },
     {
@@ -99733,7 +99720,32 @@
     {
       "from": "feature:delegated-admins",
       "kind": "wikilink",
+      "to": "decision:D-46"
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "wikilink",
+      "to": "decision:D-47"
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "wikilink",
+      "to": "decision:D-48"
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "wikilink",
+      "to": "decision:D-49"
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "wikilink",
+      "to": "story:notifications"
     },
     {
       "from": "feature:devices",
@@ -120632,7 +120644,7 @@
       "task": null,
       "title": "F-15 Companies",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-12-02"
     },
     "feature:connections": {
       "affects": [],
@@ -120892,11 +120904,13 @@
       },
       "scope": null,
       "screens": [
-        "s26",
-        "s27"
+        "s15",
+        "s16",
+        "s22",
+        "s73"
       ],
       "status": null,
-      "summary": "Company Rings delegate administration at permission levels (RingAdmin). The rules are enforced by assertCanAdminister; there is no way to add, change or remove an admin.",
+      "summary": "A company Ring's owner makes some of its members admins, at one of two levels, \"Can edit what the Ring shows\" or \"Can also manage who's in it\". The owner adds, changes and removes admins on the…",
       "tags": [
         "feature",
         "module/shared-rings",
@@ -120906,7 +120920,7 @@
       "task": null,
       "title": "F-16 Delegated Admins",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     "feature:devices": {
       "affects": [],

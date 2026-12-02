@@ -5,29 +5,31 @@ module: shared-rings
 feature: delegated-admins
 priority: critical
 release: mvp
-screens: [s26, s27]
+screens: [s15, s16, s22, s73]
 owner: "omar"
 created: 2026-10-15
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [feature, module/shared-rings, priority/critical, release/mvp]
 ---
 
 # Delegated Admins
 
-> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f has the admin routes: the summary line and Product rules ('no way to add, change or remove an admin', 'admins can change all settings') no longer hold; settings are by level (D-46, D-47). For /owner
-
 **Backend:** Done on `main` @ `ea0648f`, but for the notification on appointment (S-96) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]
 
 **Layers:** [[S-31 Delegated Admins Story|Story]] · [[FR-16 Delegated Admins Frontend Requirements|Frontend Requirements]] · [[BD-16 Delegated Admins Backend Delivery|Backend Delivery]] · [[BI-23 Delegated Admins Backend Integration|Backend Integration]] · [[FD-30 Delegated Admins Frontend Delivery|Frontend Delivery]] · [[Delegated Admins QA Backend|QA Backend]] · [[Delegated Admins QA Frontend|QA Frontend]]
 
-Company Rings delegate administration at permission levels (`RingAdmin`). The rules are enforced by `assertCanAdminister`; there is no way to add, change or remove an admin.
+A company Ring's owner makes some of its members admins, at one of two levels, **"Can edit what the Ring shows"** or **"Can also manage who's in it"**. The owner adds, changes and removes admins on the Ring's People tab; an admin finds the Rings they run under *Rings you manage* and edits them as far as their level allows. On backend `main` `ea0648f` ([[BI-23 Delegated Admins Backend Integration]]) and in the app ([[FD-30 Delegated Admins Frontend Delivery]], `social_pin` `main` `f45ecbc`); the notification on being made an admin waits on [[S-96 Notifications Story|S-96]].
 
 ## Design reference
 
 | Screen | Name | Note |
 |---|---|---|
-| [[Screen Index#s26|s26]] | Edit · access | Settings decided (D-04), not built |
-| [[Screen Index#s27|s27]] | Edit · permissions | Settings decided (D-04), not built |
+| [[Screen Index#s15|s15]] | Ring people | The owner's **ADMINS** section (add, change, remove); the People tab for a "Can also manage who's in it" admin |
+| [[Screen Index#s16|s16]] | My Rings | *Rings you manage* |
+| [[Screen Index#s22|s22]] | Edit Ring | As an admin, by level |
+| [[Screen Index#s73|s73]] | Company detail | My admin rights under *MY ROLE HERE* |
+
+The design's two screens Edit · access (s26) and Edit · permissions (s27) are not used: the app has one Edit Ring screen, and the admins sit on the People tab ([[S-31 Delegated Admins Story|S-31]], *Where the design disagrees*).
 
 Wireframe brief sections: [[Wireframe Brief#Ring management|§4.2 Ring management]]
 
@@ -35,8 +37,10 @@ Prototype: `socialPin-design/.proto2.json` (screen ids above), click-through map
 
 ## Product rules
 
-- A Ring's **admins can change its settings**, as the owner can ([[D-04 Ring settings at launch and their defaults]]). Whether some settings stay the owner's only was not decided; until it is, admins can change all of them.
-- Not built yet: there is no way to add, change or remove an admin.
+- **Admins are for company Rings**, and only the Ring's owner adds, changes or removes them; an admin must be a member of the Ring ([[S-31 Delegated Admins Story|S-31]] A1–A3).
+- **Settings are by level** ([[D-47 Every admin reads the joining settings, the owner the rest|D-47]]): both levels edit the Ring's name, colour and icon, dates and what it shows; "Can also manage who's in it" also manages its people and the three joining settings. *Who it's for*, the two privacy settings, delete and default stay the owner's, and so do the parent Ring, the profile and the temporary switch ([[D-46 Parent Ring, profile and temporary stay the owner's|D-46]]).
+- Every admin sees the Ring's member count ([[D-48 Every admin of a Ring sees its member count|D-48]]); a lapsed membership suspends the rights until it's renewed ([[D-49 A lapsed membership suspends admin rights until it is renewed|D-49]]).
+- Not built yet: the notification on being made an admin ([[S-96 Notifications Story|S-96]]).
 
 ## Work
 
