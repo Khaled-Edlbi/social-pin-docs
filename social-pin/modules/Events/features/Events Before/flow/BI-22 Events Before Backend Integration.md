@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 **Feature:** [[F-22 Events Before]] · **Backend:** [[BD-22 Events Before Backend Delivery]] · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-Written by the **backend** team for the frontend: how to call what was delivered. It matches the backend's local `main` @ `01de38d` (2026-12-01, **not pushed yet**). S1, S2, S3, S5, S6 and S8 can be built against it today; S4 (team booking) and S7 (pay) cannot, and are pending on [[BD-22 Events Before Backend Delivery|BD-22]].
+Written by the **backend** team for the frontend: how to call what was delivered. It matches the backend's `main` @ `01de38d` (2026-12-01, on `origin` since the push of `f8b2e2f` that day). S1, S2, S3, S5, S6 and S8 can be built against it today; S4 (team booking) and S7 (pay) cannot, and are pending on [[BD-22 Events Before Backend Delivery|BD-22]].
 
 ## Screens → calls
 

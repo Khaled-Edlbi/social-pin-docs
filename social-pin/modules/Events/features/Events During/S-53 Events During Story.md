@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events During · User Story
 
+> ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): decided by the user 2026-12-01 while building: event mode stays inside the Event Ring's window, so before the event starts every event-mode read is 'not available' and the pass is refused; S1 and S2 do not say what the app shows before the start. 'Rules the backend already enforces' and each part's 'Today' can now cite backend main f8b2e2f (BD-23). For /pm
+
 > ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-11-30): what an exhibitor learns about who opened their stand is settled: a count, never a name; only connecting or meeting makes a lead (S3's open point). For /pm
 
 **Feature:** [[F-23 Events During]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions · **Frontend Requirements:** [[FR-23 Events During Frontend Requirements]] · **API Integration:** not yet (backend not built)
