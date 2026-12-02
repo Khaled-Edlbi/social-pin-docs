@@ -14,15 +14,13 @@ affects: ["S-18 Rings Story", "S-16 Ring Members Story", "S-29 Companies Story",
 related: ["D-46 Parent Ring, profile and temporary stay the owner's", "D-47 Every admin reads the joining settings, the owner the rest", "D-48 Every admin of a Ring sees its member count", "D-49 A lapsed membership suspends admin rights until it is renewed", "D-50 FULL stays unused until a later part adds levels", "F-45 Organizer Account & Team", "S-33 Ring Invitations & Join Story", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-18 Ring names shown when joined knowingly", "D-32 Several join codes per Ring", "D-33 Work email joining waits for real emails and Companies", "D-35 A join code can be shown as a QR", "FD-12 Rings Frontend Delivery", "BD-11 Rings Backend Delivery", "BD-09 Ring Members Backend Delivery", "S-29 Companies Story", "S-33 Ring Invitations & Join Story", "Ring Access Model"]
 pending: []
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [story, story/approved, module/shared-rings, layer/business]
 ---
 
 # Delegated Admins · User Story
 
-> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f (pushed) has S1-S8: the admin routes, Rings you manage (GET /rings/managed), the admin's Edit Ring by level, rights suspended by a lapsed membership and ended by leaving the Ring or the company, a block, removal or deletion (D-46 to D-50 applied). Their Not available yet lines no longer hold. Not built: S9's notification (S-96), and removal from a company by its owner (no such route; leaving is built). For /pm
-
-**Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-16 by Omar Fostok; first approved 2026-10-25 by khaled, rewritten 2026-11-05, updated 2026-11-16) · **Frontend Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[Delegated Admins QA Backend]], [[Delegated Admins QA Frontend]]
+**Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-16 by Omar Fostok; first approved 2026-10-25 by khaled, rewritten 2026-11-05, updated 2026-11-16) · **Frontend Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] · **Backend Integration:** [[BI-23 Delegated Admins Backend Integration]] (backend `main` `ea0648f`) · **Verified by:** [[Delegated Admins QA Backend]], [[Delegated Admins QA Frontend]]
 
 > **Rewritten 2026-11-05.** The earlier story (S1–S6, approved 2026-10-25) was built on two design screens, Edit · access (s26) and Edit · permissions (s27), that the app has since merged into one **Edit Ring** screen; admins and joining sit behind its *Joining and permissions* row, shown as *Soon* today. It also reached a managed Ring "from the shared-Rings list", which [[D-14 Shared with me lists people, never the Ring]] rules out, and picked admins among connections, which the Companies rules ([[S-29 Companies Story|S-29 P1]]) no longer fit. This version follows the app, the backend as it is ([[BD-16 Delegated Admins Backend Delivery]]: `RingAdmin` and its levels enforced, no routes), and seven rules decided by Omar Fostok on 2026-11-05, recorded **in this story** under *Decided in this story* (A1–A7), on purpose without decision cards. The old S6 (the merged task T-006, four routes) is now *What the backend has to build*.
 
@@ -68,7 +66,7 @@ Acceptance criteria:
 - [ ] The Ring's **People tab** (s15) holds its members, its invitations and join codes ([[S-33 Ring Invitations & Join Story]]), and an **ADMINS** section (A8, S2–S4).
 - [ ] **ADMINS** is shown on a company Ring only (A1), and only to its owner (A3). Adding, changing or removing an admin saves at once, each its own call, never with Edit Ring's *Save* (A8).
 - [ ] An admin opening Edit Ring or the People tab sees what their level may change (A4, S6, S7), and no ADMINS section.
-- [ ] Available: Edit Ring with the six settings, and the People tab with members, invitations and join codes, for the owner ([[FD-12 Rings Frontend Delivery]]). Not available yet: the ADMINS section and its routes.
+- [ ] Available: Edit Ring with the six settings, and the People tab with members, invitations and join codes, for the owner ([[FD-12 Rings Frontend Delivery]]). Available too: the admin routes behind ADMINS ([[BI-23 Delegated Admins Backend Integration|BI-23]], backend `main` `ea0648f`).
 
 ### S2 · See and add admins ([[Screen Index#s15|s15]])
 
@@ -80,7 +78,7 @@ Acceptance criteria:
 - [ ] *Add admin* opens a picker over **this Ring's current members** (A2), searchable by name and Pin name; members who are already admins aren't offered. Then the level, *Can edit what the Ring shows* or *Can also manage who's in it*, with one line on what each allows.
 - [ ] *Add* is one call that saves at once (A8); on success the row appears and the person is told once (A7, S9).
 - [ ] Someone who stopped being a member while the picker was open: "Can't add this person", the picker refetches.
-- [ ] Available: the member names and the `?name=` search on the roster ([[BD-09 Ring Members Backend Delivery]]). Not available yet: the admin routes.
+- [ ] Available: the member names and the `?name=` search on the roster ([[BD-09 Ring Members Backend Delivery]]), and the admin routes: the list and *Add* (`GET` / `POST /rings/:ringId/admins`, [[BI-23 Delegated Admins Backend Integration|BI-23]]). The person being told waits on S9.
 
 ### S3 · Change an admin's level ([[Screen Index#s15|s15]])
 
@@ -90,7 +88,7 @@ Acceptance criteria:
 - [ ] Tapping an admin row opens their level: the two choices with what each allows (A3).
 - [ ] Choosing a level saves it at once (A8): their next request already runs under the new level. Nobody is told (A7).
 - [ ] An admin can't change anyone's level, their own included (A3).
-- [ ] Not available yet: the route.
+- [ ] Available: `PATCH /rings/:ringId/admins/:userId` ([[BI-23 Delegated Admins Backend Integration|BI-23]]).
 
 ### S4 · Remove an admin ([[Screen Index#s15|s15]])
 
@@ -100,7 +98,7 @@ Acceptance criteria:
 - [ ] *Remove as admin* on the row, with a confirmation: "Noor stays a member of Acme Team, but can't change it any more."
 - [ ] Confirming saves at once (A8). Removal ends the admin rights only; their membership of the Ring stays.
 - [ ] It takes effect on their next request; nobody is told (A6).
-- [ ] Not available yet: the route.
+- [ ] Available: `DELETE /rings/:ringId/admins/:userId` ([[BI-23 Delegated Admins Backend Integration|BI-23]]).
 
 ### S5 · Rings you manage ([[Screen Index#s16|s16]], [[Screen Index#s73|s73]])
 
@@ -111,7 +109,7 @@ Acceptance criteria:
 - [ ] The same Rings show on the company's detail (s73) under *MY ROLE HERE* ([[S-29 Companies Story|S-29 S8]]).
 - [ ] They never show on Shared with me (D-14); a Ring I manage and am a member of shows there only as its owner, a person.
 - [ ] When my rights end (A6), the Ring leaves the section on the next refetch, without a message.
-- [ ] Not available yet: the list of Rings I administer; reading a Ring as its admin (`GET /rings/:id` answers the owner only).
+- [ ] Available: the Rings I administer (`GET /rings/managed`) and reading a Ring as its admin (`GET /rings/:id` with `myLevel`) ([[BI-23 Delegated Admins Backend Integration|BI-23]]).
 
 ### S6 · Acting as an admin (Edit Ring [[Screen Index#s22|s22]], People tab [[Screen Index#s15|s15]])
 
@@ -125,7 +123,7 @@ Acceptance criteria:
 - [ ] Every admin, "Can edit what the Ring shows" included, sees the Ring's **member count** on its page; the names only where their level opens the roster (D-48).
 - [ ] A 403 `E_RING_05` (my level changed since the screen opened) reads "Your role on this Ring has changed", once; the screen reloads with what I may do now.
 - [ ] An admin keeps editing a Ring past its end date, as the owner can (the keep / merge / delete choice stays the owner's).
-- [ ] Not available yet: the admin read of the Ring with `myLevel`, and the settings by level.
+- [ ] Available: the admin read of the Ring with `myLevel`, and the settings by level ([[BI-23 Delegated Admins Backend Integration|BI-23]], D-46 to D-50 applied).
 
 ### S7 · The joining settings (Edit Ring, [[Screen Index#s22|s22]])
 
@@ -136,7 +134,7 @@ Acceptance criteria:
 - [ ] Owner only: members can see each other (off), members can save attachments (off), and *Who it's for* (A4). For an admin they're absent.
 - [ ] The join codes themselves and their QR are on the People tab (s15, D-32, D-35), managed by the owner and by "Can also manage who's in it" admins (A4).
 - [ ] Who may change what is A4; a plain member never opens Edit Ring.
-- [ ] Available: the six settings, read and saved by the owner (`PATCH /rings/:id`, [[BD-11 Rings Backend Delivery]]; [[S-18 Rings Story|Rings · S9]]). Not available yet: the settings by level (today a "Can edit what the Ring shows" admin can change all six, *What the backend has to build* item 5), and the admin read of the Ring.
+- [ ] Available: the six settings, read and saved by the owner (`PATCH /rings/:id`, [[BD-11 Rings Backend Delivery]]; [[S-18 Rings Story|Rings · S9]]). Available too: the settings by level and the admin read of the Ring ([[BI-23 Delegated Admins Backend Integration|BI-23]]).
 
 ### S8 · When admin rights end
 
@@ -146,6 +144,7 @@ Acceptance criteria:
 - [ ] The rights end when the owner removes them (S4), when the admin **leaves the Ring or is removed from it**, when they **leave the company** ([[S-29 Companies Story|S-29 S9, P5]]), when the Ring is deleted, and when their account is deleted (A6).
 - [ ] In every case the same: nothing is sent to anyone; the Ring leaves *Rings you manage*; their next write answers 403.
 - [ ] A block between the owner and an admin ends the admin's membership ([[Ring Access Model]]), and with it the rights.
+- [ ] Available: the rights ending in each case above, and suspended while a membership has lapsed (D-49) ([[BI-23 Delegated Admins Backend Integration|BI-23]]). Not available yet: a company's owner removing someone from the company (no such route; leaving is built, [[S-29 Companies Story|S-29 S9]]).
 
 ### S9 · Being made an admin ([[Screen Index#s69|s69]])
 
@@ -178,22 +177,22 @@ Acceptance criteria:
 
 ## What the backend has to build
 
-Not available yet, in the order the journey needs them (the old S6, T-006):
+*Since 2026-12-01, items 1 to 6 and 8 are built on backend `main` `ea0648f` ([[BI-23 Delegated Admins Backend Integration|BI-23]]); item 7 waits on notifications.* In the order the journey needs them (the old S6, T-006):
 
-1. **The admins of a Ring:** `GET /rings/:ringId/admins` (the owner only): each admin with `userId`, name, Pin name, photo, level.
-2. **Add, change, remove:** `POST /rings/:ringId/admins { userId, level }`, `PATCH /rings/:ringId/admins/:userId { level }`, `DELETE /rings/:ringId/admins/:userId`, owner only; refused on a non-company Ring (A1), for someone who isn't a current member (A2), and for the owner themselves.
-3. **The Rings I manage:** `GET /rings/managed` (or a flag on `GET /rings`): each Ring with its name, colour, owner and my level (A5).
-4. **An admin read of a Ring:** `GET /rings/:id` answers an admin too, with `myLevel`, so Edit Ring can load and hide what the level doesn't allow (S6).
-5. **Settings by level:** today a `CONTENT_MANAGER` admin can change all six settings through `PATCH /rings/:id` ([[BD-11 Rings Backend Delivery]]). A4 needs: the joining settings (`joinPolicy`, `requiresApproval`, `membersCanInvite`) and the join codes accept a `MEMBER_MANAGER` admin only; `purpose`, `membersCanSeeEachOther` and `membersCanSaveAttachments`, delete and default stay owner-only.
-6. **Ending the rights** (A6): leaving or being removed from the Ring, leaving the company, deleting the Ring or the account remove the `RingAdmin` row in the same step.
+1. ~~**The admins of a Ring:**~~ (built) `GET /rings/:ringId/admins` (the owner only): each admin with `userId`, name, Pin name, photo, level.
+2. ~~**Add, change, remove:**~~ (built) `POST /rings/:ringId/admins { userId, level }`, `PATCH /rings/:ringId/admins/:userId { level }`, `DELETE /rings/:ringId/admins/:userId`, owner only; refused on a non-company Ring (A1), for someone who isn't a current member (A2), and for the owner themselves.
+3. ~~**The Rings I manage:**~~ (built) `GET /rings/managed`: each Ring with its name, colour, owner and my level (A5).
+4. ~~**An admin read of a Ring:**~~ (built) `GET /rings/:id` answers an admin too, with `myLevel`, so Edit Ring can load and hide what the level doesn't allow (S6).
+5. ~~**Settings by level:**~~ (built, D-46 to D-50 applied). A4 needs: the joining settings (`joinPolicy`, `requiresApproval`, `membersCanInvite`) and the join codes accept a `MEMBER_MANAGER` admin only; `purpose`, `membersCanSeeEachOther` and `membersCanSaveAttachments`, delete and default stay owner-only.
+6. ~~**Ending the rights**~~ (built; a company's owner removing someone from the company has no route yet) (A6): leaving or being removed from the Ring, leaving the company, deleting the Ring or the account remove the `RingAdmin` row in the same step.
 7. **The notification** on appointment (A7), once notifications exist.
-8. **Error codes** (none defined yet): not a company Ring, not a member, already an admin, not an admin.
+8. ~~**Error codes**~~ (built, `E_RING_ADMIN_01`–`04`): not a company Ring, not a member, already an admin, not an admin.
 
 ## Rules the backend already enforces
 
-- `assertCanAdminister` accepts the owner or a `RingAdmin` at the required level: `PATCH /rings/:id` needs `CONTENT_MANAGER` or above, for all six settings alike, every member write needs `MEMBER_MANAGER` or above (403 `E_RING_05` otherwise).
+- `assertCanAdminister` accepts the owner or a `RingAdmin` at the required level, by A4 (backend `main` `ea0648f`): the Ring's fields at either level, the joining settings and every member write at `MEMBER_MANAGER`, the rest the owner's (403 `E_RING_05` otherwise).
 - `assertCanAdminister` ignores the Ring's end date, so an admin keeps editing an ended Ring.
-- `GET /rings/:id` and `DELETE /rings/:id` are the owner's (404 `E_RING_02` for anyone else).
+- `GET /rings/:id` answers the owner and an admin (with `myLevel`); `DELETE /rings/:id` is the owner's (404 `E_RING_02` for anyone else).
 - Reassign requires both Rings to be administrable by the actor and to share an owner (400 `E_RING_07`).
 - Membership stays private to the owner and admins; being an admin never exposes a Ring to its members.
 
@@ -218,3 +217,4 @@ Not available yet, in the order the journey needs them (the old S6, T-006):
 - 2026-11-16 · `tickets/pm/M-03-shared-rings/F-16-delegated-admins/S-31-app-and-a8` · matched to the app (FD-12 @ `778d9b4`) and the decisions: **A8 added, decided by Omar Fostok 2026-11-16** (ADMINS on the People tab s15, company Rings, owner only, each change saved at once); S1 rewritten (no *Joining and permissions* screen or *Soon* row; the six settings on Edit Ring s22); A4, S6, S7 without the work email domain (D-33) and with join codes and their QR for member-managers (D-32, D-35); "not available yet" refreshed (six settings BD-11, roster names and `?name=` BD-09 built; admin routes, Rings I manage, the admin read with `myLevel` still missing); backend item 5 names today's gap (a `CONTENT_MANAGER` changes all six); design rows for the People tab and the app's owner-only 403 wording. Cleared the FD-12 and D-32 flags; flagged [[FR-16 Delegated Admins Frontend Requirements]] and [[BD-16 Delegated Admins Backend Delivery]]. Status kept `draft`
 - 2026-11-30 · `tickets/pm/M-03-shared-rings/F-16-delegated-admins/S-31-decisions-2026-11-30` · decided by Omar Fostok: (1) a "Can also manage who's in it" admin also approves and declines join requests ("Waiting on you" on the People tab) and withdraws invitations, as S-33 says (S6, A4); (2) **A9**: admins are given per Ring, no company-wide admins in the MVP (later, on a new part); (3) **A10**: Ring admins and the Dashboard's organizer team roles (owner, staff, door scanner, [[F-45 Organizer Account & Team]]) are separate, neither gives the other's rights; (4) A1 kept: company Rings only. Cleared the old S-31 flag of 2026-11-05 on [[F-16 Delegated Admins]]. Back to `draft` for Omar Fostok's review; flagged [[FR-16 Delegated Admins Frontend Requirements]] and [[BD-16 Delegated Admins Backend Delivery]].
 - 2026-12-01 · `tickets/pm/M-03-shared-rings/F-16-delegated-admins/S-31-decisions-2026-12-01` · Omar Fostok's decisions of 2026-12-01 on the backend's questions: A4: the parent Ring, the profile a Ring shows and whether it is temporary are the owner's only ([[D-46 Parent Ring, profile and temporary stay the owner's|D-46]]); every admin reads the three joining settings, who it's for and the two privacy settings not even sent to an admin ([[D-47 Every admin reads the joining settings, the owner the rest|D-47]], D-36); every admin sees the member count ([[D-48 Every admin of a Ring sees its member count|D-48]], as Companies); A6: a lapsed membership suspends the rights, a renewal brings them back at the same level, ending for good only on leaving, removal, a block or deletion ([[D-49 A lapsed membership suspends admin rights until it is renewed|D-49]]); A3: `FULL` stays unused and is never given ([[D-50 FULL stays unused until a later part adds levels|D-50]]). S6 follows. The D-46 and D-48 flags cleared. The story stays approved (it records decisions on what the backend built).
+- 2026-12-02 · `tickets/pm/M-03-shared-rings/F-16-delegated-admins/S-31-available-ea0648f` · "Not available yet" brought up to date, as [[BD-16 Delegated Admins Backend Delivery]] flagged (2026-12-01), no criterion changed: S1 to S8 are on backend `main` `ea0648f`, the header names [[BI-23 Delegated Admins Backend Integration]]; the S1–S7 lines say Available; S8 gains one (the rights ending and the lapse, D-49; not built: a company's owner removing someone from the company, no route); S9's notification stays not available (S-96). *What the backend has to build* marks items 1–6 and 8 built; two lines of *Rules the backend already enforces* (settings by level, the admin read) follow `ea0648f`. The BD-16 flag cleared. Stays approved.
