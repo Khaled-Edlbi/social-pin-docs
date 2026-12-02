@@ -45,7 +45,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 - **The readings the PM decided** (S-29 P13–P17, 2026-12-01): B14 and B47, B35 and B30 check readings he confirmed (only `ACTIVE` businesses listed, any admin level sees the people, an allowed empty count is 0). B23, B83 and B84 check what the API does with several owned businesses; P14 says a person has one, so those rows change when the setup refuses a second (409 `E_BUSINESS_07`, not built).
 - **A setup left unfinished** (P13): nothing saves or reopens one, so the `DRAFT` business of B14 and B81–B85 is written directly; the rows check what its owner is told, not how it comes to be.
 - **The detail for the owner of a business under review, rejected or suspended:** B47 checks the 404 for `DRAFT` only; B82 checks the list's `meta` for the other three statuses, not `GET /businesses/:id`.
-- **The screens:** BI-21's *Checklist* is the client's. That belongs to [[Companies QA Frontend]].
+- **The screens:** BI-21's *Checklist* is the client's. That belongs to [[QF-10 Companies QA Frontend]].
 
 **How the run was made:** over HTTP against backend `main` `5260b55` (the merge of `shared-rings/F-15/companies-api`), 2026-11-30.
 - **The build:** checked out alone, built and started on `localhost:3115`. Before the run, `pnpm typecheck` was clean and `pnpm test` gave 56 suites, 1,268 tests passing.
@@ -315,7 +315,7 @@ stateDiagram-v2
 - **Waiting:**
   - BD-15's `pending`: logos as signed links, the migration on the real databases, and the setup refusing a second business (P14: B23, B83 and B84 change then). The PM's word on the readings came on 2026-12-01 and the rows that pin them stand.
   - Rows for S13, the team invitation, a super admin's answer and the company's card for every member come when those are built (*Not covered*).
-  - S-29 also needs [[Companies QA Frontend]] before it can be fulfilled.
+  - S-29 also needs [[QF-10 Companies QA Frontend]] before it can be fulfilled.
 
 ## Log
 
