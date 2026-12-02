@@ -18,7 +18,7 @@ tags: [frontend-delivery, frontend-delivery/done, module/shared-rings, layer/fro
 
 # 🟡 Delegated Admins · Frontend Delivery
 
-**Feature:** [[F-16 Delegated Admins]] · **Status:** Done 2026-12-02, Partial (two pending items: the S9 notification, S-96; Patrol cases, F-24) · **Built from:** [[BI-23 Delegated Admins Backend Integration]] · **Against:** [[S-31 Delegated Admins Story]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] · **QA:** [[Delegated Admins QA Frontend]]
+**Feature:** [[F-16 Delegated Admins]] · **Status:** Done 2026-12-02, Partial (two pending items: the S9 notification, S-96; Patrol cases, F-24) · **Built from:** [[BI-23 Delegated Admins Backend Integration]] · **Against:** [[S-31 Delegated Admins Story]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] · **QA:** [[QF-11 Delegated Admins QA Frontend]]
 
 What the client has for delegated admins on `social_pin` `main` at `f45ecbc`, built against [[BI-23 Delegated Admins Backend Integration|BI-23]] in `eba681e` (the admin routes, ADMINS on the People tab, *Rings you manage*, the managed Ring screen, *What this Ring shows* as an admin, s73 opening a Ring by level) and `f45ecbc` (the *Add admin* picker reading and searching the roster itself, the Pin name on admin rows, the role-changed message on the People tab, the tests). The two levels read **"Can edit what the Ring shows"** (`CONTENT_MANAGER`) and **"Can also manage who's in it"** (`MEMBER_MANAGER`); a stored `FULL` never reaches the app, and the client reads anything unknown as the first (D-50).
 
