@@ -14,23 +14,17 @@ affects: ["BD-16 Delegated Admins Backend Delivery"]
 related: ["S-31 Delegated Admins Story", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-18 Ring names shown when joined knowingly", "D-32 Several join codes per Ring", "D-33 Work email joining waits for real emails and Companies", "D-35 A join code can be shown as a QR", "BI-06 Ring Members Backend Integration", "BI-08 Rings Backend Integration", "BI-17 Ring Invitations & Join Backend Integration", "FD-12 Rings Frontend Delivery", "FR-09 Ring Members Frontend Requirements", "FR-11 Rings Frontend Requirements", "FR-15 Companies Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "S-29 Companies Story", "S-96 Notifications Story", "S-87 Error Contract Story", "Frontend Contract", "GET /rings", "GET /rings/:id", "PATCH /rings/:id", "GET /rings/:ringId/members", "E_RING_02", "E_RING_05"]
 pending: []
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [frontend-requirements, frontend-requirements/approved, module/shared-rings, layer/frontend]
 ---
 
 # 📨 Delegated Admins · Frontend Requirements
 
-> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f (pushed) has F-16: the four admin routes, GET /rings/managed, GET /rings/:id for an admin with myLevel, PATCH /rings/:id by level, E_RING_ADMIN_01-04 as proposed, D-46 to D-50 applied; the Field map and Endpoints rows are ticked, shapes in BI-23. Your two flags above (level order, FULL on GET /businesses/:id) are answered: the order is S-31 A3's and FULL is never sent. Still stale here: the Status line's 'Backend Integration: not yet', What exists today, and the ❌ marks in the per-screen text. Not built: the notification (S-96). For /frontend
-
-> ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-11-30): the level order on `main` is the reverse of S-31 A3: a `MEMBER_MANAGER` is refused on `PATCH /rings/:id` and the projection, and a `CONTENT_MANAGER` passes the member, join-code, invitation and join-request checks. The rows marked ✅ for `MEMBER_MANAGER`+ and `CONTENT_MANAGER`+ hold in the story's sense only once `ring/F-16/admin-routes` (`c306644`, not merged) is on `main`; no admin can exist before then
-
-> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-11-30): GET /businesses/:id (backend main 5260b55) sends the stored admin level as it is: myAdminLevel and adminRights.level are MEMBER_MANAGER, CONTENT_MANAGER or FULL, three levels where S-31 names two in words. Which words each level reads as on s73 is this list's to say
-
-**Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-12-01 by khaled, with D-46 to D-50 (first approved 2026-11-30) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30) · **Backend Integration:** not yet (no admin routes: [[BD-16 Delegated Admins Backend Delivery]])
+**Feature:** [[F-16 Delegated Admins]] · **Status:** Approved 2026-12-01 by khaled, with D-46 to D-50 (first approved 2026-11-30) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30) · **Backend Integration:** [[BI-23 Delegated Admins Backend Integration]] (backend `main` `ea0648f`) · **Delivery:** [[FD-30 Delegated Admins Frontend Delivery]]
 
 What the client needs from the backend to build every part of [[S-31 Delegated Admins Story]], S1 to S9, and whether each need is met today. **Rewritten 2026-11-16** against the story as updated that day and its rules A1–A8 ([[S-31 Delegated Admins Story#Decided in this story|Decided in this story]]): the old two-screen layout (s26 Edit · access, s27 Edit · permissions), the picker over connections and the links to the old *Delegated Admins · S6* are gone; the six settings exist, so the ND-04 block is gone too.
 
-**What exists today.** `RingAdmin` with the levels `CONTENT_MANAGER` and `MEMBER_MANAGER`; `assertCanAdminister` lets the owner or an admin at the right level write (`PATCH /rings/:id` at `CONTENT_MANAGER`+, member writes at `MEMBER_MANAGER`+). The six settings of [[D-04 Ring settings at launch and their defaults|D-04]] on `GET` / `PATCH /rings/:id` ([[BI-08 Rings Backend Integration|BI-08]]); the roster with names, Pin names, photos and `?name=` ([[BI-06 Ring Members Backend Integration|BI-06]]). In the app ([[FD-12 Rings Frontend Delivery|FD-12]] @ `778d9b4`): Edit Ring (s22) for the owner, read-only on a 403 with "Only the Ring's owner can change these."; the People tab (s15) with members, invitations and join codes; **no admin section anywhere**.
+**What exists today.** On backend `main` `ea0648f` ([[BI-23 Delegated Admins Backend Integration|BI-23]]): the four admin routes, `GET /rings/managed`, `GET /rings/:id` for an admin with `myLevel`, `PATCH /rings/:id` by level, `E_RING_ADMIN_01`–`04`, D-46 to D-50 applied; the levels in S-31 A3's order, and `FULL` never sent. Not built: the notification on appointment ([[S-96 Notifications Story|S-96]]). In the app: [[FD-30 Delegated Admins Frontend Delivery|FD-30]] (`social_pin` `main` `f45ecbc`).
 
 **Four rules that shape every row below:**
 
@@ -44,7 +38,7 @@ What the client needs from the backend to build every part of [[S-31 Delegated A
 ### [[Screen Index#s15|s15]] People tab: ADMINS (S1, S2, S3, S4)
 
 - **Where:** the Ring's People tab, next to invitations and join codes. Shown only when the Ring is `CORPORATE` **and** I'm its owner (A1, A3, A8). Hidden for a personal Ring and for every admin.
-- **List:** `GET /rings/:ringId/admins` ❌ → `{ data: RingAdminEntity[], meta: { total } }`, owner only.
+- **List:** `GET /rings/:ringId/admins` ✅ → `{ data: RingAdminEntity[], meta: { total } }`, owner only.
 
   | Shown | Field | Notes |
   |---|---|---|
@@ -57,10 +51,10 @@ What the client needs from the backend to build every part of [[S-31 Delegated A
 - **Owner first**, marked *Owner*, not editable (from the Ring, no admin row); then the admins A→Z.
 - **Empty:** "Only you run this Ring."
 - **Add admin** (S2): a picker over **this Ring's current members** (A2): `GET /rings/:ringId/members?status=ACTIVE&name=…` ✅ (BI-06, with `displayName`, `pinName`, `avatarUrl`; search debounced as on s15). Members already admins are left out by the app, using the admins list it just read. Then the level sheet: the two levels with one line each.
-  - *Add*: `POST /rings/:ringId/admins { userId, level }` ❌ → 201 with the `RingAdminEntity`. Saved at once; the row appears; the person is told once (A7, S9: the server's job).
+  - *Add*: `POST /rings/:ringId/admins { userId, level }` ✅ → 201 with the `RingAdminEntity`. Saved at once; the row appears; the person is told once (A7, S9: the server's job).
   - The person stopped being a member meanwhile: 400 / 404 (proposed `E_RING_ADMIN_02`, not a member) → "Can't add this person", the picker refetches.
-- **Change a level** (S3): tap a row → the level sheet; choosing saves at once: `PATCH /rings/:ringId/admins/:userId { level }` ❌ → 200. Nobody is told.
-- **Remove** (S4): *Remove as admin* on the row, confirmation "{name} stays a member of {Ring}, but can't change it any more."; confirming saves at once: `DELETE /rings/:ringId/admins/:userId` ❌ → 204. The membership stays.
+- **Change a level** (S3): tap a row → the level sheet; choosing saves at once: `PATCH /rings/:ringId/admins/:userId { level }` ✅ → 200. Nobody is told.
+- **Remove** (S4): *Remove as admin* on the row, confirmation "{name} stays a member of {Ring}, but can't change it any more."; confirming saves at once: `DELETE /rings/:ringId/admins/:userId` ✅ → 204. The membership stays.
 - **Optimistic:** none. Each change shows progress on its row and applies on success; on failure the row stays as it was with "Couldn't save. Try again."
 - **Already gone** (removed or changed from another device): 404 (proposed `E_RING_ADMIN_03`, not an admin) → refetch the list, no error.
 - States: loading; owner and admins; empty; picker (members, search, none left to add); level sheet; saving a row; "Can't add this person".
@@ -68,7 +62,7 @@ What the client needs from the backend to build every part of [[S-31 Delegated A
 ### [[Screen Index#s16|s16]] My Rings: Rings you manage (S5)
 
 - A **Rings you manage** section below my own Rings, shown only when I administer at least one (A5).
-- **Source:** `GET /rings/managed` ❌ (or a flag on `GET /rings`; the backend's choice) → each Ring with `id`, `name` (always: being made an admin is knowing, D-18), `colorHex`, `style`, the owner's `displayName`, and `myLevel`.
+- **Source:** `GET /rings/managed` ✅ (the backend's choice over a flag on `GET /rings`) → each Ring with `id`, `name` (always: being made an admin is knowing, D-18), `colorHex`, `style`, the owner's `displayName`, and `myLevel`.
 - A row: the Ring's name, its owner's name, its colour, my level in words; it opens the Ring's page with *Edit*.
 - **Never** on Shared with me (D-14); the app never infers it from `GET /rings/shared-with-me`.
 - When my rights end (A6), the Ring is no longer returned; the section drops it on the next refetch, without a message.
@@ -79,15 +73,15 @@ What the client needs from the backend to build every part of [[S-31 Delegated A
 
 ### [[Screen Index#s22|s22]] Edit Ring, as an admin (S6, S7)
 
-- **Load:** `GET /rings/:id` for an admin ❌: today it answers the owner only (404 `E_RING_02` for anyone else). Asked: the same Ring for a `RingAdmin`, with **`myLevel`** (`OWNER` / `CONTENT_MANAGER` / `MEMBER_MANAGER`; **`FULL` never reaches the app**, [[D-50 FULL stays unused until a later part adds levels|D-50]]).
+- **Load:** `GET /rings/:id` for an admin ✅: the same Ring for a `RingAdmin`, with **`myLevel`** (`OWNER` / `CONTENT_MANAGER` / `MEMBER_MANAGER`; **`FULL` never reaches the app**, [[D-50 FULL stays unused until a later part adds levels|D-50]]).
   - **What an admin's read carries** ([[D-47 Every admin reads the joining settings, the owner the rest|D-47]], 2026-12-01): the three **joining settings** (`joinPolicy`, `requireApproval`, `membersCanInvite`), but **not `purpose`** ("Who it's for") **nor the two privacy settings** (`membersCanSeeEachOther`, `membersCanSaveAttachments`). The app treats those three as **absent for an admin** and never shows them (D-36: an admin is a member).
   - **`memberCount` is a number for every admin**, "Can edit what the Ring shows" included ([[D-48 Every admin of a Ring sees its member count|D-48]]); the roster stays with the owner and `MEMBER_MANAGER`.
 - **"Can edit what the Ring shows"** (`CONTENT_MANAGER`): name, colour and icon, dates; and *What this Ring shows* (s24). None of the six settings.
 - ***What this Ring shows* (s24), as `CONTENT_MANAGER`+:** `GET` / `PATCH /rings/:ringId/projection`, the photo (`avatarFileId`), switching links and custom fields on or off (`PATCH …/links/:linkId`, `…/info-blocks/:blockId` `{ isVisible }`), and attaching and detaching files (`POST` / `DELETE …/attachments`) ✅ for the owner or a `CONTENT_MANAGER`+ admin ([[BI-07 Ring Projection Backend Integration|BI-07]]). Two limits there, kept as they are: an admin **can't edit or delete** a link or field (that would change the owner's other Rings; 403 `E_RING_05`, so the app offers only the switch), and **`avatarFileId` must be a file the caller uploaded** (400 `E_FILE_04`), so an admin can set a photo they uploaded, not one from the owner's library.
 - **"Can also manage who's in it"** (`MEMBER_MANAGER`): all of the above, plus the three **joining settings** (who can request to join, approve each one, members can invite others).
 - **Absent at every level** (A4): *Who it's for*, members can see each other, members can save attachments, *Make this my default Ring*, *Delete Ring*, and (2026-12-01, [[D-46 Parent Ring, profile and temporary stay the owner's|D-46]]) **the parent Ring, the profile the Ring shows and the temporary switch**. No work email domain (D-33). If `parentRingId`, `profileId` or `isTemporary` were ever sent by an admin, the server answers **403 `E_RING_05`**; the app never sends them.
-- **Save** sends only what changed and only what `myLevel` allows (`PATCH /rings/:id` ✅ for the fields; by level ❌, below).
-- **Settings by level** ❌: today a `CONTENT_MANAGER` can change all six settings through `PATCH /rings/:id` ([[BI-08 Rings Backend Integration|BI-08]]). Asked (A4): `joinPolicy`, `requireApproval`, `membersCanInvite` accept `MEMBER_MANAGER`+ only; `purpose`, `membersCanSeeEachOther`, `membersCanSaveAttachments`, delete and default the owner only; 403 `E_RING_05` otherwise.
+- **Save** sends only what changed and only what `myLevel` allows (`PATCH /rings/:id` ✅, by level too, below).
+- **Settings by level** ✅ (A4): `joinPolicy`, `requireApproval`, `membersCanInvite` accept `MEMBER_MANAGER`+ only; `purpose`, `membersCanSeeEachOther`, `membersCanSaveAttachments`, delete and default the owner only; 403 `E_RING_05` otherwise.
 - An admin keeps editing a Ring past its end date, as the owner can.
 
 ### [[Screen Index#s15|s15]] People tab, as an admin (S6)
@@ -178,8 +172,6 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
 
 Rows wait on:
 
-- [[BD-16 Delegated Admins Backend Delivery|BD-16]]: the admin routes, Rings I manage, the admin read with `myLevel`, the settings by level, ending the rights.
-- [[FR-15 Companies Frontend Requirements|FR-15]]: `adminRights` on s73.
 - [[S-96 Notifications Story]]: the notification on appointment (S9).
 - [[S-87 Error Contract Story|Error Contract · S4–S8]]: the codes above are by status until then.
 
@@ -195,3 +187,4 @@ Rows wait on:
 - 2026-11-30 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted` · reviewed by the backend against S-31 (approved 2026-11-30) and the API on `main` @ `198d76f`: **approved** by khaled. Rows corrected: join codes and invitations, and join requests (list, approve, decline) and withdrawing an invitation, already accept the owner or `MEMBER_MANAGER`+ (✅, BI-17); the field is `requireApproval`, not `requiresApproval`; the two stale *Rows wait on* lines (FR-17, S-31 as a draft) removed. Still ❌ and now BD-16's work: the four admin routes, Rings I manage, the admin read of a Ring with `myLevel`, settings by level, ending the rights, the admin error codes
 - 2026-12-01 · `tickets/frontend/M-03-shared-rings/F-16-delegated-admins/FR-16-decisions-2026-12-01` · the decisions of 2026-12-01 ([[S-31 Delegated Admins Story|S-31]] A3, A4, A6): (1) [[D-47 Every admin reads the joining settings, the owner the rest|D-47]]: an admin's `GET /rings/:id` carries the three joining settings, never `purpose` or the two privacy settings, which the app treats as absent; (2) [[D-46 Parent Ring, profile and temporary stay the owner's|D-46]]: Edit Ring never offers the parent Ring, the profile or the temporary switch to an admin (403 `E_RING_05` if sent); (3) [[D-48 Every admin of a Ring sees its member count|D-48]]: `memberCount` a number for every admin; (4) [[D-49 A lapsed membership suspends admin rights until it is renewed|D-49]]: a lapsed admin gets 403 / 404 like any non-admin (the existing handling), and the Ring reappears in *Rings you manage* when renewed; (5) [[D-50 FULL stays unused until a later part adds levels|D-50]]: `FULL` never reaches the app. Three endpoint rows added. The D-46 and D-48 flags cleared (the BD-16 and BD-15 flags stay: other questions). From `approved` back to `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-16 Delegated Admins Backend Delivery]]
 - 2026-12-01 · `tickets/backend/M-03-shared-rings/F-16-delegated-admins/FR-16-accepted-decisions` · reviewed by the backend against D-46 to D-50: the additions match the five decisions and the three new rows are rightly ❌; **approved** by khaled. The four changes they ask of `ring/F-16/admin-routes` (D-46, D-47, D-48, D-49) are listed in [[BD-16 Delegated Admins Backend Delivery]]. The BD-15 flag stays: `GET /businesses/:id` on the backend's `main` can still send `FULL`, which D-50 rules out; it is BD-16's to fix on the server, no change asked of this list
+- 2026-12-02 · `tickets/frontend/M-03-shared-rings/F-16-delegated-admins/FR-16-stale-lines` · stale lines cleared, as [[BD-16 Delegated Admins Backend Delivery]] flagged (2026-12-01), no requirement changed: the Status line names [[BI-23 Delegated Admins Backend Integration|BI-23]] (and [[FD-30 Delegated Admins Frontend Delivery|FD-30]]); *What exists today* is backend `main` `ea0648f` and the app at `f45ecbc`; the per-screen ❌ marks for the admin routes, `GET /rings/managed`, the admin read with `myLevel` and the settings by level are ✅ (the S9 notification stays ❌); *Blocked by* drops BD-16 and FR-15 (both built). That flag and the two it answered (BD-16 2026-11-30, the level order; BD-15 2026-11-30, `FULL` on s73) cleared.
