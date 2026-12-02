@@ -9,7 +9,7 @@ screens: [s72, s73]
 owner: "omar"
 related: ["F-09 Ring Members"]
 created: 2026-10-15
-updated: 2026-11-01
+updated: 2026-12-02
 tags: [feature, module/shared-rings, priority/critical, release/mvp]
 ---
 
@@ -39,7 +39,7 @@ Prototype: `socialPin-design/.proto2.json` (screen ids above), click-through map
 - **Company Rings a member joined knowingly are named** on My companies and Company detail ("Acme Team", "Company"); one the owner placed them in is listed unnamed ([[D-18 Ring names shown when joined knowingly]], the exception to [[D-14 Shared with me lists people, never the Ring]]). The name only: never the Ring's colour, type or place in the company's hierarchy.
 - A plain member sees colleagues only where the Ring's "members can see each other" is on ([[D-04 Ring settings at launch and their defaults]]).
 - The required work email domain belongs to this feature, not to the launch set of Ring settings.
-- Not built yet: memberships do not record how they were created, and the company screens do not exist.
+- Built: a membership records how it was made (`RingMember.origin`, [[BD-09 Ring Members Backend Delivery]]); My companies (s72) and Company detail (s73) are on the Companies API ([[FD-20 Companies Frontend Delivery]], `social_pin` `main` `b6119d5`). Not built yet: anything that creates a business ([[F-24 Exhibitor]]'s setup).
 
 ## Work
 
