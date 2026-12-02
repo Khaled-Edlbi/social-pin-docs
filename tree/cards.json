@@ -165,6 +165,7 @@
     "frontend-delivery:companies": "FD-20",
     "frontend-delivery:connections": "FD-13",
     "frontend-delivery:counts": "FD-06",
+    "frontend-delivery:delegated-admins": "FD-30",
     "frontend-delivery:discover-hub": "FD-18",
     "frontend-delivery:event-ring-auto": "FD-25",
     "frontend-delivery:events-before": "FD-26",
