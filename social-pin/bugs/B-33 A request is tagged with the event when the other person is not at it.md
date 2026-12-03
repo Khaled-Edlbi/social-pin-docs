@@ -3,7 +3,8 @@ id: B-33
 type: bug
 module: events
 feature: post-event
-status: ready
+status: done
+resolution: fixed
 priority: high
 effort: S
 foundOn: "BI-28 Post-Event Backend Integration"
@@ -14,14 +15,12 @@ related: ["BI-28 Post-Event Backend Integration", "BI-16 Connections Backend Int
 pending: []
 created: 2026-12-03
 updated: 2026-12-03
-tags: [bug, bug/ready, module/events, priority/high]
+tags: [bug, bug/done, resolution/fixed, module/events, priority/high]
 ---
 
-# 📨 B-33 · A request is tagged with the event when the other person is not at it
+# ✅ B-33 · A request is tagged with the event when the other person is not at it
 
-> ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): fixed, ready for re-test on backend local `main` `60a52c3` (not pushed): the tag now needs the person asked at the event; the sender always sees how they addressed the request, never `EVENT` (the person asked sees `EVENT`); `eventId` on `GET /connections/requests` is incoming only, a 400 with `sent`. Re-run QB-25 B8, B9 and QB-15 B107; the migration `20261203190000_connection_request_event_any_source` must be applied.
-
-**Found against:** [[BI-28 Post-Event Backend Integration]] · **Feature:** [[F-25 Post-Event]] · **Status:** Ready · **Priority:** High · **Deadline:** — · **Effort:** S
+**Found against:** [[BI-28 Post-Event Backend Integration]] · **Feature:** [[F-25 Post-Event]] · **Status:** Done · **Priority:** High · **Deadline:** — · **Effort:** S
 
 **Found by:** [[QB-25 Post-Event QA Backend]] row B8, and [[QB-15 Connections QA Backend]] row B107, on build backend `main` `b0a41db` (2026-12-03).
 
@@ -51,12 +50,14 @@ The fix is the backend's: `/backend` sets this bug `in-progress` when it starts 
 
 ## Definition of done
 
-- [ ] A request to someone not at the event is sent untagged (`event_id` null), and its answer does not tell the sender whether they are at the event
-- [ ] QB-25 B8 and B9 and QB-15 B107 re-run against the fix, on a named build
-- [ ] `resolution: fixed`, the tag `resolution/fixed`, set by QA after the re-test passes
-- [ ] `node scripts/build-tree.mjs` run; the generated files committed
+- [x] A request to someone not at the event is sent untagged (`event_id` null), and its answer does not tell the sender whether they are at the event
+- [x] QB-25 B8 and B9 and QB-15 B107 re-run against the fix, on a named build
+- [x] `resolution: fixed`, the tag `resolution/fixed`, set by QA after the re-test passes
+- [x] `node scripts/build-tree.mjs` run; the generated files committed
 
 ## Log
 
 - 2026-12-03 · filed with --scaffold bug, found against BI-28 Post-Event Backend Integration
 - 2026-12-03 · `tickets/qa/M-05-events/F-25-post-event/B-33-filed` · found by the run of QB-25 and QB-15's B106–B110 on backend `main` `b0a41db`: B8 and B107 tagged a request to someone not at the event; cause in `areAtEventTogether` (the spread overwrites `id`); the `source` leak named for the fix to decide. For `/backend`.
+- 2026-12-03 · fixed by the backend on `social_pin` local `main` `60a52c3` (`B-33/connection/event-tag-both-present`; recorded in [[BD-25 Post-Event Backend Delivery]]): the tag checks the person asked, and the sender always sees how they addressed the request, never `EVENT`; `eventId` on the Sent list is a 400. `todo` → `in-progress` → `ready`.
+- 2026-12-03 · `tickets/qa/M-05-events/F-25-post-event/B-33-fixed` · re-test on backend local `main` `60a52c3`, built alone with 27 migrations: passed. QB-25 B8, B9 and QB-15 B107 as expected, with the new rows on what each side sees (QB-25 B28–B31, QB-15 B111–B113). `ready` → `done`, `resolution: fixed`; the BD-25 flag cleared.
