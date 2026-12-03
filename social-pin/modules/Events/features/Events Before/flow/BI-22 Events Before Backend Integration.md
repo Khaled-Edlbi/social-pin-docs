@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 # 🔌 Events Before · Backend Integration
 
+> ⚠ Affected by [[QB-22 Events Before QA Backend]] (2026-12-03): QB-22 ran on backend main f8b2e2f: B1-B37 passing, no bug, nothing unmet. One line differs: Errors to handle gives 401 E_AUTH_04 for every route, but a missing or bad access token gets Nest's plain 401 with no errorCode (E_AUTH_04 is the refresh token's code). For /backend
+
 **Feature:** [[F-22 Events Before]] · **Backend:** [[BD-22 Events Before Backend Delivery]] · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 Written by the **backend** team for the frontend: how to call what was delivered. It matches the backend's `main` @ `01de38d` (2026-12-01, on `origin` since the push of `f8b2e2f` that day). S1, S2, S3, S5, S6 and S8 can be built against it today; S4 (team booking) and S7 (pay) cannot, and are pending on [[BD-22 Events Before Backend Delivery|BD-22]].

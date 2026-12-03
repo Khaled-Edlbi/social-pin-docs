@@ -17,7 +17,9 @@ tags: [backend-delivery, backend-delivery/done, module/events, layer/backend]
 
 # ✅ Events Before · Backend Delivery
 
-**Feature:** [[F-22 Events Before]] · **Status:** Done, with S4, S7 and the badge number pending · **Integration guide:** [[BI-22 Events Before Backend Integration]] · **Requirements:** [[FR-22 Events Before Frontend Requirements]] (approved 2026-12-01) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30, S1–S8) · **QA:** [[Events Before QA Backend]]
+> ⚠ Affected by [[QB-22 Events Before QA Backend]] (2026-12-03): QB-22 Events Before QA Backend written and passing on backend main f8b2e2f (B1-B37, one run, no bug, nothing unmet). Not covered, not built: S4, S7, the badge number. For /backend
+
+**Feature:** [[F-22 Events Before]] · **Status:** Done, with S4, S7 and the badge number pending · **Integration guide:** [[BI-22 Events Before Backend Integration]] · **Requirements:** [[FR-22 Events Before Frontend Requirements]] (approved 2026-12-01) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30, S1–S8) · **QA:** [[QB-22 Events Before QA Backend]]
 
 What the backend has for this feature, as it is on the backend's `main` @ `01de38d` (2026-12-01, pushed to `origin` with `f8b2e2f` the same day), and what [[FR-22 Events Before Frontend Requirements]] still asks of it. **Two slices shipped:** the reads of the visitor's path (S1, S2, S3, S5) and the free RSVP with the attendee's own Event Ring (S6, S8). Paying, the team booking and the invitations are not built.
 
