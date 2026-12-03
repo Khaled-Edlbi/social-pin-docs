@@ -16,7 +16,7 @@ tags: [feature, module/events]
 
 **Backend:** Partial (the attendee's own Event Ring, made in the free RSVP `POST /events/:id/registrations`, `eventRingId` on its answer and on `GET /events/:id`, on backend `main` `01de38d`, local, not pushed; after a paid registration not built; three entries pending on [[BD-21 Event Ring Auto-creation Backend Delivery]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-47 Event Ring Auto-creation Story|Story]] · [[FR-21 Event Ring Auto-creation Frontend Requirements|Frontend Requirements]] · [[BD-21 Event Ring Auto-creation Backend Delivery|Backend Delivery]] · [[BI-25 Event Ring Auto-creation Backend Integration|Backend Integration]] · [[FD-25 Event Ring Auto-creation Frontend Delivery|Frontend Delivery]] · [[Event Ring Auto-creation QA Backend|QA Backend]] · [[Event Ring Auto-creation QA Frontend|QA Frontend]]
+**Layers:** [[S-47 Event Ring Auto-creation Story|Story]] · [[FR-21 Event Ring Auto-creation Frontend Requirements|Frontend Requirements]] · [[BD-21 Event Ring Auto-creation Backend Delivery|Backend Delivery]] · [[BI-25 Event Ring Auto-creation Backend Integration|Backend Integration]] · [[FD-25 Event Ring Auto-creation Frontend Delivery|Frontend Delivery]] · [[QB-23 Event Ring Auto-creation QA Backend|QA Backend]] · [[Event Ring Auto-creation QA Frontend|QA Frontend]]
 
 The `EVENT` Ring type exists and is rejected on manual create; nothing creates one when a registration succeeds (s52 "Event Ring granted").
 

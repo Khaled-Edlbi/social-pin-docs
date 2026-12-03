@@ -397,6 +397,7 @@
     "QB-20 Companies QA Backend": "qa-backend:companies",
     "QB-21 Events During QA Backend": "qa-backend:events-during",
     "QB-22 Events Before QA Backend": "qa-backend:events-before",
+    "QB-23 Event Ring Auto-creation QA Backend": "qa-backend:event-ring-auto",
     "QF-04 Account QA Frontend": "qa-frontend:account",
     "QF-05 Auth & Sign-up QA Frontend": "qa-frontend:auth",
     "QF-06 Discover Hub & Search QA Frontend": "qa-frontend:discover-hub",
@@ -829,6 +830,7 @@
     "QB-20": "qa-backend:companies",
     "QB-21": "qa-backend:events-during",
     "QB-22": "qa-backend:events-before",
+    "QB-23": "qa-backend:event-ring-auto",
     "QF-04": "qa-frontend:account",
     "QF-05": "qa-frontend:auth",
     "QF-06": "qa-frontend:discover-hub",
@@ -1785,6 +1787,7 @@
         "project:frontend-api-guide",
         "project:frontend-contract",
         "project:ring-access-model",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "qa-backend:events-during",
         "story:events-before"
@@ -1810,6 +1813,7 @@
     },
     "E_EVENT_03": {
       "containers": [
+        "feature:event-ring-auto",
         "feature:events-before",
         "feature:events-during",
         "project:api-conventions",
@@ -1825,6 +1829,7 @@
         "project:api-conventions",
         "project:frontend-api-guide",
         "project:frontend-contract",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before"
       ],
       "owner": null
@@ -1851,6 +1856,7 @@
     },
     "E_EVENT_05": {
       "containers": [
+        "feature:event-ring-auto",
         "feature:events-before",
         "project:frontend-api-guide",
         "project:frontend-contract"
@@ -1862,6 +1868,7 @@
         "frontend-requirements:events-before",
         "project:frontend-api-guide",
         "project:frontend-contract",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before"
       ],
       "owner": null
@@ -2294,6 +2301,7 @@
         "qa-backend:badge-qr",
         "qa-backend:connections",
         "qa-backend:counts",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "qa-backend:events-during",
         "qa-backend:files",
@@ -2534,6 +2542,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto"
       ],
       "owner": null
@@ -3346,6 +3355,7 @@
         "frontend-requirements:events-before",
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before"
       ],
       "owner": "feature:event-ring-auto"
@@ -3521,6 +3531,26 @@
       "kind": "endpoint",
       "notes": [
         "frontend-requirements:post-event"
+      ],
+      "owner": null
+    },
+    "GET /events/X": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:event-ring-auto"
+      ],
+      "owner": null
+    },
+    "GET /events/Y": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:event-ring-auto"
       ],
       "owner": null
     },
@@ -4172,6 +4202,7 @@
         "qa-backend:companies",
         "qa-backend:connections",
         "qa-backend:counts",
+        "qa-backend:event-ring-auto",
         "qa-backend:profiles",
         "qa-backend:ring-access",
         "qa-backend:rings",
@@ -4198,7 +4229,8 @@
         "backend-integration:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
-        "frontend-requirements:event-ring-auto"
+        "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto"
       ],
       "owner": null
     },
@@ -4622,6 +4654,16 @@
       "kind": "endpoint",
       "notes": [
         "qa-backend:view-as"
+      ],
+      "owner": null
+    },
+    "GET /rings/<it>": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:event-ring-auto"
       ],
       "owner": null
     },
@@ -5617,6 +5659,16 @@
       ],
       "owner": null
     },
+    "GET /views/ring/<it>": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:event-ring-auto"
+      ],
+      "owner": null
+    },
     "GET /views/ring/not-a-uuid": {
       "containers": [
         "feature:view-as"
@@ -6515,6 +6567,16 @@
       ],
       "owner": null
     },
+    "POST /events/X/registrations": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:event-ring-auto"
+      ],
+      "owner": null
+    },
     "POST /events/invitations/:id/accept": {
       "containers": [
         "feature:events-before"
@@ -6757,6 +6819,7 @@
         "project:spec-map",
         "project:status-report-2026-10-15",
         "qa-backend:companies",
+        "qa-backend:event-ring-auto",
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "qa-backend:view-as",
@@ -7128,6 +7191,16 @@
         "qa-backend:connections"
       ],
       "owner": "feature:badge-qr"
+    },
+    "POST /rings/<it>/disposition": {
+      "containers": [
+        "feature:event-ring-auto"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:event-ring-auto"
+      ],
+      "owner": null
     },
     "POST /rings/invitations/:id/accept": {
       "containers": [
@@ -7805,6 +7878,7 @@
         "frontend-requirements:rings",
         "needs-decision:ND-49",
         "qa-backend:counts",
+        "qa-backend:event-ring-auto",
         "qa-backend:ring-access",
         "qa-backend:ring-members",
         "qa-backend:rings",
@@ -8862,6 +8936,7 @@
         "frontend-requirements:events-before",
         "needs-decision:ND-45",
         "needs-decision:ND-52",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "story:event-ring-auto",
         "story:events-before"
@@ -9471,7 +9546,7 @@
       "module": 9,
       "needs-decision": 51,
       "project": 28,
-      "qa-backend": 19,
+      "qa-backend": 20,
       "qa-frontend": 8,
       "story": 40,
       "task": 32
@@ -9480,18 +9555,18 @@
       "backend": 68,
       "business": 227,
       "frontend": 70,
-      "qa": 27,
+      "qa": 28,
       "shared": 10
     },
-    "concepts": 451,
+    "concepts": 457,
     "decisions": 51,
-    "edges": 12610,
+    "edges": 12751,
     "features": 48,
-    "layerNotes": 193,
+    "layerNotes": 194,
     "modules": 9,
-    "notes": 434,
+    "notes": 435,
     "partial": 21,
-    "placeholders": 141,
+    "placeholders": 140,
     "records": 50
   },
   "deadlines": {
@@ -13735,6 +13810,21 @@
       "to": "story:discover-hub"
     },
     {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "depends",
+      "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "depends",
+      "to": "backend-integration:event-ring-auto"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "depends",
+      "to": "story:event-ring-auto"
+    },
+    {
       "from": "qa-backend:events-before",
       "kind": "depends",
       "to": "backend-delivery:events-before"
@@ -14063,6 +14153,11 @@
       "from": "backend-delivery:event-ring-auto",
       "kind": "flow",
       "to": "backend-integration:event-ring-auto"
+    },
+    {
+      "from": "backend-delivery:event-ring-auto",
+      "kind": "flow",
+      "to": "qa-backend:event-ring-auto"
     },
     {
       "from": "backend-delivery:events-before",
@@ -14558,6 +14653,11 @@
       "from": "qa-backend:discover-hub",
       "kind": "flow",
       "to": "story:discover-hub"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "flow",
+      "to": "story:event-ring-auto"
     },
     {
       "from": "qa-backend:events-before",
@@ -16321,6 +16421,15 @@
     {
       "from": "backend-delivery:badge-qr",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "backend-delivery:badge-qr",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02",
@@ -17894,6 +18003,14 @@
         "GET /views/pin/:pinName",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
+      ]
+    },
+    {
+      "from": "backend-delivery:connections",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -20654,6 +20771,22 @@
     {
       "from": "backend-delivery:event-ring-auto",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "E_RING_11",
+        "GET /events/:id",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /events/:id/registrations",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "backend-delivery:event-ring-auto",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02",
@@ -22684,6 +22817,15 @@
       "to": "qa-backend:discover-hub",
       "via": [
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "backend-delivery:pincast",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
       ]
     },
     {
@@ -24828,6 +24970,14 @@
     {
       "from": "backend-delivery:ring-members",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-members",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02"
@@ -25540,6 +25690,14 @@
       "from": "backend-delivery:ring-projection",
       "kind": "related",
       "to": "qa-backend:counts",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
       "via": [
         "E_RING_02"
       ]
@@ -27444,6 +27602,16 @@
     {
       "from": "backend-integration:badge-qr",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "backend-integration:badge-qr",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02",
@@ -29330,6 +29498,15 @@
         "GET /views/pin/:pinName",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
+      ]
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -32306,6 +32483,23 @@
     {
       "from": "backend-integration:event-ring-auto",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "E_RING_11",
+        "GET /events/:id",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /events/:id/registrations",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "backend-integration:event-ring-auto",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_EVENT_01",
@@ -35191,6 +35385,16 @@
       "via": [
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
+      ]
+    },
+    {
+      "from": "backend-integration:pincast",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /views/ring/:ringId"
       ]
     },
     {
@@ -41132,6 +41336,15 @@
     {
       "from": "frontend-delivery:badge-qr",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-delivery:badge-qr",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02",
@@ -43510,6 +43723,14 @@
         "GET /rings",
         "POST /blocks",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "frontend-delivery:pincast",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -47761,6 +47982,17 @@
     {
       "from": "frontend-requirements:connections",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:connections",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02"
@@ -51918,6 +52150,15 @@
         "E_RING_02",
         "GET /rings",
         "POST /connections/requests/:id/accept"
+      ]
+    },
+    {
+      "from": "frontend-requirements:pincast",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -59092,6 +59333,15 @@
     {
       "from": "qa-backend:badge-qr",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:badge-qr",
+      "kind": "related",
       "to": "qa-backend:events-before",
       "via": [
         "E_RING_02",
@@ -60678,6 +60928,15 @@
         "GET /views/pin/:pinName",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
+      ]
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -62755,6 +63014,1077 @@
       "to": "task:B-08",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:events-before",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "GET /events/:id",
+        "GET /rings",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /events/:id",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:profiles",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:ring-access",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:rings",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:events-before",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "GET /events/:id",
+        "GET /rings",
+        "GET /rings/:id",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:events-during",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:profiles",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:ring-invitations",
+      "via": [
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:ring-members",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:ring-projection",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:rings",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:view-as",
+      "via": [
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "decision:D-48",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "feature:event-ring-auto",
+      "via": [
+        "GET /events/:id",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:app-shell",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:auth",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:connections",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:delegated-admins",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:files",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:post-event",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:ring-access",
+      "via": [
+        "GET /views/ring/:ringId",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:ring-invitations",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:ring-members",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:rings",
+      "via": [
+        "GET /rings",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-delivery:view-as",
+      "via": [
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:account",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:app-shell",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:auth",
+      "via": [
+        "GET /rings",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:cleanup-jobs",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:companies",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:event-ring-auto",
+      "via": [
+        "E_RING_02",
+        "E_RING_11",
+        "GET /events/:id",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /events/:id/registrations",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "GET /events/:id",
+        "GET /rings",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:events-during",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor",
+      "via": [
+        "GET /events/:id",
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:files",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:meetings",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:photo-library",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:post-event",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:ring-access",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:ring-members",
+      "via": [
+        "E_RING_02",
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:ring-projection",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:rings",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:view-as",
+      "via": [
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "frontend-requirements:widgets",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "needs-decision:ND-05",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "needs-decision:ND-10",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "needs-decision:ND-47",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "needs-decision:ND-48",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:agent-rules",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:api-conventions",
+      "via": [
+        "E_EVENT_03",
+        "E_RING_02",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:docs-tree",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:frontend-agent-prompt",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "E_RING_02",
+        "GET /events/:id",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "GET /rings",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:spec-map",
+      "via": [
+        "GET /rings",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "project:status-report-2026-10-15",
+      "via": [
+        "GET /rings",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:account",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:auth",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:companies",
+      "via": [
+        "GET /rings",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:events-before",
+      "via": [
+        "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
+        "E_RING_02",
+        "GET /events/:id",
+        "GET /rings/:id",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:events-during",
+      "via": [
+        "E_EVENT_01",
+        "E_RING_02",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:files",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:photo-library",
+      "via": [
+        "E_RING_02",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:profiles",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:ring-access",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:ring-invitations",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:ring-members",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:ring-projection",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:rings",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-backend:view-as",
+      "via": [
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-frontend:auth",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-frontend:counts",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "qa-frontend:photo-library",
+      "via": [
+        "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:badge-qr",
+      "via": [
+        "E_RING_02",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:companies",
+      "via": [
+        "GET /views/ring/:ringId",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:connections",
+      "via": [
+        "E_RING_02",
+        "GET /rings",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:counts",
+      "via": [
+        "GET /rings",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:delegated-admins",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:event-ring-auto",
+      "via": [
+        "E_RING_11",
+        "GET /rings",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:events-before",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:exhibitor",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:files",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:meetings",
+      "via": [
+        "POST /rings",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:post-event",
+      "via": [
+        "E_RING_02",
+        "GET /rings/:id",
+        "GET /views/ring/:ringId",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:ring-projection",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "GET /rings",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:view-as",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "task:B-02",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "task:B-11",
+      "via": [
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "task:B-14",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "task:B-15",
+      "via": [
+        "E_RING_02",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "task:B-17",
+      "via": [
+        "GET /views/ring/:ringId",
+        "POST /rings"
       ]
     },
     {
@@ -65791,6 +67121,14 @@
         "E_RING_02",
         "POST /blocks",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "qa-backend:pincast",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02"
       ]
     },
     {
@@ -78512,6 +79850,15 @@
     {
       "from": "task:B-13",
       "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "GET /rings",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "task:B-13",
+      "kind": "related",
       "to": "qa-backend:profiles",
       "via": [
         "GET /rings"
@@ -79359,6 +80706,14 @@
       "to": "qa-backend:companies",
       "via": [
         "PATCH /rings/:id",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "task:B-16",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
         "POST /rings"
       ]
     },
@@ -90147,6 +91502,8 @@
       "to": "feature:events-before",
       "via": [
         "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
         "E_RING_02",
         "GET /events/:id",
         "GET /rings",
@@ -90161,6 +91518,7 @@
       "to": "feature:events-during",
       "via": [
         "E_EVENT_01",
+        "E_EVENT_03",
         "E_RING_02",
         "GET /events/:id",
         "GET /rings",
@@ -90362,6 +91720,7 @@
       "kind": "shares",
       "to": "project:api-conventions",
       "via": [
+        "E_EVENT_03",
         "E_RING_02",
         "POST /events/:id/registrations"
       ]
@@ -90388,6 +91747,8 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
         "E_RING_01",
         "E_RING_02",
         "GET /events/:id",
@@ -90403,6 +91764,8 @@
       "to": "project:frontend-contract",
       "via": [
         "E_EVENT_01",
+        "E_EVENT_03",
+        "E_EVENT_05",
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /rings",
@@ -103564,6 +104927,11 @@
     {
       "from": "module:events",
       "kind": "wikilink",
+      "to": "qa-backend:event-ring-auto"
+    },
+    {
+      "from": "module:events",
+      "kind": "wikilink",
       "to": "qa-backend:events-before"
     },
     {
@@ -106072,6 +107440,16 @@
       "to": "story:error-contract"
     },
     {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "wikilink",
+      "to": "decision:D-52"
+    },
+    {
       "from": "qa-backend:events-before",
       "kind": "wikilink",
       "to": "feature:event-setup"
@@ -107688,6 +109066,10 @@
     "social-pin/modules/Events/features/Event Ring Auto-creation/flow/FR-21 Event Ring Auto-creation Frontend Requirements.md": {
       "name": "FR-21 Event Ring Auto-creation Frontend Requirements",
       "type": "frontend-requirements"
+    },
+    "social-pin/modules/Events/features/Event Ring Auto-creation/flow/QB-23 Event Ring Auto-creation QA Backend.md": {
+      "name": "QB-23 Event Ring Auto-creation QA Backend",
+      "type": "qa-backend"
     },
     "social-pin/modules/Events/features/Events Before/F-22 Events Before.md": {
       "name": "F-22 Events Before",
@@ -109485,6 +110867,7 @@
         "task:B-15",
         "frontend-requirements:pincast",
         "qa-backend:pincast",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -109793,6 +111176,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "frontend-requirements:exhibitor",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -110031,6 +111415,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
         "frontend-delivery:post-event",
@@ -110153,6 +111538,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -110354,6 +111740,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -110786,6 +112173,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -110964,6 +112352,7 @@
         "qa-backend:events-during",
         "project:api-conventions",
         "project:frontend-api-guide",
+        "qa-backend:event-ring-auto",
         "frontend-requirements:exhibitor",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
@@ -111159,6 +112548,7 @@
         "frontend-requirements:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-delivery:events-during",
         "backend-delivery:payments",
@@ -111313,6 +112703,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -112409,6 +113800,7 @@
         "qa-backend:events-before",
         "backend-delivery:ring-invitations",
         "task:B-15",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -112506,6 +113898,7 @@
       "related": [
         "task:B-15",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "frontend-delivery:post-event",
         "qa-backend:ring-access",
         "backend-delivery:rings",
@@ -112594,6 +113987,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:account",
         "qa-backend:auth",
         "qa-frontend:auth",
@@ -112752,6 +114146,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -113100,6 +114495,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
@@ -113289,6 +114685,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
@@ -113402,6 +114799,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -113682,6 +115080,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:account",
         "backend-integration:account",
         "qa-frontend:account",
@@ -114250,6 +115649,7 @@
         "frontend-requirements:e2e-tests",
         "task:B-15",
         "frontend-requirements:pincast",
+        "qa-backend:event-ring-auto",
         "qa-backend:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -114508,6 +115908,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
@@ -114750,6 +116151,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-integration:events-before",
         "frontend-requirements:events-before",
@@ -114892,6 +116294,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -115075,6 +116478,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -115608,6 +117012,7 @@
         "qa-backend:events-during",
         "project:api-conventions",
         "project:frontend-api-guide",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "frontend-requirements:exhibitor",
         "task:B-02",
@@ -115822,6 +117227,7 @@
         "frontend-requirements:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "frontend-requirements:event-ring-auto",
         "decision:D-16",
@@ -115963,6 +117369,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -116933,6 +118340,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -117167,6 +118575,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:account",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -117393,6 +118802,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -117537,6 +118947,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -117655,6 +119066,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -117822,6 +119234,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -118087,6 +119500,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:files",
         "frontend-requirements:files",
         "qa-backend:files",
@@ -121356,6 +122770,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -121523,6 +122938,7 @@
         "backend-integration:event-ring-auto",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "frontend-requirements:events-before",
@@ -121684,6 +123100,7 @@
         "decision:D-36",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -121756,6 +123173,7 @@
         "backend-delivery:counts",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
@@ -123663,6 +125081,7 @@
         "story:payments",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -123674,7 +125093,8 @@
         "approved": 2,
         "current": 1,
         "decided": 2,
-        "missing": 2,
+        "draft": 1,
+        "missing": 1,
         "partial": 1,
         "todo": 1,
         "verified": 2
@@ -126342,6 +127762,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -126546,6 +127967,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:account",
         "backend-integration:account",
         "qa-frontend:account",
@@ -126724,6 +128146,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
         "frontend-delivery:post-event",
@@ -127164,6 +128587,7 @@
         "frontend-requirements:pincast",
         "qa-frontend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -127261,6 +128685,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -127399,6 +128824,7 @@
         "task:B-16",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -128205,6 +129631,7 @@
         "task:B-16",
         "task:B-17",
         "frontend-requirements:connections",
+        "qa-backend:event-ring-auto",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -128937,6 +130364,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -129074,6 +130502,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -129277,6 +130706,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
@@ -129389,6 +130819,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -129522,6 +130953,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -129770,6 +131202,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "frontend-delivery:post-event",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -130012,6 +131445,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -130264,6 +131698,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -130362,6 +131797,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -130558,6 +131994,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -130700,6 +132137,7 @@
         "qa-frontend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
@@ -130859,6 +132297,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -131033,6 +132472,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "frontend-requirements:exhibitor",
@@ -131321,6 +132761,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -131498,6 +132939,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -131649,6 +133091,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
@@ -132306,6 +133749,7 @@
         "story:post-event",
         "story:payments",
         "project:ring-access-model",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -132464,6 +133908,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "frontend-delivery:events-before",
@@ -132583,6 +134028,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -132698,6 +134144,7 @@
         "frontend-requirements:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -132877,6 +134324,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-delivery:files",
@@ -133228,6 +134676,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -133715,6 +135164,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -133922,6 +135372,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -134073,6 +135524,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -134346,6 +135798,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -134533,6 +135986,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "frontend-requirements:exhibitor",
@@ -134666,6 +136120,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -134863,6 +136318,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -135068,6 +136524,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -135354,6 +136811,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -135550,6 +137008,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -136100,8 +137559,9 @@
         "blocked": 3,
         "current": 3,
         "decided": 6,
+        "draft": 1,
         "in-progress": 6,
-        "missing": 10,
+        "missing": 9,
         "partial": 3,
         "passing": 2,
         "ready": 1,
@@ -136689,6 +138149,7 @@
         "task:B-13",
         "task:B-16",
         "decision:D-05",
+        "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings"
@@ -136914,6 +138375,7 @@
         "qa-backend:pincast",
         "qa-frontend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:counts",
         "qa-backend:files",
         "qa-backend:photo-library",
@@ -139603,6 +141065,7 @@
         "decision:D-47",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -139674,6 +141137,7 @@
         "decision:D-48",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
@@ -140186,6 +141650,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -140328,6 +141793,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -140809,6 +142275,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -141047,6 +142514,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -141164,6 +142632,7 @@
         "qa-frontend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -141308,6 +142777,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -141881,6 +143351,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -142049,6 +143520,7 @@
         "qa-backend:pincast",
         "qa-frontend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:account",
         "backend-integration:account",
         "qa-frontend:account",
@@ -142177,6 +143649,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:auth",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -142357,6 +143830,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -142566,6 +144040,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -142803,6 +144278,7 @@
         "backend-delivery:ring-invitations",
         "task:B-15",
         "frontend-requirements:pincast",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
         "frontend-delivery:post-event",
@@ -143055,6 +144531,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:account",
         "backend-integration:account",
         "qa-frontend:account",
@@ -143264,6 +144741,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-integration:events-before",
         "frontend-requirements:events-before",
@@ -143417,6 +144895,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -143975,13 +145454,17 @@
     "qa-backend:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
-      "card": null,
+      "card": "QB-23",
       "children": [],
       "code": "event-ring-auto",
-      "created": null,
+      "created": "2026-12-03",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "backend-delivery:event-ring-auto",
+        "backend-integration:event-ring-auto",
+        "story:event-ring-auto"
+      ],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -143998,21 +145481,169 @@
       "parents": [
         "feature:event-ring-auto"
       ],
-      "path": null,
-      "pending": [],
+      "path": "social-pin/modules/Events/features/Event Ring Auto-creation/flow/QB-23 Event Ring Auto-creation QA Backend.md",
+      "pending": [
+        {
+          "person": "khaled",
+          "text": "run B1–B19 on backend main f8b2e2f; the QA agent cannot run the backend from the vault (the guard refuses its shell), so the run is made in a session in social_pin and recorded here",
+          "to": null
+        }
+      ],
       "priority": null,
-      "related": [],
+      "related": [
+        "task:B-13",
+        "task:B-16",
+        "backend-delivery:connections",
+        "backend-integration:connections",
+        "frontend-requirements:connections",
+        "qa-backend:connections",
+        "backend-delivery:badge-qr",
+        "backend-integration:badge-qr",
+        "frontend-delivery:badge-qr",
+        "qa-backend:badge-qr",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
+        "frontend-delivery:pincast",
+        "frontend-requirements:pincast",
+        "qa-backend:pincast",
+        "backend-delivery:event-ring-auto",
+        "backend-integration:event-ring-auto",
+        "frontend-requirements:event-ring-auto",
+        "backend-integration:events-before",
+        "backend-integration:rings",
+        "decision:D-45",
+        "decision:D-43",
+        "project:ring-access-model",
+        "feature:event-ring-auto",
+        "backend-delivery:events-before",
+        "frontend-requirements:events-before",
+        "qa-backend:events-before",
+        "qa-backend:events-during",
+        "project:api-conventions",
+        "project:frontend-api-guide",
+        "backend-delivery:events-during",
+        "frontend-requirements:exhibitor",
+        "task:B-02",
+        "frontend-delivery:connections",
+        "story:connections",
+        "frontend-requirements:badge-qr",
+        "story:event-ring-auto",
+        "backend-integration:events-during",
+        "frontend-delivery:post-event",
+        "frontend-requirements:post-event",
+        "frontend-requirements:account",
+        "qa-backend:account",
+        "frontend-delivery:auth",
+        "frontend-requirements:auth",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "story:auth",
+        "backend-delivery:counts",
+        "backend-integration:counts",
+        "frontend-delivery:counts",
+        "frontend-requirements:counts",
+        "qa-backend:counts",
+        "qa-frontend:counts",
+        "story:counts",
+        "backend-delivery:profiles",
+        "backend-integration:profiles",
+        "qa-backend:profiles",
+        "qa-backend:ring-access",
+        "frontend-delivery:ring-members",
+        "frontend-requirements:ring-members",
+        "frontend-requirements:ring-projection",
+        "backend-delivery:rings",
+        "frontend-delivery:rings",
+        "frontend-requirements:rings",
+        "qa-backend:rings",
+        "story:rings",
+        "frontend-delivery:view-as",
+        "frontend-requirements:view-as",
+        "frontend-delivery:app-shell",
+        "frontend-requirements:app-shell",
+        "frontend-requirements:cleanup-jobs",
+        "backend-delivery:companies",
+        "frontend-requirements:companies",
+        "qa-backend:companies",
+        "frontend-requirements:delegated-admins",
+        "backend-integration:ring-invitations",
+        "frontend-delivery:ring-invitations",
+        "frontend-requirements:ring-invitations",
+        "project:spec-map",
+        "project:status-report-2026-10-15",
+        "project:frontend-contract",
+        "needs-decision:ND-47",
+        "needs-decision:ND-48",
+        "decision:D-47",
+        "decision:D-48",
+        "frontend-requirements:events-during",
+        "story:post-event",
+        "frontend-requirements:meetings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
+        "frontend-delivery:delegated-admins",
+        "story:delegated-admins",
+        "task:B-14",
+        "task:B-17",
+        "needs-decision:ND-05",
+        "story:exhibitor",
+        "frontend-delivery:files",
+        "story:files",
+        "qa-backend:ring-projection",
+        "backend-delivery:view-as",
+        "backend-integration:view-as",
+        "qa-backend:view-as",
+        "story:meetings",
+        "story:companies",
+        "task:B-11",
+        "needs-decision:ND-10",
+        "story:badge-qr",
+        "frontend-requirements:files",
+        "backend-delivery:ring-access",
+        "frontend-delivery:ring-access",
+        "frontend-requirements:ring-access",
+        "story:ring-access",
+        "backend-integration:ring-projection",
+        "story:ring-projection",
+        "story:view-as",
+        "frontend-requirements:widgets",
+        "backend-integration:companies",
+        "qa-backend:ring-invitations",
+        "task:B-15",
+        "backend-delivery:post-event",
+        "qa-backend:files",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
+        "backend-integration:ring-members",
+        "qa-backend:ring-members",
+        "backend-delivery:error-contract",
+        "project:agent-rules",
+        "project:docs-tree",
+        "project:frontend-agent-prompt",
+        "story:events-before",
+        "backend-delivery:ring-members",
+        "backend-delivery:ring-projection"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
-      "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend event-ring-auto",
-      "tags": [],
+      "screens": [
+        "s52",
+        "s16"
+      ],
+      "status": "draft",
+      "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
+      "tags": [
+        "qa-backend",
+        "qa-backend/draft",
+        "module/events",
+        "layer/qa"
+      ],
       "task": null,
-      "template": "templates/QA Backend Template.md",
-      "title": "Event Ring Auto-creation QA Backend",
+      "title": "QB-23 Event Ring Auto-creation QA Backend",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-03"
     },
     "qa-backend:event-setup": {
       "affects": [],
@@ -144113,6 +145744,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "frontend-requirements:events-before",
@@ -144231,6 +145863,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
         "qa-backend:events-before",
@@ -144480,6 +146113,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -145128,6 +146762,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -145405,6 +147040,7 @@
         "qa-backend:events-before",
         "backend-delivery:ring-invitations",
         "task:B-15",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -145560,6 +147196,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:account",
         "qa-backend:auth",
         "qa-frontend:auth",
@@ -145763,6 +147400,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -145950,6 +147588,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -146141,6 +147780,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -146309,6 +147949,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -146504,6 +148145,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -146831,6 +148473,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:account",
         "backend-integration:account",
         "qa-frontend:account",
@@ -147345,6 +148988,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -147826,6 +149470,7 @@
         "frontend-requirements:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -149265,6 +150910,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -150045,9 +151691,9 @@
         "decided": 50,
         "delivered": 21,
         "done": 58,
-        "draft": 18,
+        "draft": 19,
         "in-progress": 53,
-        "missing": 141,
+        "missing": 140,
         "needs-decision": 1,
         "partial": 21,
         "passing": 21,
@@ -150377,6 +152023,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -150512,6 +152159,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -150794,6 +152442,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:exhibitor",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -150996,6 +152645,7 @@
         "story:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "frontend-requirements:events-before",
         "story:events-before",
         "backend-delivery:events-during",
@@ -151134,6 +152784,7 @@
         "frontend-requirements:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:account",
         "frontend-delivery:account",
         "qa-frontend:account",
@@ -151264,6 +152915,7 @@
         "qa-backend:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -151736,6 +153388,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-delivery:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:events-before",
         "story:events-during",
         "story:post-event",
@@ -151862,6 +153515,7 @@
         "story:payments",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -152021,6 +153675,7 @@
         "task:B-16",
         "needs-decision:ND-51",
         "needs-decision:ND-52",
+        "qa-backend:event-ring-auto",
         "frontend-delivery:events-before",
         "story:events-before",
         "story:events-during",
@@ -152150,6 +153805,7 @@
         "task:B-17",
         "decision:D-16",
         "frontend-requirements:connections",
+        "qa-backend:event-ring-auto",
         "frontend-delivery:account",
         "backend-delivery:files",
         "backend-integration:files",
@@ -152429,6 +154085,7 @@
         "task:B-15",
         "task:B-16",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
@@ -153032,6 +154689,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
@@ -153247,6 +154905,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "frontend-requirements:files",
         "qa-backend:files",
         "frontend-requirements:photo-library",
@@ -153556,6 +155215,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:files",
         "frontend-delivery:files",
         "frontend-requirements:files",
@@ -153669,6 +155329,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:post-event",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -153909,6 +155570,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:files",
         "story:files",
         "qa-backend:photo-library",
@@ -154194,6 +155856,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-integration:account",
         "backend-delivery:auth",
         "backend-integration:auth",
@@ -155034,6 +156697,7 @@
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "qa-backend:files",
         "backend-integration:photo-library",
         "qa-backend:photo-library",
@@ -155193,6 +156857,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -155348,6 +157013,7 @@
         "story:delegated-admins",
         "frontend-requirements:ring-invitations",
         "project:frontend-api-guide",
+        "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
         "frontend-requirements:companies"
       ],
@@ -155449,6 +157115,7 @@
         "backend-delivery:pincast",
         "backend-integration:pincast",
         "qa-backend:pincast",
+        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -155538,6 +157205,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "story:event-ring-auto",
         "story:exhibitor",
         "frontend-requirements:auth",
@@ -155702,6 +157370,7 @@
         "frontend-delivery:ring-projection",
         "story:widgets",
         "qa-backend:pincast",
+        "qa-backend:event-ring-auto",
         "qa-backend:photo-library"
       ],
       "release": "mvp",
