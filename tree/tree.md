@@ -312,7 +312,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [FR-21 Event Ring Auto-creation Frontend Requirements](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/FR-21%20Event%20Ring%20Auto-creation%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🟡 [BD-21 Event Ring Auto-creation Backend Delivery](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/BD-21%20Event%20Ring%20Auto-creation%20Backend%20Delivery.md) (Backend Delivery, 2 pending notes)
       - 🔵 [BI-25 Event Ring Auto-creation Backend Integration](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/BI-25%20Event%20Ring%20Auto-creation%20Backend%20Integration.md) (Backend Integration)
-      - ✏️ [QB-23 Event Ring Auto-creation QA Backend](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/QB-23%20Event%20Ring%20Auto-creation%20QA%20Backend.md) (QA Backend, 1 pending note)
+      - 🟢 [QB-23 Event Ring Auto-creation QA Backend](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/QB-23%20Event%20Ring%20Auto-creation%20QA%20Backend.md) (QA Backend)
       - ⬜ [FD-25 Event Ring Auto-creation Frontend Delivery](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/FD-25%20Event%20Ring%20Auto-creation%20Frontend%20Delivery.md) (Frontend Delivery)
       - ∅ _Event Ring Auto-creation QA Frontend_ (QA Frontend, blocked by FD-25 Event Ring Auto-creation Frontend Delivery)
       - ✅ [ND-45 Who owns the Event Ring](social-pin/needs-decisions/ND-45%20Who%20owns%20the%20Event%20Ring.md) (Needs decision)
