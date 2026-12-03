@@ -14,7 +14,7 @@ tags: [feature, module/events]
 
 **Backend:** Done (`main` `b0a41db`, 2026-12-03: the recap's summary, the event's follow-ups and the disposition; see [[BI-28 Post-Event Backend Integration|BI-28]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[BI-28 Post-Event Backend Integration|Backend Integration]] · [[FD-29 Post-Event Frontend Delivery|Frontend Delivery]] · [[Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]
+**Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[BI-28 Post-Event Backend Integration|Backend Integration]] · [[FD-29 Post-Event Frontend Delivery|Frontend Delivery]] · [[QB-25 Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]
 
 Summary stats (connections, meetings, scans) and follow-up suggestions (s62). The keep / merge / expire choice for the Event Ring already exists.
 
