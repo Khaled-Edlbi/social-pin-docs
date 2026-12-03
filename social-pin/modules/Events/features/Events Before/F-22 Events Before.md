@@ -16,7 +16,7 @@ tags: [feature, module/events]
 
 **Backend:** Partial: the reads (S1–S3, S5) and the free RSVP with the Event Ring (S6, S8) on the backend's local `main` @ `01de38d`, not pushed; pay (S7) and team booking (S4) not built ([[BD-22 Events Before Backend Delivery|BD-22]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[BI-22 Events Before Backend Integration|Backend Integration]] · [[FD-26 Events Before Frontend Delivery|Frontend Delivery]] · [[Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]
+**Layers:** [[S-49 Events Before Story|Story]] · [[FR-22 Events Before Frontend Requirements|Frontend Requirements]] · [[BD-22 Events Before Backend Delivery|Backend Delivery]] · [[BI-22 Events Before Backend Integration|Backend Integration]] · [[FD-26 Events Before Frontend Delivery|Frontend Delivery]] · [[QB-22 Events Before QA Backend|QA Backend]] · [[Events Before QA Frontend|QA Frontend]]
 
 Events list with filters and "your contacts are going" (s48), event landing page and schedule (s49), tickets, access levels, sub-events, sold out (s50), payment (s51), Event Ring granted on registration (s52).
 

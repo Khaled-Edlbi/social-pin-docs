@@ -326,7 +326,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [FR-22 Events Before Frontend Requirements](social-pin/modules/Events/features/Events%20Before/flow/FR-22%20Events%20Before%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🟡 [BD-22 Events Before Backend Delivery](social-pin/modules/Events/features/Events%20Before/flow/BD-22%20Events%20Before%20Backend%20Delivery.md) (Backend Delivery, 3 pending notes)
       - 🔵 [BI-22 Events Before Backend Integration](social-pin/modules/Events/features/Events%20Before/flow/BI-22%20Events%20Before%20Backend%20Integration.md) (Backend Integration)
-      - ∅ _Events Before QA Backend_ (QA Backend)
+      - 🟢 [QB-22 Events Before QA Backend](social-pin/modules/Events/features/Events%20Before/flow/QB-22%20Events%20Before%20QA%20Backend.md) (QA Backend)
       - ⬜ [FD-26 Events Before Frontend Delivery](social-pin/modules/Events/features/Events%20Before/flow/FD-26%20Events%20Before%20Frontend%20Delivery.md) (Frontend Delivery)
       - ∅ _Events Before QA Frontend_ (QA Frontend, blocked by FD-26 Events Before Frontend Delivery)
       - ✅ [ND-44 Payments until a Stripe account exists](social-pin/needs-decisions/ND-44%20Payments%20until%20a%20Stripe%20account%20exists.md) (Needs decision)
