@@ -1778,6 +1778,7 @@
       "notes": [
         "backend-delivery:events-before",
         "backend-delivery:events-during",
+        "backend-delivery:post-event",
         "backend-integration:event-ring-auto",
         "backend-integration:events-before",
         "backend-integration:events-during",
@@ -3148,15 +3149,18 @@
     },
     "GET /connections/requests?direction=incoming": {
       "containers": [
-        "feature:connections"
+        "feature:connections",
+        "feature:post-event"
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:post-event",
         "frontend-requirements:connections",
+        "frontend-requirements:post-event",
         "qa-backend:connections",
         "story:connections"
       ],
-      "owner": null
+      "owner": "feature:post-event"
     },
     "GET /connections/requests?direction=incoming&eventId=": {
       "containers": [
@@ -3530,9 +3534,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:post-event",
         "frontend-requirements:post-event"
       ],
-      "owner": null
+      "owner": "feature:post-event"
     },
     "GET /events/X": {
       "containers": [
@@ -4271,6 +4276,7 @@
         "backend-delivery:delegated-admins",
         "backend-delivery:event-ring-auto",
         "backend-delivery:events-during",
+        "backend-delivery:post-event",
         "backend-delivery:rings",
         "backend-integration:counts",
         "backend-integration:delegated-admins",
@@ -9535,7 +9541,7 @@
     }
   },
   "counts": {
-    "blocked": 23,
+    "blocked": 22,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -9561,7 +9567,7 @@
     },
     "concepts": 457,
     "decisions": 51,
-    "edges": 12752,
+    "edges": 12768,
     "features": 48,
     "layerNotes": 194,
     "modules": 9,
@@ -12404,11 +12410,6 @@
       "from": "frontend-requirements:payments",
       "kind": "blocks",
       "to": "backend-delivery:payments"
-    },
-    {
-      "from": "frontend-requirements:post-event",
-      "kind": "blocks",
-      "to": "backend-delivery:post-event"
     },
     {
       "from": "frontend-requirements:subscription",
@@ -18356,6 +18357,14 @@
     {
       "from": "backend-delivery:counts",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:counts",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "GET /rings"
@@ -19201,6 +19210,14 @@
       "to": "backend-delivery:events-before",
       "via": [
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -20369,6 +20386,14 @@
     {
       "from": "backend-delivery:event-ring-auto",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:event-ring-auto",
+      "kind": "related",
       "to": "backend-delivery:ring-access",
       "via": [
         "E_RING_02",
@@ -20962,6 +20987,14 @@
     {
       "from": "backend-delivery:events-before",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-before",
+      "kind": "related",
       "to": "backend-integration:events-before",
       "via": [
         "E_EVENT_01",
@@ -21189,6 +21222,14 @@
       "from": "backend-delivery:events-during",
       "kind": "related",
       "to": "backend-delivery:payments"
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "E_EVENT_01"
+      ]
     },
     {
       "from": "backend-delivery:events-during",
@@ -29880,6 +29921,14 @@
     {
       "from": "backend-integration:counts",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:counts",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "GET /rings"
@@ -30716,6 +30765,14 @@
       "to": "backend-delivery:events-before",
       "via": [
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -31837,6 +31894,7 @@
       "kind": "related",
       "to": "backend-delivery:post-event",
       "via": [
+        "GET /rings/:id",
         "POST /rings/:id/disposition"
       ]
     },
@@ -32784,6 +32842,14 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "backend-integration:account",
       "via": [
         "E_AUTH_04"
@@ -33207,6 +33273,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -48721,6 +48795,14 @@
     {
       "from": "frontend-requirements:delegated-admins",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "related",
       "to": "backend-integration:ring-access",
       "via": [
         "E_RING_05"
@@ -61332,6 +61414,14 @@
     {
       "from": "qa-backend:counts",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:counts",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "GET /rings"
@@ -63086,6 +63176,8 @@
       "kind": "related",
       "to": "backend-delivery:post-event",
       "via": [
+        "E_EVENT_01",
+        "GET /rings/:id",
         "POST /rings/:id/disposition"
       ]
     },
@@ -64097,6 +64189,14 @@
     {
       "from": "qa-backend:events-before",
       "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:events-before",
+      "kind": "related",
       "to": "backend-integration:events-during",
       "via": [
         "E_AUTH_04",
@@ -64262,6 +64362,14 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -70743,6 +70851,7 @@
       "kind": "related",
       "to": "backend-delivery:post-event",
       "via": [
+        "GET /rings/:id",
         "POST /rings/:id/disposition"
       ]
     },
@@ -73960,6 +74069,14 @@
       "to": "backend-delivery:pincast",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-frontend:counts",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /rings/:id"
       ]
     },
     {
@@ -88926,6 +89043,7 @@
         "E_AUTH_04",
         "E_RING_02",
         "E_RING_07",
+        "GET /connections/requests?direction=incoming",
         "GET /rings",
         "GET /views/ring/:ringId"
       ]
@@ -102228,6 +102346,11 @@
     {
       "from": "backend-delivery:post-event",
       "kind": "wikilink",
+      "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "backend-delivery:post-event",
+      "kind": "wikilink",
       "to": "feature:badge-qr"
     },
     {
@@ -102238,7 +102361,17 @@
     {
       "from": "backend-delivery:post-event",
       "kind": "wikilink",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "backend-delivery:post-event",
+      "kind": "wikilink",
       "to": "frontend-requirements:post-event"
+    },
+    {
+      "from": "backend-delivery:post-event",
+      "kind": "wikilink",
+      "to": "story:post-event"
     },
     {
       "from": "backend-delivery:profiles",
@@ -111609,6 +111742,7 @@
         "decision:D-47",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -111799,6 +111933,7 @@
         "backend-integration:events-before",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "story:post-event",
         "frontend-delivery:counts",
@@ -112365,6 +112500,7 @@
         "decision:D-47",
         "decision:D-48",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "story:post-event",
         "backend-delivery:counts",
@@ -112577,6 +112713,7 @@
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "project:frontend-contract",
         "frontend-delivery:events-before",
@@ -112730,6 +112867,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:events-before",
         "story:events-before",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "project:frontend-api-guide",
         "project:frontend-contract",
@@ -113868,20 +114006,14 @@
     },
     "backend-delivery:post-event": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:post-event",
-          "title": "FR-25 Post-Event Frontend Requirements",
-          "why": "FR-25 Post-Event Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-25",
       "children": [],
       "code": "post-event",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "post-event",
       "foundOn": null,
@@ -113903,13 +114035,27 @@
       "priority": null,
       "related": [
         "task:B-15",
+        "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
+        "qa-backend:events-before",
+        "backend-delivery:events-during",
+        "backend-integration:events-during",
+        "qa-backend:events-during",
         "frontend-delivery:post-event",
+        "backend-delivery:counts",
+        "backend-integration:counts",
+        "qa-backend:counts",
+        "qa-frontend:counts",
         "qa-backend:ring-access",
         "backend-delivery:rings",
         "backend-integration:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "backend-delivery:delegated-admins",
+        "backend-integration:delegated-admins",
+        "frontend-requirements:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -113917,18 +114063,18 @@
       "screens": [
         "s62"
       ],
-      "status": "todo",
+      "status": "in-progress",
       "summary": "What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the Tasks table below).",
       "tags": [
         "backend-delivery",
-        "backend-delivery/todo",
+        "backend-delivery/in-progress",
         "module/events",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-25 Post-Event Backend Delivery",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-03"
     },
     "backend-delivery:profiles": {
       "affects": [
@@ -116366,6 +116512,7 @@
         "decision:D-48",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -116541,6 +116688,7 @@
         "backend-integration:events-before",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "story:post-event",
         "story:counts",
@@ -117074,6 +117222,7 @@
         "decision:D-47",
         "decision:D-48",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -117100,7 +117249,6 @@
         "backend-integration:companies",
         "story:companies",
         "qa-backend:ring-invitations",
-        "backend-delivery:post-event",
         "story:meetings",
         "qa-backend:files",
         "frontend-requirements:photo-library",
@@ -117251,6 +117399,7 @@
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "project:ring-access-model",
         "project:frontend-contract",
@@ -117391,6 +117540,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:events-before",
         "story:events-before",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "project:ring-access-model",
         "project:frontend-api-guide",
@@ -118477,7 +118627,7 @@
         {
           "id": "backend-delivery:post-event",
           "title": "BD-25 Post-Event Backend Delivery",
-          "why": "BD-25 Post-Event Backend Delivery is blocked"
+          "why": "BD-25 Post-Event Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -126650,11 +126800,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
+        "approved": 2,
+        "blocked": 1,
         "decided": 1,
+        "in-progress": 1,
         "missing": 3,
-        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -133192,6 +133342,7 @@
         "decision:D-48",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "project:ring-access-model",
@@ -135490,7 +135641,7 @@
       "depends": [
         "story:post-event"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "post-event",
       "foundOn": null,
@@ -135589,18 +135740,18 @@
         "s14",
         "s46"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-62 Post-Event Story, S1 to S5, and whether each need is met today. Rewritten 2026-11-30 from the approved story and Omar Fostok's…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/events",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-25 Post-Event Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-03"
     },
     "frontend-requirements:profiles": {
       "affects": [
@@ -137561,15 +137712,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 9,
-        "blocked": 3,
+        "approved": 10,
+        "blocked": 2,
         "current": 3,
         "decided": 6,
-        "in-progress": 6,
+        "in-progress": 7,
         "missing": 9,
         "partial": 3,
         "passing": 3,
-        "ready": 1,
         "todo": 3,
         "verified": 6
       },
@@ -144969,6 +145119,7 @@
         "decision:D-48",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -145579,6 +145730,7 @@
         "decision:D-47",
         "decision:D-48",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -145611,7 +145763,6 @@
         "frontend-requirements:widgets",
         "backend-integration:companies",
         "qa-backend:ring-invitations",
-        "backend-delivery:post-event",
         "qa-backend:files",
         "frontend-requirements:photo-library",
         "qa-backend:photo-library",
@@ -145763,6 +145914,7 @@
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "project:frontend-contract",
         "qa-frontend:account",
@@ -145879,6 +146031,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:events-before",
         "story:events-before",
+        "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "project:frontend-api-guide",
         "project:frontend-contract",
@@ -147105,7 +147258,7 @@
         {
           "id": "backend-delivery:post-event",
           "title": "BD-25 Post-Event Backend Delivery",
-          "why": "BD-25 Post-Event Backend Delivery is blocked"
+          "why": "BD-25 Post-Event Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -148240,6 +148393,7 @@
         "decision:D-48",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -148249,7 +148403,6 @@
         "project:ring-access-model",
         "needs-decision:ND-46",
         "decision:D-46",
-        "backend-delivery:post-event",
         "frontend-delivery:ring-access",
         "story:error-contract",
         "feature:rings",
@@ -149537,6 +149690,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "frontend-requirements:events-during",
+        "backend-delivery:post-event",
         "story:post-event",
         "frontend-requirements:meetings",
         "backend-delivery:delegated-admins",
@@ -151686,19 +151840,19 @@
         }
       ],
       "rollup": {
-        "approved": 44,
-        "blocked": 23,
+        "approved": 45,
+        "blocked": 22,
         "current": 10,
         "decided": 50,
         "delivered": 21,
         "done": 58,
         "draft": 18,
-        "in-progress": 53,
+        "in-progress": 54,
         "missing": 140,
         "needs-decision": 1,
         "partial": 21,
         "passing": 22,
-        "ready": 2,
+        "ready": 1,
         "reference": 32,
         "todo": 7,
         "verified": 54

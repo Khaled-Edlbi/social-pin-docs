@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Post-Event · User Story
 
+> ⚠ Affected by [[FR-25 Post-Event Frontend Requirements]] (2026-12-03): backend review: 409 `E_RING_10` means not a temporary Ring whose window has ended, not "already decided": a `MERGE` or `AUTO_DELETE` can still be changed while the Ring stays temporary, only a `KEEP` closes it (`resolveDisposition`, backend `main` `f8b2e2f`). *Rules the backend already enforces* and S4 read otherwise. For /pm
+
 **Feature:** [[F-25 Post-Event]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **API Integration:** the disposition exists (`POST /rings/:id/disposition`); the recap's numbers don't
 
 The event is over and the attendee's Event Ring has ended. They get one recap of what the event was worth, a way into the connection requests still waiting on them, and the one question a temporary Ring leaves: keep it, merge it into another Ring, or let it go. **The Event Ring is the attendee's own** ([[D-45 Each attendee owns their own Event Ring]]), so the choice is theirs alone; the organizer never reads it.
