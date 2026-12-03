@@ -18,7 +18,7 @@ tags: [backend-delivery, backend-delivery/done, module/events, layer/backend]
 
 # ✅ Exhibitor · Backend Delivery
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Done · **Integration guide:** [[BI-27 Exhibitor Backend Integration]] · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Backend]]
+**Feature:** [[F-24 Exhibitor]] · **Status:** Done · **Integration guide:** [[BI-27 Exhibitor Backend Integration]] · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[QB-24 Exhibitor QA Backend]]
 
 What the backend shipped for [[S-59 Exhibitor Story]] and how it works, as on backend `main` `5ba81b1` (pushed 2026-12-03): `490c16c`, the merge of `BD-24/business/business-setup` @ `21effdb`, **S1, the business account setup**; then `5ba81b1`, the merge of `BD-24/exhibitor/stand-team` @ `e35bb9c`, **S2, the team on the stand**. S3, S5 and S6 are not built: they are in *Gaps* and in `pending` (S4 has no exhibitor route: it is [[S-64 Meetings Story|S-64]]'s).
 

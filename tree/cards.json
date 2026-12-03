@@ -324,6 +324,7 @@
     "qa-backend:event-ring-auto": "QB-23",
     "qa-backend:events-before": "QB-22",
     "qa-backend:events-during": "QB-21",
+    "qa-backend:exhibitor": "QB-24",
     "qa-backend:files": "QB-06",
     "qa-backend:photo-library": "QB-08",
     "qa-backend:pincast": "QB-19",

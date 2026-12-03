@@ -9,6 +9,8 @@ tags: [module, module/events]
 
 # Events · Module
 
+> ⚠ Affected by [[QB-24 Exhibitor QA Backend]] (2026-12-03): QB-24 is written; the F-24 row's QA Backend link still reads the plain name and should be [[QB-24 Exhibitor QA Backend]] (the build warns). For /pm
+
 Before the event, during, exhibitor tools, post-event.
 
 A module is the sum of its features; a feature is the sum of its tasks. Each feature below is a business note with one child note per layer (story, frontend requirements, backend delivery and integration, frontend delivery, QA backend and frontend). Statuses roll up in [[Docs Tree|the docs tree]].

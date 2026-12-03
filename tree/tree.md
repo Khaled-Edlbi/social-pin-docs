@@ -346,7 +346,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [FR-24 Exhibitor Frontend Requirements](social-pin/modules/Events/features/Exhibitor/flow/FR-24%20Exhibitor%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🟡 [BD-24 Exhibitor Backend Delivery](social-pin/modules/Events/features/Exhibitor/flow/BD-24%20Exhibitor%20Backend%20Delivery.md) (Backend Delivery, 4 pending notes)
       - 🔵 [BI-27 Exhibitor Backend Integration](social-pin/modules/Events/features/Exhibitor/flow/BI-27%20Exhibitor%20Backend%20Integration.md) (Backend Integration)
-      - ∅ _Exhibitor QA Backend_ (QA Backend)
+      - ✏️ [QB-24 Exhibitor QA Backend](social-pin/modules/Events/features/Exhibitor/flow/QB-24%20Exhibitor%20QA%20Backend.md) (QA Backend, 3 pending notes)
       - ⬜ [FD-28 Exhibitor Frontend Delivery](social-pin/modules/Events/features/Exhibitor/flow/FD-28%20Exhibitor%20Frontend%20Delivery.md) (Frontend Delivery)
       - ∅ _Exhibitor QA Frontend_ (QA Frontend, blocked by FD-28 Exhibitor Frontend Delivery)
       - ✅ [ND-51 What an exhibitor sees of the people at their booth](social-pin/needs-decisions/ND-51%20What%20an%20exhibitor%20sees%20of%20the%20people%20at%20their%20booth.md) (Needs decision)
