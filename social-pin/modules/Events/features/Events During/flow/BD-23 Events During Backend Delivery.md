@@ -17,7 +17,9 @@ tags: [backend-delivery, backend-delivery/done, module/events, layer/backend]
 
 # ✅ Events During · Backend Delivery
 
-**Feature:** [[F-23 Events During]] · **Status:** Done, with the floor map, products, upgrades and three fields pending · **Integration guide:** [[BI-26 Events During Backend Integration]] · **Requirements:** [[FR-23 Events During Frontend Requirements]] (approved 2026-11-30) · **Story:** [[S-53 Events During Story]] (approved 2026-11-30, S1–S7) · **QA:** [[Events During QA Backend]]
+> ⚠ Affected by [[QB-21 Events During QA Backend]] (2026-12-03): QB-21 Events During QA Backend written and passing on backend main f8b2e2f (B1-B63, one run, no bug, nothing unmet). Not pinned by a row: a stand with no booth lists after the stands with one; the one E_RING_ACCESS_01 body reads 'This profile is not shared with you' on event routes too. B23-B25 and B29 also cover the badge's purpose change. For /backend
+
+**Feature:** [[F-23 Events During]] · **Status:** Done, with the floor map, products, upgrades and three fields pending · **Integration guide:** [[BI-26 Events During Backend Integration]] · **Requirements:** [[FR-23 Events During Frontend Requirements]] (approved 2026-11-30) · **Story:** [[S-53 Events During Story]] (approved 2026-11-30, S1–S7) · **QA:** [[QB-21 Events During QA Backend]]
 
 What the backend has for this feature, as it is on the backend's `main` @ `f8b2e2f` (2026-12-01, pushed to `origin`, GitLab; merge request !1). **Six slices shipped:** the exhibitors and saving a stand, the stand, the pass, the catalogue's sessions and saving one, Smart Match, and the hub (S1, S2, S3, S5, S6, and S7's states). The floor map (S4), the catalogue's products (S5) and the upgrade (S7) are not built: they wait on [[F-49 Exhibitors & Booths]] and [[F-27 Payments & Orders]].
 
