@@ -12,9 +12,9 @@ tags: [feature, module/events]
 
 # Exhibitor
 
-**Backend:** In progress (FR-24 approved 2026-12-03; no exhibitor route on `main` yet) · **Module:** [[M-05 Events Module|Events]]
+**Backend:** S1 the business setup shipped (backend `main` `490c16c`, 2026-12-03); S2, S3, S5, S6 to build ([[BD-24 Exhibitor Backend Delivery|BD-24]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-59 Exhibitor Story|Story]] · [[FR-24 Exhibitor Frontend Requirements|Frontend Requirements]] · [[BD-24 Exhibitor Backend Delivery|Backend Delivery]] · [[Exhibitor Backend Integration|Backend Integration]] · [[FD-28 Exhibitor Frontend Delivery|Frontend Delivery]] · [[Exhibitor QA Backend|QA Backend]] · [[Exhibitor QA Frontend|QA Frontend]]
+**Layers:** [[S-59 Exhibitor Story|Story]] · [[FR-24 Exhibitor Frontend Requirements|Frontend Requirements]] · [[BD-24 Exhibitor Backend Delivery|Backend Delivery]] · [[BI-27 Exhibitor Backend Integration|Backend Integration]] · [[FD-28 Exhibitor Frontend Delivery|Frontend Delivery]] · [[Exhibitor QA Backend|QA Backend]] · [[Exhibitor QA Frontend|QA Frontend]]
 
 Business account setup and business Ring (s63), team on the stand, "Discoverable via Gemma" toggle, booth analytics and leads CSV export (s65), organizer touchpoints (invitation, requested files, booth and payment status).
 

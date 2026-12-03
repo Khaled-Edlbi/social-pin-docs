@@ -19,9 +19,11 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Exhibitor · Frontend Delivery
 
-> Blocked by default until [[Exhibitor Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S1 the business setup is on backend main 490c16c, BI-27 Exhibitor Backend Integration current: POST /businesses (step 1, name and website, gives the DRAFT and its Ring), PATCH /businesses/:id (each step with setupStep), POST /businesses/:id/finish (400 E_BUSINESS_08 with missing; required name, website, industry, email, about), GET /businesses/:id gives the owner their DRAFT with setup. Codes E_BUSINESS_07, E_BUSINESS_08. FR-24's first line still reads API Integration: not yet. S2, S3, S5, S6 not built. For /frontend
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** To do · **Built from:** [[Exhibitor Backend Integration]] (not written: no exhibitor API yet) · **Against:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Frontend]]
+> Blocked by default until [[BI-27 Exhibitor Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+
+**Feature:** [[F-24 Exhibitor]] · **Status:** To do · **Built from:** [[BI-27 Exhibitor Backend Integration]] (not written: no exhibitor API yet) · **Against:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Frontend]]
 
 What the client has for the exhibitor, on `social_pin` `main`: the business account (s63), meeting requests (s64), booth analytics (s65) and the exhibitor tools, **on demo data only** (booth A07, demo requests and figures in `booth_summary.dart` and `exhibitor_data.dart`). The exhibitor data source is empty: no exhibitor, booth, business or analytics endpoint exists. Nothing here is delivered against a backend: the note stays `todo` and blocked by the flow. `423f1dc` (2026-11-30, pushed to `origin/main`) brought s65 in line with S-59 S6 and D-51.
 

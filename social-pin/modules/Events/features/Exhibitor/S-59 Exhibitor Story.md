@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Exhibitor · User Story
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S1 shipped on backend main 490c16c. Two readings the code took on S-59's open questions, until they are decided: (1) a draft's Ring is listed in its owner's GET /rings before Finish, with no members; (2) a company PENDING_REVIEW, REJECTED or SUSPENDED is 404 E_BUSINESS_01 on GET, PATCH and Finish, its owner included, and still counts for one per person; only GET /businesses/mine tells the owner it exists. Also taken: going back to an earlier step never lowers setupStep. For /pm
+
 **Feature:** [[F-24 Exhibitor]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled); how the setup saves added 2026-12-01 on his decision · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 An exhibitor is a **company** ([[D-42 An organizer is an approved company|D-42]]): the same company may exhibit at one event and organize another. Its owner sets up a business account once, which creates the company and its first company Ring; the team joins it; an organizer invites the company to an event, the owner accepts and pays for the booth, and at the event the stand team handles meetings and sees how the booth did. This story is the exhibitor's side in the app; the organizer's side is in the Dashboard ([[F-49 Exhibitors & Booths]]).
