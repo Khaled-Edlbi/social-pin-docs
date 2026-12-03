@@ -46,7 +46,7 @@ The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
 ### [[Screen Index#s63|s63]] The team on the stand (S2)
 
 - Colleagues are invited through **S-33's invitations** on the company Ring ([[FR-17 Ring Invitations & Join Frontend Requirements|FR-17]] ✅); one who accepts is part of the company (`BusinessMember` `ACTIVE` with `joinedAt`, [[BD-15 Companies Backend Delivery|BD-15]]); an `INVITED` row is not yet a member.
-- The stand team for an event: `GET` / `PUT /events/:id/exhibitors/:businessId/team { userIds }` ❌ (the owner); each member is **registered as an exhibitor** of the event, with **their own Event Ring and pass** ([[D-52 Each stand team member gets their own Event Ring and pass|D-52]], [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]), level "Exhibitor · {company}", **no ticket and no order**.
+- The stand team for an event: `GET` / `PUT /events/:id/exhibitors/:businessId/team { userIds }` ✅ (shipped as `/businesses/:id/events/:eventId/team`: [[BI-27 Exhibitor Backend Integration|BI-27]]) (the owner); each member is **registered as an exhibitor** of the event, with **their own Event Ring and pass** ([[D-52 Each stand team member gets their own Event Ring and pass|D-52]], [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]), level "Exhibitor · {company}", **no ticket and no order**.
 
 ### [[Screen Index#s64|s64]], [[Screen Index#s65|s65]] The booth (S3)
 
@@ -85,8 +85,8 @@ The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
 | *Finish*: make it `ACTIVE`, or the missing fields | `POST /businesses/:id/finish` | ✅ (requires `name`, `website`, `industry`, `email`, `about`: [[BI-27 Exhibitor Backend Integration\|BI-27]]) | S1 · S-29 P13 |
 | The owner reads their own `DRAFT`, with the step reached and the fields filled | `GET /businesses/:id` | ✅ (`setup`, the owner's: [[BI-27 Exhibitor Backend Integration\|BI-27]]) | S1 · S-29 P13 · [[BD-24 Exhibitor Backend Delivery\|BD-24]] |
 | Whether I own a company (the s72 row) | `meta.ownsBusiness` on `GET /businesses/mine` | ✅ | S1 · [[FR-15 Companies Frontend Requirements\|FR-15]] |
-| Invite the team | S-33's invitations | 🟡 (the invitations ✅; accepting one does not yet make a `BusinessMember` `ACTIVE` with `joinedAt`: [[BD-24 Exhibitor Backend Delivery\|BD-24]]) | S2 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
-| The stand team for an event, each with their own Event Ring and pass | `GET` / `PUT /events/:id/exhibitors/:businessId/team` | ❌ | S2 · D-52 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
+| Invite the team | S-33's invitations | ✅ (accepting an invitation to the card Ring of an `ACTIVE` company makes a `BusinessMember` `ACTIVE` with `joinedAt`: [[BI-27 Exhibitor Backend Integration\|BI-27]]) | S2 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
+| The stand team for an event, each with their own Event Ring and pass | `GET` / `PUT /events/:id/exhibitors/:businessId/team` | ✅ (as `GET` / `PUT /businesses/:id/events/:eventId/team`: [[BI-27 Exhibitor Backend Integration\|BI-27]]) | S2 · D-52 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
 | The organizer's invitations, booth, payment status, file requests | `GET /businesses/:id/event-invitations` | ❌ | S3 · F-49 |
 | Accept (an order for a paid booth, none for a free one), decline | `POST …/event-invitations/:eventId/accept` / `decline` | ❌ | S3 · D-44 · [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
 | Upload a requested file | `POST /files`, `PUT …/file-requests/:requestId` | 🟡 (`POST /files` ✅) | S3 |

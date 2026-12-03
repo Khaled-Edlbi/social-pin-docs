@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Exhibitor · Frontend Delivery
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S2 the team on the stand is on backend main 5ba81b1 (BI-27): GET and PUT /businesses/:id/events/:eventId/team, not FR-24's /events/:id/exhibitors/:businessId/team; PUT sends the whole list { userIds }; colleagues join the team by accepting an invitation to the card Ring; each stand member gets their own Event Ring and pass, levelLabel Exhibitor · {company}, no price. Codes E_BUSINESS_09, E_EXHIBITOR_02, E_EXHIBITOR_03, E_EXHIBITOR_04. Nothing makes an exhibitor record yet (F-49, S3). For /frontend
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S1 the business setup is on backend main 490c16c, BI-27 Exhibitor Backend Integration current: POST /businesses (step 1, name and website, gives the DRAFT and its Ring), PATCH /businesses/:id (each step with setupStep), POST /businesses/:id/finish (400 E_BUSINESS_08 with missing; required name, website, industry, email, about), GET /businesses/:id gives the owner their DRAFT with setup. Codes E_BUSINESS_07, E_BUSINESS_08. FR-24's first line still reads API Integration: not yet. S2, S3, S5, S6 not built. For /frontend
 
 > Blocked by default until [[BI-27 Exhibitor Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Events During · Frontend Delivery
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): levelLabel is new on POST /rings/:eventRingId/pass and on GET /events/:id/mode (pass.levelLabel), backend main 5ba81b1: the level's words, Exhibitor · {company} for a stand team member, whose ticket.type reads the same and ticket.price and currency are null. BI-26 updated. For /frontend
+
 > ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): the hub, the pass, exhibitors and the stand, saving, the catalogue's sessions and Smart Match are on the backend's main @ f8b2e2f (pushed); how to call them: BI-26 (current). The pass is POST /rings/:eventRingId/pass, not GET. Before startsAt every event-mode read is 404 E_RING_ACCESS_01 and the pass E_RING_ACCESS_02: call nothing until the event starts. Floor map, products and upgrades not built. For /frontend
 
 > Blocked by default until [[BI-26 Events During Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

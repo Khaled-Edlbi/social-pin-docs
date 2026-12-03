@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): New on backend main 5ba81b1 (F-24 S2, BI-27): GET and PUT /businesses/:id/events/:eventId/team; codes E_BUSINESS_09 (400), E_EXHIBITOR_02 (404), E_EXHIBITOR_03 (409), E_EXHIBITOR_04 (409); levelLabel on the pass and event mode. The Frontend API Guide's Companies section is updated. For /frontend
+
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-03): Three new endpoints on backend main 490c16c (F-24's setup, BI-27): POST /businesses, PATCH /businesses/:id, POST /businesses/:id/finish; GET /businesses/:id adds setup and answers the owner their DRAFT; codes E_BUSINESS_07 (409), E_BUSINESS_08 (400, with missing). The Frontend API Guide's Companies section is updated. For /frontend
 
 > ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): new error code E_EVENT_09 (404, no such session at this event: unknown, another event's, or a lounge) on PUT/DELETE /events/:id/sessions/:sessionId/save; ten F-23 operations on backend main f8b2e2f (BI-26) for the endpoint table; E_RING_ACCESS_01 / E_RING_ACCESS_02 on event mode also before the event starts. For /frontend
