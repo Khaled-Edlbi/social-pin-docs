@@ -9888,7 +9888,7 @@
     },
     "concepts": 473,
     "decisions": 51,
-    "edges": 13325,
+    "edges": 13326,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
@@ -15542,6 +15542,11 @@
       "from": "qa-backend:exhibitor",
       "kind": "pending",
       "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "qa-backend:post-event",
+      "kind": "pending",
+      "to": "task:B-33"
     },
     {
       "from": "qa-backend:ring-access",
@@ -132626,7 +132631,7 @@
         "decided": 1,
         "delivered": 1,
         "done": 1,
-        "draft": 1,
+        "failing": 1,
         "missing": 1,
         "todo": 2,
         "verified": 1
@@ -143662,7 +143667,8 @@
         "decided": 6,
         "delivered": 1,
         "done": 1,
-        "draft": 2,
+        "draft": 1,
+        "failing": 1,
         "in-progress": 5,
         "missing": 5,
         "partial": 4,
@@ -153401,7 +153407,7 @@
         "backend-integration:post-event",
         "story:post-event"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "post-event",
       "foundOn": null,
@@ -153419,7 +153425,18 @@
         "feature:post-event"
       ],
       "path": "social-pin/modules/Events/features/Post-Event/flow/QB-25 Post-Event QA Backend.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "B8 failing on b0a41db",
+          "to": "task:B-33"
+        },
+        {
+          "person": "qa",
+          "text": "B9 rewritten after the 2026-12-03 run, not run yet",
+          "to": null
+        }
+      ],
       "priority": null,
       "related": [
         "task:B-15",
@@ -153490,11 +153507,11 @@
         "s62",
         "s46"
       ],
-      "status": "draft",
+      "status": "failing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/draft",
+        "qa-backend/failing",
         "module/events",
         "layer/qa"
       ],
@@ -158095,7 +158112,8 @@
         "decided": 50,
         "delivered": 22,
         "done": 59,
-        "draft": 20,
+        "draft": 19,
+        "failing": 1,
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
