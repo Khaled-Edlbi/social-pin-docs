@@ -9,7 +9,7 @@ screens: [s52, s16]
 depends: ["BD-21 Event Ring Auto-creation Backend Delivery", "BI-25 Event Ring Auto-creation Backend Integration", "S-47 Event Ring Auto-creation Story"]
 affects: []
 related: ["FR-21 Event Ring Auto-creation Frontend Requirements", "BI-22 Events Before Backend Integration", "BI-08 Rings Backend Integration", "D-45 Each attendee owns their own Event Ring", "D-43 An organizer sees only what the attendee gave at registration", "Ring Access Model", "POST /events/:id/registrations", "GET /events/:id", "GET /rings", "GET /rings/:id", "POST /rings", "GET /views/ring/:ringId", "POST /rings/:id/disposition", "E_RING_02", "E_RING_11", "E_EVENT_01", "E_EVENT_03", "E_EVENT_05"]
-pending: ["@khaled: run B1–B19 on backend main f8b2e2f; the QA agent cannot run the backend from the vault (the guard refuses its shell), so the run is made in a session in social_pin and recorded here"]
+pending: ["@khaled: B2–B11, B15's draft half and B16–B19 not run: the local database needs a free level (0.00, buyable, on sale) on a published event, a second published event with a free level, and a DRAFT event; then /qa runs them"]
 unmet: []
 created: 2026-12-03
 updated: 2026-12-03
@@ -18,7 +18,7 @@ tags: [qa-backend, qa-backend/draft, module/events, layer/qa]
 
 # 🧪 Event Ring Auto-creation · QA Backend
 
-**Feature:** [[F-21 Event Ring Auto-creation]] · **Verifies:** [[BD-21 Event Ring Auto-creation Backend Delivery]] against [[S-47 Event Ring Auto-creation Story]] and [[FR-21 Event Ring Auto-creation Frontend Requirements]], with the shapes and codes of [[BI-25 Event Ring Auto-creation Backend Integration]] and [[BI-22 Events Before Backend Integration]] · **Verdict:** Draft, not run
+**Feature:** [[F-21 Event Ring Auto-creation]] · **Verifies:** [[BD-21 Event Ring Auto-creation Backend Delivery]] against [[S-47 Event Ring Auto-creation Story]] and [[FR-21 Event Ring Auto-creation Frontend Requirements]], with the shapes and codes of [[BI-25 Event Ring Auto-creation Backend Integration]] and [[BI-22 Events Before Backend Integration]] · **Verdict:** Draft, partly run (5 of 19 rows, all as expected)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -48,7 +48,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B1 | no token | `POST /events/X/registrations` | 401 | ⬜ |
+| B1 | no token | `POST /events/X/registrations` | 401 | ✅ |
 | B2 | A, not registered for X | `POST /events/X/registrations` with X's free level, `Idempotency-Key: K1` | 201, `registrationId` and `eventRingId` both uuids, `eventRingId` not `null` | ⬜ |
 | B3 | B2 | A `GET /rings/:eventRingId` | 200, `type: "EVENT"`, `isTemporary: true`, `isDefault: false`, `status: "ACTIVE"`, `name` "{X} Event Ring", `startsAt` = X's start, `expiresAt` = X's end, `memberCount: 0`; in the database the Ring's owner is A and A's `event_participants.event_ring_id` is that id | ⬜ |
 | B4 | B2 | A `GET /rings` | the Event Ring is listed, `type: "EVENT"`, temporary; A's default Ring is still the default | ⬜ |
@@ -74,10 +74,10 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B12 | A | `POST /rings` with `type: "EVENT"` | 400 `E_RING_11`; no new Ring | ⬜ |
-| B13 | D, not registered for X | registers X's paid level | 400, no code; no registration, no new Ring | ⬜ |
-| B14 | D | registers X's exhibitor level | 400 `E_EVENT_05`; no registration, no new Ring | ⬜ |
-| B15 | A | registers Z (draft), then an unknown uuid | 404 `E_EVENT_01` each; no new Ring | ⬜ |
+| B12 | A | `POST /rings` with `type: "EVENT"` | 400 `E_RING_11`; no new Ring | ✅ |
+| B13 | D, not registered for X | registers X's paid level | 400, no code; no registration, no new Ring | ✅ |
+| B14 | D | registers X's exhibitor level | 400 `E_EVENT_05`; no registration, no new Ring | ✅ |
+| B15 | A | registers Z (draft), then an unknown uuid | 404 `E_EVENT_01` each; no new Ring | 🟡 unknown uuid ✅, draft not run |
 
 ### Its name, its end, older registrations (S1, S3)
 
@@ -122,9 +122,13 @@ stateDiagram-v2
 
 ## Verdict
 
-- Run on: — · build: — · result: **not run** · failing rows: — · story parts unmet: — · bugs: —
-- Written as a draft on 2026-12-03 from S-47, BD-21, BI-25 and BI-22, to be run on backend `main` `f8b2e2f`. The QA agent can't run the backend from the vault (the guard refuses its shell commands), so the run is made in a session in `social_pin` and its results recorded here; until then nothing is checked and S-47 is not ready to fulfil.
+- Run on: 2026-12-03 · build: backend `main` `490c16c` (one merge past `f8b2e2f`: the business setup, `21effdb`, which also touches `ring.service.ts`) · result: **partial, no failure** · failing rows: none · story parts unmet: none · bugs: none
+- **How it was run:** against the API you started on `localhost:3000` from the backend checkout at `490c16c`, on its local database with the seed (not a fresh one; `typecheck` and `pnpm test` not run for this run). Signed in as the seeded test user Sara with the development `devCode`; every call over HTTP with `curl`.
+- **Ran, as expected:** B1 (401), B12 (400 `E_RING_11`, "EVENT rings are created by their own flow, not directly"), B13 (the Standard pass: 400, no code, "levelId is a paid level: it goes through an order, not a free registration"), B14 (the Exhibitor team level: 400 `E_EVENT_05`), B15's unknown event (404 `E_EVENT_01`). After them Sara still had her 3 `PERSONAL` Rings and `myRegistration: null`: none of the refused calls made a Ring or a registration.
+- **Not run:** B2–B11 and B16–B18 need a free level, and the seeded TechSummit ’26 has only paid levels and the exhibitor level; B15's draft half needs a `DRAFT` event; B19 needs a registration with no Event Ring, and the seeded Omar is not registered in this database. No route makes any of these and the QA agent can't write to the database from the vault, so they wait for the fixture (`pending`).
+- S-47 is not ready to fulfil: 14 rows are not run.
 
 ## Log
 
 - 2026-12-03 · `docs/qa/M-05-events/F-21-event-ring-auto/BD-21-qb-draft` · written as a draft, B1–B19, from [[S-47 Event Ring Auto-creation Story]], [[BD-21 Event Ring Auto-creation Backend Delivery]], [[BI-25 Event Ring Auto-creation Backend Integration]] and [[BI-22 Events Before Backend Integration]]; not run
+- 2026-12-03 · `docs/qa/M-05-events/F-21-event-ring-auto/QB-23-first-run` · first run, partial, on backend `main` `490c16c` against the local API and its seeded database: B1, B12, B13, B14 and B15's unknown event as expected; B2–B11, B15's draft half and B16–B19 not run (no free level, no draft event, no registration without a Ring in the seed). Stays `draft`; no bug, nothing unmet
