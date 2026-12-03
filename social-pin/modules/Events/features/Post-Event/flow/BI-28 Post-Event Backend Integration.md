@@ -65,7 +65,7 @@ Before the end, someone on a booth team:
 | `booth.meetings` | meetings held at the event by anyone on the team |
 | `booth.leads` | people who connected with or met the team at the event, each once, never the team ([[D-51 A lead is someone who connected or met|D-51]]) |
 
-Sending from event mode: `POST /connections/requests { "qrToken" | "pinName" | "againFor", "note"?, "eventId"? }`. The request is tagged with the event (`source: "EVENT"`) only while both people are at it (my live Event Ring, and the other shown to me in event mode, no block); otherwise it is sent untagged, never refused.
+Sending from event mode: `POST /connections/requests { "qrToken" | "pinName" | "againFor", "note"?, "eventId"? }`. The request is tagged with the event only while both people are at it (my live Event Ring, and the person I asked shown to me in event mode, no block); otherwise it is sent untagged, never refused. Nothing the sender gets back says which way it went ([[B-33 A request is tagged with the event when the other person is not at it|B-33]], backend `main` `60a52c3`): the send answer and the Sent list carry how I addressed them (`PIN_NAME`, `SCAN`, `PINCAST`), never `EVENT`. The person asked sees `source: "EVENT"` on a tagged request in Incoming, and a tagged request, once accepted, makes a connection with `source: "EVENT"` for both.
 
 ## State to keep on the client
 
@@ -77,7 +77,7 @@ Sending from event mode: `POST /connections/requests { "qrToken" | "pinName" | "
 
 | Status | ErrorCode | Meaning | Show |
 |---|---|---|---|
-| 400 | — (validation) | `:id` or `eventId` not a UUID | client bug |
+| 400 | — (validation) | `:id` or `eventId` not a UUID, or `eventId` on `GET /connections/requests` with `direction=sent` (incoming only) | client bug |
 | 404 | `E_EVENT_01` | the event is gone or unpublished, or I neither registered for it nor am on a booth team there (one body for all) | the recap without numbers; the Ring choice still works |
 | 400 | `E_RING_07` | merge target not another of my Rings | "That Ring can't take them. Choose another of your Rings." |
 | 404 | `E_RING_02` | the Ring is gone or not mine | "This Ring is no longer available"; refresh My Rings |
@@ -90,6 +90,7 @@ Sending from event mode: `POST /connections/requests { "qrToken" | "pinName" | "
 - The recap is read through the registration, not the Event Ring: it still answers after the Ring is kept, merged or let go.
 - The business Ring gets no disposition; only the member's own Event Ring.
 - A request sent from event mode without `eventId`, or between two people not both at the event, is not one of the event's: it never shows in the follow-ups.
+- Never show the sender whether a request they sent from event mode was tagged: there is no field for it, and the Sent list takes no `eventId` filter (400).
 
 ## Not available yet
 

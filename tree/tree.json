@@ -3386,13 +3386,18 @@
     "GET /connections/requests": {
       "containers": [
         "feature:connections",
-        "feature:post-event"
+        "feature:post-event",
+        "project:frontend-api-guide",
+        "task:B-33"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:connections",
         "backend-delivery:post-event",
-        "backend-integration:connections"
+        "backend-integration:connections",
+        "backend-integration:post-event",
+        "project:frontend-api-guide",
+        "task:B-33"
       ],
       "owner": "feature:connections"
     },
@@ -10029,7 +10034,7 @@
     },
     "concepts": 482,
     "decisions": 51,
-    "edges": 13355,
+    "edges": 13357,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
@@ -18551,6 +18556,7 @@
         "E_RING_02",
         "E_RING_05",
         "GET /connections/relationship",
+        "GET /connections/requests",
         "GET /rings/:ringId/colleagues",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -24808,6 +24814,7 @@
       "via": [
         "E_EVENT_01",
         "E_RING_10",
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -31346,6 +31353,7 @@
         "E_RING_02",
         "E_RING_05",
         "GET /connections/relationship",
+        "GET /connections/requests",
         "GET /rings",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -38983,6 +38991,7 @@
         "E_EVENT_01",
         "E_RING_02",
         "E_RING_10",
+        "GET /connections/requests",
         "GET /rings",
         "GET /rings/:id",
         "POST /connections/requests"
@@ -39086,6 +39095,7 @@
       "to": "qa-backend:post-event",
       "via": [
         "E_EVENT_01",
+        "GET /connections/requests",
         "GET /events/:id/summary",
         "POST /connections/requests",
         "POST /rings/:id/disposition"
@@ -64105,6 +64115,7 @@
       "to": "backend-integration:post-event",
       "via": [
         "E_RING_02",
+        "GET /connections/requests",
         "GET /rings",
         "POST /connections/requests"
       ]
@@ -64820,6 +64831,7 @@
         "E_RING_02",
         "E_RING_05",
         "GET /connections/relationship",
+        "GET /connections/requests",
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
@@ -72194,6 +72206,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_EVENT_01",
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89103,6 +89116,7 @@
       "kind": "related",
       "to": "backend-delivery:connections",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89119,6 +89133,7 @@
       "kind": "related",
       "to": "backend-delivery:post-event",
       "via": [
+        "GET /connections/requests",
         "GET /events/:id/summary",
         "POST /connections/requests"
       ]
@@ -89128,6 +89143,7 @@
       "kind": "related",
       "to": "backend-integration:connections",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89144,6 +89160,7 @@
       "kind": "related",
       "to": "backend-integration:post-event",
       "via": [
+        "GET /connections/requests",
         "GET /events/:id/summary",
         "POST /connections/requests"
       ]
@@ -89265,6 +89282,7 @@
       "kind": "related",
       "to": "qa-backend:connections",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89289,6 +89307,7 @@
       "kind": "related",
       "to": "qa-backend:post-event",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -94786,6 +94805,7 @@
         "E_RING_02",
         "E_RING_05",
         "GET /connections/relationship",
+        "GET /connections/requests",
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
@@ -94981,6 +95001,7 @@
       "kind": "shares",
       "to": "task:B-33",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -100651,6 +100672,7 @@
         "E_EVENT_01",
         "E_RING_02",
         "E_RING_10",
+        "GET /connections/requests",
         "GET /events/:id",
         "GET /rings",
         "GET /rings/:id",
@@ -100773,6 +100795,7 @@
       "kind": "shares",
       "to": "task:B-33",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -104286,6 +104309,7 @@
       "kind": "shares",
       "to": "task:B-33",
       "via": [
+        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -108016,6 +108040,11 @@
       "from": "backend-delivery:pincast",
       "kind": "wikilink",
       "to": "story:pincast"
+    },
+    {
+      "from": "backend-delivery:post-event",
+      "kind": "wikilink",
+      "to": "project:database-migrations"
     },
     {
       "from": "backend-delivery:profiles",
@@ -112081,6 +112110,11 @@
       "from": "project:database-migrations",
       "kind": "wikilink",
       "to": "project:spec-map"
+    },
+    {
+      "from": "project:database-migrations",
+      "kind": "wikilink",
+      "to": "task:B-33"
     },
     {
       "from": "project:developer-setup",
@@ -119979,6 +120013,7 @@
         "decision:D-51",
         "backend-integration:post-event",
         "frontend-requirements:post-event",
+        "project:frontend-api-guide",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -119991,7 +120026,6 @@
         "frontend-requirements:discover-hub",
         "qa-backend:post-event",
         "project:spec-map",
-        "project:frontend-api-guide",
         "task:B-15",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -120030,7 +120064,7 @@
         "s62"
       ],
       "status": "done",
-      "summary": "What the backend shipped for this feature and how it works, as on backend main b0a41db.",
+      "summary": "What the backend shipped for this feature and how it works, as on backend main b0a41db, with the fix of B-33 on local main 60a52c3 (not pushed).",
       "tags": [
         "backend-delivery",
         "backend-delivery/done",
@@ -124826,6 +124860,7 @@
         "decision:D-45",
         "decision:D-51",
         "frontend-requirements:post-event",
+        "project:frontend-api-guide",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -124837,7 +124872,6 @@
         "frontend-requirements:discover-hub",
         "qa-backend:post-event",
         "project:spec-map",
-        "project:frontend-api-guide",
         "frontend-requirements:event-ring-auto",
         "frontend-delivery:post-event",
         "frontend-delivery:ring-access",
@@ -133140,7 +133174,8 @@
         "done": 1,
         "failing": 1,
         "missing": 1,
-        "todo": 2,
+        "ready": 1,
+        "todo": 1,
         "verified": 1
       },
       "scope": null,
@@ -144176,7 +144211,8 @@
         "missing": 5,
         "partial": 4,
         "passing": 3,
-        "todo": 6,
+        "ready": 1,
+        "todo": 5,
         "verified": 6
       },
       "scope": null,
@@ -148751,7 +148787,7 @@
       "task": null,
       "title": "Database & Migrations",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     "project:developer-guide": {
       "affects": [],
@@ -153979,6 +154015,7 @@
         "qa-backend:rings",
         "decision:D-45",
         "decision:D-51",
+        "project:frontend-api-guide",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -153990,7 +154027,6 @@
         "frontend-requirements:badge-qr",
         "frontend-requirements:discover-hub",
         "project:spec-map",
-        "project:frontend-api-guide",
         "frontend-requirements:events-before",
         "story:events-before",
         "frontend-requirements:events-during",
@@ -158620,9 +158656,9 @@
         "needs-decision": 1,
         "partial": 22,
         "passing": 21,
-        "ready": 1,
+        "ready": 2,
         "reference": 32,
-        "todo": 10,
+        "todo": 9,
         "verified": 54
       },
       "scope": null,
@@ -165619,7 +165655,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "todo",
+      "effectiveStatus": "ready",
       "effort": "S",
       "feature": "post-event",
       "foundOn": "BI-28 Post-Event Backend Integration",
@@ -165689,11 +165725,11 @@
         "s62",
         "s46"
       ],
-      "status": "todo",
+      "status": "ready",
       "summary": "The fix is the backend's: /backend sets this bug in-progress when it starts and ready when the fix is on main; QA re-runs QB-25 B8, B9 and QB-15 B107 on that build and closes or reopens it.",
       "tags": [
         "bug",
-        "bug/todo",
+        "bug/ready",
         "module/events",
         "priority/high"
       ],

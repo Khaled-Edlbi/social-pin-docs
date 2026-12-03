@@ -494,8 +494,8 @@ ended, 409 `E_RING_03`. Details: BI-15 Badge & QR Backend Integration.
 
 | Method | Path | |
 |---|---|---|
-| POST | `/connections/requests` | Ask the person on a card, with **exactly one of** `qrToken` (the card was opened by scan), `pincastToken` (the person was reached by your PinCast), `pinName` (opened by Pin name) or `againFor` (one of your own requests), plus `note?` (≤ 200). 201 new, 200 yours already pending |
-| GET | `/connections/requests` | `?direction=incoming` or `sent`, paginated |
+| POST | `/connections/requests` | Ask the person on a card, with **exactly one of** `qrToken` (the card was opened by scan), `pincastToken` (the person was reached by your PinCast), `pinName` (opened by Pin name) or `againFor` (one of your own requests), plus `note?` (≤ 200) and, from event mode, `eventId?` (F-25: tagged with the event only while both are at it; the answer never says which). 201 new, 200 yours already pending |
+| GET | `/connections/requests` | `?direction=incoming` or `sent`, paginated; `eventId` with `incoming` only (the event's requests waiting on you), a 400 with `sent`. `source` on Sent is how you addressed the person, never `EVENT`; on Incoming a request from an event you are both at reads `EVENT` |
 | DELETE | `/connections/requests/:id` | Cancel your pending request (204) |
 | POST | `/connections/requests/:id/accept` | `{ ringId, startsAt?, expiresAt? }`: the membership and the connection in one call (201) |
 | POST | `/connections/requests/:id/decline` | 200, no body |
@@ -650,6 +650,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-03 · backend local `main` `60a52c3` (not pushed), the merge of `B-33/connection/event-tag-both-present` ([[BD-25 Post-Event Backend Delivery]], [[BI-28 Post-Event Backend Integration]], [[BI-16 Connections Backend Integration]]) · *Connections*: `eventId` on `POST /connections/requests` (since `b0a41db`) tags only when both are at the event; `source` on the sender's side never reads `EVENT`; `eventId` on `GET /connections/requests` with `incoming` only, a 400 with `sent`.
 - 2026-12-03 · backend `main` `5ba81b1` (pushed), the merge of `BD-24/exhibitor/stand-team` ([[BD-24 Exhibitor Backend Delivery]], [[BI-27 Exhibitor Backend Integration]]) · *Companies*: `GET` / `PUT /businesses/:id/events/:eventId/team`; the card Ring invitation's accept puts the person on the team; leave ends stand places; `levelLabel` on the pass and `GET /events/:id/mode`; `E_BUSINESS_09`, `E_EXHIBITOR_02`, `E_EXHIBITOR_03`, `E_EXHIBITOR_04`
 - 2026-12-03 · backend `main` `490c16c` (pushed), the merge of `BD-24/business/business-setup` ([[BD-24 Exhibitor Backend Delivery]], [[BI-27 Exhibitor Backend Integration]]) · *Companies*: `POST /businesses`, `PATCH /businesses/:id`, `POST /businesses/:id/finish`; `setup` and the owner's `DRAFT` on `GET /businesses/:id`; `E_BUSINESS_07`, `E_BUSINESS_08`
 - 2026-12-01 · backend local `main` `01de38d` (not pushed; the reads since `a186503`, pushed with `ea0648f`; the free RSVP the merge of `events/F-22/free-rsvp-registration`, [[BD-22 Events Before Backend Delivery]], [[BD-21 Event Ring Auto-creation Backend Delivery]]) · new *Events* section: `GET /events`, `GET /events/:id`, `GET /events/:id/levels`, `GET /events/:id/questions`, `POST /events/:id/registrations` (five routes) with the `Idempotency-Key` header; new codes `E_EVENT_01`, `E_EVENT_02`, `E_EVENT_03`, `E_EVENT_05`; four enums; events leave *Not yet available* except the team booking, orders and the organizer's side. Flagged [[Frontend Contract]] (/frontend).

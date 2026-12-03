@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/failing, module/connections, layer/qa]
 
 # 🧪 Connections · QA Backend
 
+> ⚠ Affected by [[B-33 A request is tagged with the event when the other person is not at it]] (2026-12-03): fixed on backend local main 60a52c3, ready for re-test (B107). Also new there: the sender's source is never EVENT (the person asked sees EVENT on Incoming, the accepted connection reads EVENT), and eventId on GET /connections/requests with direction=sent is a validation 400 ([[BI-16 Connections Backend Integration]]).
+
 > Blocked by default until [[BD-14 Connections Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** Passing on backend `main` `ebdca36`, 2026-11-09: B1–B105, all as expected
