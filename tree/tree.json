@@ -9893,7 +9893,7 @@
     "layerNotes": 198,
     "modules": 9,
     "notes": 440,
-    "partial": 23,
+    "partial": 22,
     "placeholders": 136,
     "records": 50
   },
@@ -15536,7 +15536,7 @@
     {
       "from": "qa-backend:connections",
       "kind": "pending",
-      "to": "backend-delivery:post-event"
+      "to": "task:B-33"
     },
     {
       "from": "qa-backend:exhibitor",
@@ -130422,8 +130422,9 @@
         "approved": 2,
         "current": 1,
         "decided": 13,
+        "failing": 1,
         "missing": 1,
-        "partial": 3,
+        "partial": 2,
         "verified": 13
       },
       "scope": null,
@@ -143474,9 +143475,10 @@
         "approved": 2,
         "current": 1,
         "decided": 13,
+        "failing": 1,
         "in-progress": 1,
         "missing": 1,
-        "partial": 3,
+        "partial": 2,
         "verified": 13
       },
       "scope": null,
@@ -150783,7 +150785,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "partial",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -150807,8 +150809,8 @@
       "pending": [
         {
           "person": null,
-          "text": "B106–B110, eventId on POST /connections/requests and its filter (backend main b0a41db), not run yet",
-          "to": "backend-delivery:post-event"
+          "text": "B107 failing on b0a41db",
+          "to": "task:B-33"
         }
       ],
       "priority": "critical",
@@ -150997,11 +150999,11 @@
         "s47",
         "s68"
       ],
-      "status": "passing",
+      "status": "failing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/passing",
+        "qa-backend/failing",
         "module/connections",
         "layer/qa"
       ],
@@ -158113,11 +158115,11 @@
         "delivered": 22,
         "done": 59,
         "draft": 19,
-        "failing": 1,
+        "failing": 2,
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
-        "partial": 23,
+        "partial": 22,
         "passing": 21,
         "ready": 1,
         "reference": 32,
