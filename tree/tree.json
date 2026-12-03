@@ -3304,20 +3304,24 @@
     },
     "GET /connections/requests?direction=incoming&eventId=X": {
       "containers": [
+        "feature:connections",
         "feature:post-event"
       ],
       "kind": "endpoint",
       "notes": [
+        "qa-backend:connections",
         "qa-backend:post-event"
       ],
       "owner": null
     },
     "GET /connections/requests?direction=incoming&eventId=nope": {
       "containers": [
+        "feature:connections",
         "feature:post-event"
       ],
       "kind": "endpoint",
       "notes": [
+        "qa-backend:connections",
         "qa-backend:post-event"
       ],
       "owner": null
@@ -6672,6 +6676,7 @@
         "needs-decision:ND-24",
         "project:frontend-api-guide",
         "project:spec-map",
+        "qa-backend:connections",
         "qa-backend:discover-hub",
         "qa-backend:pincast",
         "qa-backend:post-event",
@@ -9807,12 +9812,12 @@
     },
     "concepts": 469,
     "decisions": 51,
-    "edges": 13196,
+    "edges": 13199,
     "features": 48,
     "layerNotes": 197,
     "modules": 9,
     "notes": 438,
-    "partial": 22,
+    "partial": 23,
     "placeholders": 137,
     "records": 50
   },
@@ -15410,6 +15415,11 @@
       "from": "frontend-delivery:view-as",
       "kind": "pending",
       "to": "story:widgets"
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "pending",
+      "to": "backend-delivery:post-event"
     },
     {
       "from": "qa-backend:ring-access",
@@ -63303,7 +63313,8 @@
       "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /connections/requests"
       ]
     },
     {
@@ -63402,6 +63413,7 @@
         "GET /rings",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
+        "POST /connections/requests",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
       ]
@@ -63491,7 +63503,8 @@
       "via": [
         "E_CONNECTION_01",
         "E_RING_02",
-        "GET /rings"
+        "GET /rings",
+        "POST /connections/requests"
       ]
     },
     {
@@ -63726,6 +63739,7 @@
         "GET /rings",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
+        "POST /connections/requests",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
       ]
@@ -64001,6 +64015,7 @@
         "E_CONNECTION_01",
         "E_RING_02",
         "GET /rings",
+        "POST /connections/requests",
         "POST /connections/requests/:id/accept"
       ]
     },
@@ -64297,6 +64312,7 @@
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
+        "POST /connections/requests",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
       ]
@@ -64324,7 +64340,8 @@
         "GET /connections",
         "GET /connections/count",
         "GET /rings",
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /connections/requests"
       ]
     },
     {
@@ -64687,14 +64704,6 @@
       "to": "task:B-15",
       "via": [
         "E_RING_02"
-      ]
-    },
-    {
-      "from": "qa-backend:connections",
-      "kind": "related",
-      "to": "task:B-30",
-      "via": [
-        "POST /connections/requests"
       ]
     },
     {
@@ -80073,6 +80082,14 @@
     {
       "from": "qa-frontend:pincast",
       "kind": "related",
+      "to": "qa-backend:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "qa-frontend:pincast",
+      "kind": "related",
       "to": "qa-backend:discover-hub",
       "via": [
         "POST /connections/requests"
@@ -87563,6 +87580,14 @@
     {
       "from": "task:B-30",
       "kind": "related",
+      "to": "qa-backend:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-30",
+      "kind": "related",
       "to": "qa-backend:discover-hub",
       "via": [
         "GET /search/pin-names",
@@ -87788,6 +87813,14 @@
       "from": "task:B-31",
       "kind": "related",
       "to": "project:spec-map",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-31",
+      "kind": "related",
+      "to": "qa-backend:connections",
       "via": [
         "POST /connections/requests"
       ]
@@ -92997,6 +93030,8 @@
         "E_RING_07",
         "GET /connections/requests",
         "GET /connections/requests?direction=incoming",
+        "GET /connections/requests?direction=incoming&eventId=X",
+        "GET /connections/requests?direction=incoming&eventId=nope",
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /connections/requests"
@@ -115538,6 +115573,7 @@
         "backend-integration:connections",
         "frontend-delivery:connections",
         "frontend-requirements:connections",
+        "qa-backend:connections",
         "story:connections",
         "backend-delivery:badge-qr",
         "frontend-requirements:badge-qr",
@@ -115554,7 +115590,6 @@
         "qa-backend:post-event",
         "project:spec-map",
         "project:frontend-api-guide",
-        "qa-backend:connections",
         "frontend-requirements:pincast",
         "frontend-requirements:view-as",
         "backend-delivery:account",
@@ -129183,8 +129218,7 @@
         "current": 1,
         "decided": 13,
         "missing": 1,
-        "partial": 2,
-        "passing": 1,
+        "partial": 3,
         "verified": 13
       },
       "scope": null,
@@ -142213,8 +142247,7 @@
         "decided": 13,
         "in-progress": 1,
         "missing": 1,
-        "partial": 2,
-        "passing": 1,
+        "partial": 3,
         "verified": 13
       },
       "scope": null,
@@ -149511,7 +149544,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "passing",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -149532,13 +149565,21 @@
         "feature:connections"
       ],
       "path": "social-pin/modules/Connections/features/Connections/flow/QB-15 Connections QA Backend.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "B106–B110, eventId on POST /connections/requests and its filter (backend main b0a41db), not run yet",
+          "to": "backend-delivery:post-event"
+        }
+      ],
       "priority": "critical",
       "related": [
         "task:B-13",
         "task:B-17",
         "task:B-26",
         "task:B-28",
+        "task:B-30",
+        "task:B-31",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -149557,7 +149598,6 @@
         "decision:D-27",
         "decision:D-29",
         "decision:D-06",
-        "task:B-30",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "story:connections",
@@ -149699,7 +149739,8 @@
         "backend-integration:ring-access",
         "story:ring-access",
         "backend-delivery:ring-projection",
-        "qa-frontend:delegated-admins"
+        "qa-frontend:delegated-admins",
+        "qa-frontend:pincast"
       ],
       "release": "mvp",
       "resolution": null,
@@ -149727,7 +149768,7 @@
       "task": null,
       "title": "QB-15 Connections QA Backend",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-03"
     },
     "qa-backend:counts": {
       "affects": [
@@ -156107,6 +156148,7 @@
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
+        "qa-backend:connections",
         "story:connections",
         "backend-delivery:badge-qr",
         "frontend-requirements:badge-qr",
@@ -156713,8 +156755,8 @@
         "in-progress": 52,
         "missing": 137,
         "needs-decision": 1,
-        "partial": 22,
-        "passing": 22,
+        "partial": 23,
+        "passing": 21,
         "ready": 1,
         "reference": 32,
         "todo": 9,
@@ -163479,6 +163521,7 @@
         "backend-delivery:connections",
         "frontend-delivery:connections",
         "frontend-requirements:connections",
+        "qa-backend:connections",
         "story:connections",
         "backend-delivery:badge-qr",
         "frontend-requirements:badge-qr",
@@ -163494,7 +163537,6 @@
         "feature:discover-hub",
         "project:architecture",
         "task:B-31",
-        "qa-backend:connections",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
         "qa-backend:badge-qr",
@@ -163581,6 +163623,7 @@
         "backend-integration:connections",
         "frontend-delivery:connections",
         "frontend-requirements:connections",
+        "qa-backend:connections",
         "story:connections",
         "backend-delivery:badge-qr",
         "frontend-requirements:badge-qr",

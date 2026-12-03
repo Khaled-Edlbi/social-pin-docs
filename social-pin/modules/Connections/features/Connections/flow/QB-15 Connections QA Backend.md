@@ -9,16 +9,14 @@ screens: [s11, s15, s17, s19, s38, s44, s45, s46, s47, s68]
 depends: ["BD-14 Connections Backend Delivery", "BI-16 Connections Backend Integration", "S-23 Connections Story"]
 affects: ["S-23 Connections Story"]
 related: ["FR-14 Connections Frontend Requirements", "BI-15 Badge & QR Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-06 Ring Members Backend Integration", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-24 One pending request per pair", "D-25 A deleted account's connections, requests and blocks end silently", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-06 Yearly rename, old name freed, case-insensitive", "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /views/qr/:token", "GET /views/user/:userId/perspectives", "GET /rings", "GET /rings/shared-with-me", "DELETE /users/me", E_BADGE_01, E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05]
-pending: []
+pending: ["[[BD-25 Post-Event Backend Delivery]]: B106–B110, eventId on POST /connections/requests and its filter (backend main b0a41db), not run yet"]
 unmet: []
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-03
 tags: [qa-backend, qa-backend/passing, module/connections, layer/qa]
 ---
 
 # 🧪 Connections · QA Backend
-
-> ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): backend main b0a41db adds an optional eventId on POST /connections/requests (tagged with the event, source EVENT, only while both people are at it; otherwise untagged and never refused; 400 when not a UUID) and an eventId filter on GET /connections/requests (only that event's requests; 400 when not a UUID). New rows to add. (/qa)
 
 > Blocked by default until [[BD-14 Connections Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
@@ -218,6 +216,18 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B104 | Bassel renames his Pin name | Ana's Contacts and detail, next fetch | both show the new Pin name (keyed by `userId`, S16) | ✅ |
 | B105 | B104 | relationship with the old Pin name | the card's 404 | ✅ |
 
+### Sent from event mode (F-25, backend `main` `b0a41db`)
+
+Added 2026-12-03 from [[BD-25 Post-Event Backend Delivery]] and [[BI-16 Connections Backend Integration]]; the recap that reads these is [[QB-25 Post-Event QA Backend]]. Fixture: Sara and Omar both at event X (live Event Rings), Dana not at X.
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B106 | Sara and Omar at X | Sara `POST /connections/requests { pinName: OmarK, eventId: X }` | 201; in the database `event_id` X, `source` `EVENT` | ⬜ |
+| B107 | Dana not at X | Sara `POST /connections/requests { pinName: <Dana's>, eventId: X }` | 201, not refused; `event_id` null, `source` not `EVENT`: the answer says nothing about Dana | ⬜ |
+| B108 | — | `POST /connections/requests` with `eventId: "nope"` | 400, validation | ⬜ |
+| B109 | B106, and Omar has a request from Dana sent without `eventId` | Omar `GET /connections/requests?direction=incoming&eventId=X` | only Sara's request; `meta.total: 1`; without `eventId` both are listed | ⬜ |
+| B110 | — | `GET /connections/requests?direction=incoming&eventId=nope` | 400, validation | ⬜ |
+
 ## State diagram
 
 ```mermaid
@@ -275,3 +285,4 @@ On `ebdca36` the bodies carry `statusCode`, `message`, `error`, `path` and `time
 - Run on: 2026-11-09 · build: backend `main` `ebdca36` (local; `typecheck` clean, `pnpm test` 1,026/1,026) · result: **passing**, B1–B105 as expected · failing rows: none · story parts unmet: none · bugs: none
 - Delivery matches [[BD-14 Connections Backend Delivery]] and [[BI-16 Connections Backend Integration]] on everything run; nothing to flag.
 - Waiting: blocking a colleague from a Ring's roster (BD-14 `pending`, not on `main`) gets rows when it merges. S-23 also needs [[Connections QA Frontend]] before it can be fulfilled.
+- 2026-12-03 · `docs/qa/M-02-connections/F-14-connections/QB-15-event-id-rows` · B106–B110 added for `eventId` (BD-25, backend `main` `b0a41db`), not run: in `pending` until a run on that build or later. The BD-25 flag cleared.
