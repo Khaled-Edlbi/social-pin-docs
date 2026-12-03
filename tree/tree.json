@@ -77,6 +77,7 @@
     "B-31 PinCast results offer Connect again for a person I already asked": "task:B-31",
     "B-32 A live PinCast outlives its session": "task:B-32",
     "B-33 A request is tagged with the event when the other person is not at it": "task:B-33",
+    "B-34 Discoverable switch turns on for any string": "task:B-34",
     "BD-01 Account Backend Delivery": "backend-delivery:account",
     "BD-02 Auth & Sign-up Backend Delivery": "backend-delivery:auth",
     "BD-03 Counts Backend Delivery": "backend-delivery:counts",
@@ -505,6 +506,7 @@
     "B-31": "task:B-31",
     "B-32": "task:B-32",
     "B-33": "task:B-33",
+    "B-34": "task:B-34",
     "BD-01": "backend-delivery:account",
     "BD-02": "backend-delivery:auth",
     "BD-03": "backend-delivery:counts",
@@ -3674,6 +3676,7 @@
     "GET /events/:id/levels": {
       "containers": [
         "feature:events-before",
+        "feature:exhibitor",
         "project:frontend-api-guide"
       ],
       "kind": "endpoint",
@@ -3682,7 +3685,8 @@
         "backend-integration:events-before",
         "frontend-requirements:events-before",
         "project:frontend-api-guide",
-        "qa-backend:events-before"
+        "qa-backend:events-before",
+        "qa-backend:exhibitor"
       ],
       "owner": null
     },
@@ -6019,6 +6023,16 @@
       ],
       "owner": null
     },
+    "PATCH /api/v1/businesses/:id/events/:eventId": {
+      "containers": [
+        "task:B-34"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-34"
+      ],
+      "owner": null
+    },
     "PATCH /businesses/:id": {
       "containers": [
         "feature:exhibitor",
@@ -6041,6 +6055,16 @@
       "kind": "endpoint",
       "notes": [
         "qa-backend:exhibitor"
+      ],
+      "owner": null
+    },
+    "PATCH /businesses/e0000000-0000-4000-8000-000000000032/events/<eventId>": {
+      "containers": [
+        "task:B-34"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-34"
       ],
       "owner": null
     },
@@ -9487,7 +9511,8 @@
       "containers": [
         "feature:companies",
         "feature:exhibitor",
-        "needs-decision:ND-52"
+        "needs-decision:ND-52",
+        "task:B-34"
       ],
       "kind": "screen",
       "notes": [
@@ -9500,14 +9525,16 @@
         "needs-decision:ND-52",
         "qa-backend:exhibitor",
         "story:companies",
-        "story:exhibitor"
+        "story:exhibitor",
+        "task:B-34"
       ],
       "owner": null
     },
     "s64": {
       "containers": [
         "feature:exhibitor",
-        "feature:meetings"
+        "feature:meetings",
+        "task:B-34"
       ],
       "kind": "screen",
       "notes": [
@@ -9520,14 +9547,16 @@
         "frontend-requirements:meetings",
         "qa-backend:exhibitor",
         "story:exhibitor",
-        "story:meetings"
+        "story:meetings",
+        "task:B-34"
       ],
       "owner": null
     },
     "s65": {
       "containers": [
         "feature:exhibitor",
-        "needs-decision:ND-51"
+        "needs-decision:ND-51",
+        "task:B-34"
       ],
       "kind": "screen",
       "notes": [
@@ -9537,7 +9566,8 @@
         "frontend-requirements:exhibitor",
         "needs-decision:ND-51",
         "qa-backend:exhibitor",
-        "story:exhibitor"
+        "story:exhibitor",
+        "task:B-34"
       ],
       "owner": null
     },
@@ -9863,7 +9893,7 @@
   },
   "counts": {
     "blocked": 20,
-    "bugs": 33,
+    "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 23,
@@ -9877,22 +9907,22 @@
       "qa-backend": 22,
       "qa-frontend": 8,
       "story": 40,
-      "task": 33
+      "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 228,
+      "business": 229,
       "frontend": 70,
       "qa": 30,
       "shared": 10
     },
-    "concepts": 473,
+    "concepts": 475,
     "decisions": 51,
-    "edges": 13326,
+    "edges": 13334,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
-    "notes": 440,
+    "notes": 441,
     "partial": 22,
     "placeholders": 136,
     "records": 50
@@ -12162,6 +12192,11 @@
       "from": "task:B-33",
       "kind": "affects",
       "to": "qa-backend:post-event"
+    },
+    {
+      "from": "task:B-34",
+      "kind": "affects",
+      "to": "qa-backend:exhibitor"
     },
     {
       "from": "backend-delivery:attendees",
@@ -15542,6 +15577,11 @@
       "from": "qa-backend:exhibitor",
       "kind": "pending",
       "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "pending",
+      "to": "task:B-34"
     },
     {
       "from": "qa-backend:post-event",
@@ -21773,7 +21813,8 @@
       "to": "qa-backend:exhibitor",
       "via": [
         "E_EVENT_01",
-        "E_EVENT_04"
+        "E_EVENT_04",
+        "GET /events/:id/levels"
       ]
     },
     {
@@ -35022,7 +35063,8 @@
       "to": "qa-backend:exhibitor",
       "via": [
         "E_EVENT_01",
-        "E_EVENT_04"
+        "E_EVENT_04",
+        "GET /events/:id/levels"
       ]
     },
     {
@@ -68084,7 +68126,8 @@
       "kind": "related",
       "to": "qa-backend:exhibitor",
       "via": [
-        "E_EVENT_01"
+        "E_EVENT_01",
+        "GET /events/:id/levels"
       ]
     },
     {
@@ -88960,6 +89003,29 @@
       "to": "story:post-event"
     },
     {
+      "from": "task:B-34",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "task:B-34",
+      "kind": "related",
+      "to": "backend-integration:exhibitor"
+    },
+    {
+      "from": "task:B-34",
+      "kind": "related",
+      "to": "qa-backend:exhibitor",
+      "via": [
+        "PATCH /businesses/:id/events/:eventId"
+      ]
+    },
+    {
+      "from": "task:B-34",
+      "kind": "related",
+      "to": "story:exhibitor"
+    },
+    {
       "from": "decision:D-10",
       "kind": "shares",
       "to": "decision:D-17",
@@ -97086,6 +97152,7 @@
         "E_EVENT_01",
         "E_EVENT_04",
         "GET /events/:id",
+        "GET /events/:id/levels",
         "GET /rings"
       ]
     },
@@ -97975,6 +98042,7 @@
         "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /events/:id",
+        "GET /events/:id/levels",
         "GET /events/:id/mode",
         "GET /rings",
         "PATCH /businesses/:id",
@@ -104435,6 +104503,11 @@
       "from": "backend-integration:discover-hub",
       "kind": "tree",
       "to": "task:B-29"
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "tree",
+      "to": "task:B-34"
     },
     {
       "from": "backend-integration:post-event",
@@ -113690,6 +113763,11 @@
       "from": "task:B-33",
       "kind": "wikilink",
       "to": "feature:post-event"
+    },
+    {
+      "from": "task:B-34",
+      "kind": "wikilink",
+      "to": "feature:exhibitor"
     }
   ],
   "emoji": {
@@ -113956,6 +114034,10 @@
     },
     "social-pin/bugs/B-33 A request is tagged with the event when the other person is not at it.md": {
       "name": "B-33 A request is tagged with the event when the other person is not at it",
+      "type": "bug"
+    },
+    "social-pin/bugs/B-34 Discoverable switch turns on for any string.md": {
+      "name": "B-34 Discoverable switch turns on for any string",
       "type": "bug"
     },
     "social-pin/business/Feature Graph.md": {
@@ -117997,13 +118079,13 @@
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
+        "qa-backend:exhibitor",
         "qa-backend:events-during",
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "qa-backend:exhibitor",
         "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "qa-backend:post-event",
@@ -118306,6 +118388,7 @@
       "related": [
         "task:B-13",
         "task:B-15",
+        "task:B-34",
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
@@ -122914,6 +122997,7 @@
         "backend-delivery:events-during",
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
+        "qa-backend:exhibitor",
         "qa-backend:events-during",
         "project:api-conventions",
         "story:events-before",
@@ -122921,7 +123005,6 @@
         "frontend-requirements:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "qa-backend:exhibitor",
         "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "qa-backend:post-event",
@@ -123177,7 +123260,9 @@
       ],
       "blockedBy": [],
       "card": "BI-27",
-      "children": [],
+      "children": [
+        "task:B-34"
+      ],
       "code": "exhibitor",
       "created": "2026-12-03",
       "deadline": null,
@@ -123196,7 +123281,9 @@
       "labels": [],
       "layer": "backend",
       "module": "events",
-      "openBugs": [],
+      "openBugs": [
+        "task:B-34"
+      ],
       "parentTask": null,
       "parents": [
         "feature:exhibitor"
@@ -123207,6 +123294,7 @@
       "related": [
         "task:B-07",
         "task:B-13",
+        "task:B-34",
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
@@ -131422,10 +131510,10 @@
         "approved": 2,
         "current": 1,
         "decided": 2,
-        "draft": 1,
+        "failing": 1,
         "missing": 1,
         "partial": 1,
-        "todo": 1,
+        "todo": 2,
         "verified": 2
       },
       "scope": null,
@@ -143669,13 +143757,12 @@
         "decided": 6,
         "delivered": 1,
         "done": 1,
-        "draft": 1,
-        "failing": 1,
+        "failing": 2,
         "in-progress": 5,
         "missing": 5,
         "partial": 4,
         "passing": 3,
-        "todo": 6,
+        "todo": 7,
         "verified": 6
       },
       "scope": null,
@@ -151943,6 +152030,7 @@
         "backend-delivery:events-during",
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
+        "qa-backend:exhibitor",
         "qa-backend:events-during",
         "project:api-conventions",
         "story:events-before",
@@ -151950,7 +152038,6 @@
         "frontend-requirements:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "qa-backend:exhibitor",
         "backend-delivery:post-event",
         "frontend-requirements:post-event",
         "qa-backend:post-event",
@@ -152168,7 +152255,7 @@
         "backend-integration:exhibitor",
         "story:exhibitor"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -152188,24 +152275,20 @@
       "path": "social-pin/modules/Events/features/Exhibitor/flow/QB-24 Exhibitor QA Backend.md",
       "pending": [
         {
-          "person": "khaled",
-          "text": "apply the migrations 20261203120000_business_setup, 20261203150000_stand_team, 20261203170000_booth_invitation and 20261203185000_exhibitor_discoverable (pnpm prisma:deploy), then pnpm db:seed for the demo invitations",
-          "to": null
-        },
-        {
-          "person": "khaled",
-          "text": "push backend main 3f453a7 (S5, S6) so the run has a named build on origin",
-          "to": null
+          "person": null,
+          "text": "B51, a string discoverable is taken as true (\"false\" switches the stand on); re-run B51 once /backend sets it ready",
+          "to": "task:B-34"
         },
         {
           "person": null,
-          "text": "S3, S5 and S6 written up in BD-24 and BI-27; until then this note's S3, S5, S6 rows follow the backend reports",
+          "text": "S3, S5 and S6 written up in BD-24 and BI-27; this run checked them against the backend reports",
           "to": "backend-delivery:exhibitor"
         }
       ],
       "priority": null,
       "related": [
         "task:B-07",
+        "task:B-34",
         "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
@@ -152275,17 +152358,28 @@
         "s64",
         "s65"
       ],
-      "status": "draft",
+      "status": "failing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/draft",
+        "qa-backend/failing",
         "module/events",
         "layer/qa"
       ],
       "task": null,
       "title": "QB-24 Exhibitor QA Backend",
-      "unmet": [],
+      "unmet": [
+        {
+          "person": null,
+          "text": "S3 · the story says accepting pays the booth price through the same checkout as tickets (S-69, D-44); delivered: a paid booth's accept is refused 403 E_EVENT_04, no order, payment.status always NONE, until F-27 (B35)",
+          "to": "backend-delivery:exhibitor"
+        },
+        {
+          "person": null,
+          "text": "S6 · the story counts deck and video views; delivered: deckViews and videoViews always 0, nothing records them (B57)",
+          "to": "backend-delivery:exhibitor"
+        }
+      ],
       "updated": "2026-12-03"
     },
     "qa-backend:exhibitors-booths": {
@@ -158114,8 +158208,8 @@
         "decided": 50,
         "delivered": 22,
         "done": 59,
-        "draft": 19,
-        "failing": 2,
+        "draft": 18,
+        "failing": 3,
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
@@ -158123,7 +158217,7 @@
         "passing": 21,
         "ready": 1,
         "reference": 32,
-        "todo": 10,
+        "todo": 11,
         "verified": 54
       },
       "scope": null,
@@ -160116,6 +160210,7 @@
       "related": [
         "task:B-13",
         "task:B-16",
+        "task:B-34",
         "needs-decision:ND-51",
         "needs-decision:ND-52",
         "qa-backend:event-ring-auto",
@@ -165197,6 +165292,69 @@
       ],
       "task": null,
       "title": "B-33 A request is tagged with the event when the other person is not at it",
+      "unmet": [],
+      "updated": "2026-12-03"
+    },
+    "task:B-34": {
+      "affects": [
+        "qa-backend:exhibitor"
+      ],
+      "blockedBy": [],
+      "card": "B-34",
+      "children": [],
+      "code": "B-34",
+      "created": "2026-12-03",
+      "deadline": null,
+      "decision": null,
+      "depends": [],
+      "dir": null,
+      "effectiveStatus": "todo",
+      "effort": "S",
+      "feature": "exhibitor",
+      "foundOn": "BI-27 Exhibitor Backend Integration",
+      "frontendOnly": false,
+      "id": "task:B-34",
+      "inherits": {},
+      "kind": "task",
+      "label": "Bug",
+      "labels": [
+        "bug"
+      ],
+      "layer": "business",
+      "module": "events",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "backend-integration:exhibitor"
+      ],
+      "path": "social-pin/bugs/B-34 Discoverable switch turns on for any string.md",
+      "pending": [],
+      "priority": "high",
+      "related": [
+        "backend-integration:exhibitor",
+        "backend-delivery:exhibitor",
+        "story:exhibitor",
+        "qa-backend:exhibitor"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {},
+      "scope": null,
+      "screens": [
+        "s63",
+        "s64",
+        "s65"
+      ],
+      "status": "todo",
+      "summary": "A client that sends \"false\" as a string switches the stand on, so Smart Match may suggest the company against the owner's choice.",
+      "tags": [
+        "bug",
+        "bug/todo",
+        "module/events",
+        "priority/high"
+      ],
+      "task": null,
+      "title": "B-34 Discoverable switch turns on for any string",
       "unmet": [],
       "updated": "2026-12-03"
     }

@@ -3,22 +3,22 @@ id: QB-24
 type: qa-backend
 module: events
 feature: exhibitor
-status: draft
+status: failing
 scope: feature
 screens: [s63, s64, s65]
 depends: ["BD-24 Exhibitor Backend Delivery", "BI-27 Exhibitor Backend Integration", "S-59 Exhibitor Story"]
 affects: ["S-59 Exhibitor Story"]
 related: ["FR-24 Exhibitor Frontend Requirements", "BI-21 Companies Backend Integration", "BI-26 Events During Backend Integration", "QB-25 Post-Event QA Backend", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "POST /businesses", "PATCH /businesses/:id", "POST /businesses/:id/finish", "GET /businesses/:id", "GET /businesses/:id/events/:eventId/team", "PUT /businesses/:id/events/:eventId/team", "GET /businesses/:id/event-invitations", "POST /businesses/:id/event-invitations/:eventId/accept", "PATCH /businesses/:id/events/:eventId", "GET /businesses/:id/events/:eventId/analytics", E_BUSINESS_01, E_BUSINESS_05, E_BUSINESS_07, E_BUSINESS_08, E_BUSINESS_09, E_EXHIBITOR_01, E_EXHIBITOR_02, E_EXHIBITOR_03, E_EXHIBITOR_04, E_EXHIBITOR_05, E_EVENT_01, E_EVENT_04, E_FILE_04]
-pending: ["@khaled: apply the migrations 20261203120000_business_setup, 20261203150000_stand_team, 20261203170000_booth_invitation and 20261203185000_exhibitor_discoverable (pnpm prisma:deploy), then pnpm db:seed for the demo invitations", "@khaled: push backend main 3f453a7 (S5, S6) so the run has a named build on origin", "[[BD-24 Exhibitor Backend Delivery]]: S3, S5 and S6 written up in BD-24 and BI-27; until then this note's S3, S5, S6 rows follow the backend reports"]
-unmet: []
+pending: ["[[B-34 Discoverable switch turns on for any string]]: B51, a string discoverable is taken as true (\"false\" switches the stand on); re-run B51 once /backend sets it ready", "[[BD-24 Exhibitor Backend Delivery]]: S3, S5 and S6 written up in BD-24 and BI-27; this run checked them against the backend reports"]
+unmet: ["[[BD-24 Exhibitor Backend Delivery]]: S3 · the story says accepting pays the booth price through the same checkout as tickets (S-69, D-44); delivered: a paid booth's accept is refused 403 E_EVENT_04, no order, payment.status always NONE, until F-27 (B35)", "[[BD-24 Exhibitor Backend Delivery]]: S6 · the story counts deck and video views; delivered: deckViews and videoViews always 0, nothing records them (B57)"]
 created: 2026-12-03
 updated: 2026-12-03
-tags: [qa-backend, qa-backend/draft, module/events, layer/qa]
+tags: [qa-backend, qa-backend/failing, module/events, layer/qa]
 ---
 
 # 🧪 Exhibitor · QA Backend
 
-**Feature:** [[F-24 Exhibitor]] · **Verifies:** [[BD-24 Exhibitor Backend Delivery]] against [[S-59 Exhibitor Story]] and [[FR-24 Exhibitor Frontend Requirements]], with the shapes and codes of [[BI-27 Exhibitor Backend Integration]] · **Verdict:** Draft, not run
+**Feature:** [[F-24 Exhibitor]] · **Verifies:** [[BD-24 Exhibitor Backend Delivery]] against [[S-59 Exhibitor Story]] and [[FR-24 Exhibitor Frontend Requirements]], with the shapes and codes of [[BI-27 Exhibitor Backend Integration]] · **Verdict:** Failing on 2026-12-03, backend `main` `3f453a7`: one bug ([[B-34 Discoverable switch turns on for any string|B-34]], B51) and two story parts unmet (S3 paid booth, S6 deck and video views)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against [[BI-27 Exhibitor Backend Integration]] and goes in `pending`, and leaves the story alone.
 
@@ -34,9 +34,9 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | S5 discoverable via Gemma | `86a4826` (local `main`, not pushed) | not yet: the backend report |
 | S6 booth analytics and leads | `3f453a7` (local `main`, not pushed) | not yet: the backend report |
 
-A run takes **one build that holds all five**: `3f453a7` or later, once pushed.
+A run takes **one build that holds all five**: `3f453a7` or later. The run of 2026-12-03 used `3f453a7` (local `main`).
 
-**Known before any run, and expected to be `unmet` on it** (not built, against the story; the run records them, this draft does not):
+**Known before the run, and recorded as `unmet` by it** (not built, against the story):
 
 - **S3 paid booth:** the story says accepting pays through the shared checkout (S-69, D-44). The build refuses a paid accept with 403 `E_EVENT_04` and writes nothing until [[F-27 Payments & Orders]] exists; `payment.status` is always `NONE`. Rows B35, B36.
 - **S3 organizer side:** inviting, pricing, assigning the booth and requesting files are the Dashboard's ([[F-49 Exhibitors & Booths]]), not built; invitations exist only through the seed. Not this story's part, so not `unmet`: the rows use the seed.
@@ -64,96 +64,96 @@ A run takes **one build that holds all five**: `3f453a7` or later, once pushed.
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B1 | Rami owns no business | `POST /businesses` `{ name, website }` | 201 `{ businessId, ringId, status: "DRAFT" }`; the company and its card Ring (`CORPORATE`) both exist, Rami owns both | ⬜ |
-| B2 | Rami owns a draft (B1) | `POST /businesses` again | 409 `E_BUSINESS_07`; nothing new written | ⬜ |
-| B3 | the step 1 write fails after the company row (forced in the scratch DB) | `POST /businesses` | neither the company nor the Ring is left behind (both or neither) | ⬜ |
-| B4 | Rami's draft | `PATCH /businesses/:id` with step fields and `setupStep: 3` | 200; the fields saved; `setupStep` 3 | ⬜ |
-| B5 | `setupStep` is 3 | `PATCH` with `setupStep: 2` | `setupStep` stays 3 (never lowers) | ⬜ |
-| B6 | Rami's draft | `PATCH` with a logo `fileId` that is not Rami's | 400 `E_FILE_04` | ⬜ |
-| B7 | Rami's draft, `industry`, `email` or `about` empty | `POST /businesses/:id/finish` | 400 `E_BUSINESS_08`, `missing` names exactly the empty required fields | ⬜ |
-| B8 | every required field set | `POST …/finish` | 201 `{ businessId, ringId, status: "ACTIVE" }` | ⬜ |
-| B9 | the company is ACTIVE | `POST …/finish` again | 201, same answer (idempotent) | ⬜ |
-| B10 | Rami's draft | Rami: `GET /businesses/:id` | 200 with `setup` (the step reached) | ⬜ |
-| B11 | Rami's draft | Omar: `GET`, `PATCH`, `finish` | 404 `E_BUSINESS_01` on each, same body as an unknown id | ⬜ |
-| B12 | Rami's company set PENDING_REVIEW, REJECTED or SUSPENDED in the DB | Rami: `GET`, `PATCH`, `finish` | 404 `E_BUSINESS_01` on each; `POST /businesses` still 409 `E_BUSINESS_07`; `GET /businesses/mine` tells Rami it exists | ⬜ |
-| B13 | an ACTIVE company with a member (Lina, B15) | Lina: `PATCH /businesses/:id` | 403 `E_BUSINESS_05` | ⬜ |
+| B1 | Rami owns no business | `POST /businesses` `{ name, website }` | 201 `{ businessId, ringId, status: "DRAFT" }`; the company and its card Ring (`CORPORATE`) both exist, Rami owns both | ✅ |
+| B2 | Rami owns a draft (B1) | `POST /businesses` again | 409 `E_BUSINESS_07`; nothing new written | ✅ |
+| B3 | the step 1 write fails after the company row (forced in the scratch DB) | `POST /businesses` | neither the company nor the Ring is left behind (both or neither) | ✅ |
+| B4 | Rami's draft | `PATCH /businesses/:id` with step fields and `setupStep: 3` | 200; the fields saved; `setupStep` 3 | ✅ |
+| B5 | `setupStep` is 3 | `PATCH` with `setupStep: 2` | `setupStep` stays 3 (never lowers) | ✅ |
+| B6 | Rami's draft | `PATCH` with a logo `fileId` that is not Rami's | 400 `E_FILE_04` | ✅ |
+| B7 | Rami's draft, `industry`, `email` or `about` empty | `POST /businesses/:id/finish` | 400 `E_BUSINESS_08`, `missing` names exactly the empty required fields | ✅ |
+| B8 | every required field set | `POST …/finish` | 201 `{ businessId, ringId, status: "ACTIVE" }` | ✅ |
+| B9 | the company is ACTIVE | `POST …/finish` again | 201, same answer (idempotent) | ✅ |
+| B10 | Rami's draft | Rami: `GET /businesses/:id` | 200 with `setup` (the step reached) | ✅ |
+| B11 | Rami's draft | Omar: `GET`, `PATCH`, `finish` | 404 `E_BUSINESS_01` on each, same body as an unknown id | ✅ |
+| B12 | Rami's company set PENDING_REVIEW, REJECTED or SUSPENDED in the DB | Rami: `GET`, `PATCH`, `finish` | 404 `E_BUSINESS_01` on each; `POST /businesses` still 409 `E_BUSINESS_07`; `GET /businesses/mine` tells Rami it exists | ✅ |
+| B13 | an ACTIVE company with a member (Lina, B15) | Lina: `PATCH /businesses/:id` | 403 `E_BUSINESS_05` | ✅ |
 
 ### The team on the stand (S2 · D-52)
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B14 | Rami's draft company | Lina accepts an invitation to its card Ring | no `BusinessMember` written (only an ACTIVE company takes members) | ⬜ |
-| B15 | Rami's company ACTIVE | Lina accepts an invitation to its card Ring | `BusinessMember` ACTIVE with `joinedAt`; the company on Lina's `GET /businesses/mine` | ⬜ |
-| B16 | B15 | Lina reads the card Ring | she sees it as a member does; no membership row of her own is sent | ⬜ |
-| B17 | Rami's company exhibits at the event, APPROVED | Rami: `GET /businesses/:id/events/:eventId/team` | 200, the stand list with `editable: true` | ⬜ |
-| B18 | B17 | Rami: `PUT …/team` `{ userIds: [Lina] }` | 200; Lina registered at the event as `EXHIBITOR`, with **her own Event Ring and pass**, no ticket, no order | ⬜ |
-| B19 | B18 | Lina reads her pass and event mode | `levelLabel` is "Exhibitor · {company}" | ⬜ |
-| B20 | B18 | `PUT …/team` `{ userIds: [] }` | Lina's registration cancelled; her Event Ring kept | ⬜ |
-| B21 | — | `PUT` with someone not on the team | 400 `E_BUSINESS_09`, `userIds` names them; nothing written | ⬜ |
-| B22 | someone on another company's stand at this event, or registered in another role | `PUT` with them | 409 `E_EXHIBITOR_04`, `userIds` names them; nothing written | ⬜ |
-| B23 | `PUT` with 51 people | — | 400 validation; nothing written | ⬜ |
-| B24 | the exhibitor is not APPROVED (DRAFT from the seed) | `GET …/team` · `PUT …/team` | `GET` 200 with `editable: false`; `PUT` 409 `E_EXHIBITOR_03` | ⬜ |
-| B25 | the event is over | `PUT …/team` | 404 `E_EVENT_01` | ⬜ |
-| B26 | the company has no exhibitor record at the event | `GET …/team` | 404 `E_EXHIBITOR_02` | ⬜ |
-| B27 | Lina (member, not owner) | `GET …/team` · `PUT …/team` | 403 `E_BUSINESS_05` | ⬜ |
-| B28 | Omar (not part of Rami's company) | `GET …/team` | 404 `E_BUSINESS_01` | ⬜ |
+| B14 | Rami's draft company | Lina accepts an invitation to its card Ring | no `BusinessMember` written (only an ACTIVE company takes members) | ✅ |
+| B15 | Rami's company ACTIVE | Lina accepts an invitation to its card Ring | `BusinessMember` ACTIVE with `joinedAt`; the company on Lina's `GET /businesses/mine` | ✅ |
+| B16 | B15 | Lina reads the card Ring | she sees it as a member does; no membership row of her own is sent | ✅ |
+| B17 | Rami's company exhibits at the event, APPROVED | Rami: `GET /businesses/:id/events/:eventId/team` | 200, the stand list with `editable: true` | ✅ |
+| B18 | B17 | Rami: `PUT …/team` `{ userIds: [Lina] }` | 200; Lina registered at the event as `EXHIBITOR`, with **her own Event Ring and pass**, no ticket, no order | ✅ |
+| B19 | B18 | Lina reads her pass and event mode | `levelLabel` is "Exhibitor · {company}" | ✅ |
+| B20 | B18 | `PUT …/team` `{ userIds: [] }` | Lina's registration cancelled; her Event Ring kept | ✅ |
+| B21 | — | `PUT` with someone not on the team | 400 `E_BUSINESS_09`, `userIds` names them; nothing written | ✅ |
+| B22 | someone on another company's stand at this event, or registered in another role | `PUT` with them | 409 `E_EXHIBITOR_04`, `userIds` names them; nothing written | ✅ |
+| B23 | `PUT` with 51 people | — | 400 validation; nothing written | ✅ |
+| B24 | the exhibitor is not APPROVED (DRAFT from the seed) | `GET …/team` · `PUT …/team` | `GET` 200 with `editable: false`; `PUT` 409 `E_EXHIBITOR_03` | ✅ |
+| B25 | the event is over | `PUT …/team` | 404 `E_EVENT_01` | ✅ |
+| B26 | the company has no exhibitor record at the event | `GET …/team` | 404 `E_EXHIBITOR_02` | ✅ |
+| B27 | Lina (member, not owner) | `GET …/team` · `PUT …/team` | 403 `E_BUSINESS_05` | ✅ |
+| B28 | Omar (not part of Rami's company) | `GET …/team` | 404 `E_BUSINESS_01` | ✅ |
 
 ### The booth: invitation, answer, files (S3)
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B29 | seeded; Omar | `GET /businesses/:omarCo/event-invitations` | 200 `{ data, meta: { total } }`; the row has `status: INVITED`, `boothPrice: "900.00"`, `currency: "USD"`, `payment.status: NONE`, `booth: { code: "A07", hall: "Main hall" }`, `dates { startsAt, endsAt, timezone }`, one file request with `file: null`, `discoverable: false` | ⬜ |
-| B30 | seeded; Sara | `GET …/event-invitations` | the free row: `boothPrice: "0.00"`, `booth: null` | ⬜ |
-| B31 | Sara | `GET /businesses/:omarCo/event-invitations` | 404 `E_BUSINESS_01` | ⬜ |
-| B32 | an invitation withdrawn (record REJECTED or CANCELLED while INVITED, set in the DB) | the list · accept | not listed · 404 `E_EXHIBITOR_02` | ⬜ |
-| B33 | a company not ACTIVE | the list | 200 `{ data: [], meta: { total: 0 } }` | ⬜ |
-| B34 | Sara's free invitation | `POST …/event-invitations/:eventId/accept` | 201 the row `ACCEPTED`; the exhibitor `APPROVED`; no order; Sara's stand team `GET` now `editable: true` | ⬜ |
-| B35 | Omar's paid invitation | `POST …/accept` | 403 `E_EVENT_04`; nothing written (still INVITED, `payment.status: NONE`). **Against S3's "accepting pays through the same checkout"**: `unmet` on a run until F-27 | ⬜ |
-| B36 | — | after B35 | no order exists for the booth; the booth is not sold as a ticket on s50's level list | ⬜ |
-| B37 | B34 | `POST …/accept` or `…/decline` again | 409 `E_EXHIBITOR_01`; nothing changes | ⬜ |
-| B38 | two answers at once on one invitation | both sent together | one 201, one 409 `E_EXHIBITOR_01` | ⬜ |
-| B39 | re-seeded; Omar | `POST …/decline` | 201 `DECLINED`; the exhibitor `CANCELLED`; the booth stays assigned | ⬜ |
-| B40 | the event over | accept · decline | 404 `E_EVENT_01`; the list still answers 200 | ⬜ |
-| B41 | re-seeded; Omar uploads a file with `POST /files` | `PUT …/file-requests/:requestId` `{ fileId }` | 200 `{ id, label, dueAt, file: { name, url } }`; `url` a signed link that opens for 15 minutes; no file id sent | ⬜ |
-| B42 | B41 | `PUT` again with another file | the new file replaces the old; the organizer's review back to `PENDING`, its notes cleared (DB) | ⬜ |
-| B43 | — | `PUT` with Sara's file id | 400 `E_FILE_04` | ⬜ |
-| B44 | — | `PUT` with Sara's request id on Omar's invitation | 404 `E_EXHIBITOR_05` | ⬜ |
-| B45 | the invitation DECLINED (B39) | `PUT …/file-requests/…` | 404 `E_EXHIBITOR_02` | ⬜ |
-| B46 | B41's file deleted | the list | the request reads `file: null` again; the request itself kept | ⬜ |
-| B47 | — | any S3 route | no route or field to message the organizer | ⬜ |
+| B29 | seeded; Omar | `GET /businesses/:omarCo/event-invitations` | 200 `{ data, meta: { total } }`; the row has `status: INVITED`, `boothPrice: "900.00"`, `currency: "USD"`, `payment.status: NONE`, `booth: { code: "A07", hall: "Main hall" }`, `dates { startsAt, endsAt, timezone }`, one file request with `file: null`, `discoverable: false` | ✅ |
+| B30 | seeded; Sara | `GET …/event-invitations` | the free row: `boothPrice: "0.00"`, `booth: null` | ✅ |
+| B31 | Sara | `GET /businesses/:omarCo/event-invitations` | 404 `E_BUSINESS_01` | ✅ |
+| B32 | an invitation withdrawn (record REJECTED or CANCELLED while INVITED, set in the DB) | the list · accept | not listed · 404 `E_EXHIBITOR_02` | ✅ |
+| B33 | a DRAFT company (under review, rejected or suspended are 404 `E_BUSINESS_01`, as B12) | the list · accept · decline · file `PUT` | 200 `{ data: [], meta: { total: 0 } }` · 404 `E_EXHIBITOR_02` on each, nothing written | ✅ |
+| B34 | Sara's free invitation | `POST …/event-invitations/:eventId/accept` | 201 the row `ACCEPTED`; the exhibitor `APPROVED`; no order; Sara's stand team `GET` now `editable: true` | ✅ |
+| B35 | Omar's paid invitation | `POST …/accept` | 403 `E_EVENT_04`; nothing written (still INVITED, `payment.status: NONE`). **Against S3's "accepting pays through the same checkout"**: `unmet` until F-27 | ✕ unmet: 403 `E_EVENT_04` as written, nothing written, orders 0; the story part not built |
+| B36 | — | after B35 | no order exists for the booth; the booth is not sold as a ticket on s50's level list | ✅ |
+| B37 | B34 | `POST …/accept` or `…/decline` again | 409 `E_EXHIBITOR_01`; nothing changes | ✅ |
+| B38 | two answers at once on one invitation | both sent together | one 201, one 409 `E_EXHIBITOR_01` | ✅ |
+| B39 | re-seeded; Omar | `POST …/decline` | 201 `DECLINED`; the exhibitor `CANCELLED`; the booth stays assigned | ✅ |
+| B40 | the event over | accept · decline | 404 `E_EVENT_01`; the list still answers 200 | ✅ |
+| B41 | re-seeded; Omar uploads a file with `POST /files` | `PUT …/file-requests/:requestId` `{ fileId }` | 200 `{ id, label, dueAt, file: { name, url } }`; `url` a signed link that opens for 15 minutes; no file id sent | ✅ |
+| B42 | B41 | `PUT` again with another file | the new file replaces the old; the organizer's review back to `PENDING`, its notes cleared (DB) | ✅ |
+| B43 | — | `PUT` with Sara's file id | 400 `E_FILE_04` | ✅ |
+| B44 | — | `PUT` with Sara's request id on Omar's invitation | 404 `E_EXHIBITOR_05` | ✅ |
+| B45 | the invitation DECLINED (B39) | `PUT …/file-requests/…` | 404 `E_EXHIBITOR_02` | ✅ |
+| B46 | B41's file deleted | the list | the request reads `file: null` again; the request itself kept | ✅ |
+| B47 | — | any S3 route | no route or field to message the organizer | ✅ |
 
 ### Discoverable via Gemma (S5)
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B48 | a new exhibitor record | the invitation row | `discoverable: false` (default off) | ⬜ |
-| B49 | Omar | `PATCH /businesses/:id/events/:eventId` `{ discoverable: true }` | 200 `{ businessId, eventId, discoverable: true }`; only that column written; no exhibitor id sent | ⬜ |
-| B50 | B49 | the same `PATCH` again | 200, same answer | ⬜ |
-| B51 | — | `PATCH {}` · `{ discoverable: "yes" }` · an extra field | 400 validation | ⬜ |
-| B52 | the exhibitor DRAFT, CANCELLED, or the event over | `PATCH` | 200 (settable in any status, before or after the event) | ⬜ |
-| B53 | Lina · Sara · no record at the event | `PATCH` | 403 `E_BUSINESS_05` · 404 `E_BUSINESS_01` · 404 `E_EXHIBITOR_02` | ⬜ |
-| B54 | a match of the viewer owns an APPROVED stand, `discoverable: false` (match row put in the DB) | `GET /events/:id/smart-match` · `GET /events/:id/exhibitors` | the card's `booth` is `null`; the stand not in the Smart Match group, `isSmartMatch: false`; the person still matched | ⬜ |
-| B55 | the same, switched on | the same reads, no restart | `booth` names the stand; the stand in the Smart Match group; `discoverable` itself never on these routes | ⬜ |
-| B56 | the switch on, then off | `meeting_requests` before and after | no meeting request written by the switch or by anything else on its behalf | ⬜ |
+| B48 | a new exhibitor record | the invitation row | `discoverable: false` (default off) | ✅ |
+| B49 | Omar | `PATCH /businesses/:id/events/:eventId` `{ discoverable: true }` | 200 `{ businessId, eventId, discoverable: true }`; only that column written; no exhibitor id sent | ✅ |
+| B50 | B49 | the same `PATCH` again | 200, same answer | ✅ |
+| B51 | — | `PATCH {}` · `{ discoverable: "yes" }` · an extra field | 400 validation | ✕ [[B-34 Discoverable switch turns on for any string\|B-34]]: `{}` and an extra field 400 as expected; `"yes"` 200 `true`, and `"false"`, `"no"`, `"0"`, `1` also 200 `true` (the switch turned on) |
+| B52 | the exhibitor DRAFT, CANCELLED, or the event over | `PATCH` | 200 (settable in any status, before or after the event) | ✅ |
+| B53 | Lina · Sara · no record at the event | `PATCH` | 403 `E_BUSINESS_05` · 404 `E_BUSINESS_01` · 404 `E_EXHIBITOR_02` | ✅ |
+| B54 | a match of the viewer owns an APPROVED stand, `discoverable: false` (match row put in the DB) | `GET /events/:id/smart-match` · `GET /events/:id/exhibitors` | the card's `booth` is `null`; the stand not in the Smart Match group, `isSmartMatch: false`; the person still matched | ✅ |
+| B55 | the same, switched on | the same reads, no restart | `booth` names the stand; the stand in the Smart Match group; `discoverable` itself never on these routes | ✅ |
+| B56 | the switch on, then off | `meeting_requests` before and after | no meeting request written by the switch or by anything else on its behalf | ✅ |
 
 ### Booth analytics and leads (S6 · D-51)
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B57 | Sara's stand APPROVED, the event under way; a visitor scans the company card Ring's QR; another opens the stand in event mode; Sara opens it herself | `GET /businesses/:id/events/:eventId/analytics` | `qrScans` 1 and `ringOpens` 1 in the right local hour; Sara's own open not counted; `deckViews`, `videoViews` 0 (nothing records them yet) | ⬜ |
-| B58 | B57 | `analytics_events` rows in the DB | `actor_id` null on every row | ⬜ |
-| B59 | — | the analytics answer | `day`, `timezone`, `days`, the four totals and `byHour` with 24 rows; no field holds a person, an id or a name | ⬜ |
-| B60 | — | `?day=` omitted before, during, after the event · a day outside it · `?day=2026-02-30` | the first, today's, the last day · zero counts · 400 validation | ⬜ |
-| B61 | a scan with the stand not APPROVED, or outside the event's hours | analytics | not counted | ⬜ |
-| B62 | a visitor sends Sara a connection request from event mode (`eventId`) and she accepts; another connects with her outside event mode | `GET …/leads` | one lead, `via: "CONNECTED"`, `at` the accept time; the one outside event mode not a lead | ⬜ |
-| B63 | a connection between two people on the team | leads | not a lead | ⬜ |
-| B64 | a lead whose card shows Sara no email | leads · `leads.csv` | no `email` key in the JSON; the CSV's email cell empty | ⬜ |
-| B65 | — | a lead on the wire | only `name`, `pinName`, `fields` (headline, role, company, location, email, phone, links, each only when the card shows it), `via`, `at`; no user, Ring or link id, no birthdate, gender, bio, avatar | ⬜ |
-| B66 | 3 leads | `GET …/leads?limit=2` · `?limit=51` | 2 rows, `total: 3`, newest first · 400 validation | ⬜ |
-| B67 | — | `GET …/leads.csv` | 200 `text/csv; charset=utf-8`, attachment `leads.csv`, header `name,pinName,headline,role,company,location,email,phone,links,via,at`, every lead, CRLF, no BOM | ⬜ |
-| B68 | a lead's card headline starts with `=` or a phone `+971…` | the CSV | the cell starts with `'`; a cell with a comma or quote is quoted | ⬜ |
-| B69 | a lead blocked with Sara, or an account not ACTIVE | leads | left out | ⬜ |
-| B70 | Lina · Omar · no record | analytics, leads, CSV | 403 `E_BUSINESS_05` · 404 `E_BUSINESS_01` · 404 `E_EXHIBITOR_02` | ⬜ |
+| B57 | Sara's stand APPROVED, the event under way; a visitor scans the company card Ring's QR; another opens the stand in event mode; Sara opens it herself | `GET /businesses/:id/events/:eventId/analytics` | `qrScans` 1 and `ringOpens` 1 in the right local hour; Sara's own open not counted; `deckViews`, `videoViews` 0 (nothing records them yet) | ✕ unmet: scans, opens and the owner's own open as written; deck and video views 0, the S6 count not built |
+| B58 | B57 | `analytics_events` rows in the DB | `actor_id` null on every row | ✅ |
+| B59 | — | the analytics answer | `day`, `timezone`, `days`, the four totals and `byHour` with 24 rows; no field holds a person, an id or a name | ✅ |
+| B60 | — | `?day=` omitted before, during, after the event · a day outside it · `?day=2026-02-30` | the first, today's, the last day · zero counts · 400 validation | ✅ |
+| B61 | a scan with the stand not APPROVED, or outside the event's hours | analytics | not counted | ✅ |
+| B62 | a visitor sends Sara a connection request from event mode (`eventId`) and she accepts; another connects with her outside event mode | `GET …/leads` | one lead, `via: "CONNECTED"`, `at` the accept time; the one outside event mode not a lead | ✅ the connected half; "met" not exercisable until meetings exist (S-64) |
+| B63 | a connection between two people on the team | leads | not a lead | ✅ |
+| B64 | a lead whose card shows Sara no email | leads · `leads.csv` | no `email` key in the JSON; the CSV's email cell empty | ✅ |
+| B65 | — | a lead on the wire | only `name`, `pinName`, `fields` (headline, role, company, location, email, phone, links, each only when the card shows it), `via`, `at`; no user, Ring or link id, no birthdate, gender, bio, avatar | ✅ |
+| B66 | 3 leads | `GET …/leads?limit=2` · `?limit=51` | 2 rows, `total: 3`, newest first · 400 validation | ✅ |
+| B67 | — | `GET …/leads.csv` | 200 `text/csv; charset=utf-8`, attachment `leads.csv`, header `name,pinName,headline,role,company,location,email,phone,links,via,at`, every lead, CRLF, no BOM | ✅ |
+| B68 | a lead's card headline starts with `=` or a phone `+971…` | the CSV | the cell starts with `'`; a cell with a comma or quote is quoted | ✅ |
+| B69 | a lead blocked with Sara, or an account not ACTIVE | leads | left out | ✅ |
+| B70 | Lina · Omar · no record | analytics, leads, CSV | 403 `E_BUSINESS_05` · 404 `E_BUSINESS_01` · 404 `E_EXHIBITOR_02` | ✅ |
 
 ## State diagram
 
@@ -210,9 +210,15 @@ A stand team member at the event (S2): put on the list → `EXHIBITOR` registrat
 
 ## Verdict
 
-- Run on: — · build: — (needs `3f453a7` or later on origin, the four migrations applied) · result: not run · failing rows: — · story parts unmet: — (B35 expected) · bugs: —
+- Run on: 2026-12-03 · build: backend `main` `3f453a7` (local, exported alone with `git archive`; `typecheck` clean, `pnpm test` 80 suites / 1,940 tests passing, `nest build` clean) on a scratch PostgreSQL 17 database (`prisma migrate deploy`, 26 migrations, the four of 2026-12-03 among them; `pnpm db:seed` clean, re-run before each S3 batch; dropped after) · result: **failing** · failing rows: B51 (bug), B35 and B57 (story parts unmet) · story parts unmet: S3 the paid booth's checkout, S6 deck and video views · bugs: [[B-34 Discoverable switch turns on for any string]]
+- **As expected:** the other 67 rows, every privacy and access check (member 403, stranger 404 with the unknown company's body on all ten owner routes; no person, id or name in analytics, `actor_id` null; leads only what the card shows; no exhibitor or file id).
+- **Not exercisable yet:** the "met" half of the leads (no meetings until S-64); B62 checked the connected half.
+- **S-59 is not ready to fulfil:** B-34 open, two parts unmet; S-59 also needs a QA Frontend after [[FD-28 Exhibitor Frontend Delivery]].
+- **Seen in passing, outside these rows:** `GET /businesses/mine` answers `meta.ownsBusiness: false` while `ownedBusinessId` is set for a company under review ([[BI-21 Companies Backend Integration]], flagged); the "Exhibitor team" level reads `onSale: true` beside `buyable: false` on `GET /events/:id/levels`.
 
 ## Log
 
 - 2026-12-03 · `docs/qa/M-05-events/F-24-exhibitor/BD-24-qb-draft` · written as a draft from S-59 S1, S2, S3, S5, S6, BD-24 and BI-27 (S1, S2) and the backend reports of 2026-12-03 for S3, S5, S6: 70 rows, all ⬜; the paid booth (B35), deck and video views (B57) and the met half of the leads named as known gaps. Not run: the S5 and S6 commits are not on origin and the migrations are not applied.
 - 2026-12-03 · flagged [[M-05 Events Module]]: QB-24 is written; the F-24 row's QA Backend link still reads the plain name and should be [[QB-24 Exhibitor QA Backend]] (the build warns). For /pm
+- 2026-12-03 · `docs/qa/M-05-events/F-24-exhibitor/QB-24-run-failing` · run on backend `main` `3f453a7` (local, scratch database): **failing**. 67 rows as expected; B51 failed and is filed as [[B-34 Discoverable switch turns on for any string]] (against BI-27, for `/backend`); B35 and B57 recorded in `unmet` (S3 paid booth until F-27, S6 deck and video views); B33 narrowed to a DRAFT company (my row expected too much: under review, rejected and suspended are 404 `E_BUSINESS_01`, as B12 says). The pending migrations and push entries cleared (the run used the local build and a scratch database). Flagged [[BI-21 Companies Backend Integration]].
+- 2026-12-03 · flagged [[BI-21 Companies Backend Integration]]: the QB-24 run on backend 3f453a7 saw GET /businesses/mine answer meta.ownsBusiness false while ownedBusinessId and ownedBusinessStatus are set, for a company under review, rejected or suspended. Not a QB-24 row: check whether that is the contract. For /backend
