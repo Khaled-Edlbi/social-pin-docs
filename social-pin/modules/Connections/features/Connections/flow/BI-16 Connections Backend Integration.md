@@ -37,8 +37,8 @@ Written by the **backend** team for the frontend: how to call what was delivered
 | [[Screen Index#s44|s44]] | *Accept* (they asked) | opens s46 for relationship's `requestId` |
 | [[Screen Index#s44|s44]] ⋯ | *Block* | `POST /blocks` `{ pinName }`, or `{ qrToken }` on a card opened by scan |
 | [[Screen Index#s45|s45]] Incoming · N | the tab | `GET /connections/requests` `?direction=incoming&limit=&skip=` |
-| s53 Event mode | *Connect* to someone at the event | `POST /connections/requests` with `eventId` added (F-25, `main` `b0a41db`): tagged with the event (`source: "EVENT"`) only while both are at it, else sent untagged, never refused ([[BI-28 Post-Event Backend Integration|BI-28]]) |
-| s62 → [[Screen Index#s46|s46]] The recap's follow-ups | *Review* | `GET /connections/requests` `?direction=incoming&eventId=` (F-25): only the requests sent from that event |
+| s53 Event mode | *Connect* to someone at the event | `POST /connections/requests` with `eventId` added (F-25, `main` `b0a41db`, fixed by B-33 on `60a52c3`): tagged with the event only while both are at it, else sent untagged, never refused; the sender's answer never says which ([[BI-28 Post-Event Backend Integration|BI-28]]) |
+| s62 → [[Screen Index#s46|s46]] The recap's follow-ups | *Review* | `GET /connections/requests` `?direction=incoming&eventId=` (F-25): only the requests sent from that event; `eventId` works with `incoming` only, with `sent` it is a 400 |
 | [[Screen Index#s45|s45]] Sent · N | the tab | `GET /connections/requests` `?direction=sent&limit=&skip=` |
 | [[Screen Index#s45|s45]] Sent row | *Cancel* / *Connect* again | `DELETE /connections/requests/:id` / `POST /connections/requests` `{ againFor: id }` |
 | [[Screen Index#s45|s45]] Incoming row | ✕ *Decline* (after the 5-second Undo) | `POST /connections/requests/:id/decline` |
@@ -67,7 +67,7 @@ Written by the **backend** team for the frontend: how to call what was delivered
 
 ## Shapes that matter
 
-A request. `from` on Incoming only (with the requester's `userId`); `to` on Sent and on the send answer (never a `userId`). No field ever names a Ring. `source` is `PIN_NAME` or, for one sent from a card opened by scan, `SCAN` (show "Scanned your badge" on the Incoming row).
+A request. `from` on Incoming only (with the requester's `userId`); `to` on Sent and on the send answer (never a `userId`). No field ever names a Ring. `source` is `PIN_NAME` or, for one sent from a card opened by scan, `SCAN` (show "Scanned your badge" on the Incoming row). On Sent and the send answer it is always how I addressed the person, never `EVENT`; on Incoming a request sent from an event we were both at reads `EVENT` (F-25, [[B-33 A request is tagged with the event when the other person is not at it|B-33]]), and the connection it becomes reads `EVENT` for both.
 
 ```json
 {
@@ -135,7 +135,7 @@ Until [[S-87 Error Contract Story|Error Contract]] puts `ErrorCode` on the wire,
 | 404 | `E_CONNECTION_02` | detail, disconnect: not a contact or member of your Rings (disconnected, blocked, deleted) | "This person isn't in your contacts any more", back to Contacts |
 | 404 | `E_BLOCK_02` | block by `userId`: not someone you can block from here; by any key: yourself (your own badge included) | refetch |
 | 404 | `E_BLOCK_01` | unblock: no such block of yours | refetch, no error |
-| 400 | validation (`message` is an array) | not exactly one of `qrToken` / `pinName` / `againFor` on send, `qrToken` / `pinName` / `userId` on block, `pinName` / `qrToken` on relationship; a `qrToken` over 128 characters; a note over 200, `direction` missing, `noAccess` not `true`/`false`, `limit` over 50 | inline |
+| 400 | validation (`message` is an array) | not exactly one of `qrToken` / `pinName` / `againFor` on send, `qrToken` / `pinName` / `userId` on block, `pinName` / `qrToken` on relationship; a `qrToken` over 128 characters; a note over 200, `direction` missing, `noAccess` not `true`/`false`, `limit` over 50, `eventId` not a UUID or sent with `direction=sent` | inline |
 
 ## Rules the UI must respect
 

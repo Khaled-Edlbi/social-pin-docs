@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/failing, module/events, layer/qa]
 
 # 🧪 Post-Event · QA Backend
 
+> ⚠ Affected by [[B-33 A request is tagged with the event when the other person is not at it]] (2026-12-03): fixed on backend local main 60a52c3, ready for re-test (B8, B9). A tagged request now keeps how it was addressed in source: the sender sees PIN_NAME / SCAN / PINCAST either way, the person asked sees EVENT, the accepted connection reads EVENT; check event_id for the tag. Apply migration 20261203190000_connection_request_event_any_source ([[BI-28 Post-Event Backend Integration]]).
+
 **Feature:** [[F-25 Post-Event]] · **Verifies:** [[BD-25 Post-Event Backend Delivery]] against [[S-62 Post-Event Story]] and [[FR-25 Post-Event Frontend Requirements]], with the shapes and codes of [[BI-28 Post-Event Backend Integration]] · **Verdict:** Failing on backend `main` `b0a41db` (2026-12-03): B8, [[B-33 A request is tagged with the event when the other person is not at it|B-33]]; B9 to re-run
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against [[BI-28 Post-Event Backend Integration]] and goes in `pending`, and leaves the story alone.

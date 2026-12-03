@@ -3,7 +3,7 @@ id: B-33
 type: bug
 module: events
 feature: post-event
-status: in-progress
+status: ready
 priority: high
 effort: S
 foundOn: "BI-28 Post-Event Backend Integration"
@@ -14,12 +14,14 @@ related: ["BI-28 Post-Event Backend Integration", "BI-16 Connections Backend Int
 pending: []
 created: 2026-12-03
 updated: 2026-12-03
-tags: [bug, bug/in-progress, module/events, priority/high]
+tags: [bug, bug/ready, module/events, priority/high]
 ---
 
-# 🟡 B-33 · A request is tagged with the event when the other person is not at it
+# 📨 B-33 · A request is tagged with the event when the other person is not at it
 
-**Found against:** [[BI-28 Post-Event Backend Integration]] · **Feature:** [[F-25 Post-Event]] · **Status:** In progress · **Priority:** High · **Deadline:** — · **Effort:** S
+> ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): fixed, ready for re-test on backend local `main` `60a52c3` (not pushed): the tag now needs the person asked at the event; the sender always sees how they addressed the request, never `EVENT` (the person asked sees `EVENT`); `eventId` on `GET /connections/requests` is incoming only, a 400 with `sent`. Re-run QB-25 B8, B9 and QB-15 B107; the migration `20261203190000_connection_request_event_any_source` must be applied.
+
+**Found against:** [[BI-28 Post-Event Backend Integration]] · **Feature:** [[F-25 Post-Event]] · **Status:** Ready · **Priority:** High · **Deadline:** — · **Effort:** S
 
 **Found by:** [[QB-25 Post-Event QA Backend]] row B8, and [[QB-15 Connections QA Backend]] row B107, on build backend `main` `b0a41db` (2026-12-03).
 
