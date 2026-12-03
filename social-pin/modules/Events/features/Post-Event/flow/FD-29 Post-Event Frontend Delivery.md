@@ -19,9 +19,11 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Post-Event · Frontend Delivery
 
-> Blocked by default until [[Post-Event Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+> ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): the recap's API is on backend main b0a41db and BI-28 is current: GET /events/:id/summary (PENDING until the event's end, READY after the first open past it; booth only for a stand's team), GET /connections/requests?direction=incoming&eventId= for the follow-ups, eventId on POST /connections/requests from event mode. The recap can be built on the real API; only the leads export (FR-24) is not available yet. (/frontend)
 
-**Feature:** [[F-25 Post-Event]] · **Status:** To do · **Built from:** [[Post-Event Backend Integration]] (not written: no event summary API yet); the disposition from [[BI-08 Rings Backend Integration]] · **Against:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **QA:** [[Post-Event QA Frontend]]
+> Blocked by default until [[BI-28 Post-Event Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
+
+**Feature:** [[F-25 Post-Event]] · **Status:** To do · **Built from:** [[BI-28 Post-Event Backend Integration]] (not written: no event summary API yet); the disposition from [[BI-08 Rings Backend Integration]] · **Against:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **QA:** [[Post-Event QA Frontend]]
 
 What the client has after an event, on `social_pin` `main`. Two screens: the **"Event ended"** screen in the Rings feature is **real**, on `POST /rings/:id/disposition` (`bf5b5ae`, 2026-11-08, recorded with [[FD-12 Rings Frontend Delivery]]); the **recap s62** is **demo data only** (TechSummit '26, no event summary API). `bf1a0cd` (2026-11-30, pushed to `origin/main`) brought the recap in line with S-62. The note stays `todo` and blocked by the flow until the event summary is delivered.
 

@@ -19,7 +19,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/events, lay
 
 # 📨 Post-Event · Frontend Requirements
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Approved by the backend 2026-12-03 (three contract lines corrected, see *Log*) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers ❌ ([[BD-25 Post-Event Backend Delivery]]) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
+**Feature:** [[F-25 Post-Event]] · **Status:** Approved by the backend 2026-12-03 (three contract lines corrected, see *Log*) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers and the event's follow-ups ✅ ([[BI-28 Post-Event Backend Integration|BI-28]], 2026-12-03); the leads export ❌ (FR-24) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
 
 What the client needs from the backend to build every part of [[S-62 Post-Event Story]], S1 to S5, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and Omar Fostok's decisions of that day.
 
@@ -33,14 +33,14 @@ What the client needs from the backend to build every part of [[S-62 Post-Event 
 
 ### [[Screen Index#s62|s62]] The recap (S1, S5)
 
-- `GET /events/:id/summary` ❌ → `{ status: PENDING|READY, newConnections, meetingsHeld, badgeScansOfMe, pendingRequests }` for the attendee; for an exhibitor of the event also `{ booth: { scans, meetings, leads } }`, **leads only who connected or met** ([[D-51 A lead is someone who connected or met|D-51]]). All counts, from the stored `EventSummary`; never names.
+- `GET /events/:id/summary` ✅ → `{ status: PENDING|READY, newConnections, meetingsHeld, badgeScansOfMe, pendingRequests }` for the attendee; for an exhibitor of the event also `{ booth: { scans, meetings, leads } }`, **leads only who connected or met** ([[D-51 A lead is someone who connected or met|D-51]]). All counts, from the stored `EventSummary`; never names.
 - "Your {event}", "{dates} · {level}"; **three tiles**: New connections, Meetings held, Badge scans of you; for an exhibitor: Scans, Meetings, Leads, with *Export leads* ([[FR-24 Exhibitor Frontend Requirements|FR-24]]'s `…/leads.csv`).
 - `PENDING`: "Your numbers are on their way"; the follow-ups and the Ring choice still show (S2, S3).
 - No certificate, no "Download PDF", no "Share to LinkedIn".
 
 ### [[Screen Index#s62|s62]] → [[Screen Index#s46|s46]] Follow-ups (S2)
 
-- Only the connection requests **from the event** still waiting on me: `pendingRequests` above, and the list `GET /connections/requests?direction=incoming&eventId=` ❌ (the event filter on [[FR-14 Connections Frontend Requirements|FR-14]]'s incoming requests, ✅ without it).
+- Only the connection requests **from the event** still waiting on me: `pendingRequests` above, and the list `GET /connections/requests?direction=incoming&eventId=` ✅ (the event filter on [[FR-14 Connections Frontend Requirements|FR-14]]'s incoming requests; a request counts for the event only when sent from event mode with `eventId`, [[BI-28 Post-Event Backend Integration|BI-28]]).
 - "Waiting on you", "{count} people from the event asked to connect…", *Review* → the accept sheet ([[Screen Index#s46|s46]], [[S-23 Connections Story|Connections · S5]]). Hidden at 0. *Later* closes without deciding. No Gemma suggestion.
 
 ### [[Screen Index#s62|s62]], "Event ended" Keep, merge or let go (S3, S4)
@@ -55,8 +55,8 @@ What the client needs from the backend to build every part of [[S-62 Post-Event 
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The recap's counts from the stored event summary; the exhibitor's scans, meetings, leads | `GET /events/:id/summary` | ❌ | S1, S5 · D-51 |
-| The event's pending connection requests | `GET /connections/requests?direction=incoming&eventId=` | ❌ (✅ without the event filter) | S2 · [[FR-14 Connections Frontend Requirements\|FR-14]] |
+| The recap's counts from the stored event summary; the exhibitor's scans, meetings, leads | `GET /events/:id/summary` | ✅ | S1, S5 · D-51 |
+| The event's pending connection requests | `GET /connections/requests?direction=incoming&eventId=` | ✅ | S2 · [[FR-14 Connections Frontend Requirements\|FR-14]] |
 | Accept into a Ring | [[FR-14 Connections Frontend Requirements\|FR-14]]'s accept | ✅ | S2 · s46 |
 | The owner's read of an ended Ring | `GET /rings/:id` | ✅ | S3, S4 |
 | Merge targets | `GET /rings` | ✅ | S3 |
