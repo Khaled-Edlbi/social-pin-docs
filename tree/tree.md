@@ -358,7 +358,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [FR-25 Post-Event Frontend Requirements](social-pin/modules/Events/features/Post-Event/flow/FR-25%20Post-Event%20Frontend%20Requirements.md) (Frontend Requirements)
       - ✅ [BD-25 Post-Event Backend Delivery](social-pin/modules/Events/features/Post-Event/flow/BD-25%20Post-Event%20Backend%20Delivery.md) (Backend Delivery)
       - 🔵 [BI-28 Post-Event Backend Integration](social-pin/modules/Events/features/Post-Event/flow/BI-28%20Post-Event%20Backend%20Integration.md) (Backend Integration)
-      - ∅ _Post-Event QA Backend_ (QA Backend)
+      - ✏️ [QB-25 Post-Event QA Backend](social-pin/modules/Events/features/Post-Event/flow/QB-25%20Post-Event%20QA%20Backend.md) (QA Backend)
       - ⬜ [FD-29 Post-Event Frontend Delivery](social-pin/modules/Events/features/Post-Event/flow/FD-29%20Post-Event%20Frontend%20Delivery.md) (Frontend Delivery)
       - ∅ _Post-Event QA Frontend_ (QA Frontend, blocked by FD-29 Post-Event Frontend Delivery)
       - ✅ [ND-45 Who owns the Event Ring](social-pin/needs-decisions/ND-45%20Who%20owns%20the%20Event%20Ring.md) (Needs decision)

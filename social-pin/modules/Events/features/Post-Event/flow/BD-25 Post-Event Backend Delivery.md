@@ -16,7 +16,7 @@ tags: [backend-delivery, backend-delivery/done, module/events, layer/backend]
 
 # ✅ Post-Event · Backend Delivery
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Done · **Integration guide:** [[BI-28 Post-Event Backend Integration]] · **Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **QA:** [[Post-Event QA Backend]]
+**Feature:** [[F-25 Post-Event]] · **Status:** Done · **Integration guide:** [[BI-28 Post-Event Backend Integration]] · **Requirements:** [[FR-25 Post-Event Frontend Requirements]] · **QA:** [[QB-25 Post-Event QA Backend]]
 
 What the backend shipped for this feature and how it works, as on backend `main` `b0a41db`.
 
