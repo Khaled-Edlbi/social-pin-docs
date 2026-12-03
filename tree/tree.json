@@ -10029,7 +10029,7 @@
     },
     "concepts": 482,
     "decisions": 51,
-    "edges": 13357,
+    "edges": 13356,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
@@ -15693,11 +15693,6 @@
       "from": "qa-backend:exhibitor",
       "kind": "pending",
       "to": "backend-delivery:exhibitor"
-    },
-    {
-      "from": "qa-backend:exhibitor",
-      "kind": "pending",
-      "to": "task:B-34"
     },
     {
       "from": "qa-backend:post-event",
@@ -123692,9 +123687,7 @@
       "labels": [],
       "layer": "backend",
       "module": "events",
-      "openBugs": [
-        "task:B-34"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:exhibitor"
@@ -131930,10 +131923,10 @@
         "approved": 2,
         "current": 1,
         "decided": 2,
+        "done": 1,
         "failing": 1,
         "missing": 1,
         "partial": 1,
-        "ready": 1,
         "todo": 1,
         "verified": 2
       },
@@ -144180,13 +144173,12 @@
         "current": 5,
         "decided": 6,
         "delivered": 1,
-        "done": 1,
+        "done": 2,
         "failing": 2,
         "in-progress": 5,
         "missing": 5,
         "partial": 4,
         "passing": 3,
-        "ready": 1,
         "todo": 6,
         "verified": 6
       },
@@ -152700,18 +152692,7 @@
         "feature:exhibitor"
       ],
       "path": "social-pin/modules/Events/features/Exhibitor/flow/QB-24 Exhibitor QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "B51, a string discoverable is taken as true (\"false\" switches the stand on); re-run B51 once /backend sets it ready",
-          "to": "task:B-34"
-        },
-        {
-          "person": null,
-          "text": "S3, S5 and S6 written up in BD-24 and BI-27; this run checked them against the backend reports",
-          "to": "backend-delivery:exhibitor"
-        }
-      ],
+      "pending": [],
       "priority": null,
       "related": [
         "task:B-07",
@@ -158634,7 +158615,7 @@
         "current": 12,
         "decided": 50,
         "delivered": 22,
-        "done": 59,
+        "done": 60,
         "draft": 18,
         "failing": 3,
         "in-progress": 52,
@@ -158642,7 +158623,7 @@
         "needs-decision": 1,
         "partial": 22,
         "passing": 21,
-        "ready": 2,
+        "ready": 1,
         "reference": 32,
         "todo": 10,
         "verified": 54
@@ -165737,7 +165718,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "exhibitor",
       "foundOn": "BI-27 Exhibitor Backend Integration",
@@ -165766,7 +165747,7 @@
         "qa-backend:exhibitor"
       ],
       "release": null,
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
@@ -165774,11 +165755,12 @@
         "s64",
         "s65"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "A client that sends \"false\" as a string switches the stand on, so Smart Match may suggest the company against the owner's choice.",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
+        "resolution/fixed",
         "module/events",
         "priority/high"
       ],
