@@ -88,7 +88,7 @@ Draw the QR from `code` as it is; it is not a link. Show `levelLabel` as the lev
   "booth": "B-12 | null", "hall": "Hall B | null", "tags": ["Fintech", "Payments"], "isSmartMatch": false, "saved": true }
 ```
 
-Smart Match stands first, then by booth, then name. An empty filter value is no filter; `saved=false` is no filter. `q` matches the company name, the booth code or the booth name. `field`, `booth`, `hall` and `tags` are provisional until [[F-49 Exhibitors & Booths]]: the company's industry, the booth's code and area, the industry and activity. `isSmartMatch` is `false` until Smart Match is filled.
+Smart Match stands first, then by booth, then name. An empty filter value is no filter; `saved=false` is no filter. `q` matches the company name, the booth code or the booth name. `field`, `booth`, `hall` and `tags` are provisional until [[F-49 Exhibitors & Booths]]: the company's industry, the booth's code and area, the industry and activity. `isSmartMatch` is `false` until Smart Match is filled, and only a stand whose company turned on *Discoverable via Gemma* for this event is ever `true` (since backend `main` `86a4826`, [[BI-27 Exhibitor Backend Integration|BI-27]]); every other stand is listed among the rest. `discoverable` itself is never sent here.
 
 `GET /events/:id/exhibitors/:exhibitorId` → the row above plus:
 
@@ -129,7 +129,7 @@ Smart Match stands first, then by booth, then name. An empty filter value is no 
   "strength": "STRONG | GOOD | WEAK", "reason": "A strong fit for what you do" }
 ```
 
-`booth` is `null` unless the person has a stand you may see. Ordered strongest first. Empty until Smart Match is filled ([[BD-36 Gemma AI Backend Delivery|BD-36]]).
+`booth` is `null` unless the person owns a stand you may see **and** their company turned on *Discoverable via Gemma* for this event (since `86a4826`); the person is matched either way. Ordered strongest first. Empty until Smart Match is filled ([[BD-36 Gemma AI Backend Delivery|BD-36]]).
 
 ## State to keep on the client
 

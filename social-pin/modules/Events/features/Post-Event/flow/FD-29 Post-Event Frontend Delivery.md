@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Post-Event · Frontend Delivery
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Export leads is available: GET /businesses/:id/events/:eventId/leads.csv for the company's owner (BI-27, backend main 3f453a7); BI-28 updated. booth.scans is the stand's opens, ringOpens in the booth analytics. For /frontend
+
 > ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): the recap's API is on backend main b0a41db and BI-28 is current: GET /events/:id/summary (PENDING until the event's end, READY after the first open past it; booth only for a stand's team), GET /connections/requests?direction=incoming&eventId= for the follow-ups, eventId on POST /connections/requests from event mode. The recap can be built on the real API; only the leads export (FR-24) is not available yet. (/frontend)
 
 > Blocked by default until [[BI-28 Post-Event Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Events During · Frontend Delivery
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Since backend main 86a4826 (F-24 S5): a Smart Match card's booth is null unless the person's company turned on Discoverable via Gemma for the event, and only such stands are isSmartMatch true on the exhibitor list and detail. BI-26 updated. For /frontend
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): levelLabel is new on POST /rings/:eventRingId/pass and on GET /events/:id/mode (pass.levelLabel), backend main 5ba81b1: the level's words, Exhibitor · {company} for a stand team member, whose ticket.type reads the same and ticket.price and currency are null. BI-26 updated. For /frontend
 
 > ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): the hub, the pass, exhibitors and the stand, saving, the catalogue's sessions and Smart Match are on the backend's main @ f8b2e2f (pushed); how to call them: BI-26 (current). The pass is POST /rings/:eventRingId/pass, not GET. Before startsAt every event-mode read is 404 E_RING_ACCESS_01 and the pass E_RING_ACCESS_02: call nothing until the event starts. Floor map, products and upgrades not built. For /frontend

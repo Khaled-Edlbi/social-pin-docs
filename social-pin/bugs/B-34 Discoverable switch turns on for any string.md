@@ -3,7 +3,7 @@ id: B-34
 type: bug
 module: events
 feature: exhibitor
-status: todo
+status: ready
 priority: high
 effort: S
 foundOn: "BI-27 Exhibitor Backend Integration"
@@ -14,12 +14,14 @@ related: ["BI-27 Exhibitor Backend Integration", "BD-24 Exhibitor Backend Delive
 pending: []
 created: 2026-12-03
 updated: 2026-12-03
-tags: [bug, bug/todo, module/events, priority/high]
+tags: [bug, bug/ready, module/events, priority/high]
 ---
 
-# ⬜ B-34 · Discoverable switch turns on for any string
+# 📨 B-34 · Discoverable switch turns on for any string
 
-**Found against:** [[BI-27 Exhibitor Backend Integration]] · **Feature:** [[F-24 Exhibitor]] · **Status:** To do · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): fixed, ready for re-test: BD-24/exhibitor/discoverable-strict-boolean @ 84dfb1d merged to backend main 6dfabe5 (local, not pushed). The discoverable body takes only a JSON boolean; any string, number, null, missing or extra field is 400 with nothing written. B51 passed on 6dfabe5 in the fix's own run. For /qa
+
+**Found against:** [[BI-27 Exhibitor Backend Integration]] · **Feature:** [[F-24 Exhibitor]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-24 Exhibitor QA Backend]] row B51, on build backend `main` `3f453a7` (local).
 

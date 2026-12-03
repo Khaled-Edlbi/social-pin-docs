@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/events, layer/qa]
 
 # 🧪 Events During · QA Backend
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Since backend main 86a4826 (F-24 S5): Smart Match's booth and the exhibitor list's isSmartMatch need the stand to be discoverable at the event; rows on those fields may need a discoverable stand. For /qa
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Backend main 5ba81b1 (F-24 S2) adds levelLabel to POST /rings/:eventRingId/pass and GET /events/:id/mode; for a stand team member (role EXHIBITOR, on a stand) ticket.type reads Exhibitor · {company} and ticket.price and currency are null. Pass and hub rows may need the new field; QB-21 was run before it. For /qa
 
 **Feature:** [[F-23 Events During]] · **Verifies:** [[BD-23 Events During Backend Delivery]] against [[S-53 Events During Story]] and [[FR-23 Events During Frontend Requirements]], with the shapes, errors and rules of [[BI-26 Events During Backend Integration]] · **Verdict:** Passing on backend `main` `f8b2e2f`, 2026-12-03: B1–B63, all as expected

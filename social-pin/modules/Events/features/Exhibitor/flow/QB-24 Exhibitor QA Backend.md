@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/failing, module/events, layer/qa]
 
 # 🧪 Exhibitor · QA Backend
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): B-34 is ready for re-test (fix 84dfb1d, backend main 6dfabe5, local): B51. S3, S5 and S6 are now written up in BD-24 and BI-27, so that pending entry can go. For /qa
+
 **Feature:** [[F-24 Exhibitor]] · **Verifies:** [[BD-24 Exhibitor Backend Delivery]] against [[S-59 Exhibitor Story]] and [[FR-24 Exhibitor Frontend Requirements]], with the shapes and codes of [[BI-27 Exhibitor Backend Integration]] · **Verdict:** Failing on 2026-12-03, backend `main` `3f453a7`: one bug ([[B-34 Discoverable switch turns on for any string|B-34]], B51) and two story parts unmet (S3 paid booth, S6 deck and video views)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against [[BI-27 Exhibitor Backend Integration]] and goes in `pending`, and leaves the story alone.
