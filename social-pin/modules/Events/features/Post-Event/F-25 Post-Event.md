@@ -6,15 +6,15 @@ feature: post-event
 screens: [s62]
 related: ["F-12 View As & Pin Views"]
 created: 2026-10-15
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [feature, module/events]
 ---
 
 # Post-Event
 
-**Backend:** In progress (FR-25 approved 2026-12-03; the disposition on `main`, the recap's summary not yet) · **Module:** [[M-05 Events Module|Events]]
+**Backend:** Done (`main` `b0a41db`, 2026-12-03: the recap's summary, the event's follow-ups and the disposition; see [[BI-28 Post-Event Backend Integration|BI-28]]) · **Module:** [[M-05 Events Module|Events]]
 
-**Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[Post-Event Backend Integration|Backend Integration]] · [[FD-29 Post-Event Frontend Delivery|Frontend Delivery]] · [[Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]
+**Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[BI-28 Post-Event Backend Integration|Backend Integration]] · [[FD-29 Post-Event Frontend Delivery|Frontend Delivery]] · [[Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]
 
 Summary stats (connections, meetings, scans) and follow-up suggestions (s62). The keep / merge / expire choice for the Event Ring already exists.
 

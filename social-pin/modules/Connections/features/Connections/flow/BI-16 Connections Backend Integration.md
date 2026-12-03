@@ -11,7 +11,7 @@ affects: ["FR-14 Connections Frontend Requirements"]
 related: ["S-23 Connections Story", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-23 A count of mutual connections, events where both were visible", "D-24 One pending request per pair", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-12 The badge QR is a socialpin.me link", "D-25 A deleted account's connections, requests and blocks end silently", "BI-06 Ring Members Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-15 Badge & QR Backend Integration", "Frontend Contract", "GET /views/qr/:token", "DELETE /users/me", E_BADGE_01, "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /rings", "POST /rings/:ringId/members", E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05]
 pending: []
 created: 2026-11-08
-updated: 2026-11-25
+updated: 2026-12-03
 tags: [backend-integration, backend-integration/current, module/connections, layer/backend]
 ---
 
@@ -37,6 +37,8 @@ Written by the **backend** team for the frontend: how to call what was delivered
 | [[Screen Index#s44|s44]] | *Accept* (they asked) | opens s46 for relationship's `requestId` |
 | [[Screen Index#s44|s44]] ⋯ | *Block* | `POST /blocks` `{ pinName }`, or `{ qrToken }` on a card opened by scan |
 | [[Screen Index#s45|s45]] Incoming · N | the tab | `GET /connections/requests` `?direction=incoming&limit=&skip=` |
+| s53 Event mode | *Connect* to someone at the event | `POST /connections/requests` with `eventId` added (F-25, `main` `b0a41db`): tagged with the event (`source: "EVENT"`) only while both are at it, else sent untagged, never refused ([[BI-28 Post-Event Backend Integration|BI-28]]) |
+| s62 → [[Screen Index#s46|s46]] The recap's follow-ups | *Review* | `GET /connections/requests` `?direction=incoming&eventId=` (F-25): only the requests sent from that event |
 | [[Screen Index#s45|s45]] Sent · N | the tab | `GET /connections/requests` `?direction=sent&limit=&skip=` |
 | [[Screen Index#s45|s45]] Sent row | *Cancel* / *Connect* again | `DELETE /connections/requests/:id` / `POST /connections/requests` `{ againFor: id }` |
 | [[Screen Index#s45|s45]] Incoming row | ✕ *Decline* (after the 5-second Undo) | `POST /connections/requests/:id/decline` |

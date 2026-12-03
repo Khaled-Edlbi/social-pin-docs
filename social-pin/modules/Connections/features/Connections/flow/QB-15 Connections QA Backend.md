@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/connections, layer/qa]
 
 # 🧪 Connections · QA Backend
 
+> ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): backend main b0a41db adds an optional eventId on POST /connections/requests (tagged with the event, source EVENT, only while both people are at it; otherwise untagged and never refused; 400 when not a UUID) and an eventId filter on GET /connections/requests (only that event's requests; 400 when not a UUID). New rows to add. (/qa)
+
 > Blocked by default until [[BD-14 Connections Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** Passing on backend `main` `ebdca36`, 2026-11-09: B1–B105, all as expected

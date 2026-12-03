@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/connections, layer/fron
 
 # ✅ Connections · Frontend Delivery
 
+> ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): backend main b0a41db adds an optional eventId on POST /connections/requests (the request is tagged with the event only while both people are at it, else sent untagged, never refused) and an eventId filter on GET /connections/requests; additive, nothing the app sends today changes. A Connect sent from event mode (s53) should pass eventId, or it never counts in the post-event recap (BI-28). (/frontend)
+
 > ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-11-23): backend main ecd93c0 adds pincastToken as a third key on POST /connections/requests, GET /connections/relationship and POST /blocks (exactly one of pinName, qrToken, pincastToken, plus againFor / userId where they exist); additive, nothing the app sends today changes. A card opened from a PinCast row sends it as it sends qrToken after a scan (/frontend)
 
 **Feature:** [[F-14 Connections]] · **Status:** Done · **Built from:** [[BI-16 Connections Backend Integration]] · **Against:** [[S-23 Connections Story]] · **Requirements:** [[FR-14 Connections Frontend Requirements]] · **QA:** [[Connections QA Frontend]]
