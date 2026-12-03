@@ -12,7 +12,7 @@ tags: [feature, module/events]
 
 # Exhibitor
 
-**Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
+**Backend:** In progress (FR-24 approved 2026-12-03; no exhibitor route on `main` yet) · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-59 Exhibitor Story|Story]] · [[FR-24 Exhibitor Frontend Requirements|Frontend Requirements]] · [[BD-24 Exhibitor Backend Delivery|Backend Delivery]] · [[Exhibitor Backend Integration|Backend Integration]] · [[FD-28 Exhibitor Frontend Delivery|Frontend Delivery]] · [[Exhibitor QA Backend|QA Backend]] · [[Exhibitor QA Frontend|QA Frontend]]
 

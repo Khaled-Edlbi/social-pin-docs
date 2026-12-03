@@ -3378,12 +3378,14 @@
     },
     "GET /events/:id/exhibitors/:exhibitorId": {
       "containers": [
-        "feature:events-during"
+        "feature:events-during",
+        "feature:exhibitor"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-integration:events-during",
-        "frontend-requirements:events-during"
+        "frontend-requirements:events-during",
+        "frontend-requirements:exhibitor"
       ],
       "owner": null
     },
@@ -5656,9 +5658,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:exhibitor",
         "frontend-requirements:exhibitor"
       ],
-      "owner": null
+      "owner": "feature:exhibitor"
     },
     "PATCH /pincasts/current": {
       "containers": [
@@ -6244,10 +6247,11 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:exhibitor",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor"
       ],
-      "owner": null
+      "owner": "feature:exhibitor"
     },
     "POST /businesses/:id/event-invitations/:eventId/accept": {
       "containers": [
@@ -6265,9 +6269,10 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:exhibitor",
         "frontend-requirements:exhibitor"
       ],
-      "owner": null
+      "owner": "feature:exhibitor"
     },
     "POST /businesses/:id/leave": {
       "containers": [
@@ -9375,7 +9380,7 @@
     }
   },
   "counts": {
-    "blocked": 24,
+    "blocked": 23,
     "bugs": 32,
     "byKind": {
       "backend-delivery": 39,
@@ -9401,7 +9406,7 @@
     },
     "concepts": 448,
     "decisions": 51,
-    "edges": 12446,
+    "edges": 12445,
     "features": 48,
     "layerNotes": 191,
     "modules": 9,
@@ -12173,11 +12178,6 @@
       "from": "frontend-requirements:event-setup",
       "kind": "blocks",
       "to": "backend-delivery:event-setup"
-    },
-    {
-      "from": "frontend-requirements:exhibitor",
-      "kind": "blocks",
-      "to": "backend-delivery:exhibitor"
     },
     {
       "from": "frontend-requirements:exhibitors-booths",
@@ -21002,6 +21002,14 @@
         "GET /events/:id/mode",
         "GET /events/:id/smart-match",
         "POST /rings/:eventRingId/pass"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor",
+      "via": [
+        "GET /events/:id/exhibitors/:exhibitorId"
       ]
     },
     {
@@ -32856,7 +32864,8 @@
       "kind": "related",
       "to": "frontend-requirements:exhibitor",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "GET /events/:id/exhibitors/:exhibitorId"
       ]
     },
     {
@@ -89415,6 +89424,7 @@
         "E_AUTH_04",
         "E_EVENT_04",
         "GET /events/:id",
+        "GET /events/:id/exhibitors/:exhibitorId",
         "GET /rings"
       ]
     },
@@ -99289,11 +99299,6 @@
       "from": "backend-delivery:events-during",
       "kind": "wikilink",
       "to": "story:meetings"
-    },
-    {
-      "from": "backend-delivery:exhibitor",
-      "kind": "wikilink",
-      "to": "feature:gemma"
     },
     {
       "from": "backend-delivery:exhibitor",
@@ -109811,6 +109816,7 @@
         "project:api-conventions",
         "project:ring-access-model",
         "frontend-requirements:events-during",
+        "frontend-requirements:exhibitor",
         "frontend-requirements:events-before",
         "story:events-before",
         "frontend-requirements:post-event",
@@ -109894,20 +109900,14 @@
     },
     "backend-delivery:exhibitor": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:exhibitor",
-          "title": "FR-24 Exhibitor Frontend Requirements",
-          "why": "FR-24 Exhibitor Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-24",
       "children": [],
       "code": "exhibitor",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -109938,18 +109938,18 @@
         "s64",
         "s65"
       ],
-      "status": "todo",
+      "status": "in-progress",
       "summary": "What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the Tasks table below).",
       "tags": [
         "backend-delivery",
-        "backend-delivery/todo",
+        "backend-delivery/in-progress",
         "module/events",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-24 Exhibitor Backend Delivery",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-03"
     },
     "backend-delivery:exhibitors-booths": {
       "affects": [],
@@ -114439,6 +114439,7 @@
         "decision:D-45",
         "decision:D-51",
         "frontend-requirements:events-during",
+        "frontend-requirements:exhibitor",
         "frontend-requirements:events-before",
         "story:events-before",
         "frontend-requirements:post-event",
@@ -114490,7 +114491,6 @@
         "frontend-requirements:subscription",
         "backend-integration:discover-hub",
         "frontend-requirements:discover-hub",
-        "frontend-requirements:exhibitor",
         "backend-integration:account",
         "frontend-delivery:account",
         "frontend-requirements:account",
@@ -114548,7 +114548,7 @@
         {
           "id": "backend-delivery:exhibitor",
           "title": "BD-24 Exhibitor Backend Delivery",
-          "why": "BD-24 Exhibitor Backend Delivery is blocked"
+          "why": "BD-24 Exhibitor Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -122467,11 +122467,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 2,
+        "approved": 2,
+        "blocked": 1,
         "decided": 2,
+        "in-progress": 1,
         "missing": 3,
-        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -131092,7 +131092,7 @@
       "depends": [
         "story:exhibitor"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -131126,6 +131126,7 @@
         "backend-integration:event-ring-auto",
         "backend-delivery:events-before",
         "backend-integration:events-before",
+        "backend-delivery:events-during",
         "backend-integration:events-during",
         "frontend-delivery:exhibitor",
         "decision:D-51",
@@ -131186,18 +131187,18 @@
         "s65",
         "s72"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-59 Exhibitor Story, S1 to S6 and the exhibitor tools, and whether each need is met today. Rewritten 2026-11-30 from the approved…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/events",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-24 Exhibitor Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     "frontend-requirements:exhibitors-booths": {
       "affects": [],
@@ -134503,14 +134504,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 8,
-        "blocked": 4,
+        "approved": 9,
+        "blocked": 3,
         "current": 3,
         "decided": 6,
-        "in-progress": 5,
+        "in-progress": 6,
         "missing": 12,
         "partial": 3,
-        "ready": 2,
+        "ready": 1,
         "todo": 3,
         "verified": 6
       },
@@ -142540,7 +142541,7 @@
         {
           "id": "backend-delivery:exhibitor",
           "title": "BD-24 Exhibitor Backend Delivery",
-          "why": "BD-24 Exhibitor Backend Delivery is blocked"
+          "why": "BD-24 Exhibitor Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -148229,19 +148230,19 @@
         }
       ],
       "rollup": {
-        "approved": 43,
-        "blocked": 24,
+        "approved": 44,
+        "blocked": 23,
         "current": 10,
         "decided": 50,
         "delivered": 21,
         "done": 58,
         "draft": 18,
-        "in-progress": 52,
+        "in-progress": 53,
         "missing": 143,
         "needs-decision": 1,
         "partial": 21,
         "passing": 19,
-        "ready": 3,
+        "ready": 2,
         "reference": 32,
         "todo": 7,
         "verified": 54

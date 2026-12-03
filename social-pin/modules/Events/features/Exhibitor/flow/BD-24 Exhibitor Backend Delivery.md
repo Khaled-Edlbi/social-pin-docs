@@ -3,21 +3,17 @@ id: BD-24
 type: backend-delivery
 module: events
 feature: exhibitor
-status: todo
+status: in-progress
 scope: feature
 screens: [s63, s64, s65]
 created: 2026-10-18
-updated: 2026-10-29
-tags: [backend-delivery, backend-delivery/todo, module/events, layer/backend]
+updated: 2026-12-03
+tags: [backend-delivery, backend-delivery/in-progress, module/events, layer/backend]
 ---
 
-# ⬜ Exhibitor · Backend Delivery
+# 🟡 Exhibitor · Backend Delivery
 
-> ⚠ Affected by [[FR-24 Exhibitor Frontend Requirements]] (2026-12-01): ready again with S-59's decision of 2026-12-01, the setup saving as it goes: POST /businesses (step 1, name and website at least) creates the company DRAFT with its first company Ring in one transaction, { businessId, ringId }, a second 409 E_BUSINESS_07; PATCH /businesses/:id saves each later step with setupStep while DRAFT and edits later, owner only; POST /businesses/:id/finish makes it ACTIVE or answers 400 E_BUSINESS_08 (proposed) with missing; name which fields Finish requires. These three routes are this feature's, not BD-15's. For /backend to review.
-
-> ⚠ Affected by [[FR-24 Exhibitor Frontend Requirements]] (2026-11-30): rewritten and `ready` for your review: POST /businesses (company and first Ring together, ACTIVE), the stand team per event with their own Event Rings (D-52), the organizer's invitations with booth, payment status and file requests, accepting through the shared checkout (simulated until Stripe; free booth no order), Discoverable as a suggestion switch only, analytics as counts and leads only who connected or met with a CSV of what their card shows (D-51); proposed E_BUSINESS_07, E_EXHIBITOR_01. For /backend
-
-**Feature:** [[F-24 Exhibitor]] · **Status:** To do · **Integration guide:** [[Exhibitor Backend Integration]] · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Backend]]
+**Feature:** [[F-24 Exhibitor]] · **Status:** In progress · **Integration guide:** [[Exhibitor Backend Integration]] · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Backend]]
 
 What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the *Tasks* table below).
 
@@ -33,11 +29,15 @@ What the backend shipped for this feature and how it works. The sum of this feat
 
 ### Gaps
 
-- Business account multi-step setup, creating a business `CORPORATE` Ring.
-- Team members on the stand (business members → Ring members).
-- Discoverable-via-AI toggle (feeds [[F-36 Gemma AI]]).
-- Analytics: QR scans, video clicks, Rings opened, leads export.
+Every route of [[FR-24 Exhibitor Frontend Requirements|FR-24]] (approved 2026-12-03) is still to build:
+
+- S1, the setup: `POST /businesses` (the `DRAFT` with its first company Ring in one transaction; a second 409 `E_BUSINESS_07`), `PATCH /businesses/:id` (each step, `setupStep`; owner only), `POST /businesses/:id/finish` (`ACTIVE`, or 400 `E_BUSINESS_08` with `missing`); which fields *Finish* requires is to be named here. New columns: `setupStep`, `socialLinks` (`about` is `description`).
+- S2, the team: an accepted company Ring invitation makes a `BusinessMember` `ACTIVE` with `joinedAt`; the stand team per event, each registered as an exhibitor with their own Event Ring and pass (D-52). Its path is to be named here: `/events/:id/exhibitors/:exhibitorId` is F-23's.
+- S3, the booth: the organizer's invitations, accept (an order through the shared checkout, none for a free booth) and decline (409 `E_EXHIBITOR_01` once answered), file requests with an upload each. `ExhibitorDocument.fileId` is required today, so a request with no file yet needs a schema change.
+- S5: *Discoverable* per event (today `Business.isAiDiscoverable` is per company).
+- S6: analytics as counts only, leads only who connected or met, the leads CSV (D-51). No service writes `AnalyticsEvent` yet.
 
 ## Log
 
 - 2026-10-18 · split out of [[F-24 Exhibitor]] when the vault moved to layers
+- 2026-12-03 · `tickets/backend/M-05-events/F-24-exhibitor/FR-24-accepted` · [[FR-24 Exhibitor Frontend Requirements]] approved by khaled after the backend review against S-59 and backend `main` `f8b2e2f`: `todo` → `in-progress`. *Gaps* rewritten from the approved list. Cleared FR-24's two flags (2026-11-30, 2026-12-01): both answered by the review. Nothing shipped yet

@@ -3,21 +3,23 @@ id: FR-24
 type: frontend-requirements
 module: events
 feature: exhibitor
-status: ready
+status: approved
 scope: feature
 screens: [s63, s64, s65, s72]
+approvedBy: "khaled"
+approvedAt: 2026-12-03
 owner: "Omar Fostok"
 depends: ["S-59 Exhibitor Story"]
 affects: ["BD-24 Exhibitor Backend Delivery"]
 related: ["D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-16 Files load from signed links that expire in 15 minutes", "FR-15 Companies Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-22 Events Before Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "BD-15 Companies Backend Delivery", "S-64 Meetings Story", "F-49 Exhibitors & Booths"]
 created: 2026-10-18
-updated: 2026-12-01
-tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
+updated: 2026-12-03
+tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
 # 📨 Exhibitor · Frontend Requirements
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Ready, 2026-12-01 (waiting on the backend's review; the setup saving step by step added that day) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Approved by the backend 2026-12-03 (the setup saving step by step added 2026-12-01; one row corrected, see *Log*) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** not yet (no exhibitor routes: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].
 
@@ -83,7 +85,7 @@ The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
 | *Finish*: make it `ACTIVE`, or the missing fields | `POST /businesses/:id/finish` | ❌ | S1 · S-29 P13 |
 | The owner reads their own `DRAFT`, with the step reached and the fields filled | `GET /businesses/:id` | 🟡 (✅ for `ACTIVE`; a `DRAFT` is 404 today) | S1 · S-29 P13 · [[BD-15 Companies Backend Delivery\|BD-15]] |
 | Whether I own a company (the s72 row) | `meta.ownsBusiness` on `GET /businesses/mine` | ✅ | S1 · [[FR-15 Companies Frontend Requirements\|FR-15]] |
-| Invite the team | S-33's invitations | ✅ | S2 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
+| Invite the team | S-33's invitations | 🟡 (the invitations ✅; accepting one does not yet make a `BusinessMember` `ACTIVE` with `joinedAt`: [[BD-24 Exhibitor Backend Delivery\|BD-24]]) | S2 · [[FR-17 Ring Invitations & Join Frontend Requirements\|FR-17]] |
 | The stand team for an event, each with their own Event Ring and pass | `GET` / `PUT /events/:id/exhibitors/:businessId/team` | ❌ | S2 · D-52 · [[FR-21 Event Ring Auto-creation Frontend Requirements\|FR-21]] |
 | The organizer's invitations, booth, payment status, file requests | `GET /businesses/:id/event-invitations` | ❌ | S3 · F-49 |
 | Accept (an order for a paid booth, none for a free one), decline | `POST …/event-invitations/:eventId/accept` / `decline` | ❌ | S3 · D-44 · [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
@@ -127,9 +129,10 @@ The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-03
 
 ## Log
 
 - 2026-11-30 · `tickets/frontend/M-05-events/F-24-exhibitor/FR-24-rewrite-ready` · rewritten from [[S-59 Exhibitor Story]] (approved 2026-11-30), [[D-51 A lead is someone who connected or met|D-51]] and [[D-52 Each stand team member gets their own Event Ring and pass|D-52]]: the setup creating the company and its first Ring together (S-29 P2, as BD-15 asks: `Business.ringId` and `Ring.businessId` in one transaction, `ACTIVE`); the team through S-33 invitations; the stand team registered as exhibitors with their own Event Ring and pass; the booth invited, accepted and paid through the shared checkout (simulated until Stripe, free skips), its booth, payment status and file requests with an upload per item; incoming meetings linked to S-64; "Discoverable via Gemma" a suggestion switch only; analytics as counts, leads only who connected or met, the CSV with what each lead's card shows; no "Message the organizer". The old lines dropped; its four flags cleared (S-59, BD-15, S-53, S-29). Set `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-24 Exhibitor Backend Delivery]]
 - 2026-12-01 · `tickets/frontend/M-05-events/F-24-exhibitor/FR-24-setup-saves` · S-59's decision of 2026-12-01 applied (the setup saves as it goes): step 1's `POST /businesses` (`name`, `website` at least) creates the company `DRAFT` with its first company Ring in one transaction, `{ businessId, ringId }`, a second 409 `E_BUSINESS_07`; `PATCH /businesses/:id` saves each later step with `setupStep` while `DRAFT` and edits later, owner only; `POST /businesses/:id/finish` makes it `ACTIVE`, or 400 `E_BUSINESS_08` (proposed) with `missing`; `GET /businesses/:id` answers the owner their own `DRAFT` with `setupStep` and the fields filled. Blocked by fixed: `POST /businesses` is BD-24's, not BD-15's. The S-59 and BD-15 flags cleared. Stays `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-24 Exhibitor Backend Delivery]] and [[BD-15 Companies Backend Delivery]].
+- 2026-12-03 · `tickets/backend/M-05-events/F-24-exhibitor/FR-24-accepted` · backend review of the `ready` list against [[S-59 Exhibitor Story]] (approved 2026-11-30, S1–S6, the setup saving as it goes of 2026-12-01), D-42, D-44, D-51, D-52 and backend `main` `f8b2e2f`: `ready` → `approved` by khaled. Every ask matches the story and the decisions; the ✅ rows exist on `main` (`meta.ownsBusiness` on `GET /businesses/mine`, `POST /files`, S-33's invitations, `amExhibitor` on `GET /events/:id`) and the ❌ rows are still to build; `E_BUSINESS_07`, `E_BUSINESS_08` and `E_EXHIBITOR_01` are free and kept as named. One row corrected: *Invite the team* ✅ → 🟡: no code writes an `ACTIVE` `BusinessMember` with `joinedAt` when a company Ring invitation is accepted; that is BD-24's (S2), not BD-15's as *The team on the stand* says. Left to the backend at delivery, on khaled's word: (1) the stand team route's path: `/events/:id/exhibitors/:x` already takes an exhibitor id (F-23's `GET /events/:id/exhibitors/:exhibitorId`), so the team route will not put a business id there; BD-24 names the path; (2) *Discoverable* is kept per event as asked (today the flag `isAiDiscoverable` is per company); (3) the fields *Finish* requires and the new `setupStep` and `socialLinks` fields (`about` is the stored `description`); (4) the booth's `hall` is the stored `area`. For `/frontend`, outside the rows: the error body already carries `errorCode` (camelCase, on `main` since `70068f3`, as BI-21 says), so *Error states* can branch on it now; and a lapsed access token is a plain 401 with no code, `E_AUTH_04` is the refresh token's. [[BD-24 Exhibitor Backend Delivery]] → `in-progress`.
