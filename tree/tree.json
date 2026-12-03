@@ -3191,6 +3191,7 @@
         "feature:connections",
         "feature:counts",
         "feature:events-before",
+        "feature:post-event",
         "feature:ring-members",
         "feature:rings",
         "feature:view-as",
@@ -3216,6 +3217,7 @@
         "qa-backend:companies",
         "qa-backend:connections",
         "qa-backend:counts",
+        "qa-backend:post-event",
         "story:counts",
         "story:rings"
       ],
@@ -3524,6 +3526,7 @@
         "decision:D-13",
         "decision:D-27",
         "feature:connections",
+        "feature:post-event",
         "needs-decision:ND-13"
       ],
       "kind": "endpoint",
@@ -3532,7 +3535,18 @@
         "decision:D-27",
         "frontend-requirements:connections",
         "needs-decision:ND-13",
+        "qa-backend:post-event",
         "story:connections"
+      ],
+      "owner": null
+    },
+    "GET /connections/requests?direction=sent&eventId=X": {
+      "containers": [
+        "feature:post-event"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:post-event"
       ],
       "owner": null
     },
@@ -10032,9 +10046,9 @@
       "qa": 30,
       "shared": 10
     },
-    "concepts": 482,
+    "concepts": 483,
     "decisions": 51,
-    "edges": 13357,
+    "edges": 13363,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
@@ -15695,11 +15709,6 @@
       "to": "backend-delivery:exhibitor"
     },
     {
-      "from": "qa-backend:post-event",
-      "kind": "pending",
-      "to": "task:B-33"
-    },
-    {
       "from": "qa-backend:ring-access",
       "kind": "pending",
       "to": "backend-delivery:ring-access"
@@ -18761,6 +18770,7 @@
       "kind": "related",
       "to": "qa-backend:post-event",
       "via": [
+        "GET /connections",
         "GET /connections/requests",
         "POST /connections/requests"
       ]
@@ -19712,6 +19722,14 @@
       "to": "qa-backend:photo-library",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:counts",
+      "kind": "related",
+      "to": "qa-backend:post-event",
+      "via": [
+        "GET /connections"
       ]
     },
     {
@@ -31580,6 +31598,7 @@
       "kind": "related",
       "to": "qa-backend:post-event",
       "via": [
+        "GET /connections",
         "GET /connections/requests",
         "POST /connections/requests"
       ]
@@ -48643,6 +48662,14 @@
     {
       "from": "frontend-delivery:ring-members",
       "kind": "related",
+      "to": "qa-backend:post-event",
+      "via": [
+        "GET /connections"
+      ]
+    },
+    {
+      "from": "frontend-delivery:ring-members",
+      "kind": "related",
       "to": "qa-backend:profiles",
       "via": [
         "GET /rings"
@@ -49491,6 +49518,14 @@
       "to": "qa-backend:events-during",
       "via": [
         "GET /views/qr/:token"
+      ]
+    },
+    {
+      "from": "frontend-delivery:view-as",
+      "kind": "related",
+      "to": "qa-backend:post-event",
+      "via": [
+        "GET /connections"
       ]
     },
     {
@@ -58221,6 +58256,14 @@
     {
       "from": "frontend-requirements:ring-members",
       "kind": "related",
+      "to": "qa-backend:post-event",
+      "via": [
+        "GET /connections"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-members",
+      "kind": "related",
       "to": "qa-backend:profiles",
       "via": [
         "GET /rings"
@@ -65024,6 +65067,7 @@
       "kind": "related",
       "to": "qa-backend:post-event",
       "via": [
+        "GET /connections",
         "POST /connections/requests"
       ]
     },
@@ -66139,6 +66183,7 @@
       "kind": "related",
       "to": "qa-backend:post-event",
       "via": [
+        "GET /connections",
         "POST /connections/requests"
       ]
     },
@@ -89724,6 +89769,14 @@
       ]
     },
     {
+      "from": "decision:D-13",
+      "kind": "shares",
+      "to": "feature:post-event",
+      "via": [
+        "GET /connections/requests?direction=sent"
+      ]
+    },
+    {
       "from": "decision:D-14",
       "kind": "shares",
       "to": "decision:D-15",
@@ -90527,6 +90580,14 @@
       "from": "decision:D-27",
       "kind": "shares",
       "to": "feature:connections",
+      "via": [
+        "GET /connections/requests?direction=sent"
+      ]
+    },
+    {
+      "from": "decision:D-27",
+      "kind": "shares",
+      "to": "feature:post-event",
       "via": [
         "GET /connections/requests?direction=sent"
       ]
@@ -93945,6 +94006,7 @@
       "to": "feature:post-event",
       "via": [
         "E_AUTH_04",
+        "GET /connections",
         "GET /rings",
         "GET /rings/:id",
         "GET /views/ring/:ringId"
@@ -94507,10 +94569,12 @@
         "E_AUTH_04",
         "E_RING_02",
         "E_RING_07",
+        "GET /connections",
         "GET /connections/requests",
         "GET /connections/requests?direction=incoming",
         "GET /connections/requests?direction=incoming&eventId=X",
         "GET /connections/requests?direction=incoming&eventId=nope",
+        "GET /connections/requests?direction=sent",
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /connections/requests"
@@ -95125,6 +95189,7 @@
       "to": "feature:post-event",
       "via": [
         "E_RING_02",
+        "GET /connections",
         "GET /rings",
         "GET /rings/:id"
       ]
@@ -97591,6 +97656,7 @@
         "E_AUTH_04",
         "E_EVENT_01",
         "E_RING_02",
+        "GET /connections",
         "GET /events/:id",
         "GET /rings",
         "GET /rings/:eventRingId",
@@ -100543,6 +100609,7 @@
       "via": [
         "E_RING_02",
         "E_RING_07",
+        "GET /connections",
         "GET /rings"
       ]
     },
@@ -100565,6 +100632,7 @@
         "E_RING_02",
         "E_RING_07",
         "E_RING_10",
+        "GET /connections",
         "GET /rings",
         "GET /rings/:id",
         "GET /views/ring/:ringId",
@@ -100585,6 +100653,7 @@
       "to": "feature:view-as",
       "via": [
         "E_AUTH_04",
+        "GET /connections",
         "GET /rings",
         "GET /views/ring/:ringId"
       ]
@@ -100605,6 +100674,14 @@
       "via": [
         "GET /views/ring/:ringId",
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "shares",
+      "to": "needs-decision:ND-13",
+      "via": [
+        "GET /connections/requests?direction=sent"
       ]
     },
     {
@@ -100716,6 +100793,7 @@
       "kind": "shares",
       "to": "project:spec-map",
       "via": [
+        "GET /connections",
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /connections/requests",
@@ -117555,6 +117633,7 @@
         "qa-backend:ring-invitations",
         "story:ring-invitations",
         "backend-delivery:account",
+        "qa-backend:post-event",
         "backend-delivery:ring-members",
         "task:B-15",
         "story:badge-qr",
@@ -133172,8 +133251,8 @@
         "decided": 1,
         "delivered": 1,
         "done": 1,
-        "failing": 1,
         "missing": 1,
+        "passing": 1,
         "ready": 1,
         "todo": 1,
         "verified": 1
@@ -137557,6 +137636,7 @@
         "frontend-requirements:ring-invitations",
         "project:frontend-api-guide",
         "needs-decision:ND-29",
+        "qa-backend:post-event",
         "frontend-requirements:counts",
         "story:rings",
         "frontend-delivery:view-as",
@@ -138110,6 +138190,7 @@
         "story:files",
         "backend-delivery:photo-library",
         "frontend-delivery:ring-projection",
+        "qa-backend:post-event",
         "backend-delivery:ring-members"
       ],
       "release": "mvp",
@@ -142788,6 +142869,7 @@
         "needs-decision:ND-29",
         "frontend-delivery:connections",
         "backend-delivery:events-before",
+        "qa-backend:post-event",
         "frontend-requirements:counts",
         "story:counts",
         "frontend-delivery:rings",
@@ -144206,11 +144288,11 @@
         "decided": 6,
         "delivered": 1,
         "done": 2,
-        "failing": 2,
+        "failing": 1,
         "in-progress": 5,
         "missing": 5,
         "partial": 4,
-        "passing": 3,
+        "passing": 4,
         "ready": 1,
         "todo": 5,
         "verified": 6
@@ -151709,6 +151791,7 @@
         "story:ring-members",
         "decision:D-10",
         "decision:D-17",
+        "qa-backend:post-event",
         "task:B-30",
         "task:B-33",
         "needs-decision:ND-10",
@@ -151721,7 +151804,6 @@
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
         "backend-delivery:post-event",
-        "qa-backend:post-event",
         "decision:D-26",
         "frontend-delivery:account",
         "story:account",
@@ -153944,7 +154026,7 @@
         "backend-integration:post-event",
         "story:post-event"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "post-event",
       "foundOn": null,
@@ -153962,18 +154044,7 @@
         "feature:post-event"
       ],
       "path": "social-pin/modules/Events/features/Post-Event/flow/QB-25 Post-Event QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "B8 failing on b0a41db",
-          "to": "task:B-33"
-        },
-        {
-          "person": "qa",
-          "text": "B9 rewritten after the 2026-12-03 run, not run yet",
-          "to": null
-        }
-      ],
+      "pending": [],
       "priority": null,
       "related": [
         "task:B-15",
@@ -154032,10 +154103,14 @@
         "frontend-requirements:events-during",
         "project:ring-access-model",
         "project:frontend-contract",
+        "backend-delivery:counts",
         "qa-backend:counts",
         "qa-backend:ring-access",
+        "frontend-delivery:ring-members",
+        "frontend-requirements:ring-members",
         "backend-delivery:rings",
-        "backend-integration:rings"
+        "backend-integration:rings",
+        "frontend-delivery:view-as"
       ],
       "release": null,
       "resolution": null,
@@ -154044,11 +154119,11 @@
         "s62",
         "s46"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/failing",
+        "qa-backend/passing",
         "module/events",
         "layer/qa"
       ],
@@ -158650,12 +158725,12 @@
         "delivered": 22,
         "done": 60,
         "draft": 18,
-        "failing": 3,
+        "failing": 2,
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
         "partial": 22,
-        "passing": 21,
+        "passing": 22,
         "ready": 2,
         "reference": 32,
         "todo": 9,
