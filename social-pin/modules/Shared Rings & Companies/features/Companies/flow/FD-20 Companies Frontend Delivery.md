@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/shared-rings, layer/fro
 
 # 🟡 Companies · Frontend Delivery
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-03): Now available on backend main 490c16c: businesses can be created (BI-27), so My companies is no longer empty; Finish setting up {name} opens GET /businesses/:id for meta.ownedBusinessId, which answers the owner their DRAFT with setup (BI-21, BI-27). One business per person (409 E_BUSINESS_07). For /frontend
+
 **Feature:** [[F-15 Companies]] · **Status:** Done 2026-12-02, Partial (three pending items: two wait on F-24, one on S-59's open question) · **Built from:** [[BI-21 Companies Backend Integration]] · **Against:** [[S-29 Companies Story]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[QF-10 Companies QA Frontend]]
 
 What the client has for companies on `social_pin` `main` at `b6119d5`: **s72 My companies and s73 Company detail on the Companies API** ([[BI-21 Companies Backend Integration|BI-21]]), and Me's *Companies* count (s68). Built in `e1ccee3` (both screens on `GET /businesses/mine` and `GET /businesses/:id`, Leave, Organize events, Me's count), `0c8b86b` (the waiting section on S-33's invitations and join requests, the real join flow, work identity, colleagues) and `b6119d5` (the title row opens the profile editor, work identity always shown, the row collapsing out after Leave, "Requested {date}" by the day). **The demo data (`my_companies_data.dart`) and the s74 sample screen are deleted**: joining a company Ring goes through S-33's join flow ([[FD-15 Ring Invitations & Join Frontend Delivery|FD-15]]).

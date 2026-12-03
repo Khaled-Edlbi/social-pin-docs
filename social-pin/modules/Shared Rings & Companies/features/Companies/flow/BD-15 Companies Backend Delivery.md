@@ -10,17 +10,13 @@ screens: [s68, s72, s73]
 depends: ["FR-15 Companies Frontend Requirements", "S-29 Companies Story"]
 affects: ["BI-21 Companies Backend Integration", "BD-17 Ring Invitations & Join Backend Delivery", "BD-08 Ring Access Engine Backend Delivery", "BD-11 Rings Backend Delivery"]
 related: ["D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "D-33 Work email joining waits for real emails and Companies", "D-36 Who it's for stays the owner's alone", "D-39 The company domain and the title switch show in the MVP", "D-42 An organizer is an approved company", "D-50 FULL stays unused until a later part adds levels", "F-16 Delegated Admins", "BD-16 Delegated Admins Backend Delivery", "F-24 Exhibitor", "F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "Ring Access Model", "GET /businesses/mine", "GET /businesses/:id", "POST /businesses/:id/leave", "POST /businesses/:id/organizer-request", "E_BUSINESS_01", "E_BUSINESS_02", "E_BUSINESS_04", "E_BUSINESS_05", "E_BUSINESS_06"]
-pending: ["[[FR-15 Companies Frontend Requirements]]: logos as signed links on the business routes (D-16): only logoFileId is sent today", "@khaled: the migration 20261130120000_companies has run only on QB-20's disposable database: apply it to the real ones (pnpm prisma:deploy), where its backfill has rows to move; pnpm test:e2e was not run", "[[FR-15 Companies Frontend Requirements]]: S-29 P14: one company per person: the setup refuses a second business with 409 E_BUSINESS_07; lands with the setup route (BD-24 Exhibitor Backend Delivery), and the list then never has several owned businesses to choose from"]
+pending: ["[[FR-15 Companies Frontend Requirements]]: logos as signed links on the business routes (D-16): only logoFileId is sent today", "@khaled: the migration 20261130120000_companies has run only on QB-20's disposable database: apply it to the real ones (pnpm prisma:deploy), where its backfill has rows to move; pnpm test:e2e was not run"]
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backend]
 ---
 
 # ✅ Companies · Backend Delivery
-
-> ⚠ Affected by [[FR-24 Exhibitor Frontend Requirements]] (2026-12-01): your flag on FR-24 answered: the setup saves after step 1 (POST /businesses creates the DRAFT with its first company Ring, BD-24's), each step by PATCH, ACTIVE at POST /businesses/:id/finish. For this note: GET /businesses/:id answers the owner their own DRAFT (404 today for anything not ACTIVE) with status, setupStep and the fields filled; to anyone else a DRAFT stays 404 E_BUSINESS_01. Blocked by now names POST /businesses as BD-24's.
-
-> ⚠ Affected by [[S-59 Exhibitor Story]] (2026-12-01): your flag on S-59 answered (decided by Omar Fostok, S-59 S1, S-29 P13, P14 and item 11): the setup saves after step 1, whose POST creates the company DRAFT with its first company Ring; each later step saves; Finish sets it ACTIVE, listed and open to its team. A DRAFT is listed for nobody; its owner reads it and the step reached, so Business account reads "Finish setting up {name}" and reopens the setup there. A second POST by the same person is refused, DRAFT or ACTIVE. Not decided yet: the row for a company under review, rejected or suspended (S-59, Open questions).
 
 > ⚠ Affected by [[QB-20 Companies QA Backend]] (2026-12-01): QB-20 re-run on backend main ea0648f: B1-B88 passing in one run, no bug, nothing unmet. B35 reads adminRights { level: MEMBER_MANAGER, ringName: Acme Team } and each Ring's level; B88 a stored FULL reads as MEMBER_MANAGER and is never sent. Not covered here: the roster for a CONTENT_MANAGER and suspended admin rights (BI-23's QA). Backend local main is now 01de38d, not run. For /backend
 
@@ -28,7 +24,7 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 **Feature:** [[F-15 Companies]] · **Status:** Done · **Integration guide:** [[BI-21 Companies Backend Integration]] · **Requirements:** [[FR-15 Companies Frontend Requirements]] · **QA:** [[QB-20 Companies QA Backend]]
 
-What the backend shipped for [[S-29 Companies Story]] S1, S2, S5–S11 and S15 and how it works, as on backend `main` `20c596c` (pushed to both remotes on 2026-12-01, with `main` at `ea0648f`): `5260b55` (the merge of `shared-rings/F-15/companies-api`: `63a8935` the business ↔ Ring link and the migration, `a095576` the API), then `20c596c` (the merge of `shared-rings/F-15/owned-business-status` @ `c6b111a`: the owner's unfinished business on the list's `meta`, S-29 P13). The admin levels on `GET /businesses/:id` and who reads a Ring's roster are as on `ea0648f`, where the merge of [[F-16 Delegated Admins]] ([[BD-16 Delegated Admins Backend Delivery|BD-16]]) changed them. What S-29 asks that is not there is in *Gaps* and in `pending`. **Nothing creates a business yet** (the setup is [[F-24 Exhibitor]]'s), so on a real database the list is empty for everyone until that ships.
+What the backend shipped for [[S-29 Companies Story]] S1, S2, S5–S11 and S15 and how it works, as on backend `main` `20c596c` (pushed to both remotes on 2026-12-01, with `main` at `ea0648f`): `5260b55` (the merge of `shared-rings/F-15/companies-api`: `63a8935` the business ↔ Ring link and the migration, `a095576` the API), then `20c596c` (the merge of `shared-rings/F-15/owned-business-status` @ `c6b111a`: the owner's unfinished business on the list's `meta`, S-29 P13). The admin levels on `GET /businesses/:id` and who reads a Ring's roster are as on `ea0648f`, where the merge of [[F-16 Delegated Admins]] ([[BD-16 Delegated Admins Backend Delivery|BD-16]]) changed them. What S-29 asks that is not there is in *Gaps* and in `pending`. Since backend `main` `490c16c` (2026-12-03) [[F-24 Exhibitor]]'s setup creates businesses ([[BD-24 Exhibitor Backend Delivery|BD-24]]) and `GET /businesses/:id` answers the owner their own `DRAFT` with `setup`: below where it touches this note's routes.
 
 ## Endpoints, tables and code
 
@@ -37,7 +33,7 @@ What the backend shipped for [[S-29 Companies Story]] S1, S2, S5–S11 and S15 a
 | Endpoint | Who | Answers | Story |
 |---|---|---|---|
 | `GET /businesses/mine?limit=&skip=` | anyone | 200 `{ data, meta: { total, ownsBusiness, ownedBusinessId, ownedBusinessStatus, ownedBusinessName } }`; the companies I am part of, A to Z; `limit` default 20, at most 50 | S1, S2 |
-| `GET /businesses/:id` | someone who is part of the company | 200, the detail; 404 `E_BUSINESS_01` | S5–S8, S11, S15 |
+| `GET /businesses/:id` | someone who is part of the company; the owner of a `DRAFT` (since `490c16c`) | 200, the detail, with `setup` for the owner; 404 `E_BUSINESS_01` | S5–S8, S11, S15; S-59 S1 |
 | `POST /businesses/:id/leave` | a member, an admin, a team member | 201, no body; 404 `E_BUSINESS_01`; 409 `E_BUSINESS_02` for the owner | S9 |
 | `POST /businesses/:id/organizer-request` | the owner | 201, no body; 404 `E_BUSINESS_01`; 403 `E_BUSINESS_05`; 409 `E_BUSINESS_04`; 409 `E_BUSINESS_06` | S15 |
 
@@ -75,11 +71,11 @@ What the backend shipped for [[S-29 Companies Story]] S1, S2, S5–S11 and S15 a
 - `ownedBusinessStatus`: its stored status (`DRAFT`, `PENDING_REVIEW`, `ACTIVE`, `REJECTED`, `SUSPENDED`), or null.
 - `ownedBusinessName`: its name, or null.
 - `ownsBusiness`: true only when it is `ACTIVE`, as before, so a client that reads nothing else still opens the setup for an unfinished one.
-- With several owned businesses (possible until the setup refuses a second, P14): an `ACTIVE` one first, then the one created first.
+- With several owned businesses (only in data older than `490c16c`, which added one per person, P14): an `ACTIVE` one first, then the one created first.
 
-A business that is not `ACTIVE` is told only to its owner and only here: it stays out of `data` and `total`, and the detail, leave and the organizer request still answer 404 `E_BUSINESS_01` for it, its owner included.
+A business that is not `ACTIVE` stays out of `data` and `total`. Leave and the organizer request answer 404 `E_BUSINESS_01` for it, its owner included; the detail answers the owner of a `DRAFT` (since `490c16c`, [[BD-24 Exhibitor Backend Delivery|BD-24]]) and 404 for `PENDING_REVIEW`, `REJECTED` and `SUSPENDED`, its owner included.
 
-**`GET /businesses/:id`.** The row above, plus `domain`, `cardRingId`, `rings[]`, `adminRights`, `colleagues` and `organizerStatus`:
+**`GET /businesses/:id`.** The row above, plus `domain`, `cardRingId`, `rings[]`, `adminRights`, `colleagues`, `organizerStatus` and, since `490c16c`, `setup` (the owner's, `null` for anyone else; [[BD-24 Exhibitor Backend Delivery|BD-24]]):
 
 - `rings[]`: for the owner, every live Ring of the company; for anyone else, the company Rings they are a live member of and nothing about the others. `[]` for a team member in no Ring. Each: `ringId`, `name` (null unless I own the company or joined that Ring knowingly, D-18, P7), `myExpiresAt` (the earlier of the Ring's end and my membership's; for the owner, the Ring's own end), `peopleCount`, `myAdminLevel` (`CONTENT_MANAGER` or `MEMBER_MANAGER`, or null for a plain member and for the owner; a stored `FULL` reads as `MEMBER_MANAGER` and is never sent, [[D-50 FULL stays unused until a later part adds levels|D-50]], since `ea0648f`). No colour, type, parent or "who it's for" exists on the shape (D-36).
 - Order: the card Ring first; then the Rings I can name, A to Z; then the unnamed ones in the order I was put in them.
@@ -108,7 +104,7 @@ A business that is not `ACTIVE` is told only to its owner and only here: it stay
 Where S-29 or FR-15 left a rule open, the code took the narrowest reading. Omar Fostok decided them on 2026-12-01 ([[S-29 Companies Story#Decided in this story|S-29 P13–P17]]):
 
 - **Listed businesses:** only `ACTIVE` and not deleted, for everyone including the owner. **Confirmed (P13), with one change:** the owner of an unfinished business must be told about it, though it stays listed for nobody. Built on `20c596c`: its owner reads `ownedBusinessId`, `ownedBusinessStatus` and `ownedBusinessName` in `meta`, with `ownsBusiness: false`.
-- **Several owned businesses:** not prevented; `ownedBusinessId` is an `ACTIVE` one first, then the one created first. **Changed (P14):** one company per person, the setup refuses a second; in *Gaps* and `pending`.
+- **Several owned businesses:** not prevented; `ownedBusinessId` is an `ACTIVE` one first, then the one created first. **Changed (P14):** one company per person, the setup refuses a second: built on `490c16c` (409 `E_BUSINESS_07`, [[BD-24 Exhibitor Backend Delivery|BD-24]]).
 - **Who counts a Ring's people:** any admin level, not only the member level FR-15 names. **Confirmed (P15).** The count only: since `ea0648f` the roster with names is the owner's and a `MEMBER_MANAGER`'s (*How it works*).
 - **An allowed count that is empty:** 0, not null. **Confirmed (P15).** An owner whose business has no Ring at all reads `peopleCount: null` on the list: there is no Ring whose people could be counted ([[QB-20 Companies QA Backend]]).
 - **A block with the owner** removes the company for a team member too. **Confirmed (P16).**
@@ -116,7 +112,6 @@ Where S-29 or FR-15 left a rule open, the code took the narrowest reading. Omar 
 
 ### Gaps
 
-- **Nothing creates a business** or sets `Business.ringId`, and nothing makes one `ACTIVE`: [[F-24 Exhibitor]]'s setup ([[S-29 Companies Story|Companies · S13]]). The setup has to write `Ring.businessId` on the card Ring in the same transaction as `Business.ringId`.
 - **The team invitation:** nothing writes an `ACTIVE` team row or `joinedAt`; the routes only read them ([[S-59 Exhibitor Story|Exhibitor · S2]]).
 - **Approve, decline, or make a company an organizer directly:** [[F-44 Organizers & Events Oversight]]. Until then `organizerStatus` reads only `NONE` or `PENDING`.
 - **The company's card for every company member** (P9): `GET /views/ring/:cardRingId` still answers only members of that Ring ([[S-15 Ring Access Engine Story]], [[BD-08 Ring Access Engine Backend Delivery]]).
@@ -125,8 +120,6 @@ Where S-29 or FR-15 left a rule open, the code took the narrowest reading. Omar 
 - **The required work email domain** and joining by work email (S12): not in this version (D-33).
 - **Not run:** `pnpm test:e2e`, and the migration on the real databases. It applied cleanly on QB-20's empty disposable database (2026-11-30), where its backfill had no rows to move; in `pending`.
 - **What the *Business account* row reads for `PENDING_REVIEW`, `REJECTED` and `SUSPENDED`:** the status is sent as stored, but neither S-29 nor FR-15 says what the app shows for those three. Flagged S-59 for the PM (2026-12-01).
-- **One company per person** (P14): the setup refuses a second business with 409 `E_BUSINESS_07` (the name FR-15 and FR-24 propose, kept; not defined in the code yet). Not built: it sits on the setup route, [[F-24 Exhibitor]]'s; in `pending`.
-- **Nothing produces a `DRAFT` business:** [[FR-24 Exhibitor Frontend Requirements|FR-24]] has the setup create the business `ACTIVE` in one call and names no way to save or reopen an unfinished setup, so the state P13 reads cannot occur until that is settled. Flagged FR-24 and S-59.
 
 ### Decided by the backend
 
@@ -153,3 +146,7 @@ Where S-29 or FR-15 left a rule open, the code took the narrowest reading. Omar 
 - 2026-12-01 · flagged [[FD-20 Companies Frontend Delivery]]: Now available on backend main 20c596c (local, not pushed yet): meta.ownedBusinessStatus (the stored status, or null), meta.ownedBusinessName and meta.ownedBusinessId for a business that is not ACTIVE, on GET /businesses/mine; BI-21 has the shape and the Business account row's three cases. Still not available: a setup that can be left unfinished, and the 409 E_BUSINESS_07. For /frontend
 - 2026-12-01 · backend `main` pushed to `origin` (GitLab) and `github`, a fast-forward from `5260b55` to `ea0648f`. It carries `20c596c` (this note's last change) and, merged after it by other sessions, the events read API (`a186503`) and the delegated admin routes (`ring/F-16/admin-routes`). The push entry is removed from `pending`; three remain (logos, the migration on the real databases, P14 with the setup route)
 - 2026-12-01 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-merged` · brought to backend `main` @ `ea0648f`, where `ring/F-16/admin-routes` was merged ([[BD-16 Delegated Admins Backend Delivery]]): on `GET /businesses/:id`, `rings[].myAdminLevel` and `adminRights.level` are `CONTENT_MANAGER` or `MEMBER_MANAGER`, a stored `FULL` reads as `MEMBER_MANAGER` ([[D-50 FULL stays unused until a later part adds levels|D-50]]); the highest level is `MEMBER_MANAGER` over `CONTENT_MANAGER`; the roster answers the owner and a `MEMBER_MANAGER` only (403 `E_RING_05` for a `CONTENT_MANAGER`); leaving the company ends the admin rights through the engine (`endAdminRights`), same behaviour. The *Gaps* line on three levels removed (answered by D-50); removal from a company added to *Gaps*; P15 reworded to the count. Still `done`, same three `pending` entries. [[BI-21 Companies Backend Integration]] follows in the same branch
+- 2026-12-03 · `docs/backend/M-03-shared-rings/F-15-companies/BD-15-setup-landed` · backend `main` `490c16c` (the merge of `BD-24/business/business-setup`, [[BD-24 Exhibitor Backend Delivery]]) touches this note's routes: `GET /businesses/:id` answers the owner their own `DRAFT`, with the new `setup` (the owner's, `null` for anyone else); one business per person (409 `E_BUSINESS_07` on the setup, a unique index). The P14 `pending` entry removed (built); *Gaps* lose "nothing creates a business", "one company per person" and "nothing produces a `DRAFT`". Cleared the flags of FR-24 and S-59 (2026-12-01): both built. Still `done`, two `pending` entries. [[BI-21 Companies Backend Integration]] follows in the same branch
+- 2026-12-03 · flagged [[QB-20 Companies QA Backend]]: Backend main 490c16c (BD-24's setup) changes GET /businesses/:id: its owner now reads their own DRAFT (200, with the new setup field, null for anyone else); PENDING_REVIEW, REJECTED, SUSPENDED stay 404 for the owner. One business per person: a second POST /businesses is 409 E_BUSINESS_07. Rows that expected 404 for an owner's DRAFT, or several owned businesses (B23), need re-reading; BI-21 updated. For /qa
+- 2026-12-03 · flagged [[FD-20 Companies Frontend Delivery]]: Now available on backend main 490c16c: businesses can be created (BI-27), so My companies is no longer empty; Finish setting up {name} opens GET /businesses/:id for meta.ownedBusinessId, which answers the owner their DRAFT with setup (BI-21, BI-27). One business per person (409 E_BUSINESS_07). For /frontend
+- 2026-12-03 · flagged [[Frontend Contract]]: Three new endpoints on backend main 490c16c (F-24's setup, BI-27): POST /businesses, PATCH /businesses/:id, POST /businesses/:id/finish; GET /businesses/:id adds setup and answers the owner their DRAFT; codes E_BUSINESS_07 (409), E_BUSINESS_08 (400, with missing). The Frontend API Guide's Companies section is updated. For /frontend

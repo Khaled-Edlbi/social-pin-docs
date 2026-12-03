@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-03): Three new endpoints on backend main 490c16c (F-24's setup, BI-27): POST /businesses, PATCH /businesses/:id, POST /businesses/:id/finish; GET /businesses/:id adds setup and answers the owner their DRAFT; codes E_BUSINESS_07 (409), E_BUSINESS_08 (400, with missing). The Frontend API Guide's Companies section is updated. For /frontend
+
 > ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): new error code E_EVENT_09 (404, no such session at this event: unknown, another event's, or a lounge) on PUT/DELETE /events/:id/sessions/:sessionId/save; ten F-23 operations on backend main f8b2e2f (BI-26) for the endpoint table; E_RING_ACCESS_01 / E_RING_ACCESS_02 on event mode also before the event starts. For /frontend
 
 > ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): Five new endpoints on backend main 01de38d (local, not pushed; the reads pushed with ea0648f), F-22 Events Before and F-21 Event Ring: GET /events, GET /events/:id, GET /events/:id/levels, GET /events/:id/questions, POST /events/:id/registrations (the free RSVP, with the attendee's own Event Ring, eventRingId on its answer). New codes E_EVENT_01, E_EVENT_02, E_EVENT_03, E_EVENT_05; a new optional Idempotency-Key header on the registration (API Conventions). Events leave "not yet available" except the team booking and paid orders. Frontend API Guide and BI-22 have the details. For /frontend
