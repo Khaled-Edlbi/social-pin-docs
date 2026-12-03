@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): New on backend main up to 6dfabe5 (F-24 S3, S5, S6, BI-27): the invitations, accept, decline and file requests under /businesses/:id/event-invitations, PATCH /businesses/:id/events/:eventId (a JSON boolean only), analytics, leads and leads.csv under /businesses/:id/events/:eventId; codes E_EXHIBITOR_01 (409), E_EXHIBITOR_05 (404), E_EVENT_04 (403, also a paid booth). The Frontend API Guide's Companies section is updated. For /frontend
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): New on backend main 5ba81b1 (F-24 S2, BI-27): GET and PUT /businesses/:id/events/:eventId/team; codes E_BUSINESS_09 (400), E_EXHIBITOR_02 (404), E_EXHIBITOR_03 (409), E_EXHIBITOR_04 (409); levelLabel on the pass and event mode. The Frontend API Guide's Companies section is updated. For /frontend
 
 > ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-03): Three new endpoints on backend main 490c16c (F-24's setup, BI-27): POST /businesses, PATCH /businesses/:id, POST /businesses/:id/finish; GET /businesses/:id adds setup and answers the owner their DRAFT; codes E_BUSINESS_07 (409), E_BUSINESS_08 (400, with missing). The Frontend API Guide's Companies section is updated. For /frontend

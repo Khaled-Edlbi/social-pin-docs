@@ -5,10 +5,10 @@ module: events
 feature: exhibitor
 status: current
 scope: feature
-screens: [s56, s63, s72]
+screens: [s56, s63, s64, s65, s72]
 depends: ["BD-24 Exhibitor Backend Delivery"]
 affects: ["FR-24 Exhibitor Frontend Requirements", "FD-28 Exhibitor Frontend Delivery"]
-related: ["S-59 Exhibitor Story", "BI-21 Companies Backend Integration", "BI-03 Files Upload Backend Integration", "BI-26 Events During Backend Integration", "POST /businesses", "PATCH /businesses/:id", "POST /businesses/:id/finish", "GET /businesses/:id", "GET /businesses/:id/events/:eventId/team", "PUT /businesses/:id/events/:eventId/team", "E_BUSINESS_01", "E_BUSINESS_05", "E_BUSINESS_07", "E_BUSINESS_08", "E_BUSINESS_09", "E_EXHIBITOR_02", "E_EXHIBITOR_03", "E_EXHIBITOR_04", "E_EVENT_01", "E_FILE_04"]
+related: ["S-59 Exhibitor Story", "BI-21 Companies Backend Integration", "BI-03 Files Upload Backend Integration", "BI-26 Events During Backend Integration", "BI-28 Post-Event Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-51 A lead is someone who connected or met", "B-34 Discoverable switch turns on for any string", "POST /businesses", "PATCH /businesses/:id", "POST /businesses/:id/finish", "GET /businesses/:id", "GET /businesses/:id/events/:eventId/team", "PUT /businesses/:id/events/:eventId/team", "GET /businesses/:id/event-invitations", "POST /businesses/:id/event-invitations/:eventId/accept", "POST /businesses/:id/event-invitations/:eventId/decline", "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId", "PATCH /businesses/:id/events/:eventId", "GET /businesses/:id/events/:eventId/analytics", "GET /businesses/:id/events/:eventId/leads", "GET /businesses/:id/events/:eventId/leads.csv", "E_BUSINESS_01", "E_BUSINESS_05", "E_BUSINESS_07", "E_BUSINESS_08", "E_BUSINESS_09", "E_EXHIBITOR_01", "E_EXHIBITOR_02", "E_EXHIBITOR_03", "E_EXHIBITOR_04", "E_EXHIBITOR_05", "E_EVENT_01", "E_EVENT_04", "E_FILE_04"]
 pending: []
 created: 2026-12-03
 updated: 2026-12-03
@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 **Feature:** [[F-24 Exhibitor]] · **Backend:** [[BD-24 Exhibitor Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S1]], since backend `main` `490c16c`) and the team on the stand (s63, S2, since `5ba81b1`; both pushed 2026-12-03). The rest of the exhibitor's side (the booth, *Discoverable*, analytics and leads) is not built: *Not available yet*. The company's reads (My companies, Company detail) are [[BI-21 Companies Backend Integration|BI-21]]'s.
+How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S1]], since backend `main` `490c16c`), the team on the stand (s63, S2, since `5ba81b1`), the booth (s64, s65, S3, since `056bbe7`; all three pushed 2026-12-03), *Discoverable via Gemma* (s64, S5, since `86a4826`, a JSON boolean only since `6dfabe5`) and booth analytics and leads (s65, S6, since `3f453a7`; S5, S6 and the fix on local `main`, not pushed yet). Not built: a paid booth's checkout and deck and video views: *Not available yet*. The company's reads (My companies, Company detail) are [[BI-21 Companies Backend Integration|BI-21]]'s.
 
 ## Screens → calls
 
@@ -36,6 +36,13 @@ How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S
 | s63 Team on the stand, for an event | opens it | `GET /businesses/:id/events/:eventId/team` |
 | s63 Team on the stand | adds or removes people, saves | `PUT /businesses/:id/events/:eventId/team { userIds }`, the whole list |
 | [[Screen Index#s56\|s56]] Pass, for a stand member | opens the pass | `POST /rings/:eventRingId/pass` as any attendee ([[BI-26 Events During Backend Integration\|BI-26]]); `levelLabel` reads "Exhibitor · {company}" |
+| [[Screen Index#s64\|s64]], [[Screen Index#s65\|s65]] The booth | opens it | `GET /businesses/:id/event-invitations` (one row per event that invited the company) |
+| s64 | accepts or declines the invitation | `POST /businesses/:id/event-invitations/:eventId/accept` or `…/decline` |
+| s65 File requests | uploads a file for a request | `POST /files` ([[BI-03 Files Upload Backend Integration\|BI-03]]) first, then `PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId { fileId }` |
+| s64 Discoverable via Gemma | turns the switch on or off | `PATCH /businesses/:id/events/:eventId { discoverable }`; its state is `discoverable` on the invitation row |
+| s65 Booth analytics | opens it, picks a day | `GET /businesses/:id/events/:eventId/analytics?day=` |
+| s65 Leads | opens the list, scrolls | `GET /businesses/:id/events/:eventId/leads?limit=&skip=` |
+| s65 | taps *Export leads* | `GET /businesses/:id/events/:eventId/leads.csv` once, then the share sheet |
 
 ## Flow
 
@@ -45,6 +52,10 @@ How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S
 4. **Reopening.** `GET /businesses/:id` → read `setup` and reopen at the step after `setup.setupStep`, with the fields filled.
 5. **The team.** The owner invites colleagues to the company's **card Ring** (`cardRingId` on `GET /businesses/:id`) with the Ring invitations of [[BI-17 Ring Invitations & Join Backend Integration|BI-17]]. Accepting puts them on the team, once the company is `ACTIVE`; nothing else does (not a join code, not a join request, not an invitation to another company Ring). Refetch `GET /businesses/:id` to see them.
 6. **The team on the stand.** `GET /businesses/:id/events/:eventId/team` → who is on the stand (`members`) and who could be (`available`). Let the owner pick, then `PUT` the **whole** list as `{ userIds }`; the answer is the new state. Each person put on the stand is registered for the event as an exhibitor, with their own Event Ring and pass, no ticket: their Rings and their pass need a refetch on their own phone, not the owner's.
+7. **The booth.** `GET /businesses/:id/event-invitations` → the invitations, latest event first. For an `INVITED` row: *Accept* → `POST …/accept`; a free booth (`boothPrice` `"0.00"`) answers the row `ACCEPTED`, and the stand team becomes `editable`; **a paid booth answers 403 `E_EVENT_04` today**: show "Not on sale yet" and keep the row as it was. *Decline* → `POST …/decline`. Either answer is final. Use the answer as the new row.
+8. **A file per request.** `POST /files` → `fileId`, then `PUT …/file-requests/:requestId { fileId }` → the request with `file { name, url }`. Sending another file replaces it.
+9. **Discoverable.** Read `discoverable` on the invitation row; `PATCH /businesses/:id/events/:eventId { "discoverable": true | false }` → `{ businessId, eventId, discoverable }`, the new state.
+10. **Analytics and leads.** `GET …/analytics` (today by default; `days` lists the event's days for the picker, `?day=` one of them) and `GET …/leads` paged; *Export leads* fetches `…/leads.csv` once and hands the file to the share sheet.
 
 ## Shapes that matter
 
@@ -141,11 +152,96 @@ At most 50; duplicates count once; `[]` empties the stand. `E_BUSINESS_09` and `
 { "statusCode": 409, "errorCode": "E_EXHIBITOR_04", "message": "…", "userIds": ["b2…"] }
 ```
 
+`GET /businesses/:id/event-invitations?limit=&skip=` → 200 (the house envelope, `limit` 20 by default, at most 50); a row is also the answer of accept and decline:
+
+```json
+{
+  "data": [
+    {
+      "eventId": "54227ce3…",
+      "eventName": "TechSummit '26",
+      "dates": { "startsAt": "2026-12-14T06:00:00.000Z", "endsAt": "2026-12-15T15:00:00.000Z", "timezone": "Asia/Beirut" },
+      "status": "INVITED | ACCEPTED | DECLINED",
+      "boothPrice": "900.00",
+      "currency": "USD",
+      "payment": { "status": "NONE" },
+      "booth": { "code": "A07", "hall": "Main hall" },
+      "discoverable": false,
+      "fileRequests": [
+        { "id": "…051", "label": "Trade licence", "dueAt": "2026-12-09T00:00:00.000Z", "file": null }
+      ]
+    }
+  ],
+  "meta": { "total": 1 }
+}
+```
+
+`boothPrice` is a decimal string, `"0.00"` a free booth, whose `currency` may be `null`. `payment.status` is `NONE | PAID | SIMULATED | FAILED`, always `NONE` today. `booth` is `null` until the organizer assigns it. File requests come soonest `dueAt` first, those with none last.
+
+`PUT …/file-requests/:requestId`:
+
+```json
+{ "fileId": "c7d2…" }
+```
+
+→ 200 the one request; `url` is a signed link for 15 minutes ([[D-16 Files load from signed links that expire in 15 minutes|D-16]]): fetch it when shown, refetch the list when it lapses.
+
+```json
+{ "id": "…051", "label": "Trade licence", "dueAt": "2026-12-09T00:00:00.000Z", "file": { "name": "trade-licence.pdf", "url": "https://…/files/content/…" } }
+```
+
+`PATCH /businesses/:id/events/:eventId` takes **one JSON boolean**, required; a string (`"false"` too), a number, `null`, a missing field or another field is 400 validation and nothing changes ([[B-34 Discoverable switch turns on for any string|B-34]], fixed in `6dfabe5`):
+
+```json
+{ "discoverable": true }
+```
+
+```json
+{ "businessId": "e000…032", "eventId": "54227ce3…", "discoverable": true }
+```
+
+`GET /businesses/:id/events/:eventId/analytics?day=2026-12-14` → 200, counts only:
+
+```json
+{
+  "day": "2026-12-14",
+  "timezone": "Asia/Beirut",
+  "days": ["2026-12-14", "2026-12-15"],
+  "qrScans": 12, "ringOpens": 30, "deckViews": 0, "videoViews": 0,
+  "byHour": [ { "hour": 0, "qrScans": 0, "ringOpens": 0, "deckViews": 0, "videoViews": 0 } ]
+}
+```
+
+`byHour` always has 24 rows, hours 0–23 in the event's timezone. `deckViews` and `videoViews` are always 0 today. No field names a person.
+
+`GET /businesses/:id/events/:eventId/leads` → 200, paged with `limit` (20 by default, at most 50) and `skip`, newest first:
+
+```json
+{
+  "data": [
+    {
+      "name": "Sara Azzam",
+      "pinName": "SaraAz",
+      "fields": { "headline": "Buyer", "company": "Retail Co", "phone": "+971501234567", "links": [{ "type": "WEBSITE", "label": "Site", "value": "https://retail.example" }] },
+      "via": "CONNECTED",
+      "at": "2026-12-14T10:12:00.000Z"
+    }
+  ],
+  "meta": { "total": 1 }
+}
+```
+
+`name` is `null` when the card the lead shows the owner has none; `pinName` is always there. `fields` holds only `headline`, `role`, `company`, `location`, `email`, `phone`, `links`, and **a key is absent** when that card doesn't show it: never assume a field. `via` is `CONNECTED | MET` (`MET` once meetings exist).
+
+`GET …/leads.csv` → 200 `text/csv; charset=utf-8`, `Content-Disposition: attachment; filename="leads.csv"`: every lead, a header row `name,pinName,headline,role,company,location,email,phone,links,via,at`, empty cells for what the card doesn't show, CRLF, no BOM; a cell that could read as a spreadsheet formula starts with `'` (a phone `+971…` reads `'+971…`). Hand the bytes to the share sheet as they are.
+
 ## State to keep on the client
 
 - `businessId` from step 1 (also `meta.ownedBusinessId` on `GET /businesses/mine`); cache key `business:{id}`, dropped on sign-out.
 - The step to reopen comes from `setup.setupStep`, never from local storage.
 - The stand team by (business, event): cache key `stand:{businessId}:{eventId}`; refetch on open and use `PUT`'s answer as the new state. No optimistic save.
+- The invitations: `business:{id}:eventInvitations`, refetched on focus (the organizer can assign a booth or request a file at any time); accept, decline, a file and the switch each answer with the new state, so patch the cached row from the answer.
+- Analytics `booth:{businessId}:{eventId}:analytics:{day}` and leads `booth:{businessId}:{eventId}:leads`, refetched on focus and on pull. The CSV is never cached. All dropped on sign-out.
 
 ## Errors to handle
 
@@ -163,7 +259,13 @@ The body carries `errorCode` (camelCase) beside `message`.
 | 409 | `E_EXHIBITOR_03` | stand team `PUT`: the exhibitor isn't approved yet | "Waiting for the organizer's approval"; refetch, show it read-only |
 | 400 | `E_BUSINESS_09` | stand team `PUT`: someone listed isn't the owner or on the team; `userIds` names them | refetch, mark those people "No longer on your team" |
 | 409 | `E_EXHIBITOR_04` | stand team `PUT`: someone listed is on another company's stand at this event, or registered in another role; `userIds` names them | mark those people "Already registered for this event" |
-| 400 | — (validation) | a field too long, a bad URL or phone, `null` on a field that can't be cleared; more than 50 `userIds` | the field's own message |
+| 404 | `E_EXHIBITOR_02` | booth routes: no invitation for this event, withdrawn by the organizer, the company not `ACTIVE`; a file for a declined invitation; the switch, analytics, leads: the company doesn't exhibit there | refetch the invitations; the row is gone |
+| 404 | `E_EVENT_01` | accept or decline: the event is over (or one you can't open) | "This event has ended"; refetch |
+| 409 | `E_EXHIBITOR_01` | accept or decline: the invitation is already answered | refetch, no error |
+| 403 | `E_EVENT_04` | accept a **paid** booth: not on sale until the checkout exists | "Not on sale yet"; the row stays as it was |
+| 404 | `E_EXHIBITOR_05` | file request `PUT`: no such request on this invitation | refetch the invitations |
+| 400 | `E_FILE_04` | file request `PUT`: not my file | "Choose a file you uploaded" |
+| 400 | — (validation) | a field too long, a bad URL or phone, `null` on a field that can't be cleared; more than 50 `userIds`; `discoverable` not a JSON boolean; `?day=` not a real date; `limit` over 50 | the field's own message |
 | 401 | — | the access token lapsed (a plain 401 with no code) | refresh, then sign in again |
 
 ## Rules the UI must respect
@@ -182,14 +284,22 @@ The body carries `errorCode` (camelCase) beside `message`.
 - **A visitor RSVP is taken over** by the stand: the person's existing registration becomes the stand's.
 - **Leaving the company** takes the person off its stands at events not over yet.
 - A stand member's pass shows `levelLabel` ("Exhibitor · {company}") and no price ([[BI-26 Events During Backend Integration|BI-26]]).
+- **An invitation is answered once.** Accepting a free booth approves the stand at once; declining cancels it, and a booth already assigned still shows.
+- **No "Message the organizer"**: there is no call for it.
+- **The booth shows when `booth` is not null**; before that, "Your booth is not assigned yet".
+- **Discoverable is off by default**: read it from the row, never assume on. Send `true` or `false` as JSON booleans, never as strings. It only lets Smart Match suggest the stand; it never sends a meeting request.
+- **Counts, never names**: nothing on analytics says who scanned, opened or viewed; never show a list of visitors.
+- **Leads show only what each person's card shows the company's owner**: render the keys present, nothing else; a lead with only a Pin name is normal.
+- **Export the CSV as the server sent it**, once, through the share sheet; never build it on the phone.
 
 ## Not available yet
 
-- **An exhibitor record to set a stand for**: nothing in the app makes one yet (the organizer's side, [[F-49 Exhibitors & Booths]], and S3's accept), so `GET` answers 404 `E_EXHIBITOR_02` for every event except those set up by hand or by the seed
+- **Invitations and stands come from the organizer's side**, the Dashboard ([[F-49 Exhibitors & Booths]]), not built: today only the seed makes them, so most companies see no invitation
+- **Paying for a booth** through the shared checkout (an order, `payment.status` other than `NONE`) → [[F-27 Payments & Orders]]; until then a paid booth's accept is 403 `E_EVENT_04`
+- **Deck and video views** read 0: nothing records them yet → S-59 S6
+- **"Met" leads**: every lead is `CONNECTED` until meetings exist → [[S-64 Meetings Story|S-64]]
+- The organizer's review of a file (accepted or rejected) is not sent; no notification for invitations, booths or file requests
 - Removing someone from the **team** (only from a stand), and a notification when put on or taken off a stand → S-59 S2
-- The organizer's invitations, the booth, the payment status, file requests → S-59 S3
-- *Discoverable via Gemma* → S-59 S5
-- Booth analytics, leads, the leads CSV → S-59 S6
 
 ## Checklist
 
@@ -201,3 +311,7 @@ The body carries `errorCode` (camelCase) beside `message`.
 - [ ] Colleagues are invited to the card Ring; the team list refetched after
 - [ ] The stand team saves the whole list; `editable: false` shows it read-only; `E_BUSINESS_09` and `E_EXHIBITOR_04` mark the people `userIds` names
 - [ ] A stand member's pass shows `levelLabel` and no price
+- [ ] The booth reads the invitations; accept and decline use the answer as the row; a paid booth's 403 `E_EVENT_04` shows "Not on sale yet"
+- [ ] Each file request uploads with `POST /files` then `PUT`; the file's name shows; a lapsed link refetches
+- [ ] The switch reads `discoverable` from the row and sends a JSON boolean
+- [ ] Analytics show counts by day and hour only; leads render only the keys present; the CSV goes to the share sheet as sent

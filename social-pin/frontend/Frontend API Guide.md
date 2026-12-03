@@ -366,8 +366,16 @@ business per person. How to call it: [[BI-27 Exhibitor Backend Integration]].
 | POST | `/businesses/:id/organizer-request` | The owner asks to organize events (201, no body; 403 `E_BUSINESS_05` if not the owner; 409 `E_BUSINESS_04` while one is open; 409 `E_BUSINESS_06` once approved) |
 | GET | `/businesses/:id/events/:eventId/team` | The owner reads the stand team at an event: `{ exhibitorStatus, editable, levelLabel, members[], available[] }`; 404 `E_EXHIBITOR_02` if the company doesn't exhibit there |
 | PUT | `/businesses/:id/events/:eventId/team` | The owner sets the whole stand team, `{ userIds }` (≤ 50); each is registered as an exhibitor with their own Event Ring and pass, no ticket → 200, the same body; 409 `E_EXHIBITOR_03` not approved yet, 400 `E_BUSINESS_09` not on the team, 409 `E_EXHIBITOR_04` registered otherwise (both name `userIds`) |
+| GET | `/businesses/:id/event-invitations` | The owner reads the organizers' invitations, latest event first, paged (`limit` default 20, max 50): `{ data: [{ eventId, eventName, dates, status, boothPrice, currency, payment, booth, discoverable, fileRequests[] }], meta: { total } }`; `[]` for a `DRAFT` company |
+| POST | `/businesses/:id/event-invitations/:eventId/accept` | The owner accepts → 201 the row; a free booth `ACCEPTED` and the stand approved; 403 `E_EVENT_04` for a paid booth (no checkout yet); 409 `E_EXHIBITOR_01` already answered; 404 `E_EXHIBITOR_02` no invitation, `E_EVENT_01` the event over |
+| POST | `/businesses/:id/event-invitations/:eventId/decline` | The owner declines → 201 the row `DECLINED`; the same refusals, without `E_EVENT_04` |
+| PUT | `/businesses/:id/event-invitations/:eventId/file-requests/:requestId` | The owner answers a file request with `{ fileId }` (from `POST /files`) → 200 `{ id, label, dueAt, file: { name, url } }`; 400 `E_FILE_04`, 404 `E_EXHIBITOR_05` |
+| PATCH | `/businesses/:id/events/:eventId` | The owner sets *Discoverable via Gemma* for the stand, `{ discoverable }`, **a JSON boolean only** (a string is 400) → 200 `{ businessId, eventId, discoverable }`; off by default |
+| GET | `/businesses/:id/events/:eventId/analytics` | The owner's booth counts for one day (`?day=YYYY-MM-DD`, the event's timezone): `{ day, timezone, days, qrScans, ringOpens, deckViews, videoViews, byHour[24] }`; counts only, never a person |
+| GET | `/businesses/:id/events/:eventId/leads` | The owner's leads, paged, newest first: `{ data: [{ name, pinName, fields, via, at }], meta: { total } }`; only who connected (or met) the team at the event, with only what their card shows |
+| GET | `/businesses/:id/events/:eventId/leads.csv` | Every lead as a CSV file (`text/csv`, attachment `leads.csv`), the same values, no email unless the card shows it |
 
-Accepting an invitation to a company's card Ring (`POST /rings/invitations/:id/accept`) puts you on its team once the company is `ACTIVE`. How to call the stand team: [[BI-27 Exhibitor Backend Integration]].
+Accepting an invitation to a company's card Ring (`POST /rings/invitations/:id/accept`) puts you on its team once the company is `ACTIVE`. How to call the stand team, the booth, *Discoverable*, analytics and leads: [[BI-27 Exhibitor Backend Integration]].
 
 `peopleCount` and `colleagues` are `null` when you may not see the people: show
 nothing, and never call a roster to find out. A Ring's `name` is `null` when you

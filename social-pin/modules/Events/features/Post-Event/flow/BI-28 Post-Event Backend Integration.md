@@ -37,7 +37,7 @@ How the app builds the recap s62 after an event: the numbers, the follow-ups and
 2. **The first open after the end** works the numbers out and stores them; from then on `status: "READY"` with `generatedAt`. There is no job at the event's end: the first open is the trigger, so a `PENDING` recap turns `READY` on the next open after `endsAt`.
 3. **Follow-ups.** `pendingRequests` is read live on every open (it drops as I answer them). Hide the panel at 0; *Review* lists them with the `eventId` filter, whose `meta.total` is the same number.
 4. **The Ring choice.** Offer it while my Event Ring is `isTemporary`, `disposition: "UNDECIDED"` and past `expiresAt` (`eventRingId` from `GET /events/:id` → `myRegistration`, [[BI-25 Event Ring Auto-creation Backend Integration]]); read the Ring with `GET /rings/:id`, never `GET /views/ring/:ringId`. Nothing new on the backend here: it is BI-08's disposition.
-5. **The exhibitor.** `booth` is not `null` only for someone on the team of an approved stand at the event; show Scans, Meetings and Leads. *Export leads* is not available yet (below).
+5. **The exhibitor.** `booth` is not `null` only for someone on the team of an approved stand at the event; show Scans, Meetings and Leads. *Export leads* is the owner's, on s65: `GET /businesses/:id/events/:eventId/leads.csv` ([[BI-27 Exhibitor Backend Integration|BI-27]], since backend `main` `3f453a7`). The leads list there leaves out blocks and inactive accounts, so its `total` can be lower than `booth.leads`.
 
 ## Shapes that matter
 
@@ -61,7 +61,7 @@ Before the end, someone on a booth team:
 | `meetingsHeld` | meetings at the event I took part in, completed, or scheduled and over (not declined, not absent) |
 | `badgeScansOfMe` | scans of my Event Ring's badge |
 | `pendingRequests` | the event's requests still waiting on me, live |
-| `booth.scans` | the stand's opens |
+| `booth.scans` | the stand's opens: the same number the booth analytics call `ringOpens`, not their `qrScans` (the company badge's scans), [[BI-27 Exhibitor Backend Integration\|BI-27]] |
 | `booth.meetings` | meetings held at the event by anyone on the team |
 | `booth.leads` | people who connected with or met the team at the event, each once, never the team ([[D-51 A lead is someone who connected or met|D-51]]) |
 
@@ -93,7 +93,6 @@ Sending from event mode: `POST /connections/requests { "qrToken" | "pinName" | "
 
 ## Not available yet
 
-- *Export leads* (CSV) for the booth team → [[BD-24 Exhibitor Backend Delivery]] ([[S-59 Exhibitor Story|S-59 S6]]).
 - Requests sent before `b0a41db` carry no event: they count nowhere in the recap.
 
 ## Checklist
