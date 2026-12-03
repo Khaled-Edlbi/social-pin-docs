@@ -145485,7 +145485,7 @@
       "pending": [
         {
           "person": "khaled",
-          "text": "run B1–B19 on backend main f8b2e2f; the QA agent cannot run the backend from the vault (the guard refuses its shell), so the run is made in a session in social_pin and recorded here",
+          "text": "B2–B11, B15's draft half and B16–B19 not run: the local database needs a free level (0.00, buyable, on sale) on a published event, a second published event with a free level, and a DRAFT event; then /qa runs them",
           "to": null
         }
       ],
