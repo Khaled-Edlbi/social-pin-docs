@@ -6928,6 +6928,7 @@
         "project:frontend-contract",
         "project:spec-map",
         "project:status-report-2026-10-15",
+        "qa-backend:event-ring-auto",
         "qa-backend:ring-access",
         "qa-backend:rings",
         "story:meetings",
@@ -9560,7 +9561,7 @@
     },
     "concepts": 457,
     "decisions": 51,
-    "edges": 12751,
+    "edges": 12752,
     "features": 48,
     "layerNotes": 194,
     "modules": 9,
@@ -11418,6 +11419,11 @@
       "from": "qa-backend:discover-hub",
       "kind": "affects",
       "to": "backend-integration:discover-hub"
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "affects",
+      "to": "story:event-ring-auto"
     },
     {
       "from": "qa-backend:events-before",
@@ -64072,15 +64078,6 @@
     {
       "from": "qa-backend:event-ring-auto",
       "kind": "related",
-      "to": "task:B-15",
-      "via": [
-        "E_RING_02",
-        "POST /rings/:id/disposition"
-      ]
-    },
-    {
-      "from": "qa-backend:event-ring-auto",
-      "kind": "related",
       "to": "task:B-17",
       "via": [
         "GET /views/ring/:ringId",
@@ -80368,6 +80365,15 @@
       "to": "project:status-report-2026-10-15",
       "via": [
         "DELETE /rings/:id",
+        "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "task:B-15",
+      "kind": "related",
+      "to": "qa-backend:event-ring-auto",
+      "via": [
+        "E_RING_02",
         "POST /rings/:id/disposition"
       ]
     },
@@ -125093,9 +125099,9 @@
         "approved": 2,
         "current": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 1,
         "partial": 1,
+        "passing": 1,
         "todo": 1,
         "verified": 2
       },
@@ -137559,11 +137565,10 @@
         "blocked": 3,
         "current": 3,
         "decided": 6,
-        "draft": 1,
         "in-progress": 6,
         "missing": 9,
         "partial": 3,
-        "passing": 2,
+        "passing": 3,
         "ready": 1,
         "todo": 3,
         "verified": 6
@@ -145452,7 +145457,9 @@
       "updated": null
     },
     "qa-backend:event-ring-auto": {
-      "affects": [],
+      "affects": [
+        "story:event-ring-auto"
+      ],
       "blockedBy": [],
       "card": "QB-23",
       "children": [],
@@ -145464,7 +145471,7 @@
         "backend-integration:event-ring-auto",
         "story:event-ring-auto"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "event-ring-auto",
       "foundOn": null,
@@ -145482,16 +145489,11 @@
         "feature:event-ring-auto"
       ],
       "path": "social-pin/modules/Events/features/Event Ring Auto-creation/flow/QB-23 Event Ring Auto-creation QA Backend.md",
-      "pending": [
-        {
-          "person": "khaled",
-          "text": "B2–B11, B15's draft half and B16–B19 not run: the local database needs a free level (0.00, buyable, on sale) on a published event, a second published event with a free level, and a DRAFT event; then /qa runs them",
-          "to": null
-        }
-      ],
+      "pending": [],
       "priority": null,
       "related": [
         "task:B-13",
+        "task:B-15",
         "task:B-16",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -145609,7 +145611,6 @@
         "frontend-requirements:widgets",
         "backend-integration:companies",
         "qa-backend:ring-invitations",
-        "task:B-15",
         "backend-delivery:post-event",
         "qa-backend:files",
         "frontend-requirements:photo-library",
@@ -145632,11 +145633,11 @@
         "s52",
         "s16"
       ],
-      "status": "draft",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/draft",
+        "qa-backend/passing",
         "module/events",
         "layer/qa"
       ],
@@ -151691,12 +151692,12 @@
         "decided": 50,
         "delivered": 21,
         "done": 58,
-        "draft": 19,
+        "draft": 18,
         "in-progress": 53,
         "missing": 140,
         "needs-decision": 1,
         "partial": 21,
-        "passing": 21,
+        "passing": 22,
         "ready": 2,
         "reference": 32,
         "todo": 7,
@@ -157083,6 +157084,7 @@
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:post-event",
         "frontend-delivery:post-event",
         "frontend-requirements:post-event",
@@ -157115,7 +157117,6 @@
         "backend-delivery:pincast",
         "backend-integration:pincast",
         "qa-backend:pincast",
-        "qa-backend:event-ring-auto",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
