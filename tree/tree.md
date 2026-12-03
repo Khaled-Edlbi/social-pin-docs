@@ -204,7 +204,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [FR-14 Connections Frontend Requirements](social-pin/modules/Connections/features/Connections/flow/FR-14%20Connections%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
       - 🟡 [BD-14 Connections Backend Delivery](social-pin/modules/Connections/features/Connections/flow/BD-14%20Connections%20Backend%20Delivery.md) (Backend Delivery, 1 pending note, Critical)
       - 🔵 [BI-16 Connections Backend Integration](social-pin/modules/Connections/features/Connections/flow/BI-16%20Connections%20Backend%20Integration.md) (Backend Integration, Critical)
-      - 🔴 [QB-15 Connections QA Backend](social-pin/modules/Connections/features/Connections/flow/QB-15%20Connections%20QA%20Backend.md) (QA Backend, 1 pending note, Critical)
+      - 🟢 [QB-15 Connections QA Backend](social-pin/modules/Connections/features/Connections/flow/QB-15%20Connections%20QA%20Backend.md) (QA Backend, Critical)
       - 🟡 [FD-13 Connections Frontend Delivery](social-pin/modules/Connections/features/Connections/flow/FD-13%20Connections%20Frontend%20Delivery.md) (Frontend Delivery, 3 pending notes, Critical)
       - ∅ _Connections QA Frontend_ (QA Frontend)
   - 🔵 [M-03 Shared Rings & Companies Module](social-pin/modules/Shared%20Rings%20%26%20Companies/M-03%20Shared%20Rings%20%26%20Companies%20Module.md)
