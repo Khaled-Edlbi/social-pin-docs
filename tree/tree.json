@@ -10029,12 +10029,12 @@
     },
     "concepts": 482,
     "decisions": 51,
-    "edges": 13356,
+    "edges": 13357,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
     "notes": 441,
-    "partial": 22,
+    "partial": 23,
     "placeholders": 136,
     "records": 50
   },
@@ -15688,6 +15688,11 @@
       "from": "qa-backend:connections",
       "kind": "pending",
       "to": "task:B-33"
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "pending",
+      "to": "backend-delivery:exhibitor"
     },
     {
       "from": "qa-backend:exhibitor",
@@ -68457,7 +68462,9 @@
         "GET /events/:id/exhibitors/:exhibitorId",
         "GET /events/:id/mode",
         "GET /events/:id/smart-match",
-        "POST /rings/:eventRingId/pass"
+        "PATCH /businesses/:id/events/:eventId",
+        "POST /rings/:eventRingId/pass",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -68506,7 +68513,9 @@
       "to": "backend-integration:exhibitor",
       "via": [
         "E_EVENT_01",
-        "POST /rings/:eventRingId/pass"
+        "PATCH /businesses/:id/events/:eventId",
+        "POST /rings/:eventRingId/pass",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -68649,7 +68658,8 @@
       "kind": "related",
       "to": "frontend-requirements:exhibitor",
       "via": [
-        "GET /events/:id/exhibitors/:exhibitorId"
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -68764,7 +68774,8 @@
       "via": [
         "E_EVENT_01",
         "E_RING_02",
-        "GET /events/:id/mode"
+        "GET /events/:id/mode",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -68800,7 +68811,8 @@
       "via": [
         "E_EVENT_01",
         "GET /events/:id/exhibitors",
-        "GET /events/:id/smart-match"
+        "GET /events/:id/smart-match",
+        "PATCH /businesses/:id/events/:eventId"
       ]
     },
     {
@@ -131834,8 +131846,7 @@
         "approved": 2,
         "current": 1,
         "missing": 1,
-        "partial": 1,
-        "passing": 1,
+        "partial": 2,
         "todo": 1
       },
       "scope": null,
@@ -144177,8 +144188,8 @@
         "failing": 2,
         "in-progress": 5,
         "missing": 5,
-        "partial": 4,
-        "passing": 3,
+        "partial": 5,
+        "passing": 2,
         "todo": 6,
         "verified": 6
       },
@@ -152526,7 +152537,7 @@
         "backend-integration:events-during",
         "story:events-during"
       ],
-      "effectiveStatus": "passing",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -152544,7 +152555,13 @@
         "feature:events-during"
       ],
       "path": "social-pin/modules/Events/features/Events During/flow/QB-21 Events During QA Backend.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "levelLabel on the pass and the hub (backend 5ba81b1) and Smart Match marking only a discoverable stand (86a4826): B11, B17, B31, B61 changed and B64-B67 new, not run; re-run them on backend main 6dfabe5 or later",
+          "to": "backend-delivery:exhibitor"
+        }
+      ],
       "priority": null,
       "related": [
         "backend-delivery:connections",
@@ -158621,8 +158638,8 @@
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
-        "partial": 22,
-        "passing": 21,
+        "partial": 23,
+        "passing": 20,
         "ready": 1,
         "reference": 32,
         "todo": 10,
