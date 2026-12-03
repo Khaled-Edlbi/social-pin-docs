@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/shared-rings, la
 
 # 🔌 Companies · Backend Integration
 
+> ⚠ Affected by [[QB-24 Exhibitor QA Backend]] (2026-12-03): the QB-24 run on backend 3f453a7 saw GET /businesses/mine answer meta.ownsBusiness false while ownedBusinessId and ownedBusinessStatus are set, for a company under review, rejected or suspended. Not a QB-24 row: check whether that is the contract. For /backend
+
 **Feature:** [[F-15 Companies]] · **Backend:** [[BD-15 Companies Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 How the app calls My companies (s72) and Company detail (s73), as on backend `main` `20c596c` (pushed to both remotes on 2026-12-01; the routes since `5260b55`, the owner's unfinished business on the list's `meta` since `20c596c`; the two admin levels and the roster for a `MEMBER_MANAGER` only since `ea0648f`, the merge of [[F-16 Delegated Admins]], [[BI-23 Delegated Admins Backend Integration|BI-23]]). All routes are under `/api/v1`, signed in (`Authorization: Bearer <access token>`), open to any signed-in user. **Since backend `main` `490c16c` (2026-12-03) the setup creates businesses** ([[F-24 Exhibitor]]'s routes, called as [[BI-27 Exhibitor Backend Integration|BI-27]] says), and `GET /businesses/:id` answers the owner their own `DRAFT` with `setup`.
