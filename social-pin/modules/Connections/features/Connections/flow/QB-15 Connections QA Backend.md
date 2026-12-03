@@ -3,26 +3,24 @@ id: QB-15
 type: qa-backend
 module: connections
 feature: connections
-status: failing
+status: passing
 scope: feature
 screens: [s11, s15, s17, s19, s38, s44, s45, s46, s47, s68]
 depends: ["BD-14 Connections Backend Delivery", "BI-16 Connections Backend Integration", "S-23 Connections Story"]
 affects: ["S-23 Connections Story"]
 related: ["FR-14 Connections Frontend Requirements", "BI-15 Badge & QR Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-06 Ring Members Backend Integration", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-24 One pending request per pair", "D-25 A deleted account's connections, requests and blocks end silently", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-06 Yearly rename, old name freed, case-insensitive", "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /views/qr/:token", "GET /views/user/:userId/perspectives", "GET /rings", "GET /rings/shared-with-me", "DELETE /users/me", E_BADGE_01, E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05]
-pending: ["[[B-33 A request is tagged with the event when the other person is not at it]]: B107 failing on b0a41db"]
+pending: []
 unmet: []
 created: 2026-11-09
 updated: 2026-12-03
-tags: [qa-backend, qa-backend/failing, module/connections, layer/qa]
+tags: [qa-backend, qa-backend/passing, module/connections, layer/qa]
 ---
 
 # 🧪 Connections · QA Backend
 
-> ⚠ Affected by [[B-33 A request is tagged with the event when the other person is not at it]] (2026-12-03): fixed on backend local main 60a52c3, ready for re-test (B107). Also new there: the sender's source is never EVENT (the person asked sees EVENT on Incoming, the accepted connection reads EVENT), and eventId on GET /connections/requests with direction=sent is a validation 400 ([[BI-16 Connections Backend Integration]]).
-
 > Blocked by default until [[BD-14 Connections Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** Passing on backend `main` `ebdca36`, 2026-11-09: B1–B105, all as expected
+**Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** Passing: B1–B105 on backend `main` `ebdca36` (2026-11-09), B106–B113 on backend local `main` `60a52c3` (2026-12-03), all as expected
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -218,17 +216,20 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B104 | Bassel renames his Pin name | Ana's Contacts and detail, next fetch | both show the new Pin name (keyed by `userId`, S16) | ✅ |
 | B105 | B104 | relationship with the old Pin name | the card's 404 | ✅ |
 
-### Sent from event mode (F-25, backend `main` `b0a41db`)
+### Sent from event mode (F-25, backend `main` `b0a41db`; B-33's fix `60a52c3`)
 
-Added 2026-12-03 from [[BD-25 Post-Event Backend Delivery]] and [[BI-16 Connections Backend Integration]]; the recap that reads these is [[QB-25 Post-Event QA Backend]]. Fixture: Sara and Omar both at event X (live Event Rings), Dana not at X.
+Added 2026-12-03 from [[BD-25 Post-Event Backend Delivery]] and [[BI-16 Connections Backend Integration]]; the recap that reads these is [[QB-25 Post-Event QA Backend]]. B111–B113 added with B-33's fix: the sender never sees `EVENT`, the person asked does, and the accepted connection reads `EVENT`. Fixture: Sara and Omar both at event X (live Event Rings), Dana not at X, and another attendee at X (so the tag cannot pass on "anyone else is there"); nothing pending or connected between Sara and Omar or Sara and Dana.
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B106 | Sara and Omar at X | Sara `POST /connections/requests { pinName: OmarK, eventId: X }` | 201; in the database `event_id` X, `source` `EVENT` | ✅ |
-| B107 | Dana not at X | Sara `POST /connections/requests { pinName: <Dana's>, eventId: X }` | 201, not refused; `event_id` null, `source` not `EVENT`: the answer says nothing about Dana | ❌ `event_id` X, `source` `EVENT`: [[B-33 A request is tagged with the event when the other person is not at it\|B-33]] |
+| B106 | Sara and Omar at X | Sara `POST /connections/requests { pinName: OmarK, eventId: X }` | 201; in the database `event_id` X, `source` `PIN_NAME` (how Sara addressed Omar; B-33); the answer's `source` is `PIN_NAME`, never `EVENT` | ✅ |
+| B107 | Dana not at X | Sara `POST /connections/requests { pinName: <Dana's>, eventId: X }` | 201, not refused; `event_id` null, `source` `PIN_NAME`; the answer is shaped as B106's: it says nothing about Dana | ✅ on `60a52c3` (failed on `b0a41db`: [[B-33 A request is tagged with the event when the other person is not at it\|B-33]], fixed) |
 | B108 | — | `POST /connections/requests` with `eventId: "nope"` | 400, validation | ✅ |
 | B109 | B106, and Omar has a request from Dana sent without `eventId` | Omar `GET /connections/requests?direction=incoming&eventId=X` | only Sara's request; `meta.total: 1`; without `eventId` both are listed | ✅ |
 | B110 | — | `GET /connections/requests?direction=incoming&eventId=nope` | 400, validation | ✅ |
+| B111 | B106 | Omar `GET /connections/requests?direction=incoming`; Sara `GET /connections/requests?direction=sent` | Omar sees Sara's request with `source: "EVENT"`; Sara sees it, and B107's, with `source: "PIN_NAME"` (B-33) | ✅ |
+| B112 | — | Sara `GET /connections/requests?direction=sent&eventId=X` | 400, validation (`eventId` works only with `direction=incoming`), no `errorCode` | ✅ |
+| B113 | B106 | Omar accepts it; then each reads the connection (`GET /connections` row and the connection detail) | `source: "EVENT"` for both | ✅ |
 
 ## State diagram
 
@@ -289,3 +290,5 @@ On `ebdca36` the bodies carry `statusCode`, `message`, `error`, `path` and `time
 - Waiting: blocking a colleague from a Ring's roster (BD-14 `pending`, not on `main`) gets rows when it merges. S-23 also needs [[Connections QA Frontend]] before it can be fulfilled.
 - 2026-12-03 · `docs/qa/M-02-connections/F-14-connections/QB-15-event-id-rows` · B106–B110 added for `eventId` (BD-25, backend `main` `b0a41db`), not run: in `pending` until a run on that build or later. The BD-25 flag cleared.
 - Run on: 2026-12-03 · build: backend `main` `b0a41db` (exported alone; `typecheck` clean, `pnpm test` 1,843/1,843; 24 migrations on a fresh database), B106–B110 only, with [[QB-25 Post-Event QA Backend]]'s run · result: **failing** · failing rows: B107 · story parts unmet: none · bugs: [[B-33 A request is tagged with the event when the other person is not at it|B-33]]. B106, B108–B110 as expected; B107 tagged a request to Dana, who is not at X (the same cause as QB-25 B8). B1–B105 not re-run: they stand from the 2026-11-09 run on `ebdca36`. `passing` → `failing`; back to `passing` when B-33's re-test passes.
+- 2026-12-03 · `docs/qa/M-02-connections/F-14-connections/QB-15-rerun` · B106 rewritten to B-33's fixed contract (`source` keeps how the request was addressed) and B111–B113 added (the person asked sees `EVENT`, the sender never does; no `eventId` on Sent; the accepted connection reads `EVENT`).
+- Run on: 2026-12-03 · build: backend local `main` `60a52c3`, B-33's fix (exported alone; `typecheck` clean, `pnpm test` 1,962/1,962; 27 migrations on a fresh database), B106–B113 only, with [[QB-25 Post-Event QA Backend]]'s re-run · result: **passing** · failing rows: none · story parts unmet: none · bugs: none open ([[B-33 A request is tagged with the event when the other person is not at it|B-33]] fixed). B107 now sends the request to Dana untagged, with the same `PIN_NAME` answer as B106. B1–B105 not re-run: they stand from the 2026-11-09 run on `ebdca36`. B-33's `pending` entry and its flag cleared. `failing` → `passing`.

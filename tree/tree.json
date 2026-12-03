@@ -3532,7 +3532,18 @@
         "decision:D-27",
         "frontend-requirements:connections",
         "needs-decision:ND-13",
+        "qa-backend:connections",
         "story:connections"
+      ],
+      "owner": null
+    },
+    "GET /connections/requests?direction=sent&eventId=X": {
+      "containers": [
+        "feature:connections"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:connections"
       ],
       "owner": null
     },
@@ -10032,9 +10043,9 @@
       "qa": 30,
       "shared": 10
     },
-    "concepts": 482,
+    "concepts": 483,
     "decisions": 51,
-    "edges": 13357,
+    "edges": 13356,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
@@ -15683,11 +15694,6 @@
       "from": "frontend-delivery:view-as",
       "kind": "pending",
       "to": "story:widgets"
-    },
-    {
-      "from": "qa-backend:connections",
-      "kind": "pending",
-      "to": "task:B-33"
     },
     {
       "from": "qa-backend:exhibitor",
@@ -130958,9 +130964,9 @@
         "approved": 2,
         "current": 1,
         "decided": 13,
-        "failing": 1,
         "missing": 1,
         "partial": 2,
+        "passing": 1,
         "verified": 13
       },
       "scope": null,
@@ -144012,10 +144018,10 @@
         "approved": 2,
         "current": 1,
         "decided": 13,
-        "failing": 1,
         "in-progress": 1,
         "missing": 1,
         "partial": 2,
+        "passing": 1,
         "verified": 13
       },
       "scope": null,
@@ -151324,7 +151330,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -151345,13 +151351,7 @@
         "feature:connections"
       ],
       "path": "social-pin/modules/Connections/features/Connections/flow/QB-15 Connections QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "B107 failing on b0a41db",
-          "to": "task:B-33"
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-13",
@@ -151538,11 +151538,11 @@
         "s47",
         "s68"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/failing",
+        "qa-backend/passing",
         "module/connections",
         "layer/qa"
       ],
@@ -158650,12 +158650,12 @@
         "delivered": 22,
         "done": 60,
         "draft": 18,
-        "failing": 3,
+        "failing": 2,
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
         "partial": 22,
-        "passing": 21,
+        "passing": 22,
         "ready": 2,
         "reference": 32,
         "todo": 9,
