@@ -3,7 +3,7 @@ id: B-33
 type: bug
 module: events
 feature: post-event
-status: todo
+status: in-progress
 priority: high
 effort: S
 foundOn: "BI-28 Post-Event Backend Integration"
@@ -14,12 +14,12 @@ related: ["BI-28 Post-Event Backend Integration", "BI-16 Connections Backend Int
 pending: []
 created: 2026-12-03
 updated: 2026-12-03
-tags: [bug, bug/todo, module/events, priority/high]
+tags: [bug, bug/in-progress, module/events, priority/high]
 ---
 
-# ⬜ B-33 · A request is tagged with the event when the other person is not at it
+# 🟡 B-33 · A request is tagged with the event when the other person is not at it
 
-**Found against:** [[BI-28 Post-Event Backend Integration]] · **Feature:** [[F-25 Post-Event]] · **Status:** To do · **Priority:** High · **Deadline:** — · **Effort:** S
+**Found against:** [[BI-28 Post-Event Backend Integration]] · **Feature:** [[F-25 Post-Event]] · **Status:** In progress · **Priority:** High · **Deadline:** — · **Effort:** S
 
 **Found by:** [[QB-25 Post-Event QA Backend]] row B8, and [[QB-15 Connections QA Backend]] row B107, on build backend `main` `b0a41db` (2026-12-03).
 
