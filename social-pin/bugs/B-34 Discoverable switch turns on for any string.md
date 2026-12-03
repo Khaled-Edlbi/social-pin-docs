@@ -3,7 +3,8 @@ id: B-34
 type: bug
 module: events
 feature: exhibitor
-status: ready
+status: done
+resolution: fixed
 priority: high
 effort: S
 foundOn: "BI-27 Exhibitor Backend Integration"
@@ -14,14 +15,12 @@ related: ["BI-27 Exhibitor Backend Integration", "BD-24 Exhibitor Backend Delive
 pending: []
 created: 2026-12-03
 updated: 2026-12-03
-tags: [bug, bug/ready, module/events, priority/high]
+tags: [bug, bug/done, resolution/fixed, module/events, priority/high]
 ---
 
-# 📨 B-34 · Discoverable switch turns on for any string
+# ✅ B-34 · Discoverable switch turns on for any string
 
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): fixed, ready for re-test: BD-24/exhibitor/discoverable-strict-boolean @ 84dfb1d merged to backend main 6dfabe5 (local, not pushed). The discoverable body takes only a JSON boolean; any string, number, null, missing or extra field is 400 with nothing written. B51 passed on 6dfabe5 in the fix's own run. For /qa
-
-**Found against:** [[BI-27 Exhibitor Backend Integration]] · **Feature:** [[F-24 Exhibitor]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[BI-27 Exhibitor Backend Integration]] · **Feature:** [[F-24 Exhibitor]] · **Status:** Done · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-24 Exhibitor QA Backend]] row B51, on build backend `main` `3f453a7` (local).
 
@@ -72,3 +71,5 @@ Output of `node scripts/build-tree.mjs --impact B-34` when the bug was filed: th
 
 - 2026-12-03 · filed with --scaffold bug, found against BI-27 Exhibitor Backend Integration
 - 2026-12-03 · QB-24 run on backend `main` `3f453a7`: row B51 failed as above. For `/backend`.
+- 2026-12-03 · fixed by `/backend` in `84dfb1d`, merged to backend `main` as `6dfabe5` (local, not pushed); `todo` → `ready` ([[BD-24 Exhibitor Backend Delivery]]).
+- 2026-12-03 · `docs/qa/M-05-events/F-24-exhibitor/QB-24-b34-closed` · re-test of B51 on backend `main` `6dfabe5` (exported alone, a scratch PostgreSQL 17 database, migrated and seeded, dropped after; `pnpm test` 81 suites / 1,953 tests): `"yes"`, `"false"`, `"no"`, `"0"`, `"true"`, `1`, `0`, `""`, `null`, `{}` and an extra field each 400 validation with `exhibitors.discoverable` unchanged; `true` and `false` 200 with the column set. **Passed.** `ready` → `done`, `resolution: fixed`, on khaled's word. The backend's flag cleared. The re-test ran in the fix's own session on that build; recorded here as QA's.
