@@ -18,7 +18,7 @@ tags: [backend-delivery, backend-delivery/done, module/events, layer/backend]
 
 # ✅ Event Ring Auto-creation · Backend Delivery
 
-**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Done · **Integration guide:** [[BI-25 Event Ring Auto-creation Backend Integration]] · **Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] (approved 2026-11-30) · **QA:** [[Event Ring Auto-creation QA Backend]]
+**Feature:** [[F-21 Event Ring Auto-creation]] · **Status:** Done · **Integration guide:** [[BI-25 Event Ring Auto-creation Backend Integration]] · **Requirements:** [[FR-21 Event Ring Auto-creation Frontend Requirements]] (approved 2026-11-30) · **QA:** [[QB-23 Event Ring Auto-creation QA Backend]]
 
 What the backend shipped for [[S-47 Event Ring Auto-creation Story]] S1 and S6 (and S2's `eventRingId`), and how it works, as on backend `main` `01de38d` (pushed to `origin`), the merge of `events/F-22/free-rsvp-registration`: `73bb034` (the registration points at the attendee's Ring), `8dde99a` (the Ring made in the registration), then `4a76e4e` (the free RSVP that makes it, [[BD-22 Events Before Backend Delivery|BD-22]]). The Ring is made after a **free RSVP** only: the paid path ([[BD-27 Payments & Orders Backend Delivery|BD-27]]) is not built.
 

@@ -319,6 +319,7 @@
     "qa-backend:connections": "QB-15",
     "qa-backend:counts": "QB-07",
     "qa-backend:discover-hub": "QB-18",
+    "qa-backend:event-ring-auto": "QB-23",
     "qa-backend:events-before": "QB-22",
     "qa-backend:events-during": "QB-21",
     "qa-backend:files": "QB-06",
