@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Exhibitor · User Story
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S2 shipped on backend main 5ba81b1. Readings the code took that S-59 does not settle: only an invitation to the card Ring of an ACTIVE company puts someone on the team (not a join code or join request); the stand is for the team (owner and ACTIVE team rows); the team can be set only once the exhibitor is APPROVED; a held visitor RSVP is taken over by the stand, and taking someone off cancels it; the exhibitor level's staff passes are not a cap (50 per save); a person taken off keeps their Event Ring but event mode and the pass close; leaving the company ends their stand places at events not over. For /pm
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S1 shipped on backend main 490c16c. Two readings the code took on S-59's open questions, until they are decided: (1) a draft's Ring is listed in its owner's GET /rings before Finish, with no members; (2) a company PENDING_REVIEW, REJECTED or SUSPENDED is 404 E_BUSINESS_01 on GET, PATCH and Finish, its owner included, and still counts for one per person; only GET /businesses/mine tells the owner it exists. Also taken: going back to an earlier step never lowers setupStep. For /pm
 
 **Feature:** [[F-24 Exhibitor]] · **Status:** Approved 2026-11-30 by Omar Fostok, rewritten that day against the app as built and his decisions (first approved 2026-10-25 by khaled); how the setup saves added 2026-12-01 on his decision · **Frontend Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **API Integration:** not yet (backend not built)

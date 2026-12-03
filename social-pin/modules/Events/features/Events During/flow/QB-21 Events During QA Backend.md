@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/events, layer/qa]
 
 # 🧪 Events During · QA Backend
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Backend main 5ba81b1 (F-24 S2) adds levelLabel to POST /rings/:eventRingId/pass and GET /events/:id/mode; for a stand team member (role EXHIBITOR, on a stand) ticket.type reads Exhibitor · {company} and ticket.price and currency are null. Pass and hub rows may need the new field; QB-21 was run before it. For /qa
+
 **Feature:** [[F-23 Events During]] · **Verifies:** [[BD-23 Events During Backend Delivery]] against [[S-53 Events During Story]] and [[FR-23 Events During Frontend Requirements]], with the shapes, errors and rules of [[BI-26 Events During Backend Integration]] · **Verdict:** Passing on backend `main` `f8b2e2f`, 2026-12-03: B1–B63, all as expected
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.

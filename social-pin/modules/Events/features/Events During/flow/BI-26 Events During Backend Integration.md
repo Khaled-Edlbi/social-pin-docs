@@ -11,7 +11,7 @@ affects: ["FD-27 Events During Frontend Delivery"]
 related: ["FR-21 Event Ring Auto-creation Frontend Requirements", "BI-22 Events Before Backend Integration", "BI-25 Event Ring Auto-creation Backend Integration", "BI-15 Badge & QR Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "GET /events/:id/mode", "POST /rings/:eventRingId/pass", "GET /events/:id/exhibitors", "GET /events/:id/exhibitors/:exhibitorId", "DELETE /events/:id/exhibitors/:exhibitorId/save", "GET /events/:id/catalogue", "DELETE /events/:id/sessions/:sessionId/save", "GET /events/:id/smart-match", "E_EVENT_01", "E_EVENT_09", "E_RING_02", "E_AUTH_04"]
 pending: []
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [backend-integration, backend-integration/current, module/events, layer/backend]
 ---
 
@@ -53,7 +53,7 @@ Written by the **backend** team for the frontend: how to call what was delivered
 ```json
 {
   "event": { "id": "uuid", "name": "TechSummit ’26", "startsAt": "…", "endsAt": "…", "timezone": "Asia/Beirut" },
-  "pass": { "level": { "id": "uuid", "name": "Standard pass" } },
+  "pass": { "level": { "id": "uuid", "name": "Standard pass" }, "levelLabel": "Standard pass | Exhibitor · Acme | null" },
   "scheduleOpensAt": "… | null",
   "exhibitorCount": 42, "boothCount": 40, "smartMatchCount": 7,
   "lounges": [{ "id": "uuid", "name": "Investor lounge", "startsAt": "…", "endsAt": "…", "room": "Hall B | null",
@@ -64,7 +64,7 @@ Written by the **backend** team for the frontend: how to call what was delivered
 }
 ```
 
-`pass.level` is `null` when the registration has no level. `pass` carries **no code**: the code comes only from the pass route. `meetings` is always `null` for now: hide the meetings counts. `upgradesOnSale: false` (production until Stripe) → "Not on sale yet".
+`pass.level` is `null` when the registration has no level. Show **`pass.levelLabel`** as the level's words (since backend `main` `5ba81b1`): the level's name, or "Exhibitor · {company}" for a stand team member ([[BI-27 Exhibitor Backend Integration|BI-27]]); `null` with no level. `pass` carries **no code**: the code comes only from the pass route. `meetings` is always `null` for now: hide the meetings counts. `upgradesOnSale: false` (production until Stripe) → "Not on sale yet".
 
 `POST /rings/:eventRingId/pass` (no body) → 201:
 
@@ -72,13 +72,14 @@ Written by the **backend** team for the frontend: how to call what was delivered
 {
   "code": "32 base64url characters", "issuedAt": "…", "expiresAt": "… (issuedAt + 60 s)",
   "level": { "id": "uuid", "name": "Standard pass" },
+  "levelLabel": "Standard pass",
   "event": { "id": "uuid", "name": "TechSummit ’26", "endsAt": "…", "timezone": "Asia/Beirut" },
   "ticket": { "type": "Standard pass", "orderRef": null, "purchasedAt": "…", "price": "0.00", "currency": "USD", "simulated": false },
   "access": { "days": ["2026-12-13", "2026-12-14"], "halls": [], "included": ["All talks", "Expo hall"], "notIncluded": ["Investor lounge"] }
 }
 ```
 
-Draw the QR from `code` as it is; it is not a link. The note's date is `event.endsAt` in `event.timezone`. `orderRef` is always `null`, `simulated` always `false`, `halls` always `[]` for now.
+Draw the QR from `code` as it is; it is not a link. Show `levelLabel` as the level's words: for a stand team member it reads "Exhibitor · {company}", `ticket.type` reads the same, and `ticket.price` and `ticket.currency` are `null` (no ticket was bought, [[BI-27 Exhibitor Backend Integration|BI-27]]). The note's date is `event.endsAt` in `event.timezone`. `orderRef` is always `null`, `simulated` always `false`, `halls` always `[]` for now.
 
 `GET /events/:id/exhibitors` → `{ data, meta: { total } }`, `limit` 20, at most 50:
 

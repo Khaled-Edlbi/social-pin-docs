@@ -344,7 +344,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
     - 🔵 [F-24 Exhibitor](social-pin/modules/Events/features/Exhibitor/F-24%20Exhibitor.md) (release No release)
       - 👍 [S-59 Exhibitor Story](social-pin/modules/Events/features/Exhibitor/S-59%20Exhibitor%20Story.md) (User Story)
       - 👍 [FR-24 Exhibitor Frontend Requirements](social-pin/modules/Events/features/Exhibitor/flow/FR-24%20Exhibitor%20Frontend%20Requirements.md) (Frontend Requirements)
-      - 🟡 [BD-24 Exhibitor Backend Delivery](social-pin/modules/Events/features/Exhibitor/flow/BD-24%20Exhibitor%20Backend%20Delivery.md) (Backend Delivery, 5 pending notes)
+      - 🟡 [BD-24 Exhibitor Backend Delivery](social-pin/modules/Events/features/Exhibitor/flow/BD-24%20Exhibitor%20Backend%20Delivery.md) (Backend Delivery, 4 pending notes)
       - 🔵 [BI-27 Exhibitor Backend Integration](social-pin/modules/Events/features/Exhibitor/flow/BI-27%20Exhibitor%20Backend%20Integration.md) (Backend Integration)
       - ∅ _Exhibitor QA Backend_ (QA Backend)
       - ⬜ [FD-28 Exhibitor Frontend Delivery](social-pin/modules/Events/features/Exhibitor/flow/FD-28%20Exhibitor%20Frontend%20Delivery.md) (Frontend Delivery)
