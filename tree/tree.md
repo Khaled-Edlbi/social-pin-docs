@@ -310,7 +310,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
     - 🔵 [F-21 Event Ring Auto-creation](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/F-21%20Event%20Ring%20Auto-creation.md) (release No release)
       - 👍 [S-47 Event Ring Auto-creation Story](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/S-47%20Event%20Ring%20Auto-creation%20Story.md) (User Story)
       - 👍 [FR-21 Event Ring Auto-creation Frontend Requirements](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/FR-21%20Event%20Ring%20Auto-creation%20Frontend%20Requirements.md) (Frontend Requirements)
-      - 🟡 [BD-21 Event Ring Auto-creation Backend Delivery](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/BD-21%20Event%20Ring%20Auto-creation%20Backend%20Delivery.md) (Backend Delivery, 3 pending notes)
+      - 🟡 [BD-21 Event Ring Auto-creation Backend Delivery](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/BD-21%20Event%20Ring%20Auto-creation%20Backend%20Delivery.md) (Backend Delivery, 2 pending notes)
       - 🔵 [BI-25 Event Ring Auto-creation Backend Integration](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/BI-25%20Event%20Ring%20Auto-creation%20Backend%20Integration.md) (Backend Integration)
       - ∅ _Event Ring Auto-creation QA Backend_ (QA Backend)
       - ⬜ [FD-25 Event Ring Auto-creation Frontend Delivery](social-pin/modules/Events/features/Event%20Ring%20Auto-creation/flow/FD-25%20Event%20Ring%20Auto-creation%20Frontend%20Delivery.md) (Frontend Delivery)
