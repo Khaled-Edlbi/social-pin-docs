@@ -3387,8 +3387,7 @@
       "containers": [
         "feature:connections",
         "feature:post-event",
-        "project:frontend-api-guide",
-        "task:B-33"
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
@@ -3396,8 +3395,7 @@
         "backend-delivery:post-event",
         "backend-integration:connections",
         "backend-integration:post-event",
-        "project:frontend-api-guide",
-        "task:B-33"
+        "project:frontend-api-guide"
       ],
       "owner": "feature:connections"
     },
@@ -89116,7 +89114,6 @@
       "kind": "related",
       "to": "backend-delivery:connections",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89133,7 +89130,6 @@
       "kind": "related",
       "to": "backend-delivery:post-event",
       "via": [
-        "GET /connections/requests",
         "GET /events/:id/summary",
         "POST /connections/requests"
       ]
@@ -89143,7 +89139,6 @@
       "kind": "related",
       "to": "backend-integration:connections",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89160,7 +89155,6 @@
       "kind": "related",
       "to": "backend-integration:post-event",
       "via": [
-        "GET /connections/requests",
         "GET /events/:id/summary",
         "POST /connections/requests"
       ]
@@ -89282,7 +89276,6 @@
       "kind": "related",
       "to": "qa-backend:connections",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -89307,7 +89300,6 @@
       "kind": "related",
       "to": "qa-backend:post-event",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -95001,7 +94993,6 @@
       "kind": "shares",
       "to": "task:B-33",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -100795,7 +100786,6 @@
       "kind": "shares",
       "to": "task:B-33",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -104309,7 +104299,6 @@
       "kind": "shares",
       "to": "task:B-33",
       "via": [
-        "GET /connections/requests",
         "POST /connections/requests"
       ]
     },
@@ -124805,9 +124794,7 @@
       "labels": [],
       "layer": "backend",
       "module": "events",
-      "openBugs": [
-        "task:B-33"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:post-event"
@@ -133171,10 +133158,9 @@
         "current": 1,
         "decided": 1,
         "delivered": 1,
-        "done": 1,
+        "done": 2,
         "failing": 1,
         "missing": 1,
-        "ready": 1,
         "todo": 1,
         "verified": 1
       },
@@ -144205,13 +144191,12 @@
         "current": 5,
         "decided": 6,
         "delivered": 1,
-        "done": 2,
+        "done": 3,
         "failing": 2,
         "in-progress": 5,
         "missing": 5,
         "partial": 4,
         "passing": 3,
-        "ready": 1,
         "todo": 5,
         "verified": 6
       },
@@ -158648,7 +158633,7 @@
         "current": 12,
         "decided": 50,
         "delivered": 22,
-        "done": 60,
+        "done": 61,
         "draft": 18,
         "failing": 3,
         "in-progress": 52,
@@ -158656,7 +158641,7 @@
         "needs-decision": 1,
         "partial": 22,
         "passing": 21,
-        "ready": 2,
+        "ready": 1,
         "reference": 32,
         "todo": 9,
         "verified": 54
@@ -165655,7 +165640,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "post-event",
       "foundOn": "BI-28 Post-Event Backend Integration",
@@ -165718,18 +165703,19 @@
         "qa-backend:counts"
       ],
       "release": null,
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
         "s62",
         "s46"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "The fix is the backend's: /backend sets this bug in-progress when it starts and ready when the fix is on main; QA re-runs QB-25 B8, B9 and QB-15 B107 on that build and closes or reopens it.",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
+        "resolution/fixed",
         "module/events",
         "priority/high"
       ],
