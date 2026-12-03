@@ -3,21 +3,23 @@ id: FR-25
 type: frontend-requirements
 module: events
 feature: post-event
-status: ready
+status: approved
 scope: feature
 screens: [s62, s16, s14, s46]
+approvedBy: "khaled"
+approvedAt: 2026-12-03
 owner: "Omar Fostok"
 depends: ["S-62 Post-Event Story"]
 affects: ["BD-25 Post-Event Backend Delivery"]
 related: ["D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "FR-11 Rings Frontend Requirements", "FR-14 Connections Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-24 Exhibitor Frontend Requirements", "BI-08 Rings Backend Integration", "S-23 Connections Story", "S-59 Exhibitor Story"]
 created: 2026-10-18
-updated: 2026-11-30
-tags: [frontend-requirements, frontend-requirements/ready, module/events, layer/frontend]
+updated: 2026-12-03
+tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
 # 📨 Post-Event · Frontend Requirements
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Ready, 2026-11-30 (waiting on the backend's review) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers ❌ ([[BD-25 Post-Event Backend Delivery]]) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
+**Feature:** [[F-25 Post-Event]] · **Status:** Approved by the backend 2026-12-03 (three contract lines corrected, see *Log*) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers ❌ ([[BD-25 Post-Event Backend Delivery]]) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
 
 What the client needs from the backend to build every part of [[S-62 Post-Event Story]], S1 to S5, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and Omar Fostok's decisions of that day.
 
@@ -46,7 +48,7 @@ What the client needs from the backend to build every part of [[S-62 Post-Event 
 - **The real flow** ([[FR-11 Rings Frontend Requirements|FR-11]]): "Keep it", "Merge into…", "Let it go", nothing picked to start with; the merge targets from `GET /rings` ✅ (my other live Rings, not Public); the confirmations; `POST /rings/:id/disposition` ✅ with `{ disposition: KEEP }`, `{ disposition: MERGE, mergedIntoRingId }` or `{ disposition: AUTO_DELETE }`; then the motion, `GET /rings` refreshed, the message.
 - The recap's choice **calls the same disposition** for the attendee's Event Ring (`eventRingId` from [[FR-21 Event Ring Auto-creation Frontend Requirements|FR-21]]); no second choice.
 - **Read through the owner's path:** `GET /rings/:id` ✅; never `GET /views/ring/:ringId` (404 `E_RING_ACCESS_02` once ended).
-- Offered only while the Ring is undecided (`dispositionPending`); where it shows: the recap, My Rings "Decide", the Ring page's banner.
+- Offered only while the Ring is undecided: `isTemporary`, `disposition: UNDECIDED` and `expiresAt` past, on `GET /rings` / `GET /rings/:id` ✅ ([[BI-08 Rings Backend Integration|BI-08]]; there is no `dispositionPending` field); where it shows: the recap, My Rings "Decide", the Ring page's banner.
 - **The business Ring gets no choice** (S5): only the member's own Event Ring.
 
 ## Endpoints required
@@ -76,8 +78,8 @@ What the client needs from the backend to build every part of [[S-62 Post-Event 
 |---|---|---|---|
 | 400 | `E_RING_07` | merge | "That Ring can't take them. Choose another of your Rings."; Merge stays picked, the target cleared |
 | 404 | `E_RING_02` | the disposition, the owner's read | "This Ring is no longer available"; My Rings refreshes |
-| 409 | `E_RING_10` | the disposition | already decided: refresh My Rings, the standard message |
-| 404 | `E_EVENT_01` (proposed) | the summary | the recap without numbers; the Ring choice still works |
+| 409 | `E_RING_10` | the disposition | not a temporary Ring whose window has ended (kept already, or not ended yet; a MERGE or AUTO_DELETE can still be changed while the Ring stays temporary): refresh My Rings, the standard message |
+| 404 | `E_EVENT_01` | the summary | the recap without numbers; the Ring choice still works |
 | 401 | `E_AUTH_04` | all | sign in again |
 
 ## Blocked by
@@ -89,8 +91,9 @@ What the client needs from the backend to build every part of [[S-62 Post-Event 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-03
 
 ## Log
 
 - 2026-11-30 · `tickets/frontend/M-05-events/F-25-post-event/FR-25-rewrite-ready` · rewritten from [[S-62 Post-Event Story]] (approved 2026-11-30) and Omar Fostok's decisions: the recap's three counts (new connections, meetings held, badge scans of me; the exhibitor's scans, meetings and leads, D-51) from the stored event summary; the follow-up only the event's pending connection requests, opening s46; the Event Ring choice the real "Event ended" flow on `POST /rings/:id/disposition`, the attendee's alone (D-45), read through `GET /rings/:id`; no choice for the business Ring; no certificate, LinkedIn or Gemma. The old lines and the links to the old Post-Event · S6, S-59 · S4 and Connections · S19–S24 dropped; its three flags cleared (S-62, S-59, S-23). Set `ready` (📨) on Omar Fostok's word for the backend's review; flagged [[BD-25 Post-Event Backend Delivery]]
+- 2026-12-03 · `tickets/backend/M-05-events/F-25-post-event/FR-25-accepted` · backend review of the `ready` list against [[S-62 Post-Event Story]] (approved 2026-11-30, S1–S5), D-45, D-51 and backend `main` `f8b2e2f`: `ready` → `approved` by khaled. Every ask matches the story and the decisions; the ✅ rows exist on `main` (`POST /rings/:id/disposition` with `KEEP` / `MERGE` + `mergedIntoRingId` / `AUTO_DELETE`, `GET /rings`, `GET /rings/:id`, `GET /connections/requests?direction=incoming`, `eventRingId` on the registration and the event detail) and the ❌ rows are still to build (`GET /events/:id/summary`: `EventSummary` is modelled, `metrics` JSON per event and user, nothing writes it; the `eventId` filter: a request carries only `source: EVENT` today, not which event). Three contract lines corrected: (1) the choice's gate is `isTemporary`, `disposition: UNDECIDED` and `expiresAt` past, as [[BI-08 Rings Backend Integration|BI-08]] says; there is no `dispositionPending` field; (2) `E_EVENT_01` is not proposed: it exists, 404 for an event nobody can open, and the summary reuses it; (3) 409 `E_RING_10` means not a temporary Ring whose window has ended, not "already decided": a `MERGE` or `AUTO_DELETE` can still be changed while the Ring stays temporary, only a `KEEP` closes it. For `/frontend`, outside the rows: the error body already carries `errorCode` (camelCase, on `main` since `70068f3`), so *Error states* can branch on it for every route now; and a lapsed access token is a plain 401 with no code, `E_AUTH_04` is the refresh token's. [[BD-25 Post-Event Backend Delivery]] → `in-progress`; flagged [[S-62 Post-Event Story]] (`E_RING_10`'s meaning).

@@ -12,7 +12,7 @@ tags: [feature, module/events]
 
 # Post-Event
 
-**Backend:** TODO · **Module:** [[M-05 Events Module|Events]]
+**Backend:** In progress (FR-25 approved 2026-12-03; the disposition on `main`, the recap's summary not yet) · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[Post-Event Backend Integration|Backend Integration]] · [[FD-29 Post-Event Frontend Delivery|Frontend Delivery]] · [[Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]
 
