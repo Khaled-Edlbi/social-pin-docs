@@ -338,7 +338,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [FR-23 Events During Frontend Requirements](social-pin/modules/Events/features/Events%20During/flow/FR-23%20Events%20During%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🟡 [BD-23 Events During Backend Delivery](social-pin/modules/Events/features/Events%20During/flow/BD-23%20Events%20During%20Backend%20Delivery.md) (Backend Delivery, 6 pending notes)
       - 🔵 [BI-26 Events During Backend Integration](social-pin/modules/Events/features/Events%20During/flow/BI-26%20Events%20During%20Backend%20Integration.md) (Backend Integration)
-      - 🟡 [QB-21 Events During QA Backend](social-pin/modules/Events/features/Events%20During/flow/QB-21%20Events%20During%20QA%20Backend.md) (QA Backend, 1 pending note)
+      - 🟢 [QB-21 Events During QA Backend](social-pin/modules/Events/features/Events%20During/flow/QB-21%20Events%20During%20QA%20Backend.md) (QA Backend)
       - ⬜ [FD-27 Events During Frontend Delivery](social-pin/modules/Events/features/Events%20During/flow/FD-27%20Events%20During%20Frontend%20Delivery.md) (Frontend Delivery)
       - ∅ _Events During QA Frontend_ (QA Frontend, blocked by FD-27 Events During Frontend Delivery)
     - 🔵 [F-24 Exhibitor](social-pin/modules/Events/features/Exhibitor/F-24%20Exhibitor.md) (release No release)
