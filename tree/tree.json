@@ -76,6 +76,7 @@
     "B-30 Connect from a Discover search row is refused for a person you can't already open": "task:B-30",
     "B-31 PinCast results offer Connect again for a person I already asked": "task:B-31",
     "B-32 A live PinCast outlives its session": "task:B-32",
+    "B-33 A request is tagged with the event when the other person is not at it": "task:B-33",
     "BD-01 Account Backend Delivery": "backend-delivery:account",
     "BD-02 Auth & Sign-up Backend Delivery": "backend-delivery:auth",
     "BD-03 Counts Backend Delivery": "backend-delivery:counts",
@@ -503,6 +504,7 @@
     "B-30": "task:B-30",
     "B-31": "task:B-31",
     "B-32": "task:B-32",
+    "B-33": "task:B-33",
     "BD-01": "backend-delivery:account",
     "BD-02": "backend-delivery:auth",
     "BD-03": "backend-delivery:counts",
@@ -6716,7 +6718,8 @@
         "needs-decision:ND-24",
         "project:frontend-api-guide",
         "project:spec-map",
-        "task:B-30"
+        "task:B-30",
+        "task:B-33"
       ],
       "kind": "endpoint",
       "notes": [
@@ -6746,7 +6749,8 @@
         "qa-backend:post-event",
         "qa-frontend:discover-hub",
         "story:connections",
-        "task:B-30"
+        "task:B-30",
+        "task:B-33"
       ],
       "owner": "feature:connections"
     },
@@ -9067,7 +9071,8 @@
         "needs-decision:ND-14",
         "needs-decision:ND-24",
         "task:B-09",
-        "task:B-10"
+        "task:B-10",
+        "task:B-33"
       ],
       "kind": "screen",
       "notes": [
@@ -9092,7 +9097,8 @@
         "story:post-event",
         "story:ring-members",
         "task:B-09",
-        "task:B-10"
+        "task:B-10",
+        "task:B-33"
       ],
       "owner": null
     },
@@ -9437,7 +9443,8 @@
         "feature:view-as",
         "needs-decision:ND-45",
         "task:B-15",
-        "task:B-17"
+        "task:B-17",
+        "task:B-33"
       ],
       "kind": "screen",
       "notes": [
@@ -9471,7 +9478,8 @@
         "story:rings",
         "story:view-as",
         "task:B-15",
-        "task:B-17"
+        "task:B-17",
+        "task:B-33"
       ],
       "owner": null
     },
@@ -9855,7 +9863,7 @@
   },
   "counts": {
     "blocked": 20,
-    "bugs": 32,
+    "bugs": 33,
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 23,
@@ -9869,23 +9877,23 @@
       "qa-backend": 22,
       "qa-frontend": 8,
       "story": 40,
-      "task": 32
+      "task": 33
     },
     "byLayer": {
       "backend": 70,
-      "business": 227,
+      "business": 228,
       "frontend": 70,
       "qa": 30,
       "shared": 10
     },
     "concepts": 473,
     "decisions": 51,
-    "edges": 13271,
+    "edges": 13325,
     "features": 48,
     "layerNotes": 198,
     "modules": 9,
-    "notes": 439,
-    "partial": 23,
+    "notes": 440,
+    "partial": 22,
     "placeholders": 136,
     "records": 50
   },
@@ -12144,6 +12152,16 @@
       "from": "task:B-32",
       "kind": "affects",
       "to": "backend-integration:pincast"
+    },
+    {
+      "from": "task:B-33",
+      "kind": "affects",
+      "to": "qa-backend:connections"
+    },
+    {
+      "from": "task:B-33",
+      "kind": "affects",
+      "to": "qa-backend:post-event"
     },
     {
       "from": "backend-delivery:attendees",
@@ -15518,7 +15536,7 @@
     {
       "from": "qa-backend:connections",
       "kind": "pending",
-      "to": "backend-delivery:post-event"
+      "to": "task:B-33"
     },
     {
       "from": "qa-backend:exhibitor",
@@ -24283,6 +24301,14 @@
       ]
     },
     {
+      "from": "backend-delivery:pincast",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "backend-delivery:post-event",
       "kind": "related",
       "to": "backend-delivery:event-ring-auto",
@@ -29517,6 +29543,14 @@
       "from": "backend-integration:badge-qr",
       "kind": "related",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "backend-integration:badge-qr",
+      "kind": "related",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -38067,6 +38101,14 @@
       ]
     },
     {
+      "from": "backend-integration:pincast",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "backend-integration:post-event",
       "kind": "related",
       "to": "backend-delivery:companies",
@@ -44891,6 +44933,14 @@
       "from": "frontend-delivery:badge-qr",
       "kind": "related",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "frontend-delivery:badge-qr",
+      "kind": "related",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -55818,6 +55868,14 @@
       ]
     },
     {
+      "from": "frontend-requirements:pincast",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "frontend-requirements:post-event",
       "kind": "related",
       "to": "backend-integration:rings",
@@ -63168,6 +63226,14 @@
       ]
     },
     {
+      "from": "qa-backend:badge-qr",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "qa-backend:companies",
       "kind": "related",
       "to": "backend-delivery:delegated-admins",
@@ -65986,6 +66052,14 @@
       "from": "qa-backend:counts",
       "kind": "related",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "qa-backend:counts",
+      "kind": "related",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -80834,6 +80908,14 @@
       ]
     },
     {
+      "from": "qa-frontend:pincast",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "story:account",
       "kind": "related",
       "to": "decision:D-20"
@@ -88334,6 +88416,14 @@
       "to": "story:discover-hub"
     },
     {
+      "from": "task:B-30",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "task:B-31",
       "kind": "related",
       "to": "backend-delivery:badge-qr",
@@ -88581,6 +88671,14 @@
       ]
     },
     {
+      "from": "task:B-31",
+      "kind": "related",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "task:B-32",
       "kind": "related",
       "to": "backend-delivery:pincast",
@@ -88632,6 +88730,229 @@
       "from": "task:B-32",
       "kind": "related",
       "to": "story:pincast"
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-delivery:badge-qr",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-delivery:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-delivery:discover-hub",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-delivery:post-event",
+      "via": [
+        "GET /events/:id/summary",
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-integration:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-integration:discover-hub",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "backend-integration:post-event",
+      "via": [
+        "GET /events/:id/summary",
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "decision:D-10",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "decision:D-17",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "decision:D-24",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-delivery:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-delivery:discover-hub",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-delivery:pincast",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-requirements:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-requirements:discover-hub",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "frontend-requirements:post-event",
+      "via": [
+        "GET /events/:id/summary"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "needs-decision:ND-10",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "needs-decision:ND-24",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "project:spec-map",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "qa-backend:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "qa-backend:discover-hub",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "qa-backend:pincast",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "qa-backend:post-event",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "qa-frontend:discover-hub",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "story:connections",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "task:B-33",
+      "kind": "related",
+      "to": "story:post-event"
     },
     {
       "from": "decision:D-10",
@@ -88818,6 +89139,14 @@
       "from": "decision:D-10",
       "kind": "shares",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "decision:D-10",
+      "kind": "shares",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -89349,6 +89678,14 @@
       ]
     },
     {
+      "from": "decision:D-17",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "decision:D-18",
       "kind": "shares",
       "to": "feature:companies",
@@ -89727,6 +90064,14 @@
       "from": "decision:D-24",
       "kind": "shares",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "decision:D-24",
+      "kind": "shares",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -92488,6 +92833,14 @@
       ]
     },
     {
+      "from": "feature:badge-qr",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "feature:cleanup-jobs",
       "kind": "shares",
       "to": "feature:companies",
@@ -94218,6 +94571,14 @@
       ]
     },
     {
+      "from": "feature:connections",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "feature:counts",
       "kind": "shares",
       "to": "feature:delegated-admins",
@@ -95793,6 +96154,14 @@
       "from": "feature:discover-hub",
       "kind": "shares",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -99675,6 +100044,14 @@
       ]
     },
     {
+      "from": "feature:pincast",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "feature:post-event",
       "kind": "shares",
       "to": "feature:profiles",
@@ -99954,6 +100331,14 @@
       "from": "feature:post-event",
       "kind": "shares",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "shares",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -102338,6 +102723,14 @@
       ]
     },
     {
+      "from": "needs-decision:ND-10",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "needs-decision:ND-11",
       "kind": "shares",
       "to": "project:spec-map",
@@ -102720,6 +103113,14 @@
       "from": "needs-decision:ND-24",
       "kind": "shares",
       "to": "task:B-30",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-24",
+      "kind": "shares",
+      "to": "task:B-33",
       "via": [
         "POST /connections/requests"
       ]
@@ -103425,6 +103826,14 @@
       ]
     },
     {
+      "from": "project:frontend-api-guide",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "project:frontend-contract",
       "kind": "shares",
       "to": "project:frontend-passwordless-migration",
@@ -103829,6 +104238,14 @@
       ]
     },
     {
+      "from": "project:spec-map",
+      "kind": "shares",
+      "to": "task:B-33",
+      "via": [
+        "POST /connections/requests"
+      ]
+    },
+    {
       "from": "project:status-report-2026-10-15",
       "kind": "shares",
       "to": "task:B-02",
@@ -104013,6 +104430,11 @@
       "from": "backend-integration:discover-hub",
       "kind": "tree",
       "to": "task:B-29"
+    },
+    {
+      "from": "backend-integration:post-event",
+      "kind": "tree",
+      "to": "task:B-33"
     },
     {
       "from": "backend-integration:ring-members",
@@ -113258,6 +113680,11 @@
       "from": "task:B-32",
       "kind": "wikilink",
       "to": "feature:pincast"
+    },
+    {
+      "from": "task:B-33",
+      "kind": "wikilink",
+      "to": "feature:post-event"
     }
   ],
   "emoji": {
@@ -113520,6 +113947,10 @@
     },
     "social-pin/bugs/B-32 A live PinCast outlives its session.md": {
       "name": "B-32 A live PinCast outlives its session",
+      "type": "bug"
+    },
+    "social-pin/bugs/B-33 A request is tagged with the event when the other person is not at it.md": {
+      "name": "B-33 A request is tagged with the event when the other person is not at it",
       "type": "bug"
     },
     "social-pin/business/Feature Graph.md": {
@@ -115776,6 +116207,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -116277,6 +116709,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-38",
         "feature:connections",
         "backend-delivery:ring-access",
@@ -116944,6 +117377,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-37",
         "needs-decision:ND-41",
         "backend-delivery:connections",
@@ -118903,6 +119337,7 @@
         "project:status-report-2026-10-15",
         "project:frontend-contract",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-24",
         "decision:D-10",
         "decision:D-17",
@@ -119015,6 +119450,7 @@
       "related": [
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "qa-backend:connections",
@@ -120880,6 +121316,7 @@
         "decision:D-28",
         "decision:D-35",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-24",
         "decision:D-17",
         "decision:D-24",
@@ -121268,6 +121705,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "story:connections",
         "decision:D-10",
@@ -121909,6 +122347,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-41",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -123724,6 +124163,7 @@
         "project:status-report-2026-10-15",
         "project:frontend-contract",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -123807,7 +124247,9 @@
       ],
       "blockedBy": [],
       "card": "BI-28",
-      "children": [],
+      "children": [
+        "task:B-33"
+      ],
       "code": "post-event",
       "created": "2026-12-03",
       "deadline": null,
@@ -123826,7 +124268,9 @@
       "labels": [],
       "layer": "backend",
       "module": "events",
-      "openBugs": [],
+      "openBugs": [
+        "task:B-33"
+      ],
       "parentTask": null,
       "parents": [
         "feature:post-event"
@@ -123841,6 +124285,7 @@
         "task:B-17",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",
@@ -125754,6 +126199,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-28",
         "needs-decision:ND-11",
@@ -126389,6 +126835,7 @@
       "related": [
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-24",
         "needs-decision:ND-27",
         "needs-decision:ND-17",
@@ -126878,6 +127325,7 @@
       "related": [
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-24",
         "feature:connections",
         "backend-delivery:connections",
@@ -129969,8 +130417,9 @@
         "approved": 2,
         "current": 1,
         "decided": 13,
+        "failing": 1,
         "missing": 1,
-        "partial": 3,
+        "partial": 2,
         "verified": 13
       },
       "scope": null,
@@ -132180,7 +132629,7 @@
         "done": 1,
         "draft": 1,
         "missing": 1,
-        "todo": 1,
+        "todo": 2,
         "verified": 1
       },
       "scope": null,
@@ -133666,6 +134115,7 @@
         "project:status-report-2026-10-15",
         "project:frontend-contract",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-24",
         "decision:D-17",
         "decision:D-24",
@@ -134065,6 +134515,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-38",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -134533,6 +134984,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -135883,6 +136335,7 @@
         "task:B-30",
         "task:B-31",
         "task:B-32",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",
@@ -137665,6 +138118,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -138261,6 +138715,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-38",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -138925,6 +139380,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-37",
         "needs-decision:ND-41",
         "backend-delivery:connections",
@@ -141041,6 +141497,7 @@
         "project:status-report-2026-10-15",
         "project:frontend-api-guide",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-17",
@@ -141130,6 +141587,7 @@
         "task:B-13",
         "task:B-15",
         "task:B-17",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",
@@ -143012,9 +143470,10 @@
         "approved": 2,
         "current": 1,
         "decided": 13,
+        "failing": 1,
         "in-progress": 1,
         "missing": 1,
-        "partial": 3,
+        "partial": 2,
         "verified": 13
       },
       "scope": null,
@@ -143210,7 +143669,7 @@
         "missing": 5,
         "partial": 4,
         "passing": 3,
-        "todo": 5,
+        "todo": 6,
         "verified": 6
       },
       "scope": null,
@@ -143993,6 +144452,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "feature:view-as",
         "feature:connections",
         "decision:D-10",
@@ -145106,6 +145566,7 @@
       "related": [
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "feature:connections",
         "decision:D-17",
         "decision:D-24",
@@ -148263,6 +148724,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-30",
         "decision:D-16",
         "decision:D-30",
@@ -149175,6 +149637,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",
@@ -149953,6 +150416,7 @@
         "qa-backend:ring-members",
         "frontend-requirements:e2e-tests",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-24",
         "decision:D-17",
         "decision:D-24",
@@ -150315,7 +150779,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "partial",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -150339,8 +150803,8 @@
       "pending": [
         {
           "person": null,
-          "text": "B106–B110, eventId on POST /connections/requests and its filter (backend main b0a41db), not run yet",
-          "to": "backend-delivery:post-event"
+          "text": "B107 failing on b0a41db",
+          "to": "task:B-33"
         }
       ],
       "priority": "critical",
@@ -150351,6 +150815,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -150528,11 +150993,11 @@
         "s47",
         "s68"
       ],
-      "status": "passing",
+      "status": "failing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/passing",
+        "qa-backend/failing",
         "module/connections",
         "layer/qa"
       ],
@@ -150700,6 +151165,7 @@
         "decision:D-10",
         "decision:D-17",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-24",
@@ -150891,6 +151357,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -152785,6 +153252,7 @@
         "task:B-30",
         "task:B-31",
         "task:B-32",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -152959,6 +153427,7 @@
         "task:B-15",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "qa-backend:connections",
@@ -155738,6 +156207,7 @@
         "task:B-29",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -157015,6 +157485,7 @@
         "project:spec-map",
         "project:frontend-api-guide",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -157627,14 +158098,15 @@
         "delivered": 22,
         "done": 59,
         "draft": 20,
+        "failing": 1,
         "in-progress": 52,
         "missing": 136,
         "needs-decision": 1,
-        "partial": 23,
+        "partial": 22,
         "passing": 21,
         "ready": 1,
         "reference": 32,
-        "todo": 9,
+        "todo": 10,
         "verified": 54
       },
       "scope": null,
@@ -158539,6 +159011,7 @@
         "task:B-28",
         "task:B-30",
         "task:B-31",
+        "task:B-33",
         "needs-decision:ND-41",
         "decision:D-11",
         "backend-delivery:connections",
@@ -160642,6 +161115,7 @@
       "related": [
         "task:B-15",
         "task:B-17",
+        "task:B-33",
         "needs-decision:ND-45",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -164395,6 +164869,7 @@
         "story:discover-hub",
         "decision:D-41",
         "frontend-delivery:discover-hub",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -164496,6 +164971,7 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "task:B-30",
+        "task:B-33",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
         "decision:D-10",
@@ -164609,6 +165085,103 @@
       "title": "B-32 A live PinCast outlives its session",
       "unmet": [],
       "updated": "2026-11-24"
+    },
+    "task:B-33": {
+      "affects": [
+        "qa-backend:post-event",
+        "qa-backend:connections"
+      ],
+      "blockedBy": [],
+      "card": "B-33",
+      "children": [],
+      "code": "B-33",
+      "created": "2026-12-03",
+      "deadline": null,
+      "decision": null,
+      "depends": [],
+      "dir": null,
+      "effectiveStatus": "todo",
+      "effort": "S",
+      "feature": "post-event",
+      "foundOn": "BI-28 Post-Event Backend Integration",
+      "frontendOnly": false,
+      "id": "task:B-33",
+      "inherits": {},
+      "kind": "task",
+      "label": "Bug",
+      "labels": [
+        "bug"
+      ],
+      "layer": "business",
+      "module": "events",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "backend-integration:post-event"
+      ],
+      "path": "social-pin/bugs/B-33 A request is tagged with the event when the other person is not at it.md",
+      "pending": [],
+      "priority": "high",
+      "related": [
+        "task:B-30",
+        "task:B-31",
+        "backend-integration:post-event",
+        "backend-integration:connections",
+        "backend-delivery:post-event",
+        "story:post-event",
+        "needs-decision:ND-10",
+        "needs-decision:ND-24",
+        "decision:D-10",
+        "decision:D-17",
+        "decision:D-24",
+        "backend-delivery:connections",
+        "frontend-delivery:connections",
+        "frontend-requirements:connections",
+        "qa-backend:connections",
+        "story:connections",
+        "backend-delivery:badge-qr",
+        "frontend-requirements:badge-qr",
+        "backend-delivery:discover-hub",
+        "backend-integration:discover-hub",
+        "frontend-delivery:discover-hub",
+        "frontend-requirements:discover-hub",
+        "qa-backend:discover-hub",
+        "qa-frontend:discover-hub",
+        "frontend-delivery:pincast",
+        "qa-backend:pincast",
+        "qa-backend:post-event",
+        "project:spec-map",
+        "project:frontend-api-guide",
+        "frontend-requirements:post-event",
+        "backend-integration:badge-qr",
+        "frontend-delivery:badge-qr",
+        "qa-backend:badge-qr",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
+        "frontend-requirements:pincast",
+        "qa-frontend:pincast",
+        "qa-backend:counts"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {},
+      "scope": null,
+      "screens": [
+        "s62",
+        "s46"
+      ],
+      "status": "todo",
+      "summary": "The fix is the backend's: /backend sets this bug in-progress when it starts and ready when the fix is on main; QA re-runs QB-25 B8, B9 and QB-15 B107 on that build and closes or reopens it.",
+      "tags": [
+        "bug",
+        "bug/todo",
+        "module/events",
+        "priority/high"
+      ],
+      "task": null,
+      "title": "B-33 A request is tagged with the event when the other person is not at it",
+      "unmet": [],
+      "updated": "2026-12-03"
     }
   },
   "priorities": [
