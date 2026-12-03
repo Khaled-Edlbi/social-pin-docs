@@ -108206,11 +108206,6 @@
         },
         {
           "person": "khaled",
-          "text": "backend main 01de38d (the attendee's Event Ring and the free RSVP) is local only: push it",
-          "to": null
-        },
-        {
-          "person": "khaled",
           "text": "the migration 20261201130000_event_ring_per_registration has run only on scratch databases: apply it to the real ones (pnpm prisma:deploy)",
           "to": null
         }
@@ -108321,7 +108316,7 @@
         "s56"
       ],
       "status": "done",
-      "summary": "What the backend shipped for S-47 Event Ring Auto-creation Story S1 and S6 (and S2's eventRingId), and how it works, as on backend main 01de38d (local, not pushed), the merge of…",
+      "summary": "What the backend shipped for S-47 Event Ring Auto-creation Story S1 and S6 (and S2's eventRingId), and how it works, as on backend main 01de38d (pushed to origin), the merge of…",
       "tags": [
         "backend-delivery",
         "backend-delivery/done",
@@ -108331,7 +108326,7 @@
       "task": null,
       "title": "BD-21 Event Ring Auto-creation Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     "backend-delivery:event-setup": {
       "affects": [],
