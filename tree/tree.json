@@ -1715,7 +1715,9 @@
     "E_BUSINESS_07": {
       "containers": [
         "feature:companies",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
@@ -1727,6 +1729,8 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
+        "project:frontend-api-guide",
+        "project:frontend-contract",
         "qa-backend:companies",
         "qa-frontend:companies"
       ],
@@ -1734,14 +1738,20 @@
     },
     "E_BUSINESS_08": {
       "containers": [
-        "feature:exhibitor"
+        "feature:companies",
+        "feature:exhibitor",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:companies",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "project:frontend-api-guide",
+        "project:frontend-contract"
       ],
       "owner": null
     },
@@ -2026,7 +2036,8 @@
         "feature:files",
         "feature:photo-library",
         "feature:profiles",
-        "feature:ring-projection"
+        "feature:ring-projection",
+        "project:frontend-api-guide"
       ],
       "kind": "error",
       "notes": [
@@ -2045,6 +2056,7 @@
         "frontend-requirements:files",
         "frontend-requirements:photo-library",
         "frontend-requirements:ring-projection",
+        "project:frontend-api-guide",
         "qa-backend:files",
         "qa-backend:photo-library",
         "qa-backend:profiles",
@@ -5792,13 +5804,15 @@
     },
     "PATCH /businesses/:id": {
       "containers": [
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "project:frontend-api-guide"
       ],
       "owner": "feature:exhibitor"
     },
@@ -6386,14 +6400,16 @@
     "POST /businesses": {
       "containers": [
         "feature:companies",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "frontend-requirements:companies",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "project:frontend-api-guide"
       ],
       "owner": "feature:exhibitor"
     },
@@ -6409,13 +6425,15 @@
     },
     "POST /businesses/:id/finish": {
       "containers": [
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "project:frontend-api-guide"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "project:frontend-api-guide"
       ],
       "owner": "feature:exhibitor"
     },
@@ -9594,7 +9612,7 @@
     },
     "concepts": 457,
     "decisions": 51,
-    "edges": 12900,
+    "edges": 12901,
     "features": 48,
     "layerNotes": 195,
     "modules": 9,
@@ -21801,6 +21819,7 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "GET /businesses/:id",
         "GET /businesses/mine"
       ]
@@ -22042,7 +22061,13 @@
       "via": [
         "E_BUSINESS_01",
         "E_BUSINESS_05",
-        "GET /businesses/:id"
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_FILE_04",
+        "GET /businesses/:id",
+        "PATCH /businesses/:id",
+        "POST /businesses",
+        "POST /businesses/:id/finish"
       ]
     },
     {
@@ -22051,7 +22076,9 @@
       "to": "project:frontend-contract",
       "via": [
         "E_BUSINESS_01",
-        "E_BUSINESS_05"
+        "E_BUSINESS_05",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08"
       ]
     },
     {
@@ -23915,6 +23942,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "GET /profiles/pin-name/:pinName/availability"
       ]
     },
@@ -26166,6 +26194,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05"
       ]
@@ -34467,6 +34496,7 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "GET /businesses/:id",
         "GET /businesses/mine"
       ]
@@ -34668,7 +34698,13 @@
       "via": [
         "E_BUSINESS_01",
         "E_BUSINESS_05",
-        "GET /businesses/:id"
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_FILE_04",
+        "GET /businesses/:id",
+        "PATCH /businesses/:id",
+        "POST /businesses",
+        "POST /businesses/:id/finish"
       ]
     },
     {
@@ -34677,7 +34713,9 @@
       "to": "project:frontend-contract",
       "via": [
         "E_BUSINESS_01",
-        "E_BUSINESS_05"
+        "E_BUSINESS_05",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08"
       ]
     },
     {
@@ -35031,7 +35069,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_FILE_01"
+        "E_FILE_01",
+        "E_FILE_04"
       ]
     },
     {
@@ -35435,7 +35474,8 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_FILE_01"
+        "E_FILE_01",
+        "E_FILE_04"
       ]
     },
     {
@@ -36912,6 +36952,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "GET /profiles/pin-name/:pinName/availability"
       ]
     },
@@ -51499,6 +51540,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_05"
       ]
     },
@@ -52409,6 +52451,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05"
       ]
@@ -56024,6 +56067,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
         "GET /views/ring/:ringId"
@@ -66322,6 +66366,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_05",
         "GET /views/pin/:pinName"
       ]
@@ -67318,6 +67363,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
         "GET /views/pin/:pinName"
@@ -68953,6 +68999,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /views/pin/:pinName"
       ]
@@ -71646,6 +71693,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
         "GET /views/ring/:ringId"
@@ -76164,6 +76212,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "E_RING_05",
         "GET /rings/managed"
       ]
@@ -77003,6 +77052,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_02"
       ]
     },
@@ -89546,6 +89596,7 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /rings",
@@ -89841,6 +89892,8 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "E_RING_05",
         "GET /businesses/:id",
         "GET /businesses/mine",
@@ -89850,6 +89903,7 @@
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
         "PATCH /rings/:id",
+        "POST /businesses",
         "POST /rings/:ringId/leave"
       ]
     },
@@ -89864,6 +89918,8 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
@@ -91449,6 +91505,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04",
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
         "GET /businesses/:id",
@@ -94034,11 +94091,17 @@
         "E_AUTH_04",
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "E_EVENT_04",
+        "E_FILE_04",
         "GET /businesses/:id",
         "GET /businesses/mine",
         "GET /events/:id",
-        "GET /rings"
+        "GET /rings",
+        "PATCH /businesses/:id",
+        "POST /businesses",
+        "POST /businesses/:id/finish"
       ]
     },
     {
@@ -94049,6 +94112,8 @@
         "E_AUTH_04",
         "E_BUSINESS_01",
         "E_BUSINESS_05",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "GET /rings",
         "POST /files",
         "POST /rings"
@@ -94413,6 +94478,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
         "GET /views/pin/:pinName",
@@ -95656,6 +95722,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_FILE_01",
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05"
       ]
@@ -96459,6 +96526,7 @@
       "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "GET /users/:id",
@@ -97632,6 +97700,7 @@
       "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
+        "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
         "GET /rings",
@@ -99586,6 +99655,8 @@
         "E_BUSINESS_04",
         "E_BUSINESS_05",
         "E_BUSINESS_06",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
         "E_EVENT_01",
         "E_EVENT_02",
         "E_EVENT_03",
@@ -107985,6 +108056,11 @@
     {
       "from": "project:frontend-api-guide",
       "kind": "wikilink",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "project:frontend-api-guide",
+      "kind": "wikilink",
       "to": "feature:ring-invitations"
     },
     {
@@ -112453,11 +112529,6 @@
           "person": "khaled",
           "text": "the migration 20261130120000_companies has run only on QB-20's disposable database: apply it to the real ones (pnpm prisma:deploy), where its backfill has rows to move; pnpm test:e2e was not run",
           "to": null
-        },
-        {
-          "person": null,
-          "text": "S-29 P14: one company per person: the setup refuses a second business with 409 E_BUSINESS_07; lands with the setup route (BD-24 Exhibitor Backend Delivery), and the list then never has several owned businesses to choose from",
-          "to": "frontend-requirements:companies"
         }
       ],
       "priority": "critical",
@@ -112552,7 +112623,7 @@
       "task": null,
       "title": "BD-15 Companies Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     "backend-delivery:connections": {
       "affects": [
@@ -114197,6 +114268,7 @@
         "backend-integration:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-requirements:companies",
+        "project:frontend-api-guide",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-delivery:companies",
@@ -114206,7 +114278,6 @@
         "backend-integration:delegated-admins",
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
-        "project:frontend-api-guide",
         "story:exhibitor",
         "qa-frontend:companies",
         "project:frontend-contract",
@@ -117433,7 +117504,7 @@
       "task": null,
       "title": "BI-21 Companies Backend Integration",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     "backend-integration:connections": {
       "affects": [
@@ -118971,6 +119042,7 @@
         "backend-integration:files",
         "frontend-requirements:exhibitor",
         "frontend-requirements:companies",
+        "project:frontend-api-guide",
         "feature:companies",
         "backend-delivery:companies",
         "frontend-delivery:companies",
@@ -118980,7 +119052,6 @@
         "backend-integration:delegated-admins",
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
-        "project:frontend-api-guide",
         "qa-frontend:companies",
         "project:frontend-contract",
         "frontend-delivery:exhibitor",
@@ -144263,7 +144334,7 @@
       "task": null,
       "title": "Frontend API Guide",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-03"
     },
     "project:frontend-contract": {
       "affects": [],

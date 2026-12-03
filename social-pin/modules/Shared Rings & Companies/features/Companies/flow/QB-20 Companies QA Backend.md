@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/shared-rings, layer/qa]
 
 # 🧪 Companies · QA Backend
 
+> ⚠ Affected by [[BD-15 Companies Backend Delivery]] (2026-12-03): Backend main 490c16c (BD-24's setup) changes GET /businesses/:id: its owner now reads their own DRAFT (200, with the new setup field, null for anyone else); PENDING_REVIEW, REJECTED, SUSPENDED stay 404 for the owner. One business per person: a second POST /businesses is 409 E_BUSINESS_07. Rows that expected 404 for an owner's DRAFT, or several owned businesses (B23), need re-reading; BI-21 updated. For /qa
+
 **Feature:** [[F-15 Companies]] · **Verifies:** [[BD-15 Companies Backend Delivery]] against [[S-29 Companies Story]] and [[FR-15 Companies Frontend Requirements]], with the shapes, errors and rules of [[BI-21 Companies Backend Integration]] · **Verdict:** Passing on backend `main` `ea0648f`, 2026-12-01: B1–B88, all as expected (earlier: `20c596c`, 2026-12-01, B1–B87; first run `5260b55`, 2026-11-30, B1–B80)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.

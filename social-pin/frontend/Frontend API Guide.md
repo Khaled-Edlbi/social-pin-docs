@@ -3,7 +3,7 @@ id: P-07
 type: project
 layer: frontend
 created: 2026-10-15
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [project]
 ---
 # Frontend API guide
@@ -351,13 +351,17 @@ other), so nothing hints at why. Details:
 The companies you are part of, from **your** side ([[F-15 Companies]]). The
 server decides which: the ones you own, the ones with a Ring you joined
 knowingly, and the ones whose team you are on. A Ring its owner placed you in
-never lists a company. Nothing creates a business yet (the setup is not built),
-so the list is empty for everyone until it is.
+never lists a company. The business account setup ([[F-24 Exhibitor]], since
+`490c16c`) creates a business as a `DRAFT` and makes it `ACTIVE` at *Finish*; one
+business per person. How to call it: [[BI-27 Exhibitor Backend Integration]].
 
 | Method | Path | |
 |---|---|---|
 | GET | `/businesses/mine` | My companies, A to Z, paged (`limit` default 20, max 50): `{ data: [{ id, name, logoFileId, myBadge, peopleCount, joinedAt }], meta: { total, ownsBusiness, ownedBusinessId, ownedBusinessStatus, ownedBusinessName } }`; the three `owned…` fields tell you about your own business even when it is not `ACTIVE` and so in no list (`ownsBusiness` is true only for `ACTIVE`) |
-| GET | `/businesses/:id` | One company: the row above plus `domain`, `cardRingId`, `rings[]` (`ringId`, `name`, `myExpiresAt`, `peopleCount`, `myAdminLevel`), `adminRights`, `colleagues`, `organizerStatus` |
+| POST | `/businesses` | Setup step 1: `{ name, website, industry?, activity? }` → 201 `{ businessId, ringId, status: "DRAFT" }`, the company and its card Ring together; 409 `E_BUSINESS_07` if you already own a business |
+| PATCH | `/businesses/:id` | The owner saves a setup step, or edits the company later: any of the setup fields and `setupStep` → 200, the owner's detail; 400 `E_FILE_04`, 403 `E_BUSINESS_05` |
+| POST | `/businesses/:id/finish` | The owner makes the `DRAFT` `ACTIVE` → 201 `{ businessId, ringId, status: "ACTIVE" }`; 400 `E_BUSINESS_08` with `missing` (required: `name`, `website`, `industry`, `email`, `about`) |
+| GET | `/businesses/:id` | One company: the row above plus `domain`, `cardRingId`, `rings[]` (`ringId`, `name`, `myExpiresAt`, `peopleCount`, `myAdminLevel`), `adminRights`, `colleagues`, `organizerStatus`, and `setup` (the owner's, `null` for anyone else); the owner also reads their own `DRAFT` |
 | POST | `/businesses/:id/leave` | Leave the company in one step: its Rings, your admin rights, your pending join requests, your place on its team (201, no body; 409 `E_BUSINESS_02` for the owner) |
 | POST | `/businesses/:id/organizer-request` | The owner asks to organize events (201, no body; 403 `E_BUSINESS_05` if not the owner; 409 `E_BUSINESS_04` while one is open; 409 `E_BUSINESS_06` once approved) |
 
@@ -634,6 +638,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-03 · backend `main` `490c16c` (pushed), the merge of `BD-24/business/business-setup` ([[BD-24 Exhibitor Backend Delivery]], [[BI-27 Exhibitor Backend Integration]]) · *Companies*: `POST /businesses`, `PATCH /businesses/:id`, `POST /businesses/:id/finish`; `setup` and the owner's `DRAFT` on `GET /businesses/:id`; `E_BUSINESS_07`, `E_BUSINESS_08`
 - 2026-12-01 · backend local `main` `01de38d` (not pushed; the reads since `a186503`, pushed with `ea0648f`; the free RSVP the merge of `events/F-22/free-rsvp-registration`, [[BD-22 Events Before Backend Delivery]], [[BD-21 Event Ring Auto-creation Backend Delivery]]) · new *Events* section: `GET /events`, `GET /events/:id`, `GET /events/:id/levels`, `GET /events/:id/questions`, `POST /events/:id/registrations` (five routes) with the `Idempotency-Key` header; new codes `E_EVENT_01`, `E_EVENT_02`, `E_EVENT_03`, `E_EVENT_05`; four enums; events leave *Not yet available* except the team booking, orders and the organizer's side. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-01 · backend `main` `ea0648f` (pushed), the merge of `ring/F-16/admin-routes` ([[BD-16 Delegated Admins Backend Delivery]], [[BI-23 Delegated Admins Backend Integration]]) · *Rings*: five more endpoints, `GET /rings/managed` and the four `/rings/:ringId/admins` routes; `GET /rings/:id` answers a live admin too, with `myLevel`; `PATCH /rings/:id` by level; the codes `E_RING_ADMIN_01` (400), `_02` (400), `_03` (404), `_04` (409). *Ring members*: the roster is the owner's and a `MEMBER_MANAGER`'s only. Enums: the two levels on the wire, `FULL` never sent, `myAdminLevel` and `adminRights.level` on `GET /businesses/:id` included. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-01 · backend local `main` `20c596c` (not pushed yet; the merge of `shared-rings/F-15/owned-business-status`, [[BD-15 Companies Backend Delivery]]) · *Companies*: `GET /businesses/mine` gains `meta.ownedBusinessStatus` and `meta.ownedBusinessName`, and fills `meta.ownedBusinessId` for a business that is not `ACTIVE` (S-29 P13). No route added.
