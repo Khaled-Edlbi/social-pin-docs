@@ -8,8 +8,8 @@ scope: feature
 screens: [s53, s54, s55, s56, s58, s60]
 depends: ["BD-23 Events During Backend Delivery", "BI-26 Events During Backend Integration", "S-53 Events During Story"]
 affects: ["S-53 Events During Story"]
-related: ["FR-23 Events During Frontend Requirements", "BD-18 Badge & QR Backend Delivery", "QB-16 Badge & QR QA Backend", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "Ring Access Model", "GET /events/:id/mode", "POST /rings/:eventRingId/pass", "GET /events/:id/exhibitors", "GET /events/:id/exhibitors/:exhibitorId", "DELETE /events/:id/exhibitors/:exhibitorId/save", "GET /events/:id/catalogue", "DELETE /events/:id/sessions/:sessionId/save", "GET /events/:id/smart-match", "E_EVENT_01", "E_EVENT_09", "E_RING_02"]
-pending: []
+related: ["FR-23 Events During Frontend Requirements", "BD-18 Badge & QR Backend Delivery", "QB-16 Badge & QR QA Backend", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "Ring Access Model", "GET /events/:id/mode", "POST /rings/:eventRingId/pass", "GET /events/:id/exhibitors", "GET /events/:id/exhibitors/:exhibitorId", "DELETE /events/:id/exhibitors/:exhibitorId/save", "GET /events/:id/catalogue", "DELETE /events/:id/sessions/:sessionId/save", "GET /events/:id/smart-match", "BD-24 Exhibitor Backend Delivery", "BI-27 Exhibitor Backend Integration", "PATCH /businesses/:id/events/:eventId", "PUT /businesses/:id/events/:eventId/team", "E_EVENT_01", "E_EVENT_09", "E_RING_02"]
+pending: ["[[BD-24 Exhibitor Backend Delivery]]: levelLabel on the pass and the hub (backend 5ba81b1) and Smart Match marking only a discoverable stand (86a4826): B11, B17, B31, B61 changed and B64-B67 new, not run; re-run them on backend main 6dfabe5 or later"]
 unmet: []
 created: 2026-12-03
 updated: 2026-12-03
@@ -18,11 +18,7 @@ tags: [qa-backend, qa-backend/passing, module/events, layer/qa]
 
 # 🧪 Events During · QA Backend
 
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Since backend main 86a4826 (F-24 S5): Smart Match's booth and the exhibitor list's isSmartMatch need the stand to be discoverable at the event; rows on those fields may need a discoverable stand. For /qa
-
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Backend main 5ba81b1 (F-24 S2) adds levelLabel to POST /rings/:eventRingId/pass and GET /events/:id/mode; for a stand team member (role EXHIBITOR, on a stand) ticket.type reads Exhibitor · {company} and ticket.price and currency are null. Pass and hub rows may need the new field; QB-21 was run before it. For /qa
-
-**Feature:** [[F-23 Events During]] · **Verifies:** [[BD-23 Events During Backend Delivery]] against [[S-53 Events During Story]] and [[FR-23 Events During Frontend Requirements]], with the shapes, errors and rules of [[BI-26 Events During Backend Integration]] · **Verdict:** Passing on backend `main` `f8b2e2f`, 2026-12-03: B1–B63, all as expected
+**Feature:** [[F-23 Events During]] · **Verifies:** [[BD-23 Events During Backend Delivery]] against [[S-53 Events During Story]] and [[FR-23 Events During Frontend Requirements]], with the shapes, errors and rules of [[BI-26 Events During Backend Integration]] · **Verdict:** Passing on backend `main` `f8b2e2f`, 2026-12-03: B1–B63, all as expected; B11, B17, B31, B61 changed and B64–B67 added for F-24's `levelLabel` and *Discoverable*, not run yet (`pending`)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -75,7 +71,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 
 | Stand on *E* (all written directly; every company `ACTIVE`) | Is |
 |---|---|
-| Cedar Pay | `APPROVED`; booth `B-12` "Cedar stand", area "Hall B"; industry "Fintech", activity "Payments"; description "Payments across borders" |
+| Cedar Pay | `APPROVED`; booth `B-12` "Cedar stand", area "Hall B"; industry "Fintech", activity "Payments"; description "Payments across borders"; **`discoverable: true`** (written directly) on a build since `86a4826`, where a stand is off by default and Smart Match marks only a discoverable stand (B31, B61, B66, B67) |
 | Nova | `APPROVED`; booth `A-01`, area "Hall A"; industry "AI" |
 | Echo Studio | `APPROVED`; no booth; industry "Design" |
 | Delta Labs | `APPROVED`; booth `A-03`, area "Hall A" (its owner is blocked by Ann) |
@@ -113,7 +109,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
 | B10 | Ann | `GET /events/:id/mode` | 200 with exactly `event`, `pass`, `scheduleOpensAt`, `exhibitorCount`, `boothCount`, `smartMatchCount`, `lounges`, `meetings`, `upgradesOnSale`; `event` is `{ id, name, startsAt, endsAt, timezone }` of *E* | ✅ |
-| B11 | Ann | the hub | `pass` is `{ level: { id, name: "Community pass" } }`, **no code**; `meetings: null`; `upgradesOnSale: true` (a development build) | ✅ |
+| B11 | Ann | the hub | `pass` is `{ level: { id, name: "Community pass" }, levelLabel: "Community pass" }` (`levelLabel` since `5ba81b1`), **no code**; `meetings: null`; `upgradesOnSale: true` (a development build) | ⬜ passed on `f8b2e2f` without `levelLabel`; re-run since `5ba81b1` |
 | B12 | Ann | the hub, then `GET …/exhibitors` and `GET …/smart-match` | `exhibitorCount` equals the exhibitors' `meta.total` (3); `boothCount` is those of them with a booth (2); `smartMatchCount` equals Smart Match's `meta.total` (3) | ✅ |
 | B13 | Ann | the hub | `scheduleOpensAt` is the keynote's `startsAt` (the first session that is not a lounge) | ✅ |
 | B14 | Ann (*Community pass*) | the hub | `lounges` is one row, *Founders lounge*, with `room`, `access.state: LOCKED`, `upgrade` *Pro pass* at `"260.00"` `USD` (the difference from 0.00) | ✅ |
@@ -124,7 +120,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B17 | Ann | `POST /rings/:eventRingId/pass` on her Event Ring, no body | 201 with `code`, `issuedAt`, `expiresAt`, `level`, `event`, `ticket`, `access`; `code` is 32 base64url characters; `expiresAt − issuedAt` is 60 s; no `url`, Ring id or user id in the body | ✅ |
+| B17 | Ann | `POST /rings/:eventRingId/pass` on her Event Ring, no body | 201 with `code`, `issuedAt`, `expiresAt`, `level`, `levelLabel` (`"Community pass"`, since `5ba81b1`), `event`, `ticket`, `access`; `code` is 32 base64url characters; `expiresAt − issuedAt` is 60 s; no `url`, Ring id or user id in the body | ⬜ passed on `f8b2e2f` without `levelLabel`; re-run since `5ba81b1` |
 | B18 | Ann | B17's body | `level.name: "Community pass"`; `event` is `{ id, name, endsAt, timezone }`; `ticket`: `type: "Community pass"`, `orderRef: null`, `price: "0.00"`, `currency: "USD"`, `simulated: false`, `purchasedAt` her registration's time | ✅ |
 | B19 | Ann | B17's body | `access.days`: each calendar day *E* touches in `Asia/Beirut`; `access.halls: []`; `access.included: ["Expo hall"]`; `access.notIncluded`: the five sessions' and the lounge's names | ✅ |
 | B20 | Bea | the pass on her Event Ring | `level.name: "Standard pass"`; `notIncluded` is exactly the workshop, the investors' roundtable and the Founders lounge | ✅ |
@@ -143,7 +139,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
 | B30 | Ann | `GET /events/:id/exhibitors` | `{ data, meta: { total: 3 } }`: Cedar Pay, Nova, Echo Studio; not Delta Labs (blocked), not Fox Ltd (pending), not Halo (*G*'s) | ✅ |
-| B31 | Ann (matched with Hal, Cedar Pay's owner) | the list | Cedar Pay first with `isSmartMatch: true`, then Nova (`A-01`); the others `isSmartMatch: false` | ✅ |
+| B31 | Ann (matched with Hal, Cedar Pay's owner); Cedar Pay discoverable (the fixture) | the list | Cedar Pay first with `isSmartMatch: true`, then Nova (`A-01`); the others `isSmartMatch: false` | ⬜ passed on `f8b2e2f`; since `86a4826` it needs Cedar Pay discoverable: re-run |
 | B32 | Ann | the list | each row has exactly `id, name, logoUrl, field, booth, hall, tags, isSmartMatch, saved`; Cedar Pay: `field: "Fintech"`, `booth: "B-12"`, `hall: "Hall B"`, `tags: ["Fintech", "Payments"]`; Echo Studio: `booth: null`, `hall: null` | ✅ |
 | B33 | Ann | `?q=nova`, `?q=B-12`, `?q=stand` | Nova; Cedar Pay; Cedar Pay (its booth's name) | ✅ |
 | B34 | Ann | `?tag=Payments`, `?hall=Hall A`, `?q=&tag=&hall=` | Cedar Pay; Nova; all three (an empty value is no filter) | ✅ |
@@ -198,9 +194,18 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B58 | Ann | B57's rows | not Cal (not at the event), Ivy (blocked), Gus (Ring ended), Eli (left), Kai (dismissed) | ✅ |
 | B59 | Ann | B57's rows | each has exactly `id, person, work, booth, strength, reason`; `person` is `{ displayName, pinName, avatarUrl }`; no user id, Ring id, `score` or percent at any depth | ✅ |
 | B60 | Ann | B57's reasons | Bea: "Shared industry" (the first of the array); Hal: "Works on payments" (the summary); Lea: "Could be worth a conversation" (none stored, `WEAK`) | ✅ |
-| B61 | Ann | B57's booths | Hal: `{ exhibitorId: Cedar Pay's id, label: "B-12" }`; Bea and Lea: `null` | ✅ |
+| B61 | Ann; Cedar Pay discoverable (the fixture) | B57's booths | Hal: `{ exhibitorId: Cedar Pay's id, label: "B-12" }`; Bea and Lea: `null` | ⬜ passed on `f8b2e2f`; since `86a4826` it needs Cedar Pay discoverable: re-run |
 | B62 | Ann | `?limit=1`, `?limit=1&skip=1` | Bea, then Hal; `meta.total: 3` both times | ✅ |
 | B63 | Bea (no match, *Standard pass*, not Pro) | Smart Match | 200 `{ data: [], meta: { total: 0 } }`: no Pro gate | ✅ |
+
+### Since F-24 S2 and S5 (backend `5ba81b1`, `86a4826`; run after B63)
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B64 | Hal put on Cedar Pay's stand by its owner: `PUT /businesses/:cedarPay/events/:E/team { userIds: [Hal] }` (his visitor RSVP taken over, [[BI-27 Exhibitor Backend Integration\|BI-27]]) | Hal: `POST /rings/:eventRingId/pass` on his Event Ring, then `GET /events/:id/mode` | the pass's `levelLabel` and `ticket.type` read `"Exhibitor · Cedar Pay"`, `ticket.price` and `ticket.currency` `null`; the hub's `pass.levelLabel` the same; still his own Event Ring, no new one | ⬜ |
+| B65 | Ann, Bea | the pass and the hub | `levelLabel` is the level's name: `"Community pass"`, `"Standard pass"` | ⬜ |
+| B66 | Cedar Pay set **off**: `PATCH /businesses/:cedarPay/events/:E { "discoverable": false }` by Hal | Ann: `GET /events/:id/exhibitors`, `GET …/exhibitors/:cedarPay`, `GET /events/:id/smart-match` | Cedar Pay `isSmartMatch: false`, listed among the rest in booth order (Nova `A-01`, Cedar Pay `B-12`, Echo Studio); the stand's `isSmartMatch: false`; Hal still matched, `GOOD`, with `booth: null`; the hub's `smartMatchCount` still 3 (people) | ⬜ |
+| B67 | B66, then Cedar Pay set **on** again by the same `PATCH` with `true` | the same three reads, no restart | Cedar Pay first with `isSmartMatch: true`; Hal's `booth: { exhibitorId: Cedar Pay's id, label: "B-12" }`; no key `discoverable` on any of the three routes, in either state; no `meeting_requests` row written | ⬜ |
 
 ## State diagram
 
@@ -262,6 +267,7 @@ stateDiagram-v2
   - the pass's `access.days` was `["2026-12-03"]` for an event set to run from an hour before the run to six hours after, in `Asia/Beirut`.
 - **Badge (QB-16's flag):** B23–B25 and B29 check the `purpose` change on this build: the badge token stayed the same, a pass code opened no card, the scan count did not move, and the codes carry `BADGE` and `PASS`. The whole of [[QB-16 Badge & QR QA Backend]] was not re-run.
 - **Waiting:**
+  - **F-24's changes to these routes**, not run: `levelLabel` on the pass and the hub (backend `5ba81b1`: B11, B17 changed, B64, B65 new) and Smart Match marking only a discoverable stand (`86a4826`: B31, B61 changed, the fixture's Cedar Pay discoverable, B66, B67 new). On a build since `86a4826`, B31 and B61 as first run would fail with Cedar Pay off by default; the fixture now turns it on.
   - BD-23's `pending`: the floor map, the catalogue's products and the upgrade (rows come when they are built), the stand's people, the pass's order fields and halls, the hub's meetings.
   - The stand's materials from a company card Ring (*Not covered*).
   - S-53 also needs a QA Frontend note, which waits on [[FD-27 Events During Frontend Delivery]].
@@ -270,3 +276,4 @@ stateDiagram-v2
 
 - 2026-12-03 · `docs/qa/M-05-events/F-23-events-during/QB-21-first-run` · written (B1–B63) from S-53, BD-23 and BI-26, and run on the backend's `main` @ `f8b2e2f`: passing, no bug, nothing unmet. B52's expectation corrected (the roundtable shares Workshop room B)
 - 2026-12-03 · flagged [[BD-23 Events During Backend Delivery]]: QB-21 Events During QA Backend written and passing on backend main f8b2e2f (B1-B63, one run, no bug, nothing unmet). Not pinned by a row: a stand with no booth lists after the stands with one; the one E_RING_ACCESS_01 body reads 'This profile is not shared with you' on event routes too. B23-B25 and B29 also cover the badge's purpose change. For /backend
+- 2026-12-03 · `docs/qa/M-05-events/F-23-events-during/QB-21-f24-rows` · the two [[BD-24 Exhibitor Backend Delivery]] flags taken up: `levelLabel` on the pass and the hub (backend `5ba81b1`): B11 and B17 now expect it, B64 (a stand team member's "Exhibitor · Cedar Pay", no price) and B65 (the level's name for everyone else) added; Smart Match marks only a discoverable stand (`86a4826`): the fixture's Cedar Pay set discoverable, B31 and B61 now say so, B66 (off: `isSmartMatch` false, Hal's `booth` null, still matched) and B67 (on again, no restart, `discoverable` never on these routes, no meeting request) added. The eight rows ⬜ and one `pending` entry until a run on `6dfabe5` or later; the note shows Partial. The flags cleared.
