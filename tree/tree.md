@@ -237,7 +237,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
         - ✅ [ND-50 The unused FULL admin level](social-pin/needs-decisions/ND-50%20The%20unused%20FULL%20admin%20level.md) (Needs decision)
           - ⚖️ [D-50 FULL stays unused until a later part adds levels](social-pin/decisions/D-50%20FULL%20stays%20unused%20until%20a%20later%20part%20adds%20levels.md) (Decision)
       - 🔵 [BI-23 Delegated Admins Backend Integration](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Delegated%20Admins/flow/BI-23%20Delegated%20Admins%20Backend%20Integration.md) (Backend Integration, Critical)
-      - ✏️ [QB-26 Delegated Admins QA Backend](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Delegated%20Admins/flow/QB-26%20Delegated%20Admins%20QA%20Backend.md) (QA Backend, Critical)
+      - 🟢 [QB-26 Delegated Admins QA Backend](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Delegated%20Admins/flow/QB-26%20Delegated%20Admins%20QA%20Backend.md) (QA Backend, Critical)
       - 🟡 [FD-30 Delegated Admins Frontend Delivery](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Delegated%20Admins/flow/FD-30%20Delegated%20Admins%20Frontend%20Delivery.md) (Frontend Delivery, 2 pending notes, Critical)
       - ✏️ [QF-11 Delegated Admins QA Frontend](social-pin/modules/Shared%20Rings%20%26%20Companies/features/Delegated%20Admins/flow/QF-11%20Delegated%20Admins%20QA%20Frontend.md) (QA Frontend, Critical)
       - ✅ [ND-04 Ring settings](social-pin/needs-decisions/ND-04%20Ring%20settings.md) (Needs decision)
