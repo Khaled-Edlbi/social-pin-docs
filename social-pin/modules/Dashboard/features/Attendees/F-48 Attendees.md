@@ -4,12 +4,12 @@ type: feature
 module: dashboard
 feature: attendees
 screens: []
-owner: "Omar Fostok"
+owner: "khaled"
 depends: ["F-47 Tickets & Registration"]
 affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
 related: ["F-27 Payments & Orders"]
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-04
 tags: [feature, module/dashboard]
 ---
 
@@ -17,7 +17,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[Attendees Story|Story]] · [[Attendees Frontend Requirements|Frontend Requirements]] · [[Attendees Backend Delivery|Backend Delivery]] · [[Attendees Backend Integration|Backend Integration]] · [[Attendees Frontend Delivery|Frontend Delivery]] · [[Attendees QA Backend|QA Backend]] · [[Attendees QA Frontend|QA Frontend]]
+**Layers:** [[S-122 Attendees Story|Story]] · [[Attendees Frontend Requirements|Frontend Requirements]] · [[Attendees Backend Delivery|Backend Delivery]] · [[Attendees Backend Integration|Backend Integration]] · [[Attendees Frontend Delivery|Frontend Delivery]] · [[Attendees QA Backend|QA Backend]] · [[Attendees QA Frontend|QA Frontend]]
 
 The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment status and whether they have checked in. From here the organizer gives free tickets and sends invitations, refunds a ticket, and exports the list.
 
@@ -33,6 +33,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-43 What an organizer sees of attendees]] → [[D-43 An organizer sees only what the attendee gave at registration]] (decided 2026-11-30): name, email, ticket, the event's questions, payment and check-in status; never the profile, Rings, connections or other events.
+- [[ND-54 Refund rules for paid tickets]] (open, raised 2026-12-04 from [[S-122 Attendees Story]]): when a paid ticket is refunded, by whom, how much, and what a take-down does to paid orders; blocks the story until decided.
 
 ## Related
 

@@ -11,7 +11,7 @@ approvedAt: ""
 owner: "khaled"
 depends: ["S-117 Operator Panel Story"]
 affects: ["F-45 Organizer Account & Team", "F-46 Event Setup & Publishing"]
-related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies"]
+related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -79,7 +79,7 @@ Acceptance criteria:
 - [ ] Both ask for a **Reason, sent to the organizer and kept in the audit trail**. The organizer sees it on every screen of the event ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S7]]).
 - [ ] Each pause, resume and take-down is an audit entry (`event.pause` and its siblings).
 - [ ] A paused event appears under **Waiting on staff** on Overview.
-- [ ] Not available yet: no route lists every event or pauses, resumes or takes one down. What happens to paid orders on a take-down waits on [[Refund rules for paid tickets]].
+- [ ] Not available yet: no route lists every event or pauses, resumes or takes one down. What happens to paid orders on a take-down waits on [[ND-54 Refund rules for paid tickets]].
 
 ### S5 · Counts on Overview ([Admin · Overview](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminOverview))
 
@@ -103,7 +103,7 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- [[Refund rules for paid tickets]]: what happens to paid orders when staff take an event down (S4).
+- [[ND-54 Refund rules for paid tickets]]: what happens to paid orders when staff take an event down (S4).
 - What **Stop organizing** does to a company's draft and published events (S3).
 - What a company's request asks for, and any proof beyond the website domain: still open on [[D-42 An organizer is an approved company]].
 
