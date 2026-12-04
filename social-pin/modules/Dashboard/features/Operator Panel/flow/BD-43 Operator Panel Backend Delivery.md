@@ -49,7 +49,7 @@ Every route names its roles explicitly; `RolesGuard` knows no hierarchy. The acc
 
 - Per-status counts on `GET /admin/users` for the chips: not returned; the lifecycle counts of `GET /admin/stats` can serve them → [[S-117 Operator Panel Story|S-117]] S2.
 - A readable scope name (for example "Ring Alma Team") in an account's grants: only the scope id today → S-117 S4.
-- The organizers and published events counts, the waiting-on-staff list and the `organizer.*` / `event.*` audit actions → [[S-118 Organizers & Events Oversight Story|S-118]], [[Organizers & Events Oversight Backend Delivery]].
+- The organizers and published events counts, the waiting-on-staff list and the `organizer.*` / `event.*` audit actions → [[S-118 Organizers & Events Oversight Story|S-118]], [[BD-44 Organizers & Events Oversight Backend Delivery]].
 - The 403 for a non-staff caller has no `ErrorCode` of its own until the error contract lands → [[S-87 Error Contract Story|S-87]].
 - The [[Operator Panel Backend Integration]] note with the wire shapes.
 
