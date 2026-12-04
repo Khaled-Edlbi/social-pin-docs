@@ -113,7 +113,7 @@ None yet: no backend work exists for this feature, and the checkout ([[F-27 Paym
 ## Open questions
 
 - Social Pin's fee on paid tickets: still open on [[D-44 Paid tickets use a simulated checkout until Stripe is connected]], on its own card when it is needed.
-- Refunds outside a team booking's released seat wait on the refund rules, raised from [[Attendees Story]].
+- Refunds outside a team booking's released seat wait on the refund rules, raised from [[S-122 Attendees Story]].
 
 ## Log
 

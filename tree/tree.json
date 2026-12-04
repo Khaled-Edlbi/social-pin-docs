@@ -378,6 +378,7 @@
     "ND-51 What an exhibitor sees of the people at their booth": "needs-decision:ND-51",
     "ND-52 What an exhibitor's stand team gets": "needs-decision:ND-52",
     "ND-53 A team booking's freed seat": "needs-decision:ND-53",
+    "ND-54 Refund rules for paid tickets": "needs-decision:ND-54",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -425,6 +426,7 @@
     "S-119 Organizer Account & Team Story": "story:organizer-account",
     "S-120 Event Setup & Publishing Story": "story:event-setup",
     "S-121 Tickets & Registration Story": "story:tickets-registration",
+    "S-122 Attendees Story": "story:attendees",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -798,6 +800,7 @@
     "ND-51": "needs-decision:ND-51",
     "ND-52": "needs-decision:ND-52",
     "ND-53": "needs-decision:ND-53",
+    "ND-54": "needs-decision:ND-54",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -868,6 +871,7 @@
     "S-119": "story:organizer-account",
     "S-120": "story:event-setup",
     "S-121": "story:tickets-registration",
+    "S-122": "story:attendees",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -10142,7 +10146,7 @@
     }
   },
   "counts": {
-    "blocked": 23,
+    "blocked": 24,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10152,29 +10156,29 @@
       "frontend-delivery": 27,
       "frontend-requirements": 39,
       "module": 9,
-      "needs-decision": 51,
+      "needs-decision": 52,
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 8,
-      "story": 44,
+      "story": 45,
       "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 233,
+      "business": 235,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
-    "decisions": 51,
-    "edges": 13599,
+    "decisions": 52,
+    "edges": 13626,
     "features": 48,
-    "layerNotes": 203,
+    "layerNotes": 204,
     "modules": 9,
-    "notes": 446,
+    "notes": 448,
     "partial": 22,
-    "placeholders": 131,
+    "placeholders": 130,
     "records": 50
   },
   "deadlines": {
@@ -10232,8 +10236,6 @@
   "diagnostics": {
     "errors": [],
     "warnings": [
-      "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md: wikilink [[Refund rules for paid tickets]] resolves to no note",
-      "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md: wikilink [[Refund rules for paid tickets]] resolves to no note",
       "social-pin/modules/Discovery/features/Discover Hub & Search/flow/FD-18 Discover Hub & Search Frontend Delivery.md: wikilink [[Discover Hub & Search QA Frontend]]: the card is named with its code now, write [[QF-06 Discover Hub & Search QA Frontend]]",
       "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Events During QA Backend]]: the card is named with its code now, write [[QB-21 Events During QA Backend]]",
       "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Exhibitor QA Backend]]: the card is named with its code now, write [[QB-24 Exhibitor QA Backend]]"
@@ -12136,6 +12138,16 @@
       "to": "story:photo-library"
     },
     {
+      "from": "story:attendees",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
       "from": "story:companies",
       "kind": "affects",
       "to": "story:counts"
@@ -13151,6 +13163,11 @@
       "to": "story:onboarding-imports"
     },
     {
+      "from": "needs-decision:ND-54",
+      "kind": "blocks",
+      "to": "story:attendees"
+    },
+    {
       "from": "story:attendees",
       "kind": "blocks",
       "to": "frontend-requirements:attendees"
@@ -13219,6 +13236,11 @@
       "from": "story:tickets-registration",
       "kind": "blocks",
       "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "blocks",
+      "to": "story:attendees"
     },
     {
       "from": "needs-decision:ND-01",
@@ -13829,6 +13851,16 @@
       "from": "needs-decision:ND-53",
       "kind": "decision",
       "to": "feature:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "decision",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "decision",
+      "to": "story:attendees"
     },
     {
       "from": "backend-delivery:badge-qr",
@@ -14824,6 +14856,11 @@
       "from": "qa-frontend:pincast",
       "kind": "depends",
       "to": "frontend-delivery:pincast"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "depends",
+      "to": "story:tickets-registration"
     },
     {
       "from": "story:connections",
@@ -62342,6 +62379,31 @@
       "to": "story:payments"
     },
     {
+      "from": "needs-decision:ND-54",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "related",
+      "to": "decision:D-53"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "related",
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "related",
+      "to": "story:payments"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "related",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "project:admin-agent",
       "kind": "related",
       "to": "project:agent-protocol"
@@ -82821,6 +82883,36 @@
       "from": "story:account",
       "kind": "related",
       "to": "task:B-01"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "needs-decision:ND-54"
     },
     {
       "from": "story:auth",
@@ -109608,6 +109700,11 @@
       "to": "needs-decision:ND-40"
     },
     {
+      "from": "story:attendees",
+      "kind": "tree",
+      "to": "needs-decision:ND-54"
+    },
+    {
       "from": "story:auth",
       "kind": "tree",
       "to": "needs-decision:ND-30"
@@ -110946,6 +111043,11 @@
       "from": "feature:attendees",
       "kind": "wikilink",
       "to": "decision:D-43"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-54"
     },
     {
       "from": "feature:audit-log",
@@ -112555,6 +112657,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "story:attendees"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "story:event-setup"
     },
     {
@@ -113886,6 +113993,16 @@
       "from": "needs-decision:ND-52",
       "kind": "wikilink",
       "to": "story:events-before"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "wikilink",
+      "to": "feature:payments"
     },
     {
       "from": "project:admin-agent",
@@ -115613,6 +115730,26 @@
       "to": "feature:rings"
     },
     {
+      "from": "story:attendees",
+      "kind": "wikilink",
+      "to": "decision:D-53"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "wikilink",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "wikilink",
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:auth",
       "kind": "wikilink",
       "to": "backend-integration:auth"
@@ -116958,6 +117095,10 @@
       "name": "F-48 Attendees",
       "type": "feature"
     },
+    "social-pin/modules/Dashboard/features/Attendees/S-122 Attendees Story.md": {
+      "name": "S-122 Attendees Story",
+      "type": "story"
+    },
     "social-pin/modules/Dashboard/features/Check-in/F-50 Check-in.md": {
       "name": "F-50 Check-in",
       "type": "feature"
@@ -118124,6 +118265,10 @@
     },
     "social-pin/needs-decisions/ND-53 A team booking's freed seat.md": {
       "name": "ND-53 A team booking's freed seat",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-54 Refund rules for paid tickets.md": {
+      "name": "ND-54 Refund rules for paid tickets",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -131468,6 +131613,7 @@
         "needs-decision:ND-43",
         "decision:D-45",
         "decision:D-51",
+        "story:attendees",
         "story:tickets-registration",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -131545,11 +131691,13 @@
       "related": [
         "needs-decision:ND-45",
         "needs-decision:ND-53",
+        "needs-decision:ND-54",
         "needs-decision:ND-44",
         "decision:D-07",
         "decision:D-45",
         "decision:D-53",
         "story:payments",
+        "story:attendees",
         "story:tickets-registration",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -131639,6 +131787,7 @@
         "feature:exhibitor",
         "decision:D-52",
         "story:payments",
+        "story:attendees",
         "story:event-setup",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -132161,6 +132310,7 @@
       "related": [
         "needs-decision:ND-52",
         "decision:D-45",
+        "story:attendees",
         "story:operator-panel",
         "backend-delivery:event-ring-auto",
         "backend-delivery:exhibitor",
@@ -132230,6 +132380,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-54",
         "needs-decision:ND-53",
         "decision:D-44",
         "story:tickets-registration",
@@ -132479,8 +132630,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "blocked": 1,
         "decided": 1,
-        "missing": 7,
+        "missing": 6,
+        "needs-decision": 1,
         "verified": 1
       },
       "scope": null,
@@ -132494,7 +132647,7 @@
       "task": null,
       "title": "F-48 Attendees",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-04"
     },
     "feature:audit-log": {
       "affects": [],
@@ -135142,6 +135295,7 @@
         "feature:tickets-registration",
         "needs-decision:ND-07",
         "needs-decision:ND-44",
+        "story:attendees",
         "story:events-before",
         "backend-delivery:exhibitor"
       ],
@@ -140646,8 +140800,8 @@
       "blockedBy": [
         {
           "id": "story:attendees",
-          "title": "Attendees Story",
-          "why": "Attendees Story is not written yet"
+          "title": "S-122 Attendees Story",
+          "why": "S-122 Attendees Story is blocked"
         }
       ],
       "card": null,
@@ -146337,11 +146491,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 4,
+        "blocked": 5,
         "decided": 6,
         "draft": 1,
         "in-progress": 7,
-        "missing": 58,
+        "missing": 57,
+        "needs-decision": 1,
         "todo": 2,
         "verified": 6
       },
@@ -150405,6 +150560,65 @@
       "title": "ND-53 A team booking's freed seat",
       "unmet": [],
       "updated": "2026-12-01"
+    },
+    "needs-decision:ND-54": {
+      "affects": [],
+      "blockedBy": [],
+      "blocks": [
+        "story:attendees"
+      ],
+      "card": "ND-54",
+      "children": [],
+      "code": "ND-54",
+      "created": "2026-12-04",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "needs-decision",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "attendees"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "needs-decision:ND-54",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "story:attendees"
+      ],
+      "path": "social-pin/needs-decisions/ND-54 Refund rules for paid tickets.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-44",
+        "decision:D-53",
+        "story:organizers-oversight",
+        "story:tickets-registration",
+        "story:payments",
+        "story:attendees"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "When a paid ticket can be refunded, by whom, how much of it, and what happens to every paid order when Social Pin staff take an event down. The Dashboard design shows a refund on the organizer's…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-54 Refund rules for paid tickets",
+      "unmet": [],
+      "updated": "2026-12-04"
     },
     "project:admin-agent": {
       "affects": [],
@@ -161066,7 +161280,7 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 23,
+        "blocked": 24,
         "current": 12,
         "decided": 50,
         "delivered": 22,
@@ -161074,8 +161288,8 @@
         "draft": 18,
         "failing": 1,
         "in-progress": 52,
-        "missing": 131,
-        "needs-decision": 1,
+        "missing": 130,
+        "needs-decision": 2,
         "partial": 22,
         "passing": 24,
         "ready": 1,
@@ -161259,15 +161473,33 @@
       "updated": "2026-11-12"
     },
     "story:attendees": {
-      "affects": [],
-      "blockedBy": [],
-      "card": null,
-      "children": [],
+      "affects": [
+        "feature:check-in",
+        "feature:event-analytics"
+      ],
+      "blockedBy": [
+        {
+          "id": "story:tickets-registration",
+          "title": "S-121 Tickets & Registration Story",
+          "why": "S-121 Tickets & Registration Story is draft"
+        },
+        {
+          "id": "needs-decision:ND-54",
+          "title": "ND-54 Refund rules for paid tickets",
+          "why": "needs decision ND-54 (open)"
+        }
+      ],
+      "card": "S-122",
+      "children": [
+        "needs-decision:ND-54"
+      ],
       "code": "attendees",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "story:tickets-registration"
+      ],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,
@@ -161284,21 +161516,33 @@
       "parents": [
         "feature:attendees"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Attendees/S-122 Attendees Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "decision:D-43",
+        "decision:D-44",
+        "decision:D-52",
+        "decision:D-45",
+        "feature:payments",
+        "needs-decision:ND-54"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story attendees",
-      "tags": [],
+      "status": "draft",
+      "summary": "The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Attendees Story",
+      "title": "S-122 Attendees Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "story:audit-log": {
       "affects": [],
@@ -163899,6 +164143,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-54",
         "story:event-setup",
         "decision:D-42",
         "feature:operator-panel",
@@ -163960,6 +164205,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-53",
+        "needs-decision:ND-54",
         "decision:D-07",
         "decision:D-44",
         "decision:D-45",
@@ -165062,6 +165308,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-54",
         "decision:D-44",
         "decision:D-53",
         "decision:D-43",
