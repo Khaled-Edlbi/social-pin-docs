@@ -3,11 +3,11 @@ id: S-122
 type: story
 module: dashboard
 feature: attendees
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
@@ -15,12 +15,12 @@ related: ["D-43 An organizer sees only what the attendee gave at registration", 
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Attendees · User Story
 
-**Feature:** [[F-48 Attendees]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
+**Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
 
 The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]). From here the team gives free tickets, invites people by Pin name, exports the list and refunds a paid ticket in full until the event starts ([[D-54 The organizer refunds in full until the event starts]]). The screens are Organizer · Attendees and the People dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
