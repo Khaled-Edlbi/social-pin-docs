@@ -84398,6 +84398,11 @@
     {
       "from": "story:tickets-registration",
       "kind": "related",
+      "to": "decision:D-54"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
       "to": "feature:payments"
     },
     {
@@ -111228,11 +111233,6 @@
       "to": "story:payments"
     },
     {
-      "from": "decision:D-54",
-      "kind": "wikilink",
-      "to": "story:tickets-registration"
-    },
-    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -132717,7 +132717,8 @@
         "decision:D-44",
         "decision:D-53",
         "story:attendees",
-        "story:organizers-oversight"
+        "story:organizers-oversight",
+        "story:tickets-registration"
       ],
       "release": null,
       "resolution": null,
@@ -165667,7 +165668,8 @@
         "story:payments",
         "story:events-before",
         "story:event-setup",
-        "feature:payments"
+        "feature:payments",
+        "decision:D-54"
       ],
       "release": null,
       "resolution": null,
