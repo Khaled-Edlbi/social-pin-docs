@@ -10154,7 +10154,7 @@
     }
   },
   "counts": {
-    "blocked": 20,
+    "blocked": 19,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10180,7 +10180,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13677,
+    "edges": 13667,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -13221,59 +13221,9 @@
       "to": "story:onboarding-imports"
     },
     {
-      "from": "story:attendees",
-      "kind": "blocks",
-      "to": "frontend-requirements:attendees"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "blocks",
-      "to": "frontend-requirements:check-in"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "blocks",
-      "to": "frontend-requirements:event-analytics"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "blocks",
-      "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "story:exhibitors-booths",
-      "kind": "blocks",
-      "to": "frontend-requirements:exhibitors-booths"
-    },
-    {
       "from": "story:gemma",
       "kind": "blocks",
       "to": "frontend-requirements:gemma"
-    },
-    {
-      "from": "story:operator-panel",
-      "kind": "blocks",
-      "to": "frontend-requirements:operator-panel"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "blocks",
-      "to": "frontend-requirements:organizer-account"
-    },
-    {
-      "from": "story:organizers-oversight",
-      "kind": "blocks",
-      "to": "frontend-requirements:organizers-oversight"
-    },
-    {
-      "from": "story:payments",
-      "kind": "blocks",
-      "to": "frontend-requirements:payments"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "blocks",
-      "to": "frontend-requirements:tickets-registration"
     },
     {
       "from": "needs-decision:ND-01",
@@ -132992,8 +132942,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -133335,8 +133285,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -134260,8 +134210,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -134436,8 +134386,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -134749,7 +134699,7 @@
         "feature:exhibitor"
       ],
       "dir": "social-pin/modules/Dashboard/features/Exhibitors & Booths",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -134790,7 +134740,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "draft": 1,
+        "approved": 1,
         "missing": 6
       },
       "scope": null,
@@ -135397,7 +135347,7 @@
       "deadline": null,
       "depends": [],
       "dir": "social-pin/modules/Dashboard/features/Operator Panel",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -135435,7 +135385,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "draft": 1,
+        "approved": 1,
         "missing": 6
       },
       "scope": null,
@@ -135514,8 +135464,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -135594,8 +135544,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -135675,7 +135625,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 2,
+        "approved": 1,
+        "blocked": 1,
         "decided": 3,
         "draft": 1,
         "missing": 4,
@@ -136687,8 +136638,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -141170,13 +141121,7 @@
     },
     "frontend-requirements:attendees": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:attendees",
-          "title": "S-122 Attendees Story",
-          "why": "S-122 Attendees Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "attendees",
@@ -141539,13 +141484,7 @@
     },
     "frontend-requirements:check-in": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:check-in",
-          "title": "S-124 Check-in Story",
-          "why": "S-124 Check-in Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "check-in",
@@ -143002,13 +142941,7 @@
     },
     "frontend-requirements:event-analytics": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:event-analytics",
-          "title": "S-125 Event Analytics & Reports Story",
-          "why": "S-125 Event Analytics & Reports Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-analytics",
@@ -143180,13 +143113,7 @@
     },
     "frontend-requirements:event-setup": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:event-setup",
-          "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-setup",
@@ -143609,13 +143536,7 @@
     },
     "frontend-requirements:exhibitors-booths": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:exhibitors-booths",
-          "title": "S-123 Exhibitors & Booths Story",
-          "why": "S-123 Exhibitors & Booths Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "exhibitors-booths",
@@ -144286,13 +144207,7 @@
     },
     "frontend-requirements:operator-panel": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:operator-panel",
-          "title": "S-117 Operator Panel Story",
-          "why": "S-117 Operator Panel Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "operator-panel",
@@ -144334,13 +144249,7 @@
     },
     "frontend-requirements:organizer-account": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:organizer-account",
-          "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "organizer-account",
@@ -144382,13 +144291,7 @@
     },
     "frontend-requirements:organizers-oversight": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:organizers-oversight",
-          "title": "S-118 Organizers & Events Oversight Story",
-          "why": "S-118 Organizers & Events Oversight Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "organizers-oversight",
@@ -144430,20 +144333,14 @@
     },
     "frontend-requirements:payments": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:payments",
-          "title": "S-69 Payments & Orders Story",
-          "why": "S-69 Payments & Orders Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "FR-27",
       "children": [],
       "code": "payments",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "payments",
       "foundOn": null,
@@ -146133,13 +146030,7 @@
     },
     "frontend-requirements:tickets-registration": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:tickets-registration",
-          "title": "S-121 Tickets & Registration Story",
-          "why": "S-121 Tickets & Registration Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "tickets-registration",
@@ -146745,8 +146636,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 3,
+        "approved": 2,
+        "blocked": 2,
         "decided": 4,
         "draft": 2,
         "in-progress": 2,
@@ -146870,11 +146761,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "approved": 9,
         "decided": 7,
-        "draft": 9,
-        "in-progress": 7,
+        "in-progress": 9,
         "missing": 54,
-        "todo": 2,
         "verified": 7
       },
       "scope": null,
@@ -161660,22 +161550,22 @@
         }
       ],
       "rollup": {
-        "approved": 44,
-        "blocked": 20,
+        "approved": 54,
+        "blocked": 19,
         "current": 12,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 26,
+        "draft": 17,
         "failing": 1,
-        "in-progress": 52,
+        "in-progress": 54,
         "missing": 127,
         "needs-decision": 1,
         "partial": 22,
         "passing": 24,
         "ready": 1,
         "reference": 32,
-        "todo": 9,
+        "todo": 7,
         "verified": 55
       },
       "scope": null,
@@ -161867,7 +161757,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,
@@ -161903,11 +161793,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -162230,7 +162120,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -162263,11 +162153,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds (F-23 Events During, s56), and let…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -163341,7 +163231,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -163377,11 +163267,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -163497,7 +163387,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -163531,11 +163421,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. An event is a draft only the team sees, published on the app's Events…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -163816,7 +163706,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -163850,11 +163740,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -164379,7 +164269,7 @@
       "created": "2026-10-27",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -164416,11 +164306,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "Social Pin staff run the platform from the Admin Console, a web workspace in the Dashboard. They find an account and see its state, suspend or reactivate it, set its platform role, grant and…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -164441,7 +164331,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -164492,11 +164382,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -164517,7 +164407,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -164552,11 +164442,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "Social Pin staff decide which companies may organize events and keep watch over the events that run. A company asks to organize from the Dashboard or the app; a super admin approves or declines…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -164582,7 +164472,7 @@
       "depends": [
         "decision:D-44"
       ],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "payments",
       "foundOn": null,
@@ -164634,11 +164524,11 @@
         "s53",
         "s68"
       ],
-      "status": "draft",
+      "status": "approved",
       "summary": "A visitor has picked a level, a session or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled. The provider is Stripe…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/commerce",
         "layer/business"
       ],
@@ -165676,7 +165566,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -165713,11 +165603,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],

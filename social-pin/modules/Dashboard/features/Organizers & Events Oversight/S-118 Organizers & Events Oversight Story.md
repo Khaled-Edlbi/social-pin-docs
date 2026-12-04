@@ -3,11 +3,11 @@ id: S-118
 type: story
 module: dashboard
 feature: organizers-oversight
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-45 Organizer Account & Team", "F-46 Event Setup & Publishing"]
@@ -15,12 +15,12 @@ related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Organizers & Events Oversight · User Story
 
-**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Organizers & Events Oversight Frontend Requirements]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]] · **Verified by:** [[Organizers & Events Oversight QA Backend]], [[Organizers & Events Oversight QA Frontend]]
+**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Organizers & Events Oversight Frontend Requirements]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]] · **Verified by:** [[Organizers & Events Oversight QA Backend]], [[Organizers & Events Oversight QA Frontend]]
 
 Social Pin staff decide which companies may organize events and keep watch over the events that run. A company asks to organize from the Dashboard or the app; a super admin approves or declines the request, or makes a company an organizer without one. Staff can pause any published event or take it down for good, with a reason the organizer receives. Nothing in the Organizer Workspace starts before the approval ([[D-42 An organizer is an approved company]]). The screens are Admin · Organizers and Admin · Events on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout). No backend route exists for any of it yet.
 

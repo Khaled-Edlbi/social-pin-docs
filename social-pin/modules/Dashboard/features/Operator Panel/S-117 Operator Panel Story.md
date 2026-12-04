@@ -3,11 +3,11 @@ id: S-117
 type: story
 module: dashboard
 feature: operator-panel
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-44 Organizers & Events Oversight"]
@@ -15,12 +15,12 @@ related: ["F-30 Audit Log", "S-74 Audit Log Story", "S-31 Delegated Admins Story
 pending: []
 created: 2026-10-27
 updated: 2026-12-04
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Operator Panel · User Story
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
 
 Social Pin staff run the platform from the Admin Console, a web workspace in the Dashboard. They find an account and see its state, suspend or reactivate it, set its platform role, grant and revoke scoped roles, read what each role allows, read the audit trail, and watch the platform's totals. They see counts and account state only, never a profile, a Ring or a membership. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout); the Organizers and Events screens of the same page are [[F-44 Organizers & Events Oversight]]. S3 to S7 record the API the backend has already built for these screens.
 

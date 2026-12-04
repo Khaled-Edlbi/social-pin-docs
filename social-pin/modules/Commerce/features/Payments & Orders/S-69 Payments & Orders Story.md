@@ -3,23 +3,23 @@ id: S-69
 type: story
 module: commerce
 feature: payments
-status: draft
+status: approved
 scope: feature
 screens: [s50, s51, s53, s68]
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: ["D-44 Paid tickets use a simulated checkout until Stripe is connected"]
 affects: ["F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation"]
 related: ["D-07 Stripe for all four flows", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation", "F-28 Subscription (Free vs Pro)", "F-30 Audit Log", "S-49 Events Before Story", "S-47 Event Ring Auto-creation Story", "S-53 Events During Story", "F-47 Tickets & Registration", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "F-48 Attendees", "F-44 Organizers & Events Oversight"]
 created: 2026-10-18
 updated: 2026-12-04
-tags: [story, story/draft, module/commerce, layer/business]
+tags: [story, story/approved, module/commerce, layer/business]
 ---
 
 # Payments & Orders · User Story
 
-**Feature:** [[F-27 Payments & Orders]] · **Status:** Draft (S7 Refunds added 2026-12-04 for D-53 and D-54, awaiting product sign-off; the version before it approved 2026-12-03 by khaled, first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-12-04 by khaled (with S7 Refunds for D-53 and D-54; the version before it approved 2026-12-03 by khaled, first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor has picked a level, a session or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled. The provider is Stripe ([[D-07 Stripe for all four flows]]), but **until the Stripe account exists, paid orders go through a simulated checkout** on development and staging builds only ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); a production build shows paid tickets as not on sale. When Stripe is connected, only the checkout step changes. The schema is complete and no endpoint exists.
 
