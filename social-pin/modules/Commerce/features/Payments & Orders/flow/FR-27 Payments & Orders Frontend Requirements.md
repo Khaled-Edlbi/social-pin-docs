@@ -104,7 +104,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04
 
 ## Log
 

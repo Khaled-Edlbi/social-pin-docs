@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Operator Panel · User Story
 
+> ⚠ Affected by [[BD-43 Operator Panel Backend Delivery]] (2026-12-04): the open question on GET /admin/stats is answered: it returns activeLast30Days and the Pro count; per-status counts on GET /admin/users and a readable scope name in the grants are gaps on BD-43. For /pm
+
 **Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
 
 Social Pin staff run the platform from the Admin Console, a web workspace in the Dashboard. They find an account and see its state, suspend or reactivate it, set its platform role, grant and revoke scoped roles, read what each role allows, read the audit trail, and watch the platform's totals. They see counts and account state only, never a profile, a Ring or a membership. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout); the Organizers and Events screens of the same page are [[F-44 Organizers & Events Oversight]]. S3 to S7 record the API the backend has already built for these screens.

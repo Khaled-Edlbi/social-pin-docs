@@ -117,6 +117,7 @@
     "BD-37 Interests Backend Delivery": "backend-delivery:interests",
     "BD-38 Linked Accounts (OAuth) Backend Delivery": "backend-delivery:linked-accounts",
     "BD-39 Notifications Backend Delivery": "backend-delivery:notifications",
+    "BD-43 Operator Panel Backend Delivery": "backend-delivery:operator-panel",
     "BI-01 Account Backend Integration": "backend-integration:account",
     "BI-02 Auth & Sign-up Backend Integration": "backend-integration:auth",
     "BI-03 Files Upload Backend Integration": "backend-integration:files",
@@ -566,6 +567,7 @@
     "BD-37": "backend-delivery:interests",
     "BD-38": "backend-delivery:linked-accounts",
     "BD-39": "backend-delivery:notifications",
+    "BD-43": "backend-delivery:operator-panel",
     "BI-01": "backend-integration:account",
     "BI-02": "backend-integration:auth",
     "BI-03": "backend-integration:files",
@@ -940,11 +942,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "DELETE /blocks/:id": {
       "containers": [
@@ -1318,6 +1321,7 @@
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:frontend-api-guide",
         "story:operator-panel"
@@ -1369,6 +1373,7 @@
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "story:operator-panel"
       ],
@@ -2949,11 +2954,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/audit-logs/:id": {
       "containers": [
@@ -2962,11 +2968,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/roles": {
       "containers": [
@@ -2975,11 +2982,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/roles/permissions": {
       "containers": [
@@ -2988,11 +2996,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/stats": {
       "containers": [
@@ -3002,13 +3011,14 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "frontend-requirements:organizers-oversight",
         "project:spec-map",
         "story:operator-panel",
         "story:organizers-oversight"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/users": {
       "containers": [
@@ -3017,11 +3027,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/users/:id": {
       "containers": [
@@ -3030,11 +3041,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "GET /admin/users/:userId/roles": {
       "containers": [
@@ -6245,11 +6257,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "PATCH /admin/users/:id/status": {
       "containers": [
@@ -6258,11 +6271,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "PATCH /api/v1/businesses/:id/events/:eventId": {
       "containers": [
@@ -6565,11 +6579,12 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
         "story:operator-panel"
       ],
-      "owner": null
+      "owner": "feature:operator-panel"
     },
     "POST /auth/change-password": {
       "containers": [
@@ -10223,7 +10238,7 @@
     "blocked": 18,
     "bugs": 34,
     "byKind": {
-      "backend-delivery": 39,
+      "backend-delivery": 40,
       "backend-integration": 23,
       "decision": 51,
       "feature": 48,
@@ -10238,7 +10253,7 @@
       "task": 34
     },
     "byLayer": {
-      "backend": 70,
+      "backend": 71,
       "business": 239,
       "frontend": 79,
       "qa": 31,
@@ -10246,13 +10261,13 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 14151,
+    "edges": 14161,
     "features": 48,
-    "layerNotes": 216,
+    "layerNotes": 217,
     "modules": 9,
-    "notes": 461,
+    "notes": 462,
     "partial": 22,
-    "placeholders": 118,
+    "placeholders": 117,
     "records": 51
   },
   "deadlines": {
@@ -10455,6 +10470,11 @@
       "from": "backend-delivery:exhibitor",
       "kind": "affects",
       "to": "backend-integration:post-event"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "affects",
+      "to": "backend-integration:operator-panel"
     },
     {
       "from": "backend-delivery:pincast",
@@ -13297,11 +13317,6 @@
       "to": "backend-delivery:onboarding-imports"
     },
     {
-      "from": "frontend-requirements:operator-panel",
-      "kind": "blocks",
-      "to": "backend-delivery:operator-panel"
-    },
-    {
       "from": "frontend-requirements:organizer-account",
       "kind": "blocks",
       "to": "backend-delivery:organizer-account"
@@ -14090,6 +14105,11 @@
       "from": "backend-delivery:exhibitor",
       "kind": "depends",
       "to": "story:exhibitor"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "depends",
+      "to": "frontend-requirements:operator-panel"
     },
     {
       "from": "backend-delivery:pincast",
@@ -15525,6 +15545,11 @@
       "from": "frontend-requirements:onboarding-imports",
       "kind": "flow",
       "to": "backend-delivery:onboarding-imports"
+    },
+    {
+      "from": "frontend-requirements:operator-panel",
+      "kind": "flow",
+      "to": "backend-delivery:operator-panel"
     },
     {
       "from": "frontend-requirements:payments",
@@ -24004,6 +24029,31 @@
       "via": [
         "POST /files"
       ]
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "related",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "related",
+      "to": "frontend-requirements:operator-panel"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "related",
+      "to": "story:audit-log"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "related",
+      "to": "story:operator-panel"
     },
     {
       "from": "backend-delivery:photo-library",
@@ -113838,6 +113888,16 @@
       "to": "needs-decision:ND-02"
     },
     {
+      "from": "backend-delivery:operator-panel",
+      "kind": "wikilink",
+      "to": "story:error-contract"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "wikilink",
+      "to": "story:organizers-oversight"
+    },
+    {
       "from": "backend-delivery:payments",
       "kind": "wikilink",
       "to": "decision:D-07"
@@ -116416,6 +116476,11 @@
       "from": "module:connections",
       "kind": "wikilink",
       "to": "story:connections"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:operator-panel"
     },
     {
       "from": "module:dashboard",
@@ -121010,6 +121075,10 @@
     "social-pin/modules/Dashboard/features/Operator Panel/S-117 Operator Panel Story.md": {
       "name": "S-117 Operator Panel Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Operator Panel/flow/BD-43 Operator Panel Backend Delivery.md": {
+      "name": "BD-43 Operator Panel Backend Delivery",
+      "type": "backend-delivery"
     },
     "social-pin/modules/Dashboard/features/Operator Panel/flow/FR-43 Operator Panel Frontend Requirements.md": {
       "name": "FR-43 Operator Panel Frontend Requirements",
@@ -125669,21 +125738,20 @@
       "updated": "2026-10-29"
     },
     "backend-delivery:operator-panel": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:operator-panel",
-          "title": "FR-43 Operator Panel Frontend Requirements",
-          "why": "FR-43 Operator Panel Frontend Requirements is ready"
-        }
+      "affects": [
+        "backend-integration:operator-panel"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BD-43",
       "children": [],
       "code": "operator-panel",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:operator-panel"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -125700,21 +125768,32 @@
       "parents": [
         "feature:operator-panel"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Operator Panel/flow/BD-43 Operator Panel Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "story:operator-panel",
+        "frontend-requirements:operator-panel",
+        "feature:organizers-oversight",
+        "story:audit-log",
+        "project:ring-access-model"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery operator-panel",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-43 was approved. The admin…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Operator Panel Backend Delivery",
+      "title": "BD-43 Operator Panel Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "backend-delivery:organizer-account": {
       "affects": [],
@@ -130534,8 +130613,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:operator-panel",
-          "title": "Operator Panel Backend Delivery",
-          "why": "Operator Panel Backend Delivery is not written yet"
+          "title": "BD-43 Operator Panel Backend Delivery",
+          "why": "BD-43 Operator Panel Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -139115,9 +139194,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "missing": 5,
-        "ready": 1
+        "approved": 2,
+        "in-progress": 1,
+        "missing": 4
       },
       "scope": null,
       "screens": [],
@@ -139269,6 +139348,7 @@
         "project:api-conventions",
         "project:spec-map",
         "story:payments",
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "story:operator-panel",
         "backend-delivery:companies",
@@ -148096,7 +148176,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -148121,6 +148201,7 @@
         "task:B-18",
         "task:B-24",
         "frontend-requirements:check-in",
+        "backend-delivery:operator-panel",
         "story:operator-panel",
         "feature:organizers-oversight",
         "frontend-requirements:organizers-oversight",
@@ -148144,11 +148225,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -150789,11 +150870,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 9,
+        "approved": 10,
         "decided": 7,
-        "in-progress": 9,
-        "missing": 45,
-        "ready": 9,
+        "in-progress": 10,
+        "missing": 44,
+        "ready": 8,
         "verified": 7
       },
       "scope": null,
@@ -156812,6 +156893,7 @@
         "frontend-requirements:connections",
         "qa-backend:connections",
         "story:connections",
+        "backend-delivery:operator-panel",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
@@ -160298,8 +160380,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:operator-panel",
-          "title": "Operator Panel Backend Delivery",
-          "why": "Operator Panel Backend Delivery is not written yet"
+          "title": "BD-43 Operator Panel Backend Delivery",
+          "why": "BD-43 Operator Panel Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -165623,7 +165705,7 @@
         }
       ],
       "rollup": {
-        "approved": 55,
+        "approved": 56,
         "blocked": 18,
         "current": 12,
         "decided": 51,
@@ -165631,12 +165713,12 @@
         "done": 61,
         "draft": 16,
         "failing": 1,
-        "in-progress": 55,
-        "missing": 118,
+        "in-progress": 56,
+        "missing": 117,
         "needs-decision": 1,
         "partial": 22,
         "passing": 24,
-        "ready": 10,
+        "ready": 9,
         "reference": 32,
         "todo": 7,
         "verified": 55
@@ -165911,6 +165993,7 @@
       "priority": null,
       "related": [
         "feature:operator-panel",
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "story:operator-panel"
       ],
@@ -168374,6 +168457,7 @@
       "priority": null,
       "related": [
         "story:check-in",
+        "backend-delivery:operator-panel",
         "frontend-requirements:operator-panel",
         "feature:audit-log",
         "story:audit-log",
