@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13660,
+    "edges": 13658,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -13264,11 +13264,6 @@
       "to": "frontend-requirements:tickets-registration"
     },
     {
-      "from": "story:tickets-registration",
-      "kind": "blocks",
-      "to": "story:attendees"
-    },
-    {
       "from": "needs-decision:ND-01",
       "kind": "decision",
       "to": "feature:auth"
@@ -14882,11 +14877,6 @@
       "from": "qa-frontend:pincast",
       "kind": "depends",
       "to": "frontend-delivery:pincast"
-    },
-    {
-      "from": "story:attendees",
-      "kind": "depends",
-      "to": "story:tickets-registration"
     },
     {
       "from": "story:check-in",
@@ -82946,6 +82936,11 @@
       "to": "needs-decision:ND-54"
     },
     {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:auth",
       "kind": "related",
       "to": "decision:D-06"
@@ -115899,11 +115894,6 @@
       "from": "story:attendees",
       "kind": "wikilink",
       "to": "story:organizers-oversight"
-    },
-    {
-      "from": "story:attendees",
-      "kind": "wikilink",
-      "to": "story:tickets-registration"
     },
     {
       "from": "story:auth",
@@ -161684,11 +161674,6 @@
       ],
       "blockedBy": [
         {
-          "id": "story:tickets-registration",
-          "title": "S-121 Tickets & Registration Story",
-          "why": "S-121 Tickets & Registration Story is draft"
-        },
-        {
           "id": "needs-decision:ND-54",
           "title": "ND-54 Refund rules for paid tickets",
           "why": "needs decision ND-54 (open)"
@@ -161701,9 +161686,7 @@
       "code": "attendees",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:tickets-registration"
-      ],
+      "depends": [],
       "effectiveStatus": "blocked",
       "effort": null,
       "feature": "attendees",
@@ -161730,7 +161713,8 @@
         "decision:D-52",
         "decision:D-45",
         "feature:payments",
-        "needs-decision:ND-54"
+        "needs-decision:ND-54",
+        "story:tickets-registration"
       ],
       "release": null,
       "resolution": null,
@@ -165568,6 +165552,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-54",
+        "story:attendees",
         "story:exhibitors-booths",
         "decision:D-44",
         "decision:D-53",
