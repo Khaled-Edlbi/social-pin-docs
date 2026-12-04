@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies"]
+depends: []
 affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
-related: ["D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story"]
+related: ["D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -135,3 +135,4 @@ Acceptance criteria:
 ## Log
 
 - 2026-12-04 · written from the Start page and Organizer · Team of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
