@@ -13,6 +13,8 @@ tags: [backend-delivery, backend-delivery/todo, module/commerce, layer/backend]
 
 # ⬜ Payments & Orders · Backend Delivery
 
+> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): the refund is decided: the organizer refunds a paid order in full until the event starts, and a take-down refunds every paid order in full, automatically; built on the simulated checkout now (marked simulated, no money moved) and a real Stripe refund only once Stripe is connected. For /backend
+
 > ⚠ Affected by [[D-07 Stripe for all four flows]] (2026-10-21): the provider is Stripe; "provider choice (card / e-payment per organizer) is undecided" is no longer true. Which methods s51 offers is still open ([[S-69 Payments & Orders Story]]).
 
 **Feature:** [[F-27 Payments & Orders]] · **Status:** To do · **Integration guide:** [[Payments & Orders Backend Integration]] · **Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **QA:** [[Payments & Orders QA Backend]]

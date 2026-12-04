@@ -8,13 +8,13 @@ decider: "owner"
 screens: []
 owner: "khaled"
 affects: []
-related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "S-118 Organizers & Events Oversight Story", "S-121 Tickets & Registration Story", "S-69 Payments & Orders Story"]
+related: ["D-54 The organizer refunds in full until the event starts", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "S-118 Organizers & Events Oversight Story", "S-121 Tickets & Registration Story", "S-69 Payments & Orders Story"]
 created: 2026-12-04
 updated: 2026-12-04
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ❓ ND-54 · Refund rules for paid tickets
+# ✅ ND-54 · Refund rules for paid tickets
 
 **Status:** open · **Decider:** owner · **Raised:** 2026-12-04 · **Needed by:** [[S-122 Attendees Story]] · **Feature:** [[F-48 Attendees]]
 
@@ -44,4 +44,4 @@ When a paid ticket can be refunded, by whom, how much of it, and what happens to
 
 ## Decision
 
-— (answered on its decision card, never written here: the PM or the owner, on the user's word, runs `node scripts/build-tree.mjs --scaffold decision ND-54 "<the answer>"`, fills the decision card D-NN (what was decided, why, what it changes with every feature and card in its `affects`, what stays open) and sets it `decided` with `decidedBy` and `decidedAt`; this card then shows Fulfilled by itself; the H1 gets ✅, and this line is replaced by "Fulfilled by" and a wikilink to the decision card, then "decided 2026-12-04 by <who>: option <n>"; then `--impact D-NN` and flag the notes it lists)
+Fulfilled by [[D-54 The organizer refunds in full until the event starts]], decided 2026-12-04 by khaled: option 1.

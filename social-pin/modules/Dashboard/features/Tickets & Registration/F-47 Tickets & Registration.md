@@ -15,6 +15,8 @@ tags: [feature, module/dashboard]
 
 # Tickets & Registration
 
+> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): a refunded order's seats go back to the level's capacity; Orders shows Refunded. For /pm: the Decisions list
+
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-121 Tickets & Registration Story|Story]] · [[Tickets & Registration Frontend Requirements|Frontend Requirements]] · [[Tickets & Registration Backend Delivery|Backend Delivery]] · [[Tickets & Registration Backend Integration|Backend Integration]] · [[Tickets & Registration Frontend Delivery|Frontend Delivery]] · [[Tickets & Registration QA Backend|QA Backend]] · [[Tickets & Registration QA Frontend|QA Frontend]]

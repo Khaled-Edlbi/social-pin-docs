@@ -15,6 +15,8 @@ tags: [feature, module/dashboard]
 
 # Organizers & Events Oversight
 
+> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): a take-down refunds every paid order in full, automatically (simulated until Stripe). For /pm: the Decisions list
+
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Admin Console)
 
 **Layers:** [[S-118 Organizers & Events Oversight Story|Story]] · [[Organizers & Events Oversight Frontend Requirements|Frontend Requirements]] · [[Organizers & Events Oversight Backend Delivery|Backend Delivery]] · [[Organizers & Events Oversight Backend Integration|Backend Integration]] · [[Organizers & Events Oversight Frontend Delivery|Frontend Delivery]] · [[Organizers & Events Oversight QA Backend|QA Backend]] · [[Organizers & Events Oversight QA Frontend|QA Frontend]]

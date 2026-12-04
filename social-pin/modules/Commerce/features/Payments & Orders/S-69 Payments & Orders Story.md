@@ -19,6 +19,8 @@ tags: [story, story/approved, module/commerce, layer/business]
 
 # Payments & Orders · User Story
 
+> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): the general refund is decided: full refund by the organizer until the event starts, automatic full refund on a take-down; built on the simulated checkout now, a real Stripe refund once Stripe is connected; S6 and the order states gain Refunded. S-69 is approved, so the new part waits on the user's word. For /pm
+
 > ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking's freed seat, when the booker releases it or it is released automatically, is refunded to the booker for that seat's price (simulated until Stripe) and goes back on sale; S1's team booking and S6's receipts follow; the general refund rules stay open. For /pm
 
 **Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-12-03 by khaled (the version updated 2026-11-30 for D-44 and the decisions of that day; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
