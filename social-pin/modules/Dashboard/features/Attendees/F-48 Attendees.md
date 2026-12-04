@@ -17,7 +17,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-122 Attendees Story|Story]] · [[Attendees Frontend Requirements|Frontend Requirements]] · [[Attendees Backend Delivery|Backend Delivery]] · [[Attendees Backend Integration|Backend Integration]] · [[Attendees Frontend Delivery|Frontend Delivery]] · [[Attendees QA Backend|QA Backend]] · [[Attendees QA Frontend|QA Frontend]]
+**Layers:** [[S-122 Attendees Story|Story]] · [[FR-48 Attendees Frontend Requirements|Frontend Requirements]] · [[Attendees Backend Delivery|Backend Delivery]] · [[Attendees Backend Integration|Backend Integration]] · [[Attendees Frontend Delivery|Frontend Delivery]] · [[Attendees QA Backend|QA Backend]] · [[Attendees QA Frontend|QA Frontend]]
 
 The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment status and whether they have checked in. From here the organizer gives free tickets and sends invitations, refunds a ticket, and exports the list.
 

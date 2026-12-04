@@ -20,7 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Setup & Publishing · User Story
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
 
 An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. An event is a **draft** only the team sees, **published** on the app's Events tab ([[F-22 Events Before]]), or **ended**, when it can be read but no longer changed. Staff may pause it or take it down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]), and every screen of the event says so. The screens are Organizer · Events, Event setup, Event dialogs and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 

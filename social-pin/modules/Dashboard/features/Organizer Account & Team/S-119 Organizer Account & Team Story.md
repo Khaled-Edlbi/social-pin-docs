@@ -20,7 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Organizer Account & Team · User Story
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
 
 The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it is an approved organizer. A company owner whose company does not organize yet asks Social Pin to let it; once approved, the owner gives the company's people a role on the events team: owner, staff or door scanner ([[D-42 An organizer is an approved company]]). The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
 
