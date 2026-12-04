@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 23,
+    "blocked": 22,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13658,
+    "edges": 13655,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -12909,11 +12909,6 @@
       "to": "story:check-in"
     },
     {
-      "from": "feature:exhibitor",
-      "kind": "blocks",
-      "to": "story:exhibitors-booths"
-    },
-    {
       "from": "feature:post-event",
       "kind": "blocks",
       "to": "story:event-analytics"
@@ -13222,11 +13217,6 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "blocks",
-      "to": "story:exhibitors-booths"
     },
     {
       "from": "story:exhibitors-booths",
@@ -14952,16 +14942,6 @@
       "from": "story:exhibitor",
       "kind": "depends",
       "to": "decision:D-52"
-    },
-    {
-      "from": "story:exhibitors-booths",
-      "kind": "depends",
-      "to": "feature:exhibitor"
-    },
-    {
-      "from": "story:exhibitors-booths",
-      "kind": "depends",
-      "to": "story:event-setup"
     },
     {
       "from": "story:payments",
@@ -83726,6 +83706,16 @@
     {
       "from": "story:exhibitors-booths",
       "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
       "to": "story:tickets-registration"
     },
     {
@@ -116196,11 +116186,6 @@
       "to": "feature:events-during"
     },
     {
-      "from": "story:exhibitors-booths",
-      "kind": "wikilink",
-      "to": "feature:exhibitor"
-    },
-    {
       "from": "story:files",
       "kind": "wikilink",
       "to": "story:gemma"
@@ -134518,6 +134503,7 @@
         "needs-decision:ND-43",
         "decision:D-45",
         "story:event-analytics",
+        "story:exhibitors-booths",
         "backend-delivery:companies"
       ],
       "release": null,
@@ -134614,7 +134600,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
+        "draft": 1,
         "missing": 6
       },
       "scope": null,
@@ -143435,7 +143421,7 @@
         {
           "id": "story:exhibitors-booths",
           "title": "S-123 Exhibitors & Booths Story",
-          "why": "S-123 Exhibitors & Booths Story is blocked"
+          "why": "S-123 Exhibitors & Booths Story is draft"
         }
       ],
       "card": null,
@@ -146686,9 +146672,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 4,
+        "blocked": 3,
         "decided": 6,
-        "draft": 5,
+        "draft": 6,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161475,12 +161461,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 23,
+        "blocked": 22,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 22,
+        "draft": 23,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -163374,6 +163360,7 @@
         "feature:event-ring-auto",
         "feature:event-analytics",
         "story:organizer-account",
+        "story:exhibitors-booths",
         "story:tickets-registration"
       ],
       "release": null,
@@ -163658,28 +163645,14 @@
         "feature:event-analytics",
         "feature:events-during"
       ],
-      "blockedBy": [
-        {
-          "id": "story:event-setup",
-          "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is draft"
-        },
-        {
-          "id": "feature:exhibitor",
-          "title": "F-24 Exhibitor",
-          "why": "F-24 Exhibitor is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-123",
       "children": [],
       "code": "exhibitors-booths",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:event-setup",
-        "feature:exhibitor"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -163705,7 +163678,9 @@
         "decision:D-51",
         "decision:D-44",
         "feature:companies",
-        "story:tickets-registration"
+        "story:tickets-registration",
+        "story:event-setup",
+        "feature:exhibitor"
       ],
       "release": null,
       "resolution": null,

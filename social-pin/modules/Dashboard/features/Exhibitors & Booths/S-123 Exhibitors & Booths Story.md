@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-120 Event Setup & Publishing Story", "F-24 Exhibitor"]
+depends: []
 affects: ["F-51 Event Analytics & Reports", "F-23 Events During"]
-related: ["D-52 Each stand team member gets their own Event Ring and pass", "D-51 A lead is someone who connected or met", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-15 Companies", "S-121 Tickets & Registration Story"]
+related: ["D-52 Each stand team member gets their own Event Ring and pass", "D-51 A lead is someone who connected or met", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-15 Companies", "S-121 Tickets & Registration Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -113,3 +113,4 @@ None yet: no backend work exists for this feature. The rules it must enforce: an
 ## Log
 
 - 2026-12-04 · written from Organizer · Exhibitors & booths and Exhibitor dialogs of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
