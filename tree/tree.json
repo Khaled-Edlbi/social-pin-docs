@@ -152881,7 +152881,7 @@
           "to": "backend-delivery:exhibitor"
         }
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     "qa-backend:exhibitors-booths": {
       "affects": [],
