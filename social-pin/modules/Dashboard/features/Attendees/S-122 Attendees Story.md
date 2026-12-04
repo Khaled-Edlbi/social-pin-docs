@@ -11,7 +11,7 @@ approvedAt: ""
 owner: "khaled"
 depends: []
 affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
-related: ["D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets", "S-121 Tickets & Registration Story"]
+related: ["D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets", "S-121 Tickets & Registration Story", "D-54 The organizer refunds in full until the event starts"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -22,7 +22,7 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 **Feature:** [[F-48 Attendees]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
 
-The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]). From here the team gives free tickets, invites people by Pin name and exports the list; refunds wait on the refund rules. The screens are Organizer · Attendees and the People dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
+The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]). From here the team gives free tickets, invites people by Pin name, exports the list and refunds a paid ticket in full until the event starts ([[D-54 The organizer refunds in full until the event starts]]). The screens are Organizer · Attendees and the People dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
 ## Persona
 
@@ -39,7 +39,7 @@ Acceptance criteria:
 - [ ] Tiles: Registered, Paid (simulated), Free tickets, and the check-ins.
 - [ ] **Search attendees** by name or email; filter chips, starting with Everyone, by payment and check-in.
 - [ ] The table: Name (with the email they gave), Ticket (the level; a stand team member reads "Exhibitor · {company}", [[D-52 Each stand team member gets their own Event Ring and pass]]), Payment (Simulated, Free, Refunded), Check-in (Not yet, or when), and the event's own questions as columns (Dietary needs in the design).
-- [ ] The count line: "Showing {n} of {total} · the CSV holds the same columns and nothing more · refunds wait on the refund rules, not decided yet".
+- [ ] The count line: "Showing {n} of {total} · the CSV holds the same columns and nothing more". The design's "refunds wait on the refund rules, not decided yet" goes, now that [[D-54 The organizer refunds in full until the event starts]] decides them.
 - [ ] Not available yet: no route lists an event's attendees.
 
 ### S2 · One attendee ([Organizer · People dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgPeopleDialogs))
@@ -86,8 +86,12 @@ Acceptance criteria:
 **As an** organizer **I want** to refund an attendee's ticket **so that** I can handle a cancellation myself.
 
 Acceptance criteria:
-- [ ] Not available yet: what can be refunded, by whom, until when and with what fee waits on [[ND-54 Refund rules for paid tickets]]. Until it is decided the list shows the Refunded state only for a team seat released under [[D-53 A freed team seat is reassigned or released and refunded]].
-- [ ] A refund made while the checkout is simulated is simulated too, and marked so ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+- [ ] The owner or a staff member refunds a paid order **in full**, from the attendee's row or panel, **until the event starts**; after it starts there is no Refund ([[D-54 The organizer refunds in full until the event starts]]).
+- [ ] No partial refund and no per-event refund policy.
+- [ ] A refunded order shows **Refunded** in Payment, and its seat goes back on sale ([[S-121 Tickets & Registration Story|Tickets & Registration · S5]]).
+- [ ] A team seat released under [[D-53 A freed team seat is reassigned or released and refunded]] shows Refunded the same way.
+- [ ] Until Stripe is connected the refund is made on the simulated checkout and marked simulated, with no money moved; once Stripe is connected it is a real refund, with the same rule ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+- [ ] Not available yet: the refund is [[F-27 Payments & Orders]]'s, and it is not built ([[BD-27 Payments & Orders Backend Delivery]]).
 
 ### S7 · Nobody yet ([Organizer · Event states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgStates))
 
@@ -104,13 +108,15 @@ Acceptance criteria:
 
 ## Rules the backend already enforces
 
-None yet: no backend work exists for this feature. The rules it must enforce: [[D-43 An organizer sees only what the attendee gave at registration]] (the list, the panel and the CSV carry nothing else), and a free ticket's seat comes out of its level's capacity.
+None yet: no backend work exists for this feature. The rules it must enforce: [[D-43 An organizer sees only what the attendee gave at registration]] (the list, the panel and the CSV carry nothing else); a free ticket's seat comes out of its level's capacity; a refund is in full and only until the event starts ([[D-54 The organizer refunds in full until the event starts]]).
 
 ## Open questions
 
-- [[ND-54 Refund rules for paid tickets]]: blocks this story (S6) and decides what happens to paid orders when staff take an event down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]).
+- [[ND-54 Refund rules for paid tickets]]: decided 2026-12-04 as [[D-54 The organizer refunds in full until the event starts]] (S6, and the take-down in [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]).
+- What a refund does to the person's registration, pass and own Event Ring, and whether they are told in the app: left open on D-54.
 
 ## Log
 
 - 2026-12-04 · written from Organizer · Attendees, People dialogs and the empty state of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`; it stays blocked by [[ND-54 Refund rules for paid tickets]] alone · `/pm`
+- 2026-12-04 · S6 written from [[D-54 The organizer refunds in full until the event starts]]: full refund until the event starts, simulated until Stripe; no longer blocked · `/pm`
