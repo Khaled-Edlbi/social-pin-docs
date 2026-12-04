@@ -3,9 +3,11 @@ id: FR-45
 type: frontend-requirements
 module: dashboard
 feature: organizer-account
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-119 Organizer Account & Team Story", "F-02 Auth & Sign-up", "S-02 A
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Organizer Account & Team · Frontend Requirements
 
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Ready · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[Organizer Account & Team Backend Integration]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[Organizer Account & Team Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the organize request) and the organizer's events team need, and whether each need is met today. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start); they have no ids in [[Screen Index]], so each section links its artboard. Code sign-in exists ([[F-02 Auth & Sign-up]]); everything after it does not.
 
@@ -109,4 +111,4 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04
