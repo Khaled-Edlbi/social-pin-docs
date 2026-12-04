@@ -10220,7 +10220,7 @@
     }
   },
   "counts": {
-    "blocked": 19,
+    "blocked": 18,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10246,7 +10246,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 14150,
+    "edges": 14151,
     "features": 48,
     "layerNotes": 216,
     "modules": 9,
@@ -13310,11 +13310,6 @@
       "from": "frontend-requirements:organizers-oversight",
       "kind": "blocks",
       "to": "backend-delivery:organizers-oversight"
-    },
-    {
-      "from": "frontend-requirements:payments",
-      "kind": "blocks",
-      "to": "backend-delivery:payments"
     },
     {
       "from": "frontend-requirements:subscription",
@@ -113850,6 +113845,16 @@
     {
       "from": "backend-delivery:payments",
       "kind": "wikilink",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "backend-delivery:payments",
+      "kind": "wikilink",
+      "to": "decision:D-53"
+    },
+    {
+      "from": "backend-delivery:payments",
+      "kind": "wikilink",
       "to": "frontend-requirements:payments"
     },
     {
@@ -125809,20 +125814,14 @@
     },
     "backend-delivery:payments": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:payments",
-          "title": "FR-27 Payments & Orders Frontend Requirements",
-          "why": "FR-27 Payments & Orders Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-27",
       "children": [],
       "code": "payments",
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "payments",
       "foundOn": null,
@@ -125854,18 +125853,18 @@
         "s50",
         "s51"
       ],
-      "status": "todo",
-      "summary": "What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the Tasks table below).",
+      "status": "in-progress",
+      "summary": "What the backend shipped for this feature and how it works, against S-69 Payments & Orders Story S1–S7. Work started 2026-12-04, when FR-27 was approved; nothing is on main yet. The provider is…",
       "tags": [
         "backend-delivery",
-        "backend-delivery/todo",
+        "backend-delivery/in-progress",
         "module/commerce",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-27 Payments & Orders Backend Delivery",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-04"
     },
     "backend-delivery:photo-library": {
       "affects": [],
@@ -130680,7 +130679,7 @@
         {
           "id": "backend-delivery:payments",
           "title": "BD-27 Payments & Orders Backend Delivery",
-          "why": "BD-27 Payments & Orders Backend Delivery is blocked"
+          "why": "BD-27 Payments & Orders Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -139361,11 +139360,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 3,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -148316,7 +148314,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "payments",
       "foundOn": null,
@@ -148373,11 +148371,11 @@
         "s53",
         "s68"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the client needs to create an order, pay for it (simulated until Stripe), learn the result, read its orders and see a refund, and whether…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/commerce",
         "layer/frontend"
       ],
@@ -150666,13 +150664,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
-        "blocked": 2,
+        "approved": 3,
+        "blocked": 1,
         "decided": 4,
         "draft": 1,
-        "in-progress": 2,
+        "in-progress": 3,
         "missing": 8,
-        "ready": 1,
         "verified": 4
       },
       "scope": null,
@@ -160446,7 +160443,7 @@
         {
           "id": "backend-delivery:payments",
           "title": "BD-27 Payments & Orders Backend Delivery",
-          "why": "BD-27 Payments & Orders Backend Delivery is blocked"
+          "why": "BD-27 Payments & Orders Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -165626,20 +165623,20 @@
         }
       ],
       "rollup": {
-        "approved": 54,
-        "blocked": 19,
+        "approved": 55,
+        "blocked": 18,
         "current": 12,
         "decided": 51,
         "delivered": 22,
         "done": 61,
         "draft": 16,
         "failing": 1,
-        "in-progress": 54,
+        "in-progress": 55,
         "missing": 118,
         "needs-decision": 1,
         "partial": 22,
         "passing": 24,
-        "ready": 11,
+        "ready": 10,
         "reference": 32,
         "todo": 7,
         "verified": 55
