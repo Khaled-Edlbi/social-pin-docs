@@ -18,7 +18,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** 🟡 In progress · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (the Admin Console)
 
-**Layers:** [[S-117 Operator Panel Story|Story]] · [[Operator Panel Frontend Requirements|Frontend Requirements]] · [[Operator Panel Backend Delivery|Backend Delivery]] · [[Operator Panel Backend Integration|Backend Integration]] · [[Operator Panel Frontend Delivery|Frontend Delivery]] · [[Operator Panel QA Backend|QA Backend]] · [[Operator Panel QA Frontend|QA Frontend]]
+**Layers:** [[S-117 Operator Panel Story|Story]] · [[FR-43 Operator Panel Frontend Requirements|Frontend Requirements]] · [[Operator Panel Backend Delivery|Backend Delivery]] · [[Operator Panel Backend Integration|Backend Integration]] · [[Operator Panel Frontend Delivery|Frontend Delivery]] · [[Operator Panel QA Backend|QA Backend]] · [[Operator Panel QA Frontend|QA Frontend]]
 
 How the team that runs Social Pin operates it: find an account, see its state,
 suspend or reactivate it, say what an operator may do (the platform role and
