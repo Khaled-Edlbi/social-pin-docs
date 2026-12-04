@@ -18,7 +18,7 @@ tags: [backend-delivery, backend-delivery/done, module/shared-rings, layer/backe
 
 # ✅ Delegated Admins · Backend Delivery
 
-**Feature:** [[F-16 Delegated Admins]] · **Status:** Done · **Integration guide:** [[BI-23 Delegated Admins Backend Integration]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] (approved 2026-12-01, with D-46 to D-50) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30, A1–A10) · **QA:** [[Delegated Admins QA Backend]]
+**Feature:** [[F-16 Delegated Admins]] · **Status:** Done · **Integration guide:** [[BI-23 Delegated Admins Backend Integration]] · **Requirements:** [[FR-16 Delegated Admins Frontend Requirements]] (approved 2026-12-01, with D-46 to D-50) · **Story:** [[S-31 Delegated Admins Story]] (approved 2026-11-30, A1–A10) · **QA:** [[QB-26 Delegated Admins QA Backend]]
 
 What the backend shipped for [[S-31 Delegated Admins Story]] S1–S8 and how it works, as on backend `main` @ `ea0648f` (2026-12-01, pushed to both remotes): the merge of `ring/F-16/admin-routes`, commits `c306644` (the admin routes and the level order), `1027fbd` (`main` brought in, with the companies module), `d51cdd4` (the owner's decisions [[D-46 Parent Ring, profile and temporary stay the owner's|D-46]] to [[D-50 FULL stays unused until a later part adds levels|D-50]]) and `6567157` (`main` brought in again, with the events read API). On `ea0648f`: type check and build clean, 63 suites / 1,516 unit tests passing; the e2e suite was not run. No migration: the schema did not change. What S-31 asks that is not there is in *Gaps* and in `pending`.
 
