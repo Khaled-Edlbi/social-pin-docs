@@ -428,6 +428,7 @@
     "S-121 Tickets & Registration Story": "story:tickets-registration",
     "S-122 Attendees Story": "story:attendees",
     "S-123 Exhibitors & Booths Story": "story:exhibitors-booths",
+    "S-124 Check-in Story": "story:check-in",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -874,6 +875,7 @@
     "S-121": "story:tickets-registration",
     "S-122": "story:attendees",
     "S-123": "story:exhibitors-booths",
+    "S-124": "story:check-in",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -10148,7 +10150,7 @@
     }
   },
   "counts": {
-    "blocked": 25,
+    "blocked": 26,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10162,25 +10164,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 8,
-      "story": 46,
+      "story": 47,
       "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 236,
+      "business": 237,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13641,
+    "edges": 13656,
     "features": 48,
-    "layerNotes": 205,
+    "layerNotes": 206,
     "modules": 9,
-    "notes": 449,
+    "notes": 450,
     "partial": 22,
-    "placeholders": 129,
+    "placeholders": 128,
     "records": 50
   },
   "deadlines": {
@@ -12150,6 +12152,11 @@
       "to": "feature:event-analytics"
     },
     {
+      "from": "story:check-in",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
       "from": "story:companies",
       "kind": "affects",
       "to": "story:counts"
@@ -12905,6 +12912,11 @@
       "to": "story:organizer-account"
     },
     {
+      "from": "feature:events-during",
+      "kind": "blocks",
+      "to": "story:check-in"
+    },
+    {
       "from": "feature:exhibitor",
       "kind": "blocks",
       "to": "story:exhibitors-booths"
@@ -13190,6 +13202,11 @@
       "to": "frontend-requirements:attendees"
     },
     {
+      "from": "story:attendees",
+      "kind": "blocks",
+      "to": "story:check-in"
+    },
+    {
       "from": "story:check-in",
       "kind": "blocks",
       "to": "frontend-requirements:check-in"
@@ -13238,6 +13255,11 @@
       "from": "story:organizer-account",
       "kind": "blocks",
       "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "blocks",
+      "to": "story:check-in"
     },
     {
       "from": "story:organizer-account",
@@ -14883,6 +14905,21 @@
       "from": "story:attendees",
       "kind": "depends",
       "to": "story:tickets-registration"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "depends",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "depends",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "depends",
+      "to": "story:organizer-account"
     },
     {
       "from": "story:connections",
@@ -83066,6 +83103,21 @@
       "to": "story:view-as"
     },
     {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "story:operator-panel"
+    },
+    {
       "from": "story:companies",
       "kind": "related",
       "to": "backend-integration:ring-invitations",
@@ -112719,6 +112771,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "story:check-in"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "story:event-setup"
     },
     {
@@ -115842,6 +115899,26 @@
       "to": "project:ring-access-model"
     },
     {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "story:organizer-account"
+    },
+    {
       "from": "story:cleanup-jobs",
       "kind": "wikilink",
       "to": "feature:ring-access"
@@ -117179,6 +117256,10 @@
     "social-pin/modules/Dashboard/features/Check-in/F-50 Check-in.md": {
       "name": "F-50 Check-in",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Check-in/S-124 Check-in Story.md": {
+      "name": "S-124 Check-in Story",
+      "type": "story"
     },
     "social-pin/modules/Dashboard/features/Event Analytics & Reports/F-51 Event Analytics & Reports.md": {
       "name": "F-51 Event Analytics & Reports",
@@ -131695,6 +131776,7 @@
         "decision:D-45",
         "decision:D-51",
         "story:attendees",
+        "story:check-in",
         "story:tickets-registration",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -132394,6 +132476,7 @@
         "needs-decision:ND-52",
         "decision:D-45",
         "story:attendees",
+        "story:check-in",
         "story:exhibitors-booths",
         "story:operator-panel",
         "backend-delivery:event-ring-auto",
@@ -133057,8 +133140,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "blocked": 1,
         "decided": 1,
-        "missing": 7,
+        "missing": 6,
         "verified": 1
       },
       "scope": null,
@@ -141255,8 +141339,8 @@
       "blockedBy": [
         {
           "id": "story:check-in",
-          "title": "Check-in Story",
-          "why": "Check-in Story is not written yet"
+          "title": "S-124 Check-in Story",
+          "why": "S-124 Check-in Story is blocked"
         }
       ],
       "card": null,
@@ -146577,11 +146661,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 6,
+        "blocked": 7,
         "decided": 6,
         "draft": 1,
         "in-progress": 7,
-        "missing": 56,
+        "missing": 55,
         "needs-decision": 1,
         "todo": 2,
         "verified": 6
@@ -161366,7 +161450,7 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 25,
+        "blocked": 26,
         "current": 12,
         "decided": 50,
         "delivered": 22,
@@ -161374,7 +161458,7 @@
         "draft": 18,
         "failing": 1,
         "in-progress": 52,
-        "missing": 129,
+        "missing": 128,
         "needs-decision": 2,
         "partial": 22,
         "passing": 24,
@@ -161934,15 +162018,37 @@
       "updated": "2026-11-12"
     },
     "story:check-in": {
-      "affects": [],
-      "blockedBy": [],
-      "card": null,
+      "affects": [
+        "feature:event-analytics"
+      ],
+      "blockedBy": [
+        {
+          "id": "story:attendees",
+          "title": "S-122 Attendees Story",
+          "why": "S-122 Attendees Story is blocked"
+        },
+        {
+          "id": "feature:events-during",
+          "title": "F-23 Events During",
+          "why": "F-23 Events During is to do"
+        },
+        {
+          "id": "story:organizer-account",
+          "title": "S-119 Organizer Account & Team Story",
+          "why": "S-119 Organizer Account & Team Story is draft"
+        }
+      ],
+      "card": "S-124",
       "children": [],
       "code": "check-in",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "story:attendees",
+        "feature:events-during",
+        "story:organizer-account"
+      ],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -161959,21 +162065,30 @@
       "parents": [
         "feature:check-in"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Check-in/S-124 Check-in Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "decision:D-43",
+        "decision:D-52",
+        "story:operator-panel"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story check-in",
-      "tags": [],
+      "status": "draft",
+      "summary": "At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds (F-23 Events During, s56), and let…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Check-in Story",
+      "title": "S-124 Check-in Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "story:cleanup-jobs": {
       "affects": [],
@@ -164098,6 +164213,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "story:check-in",
         "feature:audit-log",
         "story:audit-log",
         "story:delegated-admins",

@@ -352,6 +352,7 @@
     "story:audit-log": "S-74",
     "story:auth": "S-02",
     "story:badge-qr": "S-37",
+    "story:check-in": "S-124",
     "story:cleanup-jobs": "S-76",
     "story:code-delivery": "S-78",
     "story:companies": "S-29",
