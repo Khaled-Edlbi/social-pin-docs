@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 24,
+    "blocked": 23,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13663,
+    "edges": 13660,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -12914,11 +12914,6 @@
       "to": "story:exhibitors-booths"
     },
     {
-      "from": "feature:payments",
-      "kind": "blocks",
-      "to": "story:tickets-registration"
-    },
-    {
       "from": "feature:post-event",
       "kind": "blocks",
       "to": "story:event-analytics"
@@ -13232,11 +13227,6 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "story:exhibitors-booths"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "blocks",
-      "to": "story:tickets-registration"
     },
     {
       "from": "story:exhibitors-booths",
@@ -14997,16 +14987,6 @@
       "from": "story:post-event",
       "kind": "depends",
       "to": "decision:D-51"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "depends",
-      "to": "feature:payments"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "depends",
-      "to": "story:event-setup"
     },
     {
       "from": "backend-delivery:account",
@@ -84386,6 +84366,16 @@
     {
       "from": "story:tickets-registration",
       "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
       "to": "story:events-before"
     },
     {
@@ -116511,11 +116501,6 @@
       "to": "feature:exhibitors-booths"
     },
     {
-      "from": "story:tickets-registration",
-      "kind": "wikilink",
-      "to": "feature:payments"
-    },
-    {
       "from": "story:view-as",
       "kind": "wikilink",
       "to": "backend-delivery:view-as"
@@ -135515,6 +135500,7 @@
         "needs-decision:ND-07",
         "needs-decision:ND-44",
         "story:attendees",
+        "story:tickets-registration",
         "story:events-before",
         "backend-delivery:exhibitor"
       ],
@@ -136533,8 +136519,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 2,
+        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -145977,7 +145963,7 @@
         {
           "id": "story:tickets-registration",
           "title": "S-121 Tickets & Registration Story",
-          "why": "S-121 Tickets & Registration Story is blocked"
+          "why": "S-121 Tickets & Registration Story is draft"
         }
       ],
       "card": null,
@@ -146710,9 +146696,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 5,
+        "blocked": 4,
         "decided": 6,
-        "draft": 4,
+        "draft": 5,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161499,12 +161485,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 24,
+        "blocked": 23,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 21,
+        "draft": 22,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -163403,7 +163389,8 @@
         "story:organizers-oversight",
         "feature:event-ring-auto",
         "feature:event-analytics",
-        "story:organizer-account"
+        "story:organizer-account",
+        "story:tickets-registration"
       ],
       "release": null,
       "resolution": null,
@@ -165552,28 +165539,14 @@
         "feature:attendees",
         "feature:events-before"
       ],
-      "blockedBy": [
-        {
-          "id": "story:event-setup",
-          "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is draft"
-        },
-        {
-          "id": "feature:payments",
-          "title": "F-27 Payments & Orders",
-          "why": "F-27 Payments & Orders is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-121",
       "children": [],
       "code": "tickets-registration",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:event-setup",
-        "feature:payments"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -165600,7 +165573,9 @@
         "decision:D-53",
         "decision:D-43",
         "story:payments",
-        "story:events-before"
+        "story:events-before",
+        "story:event-setup",
+        "feature:payments"
       ],
       "release": null,
       "resolution": null,
