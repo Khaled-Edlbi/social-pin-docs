@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-04): New on backend main 7b1af11 (F-24 S6, BI-27): POST /events/:id/exhibitors/:exhibitorId/views { kind: DECK | VIDEO } answers 201 { counted }; 404 E_RING_ACCESS_01. deckViews and videoViews on the booth analytics now count. The Frontend API Guide's Companies section is updated. For /frontend
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): New on backend main up to 6dfabe5 (F-24 S3, S5, S6, BI-27): the invitations, accept, decline and file requests under /businesses/:id/event-invitations, PATCH /businesses/:id/events/:eventId (a JSON boolean only), analytics, leads and leads.csv under /businesses/:id/events/:eventId; codes E_EXHIBITOR_01 (409), E_EXHIBITOR_05 (404), E_EVENT_04 (403, also a paid booth). The Frontend API Guide's Companies section is updated. For /frontend
 
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): New on backend main 5ba81b1 (F-24 S2, BI-27): GET and PUT /businesses/:id/events/:eventId/team; codes E_BUSINESS_09 (400), E_EXHIBITOR_02 (404), E_EXHIBITOR_03 (409), E_EXHIBITOR_04 (409); levelLabel on the pass and event mode. The Frontend API Guide's Companies section is updated. For /frontend

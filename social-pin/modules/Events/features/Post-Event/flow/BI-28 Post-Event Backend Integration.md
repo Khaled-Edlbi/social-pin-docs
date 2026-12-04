@@ -11,7 +11,7 @@ affects: ["FR-25 Post-Event Frontend Requirements", "FD-29 Post-Event Frontend D
 related: ["S-62 Post-Event Story", "BI-08 Rings Backend Integration", "BI-16 Connections Backend Integration", "BI-25 Event Ring Auto-creation Backend Integration", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "GET /events/:id/summary", "GET /connections/requests", "POST /connections/requests", "POST /rings/:id/disposition", "GET /rings", "GET /rings/:id", E_EVENT_01, E_RING_02, E_RING_07, E_RING_10]
 pending: []
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [backend-integration, backend-integration/current, module/events, layer/backend]
 ---
 
@@ -61,7 +61,7 @@ Before the end, someone on a booth team:
 | `meetingsHeld` | meetings at the event I took part in, completed, or scheduled and over (not declined, not absent) |
 | `badgeScansOfMe` | scans of my Event Ring's badge |
 | `pendingRequests` | the event's requests still waiting on me, live |
-| `booth.scans` | the stand's opens: the same number the booth analytics call `ringOpens`, not their `qrScans` (the company badge's scans), [[BI-27 Exhibitor Backend Integration\|BI-27]] |
+| `booth.scans` | the stand's opens: the same number the booth analytics call `ringOpens`, not their `qrScans` (the company badge's scans), [[BI-27 Exhibitor Backend Integration\|BI-27]]; since backend `main` `7b1af11` the company's owner and team opening their own stand are left out (before, only the owner) |
 | `booth.meetings` | meetings held at the event by anyone on the team |
 | `booth.leads` | people who connected with or met the team at the event, each once, never the team ([[D-51 A lead is someone who connected or met|D-51]]) |
 

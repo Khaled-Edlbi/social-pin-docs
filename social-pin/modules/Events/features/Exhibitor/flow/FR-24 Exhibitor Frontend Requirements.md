@@ -19,7 +19,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/events, lay
 
 # 📨 Exhibitor · Frontend Requirements
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Approved by the backend 2026-12-03 (the setup saving step by step added 2026-12-01; one row corrected, see *Log*) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** [[BI-27 Exhibitor Backend Integration]] (S1, S2, S3, S5, S6; a paid booth's checkout and deck and video views not built: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Approved by the backend 2026-12-03 (the setup saving step by step added 2026-12-01; one row corrected, see *Log*) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** [[BI-27 Exhibitor Backend Integration]] (S1, S2, S3, S5, S6; a paid booth's checkout not built: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
 
 What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].
 
@@ -68,7 +68,7 @@ The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
 
 ### [[Screen Index#s65|s65]] Booth analytics and leads (S6)
 
-- `GET /businesses/:id/events/:eventId/analytics?day=` 🟡 (scans and Ring opens ✅; `deckViews` and `videoViews` always 0, nothing records them: [[BI-27 Exhibitor Backend Integration|BI-27]]) → **counts only**: `qrScans`, `ringOpens`, `deckViews`, `videoViews`, `byHour[]`, per day, worked out on the server. **No list of who scanned, opened the Ring or viewed the deck or video.**
+- `GET /businesses/:id/events/:eventId/analytics?day=` ✅ (deck and video views since backend `main` `7b1af11`, reported by the attendee's stand screen with `POST /events/:id/exhibitors/:exhibitorId/views`: [[BI-27 Exhibitor Backend Integration|BI-27]]) → **counts only**: `qrScans`, `ringOpens`, `deckViews`, `videoViews`, `byHour[]`, per day, worked out on the server. **No list of who scanned, opened the Ring or viewed the deck or video.**
 - `GET …/leads?limit=&skip=` ✅ (`MET` once meetings exist) → **only attendees who connected or met**: `{ name, pinName, fields: {…only what that person's card shows the exhibitor}, via: CONNECTED|MET, at }`, newest first; "Leads · connected or met you".
 - `GET …/leads.csv` ✅ → the same columns, **no email unless the card shows it**; made once and shared through the phone's share sheet.
 
@@ -92,7 +92,7 @@ The setup **saves as it goes** ([[S-59 Exhibitor Story|S-59 S1]]):
 | Upload a requested file | `POST /files`, `PUT …/file-requests/:requestId` | ✅ ([[BI-27 Exhibitor Backend Integration\|BI-27]]) | S3 |
 | Incoming meetings at the booth | [[S-64 Meetings Story\|S-64]]'s routes | — | S4, linked |
 | Discoverable via Gemma, a suggestion switch only | `PATCH /businesses/:id/events/:eventId { discoverable }` | ✅ (a JSON boolean only: [[BI-27 Exhibitor Backend Integration\|BI-27]]) | S5 |
-| Booth analytics, counts only | `GET …/events/:eventId/analytics` | 🟡 (deck and video views always 0) | S6 · D-51 |
+| Booth analytics, counts only | `GET …/events/:eventId/analytics` | ✅ (deck and video views from `…/views`, since `7b1af11`) | S6 · D-51 |
 | Leads, only connected or met, with what their card shows | `GET …/leads`, `GET …/leads.csv` | ✅ (connected; met once meetings exist: [[BI-27 Exhibitor Backend Integration\|BI-27]]) | S6 · D-51 |
 
 ## Behaviour expectations

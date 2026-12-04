@@ -3,7 +3,7 @@ id: P-07
 type: project
 layer: frontend
 created: 2026-10-15
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [project]
 ---
 # Frontend API guide
@@ -374,8 +374,9 @@ business per person. How to call it: [[BI-27 Exhibitor Backend Integration]].
 | GET | `/businesses/:id/events/:eventId/analytics` | The owner's booth counts for one day (`?day=YYYY-MM-DD`, the event's timezone): `{ day, timezone, days, qrScans, ringOpens, deckViews, videoViews, byHour[24] }`; counts only, never a person |
 | GET | `/businesses/:id/events/:eventId/leads` | The owner's leads, paged, newest first: `{ data: [{ name, pinName, fields, via, at }], meta: { total } }`; only who connected (or met) the team at the event, with only what their card shows |
 | GET | `/businesses/:id/events/:eventId/leads.csv` | Every lead as a CSV file (`text/csv`, attachment `leads.csv`), the same values, no email unless the card shows it |
+| POST | `/events/:id/exhibitors/:exhibitorId/views` | An **attendee** in event mode reports opening the stand's deck or video, `{ kind: "DECK" \| "VIDEO" }` → 201 `{ counted }` (`false` for the company's owner or team, nothing written); 404 `E_RING_ACCESS_01` not at the event or the stand not on my list. Once per open, never retried: every call counts |
 
-Accepting an invitation to a company's card Ring (`POST /rings/invitations/:id/accept`) puts you on its team once the company is `ACTIVE`. How to call the stand team, the booth, *Discoverable*, analytics and leads: [[BI-27 Exhibitor Backend Integration]].
+Accepting an invitation to a company's card Ring (`POST /rings/invitations/:id/accept`) puts you on its team once the company is `ACTIVE`. How to call the stand team, the booth, *Discoverable*, analytics, leads and the deck and video views: [[BI-27 Exhibitor Backend Integration]].
 
 `peopleCount` and `colleagues` are `null` when you may not see the people: show
 nothing, and never call a roster to find out. A Ring's `name` is `null` when you
