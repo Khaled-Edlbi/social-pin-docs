@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 25,
+    "blocked": 24,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13665,
+    "edges": 13663,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -13264,11 +13264,6 @@
       "to": "story:check-in"
     },
     {
-      "from": "story:organizer-account",
-      "kind": "blocks",
-      "to": "story:event-setup"
-    },
-    {
       "from": "story:organizers-oversight",
       "kind": "blocks",
       "to": "frontend-requirements:organizers-oversight"
@@ -14947,11 +14942,6 @@
       "from": "story:event-ring-auto",
       "kind": "depends",
       "to": "decision:D-45"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "depends",
-      "to": "story:organizer-account"
     },
     {
       "from": "story:events-before",
@@ -83566,6 +83556,11 @@
     {
       "from": "story:event-setup",
       "kind": "related",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
       "to": "story:organizers-oversight"
     },
     {
@@ -116181,11 +116176,6 @@
       "to": "feature:tickets-registration"
     },
     {
-      "from": "story:event-setup",
-      "kind": "wikilink",
-      "to": "story:organizer-account"
-    },
-    {
       "from": "story:events-before",
       "kind": "wikilink",
       "to": "decision:D-43"
@@ -134297,8 +134287,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -143040,7 +143030,7 @@
         {
           "id": "story:event-setup",
           "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is blocked"
+          "why": "S-120 Event Setup & Publishing Story is draft"
         }
       ],
       "card": null,
@@ -146720,9 +146710,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 6,
+        "blocked": 5,
         "decided": 6,
-        "draft": 3,
+        "draft": 4,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161509,12 +161499,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 25,
+        "blocked": 24,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 20,
+        "draft": 21,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -163380,22 +163370,14 @@
         "feature:exhibitors-booths",
         "feature:events-before"
       ],
-      "blockedBy": [
-        {
-          "id": "story:organizer-account",
-          "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-120",
       "children": [],
       "code": "event-setup",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:organizer-account"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -163420,7 +163402,8 @@
         "decision:D-45",
         "story:organizers-oversight",
         "feature:event-ring-auto",
-        "feature:event-analytics"
+        "feature:event-analytics",
+        "story:organizer-account"
       ],
       "release": null,
       "resolution": null,
@@ -163708,7 +163691,7 @@
         {
           "id": "story:event-setup",
           "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is blocked"
+          "why": "S-120 Event Setup & Publishing Story is draft"
         },
         {
           "id": "feature:exhibitor",
@@ -164374,6 +164357,7 @@
         "task:B-24",
         "needs-decision:ND-30",
         "decision:D-30",
+        "story:event-setup",
         "decision:D-42",
         "decision:D-01",
         "story:auth",
@@ -165572,7 +165556,7 @@
         {
           "id": "story:event-setup",
           "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is blocked"
+          "why": "S-120 Event Setup & Publishing Story is draft"
         },
         {
           "id": "feature:payments",
