@@ -421,6 +421,7 @@
     "S-08 Onboarding Imports Story": "story:onboarding-imports",
     "S-11 Photo Library Story": "story:photo-library",
     "S-117 Operator Panel Story": "story:operator-panel",
+    "S-118 Organizers & Events Oversight Story": "story:organizers-oversight",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -860,6 +861,7 @@
     "S-08": "story:onboarding-imports",
     "S-11": "story:photo-library",
     "S-117": "story:operator-panel",
+    "S-118": "story:organizers-oversight",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -2920,12 +2922,14 @@
     "GET /admin/stats": {
       "containers": [
         "feature:operator-panel",
+        "feature:organizers-oversight",
         "project:spec-map"
       ],
       "kind": "endpoint",
       "notes": [
         "project:spec-map",
-        "story:operator-panel"
+        "story:operator-panel",
+        "story:organizers-oversight"
       ],
       "owner": null
     },
@@ -10126,7 +10130,7 @@
     }
   },
   "counts": {
-    "blocked": 19,
+    "blocked": 20,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10140,25 +10144,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 8,
-      "story": 40,
+      "story": 41,
       "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 229,
+      "business": 230,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 51,
-    "edges": 13502,
+    "edges": 13513,
     "features": 48,
-    "layerNotes": 199,
+    "layerNotes": 200,
     "modules": 9,
-    "notes": 442,
+    "notes": 443,
     "partial": 22,
-    "placeholders": 135,
+    "placeholders": 134,
     "records": 50
   },
   "deadlines": {
@@ -10216,6 +10220,9 @@
   "diagnostics": {
     "errors": [],
     "warnings": [
+      "social-pin/modules/Dashboard/features/Operator Panel/S-117 Operator Panel Story.md: wikilink [[Organizers & Events Oversight Story]]: the card is named with its code now, write [[S-118 Organizers & Events Oversight Story]]",
+      "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md: wikilink [[Refund rules for paid tickets]] resolves to no note",
+      "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md: wikilink [[Refund rules for paid tickets]] resolves to no note",
       "social-pin/modules/Discovery/features/Discover Hub & Search/flow/FD-18 Discover Hub & Search Frontend Delivery.md: wikilink [[Discover Hub & Search QA Frontend]]: the card is named with its code now, write [[QF-06 Discover Hub & Search QA Frontend]]",
       "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Events During QA Backend]]: the card is named with its code now, write [[QB-21 Events During QA Backend]]",
       "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Exhibitor QA Backend]]: the card is named with its code now, write [[QB-24 Exhibitor QA Backend]]"
@@ -12213,6 +12220,16 @@
       "to": "feature:organizers-oversight"
     },
     {
+      "from": "story:organizers-oversight",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
       "from": "story:payments",
       "kind": "affects",
       "to": "feature:event-ring-auto"
@@ -13106,6 +13123,11 @@
       "from": "story:operator-panel",
       "kind": "blocks",
       "to": "frontend-requirements:operator-panel"
+    },
+    {
+      "from": "story:operator-panel",
+      "kind": "blocks",
+      "to": "story:organizers-oversight"
     },
     {
       "from": "story:organizer-account",
@@ -14771,6 +14793,11 @@
       "from": "story:exhibitor",
       "kind": "depends",
       "to": "decision:D-52"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "depends",
+      "to": "story:operator-panel"
     },
     {
       "from": "story:payments",
@@ -83344,6 +83371,21 @@
       "to": "story:delegated-admins"
     },
     {
+      "from": "story:organizers-oversight",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "related",
+      "to": "feature:operator-panel"
+    },
+    {
       "from": "story:payments",
       "kind": "related",
       "to": "decision:D-07"
@@ -101281,6 +101323,14 @@
     {
       "from": "feature:operator-panel",
       "kind": "shares",
+      "to": "feature:organizers-oversight",
+      "via": [
+        "GET /admin/stats"
+      ]
+    },
+    {
+      "from": "feature:operator-panel",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_ADMIN_01",
@@ -101305,6 +101355,14 @@
         "PATCH /admin/users/:id/role",
         "PATCH /admin/users/:id/status",
         "POST /admin/users/:userId/roles"
+      ]
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "shares",
+      "to": "project:spec-map",
+      "via": [
+        "GET /admin/stats"
       ]
     },
     {
@@ -112032,6 +112090,11 @@
       "to": "story:operator-panel"
     },
     {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "story:organizers-oversight"
+    },
+    {
       "from": "module:discovery",
       "kind": "wikilink",
       "to": "backend-delivery:badge-qr"
@@ -115397,6 +115460,11 @@
       "to": "project:spec-map"
     },
     {
+      "from": "story:organizers-oversight",
+      "kind": "wikilink",
+      "to": "story:operator-panel"
+    },
+    {
       "from": "story:payments",
       "kind": "wikilink",
       "to": "feature:notifications"
@@ -116358,6 +116426,10 @@
     "social-pin/modules/Dashboard/features/Organizers & Events Oversight/F-44 Organizers & Events Oversight.md": {
       "name": "F-44 Organizers & Events Oversight",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md": {
+      "name": "S-118 Organizers & Events Oversight Story",
+      "type": "story"
     },
     "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md": {
       "name": "F-47 Tickets & Registration",
@@ -130743,6 +130815,7 @@
         "needs-decision:ND-42",
         "decision:D-39",
         "story:operator-panel",
+        "story:organizers-oversight",
         "backend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
@@ -132388,6 +132461,7 @@
         "decision:D-33",
         "decision:D-37",
         "decision:D-39",
+        "story:organizers-oversight",
         "story:discover-hub",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
@@ -134245,7 +134319,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "feature:organizers-oversight"
+        "feature:organizers-oversight",
+        "story:organizers-oversight"
       ],
       "release": null,
       "resolution": null,
@@ -134407,8 +134482,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "blocked": 1,
         "decided": 1,
-        "missing": 7,
+        "missing": 6,
         "verified": 1
       },
       "scope": null,
@@ -143192,8 +143268,8 @@
       "blockedBy": [
         {
           "id": "story:organizers-oversight",
-          "title": "Organizers & Events Oversight Story",
-          "why": "Organizers & Events Oversight Story is not written yet"
+          "title": "S-118 Organizers & Events Oversight Story",
+          "why": "S-118 Organizers & Events Oversight Story is blocked"
         }
       ],
       "card": null,
@@ -145670,10 +145746,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "blocked": 1,
         "decided": 6,
         "draft": 1,
         "in-progress": 7,
-        "missing": 62,
+        "missing": 61,
         "todo": 2,
         "verified": 6
       },
@@ -160391,7 +160468,7 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 19,
+        "blocked": 20,
         "current": 12,
         "decided": 50,
         "delivered": 22,
@@ -160399,7 +160476,7 @@
         "draft": 18,
         "failing": 1,
         "in-progress": 52,
-        "missing": 135,
+        "missing": 134,
         "needs-decision": 1,
         "partial": 22,
         "passing": 24,
@@ -163109,15 +163186,26 @@
       "updated": null
     },
     "story:organizers-oversight": {
-      "affects": [],
-      "blockedBy": [],
-      "card": null,
+      "affects": [
+        "feature:organizer-account",
+        "feature:event-setup"
+      ],
+      "blockedBy": [
+        {
+          "id": "story:operator-panel",
+          "title": "S-117 Operator Panel Story",
+          "why": "S-117 Operator Panel Story is draft"
+        }
+      ],
+      "card": "S-118",
       "children": [],
       "code": "organizers-oversight",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "story:operator-panel"
+      ],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -163134,21 +163222,30 @@
       "parents": [
         "feature:organizers-oversight"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "decision:D-42",
+        "feature:operator-panel",
+        "feature:companies"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story organizers-oversight",
-      "tags": [],
+      "status": "draft",
+      "summary": "Social Pin staff decide which companies may organize events and keep watch over the events that run. A company asks to organize from the Dashboard or the app; a super admin approves or declines…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Organizers & Events Oversight Story",
+      "title": "S-118 Organizers & Events Oversight Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "story:payments": {
       "affects": [
