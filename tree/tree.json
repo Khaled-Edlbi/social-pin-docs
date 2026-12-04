@@ -10180,7 +10180,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13668,
+    "edges": 13669,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -82910,6 +82910,11 @@
     {
       "from": "story:attendees",
       "kind": "related",
+      "to": "decision:D-54"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
       "to": "feature:payments"
     },
     {
@@ -111210,11 +111215,6 @@
     {
       "from": "decision:D-54",
       "kind": "wikilink",
-      "to": "story:attendees"
-    },
-    {
-      "from": "decision:D-54",
-      "kind": "wikilink",
       "to": "story:organizers-oversight"
     },
     {
@@ -115961,6 +115961,11 @@
       "from": "story:app-shell",
       "kind": "wikilink",
       "to": "feature:rings"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
     },
     {
       "from": "story:attendees",
@@ -132695,7 +132700,8 @@
       "related": [
         "needs-decision:ND-54",
         "decision:D-44",
-        "decision:D-53"
+        "decision:D-53",
+        "story:attendees"
       ],
       "release": null,
       "resolution": null,
@@ -161837,6 +161843,7 @@
         "feature:payments",
         "needs-decision:ND-54",
         "story:tickets-registration",
+        "decision:D-54",
         "story:check-in",
         "story:event-analytics"
       ],
