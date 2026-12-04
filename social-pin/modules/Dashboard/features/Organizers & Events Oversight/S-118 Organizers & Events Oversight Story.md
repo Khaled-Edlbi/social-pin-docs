@@ -11,7 +11,7 @@ approvedAt: ""
 owner: "khaled"
 depends: []
 affects: ["F-45 Organizer Account & Team", "F-46 Event Setup & Publishing"]
-related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets", "S-117 Operator Panel Story"]
+related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets", "S-117 Operator Panel Story", "D-54 The organizer refunds in full until the event starts", "F-27 Payments & Orders"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -75,11 +75,12 @@ Acceptance criteria:
 - [ ] The table: Event (name and place), Organizer, Dates, Registrations (a count), State (Published, Paused by staff, Taken down), Actions. Drafts are never listed.
 - [ ] **Pause** asks "Pause {event}?": "It leaves the Events tab and its page until you resume it. People who registered keep their tickets." **Pause event**, Cancel.
 - [ ] **Resume** on a paused event brings it back to the app.
-- [ ] **Take down** asks "Take down {event}?": "It leaves the app for good. Registered people are told it was cancelled. The organizer keeps their reports. What happens to paid orders waits on the refund rules, not decided yet." **Take it down**, Cancel. A taken-down event offers no action.
+- [ ] **Take down** asks "Take down {event}?": "It leaves the app for good. Registered people are told it was cancelled. The organizer keeps their reports." **Take it down**, Cancel. A taken-down event offers no action.
+- [ ] A take-down refunds **every paid order** of the event **in full, automatically**; the dialog says so in place of the design's "What happens to paid orders waits on the refund rules, not decided yet." Until Stripe is connected the refunds are simulated and marked so ([[D-54 The organizer refunds in full until the event starts]], [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
 - [ ] Both ask for a **Reason, sent to the organizer and kept in the audit trail**. The organizer sees it on every screen of the event ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S7]]).
 - [ ] Each pause, resume and take-down is an audit entry (`event.pause` and its siblings).
 - [ ] A paused event appears under **Waiting on staff** on Overview.
-- [ ] Not available yet: no route lists every event or pauses, resumes or takes one down. What happens to paid orders on a take-down waits on [[ND-54 Refund rules for paid tickets]].
+- [ ] Not available yet: no route lists every event or pauses, resumes or takes one down. The automatic refund on a take-down is [[F-27 Payments & Orders]]'s, and it is not built ([[BD-27 Payments & Orders Backend Delivery]]).
 
 ### S5 · Counts on Overview ([Admin · Overview](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminOverview))
 
@@ -103,7 +104,7 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- [[ND-54 Refund rules for paid tickets]]: what happens to paid orders when staff take an event down (S4).
+- [[ND-54 Refund rules for paid tickets]]: decided 2026-12-04 as [[D-54 The organizer refunds in full until the event starts]]: a take-down refunds every paid order in full, automatically (S4).
 - What **Stop organizing** does to a company's draft and published events (S3).
 - What a company's request asks for, and any proof beyond the website domain: still open on [[D-42 An organizer is an approved company]].
 
@@ -111,3 +112,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 - 2026-12-04 · written from the Admin · Organizers, Events, Dialogs and Overview screens of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
+- 2026-12-04 · S4: a take-down refunds every paid order in full, automatically, from [[D-54 The organizer refunds in full until the event starts]] · `/pm`
