@@ -3,9 +3,11 @@ id: FR-46
 type: frontend-requirements
 module: dashboard
 feature: event-setup
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-120 Event Setup & Publishing Story", "F-22 Events Before", "F-25 Po
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Setup & Publishing · Frontend Requirements
 
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Ready · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's events list and event setup need, and whether each need is met today. The screens are Organizer · Events, Event setup, Event dialogs and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]], so each section links its artboard. What is saved here is what the app's events list and event page read ([[F-22 Events Before]]). Nothing here exists yet for the organizer.
 
@@ -100,4 +102,4 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04
