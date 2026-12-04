@@ -427,6 +427,7 @@
     "S-120 Event Setup & Publishing Story": "story:event-setup",
     "S-121 Tickets & Registration Story": "story:tickets-registration",
     "S-122 Attendees Story": "story:attendees",
+    "S-123 Exhibitors & Booths Story": "story:exhibitors-booths",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -872,6 +873,7 @@
     "S-120": "story:event-setup",
     "S-121": "story:tickets-registration",
     "S-122": "story:attendees",
+    "S-123": "story:exhibitors-booths",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -10146,7 +10148,7 @@
     }
   },
   "counts": {
-    "blocked": 24,
+    "blocked": 25,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10160,25 +10162,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 8,
-      "story": 45,
+      "story": 46,
       "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 235,
+      "business": 236,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13626,
+    "edges": 13641,
     "features": 48,
-    "layerNotes": 204,
+    "layerNotes": 205,
     "modules": 9,
-    "notes": 448,
+    "notes": 449,
     "partial": 22,
-    "placeholders": 130,
+    "placeholders": 129,
     "records": 50
   },
   "deadlines": {
@@ -12253,6 +12255,16 @@
       "to": "feature:tickets-registration"
     },
     {
+      "from": "story:exhibitors-booths",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "affects",
+      "to": "feature:events-during"
+    },
+    {
       "from": "story:operator-panel",
       "kind": "affects",
       "to": "feature:organizers-oversight"
@@ -12893,6 +12905,11 @@
       "to": "story:organizer-account"
     },
     {
+      "from": "feature:exhibitor",
+      "kind": "blocks",
+      "to": "story:exhibitors-booths"
+    },
+    {
       "from": "feature:payments",
       "kind": "blocks",
       "to": "story:tickets-registration"
@@ -13186,6 +13203,11 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "blocks",
+      "to": "story:exhibitors-booths"
     },
     {
       "from": "story:event-setup",
@@ -14911,6 +14933,16 @@
       "from": "story:exhibitor",
       "kind": "depends",
       "to": "decision:D-52"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "depends",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "depends",
+      "to": "story:event-setup"
     },
     {
       "from": "story:organizer-account",
@@ -83623,6 +83655,31 @@
       "to": "story:ring-invitations"
     },
     {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:files",
       "kind": "related",
       "to": "decision:D-03"
@@ -112667,6 +112724,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "story:operator-panel"
     },
     {
@@ -116015,6 +116077,21 @@
       "to": "decision:D-42"
     },
     {
+      "from": "story:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "wikilink",
+      "to": "feature:exhibitor"
+    },
+    {
       "from": "story:files",
       "kind": "wikilink",
       "to": "story:gemma"
@@ -117118,6 +117195,10 @@
     "social-pin/modules/Dashboard/features/Exhibitors & Booths/F-49 Exhibitors & Booths.md": {
       "name": "F-49 Exhibitors & Booths",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Exhibitors & Booths/S-123 Exhibitors & Booths Story.md": {
+      "name": "S-123 Exhibitors & Booths Story",
+      "type": "story"
     },
     "social-pin/modules/Dashboard/features/Operator Panel/F-42 Operator Panel.md": {
       "name": "F-42 Operator Panel",
@@ -131698,6 +131779,7 @@
         "decision:D-53",
         "story:payments",
         "story:attendees",
+        "story:exhibitors-booths",
         "story:tickets-registration",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -132236,6 +132318,7 @@
       "related": [
         "needs-decision:ND-51",
         "decision:D-43",
+        "story:exhibitors-booths",
         "backend-delivery:events-during",
         "backend-integration:events-during",
         "qa-backend:events-during",
@@ -132311,6 +132394,7 @@
         "needs-decision:ND-52",
         "decision:D-45",
         "story:attendees",
+        "story:exhibitors-booths",
         "story:operator-panel",
         "backend-delivery:event-ring-auto",
         "backend-delivery:exhibitor",
@@ -133198,6 +133282,7 @@
         "decision:D-33",
         "decision:D-37",
         "decision:D-39",
+        "story:exhibitors-booths",
         "story:organizers-oversight",
         "story:discover-hub",
         "backend-delivery:exhibitor",
@@ -134421,7 +134506,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "blocked": 1,
+        "missing": 6
       },
       "scope": null,
       "screens": [],
@@ -143239,8 +143325,8 @@
       "blockedBy": [
         {
           "id": "story:exhibitors-booths",
-          "title": "Exhibitors & Booths Story",
-          "why": "Exhibitors & Booths Story is not written yet"
+          "title": "S-123 Exhibitors & Booths Story",
+          "why": "S-123 Exhibitors & Booths Story is blocked"
         }
       ],
       "card": null,
@@ -146491,11 +146577,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 5,
+        "blocked": 6,
         "decided": 6,
         "draft": 1,
         "in-progress": 7,
-        "missing": 57,
+        "missing": 56,
         "needs-decision": 1,
         "todo": 2,
         "verified": 6
@@ -161280,7 +161366,7 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 24,
+        "blocked": 25,
         "current": 12,
         "decided": 50,
         "delivered": 22,
@@ -161288,7 +161374,7 @@
         "draft": 18,
         "failing": 1,
         "in-progress": 52,
-        "missing": 130,
+        "missing": 129,
         "needs-decision": 2,
         "partial": 22,
         "passing": 24,
@@ -163406,15 +163492,32 @@
       "updated": "2026-12-01"
     },
     "story:exhibitors-booths": {
-      "affects": [],
-      "blockedBy": [],
-      "card": null,
+      "affects": [
+        "feature:event-analytics",
+        "feature:events-during"
+      ],
+      "blockedBy": [
+        {
+          "id": "story:event-setup",
+          "title": "S-120 Event Setup & Publishing Story",
+          "why": "S-120 Event Setup & Publishing Story is blocked"
+        },
+        {
+          "id": "feature:exhibitor",
+          "title": "F-24 Exhibitor",
+          "why": "F-24 Exhibitor is to do"
+        }
+      ],
+      "card": "S-123",
       "children": [],
       "code": "exhibitors-booths",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "story:event-setup",
+        "feature:exhibitor"
+      ],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -163431,21 +163534,32 @@
       "parents": [
         "feature:exhibitors-booths"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Exhibitors & Booths/S-123 Exhibitors & Booths Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "decision:D-52",
+        "decision:D-51",
+        "decision:D-44",
+        "feature:companies",
+        "story:tickets-registration"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story exhibitors-booths",
-      "tags": [],
+      "status": "draft",
+      "summary": "The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Exhibitors & Booths Story",
+      "title": "S-123 Exhibitors & Booths Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "story:files": {
       "affects": [],
@@ -165309,6 +165423,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-54",
+        "story:exhibitors-booths",
         "decision:D-44",
         "decision:D-53",
         "decision:D-43",
