@@ -19,7 +19,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Admin Console)
 
-**Layers:** [[S-118 Organizers & Events Oversight Story|Story]] · [[Organizers & Events Oversight Frontend Requirements|Frontend Requirements]] · [[Organizers & Events Oversight Backend Delivery|Backend Delivery]] · [[Organizers & Events Oversight Backend Integration|Backend Integration]] · [[Organizers & Events Oversight Frontend Delivery|Frontend Delivery]] · [[Organizers & Events Oversight QA Backend|QA Backend]] · [[Organizers & Events Oversight QA Frontend|QA Frontend]]
+**Layers:** [[S-118 Organizers & Events Oversight Story|Story]] · [[FR-44 Organizers & Events Oversight Frontend Requirements|Frontend Requirements]] · [[Organizers & Events Oversight Backend Delivery|Backend Delivery]] · [[Organizers & Events Oversight Backend Integration|Backend Integration]] · [[Organizers & Events Oversight Frontend Delivery|Frontend Delivery]] · [[Organizers & Events Oversight QA Backend|QA Backend]] · [[Organizers & Events Oversight QA Frontend|QA Frontend]]
 
 Social Pin staff, in the Admin Console, decide which companies may organize events and keep watch over the events that run. A company asks to organize; staff approve or decline the request, or make a company an organizer directly without a request. Staff can also pause any event or take it down. It sits beside [[F-42 Operator Panel]] (accounts, roles, audit, stats) as the Admin Console's events side, and nothing an organizer does in the Organizer Workspace starts before this approval.
 
