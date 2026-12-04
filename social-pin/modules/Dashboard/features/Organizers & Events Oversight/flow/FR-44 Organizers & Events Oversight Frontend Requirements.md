@@ -3,9 +3,11 @@ id: FR-44
 type: frontend-requirements
 module: dashboard
 feature: organizers-oversight
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-118 Organizers & Events Oversight Story", "FR-43 Operator Panel Fro
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Organizers & Events Oversight · Frontend Requirements
 
 > Blocked by default until [[S-118 Organizers & Events Oversight Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Ready · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
+**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Admin Console's Organizers and Events screens need, and whether each need is met today. The screens are on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The console frame, the roles and the audit trail are [[FR-43 Operator Panel Frontend Requirements|FR-43]]. Nothing here exists yet.
 
@@ -101,4 +103,4 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04
