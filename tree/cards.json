@@ -361,6 +361,7 @@
     "story:e2e-tests": "S-85",
     "story:error-contract": "S-87",
     "story:event-ring-auto": "S-47",
+    "story:event-setup": "S-120",
     "story:events-before": "S-49",
     "story:events-during": "S-53",
     "story:exhibitor": "S-59",
