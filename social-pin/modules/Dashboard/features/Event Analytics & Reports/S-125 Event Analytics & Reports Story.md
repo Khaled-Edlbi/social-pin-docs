@@ -3,11 +3,11 @@ id: S-125
 type: story
 module: dashboard
 feature: event-analytics
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: []
@@ -15,12 +15,12 @@ related: ["D-51 A lead is someone who connected or met", "D-43 An organizer sees
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Analytics & Reports · User Story
 
-**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
+**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
 
 How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a count; the organizer never sees what one person did, or who connected with whom ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). The screens are Organizer · Analytics & report and Report of an ended event on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
