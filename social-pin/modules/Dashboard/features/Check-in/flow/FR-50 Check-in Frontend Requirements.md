@@ -3,9 +3,11 @@ id: FR-50
 type: frontend-requirements
 module: dashboard
 feature: check-in
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-124 Check-in Story", "F-23 Events During", "D-43 An organizer sees 
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Check-in · Frontend Requirements
 
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-50 Check-in]] · **Status:** Ready · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the door needs (scan a pass, the result, live counts), on a laptop and on a door scanner's phone, and whether each need is met today. The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]], so each section links its artboard. The pass and its 60-second code are [[F-23 Events During]]'s; checking it is not built.
 
@@ -81,4 +83,4 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04

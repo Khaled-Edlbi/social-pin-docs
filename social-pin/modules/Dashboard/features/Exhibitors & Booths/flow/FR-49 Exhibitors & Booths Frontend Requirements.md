@@ -3,9 +3,11 @@ id: FR-49
 type: frontend-requirements
 module: dashboard
 feature: exhibitors-booths
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-123 Exhibitors & Booths Story", "F-24 Exhibitor", "F-23 Events Duri
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Exhibitors & Booths · Frontend Requirements
 
 > Blocked by default until [[S-123 Exhibitors & Booths Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Ready · **Story:** [[S-123 Exhibitors & Booths Story]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]]
+**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-123 Exhibitors & Booths Story]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's side of exhibitors needs (invitations, halls and booths, catalogue review, lounges, file requests), and whether each need is met today. The screens are Organizer · Exhibitors & booths and Exhibitor dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]], so each section links its artboard. The exhibitor's own side is [[F-24 Exhibitor]], what visitors see [[F-23 Events During]]; both read what is set here. Nothing here exists yet.
 
@@ -98,4 +100,4 @@ Written by the **frontend** team, read by the backend: what the organizer's side
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04

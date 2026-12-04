@@ -3,9 +3,11 @@ id: FR-43
 type: frontend-requirements
 module: dashboard
 feature: operator-panel
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "F
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Operator Panel · Frontend Requirements
 
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** Ready · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The admin routes below are the ones [[S-117 Operator Panel Story|S-117]] S3–S7 records as built; **no Backend Integration note documents them yet**, so they are marked ✅ on the story's word and the backend confirms each one (shape, filters, role) in [[Operator Panel Backend Integration]].
 
@@ -71,7 +73,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
 | Platform totals, lifecycle counts, audit events in 24 h, `generatedAt` | `GET /admin/stats` | ✅ (per S-117; no Backend Integration note yet) | [[S-117 Operator Panel Story\|S-117]] S7 |
-| "Signed in, last 30 days" and "Pro accounts" in the totals | `GET /admin/stats` | ❌ until the backend confirms | [[S-117 Operator Panel Story\|S-117]] S1, open question |
+| "Signed in, last 30 days" and "Pro accounts" in the totals | `GET /admin/stats` | ✅ `activeLast30Days` and the Pro count are returned ([[BD-43 Operator Panel Backend Delivery\|BD-43]], 2026-12-04) | [[S-117 Operator Panel Story\|S-117]] S1 |
 | Organizers and published events counts | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S5 |
 | Waiting on staff: open organizer requests, events paused by staff | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S1, S4 |
 | Accounts, searched and filtered, with per-status counts | `GET /admin/users` | ✅ (per S-117; the plan filter and the per-status counts to confirm) | [[S-117 Operator Panel Story\|S-117]] S3 |
@@ -116,4 +118,4 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04

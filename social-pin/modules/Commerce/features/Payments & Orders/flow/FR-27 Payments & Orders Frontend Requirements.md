@@ -3,9 +3,11 @@ id: FR-27
 type: frontend-requirements
 module: commerce
 feature: payments
-status: ready
+status: approved
 scope: feature
 screens: [s50, s51, s52, s53, s68]
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,12 +15,12 @@ related: ["S-69 Payments & Orders Story", "D-07 Stripe for all four flows", "D-4
 pending: []
 created: 2026-10-18
 updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/commerce, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/commerce, layer/frontend]
 ---
 
 # Payments & Orders · Frontend Requirements
 
-**Feature:** [[F-27 Payments & Orders]] · **Status:** Ready · **Story:** [[S-69 Payments & Orders Story]] (approved 2026-12-04, S1–S7) · **Backend Integration:** not yet (backend not built)
+**Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-69 Payments & Orders Story]] (approved 2026-12-04, S1–S7) · **Backend Integration:** not yet (backend not built)
 
 Written by the **frontend** team, read by the backend: what the client needs to create an order, pay for it (simulated until Stripe), learn the result, read its orders and see a refund, and whether each need is met today. Nothing is available. The provider is Stripe ([[D-07 Stripe for all four flows]]); until the Stripe account exists, paid orders go through a simulated checkout on development and staging only, and production shows paid tickets as not on sale ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). Rewritten 2026-12-04 for the approved story: the old "provider undecided" and the old S7 task are gone.
 
@@ -102,7 +104,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04
 
 ## Log
 

@@ -17,7 +17,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-124 Check-in Story|Story]] · [[FR-50 Check-in Frontend Requirements|Frontend Requirements]] · [[Check-in Backend Delivery|Backend Delivery]] · [[Check-in Backend Integration|Backend Integration]] · [[Check-in Frontend Delivery|Frontend Delivery]] · [[Check-in QA Backend|QA Backend]] · [[Check-in QA Frontend|QA Frontend]]
+**Layers:** [[S-124 Check-in Story|Story]] · [[FR-50 Check-in Frontend Requirements|Frontend Requirements]] · [[BD-50 Check-in Backend Delivery|Backend Delivery]] · [[Check-in Backend Integration|Backend Integration]] · [[Check-in Frontend Delivery|Frontend Delivery]] · [[Check-in QA Backend|QA Backend]] · [[Check-in QA Frontend|QA Frontend]]
 
 At the door, the organizer's door scanners scan each attendee's event pass, the 60-second rotating code the app shows ([[F-23 Events During]], s56), and let them in. The organizer watches live counts of who has arrived.
 
