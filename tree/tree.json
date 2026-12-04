@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 22,
+    "blocked": 21,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13655,
+    "edges": 13649,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -12904,11 +12904,6 @@
       "to": "frontend-delivery:widgets"
     },
     {
-      "from": "feature:events-during",
-      "kind": "blocks",
-      "to": "story:check-in"
-    },
-    {
       "from": "feature:post-event",
       "kind": "blocks",
       "to": "story:event-analytics"
@@ -13191,11 +13186,6 @@
     {
       "from": "story:attendees",
       "kind": "blocks",
-      "to": "story:check-in"
-    },
-    {
-      "from": "story:attendees",
-      "kind": "blocks",
       "to": "story:event-analytics"
     },
     {
@@ -13237,11 +13227,6 @@
       "from": "story:organizer-account",
       "kind": "blocks",
       "to": "frontend-requirements:organizer-account"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "blocks",
-      "to": "story:check-in"
     },
     {
       "from": "story:organizers-oversight",
@@ -14867,21 +14852,6 @@
       "from": "qa-frontend:pincast",
       "kind": "depends",
       "to": "frontend-delivery:pincast"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "depends",
-      "to": "feature:events-during"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "depends",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "depends",
-      "to": "story:organizer-account"
     },
     {
       "from": "story:connections",
@@ -83052,7 +83022,22 @@
     {
       "from": "story:check-in",
       "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
       "to": "story:operator-panel"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "story:organizer-account"
     },
     {
       "from": "story:companies",
@@ -115918,22 +115903,7 @@
     {
       "from": "story:check-in",
       "kind": "wikilink",
-      "to": "feature:events-during"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "wikilink",
       "to": "feature:organizer-account"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "wikilink",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "wikilink",
-      "to": "story:organizer-account"
     },
     {
       "from": "story:cleanup-jobs",
@@ -133146,8 +133116,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -134412,6 +134382,7 @@
         "needs-decision:ND-23",
         "decision:D-23",
         "story:payments",
+        "story:check-in",
         "backend-delivery:badge-qr",
         "backend-delivery:exhibitor"
       ],
@@ -141351,7 +141322,7 @@
         {
           "id": "story:check-in",
           "title": "S-124 Check-in Story",
-          "why": "S-124 Check-in Story is blocked"
+          "why": "S-124 Check-in Story is draft"
         }
       ],
       "card": null,
@@ -146672,9 +146643,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 3,
+        "blocked": 2,
         "decided": 6,
-        "draft": 6,
+        "draft": 7,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161461,12 +161432,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 22,
+        "blocked": 21,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 23,
+        "draft": 24,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -161700,7 +161671,8 @@
         "decision:D-45",
         "feature:payments",
         "needs-decision:ND-54",
-        "story:tickets-registration"
+        "story:tickets-registration",
+        "story:check-in"
       ],
       "release": null,
       "resolution": null,
@@ -162026,34 +161998,14 @@
       "affects": [
         "feature:event-analytics"
       ],
-      "blockedBy": [
-        {
-          "id": "story:attendees",
-          "title": "S-122 Attendees Story",
-          "why": "S-122 Attendees Story is blocked"
-        },
-        {
-          "id": "feature:events-during",
-          "title": "F-23 Events During",
-          "why": "F-23 Events During is to do"
-        },
-        {
-          "id": "story:organizer-account",
-          "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-124",
       "children": [],
       "code": "check-in",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:attendees",
-        "feature:events-during",
-        "story:organizer-account"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -162076,7 +162028,10 @@
       "related": [
         "decision:D-43",
         "decision:D-52",
-        "story:operator-panel"
+        "story:operator-panel",
+        "story:attendees",
+        "feature:events-during",
+        "story:organizer-account"
       ],
       "release": null,
       "resolution": null,
@@ -163162,7 +163117,7 @@
         {
           "id": "story:check-in",
           "title": "S-124 Check-in Story",
-          "why": "S-124 Check-in Story is blocked"
+          "why": "S-124 Check-in Story is draft"
         },
         {
           "id": "feature:post-event",
@@ -164303,6 +164258,7 @@
         "task:B-24",
         "needs-decision:ND-30",
         "decision:D-30",
+        "story:check-in",
         "story:event-setup",
         "decision:D-42",
         "decision:D-01",

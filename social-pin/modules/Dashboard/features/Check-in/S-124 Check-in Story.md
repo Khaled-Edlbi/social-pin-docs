@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story"]
+depends: []
 affects: ["F-51 Event Analytics & Reports"]
-related: ["D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story"]
+related: ["D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -92,3 +92,4 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 ## Log
 
 - 2026-12-04 · written from Organizer · Check-in, Door scanner · phone and the camera-blocked state of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
