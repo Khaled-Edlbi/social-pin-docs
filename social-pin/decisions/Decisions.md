@@ -1,6 +1,6 @@
 ---
 type: map
-updated: 2026-11-08
+updated: 2026-12-04
 tags: [map]
 ---
 
@@ -43,6 +43,7 @@ Where the design and the backend disagree, and every other decision a card needs
 | [[ND-34 What a member contributes to a shared Ring]] | fulfilled (1, one of my own Rings) | [[D-34 A member shows one of their own Rings]] | [[F-17 Ring Invitations & Join]], [[F-09 Ring Members]] | s17, s73, s74 |
 | [[ND-35 A colleague's QR offering their company Ring]] | fulfilled (2, a join code shown as a QR) | [[D-35 A join code can be shown as a QR]] | [[F-17 Ring Invitations & Join]], [[F-18 Badge & QR]] | s34, s43, s44, s74 |
 | [[ND-36 Whether an invitee sees who a Ring is for]] | fulfilled (1, owner-only as built) | [[D-36 Who it's for stays the owner's alone]] | [[F-17 Ring Invitations & Join]], [[F-11 Rings]] | s22, s72, s74 |
+| [[ND-54 Refund rules for paid tickets]] | open | — | [[F-48 Attendees]], [[F-44 Organizers & Events Oversight]], [[F-47 Tickets & Registration]] | — (Dashboard design: Organizer · Attendees, Admin · Events) |
 
 ```dataview
 TABLE status, features FROM #needs-decision
