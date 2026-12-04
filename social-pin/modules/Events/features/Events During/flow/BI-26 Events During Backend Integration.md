@@ -11,7 +11,7 @@ affects: ["FD-27 Events During Frontend Delivery"]
 related: ["FR-21 Event Ring Auto-creation Frontend Requirements", "BI-22 Events Before Backend Integration", "BI-25 Event Ring Auto-creation Backend Integration", "BI-15 Badge & QR Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "GET /events/:id/mode", "POST /rings/:eventRingId/pass", "GET /events/:id/exhibitors", "GET /events/:id/exhibitors/:exhibitorId", "DELETE /events/:id/exhibitors/:exhibitorId/save", "GET /events/:id/catalogue", "DELETE /events/:id/sessions/:sessionId/save", "GET /events/:id/smart-match", "E_EVENT_01", "E_EVENT_09", "E_RING_02", "E_AUTH_04"]
 pending: []
 created: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [backend-integration, backend-integration/current, module/events, layer/backend]
 ---
 
@@ -31,6 +31,7 @@ Written by the **backend** team for the frontend: how to call what was delivered
 | [[Screen Index#s54\|s54]] | the exhibitors, search, chips, *Saved* | `GET /events/:id/exhibitors?q=&tag=&hall=&saved=&limit=&skip=` |
 | [[Screen Index#s55\|s55]] | opens a stand | `GET /events/:id/exhibitors/:exhibitorId` |
 | s54, s55 | *Save* / unsave a stand | `PUT` / `DELETE /events/:id/exhibitors/:exhibitorId/save` |
+| s55 | opens the stand's deck or plays its video | `POST /events/:id/exhibitors/:exhibitorId/views { kind: "DECK" \| "VIDEO" }`, once per open, fire and forget (since backend `main` `7b1af11`; shape and rules in [[BI-27 Exhibitor Backend Integration\|BI-27]]) |
 | [[Screen Index#s58\|s58]] | the Catalogue, Schedule, search, chips | `GET /events/:id/catalogue?q=&kind=&limit=&skip=`; the *Exhibitors* chip calls `GET /events/:id/exhibitors?q=` |
 | s58 | *Save* / unsave a session | `PUT` / `DELETE /events/:id/sessions/:sessionId/save` |
 | [[Screen Index#s60\|s60]] | Smart Match | `GET /events/:id/smart-match?limit=&skip=` |
@@ -98,7 +99,7 @@ Smart Match stands first, then by booth, then name. An empty filter value is no 
   "people": [] }
 ```
 
-`people` is always empty for now. No Ring id, company id or open count is sent.
+`people` is always empty for now. No Ring id, company id or open count is sent. Opening the stand counts one open for the company's booth analytics, except when the opener is the company's owner or on its team (since `7b1af11`; before, only the owner was left out). A material carries no kind: the app decides which is the deck when it reports a view.
 
 `PUT` / `DELETE …/exhibitors/:exhibitorId/save` and `…/sessions/:sessionId/save` → 200 `{ "saved": true }` / `{ "saved": false }`, no body.
 

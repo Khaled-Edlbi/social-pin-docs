@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/events, layer/qa]
 
 # 🧪 Events During · QA Backend
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-04): Since backend main 7b1af11, opening a stand in event mode no longer counts for the company's open count when the opener is on the company's team (before, only the owner was left out); the new POST /events/:id/exhibitors/:exhibitorId/views records deck and video views. Rows on the open count (B39-B41) may need a team member's open. For /qa
+
 **Feature:** [[F-23 Events During]] · **Verifies:** [[BD-23 Events During Backend Delivery]] against [[S-53 Events During Story]] and [[FR-23 Events During Frontend Requirements]], with the shapes, errors and rules of [[BI-26 Events During Backend Integration]] · **Verdict:** Passing, 2026-12-03: B1–B63 on backend `main` `f8b2e2f`, all as expected; B11, B17, B31, B61 (changed) and B64–B67 (new) for F-24's `levelLabel` and *Discoverable* on backend `main` `6dfabe5`, all as expected
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.

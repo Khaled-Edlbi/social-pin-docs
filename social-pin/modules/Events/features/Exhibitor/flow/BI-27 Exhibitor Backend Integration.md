@@ -5,13 +5,13 @@ module: events
 feature: exhibitor
 status: current
 scope: feature
-screens: [s56, s63, s64, s65, s72]
+screens: [s55, s56, s63, s64, s65, s72]
 depends: ["BD-24 Exhibitor Backend Delivery"]
 affects: ["FR-24 Exhibitor Frontend Requirements", "FD-28 Exhibitor Frontend Delivery"]
-related: ["S-59 Exhibitor Story", "BI-21 Companies Backend Integration", "BI-03 Files Upload Backend Integration", "BI-26 Events During Backend Integration", "BI-28 Post-Event Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-51 A lead is someone who connected or met", "B-34 Discoverable switch turns on for any string", "POST /businesses", "PATCH /businesses/:id", "POST /businesses/:id/finish", "GET /businesses/:id", "GET /businesses/:id/events/:eventId/team", "PUT /businesses/:id/events/:eventId/team", "GET /businesses/:id/event-invitations", "POST /businesses/:id/event-invitations/:eventId/accept", "POST /businesses/:id/event-invitations/:eventId/decline", "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId", "PATCH /businesses/:id/events/:eventId", "GET /businesses/:id/events/:eventId/analytics", "GET /businesses/:id/events/:eventId/leads", "GET /businesses/:id/events/:eventId/leads.csv", "E_BUSINESS_01", "E_BUSINESS_05", "E_BUSINESS_07", "E_BUSINESS_08", "E_BUSINESS_09", "E_EXHIBITOR_01", "E_EXHIBITOR_02", "E_EXHIBITOR_03", "E_EXHIBITOR_04", "E_EXHIBITOR_05", "E_EVENT_01", "E_EVENT_04", "E_FILE_04"]
+related: ["S-59 Exhibitor Story", "BI-21 Companies Backend Integration", "BI-03 Files Upload Backend Integration", "BI-26 Events During Backend Integration", "BI-28 Post-Event Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "D-51 A lead is someone who connected or met", "B-34 Discoverable switch turns on for any string", "POST /businesses", "PATCH /businesses/:id", "POST /businesses/:id/finish", "GET /businesses/:id", "GET /businesses/:id/events/:eventId/team", "PUT /businesses/:id/events/:eventId/team", "GET /businesses/:id/event-invitations", "POST /businesses/:id/event-invitations/:eventId/accept", "POST /businesses/:id/event-invitations/:eventId/decline", "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId", "PATCH /businesses/:id/events/:eventId", "GET /businesses/:id/events/:eventId/analytics", "GET /businesses/:id/events/:eventId/leads", "GET /businesses/:id/events/:eventId/leads.csv", "POST /events/:id/exhibitors/:exhibitorId/views", "E_BUSINESS_01", "E_BUSINESS_05", "E_BUSINESS_07", "E_BUSINESS_08", "E_BUSINESS_09", "E_EXHIBITOR_01", "E_EXHIBITOR_02", "E_EXHIBITOR_03", "E_EXHIBITOR_04", "E_EXHIBITOR_05", "E_EVENT_01", "E_EVENT_04", "E_FILE_04"]
 pending: []
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [backend-integration, backend-integration/current, module/events, layer/backend]
 ---
 
@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 **Feature:** [[F-24 Exhibitor]] · **Backend:** [[BD-24 Exhibitor Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S1]], since backend `main` `490c16c`), the team on the stand (s63, S2, since `5ba81b1`), the booth (s64, s65, S3, since `056bbe7`; all three pushed 2026-12-03), *Discoverable via Gemma* (s64, S5, since `86a4826`, a JSON boolean only since `6dfabe5`) and booth analytics and leads (s65, S6, since `3f453a7`; S5, S6 and the fix on local `main`, not pushed yet). Not built: a paid booth's checkout and deck and video views: *Not available yet*. The company's reads (My companies, Company detail) are [[BI-21 Companies Backend Integration|BI-21]]'s.
+How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S1]], since backend `main` `490c16c`), the team on the stand (s63, S2, since `5ba81b1`), the booth (s64, s65, S3, since `056bbe7`; all three pushed 2026-12-03), *Discoverable via Gemma* (s64, S5, since `86a4826`, a JSON boolean only since `6dfabe5`) and booth analytics and leads (s65, S6, since `3f453a7`; the deck and video views, reported from the attendee's stand in event mode, s55, since `7b1af11`; S5, S6, the fix and the views on local `main`, not pushed yet). Not built: a paid booth's checkout: *Not available yet*. The company's reads (My companies, Company detail) are [[BI-21 Companies Backend Integration|BI-21]]'s.
 
 ## Screens → calls
 
@@ -43,6 +43,7 @@ How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S
 | s65 Booth analytics | opens it, picks a day | `GET /businesses/:id/events/:eventId/analytics?day=` |
 | s65 Leads | opens the list, scrolls | `GET /businesses/:id/events/:eventId/leads?limit=&skip=` |
 | s65 | taps *Export leads* | `GET /businesses/:id/events/:eventId/leads.csv` once, then the share sheet |
+| [[Screen Index#s55\|s55]] The stand, in event mode (an **attendee**, not the company) | opens the stand's deck or plays its video | `POST /events/:id/exhibitors/:exhibitorId/views { kind: "DECK" \| "VIDEO" }`, once per open, alongside opening it |
 
 ## Flow
 
@@ -56,6 +57,7 @@ How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S
 8. **A file per request.** `POST /files` → `fileId`, then `PUT …/file-requests/:requestId { fileId }` → the request with `file { name, url }`. Sending another file replaces it.
 9. **Discoverable.** Read `discoverable` on the invitation row; `PATCH /businesses/:id/events/:eventId { "discoverable": true | false }` → `{ businessId, eventId, discoverable }`, the new state.
 10. **Analytics and leads.** `GET …/analytics` (today by default; `days` lists the event's days for the picker, `?day=` one of them) and `GET …/leads` paged; *Export leads* fetches `…/leads.csv` once and hands the file to the share sheet.
+11. **Deck and video views** (the attendee's app, on s55). When the attendee opens the stand's deck or plays its video, send `POST /events/:id/exhibitors/:exhibitorId/views` with `{ "kind": "DECK" }` or `{ "kind": "VIDEO" }`, fire and forget: open the material whatever the answer. The server cannot see a deck or video load, so a view the app does not report is never counted.
 
 ## Shapes that matter
 
@@ -212,7 +214,15 @@ At most 50; duplicates count once; `[]` empties the stand. `E_BUSINESS_09` and `
 }
 ```
 
-`byHour` always has 24 rows, hours 0–23 in the event's timezone. `deckViews` and `videoViews` are always 0 today. No field names a person.
+`byHour` always has 24 rows, hours 0–23 in the event's timezone. `deckViews` and `videoViews` count the views attendees' apps report (since `7b1af11`); `ringOpens` and the views leave out the company's owner and team, `qrScans` leaves out only the owner. No field names a person.
+
+`POST /events/:id/exhibitors/:exhibitorId/views` (an attendee in event mode), body `{ "kind": "DECK" | "VIDEO" }` and nothing else → 201:
+
+```json
+{ "counted": true }
+```
+
+`counted` is `false`, with nothing written, when the caller is the company's owner or on its team. That is the whole answer: no count, no id.
 
 `GET /businesses/:id/events/:eventId/leads` → 200, paged with `limit` (20 by default, at most 50) and `skip`, newest first:
 
@@ -265,7 +275,9 @@ The body carries `errorCode` (camelCase) beside `message`.
 | 403 | `E_EVENT_04` | accept a **paid** booth: not on sale until the checkout exists | "Not on sale yet"; the row stays as it was |
 | 404 | `E_EXHIBITOR_05` | file request `PUT`: no such request on this invitation | refetch the invitations |
 | 400 | `E_FILE_04` | file request `PUT`: not my file | "Choose a file you uploaded" |
-| 400 | — (validation) | a field too long, a bad URL or phone, `null` on a field that can't be cleared; more than 50 `userIds`; `discoverable` not a JSON boolean; `?day=` not a real date; `limit` over 50 | the field's own message |
+| 404 | `E_RING_ACCESS_01` | views: not at this event, or the stand not on my list ([[BI-26 Events During Backend Integration\|BI-26]]'s one body) | nothing: the view simply isn't counted; never block opening the material |
+| 404 | `E_EVENT_01` | views: the event is no longer readable | nothing, as above |
+| 400 | — (validation) | a field too long, a bad URL or phone, `null` on a field that can't be cleared; more than 50 `userIds`; `discoverable` not a JSON boolean; `?day=` not a real date; `limit` over 50; a view's `kind` not `DECK` or `VIDEO`, or any other field in its body | the field's own message |
 | 401 | — | the access token lapsed (a plain 401 with no code) | refresh, then sign in again |
 
 ## Rules the UI must respect
@@ -289,6 +301,7 @@ The body carries `errorCode` (camelCase) beside `message`.
 - **The booth shows when `booth` is not null**; before that, "Your booth is not assigned yet".
 - **Discoverable is off by default**: read it from the row, never assume on. Send `true` or `false` as JSON booleans, never as strings. It only lets Smart Match suggest the stand; it never sends a meeting request.
 - **Counts, never names**: nothing on analytics says who scanned, opened or viewed; never show a list of visitors.
+- **Report a view once per open**, from the attendee's stand screen only, and never retry it: every call counts (no dedupe), so a retry loop inflates the company's numbers. Don't call it for the company's own people's previews; the server ignores them anyway (`counted: false`).
 - **Leads show only what each person's card shows the company's owner**: render the keys present, nothing else; a lead with only a Pin name is normal.
 - **Export the CSV as the server sent it**, once, through the share sheet; never build it on the phone.
 
@@ -296,7 +309,7 @@ The body carries `errorCode` (camelCase) beside `message`.
 
 - **Invitations and stands come from the organizer's side**, the Dashboard ([[F-49 Exhibitors & Booths]]), not built: today only the seed makes them, so most companies see no invitation
 - **Paying for a booth** through the shared checkout (an order, `payment.status` other than `NONE`) → [[F-27 Payments & Orders]]; until then a paid booth's accept is 403 `E_EVENT_04`
-- **Deck and video views** read 0: nothing records them yet → S-59 S6
+- **A view tied to one material**: a view carries the kind only, not which of the stand's `materials` was opened → S-59 S6 (a later `materialId`, optional)
 - **"Met" leads**: every lead is `CONNECTED` until meetings exist → [[S-64 Meetings Story|S-64]]
 - The organizer's review of a file (accepted or rejected) is not sent; no notification for invitations, booths or file requests
 - Removing someone from the **team** (only from a stand), and a notification when put on or taken off a stand → S-59 S2
@@ -315,3 +328,4 @@ The body carries `errorCode` (camelCase) beside `message`.
 - [ ] Each file request uploads with `POST /files` then `PUT`; the file's name shows; a lapsed link refetches
 - [ ] The switch reads `discoverable` from the row and sends a JSON boolean
 - [ ] Analytics show counts by day and hour only; leads render only the keys present; the CSV goes to the share sheet as sent
+- [ ] On s55, opening the deck or the video sends one `…/views` call with its `kind`, never retried, and never blocks the material

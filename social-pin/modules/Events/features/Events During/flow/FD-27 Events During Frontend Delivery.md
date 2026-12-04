@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
 
 # ⬜ Events During · Frontend Delivery
 
+> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-04): New on backend main 7b1af11 (BI-26, BI-27): on s55, when an attendee opens the stand's deck or plays its video, send POST /events/:id/exhibitors/:exhibitorId/views { kind: DECK | VIDEO } once, fire and forget, never retried; 404 E_RING_ACCESS_01 means not counted, never block the material. For /frontend
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Since backend main 86a4826 (F-24 S5): a Smart Match card's booth is null unless the person's company turned on Discoverable via Gemma for the event, and only such stands are isSmartMatch true on the exhibitor list and detail. BI-26 updated. For /frontend
 
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): levelLabel is new on POST /rings/:eventRingId/pass and on GET /events/:id/mode (pass.levelLabel), backend main 5ba81b1: the level's words, Exhibitor · {company} for a stand team member, whose ticket.type reads the same and ticket.price and currency are null. BI-26 updated. For /frontend

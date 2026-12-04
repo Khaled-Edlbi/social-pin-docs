@@ -6937,6 +6937,18 @@
       ],
       "owner": null
     },
+    "POST /events/:id/exhibitors/:exhibitorId/views": {
+      "containers": [
+        "feature:exhibitor"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:exhibitor",
+        "backend-integration:exhibitor",
+        "frontend-requirements:exhibitor"
+      ],
+      "owner": "feature:exhibitor"
+    },
     "POST /events/:id/orders": {
       "containers": [
         "feature:events-before"
@@ -9457,12 +9469,14 @@
     },
     "s55": {
       "containers": [
-        "feature:events-during"
+        "feature:events-during",
+        "feature:exhibitor"
       ],
       "kind": "screen",
       "notes": [
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "backend-integration:exhibitor",
         "feature:events-during",
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
@@ -10047,7 +10061,7 @@
       "qa": 30,
       "shared": 10
     },
-    "concepts": 483,
+    "concepts": 484,
     "decisions": 51,
     "edges": 13362,
     "features": 48,
@@ -22636,6 +22650,7 @@
         "POST /businesses/:id/event-invitations/:eventId/accept",
         "POST /businesses/:id/event-invitations/:eventId/decline",
         "POST /businesses/:id/finish",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
         "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId",
         "PUT /businesses/:id/events/:eventId/team"
       ]
@@ -22846,6 +22861,7 @@
         "POST /businesses",
         "POST /businesses/:id/event-invitations/:eventId/accept",
         "POST /businesses/:id/finish",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
         "PUT /businesses/:id/events/:eventId/team"
       ]
     },
@@ -36306,6 +36322,7 @@
         "POST /businesses",
         "POST /businesses/:id/event-invitations/:eventId/accept",
         "POST /businesses/:id/finish",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
         "PUT /businesses/:id/events/:eventId/team"
       ]
     },
@@ -118870,13 +118887,8 @@
           "to": "frontend-requirements:exhibitor"
         },
         {
-          "person": null,
-          "text": "S6: deck and video views always 0: nothing records them (a stand-scoped view call from event mode, F-23's to add)",
-          "to": "frontend-requirements:exhibitor"
-        },
-        {
           "person": "khaled",
-          "text": "push backend main 6dfabe5 (S5, S6 and the B-34 fix are local only) and apply the migrations 20261203120000_business_setup, 20261203150000_stand_team, 20261203170000_booth_invitation and 20261203185000_exhibitor_discoverable to the real database (pnpm prisma:deploy), then pnpm db:seed for the demo invitations",
+          "text": "push backend main 7b1af11 (S5, S6, the B-34 fix and the deck and video views are local only) and apply the migrations 20261203120000_business_setup, 20261203150000_stand_team, 20261203170000_booth_invitation and 20261203185000_exhibitor_discoverable to the real database (pnpm prisma:deploy), then pnpm db:seed for the demo invitations",
           "to": null
         }
       ],
@@ -118987,7 +118999,7 @@
         "s65"
       ],
       "status": "done",
-      "summary": "What the backend shipped for S-59 Exhibitor Story and how it works, as on backend main 6dfabe5 (2026-12-03): 490c16c, the merge of BD-24/business/business-setup @ 21effdb, S1, the business account…",
+      "summary": "What the backend shipped for S-59 Exhibitor Story and how it works, as on backend main 7b1af11 (2026-12-04): 490c16c, the merge of BD-24/business/business-setup @ 21effdb, S1, the business account…",
       "tags": [
         "backend-delivery",
         "backend-delivery/done",
@@ -118997,7 +119009,7 @@
       "task": null,
       "title": "BD-24 Exhibitor Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     "backend-delivery:exhibitors-booths": {
       "affects": [],
@@ -123760,7 +123772,7 @@
       "task": null,
       "title": "BI-26 Events During Backend Integration",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     "backend-integration:exhibitor": {
       "affects": [
@@ -123881,6 +123893,7 @@
       "resolution": null,
       "scope": "feature",
       "screens": [
+        "s55",
         "s56",
         "s63",
         "s64",
@@ -123898,7 +123911,7 @@
       "task": null,
       "title": "BI-27 Exhibitor Backend Integration",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     "backend-integration:exhibitors-booths": {
       "affects": [],
@@ -125042,7 +125055,7 @@
       "task": null,
       "title": "BI-28 Post-Event Backend Integration",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     "backend-integration:profiles": {
       "affects": [
@@ -149448,7 +149461,7 @@
       "task": null,
       "title": "Frontend API Guide",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     "project:frontend-contract": {
       "affects": [],
