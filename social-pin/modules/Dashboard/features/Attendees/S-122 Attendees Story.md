@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-121 Tickets & Registration Story"]
+depends: []
 affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
-related: ["D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets"]
+related: ["D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets", "S-121 Tickets & Registration Story"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -113,3 +113,4 @@ None yet: no backend work exists for this feature. The rules it must enforce: [[
 ## Log
 
 - 2026-12-04 · written from Organizer · Attendees, People dialogs and the empty state of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`; it stays blocked by [[ND-54 Refund rules for paid tickets]] alone · `/pm`
