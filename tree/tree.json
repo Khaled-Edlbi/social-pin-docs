@@ -7009,7 +7009,8 @@
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "qa-backend:exhibitor"
       ],
       "owner": "feature:exhibitor"
     },
@@ -23199,6 +23200,7 @@
         "POST /businesses",
         "POST /businesses/:id/event-invitations/:eventId/accept",
         "POST /businesses/:id/finish",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
         "PUT /businesses/:id/events/:eventId/team"
       ]
     },
@@ -36828,6 +36830,7 @@
         "POST /businesses",
         "POST /businesses/:id/event-invitations/:eventId/accept",
         "POST /businesses/:id/finish",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
         "PUT /businesses/:id/events/:eventId/team"
       ]
     },
@@ -154504,11 +154507,6 @@
         {
           "person": null,
           "text": "S3 · the story says accepting pays the booth price through the same checkout as tickets (S-69, D-44); delivered: a paid booth's accept is refused 403 E_EVENT_04, no order, payment.status always NONE, until F-27 (B35)",
-          "to": "backend-delivery:exhibitor"
-        },
-        {
-          "person": null,
-          "text": "S6 · the story counts deck and video views; delivered: deckViews and videoViews always 0, nothing records them (B57)",
           "to": "backend-delivery:exhibitor"
         }
       ],

@@ -347,7 +347,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 🟡 [BD-24 Exhibitor Backend Delivery](social-pin/modules/Events/features/Exhibitor/flow/BD-24%20Exhibitor%20Backend%20Delivery.md) (Backend Delivery, 2 pending notes)
       - 🔵 [BI-27 Exhibitor Backend Integration](social-pin/modules/Events/features/Exhibitor/flow/BI-27%20Exhibitor%20Backend%20Integration.md) (Backend Integration)
         - ✅ [B-34 Discoverable switch turns on for any string](social-pin/bugs/B-34%20Discoverable%20switch%20turns%20on%20for%20any%20string.md) (bug, Fixed, High)
-      - 🔴 [QB-24 Exhibitor QA Backend](social-pin/modules/Events/features/Exhibitor/flow/QB-24%20Exhibitor%20QA%20Backend.md) (QA Backend, 2 story parts unmet)
+      - 🔴 [QB-24 Exhibitor QA Backend](social-pin/modules/Events/features/Exhibitor/flow/QB-24%20Exhibitor%20QA%20Backend.md) (QA Backend, 1 story part unmet)
       - ⬜ [FD-28 Exhibitor Frontend Delivery](social-pin/modules/Events/features/Exhibitor/flow/FD-28%20Exhibitor%20Frontend%20Delivery.md) (Frontend Delivery)
       - ∅ _Exhibitor QA Frontend_ (QA Frontend, blocked by FD-28 Exhibitor Frontend Delivery)
       - ✅ [ND-51 What an exhibitor sees of the people at their booth](social-pin/needs-decisions/ND-51%20What%20an%20exhibitor%20sees%20of%20the%20people%20at%20their%20booth.md) (Needs decision)
