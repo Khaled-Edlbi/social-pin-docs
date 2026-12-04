@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 27,
+    "blocked": 20,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13672,
+    "edges": 13644,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -12904,36 +12904,6 @@
       "to": "frontend-delivery:widgets"
     },
     {
-      "from": "feature:auth",
-      "kind": "blocks",
-      "to": "story:organizer-account"
-    },
-    {
-      "from": "feature:companies",
-      "kind": "blocks",
-      "to": "story:organizer-account"
-    },
-    {
-      "from": "feature:events-during",
-      "kind": "blocks",
-      "to": "story:check-in"
-    },
-    {
-      "from": "feature:exhibitor",
-      "kind": "blocks",
-      "to": "story:exhibitors-booths"
-    },
-    {
-      "from": "feature:payments",
-      "kind": "blocks",
-      "to": "story:tickets-registration"
-    },
-    {
-      "from": "feature:post-event",
-      "kind": "blocks",
-      "to": "story:event-analytics"
-    },
-    {
       "from": "frontend-delivery:attendees",
       "kind": "blocks",
       "to": "qa-frontend:attendees"
@@ -13209,24 +13179,9 @@
       "to": "frontend-requirements:attendees"
     },
     {
-      "from": "story:attendees",
-      "kind": "blocks",
-      "to": "story:check-in"
-    },
-    {
-      "from": "story:attendees",
-      "kind": "blocks",
-      "to": "story:event-analytics"
-    },
-    {
       "from": "story:check-in",
       "kind": "blocks",
       "to": "frontend-requirements:check-in"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "blocks",
-      "to": "story:event-analytics"
     },
     {
       "from": "story:event-analytics",
@@ -13237,16 +13192,6 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "blocks",
-      "to": "story:exhibitors-booths"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "blocks",
-      "to": "story:tickets-registration"
     },
     {
       "from": "story:exhibitors-booths",
@@ -13264,24 +13209,9 @@
       "to": "frontend-requirements:operator-panel"
     },
     {
-      "from": "story:operator-panel",
-      "kind": "blocks",
-      "to": "story:organizers-oversight"
-    },
-    {
       "from": "story:organizer-account",
       "kind": "blocks",
       "to": "frontend-requirements:organizer-account"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "blocks",
-      "to": "story:check-in"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "blocks",
-      "to": "story:event-setup"
     },
     {
       "from": "story:organizers-oversight",
@@ -13289,19 +13219,9 @@
       "to": "frontend-requirements:organizers-oversight"
     },
     {
-      "from": "story:organizers-oversight",
-      "kind": "blocks",
-      "to": "story:organizer-account"
-    },
-    {
       "from": "story:tickets-registration",
       "kind": "blocks",
       "to": "frontend-requirements:tickets-registration"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "blocks",
-      "to": "story:attendees"
     },
     {
       "from": "needs-decision:ND-01",
@@ -14919,44 +14839,9 @@
       "to": "frontend-delivery:pincast"
     },
     {
-      "from": "story:attendees",
-      "kind": "depends",
-      "to": "story:tickets-registration"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "depends",
-      "to": "feature:events-during"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "depends",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "depends",
-      "to": "story:organizer-account"
-    },
-    {
       "from": "story:connections",
       "kind": "depends",
       "to": "decision:D-10"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "depends",
-      "to": "feature:post-event"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "depends",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "depends",
-      "to": "story:check-in"
     },
     {
       "from": "story:event-ring-auto",
@@ -14967,11 +14852,6 @@
       "from": "story:event-ring-auto",
       "kind": "depends",
       "to": "decision:D-45"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "depends",
-      "to": "story:organizer-account"
     },
     {
       "from": "story:events-before",
@@ -15004,36 +14884,6 @@
       "to": "decision:D-52"
     },
     {
-      "from": "story:exhibitors-booths",
-      "kind": "depends",
-      "to": "feature:exhibitor"
-    },
-    {
-      "from": "story:exhibitors-booths",
-      "kind": "depends",
-      "to": "story:event-setup"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "depends",
-      "to": "feature:auth"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "depends",
-      "to": "feature:companies"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "depends",
-      "to": "story:organizers-oversight"
-    },
-    {
-      "from": "story:organizers-oversight",
-      "kind": "depends",
-      "to": "story:operator-panel"
-    },
-    {
       "from": "story:payments",
       "kind": "depends",
       "to": "decision:D-44"
@@ -15047,16 +14897,6 @@
       "from": "story:post-event",
       "kind": "depends",
       "to": "decision:D-51"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "depends",
-      "to": "feature:payments"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "depends",
-      "to": "story:event-setup"
     },
     {
       "from": "backend-delivery:account",
@@ -83016,6 +82856,11 @@
       "to": "needs-decision:ND-54"
     },
     {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:auth",
       "kind": "related",
       "to": "decision:D-06"
@@ -83147,7 +82992,22 @@
     {
       "from": "story:check-in",
       "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
       "to": "story:operator-panel"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "story:organizer-account"
     },
     {
       "from": "story:companies",
@@ -83551,6 +83411,21 @@
     {
       "from": "story:event-analytics",
       "kind": "related",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
+      "to": "story:check-in"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
       "to": "story:event-setup"
     },
     {
@@ -83602,6 +83477,11 @@
       "from": "story:event-setup",
       "kind": "related",
       "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "story:organizer-account"
     },
     {
       "from": "story:event-setup",
@@ -83796,6 +83676,16 @@
     {
       "from": "story:exhibitors-booths",
       "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
       "to": "story:tickets-registration"
     },
     {
@@ -83881,6 +83771,16 @@
     {
       "from": "story:organizer-account",
       "kind": "related",
+      "to": "feature:auth"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
       "to": "story:auth"
     },
     {
@@ -83892,6 +83792,11 @@
       "from": "story:organizer-account",
       "kind": "related",
       "to": "story:operator-panel"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "story:organizers-oversight"
     },
     {
       "from": "story:organizers-oversight",
@@ -83907,6 +83812,11 @@
       "from": "story:organizers-oversight",
       "kind": "related",
       "to": "feature:operator-panel"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "related",
+      "to": "story:operator-panel"
     },
     {
       "from": "story:payments",
@@ -84407,6 +84317,16 @@
       "from": "story:tickets-registration",
       "kind": "related",
       "to": "decision:D-53"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "story:event-setup"
     },
     {
       "from": "story:tickets-registration",
@@ -115936,11 +115856,6 @@
       "to": "story:organizers-oversight"
     },
     {
-      "from": "story:attendees",
-      "kind": "wikilink",
-      "to": "story:tickets-registration"
-    },
-    {
       "from": "story:auth",
       "kind": "wikilink",
       "to": "backend-integration:auth"
@@ -115973,22 +115888,7 @@
     {
       "from": "story:check-in",
       "kind": "wikilink",
-      "to": "feature:events-during"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "wikilink",
       "to": "feature:organizer-account"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "wikilink",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "wikilink",
-      "to": "story:organizer-account"
     },
     {
       "from": "story:cleanup-jobs",
@@ -116151,16 +116051,6 @@
       "to": "story:code-delivery"
     },
     {
-      "from": "story:event-analytics",
-      "kind": "wikilink",
-      "to": "feature:post-event"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "wikilink",
-      "to": "story:check-in"
-    },
-    {
       "from": "story:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -116201,11 +116091,6 @@
       "to": "feature:tickets-registration"
     },
     {
-      "from": "story:event-setup",
-      "kind": "wikilink",
-      "to": "story:organizer-account"
-    },
-    {
       "from": "story:events-before",
       "kind": "wikilink",
       "to": "decision:D-43"
@@ -116244,11 +116129,6 @@
       "from": "story:exhibitors-booths",
       "kind": "wikilink",
       "to": "feature:events-during"
-    },
-    {
-      "from": "story:exhibitors-booths",
-      "kind": "wikilink",
-      "to": "feature:exhibitor"
     },
     {
       "from": "story:files",
@@ -116351,16 +116231,6 @@
       "to": "project:spec-map"
     },
     {
-      "from": "story:operator-panel",
-      "kind": "wikilink",
-      "to": "story:organizers-oversight"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "wikilink",
-      "to": "feature:auth"
-    },
-    {
       "from": "story:organizer-account",
       "kind": "wikilink",
       "to": "feature:check-in"
@@ -116369,11 +116239,6 @@
       "from": "story:organizer-account",
       "kind": "wikilink",
       "to": "feature:operator-panel"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "wikilink",
-      "to": "story:organizers-oversight"
     },
     {
       "from": "story:payments",
@@ -116554,11 +116419,6 @@
       "from": "story:tickets-registration",
       "kind": "wikilink",
       "to": "feature:exhibitors-booths"
-    },
-    {
-      "from": "story:tickets-registration",
-      "kind": "wikilink",
-      "to": "feature:payments"
     },
     {
       "from": "story:view-as",
@@ -133037,6 +132897,7 @@
         "feature:e2e-tests",
         "needs-decision:ND-30",
         "decision:D-30",
+        "story:organizer-account",
         "frontend-requirements:onboarding-imports",
         "frontend-requirements:profiles",
         "frontend-delivery:app-shell",
@@ -133230,8 +133091,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -133457,6 +133318,7 @@
         "decision:D-37",
         "decision:D-39",
         "story:exhibitors-booths",
+        "story:organizer-account",
         "story:organizers-oversight",
         "story:discover-hub",
         "backend-delivery:exhibitor",
@@ -134154,8 +134016,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 2,
+        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -134330,8 +134192,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -134495,6 +134357,7 @@
         "needs-decision:ND-23",
         "decision:D-23",
         "story:payments",
+        "story:check-in",
         "backend-delivery:badge-qr",
         "backend-delivery:exhibitor"
       ],
@@ -134586,6 +134449,7 @@
         "needs-decision:ND-43",
         "decision:D-45",
         "story:event-analytics",
+        "story:exhibitors-booths",
         "backend-delivery:companies"
       ],
       "release": null,
@@ -134682,7 +134546,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
+        "draft": 1,
         "missing": 6
       },
       "scope": null,
@@ -135406,8 +135270,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -135485,8 +135349,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -135558,6 +135422,7 @@
         "needs-decision:ND-07",
         "needs-decision:ND-44",
         "story:attendees",
+        "story:tickets-registration",
         "story:events-before",
         "backend-delivery:exhibitor"
       ],
@@ -135804,7 +135669,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -136576,8 +136442,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 2,
+        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -141432,7 +141298,7 @@
         {
           "id": "story:check-in",
           "title": "S-124 Check-in Story",
-          "why": "S-124 Check-in Story is blocked"
+          "why": "S-124 Check-in Story is draft"
         }
       ],
       "card": null,
@@ -142895,7 +142761,7 @@
         {
           "id": "story:event-analytics",
           "title": "S-125 Event Analytics & Reports Story",
-          "why": "S-125 Event Analytics & Reports Story is blocked"
+          "why": "S-125 Event Analytics & Reports Story is draft"
         }
       ],
       "card": null,
@@ -143073,7 +142939,7 @@
         {
           "id": "story:event-setup",
           "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is blocked"
+          "why": "S-120 Event Setup & Publishing Story is draft"
         }
       ],
       "card": null,
@@ -143502,7 +143368,7 @@
         {
           "id": "story:exhibitors-booths",
           "title": "S-123 Exhibitors & Booths Story",
-          "why": "S-123 Exhibitors & Booths Story is blocked"
+          "why": "S-123 Exhibitors & Booths Story is draft"
         }
       ],
       "card": null,
@@ -144227,7 +144093,7 @@
         {
           "id": "story:organizer-account",
           "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is blocked"
+          "why": "S-119 Organizer Account & Team Story is draft"
         }
       ],
       "card": null,
@@ -144275,7 +144141,7 @@
         {
           "id": "story:organizers-oversight",
           "title": "S-118 Organizers & Events Oversight Story",
-          "why": "S-118 Organizers & Events Oversight Story is blocked"
+          "why": "S-118 Organizers & Events Oversight Story is draft"
         }
       ],
       "card": null,
@@ -146020,7 +145886,7 @@
         {
           "id": "story:tickets-registration",
           "title": "S-121 Tickets & Registration Story",
-          "why": "S-121 Tickets & Registration Story is blocked"
+          "why": "S-121 Tickets & Registration Story is draft"
         }
       ],
       "card": null,
@@ -146753,9 +146619,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 8,
+        "blocked": 1,
         "decided": 6,
-        "draft": 1,
+        "draft": 8,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161542,12 +161408,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 27,
+        "blocked": 20,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 18,
+        "draft": 25,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -161741,11 +161607,6 @@
       ],
       "blockedBy": [
         {
-          "id": "story:tickets-registration",
-          "title": "S-121 Tickets & Registration Story",
-          "why": "S-121 Tickets & Registration Story is draft"
-        },
-        {
           "id": "needs-decision:ND-54",
           "title": "ND-54 Refund rules for paid tickets",
           "why": "needs decision ND-54 (open)"
@@ -161758,9 +161619,7 @@
       "code": "attendees",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:tickets-registration"
-      ],
+      "depends": [],
       "effectiveStatus": "blocked",
       "effort": null,
       "feature": "attendees",
@@ -161787,7 +161646,10 @@
         "decision:D-52",
         "decision:D-45",
         "feature:payments",
-        "needs-decision:ND-54"
+        "needs-decision:ND-54",
+        "story:tickets-registration",
+        "story:check-in",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -162113,34 +161975,14 @@
       "affects": [
         "feature:event-analytics"
       ],
-      "blockedBy": [
-        {
-          "id": "story:attendees",
-          "title": "S-122 Attendees Story",
-          "why": "S-122 Attendees Story is blocked"
-        },
-        {
-          "id": "feature:events-during",
-          "title": "F-23 Events During",
-          "why": "F-23 Events During is to do"
-        },
-        {
-          "id": "story:organizer-account",
-          "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-124",
       "children": [],
       "code": "check-in",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:attendees",
-        "feature:events-during",
-        "story:organizer-account"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -162163,7 +162005,11 @@
       "related": [
         "decision:D-43",
         "decision:D-52",
-        "story:operator-panel"
+        "story:operator-panel",
+        "story:attendees",
+        "feature:events-during",
+        "story:organizer-account",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -163240,34 +163086,14 @@
     },
     "story:event-analytics": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:attendees",
-          "title": "S-122 Attendees Story",
-          "why": "S-122 Attendees Story is blocked"
-        },
-        {
-          "id": "story:check-in",
-          "title": "S-124 Check-in Story",
-          "why": "S-124 Check-in Story is blocked"
-        },
-        {
-          "id": "feature:post-event",
-          "title": "F-25 Post-Event",
-          "why": "F-25 Post-Event is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-125",
       "children": [],
       "code": "event-analytics",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:attendees",
-        "story:check-in",
-        "feature:post-event"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -163294,7 +163120,10 @@
         "decision:D-45",
         "story:exhibitors-booths",
         "story:event-setup",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "story:attendees",
+        "story:check-in",
+        "feature:post-event"
       ],
       "release": null,
       "resolution": null,
@@ -163413,22 +163242,14 @@
         "feature:exhibitors-booths",
         "feature:events-before"
       ],
-      "blockedBy": [
-        {
-          "id": "story:organizer-account",
-          "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-120",
       "children": [],
       "code": "event-setup",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:organizer-account"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -163453,7 +163274,10 @@
         "decision:D-45",
         "story:organizers-oversight",
         "feature:event-ring-auto",
-        "feature:event-analytics"
+        "feature:event-analytics",
+        "story:organizer-account",
+        "story:exhibitors-booths",
+        "story:tickets-registration"
       ],
       "release": null,
       "resolution": null,
@@ -163737,28 +163561,14 @@
         "feature:event-analytics",
         "feature:events-during"
       ],
-      "blockedBy": [
-        {
-          "id": "story:event-setup",
-          "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is blocked"
-        },
-        {
-          "id": "feature:exhibitor",
-          "title": "F-24 Exhibitor",
-          "why": "F-24 Exhibitor is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-123",
       "children": [],
       "code": "exhibitors-booths",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:event-setup",
-        "feature:exhibitor"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -163784,7 +163594,9 @@
         "decision:D-51",
         "decision:D-44",
         "feature:companies",
-        "story:tickets-registration"
+        "story:tickets-registration",
+        "story:event-setup",
+        "feature:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -164349,6 +164161,7 @@
         "decision:D-42",
         "decision:D-52",
         "story:organizer-account",
+        "story:organizers-oversight",
         "qa-frontend:account"
       ],
       "release": null,
@@ -164373,34 +164186,14 @@
         "feature:event-setup",
         "feature:check-in"
       ],
-      "blockedBy": [
-        {
-          "id": "story:organizers-oversight",
-          "title": "S-118 Organizers & Events Oversight Story",
-          "why": "S-118 Organizers & Events Oversight Story is draft"
-        },
-        {
-          "id": "feature:auth",
-          "title": "F-02 Auth & Sign-up",
-          "why": "F-02 Auth & Sign-up is to do"
-        },
-        {
-          "id": "feature:companies",
-          "title": "F-15 Companies",
-          "why": "F-15 Companies is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-119",
       "children": [],
       "code": "organizer-account",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:organizers-oversight",
-        "feature:auth",
-        "feature:companies"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -164426,11 +164219,16 @@
         "task:B-24",
         "needs-decision:ND-30",
         "decision:D-30",
+        "story:check-in",
+        "story:event-setup",
         "decision:D-42",
         "decision:D-01",
         "story:auth",
         "story:companies",
         "story:operator-panel",
+        "story:organizers-oversight",
+        "feature:auth",
+        "feature:companies",
         "qa-backend:discover-hub",
         "backend-delivery:account",
         "backend-integration:account",
@@ -164464,22 +164262,14 @@
         "feature:organizer-account",
         "feature:event-setup"
       ],
-      "blockedBy": [
-        {
-          "id": "story:operator-panel",
-          "title": "S-117 Operator Panel Story",
-          "why": "S-117 Operator Panel Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-118",
       "children": [],
       "code": "organizers-oversight",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:operator-panel"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -164502,9 +164292,11 @@
       "related": [
         "needs-decision:ND-54",
         "story:event-setup",
+        "story:organizer-account",
         "decision:D-42",
         "feature:operator-panel",
-        "feature:companies"
+        "feature:companies",
+        "story:operator-panel"
       ],
       "release": null,
       "resolution": null,
@@ -165623,28 +165415,14 @@
         "feature:attendees",
         "feature:events-before"
       ],
-      "blockedBy": [
-        {
-          "id": "story:event-setup",
-          "title": "S-120 Event Setup & Publishing Story",
-          "why": "S-120 Event Setup & Publishing Story is blocked"
-        },
-        {
-          "id": "feature:payments",
-          "title": "F-27 Payments & Orders",
-          "why": "F-27 Payments & Orders is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-121",
       "children": [],
       "code": "tickets-registration",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:event-setup",
-        "feature:payments"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -165666,12 +165444,15 @@
       "priority": null,
       "related": [
         "needs-decision:ND-54",
+        "story:attendees",
         "story:exhibitors-booths",
         "decision:D-44",
         "decision:D-53",
         "decision:D-43",
         "story:payments",
-        "story:events-before"
+        "story:events-before",
+        "story:event-setup",
+        "feature:payments"
       ],
       "release": null,
       "resolution": null,

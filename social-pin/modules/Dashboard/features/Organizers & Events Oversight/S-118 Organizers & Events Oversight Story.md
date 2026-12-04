@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-117 Operator Panel Story"]
+depends: []
 affects: ["F-45 Organizer Account & Team", "F-46 Event Setup & Publishing"]
-related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets"]
+related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets", "S-117 Operator Panel Story"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -110,3 +110,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 ## Log
 
 - 2026-12-04 · written from the Admin · Organizers, Events, Dialogs and Overview screens of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
