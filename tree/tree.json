@@ -424,6 +424,7 @@
     "S-118 Organizers & Events Oversight Story": "story:organizers-oversight",
     "S-119 Organizer Account & Team Story": "story:organizer-account",
     "S-120 Event Setup & Publishing Story": "story:event-setup",
+    "S-121 Tickets & Registration Story": "story:tickets-registration",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -866,6 +867,7 @@
     "S-118": "story:organizers-oversight",
     "S-119": "story:organizer-account",
     "S-120": "story:event-setup",
+    "S-121": "story:tickets-registration",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -10140,7 +10142,7 @@
     }
   },
   "counts": {
-    "blocked": 22,
+    "blocked": 23,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10154,25 +10156,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 8,
-      "story": 43,
+      "story": 44,
       "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 232,
+      "business": 233,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 51,
-    "edges": 13582,
+    "edges": 13599,
     "features": 48,
-    "layerNotes": 202,
+    "layerNotes": 203,
     "modules": 9,
-    "notes": 445,
+    "notes": 446,
     "partial": 22,
-    "placeholders": 132,
+    "placeholders": 131,
     "records": 50
   },
   "deadlines": {
@@ -12289,6 +12291,16 @@
       "to": "story:notifications"
     },
     {
+      "from": "story:tickets-registration",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
       "from": "task:B-01",
       "kind": "affects",
       "to": "backend-delivery:account"
@@ -12869,6 +12881,11 @@
       "to": "story:organizer-account"
     },
     {
+      "from": "feature:payments",
+      "kind": "blocks",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "frontend-delivery:attendees",
       "kind": "blocks",
       "to": "qa-frontend:attendees"
@@ -13152,6 +13169,11 @@
       "from": "story:event-setup",
       "kind": "blocks",
       "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "blocks",
+      "to": "story:tickets-registration"
     },
     {
       "from": "story:exhibitors-booths",
@@ -14887,6 +14909,16 @@
       "from": "story:post-event",
       "kind": "depends",
       "to": "decision:D-51"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "depends",
+      "to": "feature:payments"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "depends",
+      "to": "story:event-setup"
     },
     {
       "from": "backend-delivery:account",
@@ -84094,6 +84126,31 @@
       "to": "story:view-as"
     },
     {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "decision:D-53"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "story:events-before"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "story:payments"
+    },
+    {
       "from": "story:view-as",
       "kind": "related",
       "to": "decision:D-14"
@@ -112516,6 +112573,11 @@
       "to": "story:organizers-oversight"
     },
     {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "module:discovery",
       "kind": "wikilink",
       "to": "backend-delivery:badge-qr"
@@ -116101,6 +116163,31 @@
       "to": "story:events-during"
     },
     {
+      "from": "story:tickets-registration",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "wikilink",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "wikilink",
+      "to": "feature:payments"
+    },
+    {
       "from": "story:view-as",
       "kind": "wikilink",
       "to": "backend-delivery:view-as"
@@ -116918,6 +117005,10 @@
     "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md": {
       "name": "F-47 Tickets & Registration",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Tickets & Registration/S-121 Tickets & Registration Story.md": {
+      "name": "S-121 Tickets & Registration Story",
+      "type": "story"
     },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
@@ -131377,6 +131468,7 @@
         "needs-decision:ND-43",
         "decision:D-45",
         "decision:D-51",
+        "story:tickets-registration",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
@@ -131458,6 +131550,7 @@
         "decision:D-45",
         "decision:D-53",
         "story:payments",
+        "story:tickets-registration",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-delivery:event-ring-auto",
@@ -132139,6 +132232,7 @@
       "related": [
         "needs-decision:ND-53",
         "decision:D-44",
+        "story:tickets-registration",
         "backend-delivery:events-before"
       ],
       "release": null,
@@ -136066,8 +136160,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "blocked": 1,
         "decided": 2,
-        "missing": 7,
+        "missing": 6,
         "verified": 2
       },
       "scope": null,
@@ -145508,8 +145603,8 @@
       "blockedBy": [
         {
           "id": "story:tickets-registration",
-          "title": "Tickets & Registration Story",
-          "why": "Tickets & Registration Story is not written yet"
+          "title": "S-121 Tickets & Registration Story",
+          "why": "S-121 Tickets & Registration Story is blocked"
         }
       ],
       "card": null,
@@ -146242,11 +146337,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 3,
+        "blocked": 4,
         "decided": 6,
         "draft": 1,
         "in-progress": 7,
-        "missing": 59,
+        "missing": 58,
         "todo": 2,
         "verified": 6
       },
@@ -160971,7 +161066,7 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 22,
+        "blocked": 23,
         "current": 12,
         "decided": 50,
         "delivered": 22,
@@ -160979,7 +161074,7 @@
         "draft": 18,
         "failing": 1,
         "in-progress": 52,
-        "missing": 132,
+        "missing": 131,
         "needs-decision": 1,
         "partial": 22,
         "passing": 24,
@@ -162843,6 +162938,7 @@
       "related": [
         "needs-decision:ND-53",
         "story:payments",
+        "story:tickets-registration",
         "frontend-delivery:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "qa-backend:event-ring-auto",
@@ -163876,6 +163972,7 @@
         "story:event-ring-auto",
         "story:events-during",
         "feature:tickets-registration",
+        "story:tickets-registration",
         "frontend-requirements:event-ring-auto",
         "story:exhibitor"
       ],
@@ -164919,15 +165016,32 @@
       "updated": "2026-11-30"
     },
     "story:tickets-registration": {
-      "affects": [],
-      "blockedBy": [],
-      "card": null,
+      "affects": [
+        "feature:attendees",
+        "feature:events-before"
+      ],
+      "blockedBy": [
+        {
+          "id": "story:event-setup",
+          "title": "S-120 Event Setup & Publishing Story",
+          "why": "S-120 Event Setup & Publishing Story is blocked"
+        },
+        {
+          "id": "feature:payments",
+          "title": "F-27 Payments & Orders",
+          "why": "F-27 Payments & Orders is to do"
+        }
+      ],
+      "card": "S-121",
       "children": [],
       "code": "tickets-registration",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "story:event-setup",
+        "feature:payments"
+      ],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -164944,21 +165058,32 @@
       "parents": [
         "feature:tickets-registration"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Tickets & Registration/S-121 Tickets & Registration Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "decision:D-44",
+        "decision:D-53",
+        "decision:D-43",
+        "story:payments",
+        "story:events-before"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story tickets-registration",
-      "tags": [],
+      "status": "draft",
+      "summary": "The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Tickets & Registration Story",
+      "title": "S-121 Tickets & Registration Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "story:view-as": {
       "affects": [],
