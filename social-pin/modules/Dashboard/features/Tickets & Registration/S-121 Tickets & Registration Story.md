@@ -11,7 +11,7 @@ approvedAt: ""
 owner: "khaled"
 depends: []
 affects: ["F-48 Attendees", "F-22 Events Before"]
-related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders"]
+related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders", "D-54 The organizer refunds in full until the event starts"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -86,6 +86,7 @@ Acceptance criteria:
 - [ ] Chips **Single tickets** and **Team bookings**.
 - [ ] The table: Order (when), Booked by (name and email), Level, Seats, Total, Status ("Paid · simulated"; for a team, for example "Team · 1 waiting, 1 freed" or "Team · 1 seat released").
 - [ ] The count line: "Showing {n} of {total} orders · every one simulated: no money moved, no receipt issued".
+- [ ] An order the organizer refunded, or that a take-down refunded, shows **Refunded** (simulated until Stripe), and its seats go back to the level's capacity ([[D-54 The organizer refunds in full until the event starts]]; the refund itself is made from Attendees, [[S-122 Attendees Story|Attendees · S6]]).
 - [ ] A row opens the order: "{id} · {when}", "{level} · {seats}", "Booked by {name} · {total} incl. tax · simulated", then one line per seat (S6); a single ticket's line reads "Registered · answered the questions".
 - [ ] Not available yet: no route lists an event's orders.
 
@@ -108,14 +109,15 @@ Acceptance criteria:
 
 ## Rules the backend already enforces
 
-None yet: no backend work exists for this feature, and the checkout ([[F-27 Payments & Orders]]) is not built. The rules it must enforce: [[D-44 Paid tickets use a simulated checkout until Stripe is connected]], [[D-53 A freed team seat is reassigned or released and refunded]], [[D-43 An organizer sees only what the attendee gave at registration]], and a level is sold out once full ([[F-47 Tickets & Registration]]).
+None yet: no backend work exists for this feature, and the checkout ([[F-27 Payments & Orders]]) is not built. The rules it must enforce: [[D-44 Paid tickets use a simulated checkout until Stripe is connected]], [[D-53 A freed team seat is reassigned or released and refunded]], [[D-43 An organizer sees only what the attendee gave at registration]], [[D-54 The organizer refunds in full until the event starts]], and a level is sold out once full ([[F-47 Tickets & Registration]]).
 
 ## Open questions
 
 - Social Pin's fee on paid tickets: still open on [[D-44 Paid tickets use a simulated checkout until Stripe is connected]], on its own card when it is needed.
-- Refunds outside a team booking's released seat wait on the refund rules, raised from [[S-122 Attendees Story]].
+- Refunds outside a team booking's released seat: decided 2026-12-04 as [[D-54 The organizer refunds in full until the event starts]] (S5).
 
 ## Log
 
 - 2026-12-04 · written from Organizer · Tickets & registration, Orders and Ticket dialogs of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
+- 2026-12-04 · S5: a refunded order shows Refunded and its seats go back to capacity, from [[D-54 The organizer refunds in full until the event starts]] · `/pm`
