@@ -38,7 +38,7 @@ Acceptance criteria:
 - [ ] Heading line: "Only a company staff have approved can create events (D-42). A company can never approve itself." Tabs **Requests**, **Organizers**, **Declined**, each with its count.
 - [ ] A request shows the company's initial and name; "Owner {Pin name} · company since {month year} · {n} members · website {domain}"; the company's note in quotes, when it gave one; "Asked {date}".
 - [ ] **Approve** and **Decline** on each request. After either, the card reads "Approved · they can create events" or "Declined · they may ask again", with **Undo** until the screen is left.
-- [ ] Approving lets the company into the Organizer Workspace: it reads Approved on its request ([[Organizer Account & Team Story|Organizer Account & Team · S5]]) and on its company in the app.
+- [ ] Approving lets the company into the Organizer Workspace: it reads Approved on its request ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S5]]) and on its company in the app.
 - [ ] Declining keeps a reason for staff; the Declined tab lists it ("Bright Fairs · declined 29 Nov by Sam Khoury: “No website or company details yet.” The company may ask again."). The company sees only that it was not approved and may ask again.
 - [ ] Only a super admin sees Approve, Decline and Undo; an operator reads the requests. The server refuses any other role, whatever the screen shows.
 - [ ] Each approval and decline is an audit entry (`organizer.approve`, and the same for a decline), written with the change ([[S-117 Operator Panel Story|Operator Panel · S10]]).

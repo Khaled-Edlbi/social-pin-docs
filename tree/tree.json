@@ -422,6 +422,7 @@
     "S-11 Photo Library Story": "story:photo-library",
     "S-117 Operator Panel Story": "story:operator-panel",
     "S-118 Organizers & Events Oversight Story": "story:organizers-oversight",
+    "S-119 Organizer Account & Team Story": "story:organizer-account",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -862,6 +863,7 @@
     "S-11": "story:photo-library",
     "S-117": "story:operator-panel",
     "S-118": "story:organizers-oversight",
+    "S-119": "story:organizer-account",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -1381,6 +1383,7 @@
         "feature:devices",
         "feature:discover-hub",
         "feature:error-contract",
+        "feature:organizer-account",
         "feature:view-as",
         "needs-decision:ND-20",
         "project:auth-model",
@@ -1419,6 +1422,7 @@
         "story:account",
         "story:auth",
         "story:error-contract",
+        "story:organizer-account",
         "task:B-01",
         "task:B-02",
         "task:B-18",
@@ -1509,6 +1513,7 @@
         "feature:auth",
         "feature:code-delivery",
         "feature:error-contract",
+        "feature:organizer-account",
         "needs-decision:ND-30",
         "project:frontend-api-guide",
         "project:frontend-passwordless-migration",
@@ -1531,6 +1536,7 @@
         "story:auth",
         "story:code-delivery",
         "story:error-contract",
+        "story:organizer-account",
         "task:B-05"
       ],
       "owner": null
@@ -1541,6 +1547,7 @@
         "feature:auth",
         "feature:code-delivery",
         "feature:error-contract",
+        "feature:organizer-account",
         "needs-decision:ND-30",
         "project:auth-model",
         "project:frontend-api-guide",
@@ -1562,7 +1569,8 @@
         "qa-frontend:auth",
         "story:auth",
         "story:code-delivery",
-        "story:error-contract"
+        "story:error-contract",
+        "story:organizer-account"
       ],
       "owner": null
     },
@@ -10130,7 +10138,7 @@
     }
   },
   "counts": {
-    "blocked": 20,
+    "blocked": 21,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10144,25 +10152,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 8,
-      "story": 41,
+      "story": 42,
       "task": 34
     },
     "byLayer": {
       "backend": 70,
-      "business": 230,
+      "business": 231,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 51,
-    "edges": 13513,
+    "edges": 13565,
     "features": 48,
-    "layerNotes": 200,
+    "layerNotes": 201,
     "modules": 9,
-    "notes": 443,
+    "notes": 444,
     "partial": 22,
-    "placeholders": 134,
+    "placeholders": 133,
     "records": 50
   },
   "deadlines": {
@@ -10220,7 +10228,6 @@
   "diagnostics": {
     "errors": [],
     "warnings": [
-      "social-pin/modules/Dashboard/features/Operator Panel/S-117 Operator Panel Story.md: wikilink [[Organizers & Events Oversight Story]]: the card is named with its code now, write [[S-118 Organizers & Events Oversight Story]]",
       "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md: wikilink [[Refund rules for paid tickets]] resolves to no note",
       "social-pin/modules/Dashboard/features/Organizers & Events Oversight/S-118 Organizers & Events Oversight Story.md: wikilink [[Refund rules for paid tickets]] resolves to no note",
       "social-pin/modules/Discovery/features/Discover Hub & Search/flow/FD-18 Discover Hub & Search Frontend Delivery.md: wikilink [[Discover Hub & Search QA Frontend]]: the card is named with its code now, write [[QF-06 Discover Hub & Search QA Frontend]]",
@@ -12220,6 +12227,16 @@
       "to": "feature:organizers-oversight"
     },
     {
+      "from": "story:organizer-account",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
       "from": "story:organizers-oversight",
       "kind": "affects",
       "to": "feature:event-setup"
@@ -12825,6 +12842,16 @@
       "to": "frontend-delivery:widgets"
     },
     {
+      "from": "feature:auth",
+      "kind": "blocks",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "blocks",
+      "to": "story:organizer-account"
+    },
+    {
       "from": "frontend-delivery:attendees",
       "kind": "blocks",
       "to": "qa-frontend:attendees"
@@ -13138,6 +13165,11 @@
       "from": "story:organizers-oversight",
       "kind": "blocks",
       "to": "frontend-requirements:organizers-oversight"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "blocks",
+      "to": "story:organizer-account"
     },
     {
       "from": "story:tickets-registration",
@@ -14795,6 +14827,21 @@
       "to": "decision:D-52"
     },
     {
+      "from": "story:organizer-account",
+      "kind": "depends",
+      "to": "feature:auth"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "depends",
+      "to": "feature:companies"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "depends",
+      "to": "story:organizers-oversight"
+    },
+    {
       "from": "story:organizers-oversight",
       "kind": "depends",
       "to": "story:operator-panel"
@@ -16291,6 +16338,14 @@
       "to": "story:linked-accounts",
       "via": [
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "backend-delivery:account",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03"
       ]
     },
     {
@@ -28998,6 +29053,14 @@
     {
       "from": "backend-integration:account",
       "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "backend-integration:account",
+      "kind": "related",
       "to": "task:B-02",
       "via": [
         "DELETE /users/me",
@@ -42551,6 +42614,15 @@
     {
       "from": "decision:D-30",
       "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "decision:D-30",
+      "kind": "related",
       "to": "task:B-01",
       "via": [
         "POST /auth/login/verify"
@@ -54265,6 +54337,16 @@
     {
       "from": "frontend-requirements:error-contract",
       "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "frontend-requirements:error-contract",
+      "kind": "related",
       "to": "task:B-01",
       "via": [
         "E_AUTH_03"
@@ -60998,6 +61080,14 @@
     {
       "from": "frontend-requirements:view-as",
       "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "GET /views/ring/:ringId"
@@ -61660,6 +61750,15 @@
       "to": "story:linked-accounts",
       "via": [
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-30",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -62366,6 +62465,14 @@
       "from": "project:auth-model",
       "kind": "related",
       "to": "story:error-contract",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "project:auth-model",
+      "kind": "related",
+      "to": "story:organizer-account",
       "via": [
         "E_AUTH_03"
       ]
@@ -63241,6 +63348,16 @@
       "to": "story:onboarding-imports",
       "via": [
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -68222,6 +68339,14 @@
       "from": "qa-backend:discover-hub",
       "kind": "related",
       "to": "story:error-contract",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "qa-backend:discover-hub",
+      "kind": "related",
+      "to": "story:organizer-account",
       "via": [
         "E_AUTH_03"
       ]
@@ -78290,6 +78415,14 @@
     {
       "from": "qa-backend:view-as",
       "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
       "to": "story:photo-library",
       "via": [
         "E_FILE_01"
@@ -79017,6 +79150,14 @@
       "from": "qa-frontend:account",
       "kind": "related",
       "to": "story:operator-panel"
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
     },
     {
       "from": "qa-frontend:account",
@@ -79959,6 +80100,16 @@
       "to": "story:onboarding-imports",
       "via": [
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -83371,6 +83522,31 @@
       "to": "story:delegated-admins"
     },
     {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "decision:D-01"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "story:auth"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "story:companies"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "story:operator-panel"
+    },
+    {
       "from": "story:organizers-oversight",
       "kind": "related",
       "to": "decision:D-42"
@@ -84676,6 +84852,14 @@
       "to": "story:onboarding-imports",
       "via": [
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "task:B-05",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_05"
       ]
     },
     {
@@ -88172,6 +88356,14 @@
     {
       "from": "task:B-18",
       "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "task:B-18",
+      "kind": "related",
       "to": "task:B-01",
       "via": [
         "E_AUTH_03"
@@ -89054,6 +89246,14 @@
       "from": "task:B-24",
       "kind": "related",
       "to": "story:error-contract",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "task:B-24",
+      "kind": "related",
+      "to": "story:organizer-account",
       "via": [
         "E_AUTH_03"
       ]
@@ -91741,6 +91941,14 @@
     {
       "from": "decision:D-20",
       "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "decision:D-20",
+      "kind": "shares",
       "to": "feature:rings",
       "via": [
         "POST /auth/login"
@@ -92078,6 +92286,15 @@
       "to": "feature:linked-accounts",
       "via": [
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "decision:D-30",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -92755,6 +92972,14 @@
       "to": "feature:onboarding-imports",
       "via": [
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_03"
       ]
     },
     {
@@ -93758,6 +93983,16 @@
         "GET /profiles/pin-name/:pinName/availability",
         "PATCH /profiles/:id",
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -95072,6 +95307,15 @@
       "via": [
         "POST /auth/login",
         "POST /auth/sign-up"
+      ]
+    },
+    {
+      "from": "feature:code-delivery",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -97532,6 +97776,14 @@
     {
       "from": "feature:devices",
       "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "feature:devices",
+      "kind": "shares",
       "to": "feature:payments",
       "via": [
         "E_AUTH_04"
@@ -97768,6 +98020,14 @@
         "GET /profiles/pin-name/:pinName/availability",
         "PATCH /profiles/:id",
         "POST /files"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_03"
       ]
     },
     {
@@ -98330,6 +98590,16 @@
       "via": [
         "E_PROFILE_02",
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -101355,6 +101625,100 @@
         "PATCH /admin/users/:id/role",
         "PATCH /admin/users/:id/status",
         "POST /admin/users/:userId/roles"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "feature:view-as",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "needs-decision:ND-20",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "needs-decision:ND-30",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "project:auth-model",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "task:B-01",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "task:B-02",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "task:B-05",
+      "via": [
+        "E_AUTH_05"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "task:B-18",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "task:B-24",
+      "via": [
+        "E_AUTH_03"
       ]
     },
     {
@@ -112092,6 +112456,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "story:organizers-oversight"
     },
     {
@@ -115460,9 +115829,29 @@
       "to": "project:spec-map"
     },
     {
-      "from": "story:organizers-oversight",
+      "from": "story:operator-panel",
       "kind": "wikilink",
-      "to": "story:operator-panel"
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "wikilink",
+      "to": "feature:auth"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "wikilink",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "wikilink",
+      "to": "story:organizers-oversight"
     },
     {
       "from": "story:payments",
@@ -116422,6 +116811,10 @@
     "social-pin/modules/Dashboard/features/Organizer Account & Team/F-45 Organizer Account & Team.md": {
       "name": "F-45 Organizer Account & Team",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Organizer Account & Team/S-119 Organizer Account & Team Story.md": {
+      "name": "S-119 Organizer Account & Team Story",
+      "type": "story"
     },
     "social-pin/modules/Dashboard/features/Organizers & Events Oversight/F-44 Organizers & Events Oversight.md": {
       "name": "F-44 Organizers & Events Oversight",
@@ -117976,6 +118369,7 @@
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "project:auth-model",
+        "story:organizer-account",
         "frontend-requirements:devices",
         "story:error-contract",
         "backend-delivery:counts",
@@ -123076,6 +123470,7 @@
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "project:auth-model",
+        "story:organizer-account",
         "frontend-requirements:devices",
         "story:error-contract",
         "frontend-requirements:photo-library",
@@ -127788,7 +128183,8 @@
       "priority": null,
       "related": [
         "needs-decision:ND-01",
-        "feature:code-delivery"
+        "feature:code-delivery",
+        "story:organizer-account"
       ],
       "release": null,
       "resolution": null,
@@ -129942,6 +130338,7 @@
         "backend-delivery:linked-accounts",
         "story:linked-accounts",
         "project:developer-setup",
+        "story:organizer-account",
         "qa-frontend:auth",
         "story:error-contract",
         "project:frontend-api-guide",
@@ -130815,6 +131212,7 @@
         "needs-decision:ND-42",
         "decision:D-39",
         "story:operator-panel",
+        "story:organizer-account",
         "story:organizers-oversight",
         "backend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -134404,8 +134802,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "blocked": 1,
         "decided": 1,
-        "missing": 7,
+        "missing": 6,
         "verified": 1
       },
       "scope": null,
@@ -141824,6 +142223,7 @@
         "task:B-02",
         "needs-decision:ND-20",
         "decision:D-20",
+        "story:organizer-account",
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
@@ -143220,8 +143620,8 @@
       "blockedBy": [
         {
           "id": "story:organizer-account",
-          "title": "Organizer Account & Team Story",
-          "why": "Organizer Account & Team Story is not written yet"
+          "title": "S-119 Organizer Account & Team Story",
+          "why": "S-119 Organizer Account & Team Story is blocked"
         }
       ],
       "card": null,
@@ -145237,6 +145637,7 @@
         "task:B-01",
         "needs-decision:ND-20",
         "decision:D-20",
+        "story:organizer-account",
         "frontend-delivery:account",
         "story:account",
         "frontend-requirements:devices",
@@ -145746,11 +146147,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
+        "blocked": 2,
         "decided": 6,
         "draft": 1,
         "in-progress": 7,
-        "missing": 61,
+        "missing": 60,
         "todo": 2,
         "verified": 6
       },
@@ -148207,6 +148608,7 @@
         "backend-delivery:linked-accounts",
         "story:linked-accounts",
         "project:developer-setup",
+        "story:organizer-account",
         "qa-frontend:auth",
         "story:error-contract",
         "project:frontend-api-guide",
@@ -150334,6 +150736,7 @@
         "backend-delivery:view-as",
         "task:B-01",
         "decision:D-20",
+        "story:organizer-account",
         "story:account",
         "frontend-requirements:auth",
         "story:auth",
@@ -152465,6 +152868,7 @@
         "frontend-requirements:gemma",
         "qa-frontend:auth",
         "task:B-02",
+        "story:organizer-account",
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
@@ -153808,6 +154212,7 @@
         "backend-integration:post-event",
         "qa-backend:post-event",
         "frontend-requirements:pincast",
+        "story:organizer-account",
         "backend-integration:auth",
         "frontend-requirements:auth",
         "story:auth",
@@ -157304,6 +157709,7 @@
         "task:B-02",
         "needs-decision:ND-20",
         "decision:D-20",
+        "story:organizer-account",
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
@@ -157500,6 +157906,7 @@
         "frontend-requirements:view-as",
         "frontend-requirements:error-contract",
         "project:auth-model",
+        "story:organizer-account",
         "frontend-requirements:auth",
         "story:auth",
         "frontend-requirements:devices",
@@ -157840,6 +158247,7 @@
         "backend-integration:ring-invitations",
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
+        "story:organizer-account",
         "backend-delivery:view-as",
         "qa-backend:view-as",
         "project:auth-model",
@@ -160468,7 +160876,7 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 20,
+        "blocked": 21,
         "current": 12,
         "decided": 50,
         "delivered": 22,
@@ -160476,7 +160884,7 @@
         "draft": 18,
         "failing": 1,
         "in-progress": 52,
-        "missing": 134,
+        "missing": 133,
         "needs-decision": 1,
         "partial": 22,
         "passing": 24,
@@ -160802,6 +161210,7 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "story:organizer-account",
         "qa-backend:discover-hub",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
@@ -161221,6 +161630,7 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "story:organizer-account",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "qa-backend:badge-qr",
@@ -163124,6 +163534,7 @@
         "feature:organizer-account",
         "decision:D-42",
         "decision:D-52",
+        "story:organizer-account",
         "qa-frontend:account"
       ],
       "release": null,
@@ -163144,15 +163555,38 @@
       "updated": "2026-12-04"
     },
     "story:organizer-account": {
-      "affects": [],
-      "blockedBy": [],
-      "card": null,
+      "affects": [
+        "feature:event-setup",
+        "feature:check-in"
+      ],
+      "blockedBy": [
+        {
+          "id": "story:organizers-oversight",
+          "title": "S-118 Organizers & Events Oversight Story",
+          "why": "S-118 Organizers & Events Oversight Story is draft"
+        },
+        {
+          "id": "feature:auth",
+          "title": "F-02 Auth & Sign-up",
+          "why": "F-02 Auth & Sign-up is to do"
+        },
+        {
+          "id": "feature:companies",
+          "title": "F-15 Companies",
+          "why": "F-15 Companies is to do"
+        }
+      ],
+      "card": "S-119",
       "children": [],
       "code": "organizer-account",
-      "created": null,
+      "created": "2026-12-04",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "story:organizers-oversight",
+        "feature:auth",
+        "feature:companies"
+      ],
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -163169,21 +163603,47 @@
       "parents": [
         "feature:organizer-account"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Organizer Account & Team/S-119 Organizer Account & Team Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "task:B-05",
+        "task:B-18",
+        "task:B-24",
+        "needs-decision:ND-30",
+        "decision:D-30",
+        "decision:D-42",
+        "decision:D-01",
+        "story:auth",
+        "story:companies",
+        "story:operator-panel",
+        "qa-backend:discover-hub",
+        "backend-delivery:account",
+        "backend-integration:account",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "frontend-requirements:view-as",
+        "qa-backend:view-as",
+        "frontend-requirements:error-contract",
+        "project:auth-model"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story organizer-account",
-      "tags": [],
+      "status": "draft",
+      "summary": "The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Organizer Account & Team Story",
+      "title": "S-119 Organizer Account & Team Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-04"
     },
     "story:organizers-oversight": {
       "affects": [
@@ -165011,6 +165471,7 @@
         "project:frontend-passwordless-migration",
         "needs-decision:ND-30",
         "decision:D-30",
+        "story:organizer-account",
         "qa-frontend:auth",
         "story:auth",
         "frontend-requirements:code-delivery",
@@ -166330,6 +166791,7 @@
         "task:B-24",
         "needs-decision:ND-20",
         "decision:D-20",
+        "story:organizer-account",
         "qa-backend:discover-hub",
         "backend-delivery:account",
         "backend-integration:account",
@@ -166802,6 +167264,7 @@
         "task:B-01",
         "needs-decision:ND-20",
         "decision:D-20",
+        "story:organizer-account",
         "backend-integration:auth",
         "frontend-requirements:auth",
         "story:auth",
