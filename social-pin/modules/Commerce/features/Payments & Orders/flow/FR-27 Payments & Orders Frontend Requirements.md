@@ -3,93 +3,107 @@ id: FR-27
 type: frontend-requirements
 module: commerce
 feature: payments
-status: draft
+status: ready
 scope: feature
-screens: [s50, s51]
+screens: [s50, s51, s52, s53, s68]
+blockedBy: []
+depends: []
+affects: ["backend-delivery"]
+related: ["S-69 Payments & Orders Story", "D-07 Stripe for all four flows", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "S-49 Events Before Story", "S-53 Events During Story", "S-47 Event Ring Auto-creation Story", "FR-47 Tickets & Registration Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "Frontend Contract"]
+pending: []
 created: 2026-10-18
-updated: 2026-10-29
-tags: [frontend-requirements, frontend-requirements/draft, module/commerce, layer/frontend]
+updated: 2026-12-04
+tags: [frontend-requirements, frontend-requirements/ready, module/commerce, layer/frontend]
 ---
 
 # Payments & Orders · Frontend Requirements
 
-> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): an order can now be Refunded (by the organizer, in full until the event starts, or automatically on a take-down); shown on the order and in the receipt history, marked simulated until Stripe is connected. For /frontend
+**Feature:** [[F-27 Payments & Orders]] · **Status:** Ready · **Story:** [[S-69 Payments & Orders Story]] (approved 2026-12-04, S1–S7) · **Backend Integration:** not yet (backend not built)
 
-> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a released team seat is refunded to the booker for that seat's price (simulated until Stripe); the order shows the refund. For /frontend
-
-> ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7 (an upgrade charges the difference through the simulated checkout). Repoint the links that name Events During · S8–S12. For /frontend
-
-> ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-11-30): back to draft for Omar Fostok's review, for D-44: the simulated checkout on development and staging until Stripe ("Test payment: no money moves", Pay, Fail), orders frozen and marked simulated, granting the registration and the Event Ring; production not on sale; one checkout, no method choice, no promo or partner codes; a free RSVP makes no order; a team booking is one order paid once. The old S7 task is folded into S2 and S4. For /frontend, once it is approved
-
-> ⚠ Affected by [[D-07 Stripe for all four flows]] (2026-10-21): the provider is Stripe, paid through its hosted checkout on s51; "the provider is undecided" is no longer true. Which methods s51 offers is still open ([[S-69 Payments & Orders Story]] S2).
-
-**Feature:** [[F-27 Payments & Orders]] · **Status:** Draft · **Story:** [[S-69 Payments & Orders Story]] · **API Integration:** not yet (backend not built)
-
-What the client needs to create an order, pay for it and learn the result, and whether each need is met today. Nothing is available; the provider is undecided.
+Written by the **frontend** team, read by the backend: what the client needs to create an order, pay for it (simulated until Stripe), learn the result, read its orders and see a refund, and whether each need is met today. Nothing is available. The provider is Stripe ([[D-07 Stripe for all four flows]]); until the Stripe account exists, paid orders go through a simulated checkout on development and staging only, and production shows paid tickets as not on sale ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). Rewritten 2026-12-04 for the approved story: the old "provider undecided" and the old S7 task are gone.
 
 ## Per screen
 
-### [[Screen Index#s50|s50]] Tickets & levels
+### [[Screen Index#s50|s50]] Tickets & levels (S1)
 
-- Needs: create an order from the selected package and add-ons; the response with line items (name, unit price snapshot, quantity), currency, total, accepted methods, collector, and the order id to resume.
-- Source today: not yet ([[S-49 Events Before Story|Events Before · S9]], [[S-69 Payments & Orders Story|Payments & Orders · S7]]).
+- Needs: create one order for exactly what was selected (levels, sessions, upgrades; for a team booking one line per teammate's pass); the response: order id, one line per item with its price snapshot, currency and total from the server, the order's status; whether the build sells paid levels (development and staging: simulated; production before Stripe: not on sale). A free RSVP makes no order. A sold-out item fails the whole order.
+- Source today: not yet ([[S-69 Payments & Orders Story|S-69]] S1, [[S-49 Events Before Story|S-49]] S2, S4, S6).
 
-### [[Screen Index#s51|s51]] Payment
+### [[Screen Index#s51|s51]] Payment (S2, S3)
 
-- Needs: methods for this order; start a payment with a method (provider hand-off data for card / wallet, instructions for cash / bank); order and payment status (pending, failed with reason, succeeded); registration-complete flag and the Event Ring id on success.
-- Source today: not yet (Payments & Orders · S7, Events Before · S9).
+- Needs: one checkout, no method choice and no promo code. Until Stripe: a simulated checkout ("Test payment: no money moves") with **Pay** and **Fail**, completed by the server. Once Stripe: the hand-off to Stripe's hosted checkout and the return. The order's payment status to show paying, failed (with the reason, "Try again" on the same order) and succeeded.
+- Source today: not yet (S2, S3).
 
-### [[Screen Index#s53|s53]] Event mode (upgrade sheet)
+### [[Screen Index#s52|s52]] Registered (S4)
 
-- Needs: the same order and payment calls for a mini-event or level upgrade; the mini-event's access state after success.
-- Source today: not yet ([[S-53 Events During Story|Events During · S12]], Payments & Orders · S7).
+- Needs: on success, that the registration is complete and the attendee's Event Ring is readable (its id), so the app moves on only then; the same after the app was closed and reopened.
+- Source today: not yet (S4, [[S-47 Event Ring Auto-creation Story|S-47]] S1, S2).
 
-### [[Screen Index#s68|s68]] Me / Account (orders and receipts)
+### [[Screen Index#s53|s53]] Event mode, upgrade sheet (S5)
 
-- Needs: my orders, paginated, with items, total, status, method, collector, provider receipt reference.
-- Source today: not yet (Payments & Orders · S7).
+- Needs: the same order and checkout for an in-event upgrade (simulated until Stripe); the mini-event's access state after success.
+- Source today: not yet (S5, [[S-53 Events During Story|S-53]] S7).
+
+### [[Screen Index#s68|s68]] Me, orders and receipts (S6, S7)
+
+- Needs: my orders, newest first: status (paid, failed, refunded), items, total, simulated or real, Stripe's receipt reference when there is one; a refunded order with the amount and the day refunded, read-only; for a team booking, a released seat's refund.
+- Source today: not yet (S6, S7).
+
+### Refunds, no screen of their own (S7)
+
+- Needs: the refund made by the organizer from the Dashboard's Attendees, in full until the event starts ([[FR-48 Attendees Frontend Requirements|FR-48]]); the automatic full refund of every paid order on a take-down ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]); a released team seat's refund to the booker ([[D-53 A freed team seat is reassigned or released and refunded]]). Each moves the order (or the seat) to Refunded and gives the seats back to capacity ([[FR-47 Tickets & Registration Frontend Requirements|FR-47]]); simulated and marked so until Stripe, a real Stripe refund settled by its webhook once connected ([[D-54 The organizer refunds in full until the event starts]]).
+- Source today: not yet (S7).
 
 ## Endpoints required
 
-| Need | Endpoint | Available | Task / decision |
+| Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Create an order with price snapshots | — | ❌ | [[S-49 Events Before Story|Events Before · S9]] |
-| Accepted methods and collector per order | — | ❌ | [[S-69 Payments & Orders Story|Payments & Orders · S7]] (provider undecided) |
-| Start a payment, provider hand-off | — | ❌ | [[S-69 Payments & Orders Story|Payments & Orders · S7]] |
-| Order / payment status to poll | — | ❌ | [[S-69 Payments & Orders Story|Payments & Orders · S7]] |
-| Provider webhook (server to server, idempotent on `providerReference`) | — | ❌ | [[S-69 Payments & Orders Story|Payments & Orders · S7]] |
-| Registration completes and the Event Ring is granted on success | — | ❌ | [[S-49 Events Before Story|Events Before · S9]], [[S-47 Event Ring Auto-creation Story|Event Ring Auto-creation · S6]] |
-| In-event upgrade purchase | — | ❌ | [[S-53 Events During Story|Events During · S12]] |
-| My orders and receipts | — | ❌ | [[S-69 Payments & Orders Story|Payments & Orders · S7]] |
-| Audit of every payment action | — | ❌ | [[S-74 Audit Log Story|Audit Log · S4]] |
-| "Registration confirmed" notification | — | ❌ | [[S-96 Notifications Story|Notifications · S7]] |
+| Whether paid levels are on sale in this build (simulated, not on sale, Stripe) | — | ❌ | [[S-69 Payments & Orders Story\|S-69]] S2, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] |
+| Create an order with price snapshots (team booking: one order) | — | ❌ | S1 |
+| Simulated checkout: Pay, Fail (development and staging only) | — | ❌ | S2, S3 |
+| Stripe hosted checkout hand-off, once connected | — | ❌ | S2, [[D-07 Stripe for all four flows]] |
+| Order and payment status to poll | — | ❌ | S3 |
+| Stripe webhook (server to server, idempotent on `providerReference`) | — | ❌ | S4 |
+| Registration completes and the Event Ring is readable on success | — | ❌ | S4, [[S-47 Event Ring Auto-creation Story\|S-47]] |
+| In-event upgrade order | — | ❌ | S5, [[S-53 Events During Story\|S-53]] S7 |
+| My orders and receipts, refunds included | — | ❌ | S6, S7 |
+| Refund a paid order in full (the organizer, until the event starts) | — | ❌ | S7, [[D-54 The organizer refunds in full until the event starts]] |
+| Refund every paid order of an event taken down, automatically | — | ❌ | S7 |
+| Refund a released team seat to the booker | — | ❌ | S7, [[D-53 A freed team seat is reassigned or released and refunded]] |
+| Audit of every payment and refund | — | ❌ | S4, S7, [[S-74 Audit Log Story\|Audit Log · S4]] |
+| "Registration confirmed" notification | — | ❌ | S4, [[S-96 Notifications Story\|Notifications · S7]] |
 
 ## Behaviour expectations
 
-- Refetch / realtime: poll the order status while pending (interval set by Payments & Orders · S7; back off after 2 minutes to on-focus refetch); resume polling when the app returns to the foreground with a pending order stored locally. On succeeded, invalidate `events:mine`, `event:{id}`, `event:{id}:packages`, `event:{id}:miniEvents` and `rings:list`.
-- Caching keys: `order:{id}`, `orders:mine`, `order:{id}:methods`. The pending order id is persisted per device so s51 can resume after a restart.
+- Refetch / realtime: poll the order status while it is paying (interval set by the backend; back off after 2 minutes to refetch on focus); resume when the app returns to the foreground with a pending order stored locally. On succeeded, invalidate `events:mine`, `event:{id}`, `event:{id}:levels`, `event:{id}:miniEvents` and `rings:list`. A refund made elsewhere shows on the next read of `orders:mine`.
+- Caching keys: `order:{id}`, `orders:mine`, `payments:availability`. The pending order id is kept per device so s51 can resume after a restart.
 - Pagination / ordering: orders newest first, paginated (`limit` 20, `TABLE_MAX_LIMIT = 50`); `meta.total` is the unpaginated count.
-- Idempotency: a client-generated key per order attempt and per payment start, reused on retry; a second tap while in flight is ignored. A changed selection means a new key. Never retry a succeeded payment.
-- Amounts: display the server's `currency` and `total`; never compute money on the client. Never store card data; the provider's SDK or hosted page handles it.
-- Security: the webhook is server-to-server; the client never calls it or reads `providerReference` beyond a receipt reference.
+- Idempotency: a client-generated key per order attempt, reused on retry; a second tap while in flight is ignored; a changed selection means a new order. Never retry a succeeded payment.
+- Amounts: show the server's `currency` and `total`; never compute money on the client. Every simulated order and refund is marked simulated; no receipt is shown for one.
+- Security: no card data ever touches the client; once Stripe is connected its hosted checkout handles it. The webhook is server-to-server; the client never calls it.
 
 ## Error states the UI must handle
 
-`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]]); branch on status and endpoint until it is.
+`ErrorCode` is not on the wire yet ([[S-87 Error Contract Story|Error Contract · S4–S8]], [[Frontend Contract]]); branch on status and endpoint until it is.
 
 | Status | ErrorCode | Show |
 |---|---|---|
-| 409 item sold out at order time | to be defined by [[S-49 Events Before Story|Events Before · S8]] | "Sold out while you were deciding", refetch packages, stay on s50 |
-| 409 already registered / duplicate order | to be defined by [[S-49 Events Before Story|Events Before · S9]] | Open the existing order, or s52 if complete |
-| 400 method not accepted for this order | to be defined by [[S-69 Payments & Orders Story|Payments & Orders · S7]] | Refetch methods, reselect |
-| 402 / provider declined | to be defined by [[S-69 Payments & Orders Story|Payments & Orders · S7]] | Failed state with the provider's reason, "Try again" |
-| 409 payment already succeeded | to be defined by [[S-69 Payments & Orders Story|Payments & Orders · S7]] | Treat as success, proceed to s52 |
+| 409 item sold out at order time | to be defined by [[S-69 Payments & Orders Story\|S-69]] S1 | "Sold out while you were deciding"; refetch the levels, keep the rest of the selection |
+| 409 already registered / duplicate order | to be defined by S1 | Open the existing order, or s52 if complete |
+| paid level not on sale (production before Stripe) | to be defined by S2 | "Not on sale yet"; s51 is never reached |
+| payment failed (Fail on the simulated checkout, or Stripe's refusal) | to be defined by S3 | Failed with the reason, "Try again" on the same order |
+| 409 payment already succeeded | to be defined by S3 | Treat as success, go on to s52 |
+| 409 refund not allowed (event started, already refunded, not paid) | to be defined by S7 | Refetch the order; the Dashboard's action goes ([[FR-48 Attendees Frontend Requirements\|FR-48]]) |
 | 401 | `E_AUTH_04` | Sign in again; resume the pending order afterwards |
 
 ## Blocked by
 
-- No decision note. Upstream tasks:
-- [[S-69 Payments & Orders Story|Payments & Orders · S7]] — needs the provider decision (card / e-payment per organizer); every row above.
-- [[S-49 Events Before Story|Events Before · S9]] — waits on [[S-49 Events Before Story|Events Before · S8]] and Payments & Orders · S7; the order creation and the registration-complete signal.
-- [[S-47 Event Ring Auto-creation Story|Event Ring Auto-creation · S6]] — the Ring id on success.
-- [[S-53 Events During Story|Events During · S12]] — the in-event upgrade sheet.
+- No decision card. Still open, on their own cards when a feature needs them: Social Pin's fee on paid tickets and whether a refund returns it ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]], [[D-54 The organizer refunds in full until the event starts|D-54]]); whether an unpaid order holds its items, and who collects per organizer (S-69, open questions); what a refund does to the person's registration, pass and Event Ring (D-54).
+
+## Sign-off
+
+- Approved by: — · on: —
+
+## Log
+
+- 2026-12-04 · rewritten for [[S-69 Payments & Orders Story]] as approved 2026-12-04 (S1–S7): the simulated checkout until Stripe, one checkout, a free RSVP makes no order, a team booking is one order, and S7 Refunds ([[D-53 A freed team seat is reassigned or released and refunded]], [[D-54 The organizer refunds in full until the event starts]]); s52 added; the D-07, D-44 (via S-69), D-53, D-54 and S-53 flags cleared (the S-53 part numbers now read S7) · `/frontend`
