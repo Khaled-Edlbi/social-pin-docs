@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-122 Attendees Story", "S-124 Check-in Story", "F-25 Post-Event"]
+depends: []
 affects: []
-related: ["D-51 A lead is someone who connected or met", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "S-123 Exhibitors & Booths Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor"]
+related: ["D-51 A lead is someone who connected or met", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "S-123 Exhibitors & Booths Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor", "S-122 Attendees Story", "S-124 Check-in Story", "F-25 Post-Event"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -94,3 +94,4 @@ None yet: no backend work exists for this feature. The rules it must enforce: ac
 ## Log
 
 - 2026-12-04 · written from Organizer · Analytics & report and Report of an ended event of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`

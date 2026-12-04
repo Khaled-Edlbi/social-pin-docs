@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 21,
+    "blocked": 20,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13649,
+    "edges": 13644,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -12904,11 +12904,6 @@
       "to": "frontend-delivery:widgets"
     },
     {
-      "from": "feature:post-event",
-      "kind": "blocks",
-      "to": "story:event-analytics"
-    },
-    {
       "from": "frontend-delivery:attendees",
       "kind": "blocks",
       "to": "qa-frontend:attendees"
@@ -13184,19 +13179,9 @@
       "to": "frontend-requirements:attendees"
     },
     {
-      "from": "story:attendees",
-      "kind": "blocks",
-      "to": "story:event-analytics"
-    },
-    {
       "from": "story:check-in",
       "kind": "blocks",
       "to": "frontend-requirements:check-in"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "blocks",
-      "to": "story:event-analytics"
     },
     {
       "from": "story:event-analytics",
@@ -14857,21 +14842,6 @@
       "from": "story:connections",
       "kind": "depends",
       "to": "decision:D-10"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "depends",
-      "to": "feature:post-event"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "depends",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "depends",
-      "to": "story:check-in"
     },
     {
       "from": "story:event-ring-auto",
@@ -83441,6 +83411,21 @@
     {
       "from": "story:event-analytics",
       "kind": "related",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
+      "to": "story:check-in"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
       "to": "story:event-setup"
     },
     {
@@ -116066,16 +116051,6 @@
       "to": "story:code-delivery"
     },
     {
-      "from": "story:event-analytics",
-      "kind": "wikilink",
-      "to": "feature:post-event"
-    },
-    {
-      "from": "story:event-analytics",
-      "kind": "wikilink",
-      "to": "story:check-in"
-    },
-    {
       "from": "story:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -134041,8 +134016,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 2,
+        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -135694,7 +135669,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -142785,7 +142761,7 @@
         {
           "id": "story:event-analytics",
           "title": "S-125 Event Analytics & Reports Story",
-          "why": "S-125 Event Analytics & Reports Story is blocked"
+          "why": "S-125 Event Analytics & Reports Story is draft"
         }
       ],
       "card": null,
@@ -146643,9 +146619,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 2,
+        "blocked": 1,
         "decided": 6,
-        "draft": 7,
+        "draft": 8,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161432,12 +161408,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 21,
+        "blocked": 20,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 24,
+        "draft": 25,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -161672,7 +161648,8 @@
         "feature:payments",
         "needs-decision:ND-54",
         "story:tickets-registration",
-        "story:check-in"
+        "story:check-in",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -162031,7 +162008,8 @@
         "story:operator-panel",
         "story:attendees",
         "feature:events-during",
-        "story:organizer-account"
+        "story:organizer-account",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -163108,34 +163086,14 @@
     },
     "story:event-analytics": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:attendees",
-          "title": "S-122 Attendees Story",
-          "why": "S-122 Attendees Story is blocked"
-        },
-        {
-          "id": "story:check-in",
-          "title": "S-124 Check-in Story",
-          "why": "S-124 Check-in Story is draft"
-        },
-        {
-          "id": "feature:post-event",
-          "title": "F-25 Post-Event",
-          "why": "F-25 Post-Event is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-125",
       "children": [],
       "code": "event-analytics",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:attendees",
-        "story:check-in",
-        "feature:post-event"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -163162,7 +163120,10 @@
         "decision:D-45",
         "story:exhibitors-booths",
         "story:event-setup",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "story:attendees",
+        "story:check-in",
+        "feature:post-event"
       ],
       "release": null,
       "resolution": null,
