@@ -33,7 +33,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-43 What an organizer sees of attendees]] → [[D-43 An organizer sees only what the attendee gave at registration]] (decided 2026-11-30): name, email, ticket, the event's questions, payment and check-in status; never the profile, Rings, connections or other events.
-- [[ND-54 Refund rules for paid tickets]] (open, raised 2026-12-04 from [[S-122 Attendees Story]]): when a paid ticket is refunded, by whom, how much, and what a take-down does to paid orders; blocks the story until decided.
+- [[ND-54 Refund rules for paid tickets]] (raised 2026-12-04 from [[S-122 Attendees Story]]) → [[D-54 The organizer refunds in full until the event starts]] (decided 2026-12-04 by khaled, option 1): the organizer refunds a paid order in full until the event starts; a take-down refunds every paid order in full, automatically; simulated and marked so until Stripe is connected.
 
 ## Related
 

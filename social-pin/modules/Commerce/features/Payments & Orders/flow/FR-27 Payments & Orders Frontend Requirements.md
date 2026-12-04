@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/commerce, laye
 
 # Payments & Orders · Frontend Requirements
 
+> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): an order can now be Refunded (by the organizer, in full until the event starts, or automatically on a take-down); shown on the order and in the receipt history, marked simulated until Stripe is connected. For /frontend
+
 > ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a released team seat is refunded to the booker for that seat's price (simulated until Stripe); the order shows the refund. For /frontend
 
 > ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7 (an upgrade charges the difference through the simulated checkout). Repoint the links that name Events During · S8–S12. For /frontend

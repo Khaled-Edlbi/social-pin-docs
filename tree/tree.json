@@ -191,6 +191,7 @@
     "D-51 A lead is someone who connected or met": "decision:D-51",
     "D-52 Each stand team member gets their own Event Ring and pass": "decision:D-52",
     "D-53 A freed team seat is reassigned or released and refunded": "decision:D-53",
+    "D-54 The organizer refunds in full until the event starts": "decision:D-54",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -629,6 +630,7 @@
     "D-51": "decision:D-51",
     "D-52": "decision:D-52",
     "D-53": "decision:D-53",
+    "D-54": "decision:D-54",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -10152,12 +10154,12 @@
     }
   },
   "counts": {
-    "blocked": 20,
+    "blocked": 19,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
       "backend-integration": 23,
-      "decision": 50,
+      "decision": 51,
       "feature": 48,
       "frontend-delivery": 27,
       "frontend-requirements": 39,
@@ -10171,21 +10173,21 @@
     },
     "byLayer": {
       "backend": 70,
-      "business": 238,
+      "business": 239,
       "frontend": 70,
       "qa": 31,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13644,
+    "edges": 13668,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
-    "notes": 451,
+    "notes": 452,
     "partial": 22,
     "placeholders": 127,
-    "records": 50
+    "records": 51
   },
   "deadlines": {
     "missed": {
@@ -11709,6 +11711,56 @@
       "to": "story:payments"
     },
     {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "feature:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "frontend-requirements:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "story:attendees"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "story:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "affects",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "feature:attendees",
       "kind": "affects",
       "to": "feature:check-in"
@@ -13167,11 +13219,6 @@
       "from": "needs-decision:ND-21",
       "kind": "blocks",
       "to": "story:onboarding-imports"
-    },
-    {
-      "from": "needs-decision:ND-54",
-      "kind": "blocks",
-      "to": "story:attendees"
     },
     {
       "from": "story:attendees",
@@ -43112,6 +43159,16 @@
       "to": "needs-decision:ND-53"
     },
     {
+      "from": "decision:D-54",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "related",
+      "to": "decision:D-53"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -62328,6 +62385,11 @@
       "from": "needs-decision:ND-54",
       "kind": "related",
       "to": "decision:D-53"
+    },
+    {
+      "from": "needs-decision:ND-54",
+      "kind": "related",
+      "to": "decision:D-54"
     },
     {
       "from": "needs-decision:ND-54",
@@ -109726,6 +109788,11 @@
       "to": "decision:D-53"
     },
     {
+      "from": "needs-decision:ND-54",
+      "kind": "tree",
+      "to": "decision:D-54"
+    },
+    {
       "from": "root",
       "kind": "tree",
       "to": "group:backend"
@@ -111126,6 +111193,41 @@
       "to": "story:payments"
     },
     {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "frontend-requirements:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "story:attendees"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "story:payments"
+    },
+    {
+      "from": "decision:D-54",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -111139,6 +111241,11 @@
       "from": "feature:attendees",
       "kind": "wikilink",
       "to": "decision:D-43"
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "wikilink",
+      "to": "decision:D-54"
     },
     {
       "from": "feature:attendees",
@@ -111531,6 +111638,11 @@
       "to": "decision:D-42"
     },
     {
+      "from": "feature:organizers-oversight",
+      "kind": "wikilink",
+      "to": "decision:D-54"
+    },
+    {
       "from": "feature:payments",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -111539,6 +111651,11 @@
       "from": "feature:payments",
       "kind": "wikilink",
       "to": "decision:D-53"
+    },
+    {
+      "from": "feature:payments",
+      "kind": "wikilink",
+      "to": "decision:D-54"
     },
     {
       "from": "feature:payments",
@@ -111729,6 +111846,11 @@
       "from": "feature:tickets-registration",
       "kind": "wikilink",
       "to": "decision:D-53"
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-54"
     },
     {
       "from": "feature:widgets",
@@ -117073,6 +117195,10 @@
     },
     "social-pin/decisions/D-53 A freed team seat is reassigned or released and refunded.md": {
       "name": "D-53 A freed team seat is reassigned or released and refunded",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-54 The organizer refunds in full until the event starts.md": {
+      "name": "D-54 The organizer refunds in full until the event starts",
       "type": "decision"
     },
     "social-pin/decisions/Decisions.md": {
@@ -131806,6 +131932,7 @@
         "decision:D-07",
         "decision:D-45",
         "decision:D-53",
+        "decision:D-54",
         "story:payments",
         "story:attendees",
         "story:event-analytics",
@@ -132500,6 +132627,7 @@
         "needs-decision:ND-54",
         "needs-decision:ND-53",
         "decision:D-44",
+        "decision:D-54",
         "story:tickets-registration",
         "backend-delivery:events-before"
       ],
@@ -132517,6 +132645,72 @@
       "title": "D-53 A freed team seat is reassigned or released and refunded",
       "unmet": [],
       "updated": "2026-12-01"
+    },
+    "decision:D-54": {
+      "affects": [
+        "feature:attendees",
+        "story:attendees",
+        "feature:organizers-oversight",
+        "story:organizers-oversight",
+        "feature:payments",
+        "story:payments",
+        "feature:tickets-registration",
+        "story:tickets-registration",
+        "frontend-requirements:payments",
+        "backend-delivery:payments"
+      ],
+      "blockedBy": [],
+      "card": "D-54",
+      "children": [],
+      "code": "D-54",
+      "created": "2026-12-04",
+      "deadline": null,
+      "decidedAt": "2026-12-04",
+      "decidedBy": "khaled",
+      "decides": "ND-54",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "attendees"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-54",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-54"
+      ],
+      "path": "social-pin/decisions/D-54 The organizer refunds in full until the event starts.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-54",
+        "decision:D-44",
+        "decision:D-53"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-54 The organizer refunds in full until the event starts",
+      "unmet": [],
+      "updated": "2026-12-04"
     },
     "feature:account": {
       "affects": [],
@@ -132747,11 +132941,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
-        "decided": 1,
+        "decided": 2,
+        "draft": 1,
         "missing": 6,
-        "needs-decision": 1,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -140929,7 +141122,7 @@
         {
           "id": "story:attendees",
           "title": "S-122 Attendees Story",
-          "why": "S-122 Attendees Story is blocked"
+          "why": "S-122 Attendees Story is draft"
         }
       ],
       "card": null,
@@ -146619,14 +146812,12 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
-        "decided": 6,
-        "draft": 8,
+        "decided": 7,
+        "draft": 9,
         "in-progress": 7,
         "missing": 54,
-        "needs-decision": 1,
         "todo": 2,
-        "verified": 6
+        "verified": 7
       },
       "scope": null,
       "screens": [],
@@ -150696,13 +150887,15 @@
         "story:attendees"
       ],
       "card": "ND-54",
-      "children": [],
+      "children": [
+        "decision:D-54"
+      ],
       "code": "ND-54",
       "created": "2026-12-04",
       "deadline": null,
       "decider": "owner",
       "depends": [],
-      "effectiveStatus": "needs-decision",
+      "effectiveStatus": "verified",
       "effort": null,
       "feature": null,
       "features": [
@@ -150710,6 +150903,7 @@
       ],
       "foundOn": null,
       "frontendOnly": false,
+      "fulfilledBy": "decision:D-54",
       "id": "needs-decision:ND-54",
       "inherits": {},
       "kind": "needs-decision",
@@ -150726,6 +150920,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "decision:D-54",
         "decision:D-44",
         "decision:D-53",
         "story:organizers-oversight",
@@ -161408,22 +161603,22 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 20,
+        "blocked": 19,
         "current": 12,
-        "decided": 50,
+        "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 25,
+        "draft": 26,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
-        "needs-decision": 2,
+        "needs-decision": 1,
         "partial": 22,
         "passing": 24,
         "ready": 1,
         "reference": 32,
         "todo": 9,
-        "verified": 54
+        "verified": 55
       },
       "scope": null,
       "screens": [],
@@ -161605,13 +161800,7 @@
         "feature:check-in",
         "feature:event-analytics"
       ],
-      "blockedBy": [
-        {
-          "id": "needs-decision:ND-54",
-          "title": "ND-54 Refund rules for paid tickets",
-          "why": "needs decision ND-54 (open)"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-122",
       "children": [
         "needs-decision:ND-54"
@@ -161620,7 +161809,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,

@@ -11,6 +11,8 @@ tags: [feature, module/commerce]
 
 # Payments & Orders
 
+> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): the general refund rules are decided (option 1 of ND-54): full refund until the event starts, automatic on a take-down, simulated until Stripe. For /pm: the Decisions list
+
 > ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a released team seat's price is refunded to the booker (simulated until Stripe); the first refund decided; the general refund rules stay open (D-44). For /pm: the Decisions list
 
 > ⚠ Affected by [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] (2026-11-30): until the Stripe account exists, paid tickets use a simulated checkout ("Test payment: no money moves", Pay / Fail) on development and staging only; it makes a real order, items and price frozen, marked simulated everywhere; production shows paid events as not on sale; only the checkout step changes for Stripe (D-07 stands). For /pm: the Decisions list
