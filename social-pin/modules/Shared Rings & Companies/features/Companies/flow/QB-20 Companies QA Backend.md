@@ -12,7 +12,7 @@ related: ["FR-15 Companies Frontend Requirements", "BI-17 Ring Invitations & Joi
 pending: []
 unmet: []
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [qa-backend, qa-backend/passing, module/shared-rings, layer/qa]
 ---
 
@@ -305,7 +305,7 @@ stateDiagram-v2
 
 - **Run on:** 2026-12-01 · **build:** backend `main` `ea0648f` (`typecheck` clean, `pnpm test` 63 suites, 1,516/1,516) · **result:** **passing**, B1–B88 as expected, in one run. The admin levels read as BI-21 says after the F-16 merge: `adminRights.level` is the highest with `MEMBER_MANAGER` over `CONTENT_MANAGER` and names that Ring (B35); a stored `FULL` reads as `MEMBER_MANAGER` and is never sent (B88). Every other row read as on `20c596c`.
 - **Not the newest `main`:** the backend's local `main` is now `01de38d` (the free RSVP registration, with a migration); it was not run.
-- **Not covered by a row:** the roster for a `CONTENT_MANAGER` (403 `E_RING_05`, BI-21 *Flow* 3) and admin rights suspended by a lapsed membership: they belong to [[BI-23 Delegated Admins Backend Integration]], whose QA Backend note is not written yet.
+- **Not covered by a row:** the roster for a `CONTENT_MANAGER` (403 `E_RING_05`, BI-21 *Flow* 3) and admin rights suspended by a lapsed membership: they belong to [[BI-23 Delegated Admins Backend Integration]], and are rows of [[QB-26 Delegated Admins QA Backend]] (B50, B58, B60–B64; written 2026-12-04, not run yet).
 - **Second run:** 2026-12-01 · backend commit `20c596c` (`typecheck` clean, `pnpm test` 1,283/1,283) · passing, B1–B87 as expected, in one run. The new fields read as BI-21 says: `meta` carries exactly `total`, `ownsBusiness`, `ownedBusinessId`, `ownedBusinessStatus`, `ownedBusinessName`; a `DRAFT` owner reads his business's id, status and name with `ownsBusiness: false` (B14); the other routes still answer 404 `E_BUSINESS_01` for it (B47, B81).
 - **Earlier run:** 2026-11-30 · backend `main` `5260b55` (`pnpm test` 1,268/1,268) · passing, B1–B80 as expected, in one run. The lines below were written for it and held again on the second run unless they say otherwise.
 - **Failing rows:** none · **story parts unmet:** none · **bugs:** none.
