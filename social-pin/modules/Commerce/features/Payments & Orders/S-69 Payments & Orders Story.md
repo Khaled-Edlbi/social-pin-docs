@@ -3,27 +3,23 @@ id: S-69
 type: story
 module: commerce
 feature: payments
-status: approved
+status: draft
 scope: feature
 screens: [s50, s51, s53, s68]
-approvedBy: "khaled"
-approvedAt: 2026-12-03
-owner: "Omar Fostok"
+approvedBy: ""
+approvedAt: ""
+owner: "khaled"
 depends: ["D-44 Paid tickets use a simulated checkout until Stripe is connected"]
 affects: ["F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation"]
-related: ["D-07 Stripe for all four flows", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation", "F-28 Subscription (Free vs Pro)", "F-30 Audit Log", "S-49 Events Before Story", "S-47 Event Ring Auto-creation Story", "S-53 Events During Story", "F-47 Tickets & Registration"]
+related: ["D-07 Stripe for all four flows", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "F-22 Events Before", "F-23 Events During", "F-21 Event Ring Auto-creation", "F-28 Subscription (Free vs Pro)", "F-30 Audit Log", "S-49 Events Before Story", "S-47 Event Ring Auto-creation Story", "S-53 Events During Story", "F-47 Tickets & Registration", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "F-48 Attendees", "F-44 Organizers & Events Oversight"]
 created: 2026-10-18
-updated: 2026-12-03
-tags: [story, story/approved, module/commerce, layer/business]
+updated: 2026-12-04
+tags: [story, story/draft, module/commerce, layer/business]
 ---
 
 # Payments & Orders · User Story
 
-> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): the general refund is decided: full refund by the organizer until the event starts, automatic full refund on a take-down; built on the simulated checkout now, a real Stripe refund once Stripe is connected; S6 and the order states gain Refunded. S-69 is approved, so the new part waits on the user's word. For /pm
-
-> ⚠ Affected by [[D-53 A freed team seat is reassigned or released and refunded]] (2026-12-01): a team booking's freed seat, when the booker releases it or it is released automatically, is refunded to the booker for that seat's price (simulated until Stripe) and goes back on sale; S1's team booking and S6's receipts follow; the general refund rules stay open. For /pm
-
-**Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-12-03 by khaled (the version updated 2026-11-30 for D-44 and the decisions of that day; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-27 Payments & Orders]] · **Status:** Draft (S7 Refunds added 2026-12-04 for D-53 and D-54, awaiting product sign-off; the version before it approved 2026-12-03 by khaled, first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-27 Payments & Orders Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor has picked a level, a session or an in-event upgrade and now pays for it. An order freezes what they saw and at what price; a payment records how it was settled. The provider is Stripe ([[D-07 Stripe for all four flows]]), but **until the Stripe account exists, paid orders go through a simulated checkout** on development and staging builds only ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); a production build shows paid tickets as not on sale. When Stripe is connected, only the checkout step changes. The schema is complete and no endpoint exists.
 
@@ -91,11 +87,24 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] Orders listed newest first with status, items and total; the receipt reference Stripe gives when there is one.
 - [ ] **Every simulated order is marked simulated** here, in the Dashboard and in reports ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]]); no receipt is issued for one.
-- [ ] Refunds are read-only here; their rules are still open (Open questions).
+- [ ] A refunded order shows **Refunded** here, with the amount and the day, read-only: the user never refunds from s68 (S7).
+
+### S7 · Refunds (no screen of its own: the order on [[Screen Index#s68|s68]], the Dashboard's Attendees and Orders)
+
+**As a** visitor who paid for a ticket, **I want** my money back in full when the organizer refunds me or the event is taken down, **so that** I never pay for an event I cannot attend.
+
+Acceptance criteria:
+- [ ] **The organizer refunds** a paid order **in full**, from the Dashboard's Attendees, **until the event starts**; after it starts, no refund by the organizer. No partial refund, no per-event refund policy ([[D-54 The organizer refunds in full until the event starts]], [[S-122 Attendees Story|Attendees · S6]]).
+- [ ] **A take-down** by Social Pin staff refunds **every paid order** of the event **in full, automatically** ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]).
+- [ ] **A released team seat** is refunded to the booker for that seat's price ([[D-53 A freed team seat is reassigned or released and refunded]], [[S-49 Events Before Story|S-49 S4]]).
+- [ ] A refund moves the order (or, for a team seat, the seat) to **Refunded**, and the seats go back to the level's capacity ([[S-121 Tickets & Registration Story|Tickets & Registration · S5]]).
+- [ ] **Until Stripe is connected** the refund is made on the simulated checkout, on development and staging, and **marked simulated** wherever it shows, with no money moved ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). **Once Stripe is connected**, it is a real Stripe refund, settled by Stripe's webhook as a payment is; the rule, the states and what it takes back stay the same.
+- [ ] Every refund is audited ([[F-30 Audit Log]]).
+- [ ] Not available yet: no refund route, and the order has no Refunded state yet.
 
 ## States and motion the design asks for
 
-- State: test payment (simulated); paying / failed / succeeded; not on sale (production, until Stripe); sold out and tier unavailable at order time (brief §7.3); locked / owned / purchasable for upgrades (brief §8.3); simulated order.
+- State: test payment (simulated); paying / failed / succeeded; refunded (simulated until Stripe); not on sale (production, until Stripe); sold out and tier unavailable at order time (brief §7.3); locked / owned / purchasable for upgrades (brief §8.3); simulated order.
 - Motion: success flows into the **Event Ring joining the carousel** (brief §7.3); an in-event purchase flips the lounge tile in place.
 
 ## Rules the backend already enforces
@@ -110,9 +119,12 @@ Acceptance criteria:
 - **Decided 2026-11-30:** the simulated checkout until Stripe, production not on sale ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); one checkout, no method choice, no promo or partner codes; a free RSVP makes no order; a team booking is one order paid once.
 - Whether an unpaid order holds its items against sold-out while it is paid, and for how long: not raised yet; S1's sold-out handling follows the answer.
 - Who collects (the organizer or Social Pin), per organizer: not raised yet; no payout screen yet (D-44).
-- Social Pin's fee on paid tickets, and the refund rules: each on its own card when its feature needs it (D-44, *Still open*).
+- **Decided 2026-12-04:** the refund rules ([[D-54 The organizer refunds in full until the event starts]], S7); a released team seat's refund ([[D-53 A freed team seat is reassigned or released and refunded]], 2026-12-01).
+- Social Pin's fee on paid tickets, and whether a refund returns it: on its own card when its feature needs it (D-44 and D-54, *Still open*).
+- What a refund does to the person's registration, pass and own Event Ring, and whether the app tells them: left open on D-54.
 
 ## Log
 
 - 2026-11-30 · `tickets/pm/M-07-commerce/F-27-payments/S-69-d44-draft` · updated for [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] and Omar Fostok's decisions of 2026-11-30: the simulated checkout on development and staging until Stripe ("Test payment: no money moves", Pay, Fail), each order frozen and marked simulated, granting the registration and the Event Ring as a real payment would; production not on sale; one checkout with no method choice and no promo or partner codes (S2); a free RSVP makes no order (S1); a team booking is one order paid once (S1, [[S-49 Events Before Story|S-49 S4]]). The old task block S7 ("provider undecided") folded into S2 and S4; the methods and free-RSVP open questions closed. The D-44 flag cleared. Back to `draft` for Omar Fostok's review.
 - 2026-11-30 · [[S-71 Subscription (Free vs Pro) Story]]'s link to the old S7 repointed to S2; flagged [[FR-27 Payments & Orders Frontend Requirements]] (the story's changes) and [[FR-28 Subscription (Free vs Pro) Frontend Requirements]] (its S7 link); for `/frontend`.
+- 2026-12-04 · `tickets/pm/M-07-commerce/F-27-payments/S-69-refund` · S7 Refunds added from [[D-54 The organizer refunds in full until the event starts]] and [[D-53 A freed team seat is reassigned or released and refunded]]: full refund by the organizer until the event starts, automatic on a take-down, a released team seat; Refunded on the order and back to capacity; built on the simulated checkout now, a real Stripe refund once Stripe is connected. S6 shows Refunded. The D-53 and D-54 flags cleared. Back to `draft` on khaled's word, for sign-off · `/pm`
