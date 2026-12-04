@@ -10180,7 +10180,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13669,
+    "edges": 13672,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -83873,12 +83873,22 @@
     {
       "from": "story:organizers-oversight",
       "kind": "related",
+      "to": "decision:D-54"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "related",
       "to": "feature:companies"
     },
     {
       "from": "story:organizers-oversight",
       "kind": "related",
       "to": "feature:operator-panel"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "related",
+      "to": "feature:payments"
     },
     {
       "from": "story:organizers-oversight",
@@ -111215,11 +111225,6 @@
     {
       "from": "decision:D-54",
       "kind": "wikilink",
-      "to": "story:organizers-oversight"
-    },
-    {
-      "from": "decision:D-54",
-      "kind": "wikilink",
       "to": "story:payments"
     },
     {
@@ -116366,6 +116371,16 @@
       "from": "story:organizer-account",
       "kind": "wikilink",
       "to": "feature:operator-panel"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "story:organizers-oversight",
+      "kind": "wikilink",
+      "to": "decision:D-44"
     },
     {
       "from": "story:payments",
@@ -132701,7 +132716,8 @@
         "needs-decision:ND-54",
         "decision:D-44",
         "decision:D-53",
-        "story:attendees"
+        "story:attendees",
+        "story:organizers-oversight"
       ],
       "release": null,
       "resolution": null,
@@ -135621,6 +135637,7 @@
         "needs-decision:ND-07",
         "needs-decision:ND-44",
         "story:attendees",
+        "story:organizers-oversight",
         "story:tickets-registration",
         "story:events-before",
         "backend-delivery:exhibitor"
@@ -164492,7 +164509,9 @@
         "decision:D-42",
         "feature:operator-panel",
         "feature:companies",
-        "story:operator-panel"
+        "story:operator-panel",
+        "decision:D-54",
+        "feature:payments"
       ],
       "release": null,
       "resolution": null,
