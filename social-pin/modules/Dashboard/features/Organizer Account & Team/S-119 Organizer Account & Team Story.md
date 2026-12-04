@@ -1,0 +1,137 @@
+---
+id: S-119
+type: story
+module: dashboard
+feature: organizer-account
+status: draft
+scope: feature
+screens: []
+approvedBy: ""
+approvedAt: ""
+owner: "khaled"
+depends: ["S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies"]
+affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
+related: ["D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story"]
+pending: []
+created: 2026-12-04
+updated: 2026-12-04
+tags: [story, story/draft, module/dashboard, layer/business]
+---
+
+# Organizer Account & Team · User Story
+
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
+
+The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it is an approved organizer. A company owner whose company does not organize yet asks Social Pin to let it; once approved, the owner gives the company's people a role on the events team: owner, staff or door scanner ([[D-42 An organizer is an approved company]]). The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
+
+## Persona
+
+Anyone with a Social Pin account who comes to the Dashboard at a desk: a **company owner** (Sam Khoury, TechSummit Ltd; Lina Haddad, Acme Studio, not organizing yet), a **member of the company** given a role on its events team, a **member of staff** (who then works in [[F-42 Operator Panel]]), or someone with neither (Dana Saad). The Dashboard never creates an account: that happens in the app.
+
+## Stories
+
+### S1 · Sign in with a code ([Sign in](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-Main))
+
+**As a** person with a Social Pin account **I want** to sign in to the Dashboard the way I sign in to the app **so that** I have one account and nothing new to remember.
+
+Acceptance criteria:
+- [ ] The left side reads "Social Pin Dashboard" · "Run Social Pin and its events, from your desk." · "Staff keep the platform safe in the Admin Console. Approved companies create and run their events in the Organizer Workspace." · "One account: sign in with the same email or phone you use in the app." · "Privacy stays the app's: counts and what people gave you, never their Rings." · "For Social Pin staff and approved organizers only."
+- [ ] **Sign in** · "We'll send a 6-digit code, like in the app." An **Email | Phone** switch, the field (you@company.com, or Phone number), **Send code**: `POST /auth/login { identifier }` ([[D-01 Code-only login]]).
+- [ ] Then "Code sent to {destination}", the 6-digit code, **Use another {email | phone}**, **Verify and continue**: `POST /auth/login/verify { identifier, code }`. On success, the workspace chooser (S3), or the no-workspace screen (S4).
+- [ ] Under the form: "No account yet? Create one in the Social Pin app first. A company owner can then ask to organize events from here." The Dashboard offers no sign-up.
+- [ ] The session is the app's (access and refresh tokens, as [[S-02 Auth & Sign-up Story]] describes for the app).
+
+### S2 · When sign-in goes wrong ([Sign-in states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-SignInStates))
+
+**As a** person signing in **I want** to know what went wrong and what to do **so that** I am never stuck on the sign-in screen.
+
+Acceptance criteria:
+- [ ] **Wrong code**: "That code isn't right. Check it and try again." under the code; Verify and continue stays.
+- [ ] **Code expired**: "This code has expired." and **Send a new code**; once sent, "New code sent" and "You can ask for another in 60 seconds."; before, "Codes work for a few minutes, as in the app."
+- [ ] Both come from 400 `E_AUTH_05`, which does not tell wrong from expired: the screen shows "expired" when the code's `expiresAt` has passed, as the app does ([[S-02 Auth & Sign-up Story|Auth & Sign-up · S2]]). After five wrong tries (429 `E_AUTH_06`) only Send a new code is left.
+- [ ] **Account suspended** (403 `E_AUTH_03` on verify): "This account is suspended" · "Social Pin staff have suspended it. While it is, you can't sign in to the Dashboard or the app." · **Use another account**. A session whose account is suspended later is signed out at once (401 `E_AUTH_03`).
+- [ ] The left side of the screen stays as it is in every state.
+
+### S3 · Choose a workspace ([Choose a workspace](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-Workspace))
+
+**As a** person who works in more than one place **I want** to pick where I work now **so that** each workspace shows only its own screens.
+
+Acceptance criteria:
+- [ ] The header shows the person (initials, name, Pin name) and **Sign out**.
+- [ ] "Choose a workspace" · "You can switch any time from the top of the sidebar."
+- [ ] **Social Pin staff**: the **Admin Console** card ("Accounts, roles, organizers, events oversight, audit trail", tagged with the platform role, for example "Super admin"), only for `SUPER_ADMIN` and `ADMIN`.
+- [ ] **Organizer workspaces**: one card per company the person works on, with its initial, name, "Approved organizer · {n} events · you're the {role}" and the tag Approved.
+- [ ] The chooser is also reached from "switch" at the top of the sidebar (S7).
+- [ ] Not available yet: no route says which organizer workspaces a person has.
+
+### S4 · Signed in, no workspace ([Signed in, no workspace](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-NoWorkspace))
+
+**As a** person with no workspace **I want** to be told how to get one **so that** I know whether the Dashboard is for me.
+
+Acceptance criteria:
+- [ ] "Nothing to open here yet" · "The Dashboard is for Social Pin staff and for companies that organize events. Your account has neither yet. Everything else you do on Social Pin stays in the app."
+- [ ] **Run events for your company**: "Set up your business account in the app first: Me › My companies. Once you own a company, ask here to organize events and Social Pin staff will review it."
+- [ ] **Working on someone else's event?**: "Join their company in the app with the invitation or code they sent you. Its owner then gives you a role on their team, and their workspace shows here the next time you sign in."
+- [ ] "Signed in with the wrong account? **Use another one**" signs out and returns to S1.
+
+### S5 · Ask to organize events ([Ask to organize events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgAsk))
+
+**As a** company owner **I want** to ask Social Pin to let my company organize events **so that** I can create and run them here.
+
+Acceptance criteria:
+- [ ] "Organize events with Social Pin" · "Your company creates its events, sells tickets and checks people in from here. Social Pin staff approve a company before it can start."
+- [ ] The company card: initial, name, "You own it · {domain} · {n} people", and its state: **Not organizing yet**, **Request sent**, **Approved**, **Not approved**. One company per person in the MVP ([[S-29 Companies Story|Companies · P14]]), so the company is not picked.
+- [ ] Not organizing yet: **What events do you plan?** (optional; "For example: two design meetups a year in Beirut, about 150 people each.") · "Staff see your company, its website and this note. You'll find the answer here and on {company} in the app. The same request can be sent from the app, and a company has one request at a time." · **Send request**.
+- [ ] Request sent: "Sent on {date}. Social Pin staff will review it; until then you can't create events."
+- [ ] Approved: "You can create events in the Dashboard. Give your team their roles from Team." · **Open the workspace**.
+- [ ] Not approved: "Your request wasn't approved this time. You can ask again." · **Ask again**. The reason staff kept is not shown.
+- [ ] "← Back to workspaces".
+- [ ] Only the company's owner sends the request; staff review it in [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S1]].
+- [ ] Not available yet: no route sends or reads a request.
+
+### S6 · The events team ([Organizer · Team](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTeam), [Organizer · People dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgPeopleDialogs))
+
+**As a** company owner **I want** to give my company's people a role on our events **so that** each can do their part and no more.
+
+Acceptance criteria:
+- [ ] "Team" · "People from {company} who work on your events. Each signs in with their own Social Pin account." · **Add from the company**.
+- [ ] The three roles, each with what it can do: **Owner** "Everything, including the team and asking Social Pin to organize. The company owner." · **Staff** "Sets up and runs events: details, tickets, attendees, exhibitors, reports. Can also scan." · **Door scanner** "Only the check-in screen of the events on today. Sees the ticket at the door, nothing else."
+- [ ] The table: Person (initials, name, Pin name), Role (a choice of Staff or Door scanner; the owner's is fixed), Last here (for example "Today, 09:41 · door 1"), **Remove**.
+- [ ] Under it: "Only the owner gives roles. Someone who leaves {company} in the app leaves this team too."
+- [ ] **Add to the team**: "People in {company} who aren't on the team yet." A list to pick from, a **Role** (Staff, Door scanner), "Someone not in the company joins it in the app first. A team role gives no admin rights on the company's Rings." · "Add {name}".
+- [ ] A door scanner's Dashboard is only the check-in of the events on today ([[F-50 Check-in]]).
+- [ ] Not available yet: no route lists, adds, changes or removes team roles.
+
+### S7 · The Organizer Workspace frame ([Organizer · Events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEvents))
+
+**As a** member of an organizer's team **I want** the same sidebar on every screen **so that** I always know which company and which event I am working on.
+
+Acceptance criteria:
+- [ ] The top of the sidebar: the company's initial and name, "Organizer · switch" (to S3).
+- [ ] The event in view (for example "TECHSUMMIT '26") with its screens: All events, Event setup, Tickets & registration, Attendees, Exhibitors & booths, Check-in, Analytics & report.
+- [ ] **Company**: Team (owner only).
+- [ ] The foot: the person and their role on the team.
+- [ ] Staff see every screen; a door scanner sees only Check-in (S6).
+
+## States and motion the design asks for
+
+- State: the sign-in states of S2 change only the right-hand side.
+- State: the request's four states (S5) are one screen.
+- State: the dialogs open over Team, which dims behind them.
+- Motion: none asked for.
+
+## Rules the backend already enforces
+
+- Code-only sign-in, no password ([[D-01 Code-only login]]); five wrong tries lock the code (429 `E_AUTH_06`).
+- A suspended account cannot sign in and loses an open session at once (`E_AUTH_03`).
+- Nothing else yet: the workspaces, the request and the team roles have no backend.
+
+## Open questions
+
+- What the request asks for, and any proof beyond the website domain: still open on [[D-42 An organizer is an approved company]]. Until then the request asks only for an optional note (S5).
+- How the chooser offers a company that does not organize yet to its owner (S3, S5): the design shows S5 on its own.
+- Whether the door scanner role here is the `EVENT_SCANNER` scoped grant of [[S-117 Operator Panel Story|Operator Panel · S9]], or a team role of its own.
+
+## Log
+
+- 2026-12-04 · written from the Start page and Organizer · Team of the Social Pin Dashboard design · `/pm`

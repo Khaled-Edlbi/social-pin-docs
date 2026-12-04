@@ -26,7 +26,7 @@ Social Pin staff run the platform from the Admin Console, a web workspace in the
 
 ## Persona
 
-A **super admin** (Sam Khoury in the design) who runs Social Pin, and an **operator** (Rana Itani, an `ADMIN`), who works the console day to day. Both sign in with their own Social Pin account and pick "Admin Console" on the workspace chooser ([[Organizer Account & Team Story|Organizer Account & Team · S1–S3]]). Only `SUPER_ADMIN` and `ADMIN` reach the console ([[Spec Map]] §4b).
+A **super admin** (Sam Khoury in the design) who runs Social Pin, and an **operator** (Rana Itani, an `ADMIN`), who works the console day to day. Both sign in with their own Social Pin account and pick "Admin Console" on the workspace chooser ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S1–S3]]). Only `SUPER_ADMIN` and `ADMIN` reach the console ([[Spec Map]] §4b).
 
 ## Stories
 
@@ -39,7 +39,7 @@ Acceptance criteria:
 - [ ] The heading line reads "Platform totals: counts only, never whose they are. Figures as of {time}.", the time from `generatedAt` of `GET /admin/stats` (S7). **Refresh** reads it again.
 - [ ] Tiles: Accounts ("Of {n} not deleted"), Signed in in the last 30 days, Pro accounts ("On the Pro plan"), Live Rings ("Across every account"), Profiles ("Main and extra profiles"), Organizers, Published events, Audit events in 24 h ("Every staff change logged").
 - [ ] **Accounts by status** ("All {n}, deleted included"): Active, Pending verification, Suspended, Deleted, from the lifecycle counts of S7.
-- [ ] **Waiting on staff**: organizer requests and events paused by staff, each with its owner and date and a tag (Request, Paused), each opening Organizers or Events; "See all". Not available yet: it comes from [[Organizers & Events Oversight Story|Organizers & Events Oversight · S1, S4]].
+- [ ] **Waiting on staff**: organizer requests and events paused by staff, each with its owner and date and a tag (Request, Paused), each opening Organizers or Events; "See all". Not available yet: it comes from [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S1, S4]].
 - [ ] **Latest staff actions**: When, Who, Action, the newest audit entries (S6), with a link to Audit trail.
 - [ ] Not available yet: the Organizers and Published events tiles, which `GET /admin/stats` does not count ([[F-44 Organizers & Events Oversight]]). "Signed in, last 30 days" and "Pro accounts" are not in S7's list as written: the backend confirms they are there, or they wait too.
 
@@ -217,7 +217,7 @@ Acceptance criteria:
 ## Open questions
 
 - Whether "Signed in, last 30 days" and "Pro accounts" are already in `GET /admin/stats` (S1): the backend confirms.
-- Whether the door scanner role of an organizer's team ([[Organizer Account & Team Story|Organizer Account & Team · S6]]) is the `EVENT_SCANNER` scoped grant shown here: open, with that story.
+- Whether the door scanner role of an organizer's team ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]) is the `EVENT_SCANNER` scoped grant shown here: open, with that story.
 
 ## Log
 
