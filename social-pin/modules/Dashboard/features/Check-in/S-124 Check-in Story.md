@@ -3,11 +3,11 @@ id: S-124
 type: story
 module: dashboard
 feature: check-in
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-51 Event Analytics & Reports"]
@@ -15,12 +15,12 @@ related: ["D-43 An organizer sees only what the attendee gave at registration", 
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Check-in · User Story
 
-**Feature:** [[F-50 Check-in]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
 
