@@ -9,9 +9,9 @@ screens: []
 approvedBy: ""
 approvedAt: ""
 owner: "khaled"
-depends: ["S-120 Event Setup & Publishing Story", "F-27 Payments & Orders"]
+depends: []
 affects: ["F-48 Attendees", "F-22 Events Before"]
-related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story"]
+related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
@@ -118,3 +118,4 @@ None yet: no backend work exists for this feature, and the checkout ([[F-27 Paym
 ## Log
 
 - 2026-12-04 · written from Organizer · Tickets & registration, Orders and Ticket dialogs of the Social Pin Dashboard design · `/pm`
+- 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
