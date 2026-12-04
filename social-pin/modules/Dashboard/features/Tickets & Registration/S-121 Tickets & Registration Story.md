@@ -3,11 +3,11 @@ id: S-121
 type: story
 module: dashboard
 feature: tickets-registration
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-48 Attendees", "F-22 Events Before"]
@@ -15,12 +15,12 @@ related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected"
 pending: []
 created: 2026-12-04
 updated: 2026-12-04
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Tickets & Registration · User Story
 
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** Draft (awaiting product sign-off) · **Frontend Requirements:** [[Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]
 
 The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers when they register. The app's tickets and payment screens ([[F-22 Events Before]], s50, s51) show and sell what is set here; the checkout is [[F-27 Payments & Orders]]. Paid levels sell through a simulated checkout on development and staging and are not on sale in production until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The organizer also follows every paid order, team bookings included ([[D-53 A freed team seat is reassigned or released and refunded]]). The screens are Organizer · Tickets & registration, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet, and the checkout itself is not built ([[BD-27 Payments & Orders Backend Delivery]] is to do).
 
