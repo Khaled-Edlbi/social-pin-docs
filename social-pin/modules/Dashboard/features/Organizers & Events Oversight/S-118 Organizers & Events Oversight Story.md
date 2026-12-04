@@ -76,7 +76,7 @@ Acceptance criteria:
 - [ ] **Pause** asks "Pause {event}?": "It leaves the Events tab and its page until you resume it. People who registered keep their tickets." **Pause event**, Cancel.
 - [ ] **Resume** on a paused event brings it back to the app.
 - [ ] **Take down** asks "Take down {event}?": "It leaves the app for good. Registered people are told it was cancelled. The organizer keeps their reports. What happens to paid orders waits on the refund rules, not decided yet." **Take it down**, Cancel. A taken-down event offers no action.
-- [ ] Both ask for a **Reason, sent to the organizer and kept in the audit trail**. The organizer sees it on every screen of the event ([[Event Setup & Publishing Story|Event Setup & Publishing · S7]]).
+- [ ] Both ask for a **Reason, sent to the organizer and kept in the audit trail**. The organizer sees it on every screen of the event ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S7]]).
 - [ ] Each pause, resume and take-down is an audit entry (`event.pause` and its siblings).
 - [ ] A paused event appears under **Waiting on staff** on Overview.
 - [ ] Not available yet: no route lists every event or pauses, resumes or takes one down. What happens to paid orders on a take-down waits on [[Refund rules for paid tickets]].
