@@ -10152,7 +10152,7 @@
     }
   },
   "counts": {
-    "blocked": 26,
+    "blocked": 25,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 39,
@@ -10178,7 +10178,7 @@
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 13670,
+    "edges": 13665,
     "features": 48,
     "layerNotes": 207,
     "modules": 9,
@@ -12904,16 +12904,6 @@
       "to": "frontend-delivery:widgets"
     },
     {
-      "from": "feature:auth",
-      "kind": "blocks",
-      "to": "story:organizer-account"
-    },
-    {
-      "from": "feature:companies",
-      "kind": "blocks",
-      "to": "story:organizer-account"
-    },
-    {
       "from": "feature:events-during",
       "kind": "blocks",
       "to": "story:check-in"
@@ -13282,11 +13272,6 @@
       "from": "story:organizers-oversight",
       "kind": "blocks",
       "to": "frontend-requirements:organizers-oversight"
-    },
-    {
-      "from": "story:organizers-oversight",
-      "kind": "blocks",
-      "to": "story:organizer-account"
     },
     {
       "from": "story:tickets-registration",
@@ -15007,21 +14992,6 @@
       "from": "story:exhibitors-booths",
       "kind": "depends",
       "to": "story:event-setup"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "depends",
-      "to": "feature:auth"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "depends",
-      "to": "feature:companies"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "depends",
-      "to": "story:organizers-oversight"
     },
     {
       "from": "story:payments",
@@ -83871,6 +83841,16 @@
     {
       "from": "story:organizer-account",
       "kind": "related",
+      "to": "feature:auth"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
       "to": "story:auth"
     },
     {
@@ -83882,6 +83862,11 @@
       "from": "story:organizer-account",
       "kind": "related",
       "to": "story:operator-panel"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "story:organizers-oversight"
     },
     {
       "from": "story:organizers-oversight",
@@ -116348,22 +116333,12 @@
     {
       "from": "story:organizer-account",
       "kind": "wikilink",
-      "to": "feature:auth"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "wikilink",
       "to": "feature:check-in"
     },
     {
       "from": "story:organizer-account",
       "kind": "wikilink",
       "to": "feature:operator-panel"
-    },
-    {
-      "from": "story:organizer-account",
-      "kind": "wikilink",
-      "to": "story:organizers-oversight"
     },
     {
       "from": "story:payments",
@@ -133027,6 +133002,7 @@
         "feature:e2e-tests",
         "needs-decision:ND-30",
         "decision:D-30",
+        "story:organizer-account",
         "frontend-requirements:onboarding-imports",
         "frontend-requirements:profiles",
         "frontend-delivery:app-shell",
@@ -133447,6 +133423,7 @@
         "decision:D-37",
         "decision:D-39",
         "story:exhibitors-booths",
+        "story:organizer-account",
         "story:organizers-oversight",
         "story:discover-hub",
         "backend-delivery:exhibitor",
@@ -135396,8 +135373,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -144217,7 +144194,7 @@
         {
           "id": "story:organizer-account",
           "title": "S-119 Organizer Account & Team Story",
-          "why": "S-119 Organizer Account & Team Story is blocked"
+          "why": "S-119 Organizer Account & Team Story is draft"
         }
       ],
       "card": null,
@@ -146743,9 +146720,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "blocked": 7,
+        "blocked": 6,
         "decided": 6,
-        "draft": 2,
+        "draft": 3,
         "in-progress": 7,
         "missing": 54,
         "needs-decision": 1,
@@ -161532,12 +161509,12 @@
       ],
       "rollup": {
         "approved": 45,
-        "blocked": 26,
+        "blocked": 25,
         "current": 12,
         "decided": 50,
         "delivered": 22,
         "done": 61,
-        "draft": 19,
+        "draft": 20,
         "failing": 1,
         "in-progress": 52,
         "missing": 127,
@@ -164364,34 +164341,14 @@
         "feature:event-setup",
         "feature:check-in"
       ],
-      "blockedBy": [
-        {
-          "id": "story:organizers-oversight",
-          "title": "S-118 Organizers & Events Oversight Story",
-          "why": "S-118 Organizers & Events Oversight Story is draft"
-        },
-        {
-          "id": "feature:auth",
-          "title": "F-02 Auth & Sign-up",
-          "why": "F-02 Auth & Sign-up is to do"
-        },
-        {
-          "id": "feature:companies",
-          "title": "F-15 Companies",
-          "why": "F-15 Companies is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": "S-119",
       "children": [],
       "code": "organizer-account",
       "created": "2026-12-04",
       "deadline": null,
-      "depends": [
-        "story:organizers-oversight",
-        "feature:auth",
-        "feature:companies"
-      ],
-      "effectiveStatus": "blocked",
+      "depends": [],
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -164422,6 +164379,9 @@
         "story:auth",
         "story:companies",
         "story:operator-panel",
+        "story:organizers-oversight",
+        "feature:auth",
+        "feature:companies",
         "qa-backend:discover-hub",
         "backend-delivery:account",
         "backend-integration:account",
@@ -164485,6 +164445,7 @@
       "related": [
         "needs-decision:ND-54",
         "story:event-setup",
+        "story:organizer-account",
         "decision:D-42",
         "feature:operator-panel",
         "feature:companies",

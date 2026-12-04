@@ -557,7 +557,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ∅ _Operator Panel Frontend Delivery_ (Frontend Delivery, blocked by Operator Panel Backend Integration)
       - ∅ _Operator Panel QA Frontend_ (QA Frontend, blocked by Operator Panel Frontend Delivery)
     - 🔵 [F-45 Organizer Account & Team](social-pin/modules/Dashboard/features/Organizer%20Account%20%26%20Team/F-45%20Organizer%20Account%20%26%20Team.md) (release No release)
-      - ⛔ [S-119 Organizer Account & Team Story](social-pin/modules/Dashboard/features/Organizer%20Account%20%26%20Team/S-119%20Organizer%20Account%20%26%20Team%20Story.md) (User Story, blocked by S-118 Organizers & Events Oversight Story, F-02 Auth & Sign-up, F-15 Companies)
+      - ✏️ [S-119 Organizer Account & Team Story](social-pin/modules/Dashboard/features/Organizer%20Account%20%26%20Team/S-119%20Organizer%20Account%20%26%20Team%20Story.md) (User Story)
       - ∅ _Organizer Account & Team Frontend Requirements_ (Frontend Requirements, blocked by S-119 Organizer Account & Team Story)
       - ∅ _Organizer Account & Team Backend Delivery_ (Backend Delivery, blocked by Organizer Account & Team Frontend Requirements)
       - ∅ _Organizer Account & Team Backend Integration_ (Backend Integration, blocked by Organizer Account & Team Backend Delivery)
