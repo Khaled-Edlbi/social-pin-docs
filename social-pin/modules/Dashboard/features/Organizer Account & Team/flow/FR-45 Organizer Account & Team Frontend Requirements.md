@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-119 Organizer Account & Team Story", "F-02 Auth & Sign-up", "S-02 Auth & Sign-up Story", "D-01 Code-only login", "D-42 An organizer is an approved company", "F-15 Companies", "FR-43 Operator Panel Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-50 Check-in Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -71,13 +71,13 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 | Verify the code, get the session | `POST /auth/login/verify` | ✅ | S1 |
 | Refresh and sign out | the app's refresh and logout routes ([[Frontend Contract]]) | ✅ | S1 |
 | The person and platform role | the app's current-user route ([[Frontend Contract]]) | ✅ | S3 |
-| My organizer workspaces: company, state, events count, my team role | — | ❌ | S3 |
-| My company, if I own one, with its organize-request state | — | ❌ | S4, S5 |
-| Send (or send again) an organize request with an optional note | — | ❌ | S5, [[D-42 An organizer is an approved company]] |
-| The events team of a company | — | ❌ | S6 |
-| Members of the company not on the team | — | ❌ | S6 |
-| Add a member to the team with a role; change a role; remove | — | ❌ | S6 |
-| "Last here" per team member (and the door for a scanner) | — | ❌ | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
+| My organizer workspaces: company, state, events count, my team role | `GET /organizer/workspaces` | ❌ built on the backend branch, not on `main` yet ([[BD-45 Organizer Account & Team Backend Delivery\|BD-45]]); `eventsCount` reads 0 until Event Setup | S3 |
+| My company, if I own one, with its organize-request state | `ownedCompany` on `GET /organizer/workspaces`; `GET /businesses/:id/organizer-request` | ❌ on the branch, not on `main` yet | S4, S5 |
+| Send (or send again) an organize request with an optional note | `POST /businesses/:id/organizer-request` `{ note }` | ❌ the note is on the branch, not on `main` yet (the route without a note is on `main`) | S5, [[D-42 An organizer is an approved company]] |
+| The events team of a company | `GET /businesses/:id/events-team` | ❌ on the branch, not on `main` yet | S6 |
+| Members of the company not on the team | `GET /businesses/:id/events-team/candidates` | ❌ on the branch, not on `main` yet | S6 |
+| Add a member to the team with a role; change a role; remove | `POST /businesses/:id/events-team`, `PATCH` / `DELETE /businesses/:id/events-team/:userId` | ❌ on the branch, not on `main` yet; only the staff role exists | S6 |
+| "Last here" per team member (and the door for a scanner) | `lastHereAt` on the team members | ❌ returned on the branch but never written until check-in; the door is not modelled | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
 
 ## Behaviour expectations
 

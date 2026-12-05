@@ -993,6 +993,17 @@
       ],
       "owner": null
     },
+    "DELETE /businesses/:id/events-team/:userId": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
+    },
     "DELETE /connections/:gulfId": {
       "containers": [
         "feature:connections"
@@ -1748,6 +1759,7 @@
       "containers": [
         "feature:companies",
         "feature:exhibitor",
+        "feature:organizer-account",
         "project:frontend-api-guide",
         "project:frontend-contract"
       ],
@@ -1755,6 +1767,7 @@
       "notes": [
         "backend-delivery:companies",
         "backend-delivery:exhibitor",
+        "backend-delivery:organizer-account",
         "backend-integration:companies",
         "backend-integration:exhibitor",
         "frontend-delivery:companies",
@@ -1802,12 +1815,14 @@
     "E_BUSINESS_04": {
       "containers": [
         "feature:companies",
+        "feature:organizer-account",
         "project:frontend-api-guide",
         "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
         "backend-delivery:companies",
+        "backend-delivery:organizer-account",
         "backend-integration:companies",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
@@ -1822,6 +1837,7 @@
       "containers": [
         "feature:companies",
         "feature:exhibitor",
+        "feature:organizer-account",
         "project:frontend-api-guide",
         "project:frontend-contract"
       ],
@@ -1829,6 +1845,7 @@
       "notes": [
         "backend-delivery:companies",
         "backend-delivery:exhibitor",
+        "backend-delivery:organizer-account",
         "backend-integration:companies",
         "backend-integration:exhibitor",
         "frontend-delivery:companies",
@@ -1845,12 +1862,14 @@
     "E_BUSINESS_06": {
       "containers": [
         "feature:companies",
+        "feature:organizer-account",
         "project:frontend-api-guide",
         "project:frontend-contract"
       ],
       "kind": "error",
       "notes": [
         "backend-delivery:companies",
+        "backend-delivery:organizer-account",
         "backend-integration:companies",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
@@ -1920,6 +1939,16 @@
         "project:frontend-api-guide",
         "project:frontend-contract",
         "qa-backend:exhibitor"
+      ],
+      "owner": null
+    },
+    "E_BUSINESS_10": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "error",
+      "notes": [
+        "backend-delivery:organizer-account"
       ],
       "owner": null
     },
@@ -3158,6 +3187,28 @@
       ],
       "owner": "feature:exhibitor"
     },
+    "GET /businesses/:id/events-team": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
+    },
+    "GET /businesses/:id/events-team/candidates": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
+    },
     "GET /businesses/:id/events/:eventId/analytics": {
       "containers": [
         "feature:event-analytics",
@@ -3237,6 +3288,17 @@
         "qa-backend:exhibitor"
       ],
       "owner": "feature:exhibitor"
+    },
+    "GET /businesses/:id/organizer-request": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
     },
     "GET /businesses/:omarCo/event-invitations": {
       "containers": [
@@ -4397,6 +4459,17 @@
         "frontend-requirements:events-before"
       ],
       "owner": "feature:events-before"
+    },
+    "GET /organizer/workspaces": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
     },
     "GET /pincasts/:id/results": {
       "containers": [
@@ -6336,6 +6409,16 @@
       ],
       "owner": "feature:exhibitor"
     },
+    "PATCH /businesses/:id/events-team/:userId": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
+    },
     "PATCH /businesses/:id/events/:eventId": {
       "containers": [
         "feature:exhibitor"
@@ -7001,6 +7084,17 @@
       ],
       "owner": "feature:exhibitor"
     },
+    "POST /businesses/:id/events-team": {
+      "containers": [
+        "feature:organizer-account"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account"
+      ],
+      "owner": "feature:organizer-account"
+    },
     "POST /businesses/:id/finish": {
       "containers": [
         "feature:exhibitor",
@@ -7020,13 +7114,15 @@
       "containers": [
         "feature:companies",
         "feature:delegated-admins",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "feature:organizer-account"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:companies",
         "backend-delivery:delegated-admins",
         "backend-delivery:exhibitor",
+        "backend-delivery:organizer-account",
         "backend-integration:companies",
         "backend-integration:delegated-admins",
         "feature:companies",
@@ -7053,6 +7149,7 @@
         "feature:companies",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
+        "frontend-requirements:organizer-account",
         "qa-backend:companies",
         "story:companies"
       ],
@@ -10298,9 +10395,9 @@
       "qa": 31,
       "shared": 10
     },
-    "concepts": 488,
+    "concepts": 496,
     "decisions": 52,
-    "edges": 14280,
+    "edges": 14290,
     "features": 48,
     "layerNotes": 225,
     "modules": 9,
@@ -18032,7 +18129,12 @@
       "kind": "related",
       "to": "backend-delivery:organizer-account",
       "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
         "GET /businesses/mine",
+        "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
       ]
     },
@@ -18202,6 +18304,14 @@
         "GET /businesses/:id",
         "GET /rings",
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -20662,6 +20772,14 @@
       "to": "backend-delivery:events-before",
       "via": [
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account",
+      "via": [
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -23437,6 +23555,15 @@
       "via": [
         "GET /businesses/:id",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_05"
       ]
     },
     {
@@ -31055,7 +31182,12 @@
       "kind": "related",
       "to": "backend-delivery:organizer-account",
       "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
         "GET /businesses/mine",
+        "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
       ]
     },
@@ -31290,6 +31422,14 @@
       "to": "frontend-requirements:meetings",
       "via": [
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -37564,6 +37704,15 @@
       "to": "backend-delivery:exhibitors-booths",
       "via": [
         "GET /businesses/:id/event-invitations"
+      ]
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_05"
       ]
     },
     {
@@ -66151,7 +66300,12 @@
       "kind": "related",
       "to": "backend-delivery:organizer-account",
       "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
         "GET /businesses/mine",
+        "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
       ]
     },
@@ -66291,6 +66445,14 @@
         "E_BUSINESS_05",
         "GET /businesses/:id",
         "GET /businesses/mine"
+      ]
+    },
+    {
+      "from": "qa-backend:companies",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -69040,6 +69202,14 @@
       "to": "backend-delivery:events-before",
       "via": [
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "qa-backend:delegated-admins",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account",
+      "via": [
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -72088,6 +72258,15 @@
       "to": "backend-delivery:exhibitors-booths",
       "via": [
         "GET /businesses/:id/event-invitations"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_05"
       ]
     },
     {
@@ -82188,7 +82367,12 @@
       "kind": "related",
       "to": "backend-delivery:organizer-account",
       "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
         "GET /businesses/mine",
+        "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
       ]
     },
@@ -82282,6 +82466,14 @@
         "E_BUSINESS_05",
         "GET /businesses/:id",
         "GET /businesses/mine"
+      ]
+    },
+    {
+      "from": "qa-frontend:companies",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -98864,7 +99056,12 @@
       "to": "feature:organizer-account",
       "via": [
         "E_AUTH_04",
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
         "GET /businesses/mine",
+        "POST /businesses/:id/leave",
         "POST /businesses/:id/organizer-request"
       ]
     },
@@ -100599,7 +100796,8 @@
       "kind": "shares",
       "to": "feature:organizer-account",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -104049,7 +104247,10 @@
       "to": "feature:organizer-account",
       "via": [
         "E_AUTH_04",
-        "GET /businesses/mine"
+        "E_BUSINESS_01",
+        "E_BUSINESS_05",
+        "GET /businesses/mine",
+        "POST /businesses/:id/leave"
       ]
     },
     {
@@ -106141,6 +106342,10 @@
         "E_AUTH_04",
         "E_AUTH_05",
         "E_AUTH_06",
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
         "GET /businesses/mine"
       ]
     },
@@ -106149,7 +106354,11 @@
       "kind": "shares",
       "to": "project:frontend-contract",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06"
       ]
     },
     {
@@ -120629,6 +120838,11 @@
     {
       "from": "story:event-setup",
       "kind": "wikilink",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "wikilink",
       "to": "feature:attendees"
     },
     {
@@ -124268,6 +124482,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "story:exhibitor",
         "qa-frontend:companies",
@@ -124871,6 +125086,7 @@
         "story:companies",
         "qa-backend:ring-invitations",
         "feature:companies",
+        "backend-delivery:organizer-account",
         "task:B-15",
         "story:connections",
         "frontend-requirements:badge-qr",
@@ -126032,6 +126248,7 @@
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
         "backend-integration:post-event",
+        "backend-delivery:organizer-account",
         "story:exhibitor",
         "qa-frontend:companies",
         "project:frontend-contract",
@@ -126740,6 +126957,9 @@
         "feature:exhibitor",
         "feature:auth",
         "backend-delivery:organizers-oversight",
+        "backend-delivery:exhibitor",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
         "backend-delivery:account",
         "backend-integration:account",
         "qa-backend:auth",
@@ -126747,7 +126967,9 @@
         "backend-delivery:companies",
         "backend-integration:companies",
         "qa-backend:companies",
-        "qa-frontend:companies"
+        "qa-frontend:companies",
+        "backend-delivery:delegated-admins",
+        "qa-backend:delegated-admins"
       ],
       "release": null,
       "resolution": null,
@@ -126764,7 +126986,7 @@
       "task": null,
       "title": "BD-45 Organizer Account & Team Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-05"
     },
     "backend-delivery:organizers-oversight": {
       "affects": [
@@ -129402,6 +129624,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "task:B-11",
         "needs-decision:ND-10",
@@ -131070,6 +131293,7 @@
         "qa-backend:delegated-admins",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:event-analytics",
+        "backend-delivery:organizer-account",
         "qa-frontend:companies",
         "project:frontend-contract",
         "frontend-delivery:exhibitor",
@@ -149300,6 +149524,10 @@
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "frontend-requirements:error-contract",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "qa-backend:companies",
+        "qa-frontend:companies",
         "project:auth-model"
       ],
       "release": null,
@@ -149317,7 +149545,7 @@
       "task": null,
       "title": "FR-45 Organizer Account & Team Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-05"
     },
     "frontend-requirements:organizers-oversight": {
       "affects": [
@@ -159176,6 +159404,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -159806,6 +160035,7 @@
         "story:companies",
         "qa-backend:ring-invitations",
         "feature:companies",
+        "backend-delivery:organizer-account",
         "frontend-delivery:companies",
         "story:connections",
         "frontend-requirements:badge-qr",
@@ -160806,6 +161036,7 @@
         "qa-backend:delegated-admins",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:event-analytics",
+        "backend-delivery:organizer-account",
         "story:exhibitor",
         "qa-frontend:companies",
         "project:frontend-contract",
@@ -164367,6 +164598,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "story:exhibitor",
         "project:frontend-contract"
