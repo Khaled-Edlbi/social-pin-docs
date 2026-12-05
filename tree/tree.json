@@ -149,6 +149,7 @@
     "BI-26 Events During Backend Integration": "backend-integration:events-during",
     "BI-27 Exhibitor Backend Integration": "backend-integration:exhibitor",
     "BI-28 Post-Event Backend Integration": "backend-integration:post-event",
+    "BI-29 Organizer Account & Team Backend Integration": "backend-integration:organizer-account",
     "Backend Agent": "project:backend-agent",
     "D-01 Code-only login": "decision:D-01",
     "D-02 One main profile every Ring starts from": "decision:D-02",
@@ -607,6 +608,7 @@
     "BI-26": "backend-integration:events-during",
     "BI-27": "backend-integration:exhibitor",
     "BI-28": "backend-integration:post-event",
+    "BI-29": "backend-integration:organizer-account",
     "D-01": "decision:D-01",
     "D-02": "decision:D-02",
     "D-03": "decision:D-03",
@@ -1000,6 +1002,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -1474,6 +1477,7 @@
         "backend-delivery:view-as",
         "backend-integration:account",
         "backend-integration:auth",
+        "backend-integration:organizer-account",
         "decision:D-20",
         "frontend-delivery:account",
         "frontend-delivery:auth",
@@ -1552,6 +1556,7 @@
         "backend-integration:discover-hub",
         "backend-integration:events-before",
         "backend-integration:events-during",
+        "backend-integration:organizer-account",
         "backend-integration:pincast",
         "backend-integration:post-event",
         "frontend-delivery:account",
@@ -1770,6 +1775,7 @@
         "backend-delivery:organizer-account",
         "backend-integration:companies",
         "backend-integration:exhibitor",
+        "backend-integration:organizer-account",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
@@ -1824,6 +1830,7 @@
         "backend-delivery:companies",
         "backend-delivery:organizer-account",
         "backend-integration:companies",
+        "backend-integration:organizer-account",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
@@ -1848,6 +1855,7 @@
         "backend-delivery:organizer-account",
         "backend-integration:companies",
         "backend-integration:exhibitor",
+        "backend-integration:organizer-account",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
@@ -1871,6 +1879,7 @@
         "backend-delivery:companies",
         "backend-delivery:organizer-account",
         "backend-integration:companies",
+        "backend-integration:organizer-account",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
@@ -1948,7 +1957,8 @@
       ],
       "kind": "error",
       "notes": [
-        "backend-delivery:organizer-account"
+        "backend-delivery:organizer-account",
+        "backend-integration:organizer-account"
       ],
       "owner": null
     },
@@ -3194,6 +3204,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -3205,6 +3216,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -3296,6 +3308,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -4467,6 +4480,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -6415,7 +6429,8 @@
       ],
       "kind": "endpoint",
       "notes": [
-        "backend-delivery:organizer-account"
+        "backend-delivery:organizer-account",
+        "backend-integration:organizer-account"
       ],
       "owner": "feature:organizer-account"
     },
@@ -6764,6 +6779,7 @@
         "backend-delivery:organizer-account",
         "backend-integration:account",
         "backend-integration:auth",
+        "backend-integration:organizer-account",
         "decision:D-20",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
@@ -6807,6 +6823,7 @@
         "backend-delivery:organizer-account",
         "backend-integration:account",
         "backend-integration:auth",
+        "backend-integration:organizer-account",
         "decision:D-20",
         "decision:D-30",
         "frontend-delivery:auth",
@@ -7091,6 +7108,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -7146,6 +7164,7 @@
         "backend-delivery:organizer-account",
         "backend-delivery:organizers-oversight",
         "backend-integration:companies",
+        "backend-integration:organizer-account",
         "feature:companies",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
@@ -10375,7 +10394,7 @@
     "bugs": 34,
     "byKind": {
       "backend-delivery": 48,
-      "backend-integration": 23,
+      "backend-integration": 24,
       "decision": 51,
       "feature": 48,
       "frontend-delivery": 27,
@@ -10389,7 +10408,7 @@
       "task": 34
     },
     "byLayer": {
-      "backend": 79,
+      "backend": 80,
       "business": 239,
       "frontend": 79,
       "qa": 31,
@@ -10397,13 +10416,13 @@
     },
     "concepts": 496,
     "decisions": 52,
-    "edges": 14290,
+    "edges": 14332,
     "features": 48,
-    "layerNotes": 225,
+    "layerNotes": 226,
     "modules": 9,
-    "notes": 470,
-    "partial": 22,
-    "placeholders": 109,
+    "notes": 471,
+    "partial": 23,
+    "placeholders": 108,
     "records": 51
   },
   "deadlines": {
@@ -10796,6 +10815,11 @@
       "from": "backend-integration:exhibitor",
       "kind": "affects",
       "to": "frontend-requirements:exhibitor"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "affects",
+      "to": "frontend-delivery:organizer-account"
     },
     {
       "from": "backend-integration:pincast",
@@ -13088,16 +13112,6 @@
       "to": "qa-backend:operator-panel"
     },
     {
-      "from": "backend-delivery:organizer-account",
-      "kind": "blocks",
-      "to": "backend-integration:organizer-account"
-    },
-    {
-      "from": "backend-delivery:organizer-account",
-      "kind": "blocks",
-      "to": "qa-backend:organizer-account"
-    },
-    {
       "from": "backend-delivery:organizers-oversight",
       "kind": "blocks",
       "to": "backend-integration:organizers-oversight"
@@ -13236,11 +13250,6 @@
       "from": "backend-integration:operator-panel",
       "kind": "blocks",
       "to": "frontend-delivery:operator-panel"
-    },
-    {
-      "from": "backend-integration:organizer-account",
-      "kind": "blocks",
-      "to": "frontend-delivery:organizer-account"
     },
     {
       "from": "backend-integration:organizers-oversight",
@@ -14478,6 +14487,11 @@
       "to": "backend-delivery:exhibitor"
     },
     {
+      "from": "backend-integration:organizer-account",
+      "kind": "depends",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
       "from": "backend-integration:pincast",
       "kind": "depends",
       "to": "backend-delivery:pincast"
@@ -15336,6 +15350,11 @@
       "from": "backend-delivery:files",
       "kind": "flow",
       "to": "qa-backend:files"
+    },
+    {
+      "from": "backend-delivery:organizer-account",
+      "kind": "flow",
+      "to": "backend-integration:organizer-account"
     },
     {
       "from": "backend-delivery:photo-library",
@@ -16263,6 +16282,21 @@
       "to": "frontend-requirements:exhibitor"
     },
     {
+      "from": "backend-delivery:organizer-account",
+      "kind": "pending",
+      "to": "backend-delivery:check-in"
+    },
+    {
+      "from": "backend-delivery:organizer-account",
+      "kind": "pending",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-delivery:organizer-account",
+      "kind": "pending",
+      "to": "story:check-in"
+    },
+    {
       "from": "backend-delivery:profiles",
       "kind": "pending",
       "to": "decision:D-22"
@@ -16440,6 +16474,16 @@
       "via": [
         "E_AUTH_03",
         "E_USER_01",
+        "POST /auth/login",
+        "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "backend-delivery:account",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
         "POST /auth/login",
         "POST /auth/login/verify"
       ]
@@ -18173,6 +18217,18 @@
         "GET /businesses/:id",
         "GET /rings/:ringId/members",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -23658,6 +23714,15 @@
     {
       "from": "backend-delivery:exhibitor",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_05"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor",
+      "kind": "related",
       "to": "backend-integration:photo-library",
       "via": [
         "E_FILE_04",
@@ -24560,6 +24625,11 @@
       "from": "backend-delivery:organizer-account",
       "kind": "related",
       "to": "backend-delivery:organizers-oversight"
+    },
+    {
+      "from": "backend-delivery:organizer-account",
+      "kind": "related",
+      "to": "backend-integration:organizer-account"
     },
     {
       "from": "backend-delivery:organizer-account",
@@ -29565,6 +29635,16 @@
     {
       "from": "backend-integration:account",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "POST /auth/login",
+        "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "backend-integration:account",
+      "kind": "related",
       "to": "decision:D-20",
       "via": [
         "E_AUTH_03",
@@ -31227,6 +31307,18 @@
         "GET /businesses/:id",
         "GET /rings/:ringId/members",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -36382,6 +36474,14 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "backend-integration:post-event",
       "via": [
         "E_AUTH_04",
@@ -36971,6 +37071,14 @@
         "E_EVENT_01",
         "E_EVENT_04",
         "POST /rings/:eventRingId/pass"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -37767,6 +37875,15 @@
       "via": [
         "E_FILE_04",
         "POST /files"
+      ]
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_05"
       ]
     },
     {
@@ -38585,6 +38702,41 @@
       "via": [
         "E_FILE_04"
       ]
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "feature:auth"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "project:frontend-api-guide"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "related",
+      "to": "story:organizer-account"
     },
     {
       "from": "backend-integration:photo-library",
@@ -43574,6 +43726,14 @@
         "E_AUTH_06",
         "POST /auth/login/verify",
         "POST /auth/verify-code"
+      ]
+    },
+    {
+      "from": "decision:D-30",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "POST /auth/login/verify"
       ]
     },
     {
@@ -55252,6 +55412,15 @@
     {
       "from": "frontend-requirements:error-contract",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:error-contract",
+      "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
         "E_AUTH_04"
@@ -62104,6 +62273,15 @@
     {
       "from": "frontend-requirements:view-as",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
       "to": "backend-integration:profiles",
       "via": [
         "GET /rings",
@@ -63317,6 +63495,14 @@
     {
       "from": "needs-decision:ND-30",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-30",
+      "kind": "related",
       "to": "decision:D-20",
       "via": [
         "POST /auth/login/verify"
@@ -64158,6 +64344,14 @@
     {
       "from": "project:auth-model",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "project:auth-model",
+      "kind": "related",
       "to": "decision:D-20",
       "via": [
         "E_AUTH_03"
@@ -64541,6 +64735,17 @@
       "to": "backend-integration:badge-qr",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "POST /auth/login",
+        "POST /auth/login/verify"
       ]
     },
     {
@@ -66336,6 +66541,18 @@
         "GET /businesses/:id",
         "PATCH /rings/:id",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "qa-backend:companies",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -69717,6 +69934,14 @@
     {
       "from": "qa-backend:discover-hub",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "qa-backend:discover-hub",
+      "kind": "related",
       "to": "backend-integration:post-event",
       "via": [
         "POST /connections/requests"
@@ -72329,6 +72554,15 @@
       "via": [
         "E_FILE_04",
         "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_05"
       ]
     },
     {
@@ -80012,6 +80246,14 @@
     {
       "from": "qa-backend:view-as",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
         "GET /views/ring/:ringId"
@@ -80598,6 +80840,15 @@
       "to": "backend-integration:files",
       "via": [
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04"
       ]
     },
     {
@@ -81398,6 +81649,17 @@
       "to": "backend-integration:exhibitor",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "POST /auth/login",
+        "POST /auth/login/verify"
       ]
     },
     {
@@ -82391,6 +82653,18 @@
       "via": [
         "GET /businesses/:id",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "qa-frontend:companies",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_04",
+        "E_BUSINESS_05",
+        "E_BUSINESS_06",
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -86744,6 +87018,14 @@
     {
       "from": "task:B-03",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "task:B-03",
+      "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
         "E_AUTH_04"
@@ -90752,6 +91034,14 @@
     {
       "from": "task:B-18",
       "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "task:B-18",
+      "kind": "related",
       "to": "decision:D-20",
       "via": [
         "E_AUTH_03"
@@ -91116,6 +91406,14 @@
         "POST /auth/login",
         "POST /auth/request-code",
         "POST /auth/sign-up"
+      ]
+    },
+    {
+      "from": "task:B-22",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "POST /auth/login"
       ]
     },
     {
@@ -91613,6 +91911,14 @@
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /users/me"
+      ]
+    },
+    {
+      "from": "task:B-24",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03"
       ]
     },
     {
@@ -115276,6 +115582,26 @@
       "to": "story:meetings"
     },
     {
+      "from": "backend-integration:organizer-account",
+      "kind": "wikilink",
+      "to": "backend-delivery:check-in"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "wikilink",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "wikilink",
+      "to": "story:check-in"
+    },
+    {
+      "from": "backend-integration:organizer-account",
+      "kind": "wikilink",
+      "to": "story:error-contract"
+    },
+    {
       "from": "backend-integration:pincast",
       "kind": "wikilink",
       "to": "story:error-contract"
@@ -117053,6 +117379,11 @@
     {
       "from": "frontend-requirements:organizer-account",
       "kind": "wikilink",
+      "to": "story:check-in"
+    },
+    {
+      "from": "frontend-requirements:organizer-account",
+      "kind": "wikilink",
       "to": "story:error-contract"
     },
     {
@@ -117459,6 +117790,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "backend-delivery:tickets-registration"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-integration:organizer-account"
     },
     {
       "from": "module:dashboard",
@@ -122099,6 +122435,10 @@
       "name": "BD-45 Organizer Account & Team Backend Delivery",
       "type": "backend-delivery"
     },
+    "social-pin/modules/Dashboard/features/Organizer Account & Team/flow/BI-29 Organizer Account & Team Backend Integration.md": {
+      "name": "BI-29 Organizer Account & Team Backend Integration",
+      "type": "backend-integration"
+    },
     "social-pin/modules/Dashboard/features/Organizer Account & Team/flow/FR-45 Organizer Account & Team Frontend Requirements.md": {
       "name": "FR-45 Organizer Account & Team Frontend Requirements",
       "type": "frontend-requirements"
@@ -123659,6 +123999,7 @@
         "frontend-requirements:discover-hub",
         "project:spec-map",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:auth",
         "backend-integration:auth",
@@ -124482,6 +124823,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "story:exhibitor",
@@ -126249,6 +126591,7 @@
         "qa-backend:delegated-admins",
         "backend-integration:post-event",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "story:exhibitor",
         "qa-frontend:companies",
         "project:frontend-contract",
@@ -126924,7 +127267,7 @@
         "frontend-requirements:organizer-account"
       ],
       "deployedTo": [],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -126942,7 +127285,23 @@
         "feature:organizer-account"
       ],
       "path": "social-pin/modules/Dashboard/features/Organizer Account & Team/flow/BD-45 Organizer Account & Team Backend Delivery.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "write lastHereAt (and a scanner's door) on check-in",
+          "to": "backend-delivery:check-in"
+        },
+        {
+          "person": null,
+          "text": "set events.business_id when an event is created, so eventsCount counts",
+          "to": "backend-delivery:event-setup"
+        },
+        {
+          "person": null,
+          "text": "the door scanner as a team role or the EVENT_SCANNER grant, then the role here",
+          "to": "story:check-in"
+        }
+      ],
       "priority": null,
       "related": [
         "task:B-22",
@@ -126952,6 +127311,7 @@
         "backend-delivery:event-setup",
         "story:organizer-account",
         "frontend-requirements:organizer-account",
+        "backend-integration:organizer-account",
         "decision:D-42",
         "feature:companies",
         "feature:exhibitor",
@@ -126975,11 +127335,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "in-progress",
+      "status": "done",
       "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-45 was approved. This is…",
       "tags": [
         "backend-delivery",
-        "backend-delivery/in-progress",
+        "backend-delivery/done",
         "module/dashboard",
         "layer/backend"
       ],
@@ -128924,6 +129284,7 @@
         "project:spec-map",
         "project:frontend-api-guide",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:auth",
         "backend-integration:auth",
@@ -129624,6 +129985,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "task:B-11",
@@ -130960,6 +131322,7 @@
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:tickets-registration",
@@ -131160,6 +131523,7 @@
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:tickets-registration",
@@ -131294,6 +131658,7 @@
         "backend-delivery:exhibitors-booths",
         "backend-delivery:event-analytics",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "qa-frontend:companies",
         "project:frontend-contract",
         "frontend-delivery:exhibitor",
@@ -131850,21 +132215,19 @@
       "updated": null
     },
     "backend-integration:organizer-account": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:organizer-account",
-          "title": "BD-45 Organizer Account & Team Backend Delivery",
-          "why": "BD-45 Organizer Account & Team Backend Delivery is in progress"
-        }
+      "affects": [
+        "frontend-delivery:organizer-account"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BI-29",
       "children": [],
       "code": "organizer-account",
-      "created": null,
+      "created": "2026-12-05",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "backend-delivery:organizer-account"
+      ],
+      "effectiveStatus": "current",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -131881,21 +132244,60 @@
       "parents": [
         "feature:organizer-account"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Organizer Account & Team/flow/BI-29 Organizer Account & Team Backend Integration.md",
       "pending": [],
       "priority": null,
-      "related": [],
+      "related": [
+        "task:B-03",
+        "task:B-18",
+        "task:B-22",
+        "task:B-24",
+        "needs-decision:ND-30",
+        "decision:D-30",
+        "backend-delivery:organizer-account",
+        "frontend-requirements:organizer-account",
+        "story:organizer-account",
+        "decision:D-42",
+        "feature:auth",
+        "feature:companies",
+        "project:frontend-contract",
+        "project:frontend-api-guide",
+        "qa-backend:discover-hub",
+        "backend-integration:events-before",
+        "backend-integration:events-during",
+        "backend-delivery:exhibitor",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
+        "backend-delivery:account",
+        "backend-integration:account",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "frontend-requirements:view-as",
+        "qa-backend:view-as",
+        "frontend-requirements:error-contract",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "qa-backend:companies",
+        "qa-frontend:companies",
+        "project:auth-model"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration organizer-account",
-      "tags": [],
+      "status": "current",
+      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-119 S1–S6. It matches the backend's main as of merge f288a31 (2026-12-05). The screens are on the…",
+      "tags": [
+        "backend-integration",
+        "backend-integration/current",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Integration Template.md",
-      "title": "Organizer Account & Team Backend Integration",
+      "title": "BI-29 Organizer Account & Team Backend Integration",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-05"
     },
     "backend-integration:organizers-oversight": {
       "affects": [],
@@ -135848,6 +136250,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:account",
         "backend-integration:account",
@@ -136733,6 +137136,7 @@
         "decision:D-39",
         "story:operator-panel",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "backend-delivery:organizers-oversight",
@@ -138100,6 +138504,7 @@
         "needs-decision:ND-30",
         "decision:D-30",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:onboarding-imports",
@@ -138526,6 +138931,7 @@
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "story:organizers-oversight",
@@ -140494,9 +140900,10 @@
       "resolution": null,
       "rollup": {
         "approved": 2,
+        "current": 1,
         "decided": 1,
-        "in-progress": 1,
-        "missing": 4,
+        "missing": 3,
+        "partial": 1,
         "verified": 1
       },
       "scope": null,
@@ -144351,13 +144758,7 @@
     },
     "frontend-delivery:organizer-account": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-integration:organizer-account",
-          "title": "Organizer Account & Team Backend Integration",
-          "why": "Organizer Account & Team Backend Integration is not written yet"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "organizer-account",
@@ -147970,6 +148371,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-delivery:account",
@@ -149505,6 +149907,7 @@
         "frontend-requirements:event-setup",
         "frontend-requirements:operator-panel",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "story:organizer-account",
         "feature:auth",
         "story:auth",
@@ -151583,6 +151986,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-delivery:account",
@@ -152102,9 +152506,11 @@
       "resolution": null,
       "rollup": {
         "approved": 18,
+        "current": 1,
         "decided": 7,
-        "in-progress": 18,
-        "missing": 36,
+        "in-progress": 17,
+        "missing": 35,
+        "partial": 1,
         "verified": 7
       },
       "scope": null,
@@ -154552,6 +154958,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:account",
         "backend-integration:account",
@@ -156754,6 +157161,7 @@
         "task:B-01",
         "decision:D-20",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "story:account",
@@ -157376,6 +157784,7 @@
         "frontend-delivery:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "backend-integration:organizer-account",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
@@ -157536,6 +157945,7 @@
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:tickets-registration",
@@ -158874,6 +159284,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:account",
         "qa-backend:rings",
@@ -159404,6 +159815,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "backend-delivery:ring-invitations",
@@ -160257,6 +160669,7 @@
         "qa-backend:post-event",
         "frontend-requirements:pincast",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "backend-integration:auth",
@@ -161037,6 +161450,7 @@
         "backend-delivery:exhibitors-booths",
         "backend-delivery:event-analytics",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "story:exhibitor",
         "qa-frontend:companies",
         "project:frontend-contract",
@@ -161667,13 +162081,7 @@
     },
     "qa-backend:organizer-account": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:organizer-account",
-          "title": "BD-45 Organizer Account & Team Backend Delivery",
-          "why": "BD-45 Organizer Account & Team Backend Delivery is in progress"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "organizer-account",
@@ -163763,6 +164171,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-delivery:account",
@@ -163962,6 +164371,7 @@
         "frontend-requirements:error-contract",
         "project:auth-model",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:auth",
@@ -164239,6 +164649,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:account",
         "qa-backend:rings",
@@ -164598,6 +165009,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "story:exhibitor",
@@ -166954,16 +167366,16 @@
       "rollup": {
         "approved": 64,
         "blocked": 18,
-        "current": 12,
+        "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
         "draft": 16,
         "failing": 1,
-        "in-progress": 64,
-        "missing": 109,
+        "in-progress": 63,
+        "missing": 108,
         "needs-decision": 1,
-        "partial": 22,
+        "partial": 23,
         "passing": 24,
         "ready": 1,
         "reference": 32,
@@ -169781,6 +170193,7 @@
         "story:check-in",
         "story:event-setup",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "decision:D-42",
         "decision:D-01",
@@ -171500,6 +171913,7 @@
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:tickets-registration",
@@ -173004,6 +173418,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "qa-backend:discover-hub",
@@ -173298,6 +173713,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:organizer-account",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-delivery:account",
         "backend-integration:account",
@@ -173481,6 +173897,7 @@
         "needs-decision:ND-20",
         "decision:D-20",
         "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "backend-integration:auth",
