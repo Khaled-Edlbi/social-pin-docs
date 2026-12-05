@@ -61,6 +61,7 @@
     "backend-integration:events-during": "BI-26",
     "backend-integration:exhibitor": "BI-27",
     "backend-integration:files": "BI-03",
+    "backend-integration:organizer-account": "BI-29",
     "backend-integration:photo-library": "BI-13",
     "backend-integration:pincast": "BI-20",
     "backend-integration:post-event": "BI-28",
