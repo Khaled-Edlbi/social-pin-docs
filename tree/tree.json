@@ -140196,7 +140196,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
+        "draft": 1,
         "in-progress": 1,
         "missing": 4
       },
@@ -152530,10 +152531,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 14,
+        "approved": 13,
         "current": 1,
         "decided": 7,
-        "draft": 4,
+        "draft": 5,
         "in-progress": 17,
         "missing": 35,
         "partial": 1,
@@ -167390,13 +167391,13 @@
         }
       ],
       "rollup": {
-        "approved": 60,
+        "approved": 59,
         "blocked": 18,
         "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 20,
+        "draft": 21,
         "failing": 1,
         "in-progress": 63,
         "missing": 108,
@@ -169561,7 +169562,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -169597,18 +169598,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "draft",
       "summary": "The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-123 Exhibitors & Booths Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-09"
     },
     "story:files": {
       "affects": [],
