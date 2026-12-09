@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Check-in · Frontend Requirements
 
+> ⚠ Affected by [[S-124 Check-in Story]] (2026-12-09): S5-S12 added (guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking); the story is back to draft. For /frontend
+
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]

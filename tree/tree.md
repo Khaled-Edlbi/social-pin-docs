@@ -510,7 +510,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [ND-43 What an organizer sees of attendees](social-pin/needs-decisions/ND-43%20What%20an%20organizer%20sees%20of%20attendees.md) (Needs decision)
         - ⚖️ [D-43 An organizer sees only what the attendee gave at registration](social-pin/decisions/D-43%20An%20organizer%20sees%20only%20what%20the%20attendee%20gave%20at%20registration.md) (Decision)
     - 🔵 [F-50 Check-in](social-pin/modules/Dashboard/features/Check-in/F-50%20Check-in.md) (release No release)
-      - 👍 [S-124 Check-in Story](social-pin/modules/Dashboard/features/Check-in/S-124%20Check-in%20Story.md) (User Story)
+      - ✏️ [S-124 Check-in Story](social-pin/modules/Dashboard/features/Check-in/S-124%20Check-in%20Story.md) (User Story)
       - 👍 [FR-50 Check-in Frontend Requirements](social-pin/modules/Dashboard/features/Check-in/flow/FR-50%20Check-in%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🔵 [BD-50 Check-in Backend Delivery](social-pin/modules/Dashboard/features/Check-in/flow/BD-50%20Check-in%20Backend%20Delivery.md) (Backend Delivery)
       - ∅ _Check-in Backend Integration_ (Backend Integration, blocked by BD-50 Check-in Backend Delivery)
