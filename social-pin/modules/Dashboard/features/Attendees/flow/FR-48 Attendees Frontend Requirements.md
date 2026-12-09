@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Attendees · Frontend Requirements
 
+> ⚠ Affected by [[S-122 Attendees Story]] (2026-12-09): S8-S13 added (approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count); the story is back to draft. For /frontend
+
 > Blocked by default until [[S-122 Attendees Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]

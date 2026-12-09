@@ -498,7 +498,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ∅ _Notifications QA Frontend_ (QA Frontend, blocked by FD-23 Notifications Frontend Delivery)
   - 🔵 [M-10 Dashboard Module](social-pin/modules/Dashboard/M-10%20Dashboard%20Module.md)
     - 🔵 [F-48 Attendees](social-pin/modules/Dashboard/features/Attendees/F-48%20Attendees.md) (release No release)
-      - 👍 [S-122 Attendees Story](social-pin/modules/Dashboard/features/Attendees/S-122%20Attendees%20Story.md) (User Story)
+      - ✏️ [S-122 Attendees Story](social-pin/modules/Dashboard/features/Attendees/S-122%20Attendees%20Story.md) (User Story)
         - ✅ [ND-54 Refund rules for paid tickets](social-pin/needs-decisions/ND-54%20Refund%20rules%20for%20paid%20tickets.md) (Needs decision)
           - ⚖️ [D-54 The organizer refunds in full until the event starts](social-pin/decisions/D-54%20The%20organizer%20refunds%20in%20full%20until%20the%20event%20starts.md) (Decision)
       - 👍 [FR-48 Attendees Frontend Requirements](social-pin/modules/Dashboard/features/Attendees/flow/FR-48%20Attendees%20Frontend%20Requirements.md) (Frontend Requirements)
