@@ -10,7 +10,7 @@ screens: [s48, s49, s50, s51, s52]
 owner: "Omar Fostok"
 depends: []
 affects: []
-related: ["S-49 Events Before Story", "FR-22 Events Before Frontend Requirements", "BD-22 Events Before Backend Delivery", "BI-22 Events Before Backend Integration", "FD-25 Event Ring Auto-creation Frontend Delivery", "FD-27 Events During Frontend Delivery", "FD-28 Exhibitor Frontend Delivery", "F-23 Events During", "F-25 Post-Event", "F-27 Payments & Orders", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration", "S-89 Gemma AI Story", "S-59 Exhibitor Story", "GET /events", "GET /events/:id", "GET /events/:id/levels", "GET /events/:id/questions", "POST /events/:id/registrations", E_EVENT_01, E_EVENT_02, E_EVENT_03]
+related: ["S-49 Events Before Story", "FR-22 Events Before Frontend Requirements", "BD-22 Events Before Backend Delivery", "BI-22 Events Before Backend Integration", "FD-25 Event Ring Auto-creation Frontend Delivery", "FD-27 Events During Frontend Delivery", "FD-28 Exhibitor Frontend Delivery", "F-23 Events During", "F-25 Post-Event", "F-49 Exhibitors & Booths", "F-27 Payments & Orders", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-43 An organizer sees only what the attendee gave at registration", "S-89 Gemma AI Story", "S-59 Exhibitor Story", "GET /events", "GET /events/:id", "GET /events/:id/levels", "GET /events/:id/questions", "POST /events/:id/registrations", E_EVENT_01, E_EVENT_02, E_EVENT_03]
 pending: ["[[BD-22 Events Before Backend Delivery]]: S4 · booking for my team shows Coming soon, until the team booking is built", "[[F-27 Payments & Orders]]: S7 · a paid level shows Not on sale yet, until the shared checkout exists"]
 created: 2026-11-30
 updated: 2026-12-09
@@ -30,7 +30,7 @@ What the client has for the visitor's path before an event, **on the real API** 
 | Screen | State | Note |
 |---|---|---|
 | [[Screen Index#s48\|s48]] Events tab (S1) | ✅ API | *Discover* and *My events* (`GET /events?view=discover`, `GET /events?view=mine`), with search, the category chips and the filter sheet. |
-| [[Screen Index#s49\|s49]] Event landing (S2) | ✅ API | Read from `GET /events/:id`; the schedule in **the event's timezone**; the bottom action chosen from the event's flags. "You exhibit" opens the owner's **real booth** ([[FD-28 Exhibitor Frontend Delivery\|FD-28]]). The Exhibitors, Talks and Floor map tiles, *Copy link*, *Add to calendar* and the recap say "Coming soon" (see Deviations). *Enter event mode* still opens the demo hub ([[FD-27 Events During Frontend Delivery\|FD-27]]). |
+| [[Screen Index#s49\|s49]] Event landing (S2) | ✅ API | Read from `GET /events/:id`; the schedule in **the event's timezone**; the bottom action chosen from the event's flags. "You exhibit" opens the owner's **booth invitations and analytics** ([[FD-28 Exhibitor Frontend Delivery\|FD-28]]). For someone registered, the Exhibitors and Talks tiles lead into event mode, and *Enter event mode* opens the real event mode (`b21fd8d`, [[FD-27 Events During Frontend Delivery\|FD-27]]). The Floor map tile, *Copy link*, *Add to calendar* and the recap say "Coming soon" (see Deviations). |
 | [[Screen Index#s50\|s50]] Choose access (S3) | ✅ API | The levels (`GET /events/:id/levels`), the sessions, and *Compare* built from each level's includes. |
 | s50 · My team (S4) | 🟡 not built | "Coming soon" (`pending`). |
 | s50a · The organizer's questions (S5) | ✅ API | The organizer's questions (`GET /events/:id/questions`), pre-filled **only from the Pin's work fields**. |
@@ -55,16 +55,16 @@ What the client has for the visitor's path before an event, **on the real API** 
 
 ## Deviations from the story or the integration note
 
-- **"Coming soon" on s49** for the Exhibitors, Talks and Floor map tiles, *Copy link*, *Add to calendar* and the recap, until [[F-23 Events During]] and [[F-25 Post-Event]].
-- ***Enter event mode*** still opens the demo hub, until [[FD-27 Events During Frontend Delivery|FD-27]].
+- **"Coming soon" on s49** for the Floor map tile (the map is [[F-49 Exhibitors & Booths]]'s, [[FD-27 Events During Frontend Delivery|FD-27]] S4), *Copy link*, *Add to calendar* and the recap ([[F-25 Post-Event]]).
 
 ## Not done yet
 
 - S4 booking for my team → [[BD-22 Events Before Backend Delivery]] (`pending`).
 - S7 paying for a level through the shared checkout → [[F-27 Payments & Orders]] (`pending`).
-- The s49 tiles and actions listed in Deviations → F-23, F-25; event mode → FD-27.
+- The s49 tile and actions listed in Deviations → F-49, F-25.
 
 ## Log
 
 - 2026-11-30 · `main` @ `4432a60`, `4912ec8` (social_pin, local, not pushed) · s52 without the referral link; s51 and the team summary on the simulated checkout (Pay, Fail, Paying…, retry, simulated mark, not on sale in production), no method choice and no codes; s50's Exhibitor team level not bought here; the questions with no interests picked and an empty "hoping" answer; s49's exhibitor panel only for an exhibitor · S-49 S2–S8 · s48–s52 on demo data (TechSummit '26) · flagged nothing
 - 2026-12-09 · `main` @ `71d3243` (social_pin) · S-49 S1, S2, S3, S5, S6, S8 on the API (BI-22): s48 Discover and My events with search, categories and the filter sheet; s49 from `GET /events/:id`, the schedule in the event's timezone, the bottom action from its flags, "You exhibit" opening the owner's real booth; s50 levels, sessions and *Compare* from each level's includes; s50a the organizer's questions pre-filled only from the Pin's work fields; the free RSVP with an `Idempotency-Key` reused on retry, `E_EVENT_01/02/03` handled; s52 · `todo` → `done`; two `pending` entries (S4 → BD-22, S7 → F-27) · cleared BD-22's flag of 2026-12-01, now covered here · flagged nothing
+- 2026-12-09 · `main` @ `b21fd8d` (social_pin) · s49: for someone registered, the Exhibitors and Talks tiles lead into event mode, and *Enter event mode* opens the real event mode ([[FD-27 Events During Frontend Delivery|FD-27]]); "You exhibit" recorded as opening the owner's booth invitations and analytics · the two deviations narrowed to the Floor map tile (F-49), *Copy link*, *Add to calendar* and the recap (F-25) · flagged nothing

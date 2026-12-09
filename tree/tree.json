@@ -10302,7 +10302,7 @@
     },
     "concepts": 489,
     "decisions": 52,
-    "edges": 14354,
+    "edges": 14355,
     "features": 48,
     "layerNotes": 217,
     "modules": 9,
@@ -48512,6 +48512,11 @@
       "from": "frontend-delivery:events-before",
       "kind": "related",
       "to": "feature:events-during"
+    },
+    {
+      "from": "frontend-delivery:events-before",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
     },
     {
       "from": "frontend-delivery:events-before",
@@ -140355,6 +140360,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "frontend-delivery:events-before",
         "backend-delivery:events-during",
         "frontend-delivery:events-during",
         "frontend-requirements:events-during",
@@ -144370,6 +144376,7 @@
         "frontend-delivery:exhibitor",
         "feature:events-during",
         "feature:post-event",
+        "feature:exhibitors-booths",
         "feature:payments",
         "decision:D-44",
         "decision:D-43",
