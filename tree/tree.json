@@ -408,6 +408,7 @@
     "ND-52 What an exhibitor's stand team gets": "needs-decision:ND-52",
     "ND-53 A team booking's freed seat": "needs-decision:ND-53",
     "ND-54 Refund rules for paid tickets": "needs-decision:ND-54",
+    "ND-55 Parent and child events": "needs-decision:ND-55",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -863,6 +864,7 @@
     "ND-52": "needs-decision:ND-52",
     "ND-53": "needs-decision:ND-53",
     "ND-54": "needs-decision:ND-54",
+    "ND-55": "needs-decision:ND-55",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -10471,7 +10473,7 @@
     }
   },
   "counts": {
-    "blocked": 18,
+    "blocked": 19,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 48,
@@ -10481,7 +10483,7 @@
       "frontend-delivery": 27,
       "frontend-requirements": 48,
       "module": 9,
-      "needs-decision": 52,
+      "needs-decision": 53,
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
@@ -10490,18 +10492,18 @@
     },
     "byLayer": {
       "backend": 80,
-      "business": 248,
+      "business": 249,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 497,
-    "decisions": 52,
-    "edges": 14894,
+    "decisions": 53,
+    "edges": 14904,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
-    "notes": 481,
+    "notes": 482,
     "partial": 27,
     "placeholders": 170,
     "records": 51
@@ -12507,6 +12509,31 @@
       "to": "story:onboarding-imports"
     },
     {
+      "from": "needs-decision:ND-55",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "needs-decision:ND-55",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "needs-decision:ND-55",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-55",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-55",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
       "from": "project:agent-protocol",
       "kind": "affects",
       "to": "project:admin-agent"
@@ -13882,6 +13909,11 @@
       "to": "story:onboarding-imports"
     },
     {
+      "from": "needs-decision:ND-55",
+      "kind": "blocks",
+      "to": "feature:event-settings"
+    },
+    {
       "from": "story:activities",
       "kind": "blocks",
       "to": "frontend-requirements:activities"
@@ -14550,6 +14582,11 @@
       "from": "needs-decision:ND-54",
       "kind": "decision",
       "to": "story:attendees"
+    },
+    {
+      "from": "needs-decision:ND-55",
+      "kind": "decision",
+      "to": "feature:event-settings"
     },
     {
       "from": "backend-delivery:attendees",
@@ -66872,6 +66909,16 @@
       "to": "story:tickets-registration"
     },
     {
+      "from": "needs-decision:ND-55",
+      "kind": "related",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-55",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
       "from": "project:admin-agent",
       "kind": "related",
       "to": "project:agent-protocol"
@@ -116332,6 +116379,11 @@
     {
       "from": "feature:event-settings",
       "kind": "tree",
+      "to": "needs-decision:ND-55"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
       "to": "qa-backend:event-settings"
     },
     {
@@ -127576,6 +127628,10 @@
     },
     "social-pin/needs-decisions/ND-54 Refund rules for paid tickets.md": {
       "name": "ND-54 Refund rules for paid tickets",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-55 Parent and child events.md": {
+      "name": "ND-55 Parent and child events",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -144806,6 +144862,7 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:meetings",
+        "needs-decision:ND-55",
         "story:payments",
         "story:event-setup",
         "backend-delivery:event-ring-auto",
@@ -144860,7 +144917,13 @@
         "feature:meeting-settings",
         "feature:feedback-certificates"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "needs-decision:ND-55",
+          "title": "ND-55 Parent and child events",
+          "why": "needs decision ND-55 (open)"
+        }
+      ],
       "card": "F-52",
       "children": [
         "story:event-settings",
@@ -144869,7 +144932,8 @@
         "backend-integration:event-settings",
         "qa-backend:event-settings",
         "frontend-delivery:event-settings",
-        "qa-frontend:event-settings"
+        "qa-frontend:event-settings",
+        "needs-decision:ND-55"
       ],
       "code": "event-settings",
       "created": "2026-12-09",
@@ -144878,7 +144942,7 @@
         "feature:event-setup"
       ],
       "dir": "social-pin/modules/Dashboard/features/Event Settings & Templates",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -144920,7 +144984,8 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "missing": 7,
+        "needs-decision": 1
       },
       "scope": null,
       "screens": [],
@@ -145083,6 +145148,7 @@
         "project:api-conventions",
         "project:spec-map",
         "needs-decision:ND-44",
+        "needs-decision:ND-55",
         "story:payments",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
@@ -159389,13 +159455,15 @@
       "resolution": null,
       "rollup": {
         "approved": 11,
+        "blocked": 1,
         "current": 1,
         "decided": 7,
         "draft": 7,
         "in-progress": 17,
         "missing": 98,
+        "needs-decision": 1,
         "partial": 1,
-        "todo": 9,
+        "todo": 8,
         "verified": 7
       },
       "scope": null,
@@ -163527,6 +163595,67 @@
       "title": "ND-54 Refund rules for paid tickets",
       "unmet": [],
       "updated": "2026-12-04"
+    },
+    "needs-decision:ND-55": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "feature:attendees",
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:event-settings"
+      ],
+      "card": "ND-55",
+      "children": [],
+      "code": "ND-55",
+      "created": "2026-12-09",
+      "deadline": null,
+      "decider": "Omar Fostok",
+      "depends": [],
+      "effectiveStatus": "needs-decision",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-settings"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "needs-decision:ND-55",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": "social-pin/needs-decisions/ND-55 Parent and child events.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:event-ring-auto",
+        "feature:events-before"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Whether an event can hold child events: an umbrella event (a season, a festival week, a multi-venue festival) made of separate events, each with its own tickets, attendee list and reports, plus…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-55 Parent and child events",
+      "unmet": [],
+      "updated": "2026-12-09"
     },
     "project:admin-agent": {
       "affects": [],
@@ -175290,7 +175419,7 @@
       ],
       "rollup": {
         "approved": 57,
-        "blocked": 18,
+        "blocked": 19,
         "current": 12,
         "decided": 51,
         "delivered": 23,
@@ -175299,12 +175428,12 @@
         "failing": 2,
         "in-progress": 63,
         "missing": 170,
-        "needs-decision": 1,
+        "needs-decision": 2,
         "partial": 27,
         "passing": 24,
         "ready": 1,
         "reference": 32,
-        "todo": 11,
+        "todo": 10,
         "verified": 55
       },
       "scope": null,
