@@ -348,7 +348,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 🔵 [BI-27 Exhibitor Backend Integration](social-pin/modules/Events/features/Exhibitor/flow/BI-27%20Exhibitor%20Backend%20Integration.md) (Backend Integration)
         - ✅ [B-34 Discoverable switch turns on for any string](social-pin/bugs/B-34%20Discoverable%20switch%20turns%20on%20for%20any%20string.md) (bug, Fixed, High)
       - 🔴 [QB-24 Exhibitor QA Backend](social-pin/modules/Events/features/Exhibitor/flow/QB-24%20Exhibitor%20QA%20Backend.md) (QA Backend, 1 story part unmet)
-      - 🟡 [FD-28 Exhibitor Frontend Delivery](social-pin/modules/Events/features/Exhibitor/flow/FD-28%20Exhibitor%20Frontend%20Delivery.md) (Frontend Delivery, 4 pending notes)
+      - 🟡 [FD-28 Exhibitor Frontend Delivery](social-pin/modules/Events/features/Exhibitor/flow/FD-28%20Exhibitor%20Frontend%20Delivery.md) (Frontend Delivery, 3 pending notes)
       - 🔴 [QF-12 Exhibitor QA Frontend](social-pin/modules/Events/features/Exhibitor/flow/QF-12%20Exhibitor%20QA%20Frontend.md) (QA Frontend, 4 pending notes, 1 story part unmet)
       - ✅ [ND-51 What an exhibitor sees of the people at their booth](social-pin/needs-decisions/ND-51%20What%20an%20exhibitor%20sees%20of%20the%20people%20at%20their%20booth.md) (Needs decision)
         - ⚖️ [D-51 A lead is someone who connected or met](social-pin/decisions/D-51%20A%20lead%20is%20someone%20who%20connected%20or%20met.md) (Decision)

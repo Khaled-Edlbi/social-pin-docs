@@ -11,7 +11,7 @@ owner: "Omar Fostok"
 depends: []
 affects: []
 related: ["S-59 Exhibitor Story", "FR-24 Exhibitor Frontend Requirements", "BD-24 Exhibitor Backend Delivery", "BI-27 Exhibitor Backend Integration", "BI-21 Companies Backend Integration", "BI-17 Ring Invitations & Join Backend Integration", "D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-16 Files load from signed links that expire in 15 minutes", "B-34 Discoverable switch turns on for any string", "FD-20 Companies Frontend Delivery", "FD-26 Events Before Frontend Delivery", "FD-27 Events During Frontend Delivery", "S-64 Meetings Story", "F-27 Payments & Orders", "F-49 Exhibitors & Booths"]
-pending: ["[[S-64 Meetings Story]]: s64 incoming meetings at the booth are still demo data, until the meetings routes", "[[FD-26 Events Before Frontend Delivery]]: the exhibitor tools on s49 and s53 still open the demo s64 and s65; they open the real booth once amExhibitor and the event are read from GET /events/:id", "[[FD-27 Events During Frontend Delivery]]: the deck and video views (POST /events/:id/exhibitors/:exhibitorId/views) are wired in the app but not called, until s55 reads the real stand", "[[F-27 Payments & Orders]]: a paid booth shows Not on sale yet and offers no Accept, until the shared checkout exists"]
+pending: ["[[S-64 Meetings Story]]: s64 incoming meetings at the booth are still demo data, until the meetings routes", "[[FD-27 Events During Frontend Delivery]]: the exhibitor tools in event mode (s53) are not recorded as opening the real booth yet (s49's shipped in 71d3243)", "[[F-27 Payments & Orders]]: a paid booth shows Not on sale yet and offers no Accept, until the shared checkout exists"]
 created: 2026-11-30
 updated: 2026-12-09
 tags: [frontend-delivery, frontend-delivery/done, module/events, layer/frontend]
@@ -35,7 +35,7 @@ What the client has for the exhibitor on `social_pin`, **on the real API** ([[BI
 | One invitation (S3, S5) | ✅ API | *Accept* (a free booth, after a confirm) or *Decline* (confirmed, final); the answer is the new row; `E_EXHIBITOR_01` reads the row again with no error. **A paid booth shows "Not on sale yet"** and offers no *Accept* (`E_EVENT_04`, until [[F-27 Payments & Orders\|F-27]]). Once accepted: the booth, or "Your booth is not assigned yet"; the payment ("Free booth · nothing to pay", "{price} · paid", a simulated one "{price} · test payment, no money moved", a failed one); the team on the stand; **Discoverable via Gemma**, off unless the row says on, saved as a JSON boolean and shown as the server answers ([[B-34 Discoverable switch turns on for any string\|B-34]]); *Booth analytics*; each file request with *Upload* (`POST /files`, then `PUT …/file-requests/:requestId`), progress, cancel and *Try again*, the sent file's name, its signed link read again after 14 minutes ([[D-16 Files load from signed links that expire in 15 minutes\|D-16]]). No "Message the organizer". |
 | [[Screen Index#s65\|s65]] Booth analytics (S6) | ✅ API | The day's counts (QR scans, Rings opened, deck views, video views) and the 24 hours, never who ([[D-51 A lead is someone who connected or met\|D-51]]); the event's days in the picker, the server's default day first; the day on screen stays while another loads. "Leads · connected or met you", 20 at a time, newest first, **each with every key its card shows** (headline, role, company, location, email, phone, links) and nothing else, "!pinname" when there is no name. *Export leads*: the server's CSV, fetched once, to the share sheet as sent. |
 | [[Screen Index#s64\|s64]] Incoming meetings (S4) | 🟡 demo | Unchanged: the demo requests. The *Discoverable via Gemma* switch is gone from here (see Deviations). Its *See booth analytics* still opens the demo s65. |
-| Exhibitor tools | 🟡 demo | "You exhibit · Booth A07" on the event landing and event mode still opens the demo s64 and s65 ([[FD-26 Events Before Frontend Delivery\|FD-26]]). |
+| Exhibitor tools | ✅ API (s49) | "You exhibit" on the event landing opens the owner's booth invitations and analytics (`71d3243`, [[FD-26 Events Before Frontend Delivery\|FD-26]]). In event mode (s53): not recorded yet (`pending`, [[FD-27 Events During Frontend Delivery\|FD-27]]). |
 
 ## Calls made
 
@@ -55,7 +55,7 @@ What the client has for the exhibitor on `social_pin`, **on the real API** ([[BI
 | `GET …/events/:eventId/analytics?day=` | s65 | an answer for a day no longer asked for is dropped |
 | `GET …/events/:eventId/leads?limit=&skip=` | s65 | 20 a page; a pull reads the first page again even while another page loads, whose answer is then dropped |
 | `GET …/events/:eventId/leads.csv` | s65 *Export leads* | bytes as sent, never cached |
-| `POST /events/:id/exhibitors/:exhibitorId/views` | not called yet | the use case is in the app (fire and forget, never retried, only `DECK` or `VIDEO` by the material's type); s55 calls it with [[FD-27 Events During Frontend Delivery\|FD-27]] |
+| `POST /events/:id/exhibitors/:exhibitorId/views` | s55, the deck or the video opened (`b21fd8d`, [[FD-27 Events During Frontend Delivery\|FD-27]]) | fire and forget, never retried, only `DECK` or `VIDEO` by the material's type |
 
 ## State kept on the client
 
@@ -75,11 +75,11 @@ What the client has for the exhibitor on `social_pin`, **on the real API** ([[BI
 ## Not done yet
 
 - s64 incoming meetings at the booth → [[S-64 Meetings Story]] (`pending`).
-- The exhibitor tools on s49 and s53 opening the real booth, with `amExhibitor` → [[FD-26 Events Before Frontend Delivery]] (`pending`).
-- The deck and video views sent from s55 → [[FD-27 Events During Frontend Delivery]] (`pending`).
+- The exhibitor tools in event mode (s53) opening the real booth → [[FD-27 Events During Frontend Delivery]] (`pending`).
 - Paying for a booth through the shared checkout → [[F-27 Payments & Orders]] (`pending`).
 
 ## Log
 
 - 2026-11-30 · `main` @ `423f1dc` (social_pin, pushed) · s65 names only leads ("Leads · connected or met you": connected with you / met you at the booth), counts everything else ("Counted, never named"), bases the leads export on the leads, and drops "Message the organizer" · S-59 S3, S6 · D-51 · s63, s64, s65 on demo data · flagged nothing
 - 2026-12-09 · `main` @ `081ac8d` (social_pin) · S-59 S1, S2, S3, S5, S6 on the API (BI-27): s63 the setup saving as it goes, the team on the stand, booth invitations and one invitation (accept a free booth, decline, the booth, the payment, a file per request, Discoverable), s65 analytics, leads and the CSV; review fixes the same day (a failed upload never clears the logo, a simulated payment marked, leads with every key their card shows, no stale day or leads page) · `todo` → `done`; four `pending` entries (S-64, FD-26, FD-27, F-27) · cleared BD-24's three flags of 2026-12-03, now covered here
+- 2026-12-09 · `main` @ `71d3243`, `b21fd8d` (social_pin) · two `pending` entries settled by other deliveries: "You exhibit" on s49 opens the owner's booth invitations and analytics (`71d3243`, [[FD-26 Events Before Frontend Delivery|FD-26]]); s55 reports deck and video views (`b21fd8d`, [[FD-27 Events During Frontend Delivery|FD-27]]). The FD-26 entry narrowed to event mode (s53), now addressed to FD-27; the FD-27 views entry removed. Three `pending` left (S-64, FD-27 s53, F-27) · flagged nothing
