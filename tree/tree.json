@@ -424,6 +424,7 @@
     "QF-09 Photo Library QA Frontend": "qa-frontend:photo-library",
     "QF-10 Companies QA Frontend": "qa-frontend:companies",
     "QF-11 Delegated Admins QA Frontend": "qa-frontend:delegated-admins",
+    "QF-12 Exhibitor QA Frontend": "qa-frontend:exhibitor",
     "Ring Access Model": "project:ring-access-model",
     "S-01 Account Story": "story:account",
     "S-02 Auth & Sign-up Story": "story:auth",
@@ -883,6 +884,7 @@
     "QF-09": "qa-frontend:photo-library",
     "QF-10": "qa-frontend:companies",
     "QF-11": "qa-frontend:delegated-admins",
+    "QF-12": "qa-frontend:exhibitor",
     "S-01": "story:account",
     "S-02": "story:auth",
     "S-03": "story:counts",
@@ -1744,6 +1746,7 @@
         "qa-backend:companies",
         "qa-backend:exhibitor",
         "qa-frontend:companies",
+        "qa-frontend:exhibitor",
         "story:exhibitor"
       ],
       "owner": null
@@ -1861,7 +1864,8 @@
         "project:frontend-contract",
         "qa-backend:companies",
         "qa-backend:exhibitor",
-        "qa-frontend:companies"
+        "qa-frontend:companies",
+        "qa-frontend:exhibitor"
       ],
       "owner": null
     },
@@ -1881,7 +1885,8 @@
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
         "project:frontend-contract",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": null
     },
@@ -1898,7 +1903,8 @@
         "frontend-delivery:exhibitor",
         "project:frontend-api-guide",
         "project:frontend-contract",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": null
     },
@@ -2033,7 +2039,8 @@
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
         "project:frontend-contract",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": null
     },
@@ -2121,7 +2128,8 @@
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
         "project:frontend-contract",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": null
     },
@@ -2170,7 +2178,8 @@
         "frontend-delivery:exhibitor",
         "project:frontend-api-guide",
         "project:frontend-contract",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": null
     },
@@ -2294,6 +2303,7 @@
         "qa-backend:profiles",
         "qa-backend:ring-projection",
         "qa-frontend:delegated-admins",
+        "qa-frontend:exhibitor",
         "qa-frontend:photo-library",
         "story:files",
         "story:photo-library",
@@ -6288,7 +6298,8 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": "feature:exhibitor"
     },
@@ -6930,7 +6941,8 @@
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": "feature:exhibitor"
     },
@@ -6968,7 +6980,8 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "project:frontend-api-guide",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "owner": "feature:exhibitor"
     },
@@ -7271,6 +7284,7 @@
         "qa-backend:files",
         "qa-backend:photo-library",
         "qa-backend:profiles",
+        "qa-frontend:exhibitor",
         "qa-frontend:photo-library",
         "story:files",
         "story:photo-library",
@@ -9857,6 +9871,7 @@
         "frontend-requirements:exhibitor",
         "needs-decision:ND-52",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "story:companies",
         "story:exhibitor",
         "task:B-34"
@@ -9880,6 +9895,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:meetings",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "story:exhibitor",
         "story:meetings",
         "task:B-34"
@@ -9901,6 +9917,7 @@
         "frontend-requirements:exhibitor",
         "needs-decision:ND-51",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "story:exhibitor",
         "task:B-34"
       ],
@@ -10242,7 +10259,7 @@
       "needs-decision": 52,
       "project": 28,
       "qa-backend": 23,
-      "qa-frontend": 8,
+      "qa-frontend": 9,
       "story": 48,
       "task": 34
     },
@@ -10250,18 +10267,18 @@
       "backend": 70,
       "business": 239,
       "frontend": 79,
-      "qa": 31,
+      "qa": 32,
       "shared": 10
     },
     "concepts": 488,
     "decisions": 52,
-    "edges": 14201,
+    "edges": 14265,
     "features": 48,
-    "layerNotes": 216,
+    "layerNotes": 217,
     "modules": 9,
-    "notes": 461,
+    "notes": 462,
     "partial": 23,
-    "placeholders": 118,
+    "placeholders": 117,
     "records": 51
   },
   "deadlines": {
@@ -12314,6 +12331,11 @@
       "from": "qa-frontend:counts",
       "kind": "affects",
       "to": "story:counts"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "affects",
+      "to": "story:exhibitor"
     },
     {
       "from": "qa-frontend:photo-library",
@@ -14946,6 +14968,16 @@
       "to": "frontend-delivery:discover-hub"
     },
     {
+      "from": "qa-frontend:exhibitor",
+      "kind": "depends",
+      "to": "frontend-delivery:exhibitor"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "depends",
+      "to": "story:exhibitor"
+    },
+    {
       "from": "qa-frontend:photo-library",
       "kind": "depends",
       "to": "frontend-delivery:photo-library"
@@ -15396,6 +15428,11 @@
       "to": "qa-frontend:discover-hub"
     },
     {
+      "from": "frontend-delivery:exhibitor",
+      "kind": "flow",
+      "to": "qa-frontend:exhibitor"
+    },
+    {
       "from": "frontend-delivery:photo-library",
       "kind": "flow",
       "to": "qa-frontend:photo-library"
@@ -15744,6 +15781,11 @@
       "from": "qa-frontend:discover-hub",
       "kind": "flow",
       "to": "story:discover-hub"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "flow",
+      "to": "story:exhibitor"
     },
     {
       "from": "qa-frontend:photo-library",
@@ -16159,6 +16201,26 @@
       "from": "qa-frontend:discover-hub",
       "kind": "pending",
       "to": "task:B-30"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "pending",
+      "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "pending",
+      "to": "frontend-delivery:events-before"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "pending",
+      "to": "frontend-delivery:events-during"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "pending",
+      "to": "story:meetings"
     },
     {
       "from": "qa-frontend:pincast",
@@ -23633,6 +23695,27 @@
     {
       "from": "backend-delivery:exhibitor",
       "kind": "related",
+      "to": "qa-frontend:exhibitor",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_BUSINESS_09",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_EXHIBITOR_04",
+        "E_FILE_04",
+        "GET /businesses/:id/event-invitations",
+        "PATCH /businesses/:id",
+        "PATCH /businesses/:id/events/:eventId",
+        "POST /businesses",
+        "POST /businesses/:id/finish",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor",
+      "kind": "related",
       "to": "qa-frontend:photo-library",
       "via": [
         "E_FILE_04",
@@ -24023,6 +24106,14 @@
       "via": [
         "E_FILE_01",
         "GET /files/content/:token"
+      ]
+    },
+    {
+      "from": "backend-delivery:files",
+      "kind": "related",
+      "to": "qa-frontend:exhibitor",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -37472,6 +37563,27 @@
       "to": "qa-frontend:delegated-admins",
       "via": [
         "E_FILE_04"
+      ]
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "related",
+      "to": "qa-frontend:exhibitor",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_BUSINESS_09",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_EXHIBITOR_04",
+        "E_FILE_04",
+        "GET /businesses/:id/event-invitations",
+        "PATCH /businesses/:id",
+        "PATCH /businesses/:id/events/:eventId",
+        "POST /businesses",
+        "POST /businesses/:id/finish",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -58471,6 +58583,14 @@
     {
       "from": "frontend-requirements:profiles",
       "kind": "related",
+      "to": "qa-frontend:exhibitor",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:profiles",
+      "kind": "related",
       "to": "story:account",
       "via": [
         "GET /profiles",
@@ -72114,6 +72234,25 @@
     {
       "from": "qa-backend:exhibitor",
       "kind": "related",
+      "to": "qa-frontend:exhibitor",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_BUSINESS_09",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_EXHIBITOR_04",
+        "E_FILE_04",
+        "PATCH /businesses/:id",
+        "PATCH /businesses/:id/events/:eventId",
+        "POST /businesses",
+        "POST /businesses/:id/finish"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
       "to": "qa-frontend:photo-library",
       "via": [
         "E_FILE_04",
@@ -83511,6 +83650,412 @@
       ]
     },
     {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:companies",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:events-before",
+      "via": [
+        "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:profiles",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:ring-projection",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:companies",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:events-before",
+      "via": [
+        "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:events-during",
+      "via": [
+        "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:files",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:photo-library",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:profiles",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:ring-projection",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "decision:D-16"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:companies",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:delegated-admins",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:events-before"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:events-during"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:exhibitor",
+      "via": [
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_BUSINESS_09",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_EXHIBITOR_04",
+        "GET /businesses/:id/event-invitations",
+        "PATCH /businesses/:id",
+        "PATCH /businesses/:id/events/:eventId",
+        "POST /businesses",
+        "POST /businesses/:id/finish",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-delivery:photo-library",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:companies",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "POST /businesses"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:delegated-admins",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:events-during",
+      "via": [
+        "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_FILE_04",
+        "GET /businesses/:id/event-invitations",
+        "PATCH /businesses/:id",
+        "POST /businesses",
+        "POST /businesses/:id/finish",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:files",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:photo-library",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:ring-projection",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_BUSINESS_09",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_EXHIBITOR_04",
+        "E_FILE_04",
+        "PATCH /businesses/:id",
+        "POST /businesses",
+        "POST /businesses/:id/finish",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07",
+        "E_BUSINESS_08",
+        "E_BUSINESS_09",
+        "E_EVENT_04",
+        "E_EXHIBITOR_01",
+        "E_EXHIBITOR_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-backend:companies",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-backend:files",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-backend:photo-library",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-backend:profiles",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-backend:ring-projection",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-frontend:companies",
+      "via": [
+        "E_BUSINESS_01",
+        "E_BUSINESS_07"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-frontend:delegated-admins",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "qa-frontend:photo-library",
+      "via": [
+        "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "story:exhibitor",
+      "via": [
+        "E_BUSINESS_01"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "story:files",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "story:meetings"
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "story:ring-projection",
+      "via": [
+        "E_FILE_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "task:B-34"
+    },
+    {
       "from": "qa-frontend:photo-library",
       "kind": "related",
       "to": "backend-delivery:auth",
@@ -87159,6 +87704,14 @@
       "from": "task:B-07",
       "kind": "related",
       "to": "qa-backend:profiles",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "task:B-07",
+      "kind": "related",
+      "to": "qa-frontend:exhibitor",
       "via": [
         "POST /files"
       ]
@@ -117207,6 +117760,11 @@
     {
       "from": "module:events",
       "kind": "wikilink",
+      "to": "qa-frontend:exhibitor"
+    },
+    {
+      "from": "module:events",
+      "kind": "wikilink",
       "to": "story:event-ring-auto"
     },
     {
@@ -119925,6 +120483,11 @@
       "to": "story:notifications"
     },
     {
+      "from": "qa-frontend:exhibitor",
+      "kind": "wikilink",
+      "to": "backend-integration:ring-invitations"
+    },
+    {
       "from": "qa-frontend:pincast",
       "kind": "wikilink",
       "to": "story:notifications"
@@ -121669,6 +122232,10 @@
     "social-pin/modules/Events/features/Exhibitor/flow/QB-24 Exhibitor QA Backend.md": {
       "name": "QB-24 Exhibitor QA Backend",
       "type": "qa-backend"
+    },
+    "social-pin/modules/Events/features/Exhibitor/flow/QF-12 Exhibitor QA Frontend.md": {
+      "name": "QF-12 Exhibitor QA Frontend",
+      "type": "qa-frontend"
     },
     "social-pin/modules/Events/features/Post-Event/F-25 Post-Event.md": {
       "name": "F-25 Post-Event",
@@ -123725,6 +124292,7 @@
         "backend-integration:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -125156,6 +125724,7 @@
         "qa-backend:post-event",
         "project:frontend-contract",
         "frontend-delivery:events-before",
+        "qa-frontend:exhibitor",
         "qa-frontend:account",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -125360,6 +125929,7 @@
         "project:docs-tree",
         "project:frontend-agent-prompt",
         "frontend-delivery:events-during",
+        "qa-frontend:exhibitor",
         "qa-frontend:counts",
         "backend-delivery:ring-members",
         "backend-delivery:ring-projection",
@@ -125482,6 +126052,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
         "backend-delivery:companies",
@@ -125670,6 +126241,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-integration:photo-library",
@@ -126776,6 +127348,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -127407,6 +127980,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "qa-frontend:account",
         "backend-delivery:files",
         "backend-integration:files",
@@ -128728,6 +129302,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
@@ -130142,6 +130717,7 @@
         "frontend-requirements:delegated-admins",
         "frontend-requirements:ring-invitations",
         "project:frontend-passwordless-migration",
+        "qa-frontend:exhibitor",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -130338,6 +130914,7 @@
         "frontend-requirements:companies",
         "frontend-requirements:ring-invitations",
         "project:frontend-passwordless-migration",
+        "qa-frontend:exhibitor",
         "qa-frontend:counts",
         "backend-delivery:ring-members",
         "frontend-delivery:ring-members",
@@ -130432,6 +131009,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
         "feature:companies",
@@ -130596,6 +131174,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "qa-frontend:account",
         "backend-delivery:files",
         "decision:D-02",
@@ -131182,6 +131761,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -131724,6 +132304,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-backend:account",
         "qa-frontend:account",
@@ -132231,6 +132812,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-backend:account",
         "qa-frontend:account",
@@ -133990,6 +134572,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-delivery:files",
         "backend-delivery:photo-library",
         "frontend-delivery:photo-library",
@@ -136080,6 +136663,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "story:exhibitor"
       ],
       "release": null,
@@ -136616,6 +137200,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:post-event",
         "backend-integration:post-event",
         "frontend-requirements:post-event",
@@ -136693,7 +137278,8 @@
         "backend-delivery:exhibitor",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
-        "qa-backend:exhibitor"
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -138811,8 +139397,7 @@
         "current": 1,
         "decided": 2,
         "done": 1,
-        "failing": 1,
-        "missing": 1,
+        "failing": 2,
         "partial": 2,
         "verified": 2
       },
@@ -139785,7 +140370,8 @@
         "story:tickets-registration",
         "story:events-before",
         "backend-delivery:exhibitor",
-        "frontend-delivery:exhibitor"
+        "frontend-delivery:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -141824,6 +142410,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-requirements:files",
         "qa-backend:files",
         "backend-integration:photo-library",
@@ -142245,6 +142832,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -142807,7 +143395,8 @@
         "story:gemma",
         "story:exhibitor",
         "frontend-delivery:events-during",
-        "frontend-delivery:exhibitor"
+        "frontend-delivery:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -142872,7 +143461,8 @@
         "decision:D-44",
         "story:pincast",
         "story:gemma",
-        "frontend-delivery:exhibitor"
+        "frontend-delivery:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "release": null,
       "resolution": null,
@@ -142982,6 +143572,7 @@
         "feature:payments",
         "feature:exhibitors-booths",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:auth",
         "backend-delivery:counts",
@@ -143738,6 +144329,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "qa-frontend:account",
         "backend-delivery:files",
         "backend-integration:files",
@@ -146049,6 +146641,7 @@
         "backend-integration:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -146685,6 +147278,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -147582,6 +148176,7 @@
         "backend-integration:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:post-event",
         "backend-integration:post-event",
         "qa-backend:post-event",
@@ -147709,6 +148304,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:post-event",
         "backend-integration:post-event",
         "qa-backend:post-event",
@@ -147834,6 +148430,7 @@
         "story:meetings",
         "feature:exhibitors-booths",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "frontend-requirements:post-event",
         "qa-frontend:account",
@@ -148020,6 +148617,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-delivery:files",
@@ -148958,6 +149556,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "backend-delivery:counts",
@@ -149520,6 +150119,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-delivery:files",
         "story:files",
         "frontend-delivery:delegated-admins",
@@ -150151,6 +150751,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "backend-integration:account",
         "qa-frontend:account",
@@ -151433,9 +152034,9 @@
         "decided": 6,
         "delivered": 1,
         "done": 3,
-        "failing": 1,
+        "failing": 2,
         "in-progress": 5,
-        "missing": 5,
+        "missing": 4,
         "partial": 5,
         "passing": 4,
         "todo": 4,
@@ -156606,6 +157207,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:post-event",
         "backend-integration:post-event",
         "qa-backend:post-event",
@@ -156768,6 +157370,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:post-event",
         "backend-integration:post-event",
         "qa-backend:post-event",
@@ -158553,6 +159156,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "backend-delivery:account",
         "backend-integration:account",
@@ -160221,6 +160825,7 @@
         "decision:D-51",
         "decision:D-52",
         "frontend-delivery:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
         "feature:companies",
@@ -160409,6 +161014,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -161064,6 +161670,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "backend-delivery:counts",
@@ -161579,6 +162186,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -162350,6 +162958,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "backend-delivery:counts",
@@ -163780,6 +164389,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-delivery:companies",
         "backend-integration:companies",
         "qa-backend:companies",
@@ -164092,6 +164702,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:files",
         "frontend-requirements:files",
         "qa-backend:files",
@@ -164693,15 +165304,20 @@
       "updated": null
     },
     "qa-frontend:exhibitor": {
-      "affects": [],
+      "affects": [
+        "story:exhibitor"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "QF-12",
       "children": [],
       "code": "exhibitor",
-      "created": null,
+      "created": "2026-12-09",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-delivery:exhibitor",
+        "story:exhibitor"
+      ],
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "exhibitor",
       "foundOn": null,
@@ -164718,21 +165334,111 @@
       "parents": [
         "feature:exhibitor"
       ],
-      "path": null,
-      "pending": [],
+      "path": "social-pin/modules/Events/features/Exhibitor/flow/QF-12 Exhibitor QA Frontend.md",
+      "pending": [
+        {
+          "person": "qa",
+          "text": "J1, J8, J9, J11, J21, J22, J23, J35, J36, J37, J40, J47 not run: they need the app on a device against the development API (or a second account), which this run did not have",
+          "to": null
+        },
+        {
+          "person": null,
+          "text": "S4 · s64 incoming meetings not checked, still demo data",
+          "to": "story:meetings"
+        },
+        {
+          "person": null,
+          "text": "the exhibitor tools on s49 and s53 not checked, still opening the demo s64 and s65",
+          "to": "frontend-delivery:events-before"
+        },
+        {
+          "person": null,
+          "text": "S6 · deck and video views are not sent from s55 yet, so their tiles cannot be checked above 0 (J48)",
+          "to": "frontend-delivery:events-during"
+        }
+      ],
       "priority": null,
-      "related": [],
+      "related": [
+        "task:B-07",
+        "backend-delivery:exhibitor",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
+        "frontend-requirements:exhibitor",
+        "frontend-delivery:companies",
+        "frontend-delivery:events-before",
+        "frontend-delivery:events-during",
+        "story:meetings",
+        "feature:payments",
+        "decision:D-16",
+        "decision:D-44",
+        "decision:D-51",
+        "decision:D-52",
+        "task:B-34",
+        "frontend-delivery:exhibitor",
+        "frontend-requirements:companies",
+        "project:frontend-api-guide",
+        "story:exhibitor",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "qa-backend:companies",
+        "qa-frontend:companies",
+        "project:frontend-contract",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
+        "frontend-requirements:events-before",
+        "backend-delivery:events-during",
+        "backend-integration:events-during",
+        "frontend-requirements:events-during",
+        "backend-integration:files",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "story:files",
+        "backend-integration:photo-library",
+        "frontend-delivery:photo-library",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
+        "story:photo-library",
+        "backend-delivery:profiles",
+        "backend-integration:profiles",
+        "qa-backend:profiles",
+        "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
+        "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
+        "story:ring-projection",
+        "frontend-delivery:delegated-admins",
+        "frontend-requirements:delegated-admins",
+        "qa-frontend:delegated-admins",
+        "backend-delivery:files",
+        "frontend-requirements:profiles"
+      ],
       "release": null,
+      "resolution": null,
       "scope": "feature",
-      "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend exhibitor",
-      "tags": [],
+      "screens": [
+        "s63",
+        "s64",
+        "s65"
+      ],
+      "status": "failing",
+      "summary": "Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, not test code. status: passing or failing after a run; the verdict tells the PM whether the…",
+      "tags": [
+        "qa-frontend",
+        "qa-frontend/failing",
+        "module/events",
+        "layer/qa"
+      ],
       "task": null,
-      "template": "templates/QA Frontend Template.md",
-      "title": "Exhibitor QA Frontend",
-      "unmet": [],
-      "updated": null
+      "title": "QF-12 Exhibitor QA Frontend",
+      "unmet": [
+        {
+          "person": null,
+          "text": "S3 · the story says accepting pays the booth price through the same checkout as tickets (S-69, D-44); delivered: a paid booth shows Not on sale yet and Accept sends nothing, until F-27 (J29)",
+          "to": "backend-delivery:exhibitor"
+        }
+      ],
+      "updated": "2026-12-09"
     },
     "qa-frontend:exhibitors-booths": {
       "affects": [],
@@ -165366,6 +166072,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "qa-frontend:account",
         "backend-delivery:counts",
@@ -166152,9 +166859,9 @@
         "delivered": 22,
         "done": 61,
         "draft": 16,
-        "failing": 1,
+        "failing": 2,
         "in-progress": 54,
-        "missing": 118,
+        "missing": 117,
         "needs-decision": 1,
         "partial": 23,
         "passing": 24,
@@ -168253,6 +168960,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "story:companies",
         "story:ring-invitations",
         "story:event-ring-auto",
@@ -168404,6 +169112,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-delivery:account",
         "backend-delivery:files",
         "backend-integration:files",
@@ -168689,6 +169398,7 @@
         "story:events-during",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "qa-frontend:exhibitor",
         "story:exhibitor",
         "backend-delivery:post-event",
         "backend-integration:post-event",
@@ -169187,6 +169897,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "qa-frontend:account",
         "frontend-requirements:counts",
         "story:counts",
@@ -169904,6 +170615,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "backend-integration:files",
         "frontend-delivery:files",
         "frontend-requirements:files",
@@ -171012,6 +171724,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
         "frontend-delivery:files",
         "frontend-requirements:files",
         "frontend-requirements:onboarding-imports",
@@ -173517,7 +174230,8 @@
         "backend-delivery:exhibitor",
         "story:exhibitor",
         "qa-backend:exhibitor",
-        "frontend-delivery:exhibitor"
+        "frontend-delivery:exhibitor",
+        "qa-frontend:exhibitor"
       ],
       "release": null,
       "resolution": "fixed",

@@ -21,7 +21,7 @@ tags: [frontend-delivery, frontend-delivery/done, module/events, layer/frontend]
 
 > Blocked by default until [[BI-27 Exhibitor Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Done · **Built from:** [[BI-27 Exhibitor Backend Integration]] (the company reads from [[BI-21 Companies Backend Integration]]) · **Against:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Frontend]]
+**Feature:** [[F-24 Exhibitor]] · **Status:** Done · **Built from:** [[BI-27 Exhibitor Backend Integration]] (the company reads from [[BI-21 Companies Backend Integration]]) · **Against:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[QF-12 Exhibitor QA Frontend]]
 
 What the client has for the exhibitor on `social_pin`, **on the real API** ([[BI-27 Exhibitor Backend Integration|BI-27]]) for S1, S2, S3, S5 and S6. The backend has every route of BI-27 on `origin/main` (the user's word, 2026-12-09). The client code is committed on `social_pin` `main` @ `081ac8d` (2026-12-09). The tests run against a faked API (`test/features/exhibitor/`, 1,894 tests in the app, all passing); no run against a live backend is recorded yet.
 
