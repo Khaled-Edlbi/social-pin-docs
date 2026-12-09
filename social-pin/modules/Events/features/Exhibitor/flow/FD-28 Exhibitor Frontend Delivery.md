@@ -3,67 +3,83 @@ id: FD-28
 type: frontend-delivery
 module: events
 feature: exhibitor
-status: todo
+status: done
 scope: feature
 deployedTo: []
 screens: [s63, s64, s65]
 owner: "Omar Fostok"
 depends: []
 affects: []
-related: ["S-59 Exhibitor Story", "FR-24 Exhibitor Frontend Requirements", "BD-24 Exhibitor Backend Delivery", "D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "FD-20 Companies Frontend Delivery", "FD-26 Events Before Frontend Delivery", "S-64 Meetings Story"]
-pending: []
+related: ["S-59 Exhibitor Story", "FR-24 Exhibitor Frontend Requirements", "BD-24 Exhibitor Backend Delivery", "BI-27 Exhibitor Backend Integration", "BI-21 Companies Backend Integration", "BI-17 Ring Invitations & Join Backend Integration", "D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-16 Files load from signed links that expire in 15 minutes", "B-34 Discoverable switch turns on for any string", "FD-20 Companies Frontend Delivery", "FD-26 Events Before Frontend Delivery", "FD-27 Events During Frontend Delivery", "S-64 Meetings Story", "F-27 Payments & Orders", "F-49 Exhibitors & Booths"]
+pending: ["[[S-64 Meetings Story]]: s64 incoming meetings at the booth are still demo data, until the meetings routes", "[[FD-26 Events Before Frontend Delivery]]: the exhibitor tools on s49 and s53 still open the demo s64 and s65; they open the real booth once amExhibitor and the event are read from GET /events/:id", "[[FD-27 Events During Frontend Delivery]]: the deck and video views (POST /events/:id/exhibitors/:exhibitorId/views) are wired in the app but not called, until s55 reads the real stand", "[[F-27 Payments & Orders]]: a paid booth shows Not on sale yet and offers no Accept, until the shared checkout exists"]
 created: 2026-11-30
-updated: 2026-11-30
-tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
+updated: 2026-12-09
+tags: [frontend-delivery, frontend-delivery/done, module/events, layer/frontend]
 ---
 
-# ⬜ Exhibitor · Frontend Delivery
-
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S3, S5 and S6 are on backend main (S3 056bbe7 pushed; S5, S6 and a fix up to 6dfabe5 local), BI-27 current: GET /businesses/:id/event-invitations (paged, discoverable on each row), POST .../accept and .../decline (a free booth only; a paid booth is 403 E_EVENT_04 until F-27), PUT .../file-requests/:requestId with a fileId from POST /files, PATCH /businesses/:id/events/:eventId with a JSON boolean discoverable (off by default, the app shows it on today), GET .../analytics, .../leads and .../leads.csv. New codes E_EXHIBITOR_01, E_EXHIBITOR_05, E_EVENT_04. Deck and video views read 0. For /frontend
-
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S2 the team on the stand is on backend main 5ba81b1 (BI-27): GET and PUT /businesses/:id/events/:eventId/team, not FR-24's /events/:id/exhibitors/:businessId/team; PUT sends the whole list { userIds }; colleagues join the team by accepting an invitation to the card Ring; each stand member gets their own Event Ring and pass, levelLabel Exhibitor · {company}, no price. Codes E_BUSINESS_09, E_EXHIBITOR_02, E_EXHIBITOR_03, E_EXHIBITOR_04. Nothing makes an exhibitor record yet (F-49, S3). For /frontend
-
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): S1 the business setup is on backend main 490c16c, BI-27 Exhibitor Backend Integration current: POST /businesses (step 1, name and website, gives the DRAFT and its Ring), PATCH /businesses/:id (each step with setupStep), POST /businesses/:id/finish (400 E_BUSINESS_08 with missing; required name, website, industry, email, about), GET /businesses/:id gives the owner their DRAFT with setup. Codes E_BUSINESS_07, E_BUSINESS_08. FR-24's first line still reads API Integration: not yet. S2, S3, S5, S6 not built. For /frontend
+# ✅ Exhibitor · Frontend Delivery
 
 > Blocked by default until [[BI-27 Exhibitor Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** To do · **Built from:** [[BI-27 Exhibitor Backend Integration]] (not written: no exhibitor API yet) · **Against:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Frontend]]
+**Feature:** [[F-24 Exhibitor]] · **Status:** Done · **Built from:** [[BI-27 Exhibitor Backend Integration]] (the company reads from [[BI-21 Companies Backend Integration]]) · **Against:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **Requirements:** [[FR-24 Exhibitor Frontend Requirements]] · **QA:** [[Exhibitor QA Frontend]]
 
-What the client has for the exhibitor, on `social_pin` `main`: the business account (s63), meeting requests (s64), booth analytics (s65) and the exhibitor tools, **on demo data only** (booth A07, demo requests and figures in `booth_summary.dart` and `exhibitor_data.dart`). The exhibitor data source is empty: no exhibitor, booth, business or analytics endpoint exists. Nothing here is delivered against a backend: the note stays `todo` and blocked by the flow. `423f1dc` (2026-11-30, pushed to `origin/main`) brought s65 in line with S-59 S6 and D-51.
+What the client has for the exhibitor on `social_pin`, **on the real API** ([[BI-27 Exhibitor Backend Integration|BI-27]]) for S1, S2, S3, S5 and S6. The backend has every route of BI-27 on `origin/main` (the user's word, 2026-12-09). The client code is committed on `social_pin` `main` @ `081ac8d` (2026-12-09). The tests run against a faked API (`test/features/exhibitor/`, 1,894 tests in the app, all passing); no run against a live backend is recorded yet.
 
 ## Screens shipped
 
 | Screen | State | Note |
 |---|---|---|
-| [[Screen Index#s63\|s63]] Business account | 🟡 demo | "Business account", "Set up once, use at every event"; the business Ring note; the company's name from my Pin; profile rows (industry, address, phone and email, website, social links, about), the showcase and the uploads all "Coming soon"; "Team on the stand": me only, *Invite a colleague* "Coming soon"; the exhibitor tools. *Create business Ring* only shows "Business Ring created" and opens s64: no company and no Ring are created. Reached from YOUR BUSINESS ACCOUNT on s72 and *Exhibiting?* on s50. |
-| [[Screen Index#s64\|s64]] Meeting requests | 🟡 demo | "{company} · Booth A07"; *Need action*, *Accepted*, *Declined*; two demo requests; *Accept — offer slots* and *Decline* with a reason change only the screen; "Discoverable via Gemma" / "Let the assistant suggest us to visitors", **on by default**, kept on screen; *See booth analytics*. |
-| [[Screen Index#s65\|s65]] Booth analytics | 🟡 demo | QR scans, Rings opened, video clicks and scans by hour, per day. **Only leads are named**: "Leads · connected or met you", each "connected with you" or "met you at the booth"; everything else is **counted, never named** ("Counted, never named: scans, Ring opens, deck and video views"); **the leads export is based on the leads**; **no "Message the organizer"** (`423f1dc`). *Export leads* and *Share report* "Coming soon". |
-| Exhibitor tools | 🟡 demo | "You exhibit · Booth A07" with *Incoming meetings* and *Booth analytics*; on the event landing only for an exhibitor ([[FD-26 Events Before Frontend Delivery\|FD-26]], `4912ec8`), and on s63. |
+| [[Screen Index#s63\|s63]] Business account setup (S1) | ✅ API | Four steps that **save as they go**: step 1 *Next* creates the company `DRAFT` and its first Ring (`POST /businesses`); each later step saves on *Next* with its own fields and `setupStep` (`PATCH /businesses/:id`); the last step's *Finish* makes it `ACTIVE` (`POST /businesses/:id/finish`). A refused *Finish* (`E_BUSINESS_08`) opens the step of `missing[0]` and marks each field `missing` names, cleared as they are filled. A draft reopens at the step after `setup.setupStep`, fields filled, from My companies' "Finish setting up {name}" ([[FD-20 Companies Frontend Delivery\|FD-20]]). A second company (`E_BUSINESS_07`) offers the one I own: a draft reopens here, an active one opens Company detail. Logo and files upload first (`POST /files`), with progress, cancel and *Try again*. After *Finish*: the Ring forms once (a fade with reduced motion), My Rings and My companies read again; *Invite your team* opens the card Ring's invitations. Reached from YOUR BUSINESS ACCOUNT on s72 and *Exhibiting?* → *Set up* on s50. |
+| Team on the stand (S2) | ✅ API | Its own screen, from an accepted invitation: who is on the stand and who could be (`GET /businesses/:id/events/:eventId/team`); the owner taps people on or off and *Save* sends the **whole list** (`PUT … { userIds }`), the answer is the new state (no optimistic save). Read-only with "Waiting for the organizer's approval" while `editable` is false; `E_BUSINESS_09` marks people "No longer on your team", `E_EXHIBITOR_04` "Already registered for this event", by the `userIds` the error names. Nobody but the owner: *Invite your team* opens the card Ring's invitations ([[BI-17 Ring Invitations & Join Backend Integration\|BI-17]]). |
+| Booth invitations (S3) | ✅ API | From Company detail's *Booth invitations* row (the owner of an `ACTIVE` company only, with how many wait): every event that invited the company, all pages read, those waiting for an answer on top. Read on open, on pull and on coming back from one. |
+| One invitation (S3, S5) | ✅ API | *Accept* (a free booth, after a confirm) or *Decline* (confirmed, final); the answer is the new row; `E_EXHIBITOR_01` reads the row again with no error. **A paid booth shows "Not on sale yet"** and offers no *Accept* (`E_EVENT_04`, until [[F-27 Payments & Orders\|F-27]]). Once accepted: the booth, or "Your booth is not assigned yet"; the payment ("Free booth · nothing to pay", "{price} · paid", a simulated one "{price} · test payment, no money moved", a failed one); the team on the stand; **Discoverable via Gemma**, off unless the row says on, saved as a JSON boolean and shown as the server answers ([[B-34 Discoverable switch turns on for any string\|B-34]]); *Booth analytics*; each file request with *Upload* (`POST /files`, then `PUT …/file-requests/:requestId`), progress, cancel and *Try again*, the sent file's name, its signed link read again after 14 minutes ([[D-16 Files load from signed links that expire in 15 minutes\|D-16]]). No "Message the organizer". |
+| [[Screen Index#s65\|s65]] Booth analytics (S6) | ✅ API | The day's counts (QR scans, Rings opened, deck views, video views) and the 24 hours, never who ([[D-51 A lead is someone who connected or met\|D-51]]); the event's days in the picker, the server's default day first; the day on screen stays while another loads. "Leads · connected or met you", 20 at a time, newest first, **each with every key its card shows** (headline, role, company, location, email, phone, links) and nothing else, "!pinname" when there is no name. *Export leads*: the server's CSV, fetched once, to the share sheet as sent. |
+| [[Screen Index#s64\|s64]] Incoming meetings (S4) | 🟡 demo | Unchanged: the demo requests. The *Discoverable via Gemma* switch is gone from here (see Deviations). Its *See booth analytics* still opens the demo s65. |
+| Exhibitor tools | 🟡 demo | "You exhibit · Booth A07" on the event landing and event mode still opens the demo s64 and s65 ([[FD-26 Events Before Frontend Delivery\|FD-26]]). |
 
 ## Calls made
 
 | Endpoint | Where | Notes (retries, cache keys, optimistic updates) |
 |---|---|---|
-| none | s63, s64, s65 | Demo data. Only my own Pin is read (s63's prefilled rows). |
+| `POST /businesses` | s63 step 1 | once; `E_BUSINESS_07` → `GET /businesses/mine` and the owned company offered |
+| `PATCH /businesses/:id` | s63 each later step, and step 1 again after going back | only the step's fields and `setupStep`; an emptied optional field is sent `null`; `logoFileId: null` only when the owner removed the logo, never for one still uploading or failed |
+| `POST /businesses/:id/finish` | s63 last step | `E_BUSINESS_08` → `missing` from the error body |
+| `GET /businesses/:id` | s63 reopening a draft; the stand team's *Invite your team* (`cardRingId`) | `setup` read for the step and the fields |
+| `GET /businesses/mine`, `GET /rings` | after *Finish* | My companies on the way back, My Rings at once |
+| `POST /files` | s63 logo and files; a file request | progress, cancel; nothing queued offline |
+| `GET` / `PUT /businesses/:id/events/:eventId/team` | Team on the stand; one invitation once accepted | the whole list; no optimistic save |
+| `GET /businesses/:id/event-invitations` | Booth invitations; Company detail's count; one invitation on pull, after `E_EXHIBITOR_01` and before opening a file whose link may have lapsed | every page (`limit` 50) |
+| `POST …/event-invitations/:eventId/accept` · `…/decline` | one invitation | not retried; the answer replaces the row |
+| `PUT …/event-invitations/:eventId/file-requests/:requestId` | one invitation | the answer replaces that request |
+| `PATCH /businesses/:id/events/:eventId` | one invitation, Discoverable | `{ discoverable: true \| false }`; the answer is the state shown |
+| `GET …/events/:eventId/analytics?day=` | s65 | an answer for a day no longer asked for is dropped |
+| `GET …/events/:eventId/leads?limit=&skip=` | s65 | 20 a page; a pull reads the first page again even while another page loads, whose answer is then dropped |
+| `GET …/events/:eventId/leads.csv` | s65 *Export leads* | bytes as sent, never cached |
+| `POST /events/:id/exhibitors/:exhibitorId/views` | not called yet | the use case is in the app (fire and forget, never retried, only `DECK` or `VIDEO` by the material's type); s55 calls it with [[FD-27 Events During Frontend Delivery\|FD-27]] |
 
 ## State kept on the client
 
-- `BoothSummary`, `exhibitor_data.dart` (the demo requests, days and leads), `MyBusiness`, the business account, meeting requests and booth analytics controllers, under `lib/src/features/exhibitor/`. In memory only.
+- `BusinessSetupController` (s63): the company's id once step 1 saved, the step, the fields and the uploads; the step to reopen comes from `setup.setupStep`, never from the phone. In memory, one per visit.
+- `BoothInvitationsController`, `BoothInvitationController`, `StandTeamController`, `EventBoothAnalyticsController`, under `lib/src/features/exhibitor/presentation/controller/`: each screen's rows as the server last answered, one per visit, nothing stored on the phone. No cache keys yet (FR-24's `business:{id}:eventInvitations`, `stand:…`, `booth:…`): each screen reads again on open.
+- The data layer: `ExhibitorRemoteDataSource` → `ExhibitorRepo` → use cases (`lib/src/features/exhibitor/`); the setup's routes in `CompaniesRemoteDataSource`; `missing` and `userIds` read from the error body (`ApiError`).
 
 ## Deviations from the story or the integration note
 
-- **Demo data, no API**: no company, Ring, booth or analytics on a server ([[S-59 Exhibitor Story|S-59]]).
-- **The setup creates nothing** (S1); **the team** has no invitation and no stand team registration (S2).
-- **No booth invitation, payment, assignment or file requests** (S3); the booth is a fixed "A07".
-- **"Discoverable via Gemma" is on by default** (S5 says off).
+- **Discoverable via Gemma is on the invitation, not on s64**: it is set per event (BI-27), and s64 has no event; on the invitation it reads and saves the event's own state. s64's demo switch is gone.
+- **The team on the stand is its own screen**, opened from an accepted invitation, not a section of s63: the stand is per event (S-59 S2).
+- **A failed upload stops the step** ("An upload failed. Try it again or remove it") instead of being saved without the file; a logo that failed or is still uploading never clears the logo the draft has.
+- **Booth invitations are reached from Company detail** (the owner's), not from s63: the business account setup ends at *Finish* ([[FD-20 Companies Frontend Delivery|FD-20]]).
+- **No refetch when the app comes back to the foreground**: the booth reads again on open, on pull and on coming back from another screen (BI-27 asks for "on focus").
+- **No client cache keys** (see State).
 
 ## Not done yet
 
-- Everything against a real API → [[FR-24 Exhibitor Frontend Requirements]], [[BD-24 Exhibitor Backend Delivery]].
-- The company and its Ring created by the setup (S1); the team through invitations and the stand team's Event Rings (S2).
-- The booth invitation, accepting and paying, the booth, the payment status and file requests (S3).
-- The real leads CSV (S6).
+- s64 incoming meetings at the booth → [[S-64 Meetings Story]] (`pending`).
+- The exhibitor tools on s49 and s53 opening the real booth, with `amExhibitor` → [[FD-26 Events Before Frontend Delivery]] (`pending`).
+- The deck and video views sent from s55 → [[FD-27 Events During Frontend Delivery]] (`pending`).
+- Paying for a booth through the shared checkout → [[F-27 Payments & Orders]] (`pending`).
 
 ## Log
 
 - 2026-11-30 · `main` @ `423f1dc` (social_pin, pushed) · s65 names only leads ("Leads · connected or met you": connected with you / met you at the booth), counts everything else ("Counted, never named"), bases the leads export on the leads, and drops "Message the organizer" · S-59 S3, S6 · D-51 · s63, s64, s65 on demo data · flagged nothing
+- 2026-12-09 · `main` @ `081ac8d` (social_pin) · S-59 S1, S2, S3, S5, S6 on the API (BI-27): s63 the setup saving as it goes, the team on the stand, booth invitations and one invitation (accept a free booth, decline, the booth, the payment, a file per request, Discoverable), s65 analytics, leads and the CSV; review fixes the same day (a failed upload never clears the logo, a simulated payment marked, leads with every key their card shows, no stale day or leads page) · `todo` → `done`; four `pending` entries (S-64, FD-26, FD-27, F-27) · cleared BD-24's three flags of 2026-12-03, now covered here
