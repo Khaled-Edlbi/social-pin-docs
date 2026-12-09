@@ -10416,7 +10416,7 @@
     },
     "concepts": 496,
     "decisions": 52,
-    "edges": 14335,
+    "edges": 14336,
     "features": 48,
     "layerNotes": 226,
     "modules": 9,
@@ -120964,6 +120964,11 @@
     {
       "from": "story:attendees",
       "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "wikilink",
       "to": "story:event-setup"
     },
     {
@@ -138368,8 +138373,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "decided": 2,
+        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 2
@@ -152524,10 +152530,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 15,
+        "approved": 14,
         "current": 1,
         "decided": 7,
-        "draft": 3,
+        "draft": 4,
         "in-progress": 17,
         "missing": 35,
         "partial": 1,
@@ -167384,13 +167390,13 @@
         }
       ],
       "rollup": {
-        "approved": 61,
+        "approved": 60,
         "blocked": 18,
         "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 19,
+        "draft": 20,
         "failing": 1,
         "in-progress": 63,
         "missing": 108,
@@ -167591,7 +167597,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,
@@ -167629,18 +167635,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "draft",
       "summary": "The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-122 Attendees Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-09"
     },
     "story:audit-log": {
       "affects": [],
