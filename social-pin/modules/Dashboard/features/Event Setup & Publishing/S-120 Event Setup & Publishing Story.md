@@ -3,7 +3,7 @@ id: S-120
 type: story
 module: dashboard
 feature: event-setup
-status: approved
+status: draft
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -14,15 +14,15 @@ affects: ["F-47 Tickets & Registration", "F-49 Exhibitors & Booths", "F-22 Event
 related: ["D-45 Each attendee owns their own Event Ring", "S-118 Organizers & Events Oversight Story", "F-21 Event Ring Auto-creation", "F-51 Event Analytics & Reports", "S-119 Organizer Account & Team Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [story, story/approved, module/dashboard, layer/business]
+updated: 2026-12-09
+tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Event Setup & Publishing · User Story
 
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): F-45 added a nullable events.business_id (on the backend branch, not on main) so an organizer company can count its events; events belong to a person today (organizer_id). Event Setup should confirm that an event belongs to its organizer company this way and set it on create. For /pm
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Draft (S1–S8 approved 2026-12-04 by khaled; S9–S15 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
 
 An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. An event is a **draft** only the team sees, **published** on the app's Events tab ([[F-22 Events Before]]), or **ended**, when it can be read but no longer changed. Staff may pause it or take it down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]), and every screen of the event says so. The screens are Organizer · Events, Event setup, Event dialogs and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
@@ -115,6 +115,76 @@ Acceptance criteria:
 - [ ] Attendees' Event Rings end with the event and the post-event summary takes over in the app ([[D-45 Each attendee owns their own Event Ring]], [[F-25 Post-Event]]).
 - [ ] Not available yet.
 
+S9 to S15 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): speakers found through an open call and a portal of their own, a session with its own capacity, and events held online or in both places. No screens are designed for them yet.
+
+### S9 · Call for speakers
+
+**As an** organizer **I want** to open a call for talks **so that** speakers come to me instead of my inviting each one.
+
+Acceptance criteria:
+- [ ] A submission form for the event, with the fields the organizer chooses (title, abstract, format, level, the speaker's bio) and a share link.
+- [ ] The call opens and closes on its own on the dates set; after closing, the link says the call is closed.
+- [ ] A person submits with their Social Pin account, as the speakers of S5 accept with theirs.
+- [ ] Not available yet.
+
+### S10 · Review submissions
+
+**As an** organizer **I want** my reviewers to score each talk **so that** we pick the best ones fairly.
+
+Acceptance criteria:
+- [ ] Reviewers (team members with the Content role, [[S-119 Organizer Account & Team Story|Organizer Account & Team · S8]]) score each submission by stars or yes / no, as the organizer chooses.
+- [ ] A ranking of the submissions by score, with how many reviewers scored each.
+- [ ] A reviewer sees the others' scores only after giving their own.
+- [ ] Not available yet.
+
+### S11 · Accept and decline talks
+
+**As an** organizer **I want** to decide on many talks at once **so that** the agenda is ready the day the call closes.
+
+Acceptance criteria:
+- [ ] Accept or decline submissions one by one or in bulk; each speaker is told in the app.
+- [ ] An accepted talk becomes an agenda session (S4) with its speaker added (S5), to be given a day, time and room.
+- [ ] Not available yet.
+
+### S12 · Speaker portal
+
+**As a** speaker **I want** one place to give the organizer what they ask for **so that** nothing is chased by email.
+
+Acceptance criteria:
+- [ ] Each accepted or invited speaker fills in their bio, photo, slides and AV needs against deadlines the organizer sets.
+- [ ] The organizer sees, per speaker, what is in and what is missing, and can send a reminder.
+- [ ] A speaker sees only their own tasks, never the rest of the event's setup.
+- [ ] Not available yet.
+
+### S13 · Session sign-up
+
+**As an** organizer **I want** a session to have its own capacity **so that** a workshop room of 30 is not overbooked by a 500-person event.
+
+Acceptance criteria:
+- [ ] A session can be given a capacity; attendees then reserve a seat in it, until it is full.
+- [ ] A session with no capacity stays open to every level that may attend it (S4).
+- [ ] A reserved session cannot overlap another session, activity or meeting the person has booked.
+- [ ] Not available yet.
+
+### S14 · Join links for online and hybrid events
+
+**As an** organizer **I want** to add a stream or meeting link to the event or to each session **so that** people can attend an online or hybrid event from the app.
+
+Acceptance criteria:
+- [ ] When the event's format is Online or Hybrid, the venue (S3) gives way to, or sits beside, a join link for the event; each session (S4) can carry its own.
+- [ ] A link is shown only to registered people, and only from shortly before the session starts.
+- [ ] A pasted link is enough; whether a Zoom or YouTube integration is needed is open (see *Open questions*).
+- [ ] Not available yet.
+
+### S15 · Recordings
+
+**As an** organizer **I want** to attach a recording to a session **so that** people who missed it, or paid for it, can watch it later.
+
+Acceptance criteria:
+- [ ] A recording link can be added to a session after it ends.
+- [ ] The organizer chooses which ticket levels can watch it.
+- [ ] Not available yet.
+
 ## States and motion the design asks for
 
 - State: **loading**, on any list (Organizer · Event states).
@@ -131,8 +201,12 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 - What **Unpublish** does to the people already registered (S6).
 - Whether a paused event can be unpublished or published by its organizer while paused (S7: the design says only that it can be edited).
+- For online events, whether a pasted link is enough or a Zoom or YouTube integration is needed (S14).
+- Whether someone without a Social Pin account can submit a talk (S9).
 
 ## Log
 
 - 2026-12-04 · written from Organizer · Events, Event setup, Event dialogs, Event states and the ended report of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
+- 2026-12-09 · S9 to S15 added from the Dynamic Event Model research: call for speakers, review, accept and decline, speaker portal, session sign-up, join links, recordings; new scope, so the story is back to draft for approval on khaled's word · `/pm`
+- 2026-12-09 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: S9-S15 added (call for speakers, review, accept and decline, speaker portal, session sign-up, join links, recordings); the story is back to draft. For /frontend

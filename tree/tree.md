@@ -532,7 +532,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [ND-51 What an exhibitor sees of the people at their booth](social-pin/needs-decisions/ND-51%20What%20an%20exhibitor%20sees%20of%20the%20people%20at%20their%20booth.md) (Needs decision)
         - (see above)
     - 🔵 [F-46 Event Setup & Publishing](social-pin/modules/Dashboard/features/Event%20Setup%20%26%20Publishing/F-46%20Event%20Setup%20%26%20Publishing.md) (release No release)
-      - 👍 [S-120 Event Setup & Publishing Story](social-pin/modules/Dashboard/features/Event%20Setup%20%26%20Publishing/S-120%20Event%20Setup%20%26%20Publishing%20Story.md) (User Story)
+      - ✏️ [S-120 Event Setup & Publishing Story](social-pin/modules/Dashboard/features/Event%20Setup%20%26%20Publishing/S-120%20Event%20Setup%20%26%20Publishing%20Story.md) (User Story)
       - 👍 [FR-46 Event Setup & Publishing Frontend Requirements](social-pin/modules/Dashboard/features/Event%20Setup%20%26%20Publishing/flow/FR-46%20Event%20Setup%20%26%20Publishing%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🔵 [BD-46 Event Setup & Publishing Backend Delivery](social-pin/modules/Dashboard/features/Event%20Setup%20%26%20Publishing/flow/BD-46%20Event%20Setup%20%26%20Publishing%20Backend%20Delivery.md) (Backend Delivery)
       - ∅ _Event Setup & Publishing Backend Integration_ (Backend Integration, blocked by BD-46 Event Setup & Publishing Backend Delivery)
