@@ -10416,7 +10416,7 @@
     },
     "concepts": 496,
     "decisions": 52,
-    "edges": 14332,
+    "edges": 14333,
     "features": 48,
     "layerNotes": 226,
     "modules": 9,
@@ -86204,6 +86204,11 @@
     {
       "from": "story:organizer-account",
       "kind": "related",
+      "to": "feature:audit-log"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
       "to": "feature:auth"
     },
     {
@@ -138422,7 +138427,8 @@
         "project:api-conventions",
         "project:spec-map",
         "story:payments",
-        "story:operator-panel"
+        "story:operator-panel",
+        "story:organizer-account"
       ],
       "release": null,
       "resolution": null,
@@ -140899,9 +140905,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "current": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 3,
         "partial": 1,
         "verified": 1
@@ -152505,9 +152512,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 18,
+        "approved": 17,
         "current": 1,
         "decided": 7,
+        "draft": 1,
         "in-progress": 17,
         "missing": 35,
         "partial": 1,
@@ -167364,13 +167372,13 @@
         }
       ],
       "rollup": {
-        "approved": 64,
+        "approved": 63,
         "blocked": 18,
         "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 16,
+        "draft": 17,
         "failing": 1,
         "in-progress": 63,
         "missing": 108,
@@ -170164,7 +170172,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -170203,6 +170211,7 @@
         "story:organizers-oversight",
         "feature:auth",
         "feature:companies",
+        "feature:audit-log",
         "qa-backend:discover-hub",
         "backend-delivery:account",
         "backend-integration:account",
@@ -170218,18 +170227,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "draft",
       "summary": "The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-119 Organizer Account & Team Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-09"
     },
     "story:organizers-oversight": {
       "affects": [
