@@ -10416,7 +10416,7 @@
     },
     "concepts": 496,
     "decisions": 52,
-    "edges": 14336,
+    "edges": 14341,
     "features": 48,
     "layerNotes": 226,
     "modules": 9,
@@ -121009,7 +121009,32 @@
     {
       "from": "story:check-in",
       "kind": "wikilink",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
       "to": "feature:organizer-account"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "story:event-setup"
     },
     {
       "from": "story:cleanup-jobs",
@@ -138722,8 +138747,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "decided": 1,
+        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 1
@@ -152531,10 +152557,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 13,
+        "approved": 12,
         "current": 1,
         "decided": 7,
-        "draft": 5,
+        "draft": 6,
         "in-progress": 17,
         "missing": 35,
         "partial": 1,
@@ -167391,13 +167417,13 @@
         }
       ],
       "rollup": {
-        "approved": 59,
+        "approved": 58,
         "blocked": 18,
         "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 21,
+        "draft": 22,
         "failing": 1,
         "in-progress": 63,
         "missing": 108,
@@ -167967,7 +167993,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -168002,18 +168028,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "draft",
       "summary": "At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds (F-23 Events During, s56), and let…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-124 Check-in Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-09"
     },
     "story:cleanup-jobs": {
       "affects": [],
