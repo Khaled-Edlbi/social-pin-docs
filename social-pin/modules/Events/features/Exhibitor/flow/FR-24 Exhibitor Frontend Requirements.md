@@ -13,13 +13,13 @@ depends: ["S-59 Exhibitor Story"]
 affects: ["BD-24 Exhibitor Backend Delivery"]
 related: ["D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-16 Files load from signed links that expire in 15 minutes", "FR-15 Companies Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-22 Events Before Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "BD-15 Companies Backend Delivery", "S-64 Meetings Story", "F-49 Exhibitors & Booths"]
 created: 2026-10-18
-updated: 2026-12-03
+updated: 2026-12-09
 tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
 # 📨 Exhibitor · Frontend Requirements
 
-**Feature:** [[F-24 Exhibitor]] · **Status:** Approved by the backend 2026-12-03 (the setup saving step by step added 2026-12-01; one row corrected, see *Log*) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** [[BI-27 Exhibitor Backend Integration]] (S1, S2, S3, S5, S6; a paid booth's checkout not built: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (demo only)
+**Feature:** [[F-24 Exhibitor]] · **Status:** Approved by the backend 2026-12-03 (the setup saving step by step added 2026-12-01; one row corrected, see *Log*) · **Story:** [[S-59 Exhibitor Story]] (approved 2026-11-30) · **API Integration:** [[BI-27 Exhibitor Backend Integration]] (S1, S2, S3, S5, S6; a paid booth's checkout not built: [[BD-24 Exhibitor Backend Delivery]]) · **Delivery:** [[FD-28 Exhibitor Frontend Delivery]] (done @ `081ac8d` on the API, S1, S2, S3, S5, S6, 2026-12-09)
 
 What the client needs from the backend to build every part of [[S-59 Exhibitor Story]], S1 to S6 and the exhibitor tools, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and [[D-51 A lead is someone who connected or met|D-51]], [[D-52 Each stand team member gets their own Event Ring and pass|D-52]].
 
