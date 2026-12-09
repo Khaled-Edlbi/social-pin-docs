@@ -10337,8 +10337,7 @@
     "errors": [],
     "warnings": [
       "social-pin/modules/Discovery/features/Discover Hub & Search/flow/FD-18 Discover Hub & Search Frontend Delivery.md: wikilink [[Discover Hub & Search QA Frontend]]: the card is named with its code now, write [[QF-06 Discover Hub & Search QA Frontend]]",
-      "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Events During QA Backend]]: the card is named with its code now, write [[QB-21 Events During QA Backend]]",
-      "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Exhibitor QA Backend]]: the card is named with its code now, write [[QB-24 Exhibitor QA Backend]]"
+      "social-pin/modules/Events/M-05 Events Module.md: wikilink [[Events During QA Backend]]: the card is named with its code now, write [[QB-21 Events During QA Backend]]"
     ]
   },
   "edges": [
@@ -152054,7 +152053,7 @@
       "template": null,
       "title": "M-05 Events Module",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-09"
     },
     "module:identity": {
       "affects": [],
