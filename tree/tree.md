@@ -578,7 +578,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [ND-42 Who may organize events](social-pin/needs-decisions/ND-42%20Who%20may%20organize%20events.md) (Needs decision)
         - (see above)
     - 🔵 [F-47 Tickets & Registration](social-pin/modules/Dashboard/features/Tickets%20%26%20Registration/F-47%20Tickets%20%26%20Registration.md) (release No release)
-      - 👍 [S-121 Tickets & Registration Story](social-pin/modules/Dashboard/features/Tickets%20%26%20Registration/S-121%20Tickets%20%26%20Registration%20Story.md) (User Story)
+      - ✏️ [S-121 Tickets & Registration Story](social-pin/modules/Dashboard/features/Tickets%20%26%20Registration/S-121%20Tickets%20%26%20Registration%20Story.md) (User Story)
       - 👍 [FR-47 Tickets & Registration Frontend Requirements](social-pin/modules/Dashboard/features/Tickets%20%26%20Registration/flow/FR-47%20Tickets%20%26%20Registration%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🔵 [BD-47 Tickets & Registration Backend Delivery](social-pin/modules/Dashboard/features/Tickets%20%26%20Registration/flow/BD-47%20Tickets%20%26%20Registration%20Backend%20Delivery.md) (Backend Delivery)
       - ∅ _Tickets & Registration Backend Integration_ (Backend Integration, blocked by BD-47 Tickets & Registration Backend Delivery)
