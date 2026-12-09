@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Analytics & Reports · Frontend Requirements
 
+> ⚠ Affected by [[S-125 Event Analytics & Reports Story]] (2026-12-09): S5-S9 added (figures by module, meeting counts, activity counts, attendance report, compare events); the story is back to draft. For /frontend
+
 > Blocked by default until [[S-125 Event Analytics & Reports Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
