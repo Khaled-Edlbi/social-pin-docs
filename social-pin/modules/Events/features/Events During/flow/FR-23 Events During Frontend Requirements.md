@@ -13,7 +13,7 @@ depends: ["S-53 Events During Story"]
 affects: ["BD-23 Events During Backend Delivery"]
 related: ["FR-21 Event Ring Auto-creation Frontend Requirements", "FR-22 Events Before Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "FR-36 Gemma AI Frontend Requirements", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "S-47 Event Ring Auto-creation Story", "S-64 Meetings Story", "F-46 Event Setup & Publishing", "F-49 Exhibitors & Booths", "Ring Access Model"]
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-09
 tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
@@ -21,7 +21,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/events, lay
 
 > ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): rows set by the backend from main f8b2e2f (see its log): left for /frontend, the per-screen ❌ marks of the shipped routes, the first line's API Integration segment (BI-26), the pass's method (POST), and what to show before startsAt (the reads answer E_RING_ACCESS_01 and the pass E_RING_ACCESS_02 until the event starts; decided by the user 2026-12-01). For /frontend
 
-**Feature:** [[F-23 Events During]] · **Status:** Approved 2026-11-30 by khaled · **Story:** [[S-53 Events During Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-23 Events During Backend Delivery]])
+**Feature:** [[F-23 Events During]] · **Status:** Approved 2026-11-30 by khaled · **Story:** [[S-53 Events During Story]] (approved 2026-11-30) · **API Integration:** [[BI-26 Events During Backend Integration]] · **Delivery:** [[FD-27 Events During Frontend Delivery]] (done @ `b21fd8d` on the API, S1, S2, S3, S5 sessions, S6, S7 lounge states; the floor map, products, upgrades and meetings pending, 2026-12-09)
 
 What the client needs from the backend to build every part of [[S-53 Events During Story]], S1 to S7, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day and Omar Fostok's decisions. Checked again against the story as approved on 2026-11-30: unchanged.
 
