@@ -10416,7 +10416,7 @@
     },
     "concepts": 496,
     "decisions": 52,
-    "edges": 14341,
+    "edges": 14342,
     "features": 48,
     "layerNotes": 226,
     "modules": 9,
@@ -85844,6 +85844,11 @@
     {
       "from": "story:event-analytics",
       "kind": "related",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
       "to": "feature:post-event"
     },
     {
@@ -139679,8 +139684,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "decided": 2,
+        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 2
@@ -140620,7 +140626,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-analytics"
       ],
       "release": null,
       "resolution": null,
@@ -152557,10 +152564,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 12,
+        "approved": 11,
         "current": 1,
         "decided": 7,
-        "draft": 6,
+        "draft": 7,
         "in-progress": 17,
         "missing": 35,
         "partial": 1,
@@ -167417,13 +167424,13 @@
         }
       ],
       "rollup": {
-        "approved": 58,
+        "approved": 57,
         "blocked": 18,
         "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 22,
+        "draft": 23,
         "failing": 1,
         "in-progress": 63,
         "missing": 108,
@@ -169106,7 +169113,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -169138,24 +169145,25 @@
         "feature:exhibitor",
         "story:attendees",
         "story:check-in",
-        "feature:post-event"
+        "feature:post-event",
+        "feature:meetings"
       ],
       "release": null,
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "draft",
       "summary": "How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-125 Event Analytics & Reports Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-09"
     },
     "story:event-ring-auto": {
       "affects": [],

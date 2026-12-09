@@ -520,7 +520,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [ND-43 What an organizer sees of attendees](social-pin/needs-decisions/ND-43%20What%20an%20organizer%20sees%20of%20attendees.md) (Needs decision)
         - (see above)
     - 🔵 [F-51 Event Analytics & Reports](social-pin/modules/Dashboard/features/Event%20Analytics%20%26%20Reports/F-51%20Event%20Analytics%20%26%20Reports.md) (release No release)
-      - 👍 [S-125 Event Analytics & Reports Story](social-pin/modules/Dashboard/features/Event%20Analytics%20%26%20Reports/S-125%20Event%20Analytics%20%26%20Reports%20Story.md) (User Story)
+      - ✏️ [S-125 Event Analytics & Reports Story](social-pin/modules/Dashboard/features/Event%20Analytics%20%26%20Reports/S-125%20Event%20Analytics%20%26%20Reports%20Story.md) (User Story)
       - 👍 [FR-51 Event Analytics & Reports Frontend Requirements](social-pin/modules/Dashboard/features/Event%20Analytics%20%26%20Reports/flow/FR-51%20Event%20Analytics%20%26%20Reports%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🔵 [BD-51 Event Analytics & Reports Backend Delivery](social-pin/modules/Dashboard/features/Event%20Analytics%20%26%20Reports/flow/BD-51%20Event%20Analytics%20%26%20Reports%20Backend%20Delivery.md) (Backend Delivery)
       - ∅ _Event Analytics & Reports Backend Integration_ (Backend Integration, blocked by BD-51 Event Analytics & Reports Backend Delivery)
