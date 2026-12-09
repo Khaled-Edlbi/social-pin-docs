@@ -4,7 +4,7 @@ type: module
 module: dashboard
 owner: "Omar Fostok"
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-09
 tags: [module, module/dashboard]
 ---
 
@@ -28,11 +28,22 @@ A module is the sum of its features; a feature is the sum of its cards, and all 
 | [[F-49 Exhibitors & Booths]] | ⬜ To do | [[S-123 Exhibitors & Booths Story\|Story]] | [[FR-49 Exhibitors & Booths Frontend Requirements\|Req.]] | [[BD-49 Exhibitors & Booths Backend Delivery\|Delivery]] · [[Exhibitors & Booths Backend Integration\|Integration]] | [[Exhibitors & Booths Frontend Delivery\|Delivery]] | [[Exhibitors & Booths QA Backend\|Backend]] · [[Exhibitors & Booths QA Frontend\|Frontend]] |
 | [[F-50 Check-in]] | ⬜ To do | [[S-124 Check-in Story\|Story]] | [[FR-50 Check-in Frontend Requirements\|Req.]] | [[BD-50 Check-in Backend Delivery\|Delivery]] · [[Check-in Backend Integration\|Integration]] | [[Check-in Frontend Delivery\|Delivery]] | [[Check-in QA Backend\|Backend]] · [[Check-in QA Frontend\|Frontend]] |
 | [[F-51 Event Analytics & Reports]] | ⬜ To do | [[S-125 Event Analytics & Reports Story\|Story]] | [[FR-51 Event Analytics & Reports Frontend Requirements\|Req.]] | [[BD-51 Event Analytics & Reports Backend Delivery\|Delivery]] · [[Event Analytics & Reports Backend Integration\|Integration]] | [[Event Analytics & Reports Frontend Delivery\|Delivery]] | [[Event Analytics & Reports QA Backend\|Backend]] · [[Event Analytics & Reports QA Frontend\|Frontend]] |
+| [[F-52 Event Settings & Templates]] | ⬜ To do | [[Event Settings & Templates Story\|Story]] | [[Event Settings & Templates Frontend Requirements\|Req.]] | [[Event Settings & Templates Backend Delivery\|Delivery]] · [[Event Settings & Templates Backend Integration\|Integration]] | [[Event Settings & Templates Frontend Delivery\|Delivery]] | [[Event Settings & Templates QA Backend\|Backend]] · [[Event Settings & Templates QA Frontend\|Frontend]] |
+| [[F-53 Event Page & Sharing]] | ⬜ To do | [[Event Page & Sharing Story\|Story]] | [[Event Page & Sharing Frontend Requirements\|Req.]] | [[Event Page & Sharing Backend Delivery\|Delivery]] · [[Event Page & Sharing Backend Integration\|Integration]] | [[Event Page & Sharing Frontend Delivery\|Delivery]] | [[Event Page & Sharing QA Backend\|Backend]] · [[Event Page & Sharing QA Frontend\|Frontend]] |
+| [[F-54 Promotion]] | ⬜ To do | [[Promotion Story\|Story]] | [[Promotion Frontend Requirements\|Req.]] | [[Promotion Backend Delivery\|Delivery]] · [[Promotion Backend Integration\|Integration]] | [[Promotion Frontend Delivery\|Delivery]] | [[Promotion QA Backend\|Backend]] · [[Promotion QA Frontend\|Frontend]] |
+| [[F-55 Messages]] | ⬜ To do | [[Messages Story\|Story]] | [[Messages Frontend Requirements\|Req.]] | [[Messages Backend Delivery\|Delivery]] · [[Messages Backend Integration\|Integration]] | [[Messages Frontend Delivery\|Delivery]] | [[Messages QA Backend\|Backend]] · [[Messages QA Frontend\|Frontend]] |
+| [[F-56 Activities]] | ⬜ To do | [[Activities Story\|Story]] | [[Activities Frontend Requirements\|Req.]] | [[Activities Backend Delivery\|Delivery]] · [[Activities Backend Integration\|Integration]] | [[Activities Frontend Delivery\|Delivery]] | [[Activities QA Backend\|Backend]] · [[Activities QA Frontend\|Frontend]] |
+| [[F-57 Sponsors]] | ⬜ To do | [[Sponsors Story\|Story]] | [[Sponsors Frontend Requirements\|Req.]] | [[Sponsors Backend Delivery\|Delivery]] · [[Sponsors Backend Integration\|Integration]] | [[Sponsors Frontend Delivery\|Delivery]] | [[Sponsors QA Backend\|Backend]] · [[Sponsors QA Frontend\|Frontend]] |
+| [[F-58 Meeting Settings]] | ⬜ To do | [[Meeting Settings Story\|Story]] | [[Meeting Settings Frontend Requirements\|Req.]] | [[Meeting Settings Backend Delivery\|Delivery]] · [[Meeting Settings Backend Integration\|Integration]] | [[Meeting Settings Frontend Delivery\|Delivery]] | [[Meeting Settings QA Backend\|Backend]] · [[Meeting Settings QA Frontend\|Frontend]] |
+| [[F-59 Feedback & Certificates]] | ⬜ To do | [[Feedback & Certificates Story\|Story]] | [[Feedback & Certificates Frontend Requirements\|Req.]] | [[Feedback & Certificates Backend Delivery\|Delivery]] · [[Feedback & Certificates Backend Integration\|Integration]] | [[Feedback & Certificates Frontend Delivery\|Delivery]] | [[Feedback & Certificates QA Backend\|Backend]] · [[Feedback & Certificates QA Frontend\|Frontend]] |
+| [[F-60 Exhibitor Workspace]] | ⬜ To do | [[Exhibitor Workspace Story\|Story]] | [[Exhibitor Workspace Frontend Requirements\|Req.]] | [[Exhibitor Workspace Backend Delivery\|Delivery]] · [[Exhibitor Workspace Backend Integration\|Integration]] | [[Exhibitor Workspace Frontend Delivery\|Delivery]] | [[Exhibitor Workspace QA Backend\|Backend]] · [[Exhibitor Workspace QA Frontend\|Frontend]] |
 
 One web app, two workspaces (decided by Omar Fostok 2026-11-30):
 
 - **Admin Console**, for Social Pin staff (super admin and operators): [[F-42 Operator Panel]] (accounts, roles, audit, stats; moved here from [[M-08 Platform & Cross-cutting Module]]) and [[F-44 Organizers & Events Oversight]].
 - **Organizer Workspace**, for an approved company: [[F-45 Organizer Account & Team]] → [[F-46 Event Setup & Publishing]] → [[F-47 Tickets & Registration]] → [[F-48 Attendees]], [[F-49 Exhibitors & Booths]] → [[F-50 Check-in]] → [[F-51 Event Analytics & Reports]].
+- **The dynamic event model** (2026-12-09, from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU) research): [[F-52 Event Settings & Templates]] gives every event five settings and switches its modules on or off from a template; the modules are the Organizer Workspace features above and [[F-53 Event Page & Sharing]], [[F-54 Promotion]], [[F-55 Messages]], [[F-56 Activities]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]].
+- **Exhibiting**, an area of a company's own workspace, not a third workspace: [[F-60 Exhibitor Workspace]], where a company that exhibits does its setup on the web; a company can organize one event and exhibit at another from the same workspace.
 
 The mobile side of events stays in [[M-05 Events Module]] (F-21 to F-25); the organizer's side of those features is here. No prototype screens exist for the Dashboard yet.
 
@@ -49,3 +60,4 @@ The mobile side of events stays in [[M-05 Events Module]] (F-21 to F-25); the or
 - 2026-11-30 · created on Omar Fostok's word, after the `modules[]` entry (`09b60ee6`); M-10, since M-09 stays retired. [[F-42 Operator Panel]] moves in next, by `/admin`.
 - 2026-11-30 · [[F-42 Operator Panel]] moved in from [[M-08 Platform & Cross-cutting Module]], with [[S-117 Operator Panel Story]]; the name and the code kept · `/admin`
 - 2026-11-30 · F-44 to F-51 created on Omar Fostok's word: the Admin Console's organizer oversight and the seven Organizer Workspace features; the module is one web app with two workspaces, and the mobile side of events stays in [[M-05 Events Module]]
+- 2026-12-09 · F-52 to F-60 created on khaled's word, from the Dynamic Event Model research: the event settings and templates, seven new modules and the exhibiting area; still one web app with two workspaces

@@ -254,6 +254,15 @@
     "F-49 Exhibitors & Booths": "feature:exhibitors-booths",
     "F-50 Check-in": "feature:check-in",
     "F-51 Event Analytics & Reports": "feature:event-analytics",
+    "F-52 Event Settings & Templates": "feature:event-settings",
+    "F-53 Event Page & Sharing": "feature:event-page",
+    "F-54 Promotion": "feature:promotion",
+    "F-55 Messages": "feature:messages",
+    "F-56 Activities": "feature:activities",
+    "F-57 Sponsors": "feature:sponsors",
+    "F-58 Meeting Settings": "feature:meeting-settings",
+    "F-59 Feedback & Certificates": "feature:feedback-certificates",
+    "F-60 Exhibitor Workspace": "feature:exhibitor-workspace",
     "FD-04 Account Frontend Delivery": "frontend-delivery:account",
     "FD-05 Auth & Sign-up Frontend Delivery": "frontend-delivery:auth",
     "FD-06 Counts Frontend Delivery": "frontend-delivery:counts",
@@ -709,6 +718,15 @@
     "F-49": "feature:exhibitors-booths",
     "F-50": "feature:check-in",
     "F-51": "feature:event-analytics",
+    "F-52": "feature:event-settings",
+    "F-53": "feature:event-page",
+    "F-54": "feature:promotion",
+    "F-55": "feature:messages",
+    "F-56": "feature:activities",
+    "F-57": "feature:sponsors",
+    "F-58": "feature:meeting-settings",
+    "F-59": "feature:feedback-certificates",
+    "F-60": "feature:exhibitor-workspace",
     "FD-04": "frontend-delivery:account",
     "FD-05": "frontend-delivery:auth",
     "FD-06": "frontend-delivery:counts",
@@ -10459,7 +10477,7 @@
       "backend-delivery": 48,
       "backend-integration": 24,
       "decision": 51,
-      "feature": 48,
+      "feature": 57,
       "frontend-delivery": 27,
       "frontend-requirements": 48,
       "module": 9,
@@ -10472,20 +10490,20 @@
     },
     "byLayer": {
       "backend": 80,
-      "business": 239,
+      "business": 248,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 497,
     "decisions": 52,
-    "edges": 14622,
-    "features": 48,
+    "edges": 14894,
+    "features": 57,
     "layerNotes": 227,
     "modules": 9,
-    "notes": 472,
+    "notes": 481,
     "partial": 27,
-    "placeholders": 107,
+    "placeholders": 170,
     "records": 51
   },
   "deadlines": {
@@ -12109,6 +12127,11 @@
       "to": "story:tickets-registration"
     },
     {
+      "from": "feature:activities",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
       "from": "feature:attendees",
       "kind": "affects",
       "to": "feature:check-in"
@@ -12124,6 +12147,76 @@
       "to": "feature:event-analytics"
     },
     {
+      "from": "feature:event-page",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:activities"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:feedback-certificates"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:meeting-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:sponsors"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
       "from": "feature:event-setup",
       "kind": "affects",
       "to": "feature:exhibitors-booths"
@@ -12134,9 +12227,29 @@
       "to": "feature:tickets-registration"
     },
     {
+      "from": "feature:exhibitor-workspace",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
       "from": "feature:exhibitors-booths",
       "kind": "affects",
       "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "affects",
+      "to": "feature:meetings"
     },
     {
       "from": "feature:organizer-account",
@@ -12152,6 +12265,16 @@
       "from": "feature:organizers-oversight",
       "kind": "affects",
       "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "affects",
+      "to": "feature:event-page"
     },
     {
       "from": "feature:tickets-registration",
@@ -12999,6 +13122,16 @@
       "to": "qa-backend:exhibitor"
     },
     {
+      "from": "backend-delivery:activities",
+      "kind": "blocks",
+      "to": "backend-integration:activities"
+    },
+    {
+      "from": "backend-delivery:activities",
+      "kind": "blocks",
+      "to": "qa-backend:activities"
+    },
+    {
       "from": "backend-delivery:attendees",
       "kind": "blocks",
       "to": "backend-integration:attendees"
@@ -13089,6 +13222,26 @@
       "to": "qa-backend:event-analytics"
     },
     {
+      "from": "backend-delivery:event-page",
+      "kind": "blocks",
+      "to": "backend-integration:event-page"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "blocks",
+      "to": "qa-backend:event-page"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "blocks",
+      "to": "backend-integration:event-settings"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "blocks",
+      "to": "qa-backend:event-settings"
+    },
+    {
       "from": "backend-delivery:event-setup",
       "kind": "blocks",
       "to": "backend-integration:event-setup"
@@ -13099,6 +13252,16 @@
       "to": "qa-backend:event-setup"
     },
     {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "blocks",
+      "to": "backend-integration:exhibitor-workspace"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "blocks",
+      "to": "qa-backend:exhibitor-workspace"
+    },
+    {
       "from": "backend-delivery:exhibitors-booths",
       "kind": "blocks",
       "to": "backend-integration:exhibitors-booths"
@@ -13107,6 +13270,16 @@
       "from": "backend-delivery:exhibitors-booths",
       "kind": "blocks",
       "to": "qa-backend:exhibitors-booths"
+    },
+    {
+      "from": "backend-delivery:feedback-certificates",
+      "kind": "blocks",
+      "to": "backend-integration:feedback-certificates"
+    },
+    {
+      "from": "backend-delivery:feedback-certificates",
+      "kind": "blocks",
+      "to": "qa-backend:feedback-certificates"
     },
     {
       "from": "backend-delivery:gemma",
@@ -13139,6 +13312,16 @@
       "to": "qa-backend:linked-accounts"
     },
     {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "blocks",
+      "to": "backend-integration:meeting-settings"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "blocks",
+      "to": "qa-backend:meeting-settings"
+    },
+    {
       "from": "backend-delivery:meetings",
       "kind": "blocks",
       "to": "backend-integration:meetings"
@@ -13147,6 +13330,16 @@
       "from": "backend-delivery:meetings",
       "kind": "blocks",
       "to": "qa-backend:meetings"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "blocks",
+      "to": "backend-integration:messages"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "blocks",
+      "to": "qa-backend:messages"
     },
     {
       "from": "backend-delivery:notifications",
@@ -13199,6 +13392,26 @@
       "to": "qa-backend:payments"
     },
     {
+      "from": "backend-delivery:promotion",
+      "kind": "blocks",
+      "to": "backend-integration:promotion"
+    },
+    {
+      "from": "backend-delivery:promotion",
+      "kind": "blocks",
+      "to": "qa-backend:promotion"
+    },
+    {
+      "from": "backend-delivery:sponsors",
+      "kind": "blocks",
+      "to": "backend-integration:sponsors"
+    },
+    {
+      "from": "backend-delivery:sponsors",
+      "kind": "blocks",
+      "to": "qa-backend:sponsors"
+    },
+    {
       "from": "backend-delivery:subscription",
       "kind": "blocks",
       "to": "backend-integration:subscription"
@@ -13227,6 +13440,11 @@
       "from": "backend-delivery:widgets",
       "kind": "blocks",
       "to": "qa-backend:widgets"
+    },
+    {
+      "from": "backend-integration:activities",
+      "kind": "blocks",
+      "to": "frontend-delivery:activities"
     },
     {
       "from": "backend-integration:attendees",
@@ -13274,14 +13492,34 @@
       "to": "frontend-delivery:event-analytics"
     },
     {
+      "from": "backend-integration:event-page",
+      "kind": "blocks",
+      "to": "frontend-delivery:event-page"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "blocks",
+      "to": "frontend-delivery:event-settings"
+    },
+    {
       "from": "backend-integration:event-setup",
       "kind": "blocks",
       "to": "frontend-delivery:event-setup"
     },
     {
+      "from": "backend-integration:exhibitor-workspace",
+      "kind": "blocks",
+      "to": "frontend-delivery:exhibitor-workspace"
+    },
+    {
       "from": "backend-integration:exhibitors-booths",
       "kind": "blocks",
       "to": "frontend-delivery:exhibitors-booths"
+    },
+    {
+      "from": "backend-integration:feedback-certificates",
+      "kind": "blocks",
+      "to": "frontend-delivery:feedback-certificates"
     },
     {
       "from": "backend-integration:gemma",
@@ -13299,9 +13537,19 @@
       "to": "frontend-delivery:linked-accounts"
     },
     {
+      "from": "backend-integration:meeting-settings",
+      "kind": "blocks",
+      "to": "frontend-delivery:meeting-settings"
+    },
+    {
       "from": "backend-integration:meetings",
       "kind": "blocks",
       "to": "frontend-delivery:meetings"
+    },
+    {
+      "from": "backend-integration:messages",
+      "kind": "blocks",
+      "to": "frontend-delivery:messages"
     },
     {
       "from": "backend-integration:notifications",
@@ -13329,6 +13577,16 @@
       "to": "frontend-delivery:payments"
     },
     {
+      "from": "backend-integration:promotion",
+      "kind": "blocks",
+      "to": "frontend-delivery:promotion"
+    },
+    {
+      "from": "backend-integration:sponsors",
+      "kind": "blocks",
+      "to": "frontend-delivery:sponsors"
+    },
+    {
       "from": "backend-integration:subscription",
       "kind": "blocks",
       "to": "frontend-delivery:subscription"
@@ -13342,6 +13600,11 @@
       "from": "backend-integration:widgets",
       "kind": "blocks",
       "to": "frontend-delivery:widgets"
+    },
+    {
+      "from": "frontend-delivery:activities",
+      "kind": "blocks",
+      "to": "qa-frontend:activities"
     },
     {
       "from": "frontend-delivery:attendees",
@@ -13389,14 +13652,34 @@
       "to": "qa-frontend:event-analytics"
     },
     {
+      "from": "frontend-delivery:event-page",
+      "kind": "blocks",
+      "to": "qa-frontend:event-page"
+    },
+    {
+      "from": "frontend-delivery:event-settings",
+      "kind": "blocks",
+      "to": "qa-frontend:event-settings"
+    },
+    {
       "from": "frontend-delivery:event-setup",
       "kind": "blocks",
       "to": "qa-frontend:event-setup"
     },
     {
+      "from": "frontend-delivery:exhibitor-workspace",
+      "kind": "blocks",
+      "to": "qa-frontend:exhibitor-workspace"
+    },
+    {
       "from": "frontend-delivery:exhibitors-booths",
       "kind": "blocks",
       "to": "qa-frontend:exhibitors-booths"
+    },
+    {
+      "from": "frontend-delivery:feedback-certificates",
+      "kind": "blocks",
+      "to": "qa-frontend:feedback-certificates"
     },
     {
       "from": "frontend-delivery:gemma",
@@ -13414,9 +13697,19 @@
       "to": "qa-frontend:linked-accounts"
     },
     {
+      "from": "frontend-delivery:meeting-settings",
+      "kind": "blocks",
+      "to": "qa-frontend:meeting-settings"
+    },
+    {
       "from": "frontend-delivery:meetings",
       "kind": "blocks",
       "to": "qa-frontend:meetings"
+    },
+    {
+      "from": "frontend-delivery:messages",
+      "kind": "blocks",
+      "to": "qa-frontend:messages"
     },
     {
       "from": "frontend-delivery:notifications",
@@ -13449,6 +13742,16 @@
       "to": "qa-frontend:payments"
     },
     {
+      "from": "frontend-delivery:promotion",
+      "kind": "blocks",
+      "to": "qa-frontend:promotion"
+    },
+    {
+      "from": "frontend-delivery:sponsors",
+      "kind": "blocks",
+      "to": "qa-frontend:sponsors"
+    },
+    {
       "from": "frontend-delivery:subscription",
       "kind": "blocks",
       "to": "qa-frontend:subscription"
@@ -13462,6 +13765,11 @@
       "from": "frontend-delivery:widgets",
       "kind": "blocks",
       "to": "qa-frontend:widgets"
+    },
+    {
+      "from": "frontend-requirements:activities",
+      "kind": "blocks",
+      "to": "backend-delivery:activities"
     },
     {
       "from": "frontend-requirements:audit-log",
@@ -13489,6 +13797,26 @@
       "to": "backend-delivery:e2e-tests"
     },
     {
+      "from": "frontend-requirements:event-page",
+      "kind": "blocks",
+      "to": "backend-delivery:event-page"
+    },
+    {
+      "from": "frontend-requirements:event-settings",
+      "kind": "blocks",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "blocks",
+      "to": "backend-delivery:exhibitor-workspace"
+    },
+    {
+      "from": "frontend-requirements:feedback-certificates",
+      "kind": "blocks",
+      "to": "backend-delivery:feedback-certificates"
+    },
+    {
       "from": "frontend-requirements:gemma",
       "kind": "blocks",
       "to": "backend-delivery:gemma"
@@ -13504,9 +13832,19 @@
       "to": "backend-delivery:linked-accounts"
     },
     {
+      "from": "frontend-requirements:meeting-settings",
+      "kind": "blocks",
+      "to": "backend-delivery:meeting-settings"
+    },
+    {
       "from": "frontend-requirements:meetings",
       "kind": "blocks",
       "to": "backend-delivery:meetings"
+    },
+    {
+      "from": "frontend-requirements:messages",
+      "kind": "blocks",
+      "to": "backend-delivery:messages"
     },
     {
       "from": "frontend-requirements:notifications",
@@ -13517,6 +13855,16 @@
       "from": "frontend-requirements:onboarding-imports",
       "kind": "blocks",
       "to": "backend-delivery:onboarding-imports"
+    },
+    {
+      "from": "frontend-requirements:promotion",
+      "kind": "blocks",
+      "to": "backend-delivery:promotion"
+    },
+    {
+      "from": "frontend-requirements:sponsors",
+      "kind": "blocks",
+      "to": "backend-delivery:sponsors"
     },
     {
       "from": "frontend-requirements:subscription",
@@ -13534,9 +13882,54 @@
       "to": "story:onboarding-imports"
     },
     {
+      "from": "story:activities",
+      "kind": "blocks",
+      "to": "frontend-requirements:activities"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "blocks",
+      "to": "frontend-requirements:event-page"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "blocks",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "blocks",
+      "to": "frontend-requirements:exhibitor-workspace"
+    },
+    {
+      "from": "story:feedback-certificates",
+      "kind": "blocks",
+      "to": "frontend-requirements:feedback-certificates"
+    },
+    {
       "from": "story:gemma",
       "kind": "blocks",
       "to": "frontend-requirements:gemma"
+    },
+    {
+      "from": "story:meeting-settings",
+      "kind": "blocks",
+      "to": "frontend-requirements:meeting-settings"
+    },
+    {
+      "from": "story:messages",
+      "kind": "blocks",
+      "to": "frontend-requirements:messages"
+    },
+    {
+      "from": "story:promotion",
+      "kind": "blocks",
+      "to": "frontend-requirements:promotion"
+    },
+    {
+      "from": "story:sponsors",
+      "kind": "blocks",
+      "to": "frontend-requirements:sponsors"
     },
     {
       "from": "needs-decision:ND-01",
@@ -14569,6 +14962,16 @@
       "to": "backend-delivery:ring-projection"
     },
     {
+      "from": "feature:activities",
+      "kind": "depends",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
       "from": "feature:attendees",
       "kind": "depends",
       "to": "feature:tickets-registration"
@@ -14599,7 +15002,42 @@
       "to": "feature:post-event"
     },
     {
+      "from": "feature:event-page",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "depends",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
       "from": "feature:event-setup",
+      "kind": "depends",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "depends",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "depends",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "depends",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
       "kind": "depends",
       "to": "feature:organizer-account"
     },
@@ -14612,6 +15050,36 @@
       "from": "feature:exhibitors-booths",
       "kind": "depends",
       "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "depends",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "depends",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "depends",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "depends",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "depends",
+      "to": "feature:notifications"
     },
     {
       "from": "feature:organizer-account",
@@ -14632,6 +15100,16 @@
       "from": "feature:organizers-oversight",
       "kind": "depends",
       "to": "feature:operator-panel"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "depends",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "depends",
+      "to": "feature:event-setup"
     },
     {
       "from": "feature:tickets-registration",
@@ -44990,6 +45468,66 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:app-shell",
       "kind": "related",
       "to": "feature:auth"
@@ -45575,6 +46113,51 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "feature:sponsors"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "related",
       "to": "feature:events-before"
@@ -45616,6 +46199,66 @@
     },
     {
       "from": "feature:event-ring-auto",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:event-settings",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -45795,6 +46438,56 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:meeting-settings"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:exhibitors-booths",
       "kind": "related",
       "to": "feature:companies"
@@ -45826,6 +46519,56 @@
     },
     {
       "from": "feature:exhibitors-booths",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "feature:messages"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:feedback-certificates",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -45940,6 +46683,56 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "feature:sponsors"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:meetings",
       "kind": "related",
       "to": "feature:event-ring-auto"
@@ -45981,6 +46774,46 @@
     },
     {
       "from": "feature:meetings",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "feature:notifications"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:messages",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -46360,6 +47193,41 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:ring-access",
       "kind": "related",
       "to": "feature:meetings"
@@ -46536,6 +47404,36 @@
     },
     {
       "from": "feature:rings",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:sponsors",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -114677,6 +115575,41 @@
       "to": "story:account"
     },
     {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "backend-delivery:activities"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "backend-integration:activities"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "frontend-delivery:activities"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "frontend-requirements:activities"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "qa-backend:activities"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "qa-frontend:activities"
+    },
+    {
+      "from": "feature:activities",
+      "kind": "tree",
+      "to": "story:activities"
+    },
+    {
       "from": "feature:app-shell",
       "kind": "tree",
       "to": "backend-delivery:app-shell"
@@ -115297,6 +116230,41 @@
       "to": "story:event-analytics"
     },
     {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "backend-delivery:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "backend-integration:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "frontend-delivery:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "frontend-requirements:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "qa-backend:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "qa-frontend:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "story:event-page"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "tree",
       "to": "backend-delivery:event-ring-auto"
@@ -115340,6 +116308,41 @@
       "from": "feature:event-ring-auto",
       "kind": "tree",
       "to": "story:event-ring-auto"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "backend-integration:event-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "frontend-delivery:event-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "qa-backend:event-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "qa-frontend:event-settings"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
+      "to": "story:event-settings"
     },
     {
       "from": "feature:event-setup",
@@ -115507,6 +116510,41 @@
       "to": "story:exhibitor"
     },
     {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "backend-delivery:exhibitor-workspace"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "backend-integration:exhibitor-workspace"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "frontend-delivery:exhibitor-workspace"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "frontend-requirements:exhibitor-workspace"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "qa-backend:exhibitor-workspace"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "qa-frontend:exhibitor-workspace"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
+      "to": "story:exhibitor-workspace"
+    },
+    {
       "from": "feature:exhibitors-booths",
       "kind": "tree",
       "to": "backend-delivery:exhibitors-booths"
@@ -115540,6 +116578,41 @@
       "from": "feature:exhibitors-booths",
       "kind": "tree",
       "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "backend-delivery:feedback-certificates"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "backend-integration:feedback-certificates"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "frontend-delivery:feedback-certificates"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "frontend-requirements:feedback-certificates"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "qa-backend:feedback-certificates"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "qa-frontend:feedback-certificates"
+    },
+    {
+      "from": "feature:feedback-certificates",
+      "kind": "tree",
+      "to": "story:feedback-certificates"
     },
     {
       "from": "feature:files",
@@ -115692,6 +116765,41 @@
       "to": "story:linked-accounts"
     },
     {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "backend-delivery:meeting-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "backend-integration:meeting-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "frontend-delivery:meeting-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "frontend-requirements:meeting-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "qa-backend:meeting-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "qa-frontend:meeting-settings"
+    },
+    {
+      "from": "feature:meeting-settings",
+      "kind": "tree",
+      "to": "story:meeting-settings"
+    },
+    {
       "from": "feature:meetings",
       "kind": "tree",
       "to": "backend-delivery:meetings"
@@ -115725,6 +116833,41 @@
       "from": "feature:meetings",
       "kind": "tree",
       "to": "story:meetings"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "backend-delivery:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "backend-integration:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "frontend-delivery:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "frontend-requirements:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "qa-backend:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "qa-frontend:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "story:messages"
     },
     {
       "from": "feature:notifications",
@@ -116127,6 +117270,41 @@
       "to": "story:profiles"
     },
     {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "backend-delivery:promotion"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "backend-integration:promotion"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "frontend-delivery:promotion"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "frontend-requirements:promotion"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "qa-backend:promotion"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "qa-frontend:promotion"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "tree",
+      "to": "story:promotion"
+    },
+    {
       "from": "feature:ring-access",
       "kind": "tree",
       "to": "backend-delivery:ring-access"
@@ -116335,6 +117513,41 @@
       "from": "feature:rings",
       "kind": "tree",
       "to": "story:rings"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "backend-delivery:sponsors"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "backend-integration:sponsors"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "frontend-delivery:sponsors"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "frontend-requirements:sponsors"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "qa-backend:sponsors"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "qa-frontend:sponsors"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "tree",
+      "to": "story:sponsors"
     },
     {
       "from": "feature:subscription",
@@ -116699,6 +117912,11 @@
     {
       "from": "module:dashboard",
       "kind": "tree",
+      "to": "feature:activities"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
       "to": "feature:attendees"
     },
     {
@@ -116714,12 +117932,42 @@
     {
       "from": "module:dashboard",
       "kind": "tree",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
       "to": "feature:event-setup"
     },
     {
       "from": "module:dashboard",
       "kind": "tree",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
       "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:feedback-certificates"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:meeting-settings"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:messages"
     },
     {
       "from": "module:dashboard",
@@ -116735,6 +117983,16 @@
       "from": "module:dashboard",
       "kind": "tree",
       "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:sponsors"
     },
     {
       "from": "module:dashboard",
@@ -118882,6 +120140,11 @@
       "to": "project:status-report-2026-10-15"
     },
     {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
       "from": "feature:event-setup",
       "kind": "wikilink",
       "to": "decision:D-45"
@@ -118945,6 +120208,16 @@
       "from": "feature:exhibitor",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "decision:D-52"
     },
     {
       "from": "feature:exhibitors-booths",
@@ -119127,6 +120400,16 @@
       "to": "project:status-report-2026-10-15"
     },
     {
+      "from": "feature:promotion",
+      "kind": "wikilink",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "feature:promotion",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
       "from": "feature:ring-access",
       "kind": "wikilink",
       "to": "decision:D-04"
@@ -119225,6 +120508,11 @@
       "from": "feature:rings",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:sponsors",
+      "kind": "wikilink",
+      "to": "decision:D-44"
     },
     {
       "from": "feature:subscription",
@@ -122214,7 +123502,17 @@
     {
       "from": "project:feature-tree",
       "kind": "wikilink",
+      "to": "feature:activities"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
       "to": "feature:app-shell"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:attendees"
     },
     {
       "from": "project:feature-tree",
@@ -122230,6 +123528,11 @@
       "from": "project:feature-tree",
       "kind": "wikilink",
       "to": "feature:badge-qr"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:check-in"
     },
     {
       "from": "project:feature-tree",
@@ -122284,7 +123587,27 @@
     {
       "from": "project:feature-tree",
       "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
       "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
     },
     {
       "from": "project:feature-tree",
@@ -122300,6 +123623,21 @@
       "from": "project:feature-tree",
       "kind": "wikilink",
       "to": "feature:exhibitor"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:feedback-certificates"
     },
     {
       "from": "project:feature-tree",
@@ -122324,7 +123662,17 @@
     {
       "from": "project:feature-tree",
       "kind": "wikilink",
+      "to": "feature:meeting-settings"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
       "to": "feature:meetings"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:messages"
     },
     {
       "from": "project:feature-tree",
@@ -122335,6 +123683,21 @@
       "from": "project:feature-tree",
       "kind": "wikilink",
       "to": "feature:onboarding-imports"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:organizers-oversight"
     },
     {
       "from": "project:feature-tree",
@@ -122364,6 +123727,11 @@
     {
       "from": "project:feature-tree",
       "kind": "wikilink",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
       "to": "feature:ring-access"
     },
     {
@@ -122389,7 +123757,17 @@
     {
       "from": "project:feature-tree",
       "kind": "wikilink",
+      "to": "feature:sponsors"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
       "to": "feature:subscription"
+    },
+    {
+      "from": "project:feature-tree",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
     },
     {
       "from": "project:feature-tree",
@@ -124892,6 +126270,10 @@
       "name": "M-10 Dashboard Module",
       "type": "module"
     },
+    "social-pin/modules/Dashboard/features/Activities/F-56 Activities.md": {
+      "name": "F-56 Activities",
+      "type": "feature"
+    },
     "social-pin/modules/Dashboard/features/Attendees/F-48 Attendees.md": {
       "name": "F-48 Attendees",
       "type": "feature"
@@ -124940,6 +126322,14 @@
       "name": "FR-51 Event Analytics & Reports Frontend Requirements",
       "type": "frontend-requirements"
     },
+    "social-pin/modules/Dashboard/features/Event Page & Sharing/F-53 Event Page & Sharing.md": {
+      "name": "F-53 Event Page & Sharing",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Event Settings & Templates/F-52 Event Settings & Templates.md": {
+      "name": "F-52 Event Settings & Templates",
+      "type": "feature"
+    },
     "social-pin/modules/Dashboard/features/Event Setup & Publishing/F-46 Event Setup & Publishing.md": {
       "name": "F-46 Event Setup & Publishing",
       "type": "feature"
@@ -124956,6 +126346,10 @@
       "name": "FR-46 Event Setup & Publishing Frontend Requirements",
       "type": "frontend-requirements"
     },
+    "social-pin/modules/Dashboard/features/Exhibitor Workspace/F-60 Exhibitor Workspace.md": {
+      "name": "F-60 Exhibitor Workspace",
+      "type": "feature"
+    },
     "social-pin/modules/Dashboard/features/Exhibitors & Booths/F-49 Exhibitors & Booths.md": {
       "name": "F-49 Exhibitors & Booths",
       "type": "feature"
@@ -124971,6 +126365,18 @@
     "social-pin/modules/Dashboard/features/Exhibitors & Booths/flow/FR-49 Exhibitors & Booths Frontend Requirements.md": {
       "name": "FR-49 Exhibitors & Booths Frontend Requirements",
       "type": "frontend-requirements"
+    },
+    "social-pin/modules/Dashboard/features/Feedback & Certificates/F-59 Feedback & Certificates.md": {
+      "name": "F-59 Feedback & Certificates",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Meeting Settings/F-58 Meeting Settings.md": {
+      "name": "F-58 Meeting Settings",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Messages/F-55 Messages.md": {
+      "name": "F-55 Messages",
+      "type": "feature"
     },
     "social-pin/modules/Dashboard/features/Operator Panel/F-42 Operator Panel.md": {
       "name": "F-42 Operator Panel",
@@ -125023,6 +126429,14 @@
     "social-pin/modules/Dashboard/features/Organizers & Events Oversight/flow/FR-44 Organizers & Events Oversight Frontend Requirements.md": {
       "name": "FR-44 Organizers & Events Oversight Frontend Requirements",
       "type": "frontend-requirements"
+    },
+    "social-pin/modules/Dashboard/features/Promotion/F-54 Promotion.md": {
+      "name": "F-54 Promotion",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Sponsors/F-57 Sponsors.md": {
+      "name": "F-57 Sponsors",
+      "type": "feature"
     },
     "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md": {
       "name": "F-47 Tickets & Registration",
@@ -126623,6 +128037,54 @@
       "title": "BD-01 Account Backend Delivery",
       "unmet": [],
       "updated": "2026-11-09"
+    },
+    "backend-delivery:activities": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:activities",
+          "title": "Activities Frontend Requirements",
+          "why": "Activities Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:activities",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Activities Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:app-shell": {
       "affects": [],
@@ -128490,6 +129952,54 @@
       "unmet": [],
       "updated": "2026-12-04"
     },
+    "backend-delivery:event-page": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:event-page",
+          "title": "Event Page & Sharing Frontend Requirements",
+          "why": "Event Page & Sharing Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:event-page",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Event Page & Sharing Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:event-ring-auto": {
       "affects": [
         "backend-integration:event-ring-auto",
@@ -128663,6 +130173,54 @@
       "title": "BD-21 Event Ring Auto-creation Backend Delivery",
       "unmet": [],
       "updated": "2026-12-03"
+    },
+    "backend-delivery:event-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:event-settings",
+          "title": "Event Settings & Templates Frontend Requirements",
+          "why": "Event Settings & Templates Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:event-settings",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Event Settings & Templates Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:event-setup": {
       "affects": [
@@ -129251,6 +130809,54 @@
       "unmet": [],
       "updated": "2026-12-04"
     },
+    "backend-delivery:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:exhibitor-workspace",
+          "title": "Exhibitor Workspace Frontend Requirements",
+          "why": "Exhibitor Workspace Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:exhibitor-workspace",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Exhibitor Workspace Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:exhibitors-booths": {
       "affects": [
         "backend-integration:exhibitors-booths"
@@ -129319,6 +130925,54 @@
       "title": "BD-49 Exhibitors & Booths Backend Delivery",
       "unmet": [],
       "updated": "2026-12-04"
+    },
+    "backend-delivery:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:feedback-certificates",
+          "title": "Feedback & Certificates Frontend Requirements",
+          "why": "Feedback & Certificates Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:feedback-certificates",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Feedback & Certificates Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:files": {
       "affects": [],
@@ -129608,6 +131262,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "backend-delivery:meeting-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:meeting-settings",
+          "title": "Meeting Settings Frontend Requirements",
+          "why": "Meeting Settings Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:meeting-settings",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Meeting Settings Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:meetings": {
       "affects": [],
       "blockedBy": [
@@ -129666,6 +131368,54 @@
       "title": "BD-26 Meetings Backend Delivery",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "backend-delivery:messages": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:messages",
+          "title": "Messages Frontend Requirements",
+          "why": "Messages Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:messages",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Messages Backend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "backend-delivery:notifications": {
       "affects": [],
@@ -130666,6 +132416,54 @@
       "unmet": [],
       "updated": "2026-11-05"
     },
+    "backend-delivery:promotion": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:promotion",
+          "title": "Promotion Frontend Requirements",
+          "why": "Promotion Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:promotion",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Promotion Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:ring-access": {
       "affects": [],
       "blockedBy": [],
@@ -131506,6 +133304,54 @@
       "unmet": [],
       "updated": "2026-12-01"
     },
+    "backend-delivery:sponsors": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:sponsors",
+          "title": "Sponsors Frontend Requirements",
+          "why": "Sponsors Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:sponsors",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Sponsors Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:subscription": {
       "affects": [],
       "blockedBy": [
@@ -131951,6 +133797,54 @@
       "title": "BI-01 Account Backend Integration",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "backend-integration:activities": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:activities",
+          "title": "Activities Backend Delivery",
+          "why": "Activities Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:activities",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Activities Backend Integration",
+      "unmet": [],
+      "updated": null
     },
     "backend-integration:attendees": {
       "affects": [],
@@ -133611,6 +135505,54 @@
       "unmet": [],
       "updated": null
     },
+    "backend-integration:event-page": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-page",
+          "title": "Event Page & Sharing Backend Delivery",
+          "why": "Event Page & Sharing Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:event-page",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Event Page & Sharing Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:event-ring-auto": {
       "affects": [
         "frontend-requirements:event-ring-auto",
@@ -133806,6 +135748,54 @@
       "title": "BI-25 Event Ring Auto-creation Backend Integration",
       "unmet": [],
       "updated": "2026-12-01"
+    },
+    "backend-integration:event-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-settings",
+          "title": "Event Settings & Templates Backend Delivery",
+          "why": "Event Settings & Templates Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:event-settings",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Event Settings & Templates Backend Integration",
+      "unmet": [],
+      "updated": null
     },
     "backend-integration:event-setup": {
       "affects": [],
@@ -134352,6 +136342,54 @@
       "unmet": [],
       "updated": "2026-12-04"
     },
+    "backend-integration:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:exhibitor-workspace",
+          "title": "Exhibitor Workspace Backend Delivery",
+          "why": "Exhibitor Workspace Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:exhibitor-workspace",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Exhibitor Workspace Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:exhibitors-booths": {
       "affects": [],
       "blockedBy": [
@@ -134397,6 +136435,54 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Exhibitors & Booths Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:feedback-certificates",
+          "title": "Feedback & Certificates Backend Delivery",
+          "why": "Feedback & Certificates Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:feedback-certificates",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Feedback & Certificates Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -134652,6 +136738,54 @@
       "unmet": [],
       "updated": null
     },
+    "backend-integration:meeting-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:meeting-settings",
+          "title": "Meeting Settings Backend Delivery",
+          "why": "Meeting Settings Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:meeting-settings",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Meeting Settings Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:meetings": {
       "affects": [],
       "blockedBy": [
@@ -134697,6 +136831,54 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Meetings Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:messages": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:messages",
+          "title": "Messages Backend Delivery",
+          "why": "Messages Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:messages",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Messages Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -135716,6 +137898,54 @@
       "unmet": [],
       "updated": "2026-11-05"
     },
+    "backend-integration:promotion": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:promotion",
+          "title": "Promotion Backend Delivery",
+          "why": "Promotion Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:promotion",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Promotion Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:ring-access": {
       "affects": [],
       "blockedBy": [],
@@ -136402,6 +138632,54 @@
       "title": "BI-08 Rings Backend Integration",
       "unmet": [],
       "updated": "2026-12-01"
+    },
+    "backend-integration:sponsors": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:sponsors",
+          "title": "Sponsors Backend Delivery",
+          "why": "Sponsors Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:sponsors",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Sponsors Backend Integration",
+      "unmet": [],
+      "updated": null
     },
     "backend-integration:subscription": {
       "affects": [],
@@ -140874,6 +143152,82 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:activities": {
+      "affects": [
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-56",
+      "children": [
+        "story:activities",
+        "frontend-requirements:activities",
+        "backend-delivery:activities",
+        "backend-integration:activities",
+        "qa-backend:activities",
+        "frontend-delivery:activities",
+        "qa-frontend:activities"
+      ],
+      "code": "activities",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup",
+        "feature:attendees"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Activities",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:activities",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Activities",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Activities/F-56 Activities.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor-workspace",
+        "feature:meetings",
+        "feature:check-in",
+        "feature:event-settings",
+        "feature:event-setup",
+        "feature:attendees",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "Optional things to do next to the main agenda, which attendees book or skip. Four kinds: a group activity (one time, one room, limited seats: a workshop, a roundtable), one-to-one slots (a host…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-56 Activities",
+      "unmet": [],
+      "updated": "2026-12-09"
+    },
     "feature:app-shell": {
       "affects": [],
       "blockedBy": [],
@@ -140997,6 +143351,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:activities",
         "feature:payments",
         "feature:tickets-registration",
         "feature:check-in",
@@ -141005,6 +143360,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:event-settings",
+        "feature:messages",
         "story:payments"
       ],
       "release": null,
@@ -141347,6 +143704,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:activities",
         "feature:attendees",
         "feature:organizer-account",
         "feature:events-during",
@@ -141354,7 +143712,9 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "feature:event-settings",
+        "feature:feedback-certificates"
       ],
       "release": null,
       "resolution": null,
@@ -141568,9 +143928,11 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:organizer-account",
         "feature:organizers-oversight",
+        "feature:sponsors",
         "feature:exhibitor",
         "feature:ring-members",
         "feature:ring-invitations",
@@ -142275,6 +144637,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:activities",
         "feature:attendees",
         "feature:check-in",
         "feature:exhibitors-booths",
@@ -142284,6 +144647,10 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:event-settings",
+        "feature:feedback-certificates",
+        "feature:meeting-settings",
+        "feature:promotion",
         "story:event-setup",
         "backend-delivery:exhibitor",
         "story:exhibitor"
@@ -142310,6 +144677,80 @@
       "title": "F-51 Event Analytics & Reports",
       "unmet": [],
       "updated": "2026-11-30"
+    },
+    "feature:event-page": {
+      "affects": [
+        "feature:events-before"
+      ],
+      "blockedBy": [],
+      "card": "F-53",
+      "children": [
+        "story:event-page",
+        "frontend-requirements:event-page",
+        "backend-delivery:event-page",
+        "backend-integration:event-page",
+        "qa-backend:event-page",
+        "frontend-delivery:event-page",
+        "qa-frontend:event-page"
+      ],
+      "code": "event-page",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup",
+        "feature:events-before"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Event Page & Sharing",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:event-page",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Event Page & Sharing",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Event Page & Sharing/F-53 Event Page & Sharing.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:event-settings",
+        "feature:sponsors",
+        "feature:promotion",
+        "feature:events-before",
+        "feature:event-setup",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map",
+        "feature:feedback-certificates"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The organizer shapes the page people see for the event and gets a link to share it. The app already shows an event page, with its agenda and speakers (F-22 Events Before), and the organizer can…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-53 Event Page & Sharing",
+      "unmet": [],
+      "updated": "2026-12-09"
     },
     "feature:event-ring-auto": {
       "affects": [],
@@ -142403,6 +144844,97 @@
       "unmet": [],
       "updated": "2026-12-01"
     },
+    "feature:event-settings": {
+      "affects": [
+        "feature:organizer-account",
+        "feature:tickets-registration",
+        "feature:attendees",
+        "feature:exhibitors-booths",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-page",
+        "feature:promotion",
+        "feature:messages",
+        "feature:activities",
+        "feature:sponsors",
+        "feature:meeting-settings",
+        "feature:feedback-certificates"
+      ],
+      "blockedBy": [],
+      "card": "F-52",
+      "children": [
+        "story:event-settings",
+        "frontend-requirements:event-settings",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
+        "qa-backend:event-settings",
+        "frontend-delivery:event-settings",
+        "qa-frontend:event-settings"
+      ],
+      "code": "event-settings",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Event Settings & Templates",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:event-settings",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Event Settings & Templates",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Event Settings & Templates/F-52 Event Settings & Templates.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:activities",
+        "feature:event-page",
+        "feature:events-before",
+        "feature:organizers-oversight",
+        "feature:event-setup",
+        "feature:organizer-account",
+        "feature:tickets-registration",
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map",
+        "feature:meeting-settings",
+        "feature:messages"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The core of the dynamic event model: it lets one Organizer Workspace fit every kind of event instead of one fixed flow. An organizer picks a template for the kind of event (meetup, workshop,…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-52 Event Settings & Templates",
+      "unmet": [],
+      "updated": "2026-12-09"
+    },
     "feature:event-setup": {
       "affects": [
         "feature:tickets-registration",
@@ -142449,6 +144981,9 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:activities",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:events-before",
         "feature:event-ring-auto",
         "feature:organizer-account",
@@ -142458,6 +144993,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:feedback-certificates",
         "feature:organizers-oversight",
         "story:event-ring-auto",
         "backend-delivery:events-before",
@@ -142533,6 +145069,8 @@
       "priority": null,
       "related": [
         "feature:payments",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:event-setup",
         "feature:tickets-registration",
         "feature:event-ring-auto",
@@ -142622,6 +145160,7 @@
       "related": [
         "feature:subscription",
         "feature:check-in",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:badge-qr",
         "feature:event-ring-auto",
@@ -142719,6 +145258,7 @@
       "priority": null,
       "related": [
         "feature:event-analytics",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:events-during",
         "feature:view-as",
@@ -142769,6 +145309,83 @@
       "unmet": [],
       "updated": "2026-11-30"
     },
+    "feature:exhibitor-workspace": {
+      "affects": [
+        "feature:exhibitors-booths"
+      ],
+      "blockedBy": [],
+      "card": "F-60",
+      "children": [
+        "story:exhibitor-workspace",
+        "frontend-requirements:exhibitor-workspace",
+        "backend-delivery:exhibitor-workspace",
+        "backend-integration:exhibitor-workspace",
+        "qa-backend:exhibitor-workspace",
+        "frontend-delivery:exhibitor-workspace",
+        "qa-frontend:exhibitor-workspace"
+      ],
+      "code": "exhibitor-workspace",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor",
+        "feature:companies",
+        "feature:organizer-account"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Exhibitor Workspace",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:exhibitor-workspace",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Exhibitor Workspace",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Exhibitor Workspace/F-60 Exhibitor Workspace.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:activities",
+        "feature:events-during",
+        "feature:meeting-settings",
+        "feature:exhibitors-booths",
+        "feature:exhibitor",
+        "feature:companies",
+        "feature:organizer-account",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The web area where an exhibiting company does its heavy setup. A company signs in to the same Dashboard, picks itself in the same workspace chooser (F-45 Organizer Account & Team) and finds an…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-60 Exhibitor Workspace",
+      "unmet": [],
+      "updated": "2026-12-09"
+    },
     "feature:exhibitors-booths": {
       "affects": [
         "feature:event-analytics"
@@ -142814,8 +145431,10 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:activities",
         "feature:event-analytics",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
         "feature:events-during",
         "feature:companies",
         "feature:exhibitor",
@@ -142823,6 +145442,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:meeting-settings",
+        "feature:sponsors",
         "frontend-delivery:events-before",
         "backend-delivery:events-during",
         "frontend-delivery:events-during",
@@ -142853,6 +145474,80 @@
       "title": "F-49 Exhibitors & Booths",
       "unmet": [],
       "updated": "2026-11-30"
+    },
+    "feature:feedback-certificates": {
+      "affects": [
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-59",
+      "children": [
+        "story:feedback-certificates",
+        "frontend-requirements:feedback-certificates",
+        "backend-delivery:feedback-certificates",
+        "backend-integration:feedback-certificates",
+        "qa-backend:feedback-certificates",
+        "frontend-delivery:feedback-certificates",
+        "qa-frontend:feedback-certificates"
+      ],
+      "code": "feedback-certificates",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:check-in",
+        "feature:post-event"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Feedback & Certificates",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:feedback-certificates",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Feedback & Certificates",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Feedback & Certificates/F-59 Feedback & Certificates.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:messages",
+        "feature:event-setup",
+        "feature:event-page",
+        "feature:check-in",
+        "feature:post-event",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "What happens after the event ends, for the people who came. The organizer sends an event survey and per-session ratings and reads the results as counts and averages, issues certificates of…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-59 Feedback & Certificates",
+      "unmet": [],
+      "updated": "2026-12-09"
     },
     "feature:files": {
       "affects": [],
@@ -143182,6 +145877,82 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:meeting-settings": {
+      "affects": [
+        "feature:meetings",
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-58",
+      "children": [
+        "story:meeting-settings",
+        "frontend-requirements:meeting-settings",
+        "backend-delivery:meeting-settings",
+        "backend-integration:meeting-settings",
+        "qa-backend:meeting-settings",
+        "frontend-delivery:meeting-settings",
+        "qa-frontend:meeting-settings"
+      ],
+      "code": "meeting-settings",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:meetings",
+        "feature:event-setup"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Meeting Settings",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:meeting-settings",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Meeting Settings",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Meeting Settings/F-58 Meeting Settings.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:exhibitor-workspace",
+        "feature:exhibitors-booths",
+        "feature:tickets-registration",
+        "feature:sponsors",
+        "feature:event-settings",
+        "feature:meetings",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "The organizer's control over the meetings people book at an event. The app already lets visitors and exhibitors book time slots, each with a temporary meeting Ring (F-26 Meetings); the Dashboard…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-58 Meeting Settings",
+      "unmet": [],
+      "updated": "2026-12-09"
+    },
     "feature:meetings": {
       "affects": [],
       "blockedBy": [],
@@ -143222,6 +145993,8 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:activities",
+        "feature:meeting-settings",
         "feature:events-during",
         "feature:exhibitor",
         "feature:ring-access",
@@ -143264,6 +146037,77 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:messages": {
+      "affects": [],
+      "blockedBy": [],
+      "card": "F-55",
+      "children": [
+        "story:messages",
+        "frontend-requirements:messages",
+        "backend-delivery:messages",
+        "backend-integration:messages",
+        "qa-backend:messages",
+        "frontend-delivery:messages",
+        "qa-frontend:messages"
+      ],
+      "code": "messages",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:attendees",
+        "feature:notifications"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Messages",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:messages",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Messages",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Messages/F-55 Messages.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:feedback-certificates",
+        "feature:event-settings",
+        "feature:organizer-account",
+        "feature:notifications",
+        "feature:attendees",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "Everything an event sends to people. The organizer edits the automatic messages (confirmation, pending approval, waitlist, declined), schedules reminders before the event (a week, a day, an hour),…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-55 Messages",
+      "unmet": [],
+      "updated": "2026-12-09"
+    },
     "feature:notifications": {
       "affects": [],
       "blockedBy": [],
@@ -143305,6 +146149,7 @@
       "priority": "critical",
       "related": [
         "feature:connections",
+        "feature:messages",
         "feature:pincast",
         "feature:events-before",
         "feature:meetings",
@@ -143549,7 +146394,10 @@
       "priority": null,
       "related": [
         "feature:check-in",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
+        "feature:messages",
         "feature:companies",
         "feature:organizers-oversight",
         "project:ring-access-model",
@@ -143631,6 +146479,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:event-settings",
         "feature:organizer-account",
         "feature:event-setup",
         "feature:operator-panel",
@@ -143719,6 +146568,7 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:attendees",
+        "feature:promotion",
         "feature:tickets-registration",
         "needs-decision:ND-07",
         "needs-decision:ND-44",
@@ -143966,6 +146816,7 @@
       "priority": null,
       "related": [
         "feature:event-analytics",
+        "feature:feedback-certificates",
         "feature:event-ring-auto",
         "feature:view-as",
         "feature:rings",
@@ -144095,6 +146946,77 @@
       "title": "F-07 Profiles & Pin Name",
       "unmet": [],
       "updated": "2026-11-05"
+    },
+    "feature:promotion": {
+      "affects": [
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-54",
+      "children": [
+        "story:promotion",
+        "frontend-requirements:promotion",
+        "backend-delivery:promotion",
+        "backend-integration:promotion",
+        "qa-backend:promotion",
+        "frontend-delivery:promotion",
+        "qa-frontend:promotion"
+      ],
+      "code": "promotion",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:tickets-registration"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Promotion",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:promotion",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Promotion",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Promotion/F-54 Promotion.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:event-page",
+        "feature:payments",
+        "feature:tickets-registration",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "Tools to bring people to an event and see what worked. The organizer creates promo codes (a percentage or a fixed discount, with a limit and an end date), makes a tracking link per channel and…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-54 Promotion",
+      "unmet": [],
+      "updated": "2026-12-09"
     },
     "feature:ring-access": {
       "affects": [],
@@ -144602,6 +147524,77 @@
       "unmet": [],
       "updated": "2026-11-01"
     },
+    "feature:sponsors": {
+      "affects": [
+        "feature:event-page"
+      ],
+      "blockedBy": [],
+      "card": "F-57",
+      "children": [
+        "story:sponsors",
+        "frontend-requirements:sponsors",
+        "backend-delivery:sponsors",
+        "backend-integration:sponsors",
+        "qa-backend:sponsors",
+        "frontend-delivery:sponsors",
+        "qa-frontend:sponsors"
+      ],
+      "code": "sponsors",
+      "created": "2026-12-09",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Sponsors",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:sponsors",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Sponsors",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Sponsors/F-57 Sponsors.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:event-page",
+        "feature:meeting-settings",
+        "feature:exhibitors-booths",
+        "feature:companies",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": null,
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "Companies that pay for visibility without needing a booth. The organizer defines tiers (Gold, Silver …) with a price and what each includes, and places sponsor logos by tier on the event page, in…",
+      "tags": [
+        "feature",
+        "module/dashboard"
+      ],
+      "task": null,
+      "title": "F-57 Sponsors",
+      "unmet": [],
+      "updated": "2026-12-09"
+    },
     "feature:subscription": {
       "affects": [],
       "blockedBy": [],
@@ -144735,7 +147728,10 @@
       "priority": null,
       "related": [
         "feature:attendees",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:meeting-settings",
+        "feature:promotion",
         "feature:events-before",
         "feature:payments",
         "project:ring-access-model",
@@ -145064,6 +148060,54 @@
       "title": "FD-04 Account Frontend Delivery",
       "unmet": [],
       "updated": "2026-11-24"
+    },
+    "frontend-delivery:activities": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:activities",
+          "title": "Activities Backend Integration",
+          "why": "Activities Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:activities",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Activities Frontend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "frontend-delivery:app-shell": {
       "affects": [],
@@ -146610,6 +149654,54 @@
       "unmet": [],
       "updated": null
     },
+    "frontend-delivery:event-page": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:event-page",
+          "title": "Event Page & Sharing Backend Integration",
+          "why": "Event Page & Sharing Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:event-page",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Event Page & Sharing Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
@@ -146743,6 +149835,54 @@
       "title": "FD-25 Event Ring Auto-creation Frontend Delivery",
       "unmet": [],
       "updated": "2026-12-09"
+    },
+    "frontend-delivery:event-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:event-settings",
+          "title": "Event Settings & Templates Backend Integration",
+          "why": "Event Settings & Templates Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:event-settings",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Event Settings & Templates Frontend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "frontend-delivery:event-setup": {
       "affects": [],
@@ -147154,6 +150294,54 @@
       "unmet": [],
       "updated": "2026-12-09"
     },
+    "frontend-delivery:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:exhibitor-workspace",
+          "title": "Exhibitor Workspace Backend Integration",
+          "why": "Exhibitor Workspace Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:exhibitor-workspace",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Exhibitor Workspace Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:exhibitors-booths": {
       "affects": [],
       "blockedBy": [
@@ -147199,6 +150387,54 @@
       "task": null,
       "template": "templates/Frontend Delivery Template.md",
       "title": "Exhibitors & Booths Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:feedback-certificates",
+          "title": "Feedback & Certificates Backend Integration",
+          "why": "Feedback & Certificates Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:feedback-certificates",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Feedback & Certificates Frontend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -147462,6 +150698,54 @@
       "unmet": [],
       "updated": null
     },
+    "frontend-delivery:meeting-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:meeting-settings",
+          "title": "Meeting Settings Backend Integration",
+          "why": "Meeting Settings Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:meeting-settings",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Meeting Settings Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:meetings": {
       "affects": [],
       "blockedBy": [
@@ -147507,6 +150791,54 @@
       "task": null,
       "template": "templates/Frontend Delivery Template.md",
       "title": "Meetings Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:messages": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:messages",
+          "title": "Messages Backend Integration",
+          "why": "Messages Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:messages",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Messages Frontend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -148316,6 +151648,54 @@
       "unmet": [],
       "updated": "2026-11-24"
     },
+    "frontend-delivery:promotion": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:promotion",
+          "title": "Promotion Backend Integration",
+          "why": "Promotion Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:promotion",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Promotion Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:ring-access": {
       "affects": [],
       "blockedBy": [],
@@ -148958,6 +152338,54 @@
       "unmet": [],
       "updated": "2026-11-24"
     },
+    "frontend-delivery:sponsors": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:sponsors",
+          "title": "Sponsors Backend Integration",
+          "why": "Sponsors Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:sponsors",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Sponsors Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:subscription": {
       "affects": [],
       "blockedBy": [
@@ -149438,6 +152866,54 @@
       "title": "FR-01 Account Frontend Requirements",
       "unmet": [],
       "updated": "2026-11-05"
+    },
+    "frontend-requirements:activities": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:activities",
+          "title": "Activities Story",
+          "why": "Activities Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:activities",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Activities Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:app-shell": {
       "affects": [],
@@ -151492,6 +154968,54 @@
       "unmet": [],
       "updated": "2026-12-04"
     },
+    "frontend-requirements:event-page": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:event-page",
+          "title": "Event Page & Sharing Story",
+          "why": "Event Page & Sharing Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:event-page",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Event Page & Sharing Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:event-ring-auto": {
       "affects": [
         "backend-delivery:event-ring-auto"
@@ -151623,6 +155147,54 @@
       "title": "FR-21 Event Ring Auto-creation Frontend Requirements",
       "unmet": [],
       "updated": "2026-12-09"
+    },
+    "frontend-requirements:event-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:event-settings",
+          "title": "Event Settings & Templates Story",
+          "why": "Event Settings & Templates Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:event-settings",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Event Settings & Templates Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:event-setup": {
       "affects": [
@@ -152084,6 +155656,54 @@
       "unmet": [],
       "updated": "2026-12-09"
     },
+    "frontend-requirements:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:exhibitor-workspace",
+          "title": "Exhibitor Workspace Story",
+          "why": "Exhibitor Workspace Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:exhibitor-workspace",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Exhibitor Workspace Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:exhibitors-booths": {
       "affects": [
         "backend-delivery:exhibitors-booths"
@@ -152154,6 +155774,54 @@
       "title": "FR-49 Exhibitors & Booths Frontend Requirements",
       "unmet": [],
       "updated": "2026-12-04"
+    },
+    "frontend-requirements:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:feedback-certificates",
+          "title": "Feedback & Certificates Story",
+          "why": "Feedback & Certificates Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:feedback-certificates",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Feedback & Certificates Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:files": {
       "affects": [
@@ -152521,6 +156189,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "frontend-requirements:meeting-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:meeting-settings",
+          "title": "Meeting Settings Story",
+          "why": "Meeting Settings Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:meeting-settings",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Meeting Settings Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:meetings": {
       "affects": [],
       "blockedBy": [],
@@ -152633,6 +156349,54 @@
       "title": "FR-26 Meetings Frontend Requirements",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "frontend-requirements:messages": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:messages",
+          "title": "Messages Story",
+          "why": "Messages Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:messages",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Messages Frontend Requirements",
+      "unmet": [],
+      "updated": null
     },
     "frontend-requirements:notifications": {
       "affects": [],
@@ -153757,6 +157521,54 @@
       "unmet": [],
       "updated": "2026-11-05"
     },
+    "frontend-requirements:promotion": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:promotion",
+          "title": "Promotion Story",
+          "why": "Promotion Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:promotion",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Promotion Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:ring-access": {
       "affects": [
         "backend-delivery:ring-access"
@@ -154683,6 +158495,54 @@
       "unmet": [],
       "updated": "2026-11-11"
     },
+    "frontend-requirements:sponsors": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:sponsors",
+          "title": "Sponsors Story",
+          "why": "Sponsors Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:sponsors",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Sponsors Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:subscription": {
       "affects": [],
       "blockedBy": [],
@@ -155480,14 +159340,23 @@
       "blockedBy": [],
       "card": "M-10",
       "children": [
+        "feature:activities",
         "feature:attendees",
         "feature:check-in",
         "feature:event-analytics",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:feedback-certificates",
+        "feature:meeting-settings",
+        "feature:messages",
         "feature:operator-panel",
         "feature:organizer-account",
         "feature:organizers-oversight",
+        "feature:promotion",
+        "feature:sponsors",
         "feature:tickets-registration"
       ],
       "code": null,
@@ -155524,8 +159393,9 @@
         "decided": 7,
         "draft": 7,
         "in-progress": 17,
-        "missing": 35,
+        "missing": 98,
         "partial": 1,
+        "todo": 9,
         "verified": 7
       },
       "scope": null,
@@ -155540,7 +159410,7 @@
       "template": null,
       "title": "M-10 Dashboard Module",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-09"
     },
     "module:discovery": {
       "affects": [],
@@ -159911,14 +163781,23 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:activities",
         "feature:attendees",
         "feature:check-in",
         "feature:event-analytics",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:feedback-certificates",
+        "feature:meeting-settings",
+        "feature:messages",
         "feature:operator-panel",
         "feature:organizer-account",
         "feature:organizers-oversight",
+        "feature:promotion",
+        "feature:sponsors",
         "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
@@ -160051,14 +163930,23 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:activities",
         "feature:attendees",
         "feature:check-in",
         "feature:event-analytics",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:feedback-certificates",
+        "feature:meeting-settings",
+        "feature:messages",
         "feature:operator-panel",
         "feature:organizer-account",
         "feature:organizers-oversight",
+        "feature:promotion",
+        "feature:sponsors",
         "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
@@ -160598,7 +164486,7 @@
       "task": null,
       "title": "Feature Tree",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-09"
     },
     "project:frontend-agent": {
       "affects": [],
@@ -161508,14 +165396,23 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:activities",
         "feature:attendees",
         "feature:check-in",
         "feature:event-analytics",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:feedback-certificates",
+        "feature:meeting-settings",
+        "feature:messages",
         "feature:operator-panel",
         "feature:organizer-account",
         "feature:organizers-oversight",
+        "feature:promotion",
+        "feature:sponsors",
         "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
@@ -161675,14 +165572,23 @@
         "feature:payments",
         "feature:subscription",
         "feature:connections",
+        "feature:activities",
         "feature:attendees",
         "feature:check-in",
         "feature:event-analytics",
+        "feature:event-page",
+        "feature:event-settings",
         "feature:event-setup",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:feedback-certificates",
+        "feature:meeting-settings",
+        "feature:messages",
         "feature:operator-panel",
         "feature:organizer-account",
         "feature:organizers-oversight",
+        "feature:promotion",
+        "feature:sponsors",
         "feature:tickets-registration",
         "feature:badge-qr",
         "feature:discover-hub",
@@ -162127,6 +166033,54 @@
       "title": "QB-04 Account QA Backend",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "qa-backend:activities": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:activities",
+          "title": "Activities Backend Delivery",
+          "why": "Activities Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:activities",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Activities QA Backend",
+      "unmet": [],
+      "updated": null
     },
     "qa-backend:attendees": {
       "affects": [],
@@ -163902,6 +167856,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-backend:event-page": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-page",
+          "title": "Event Page & Sharing Backend Delivery",
+          "why": "Event Page & Sharing Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:event-page",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Event Page & Sharing QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:event-ring-auto": {
       "affects": [
         "story:event-ring-auto"
@@ -164101,6 +168103,54 @@
       "title": "QB-23 Event Ring Auto-creation QA Backend",
       "unmet": [],
       "updated": "2026-12-03"
+    },
+    "qa-backend:event-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:event-settings",
+          "title": "Event Settings & Templates Backend Delivery",
+          "why": "Event Settings & Templates Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:event-settings",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Event Settings & Templates QA Backend",
+      "unmet": [],
+      "updated": null
     },
     "qa-backend:event-setup": {
       "affects": [],
@@ -164571,6 +168621,54 @@
       ],
       "updated": "2026-12-04"
     },
+    "qa-backend:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:exhibitor-workspace",
+          "title": "Exhibitor Workspace Backend Delivery",
+          "why": "Exhibitor Workspace Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:exhibitor-workspace",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Exhibitor Workspace QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:exhibitors-booths": {
       "affects": [],
       "blockedBy": [
@@ -164616,6 +168714,54 @@
       "task": null,
       "template": "templates/QA Backend Template.md",
       "title": "Exhibitors & Booths QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:feedback-certificates",
+          "title": "Feedback & Certificates Backend Delivery",
+          "why": "Feedback & Certificates Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:feedback-certificates",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Feedback & Certificates QA Backend",
       "unmet": [],
       "updated": null
     },
@@ -164948,6 +169094,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-backend:meeting-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:meeting-settings",
+          "title": "Meeting Settings Backend Delivery",
+          "why": "Meeting Settings Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:meeting-settings",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Meeting Settings QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:meetings": {
       "affects": [],
       "blockedBy": [
@@ -164993,6 +169187,54 @@
       "task": null,
       "template": "templates/QA Backend Template.md",
       "title": "Meetings QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:messages": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:messages",
+          "title": "Messages Backend Delivery",
+          "why": "Messages Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:messages",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Messages QA Backend",
       "unmet": [],
       "updated": null
     },
@@ -165984,6 +170226,54 @@
       "title": "QB-10 Profiles & Pin Name QA Backend",
       "unmet": [],
       "updated": "2026-11-05"
+    },
+    "qa-backend:promotion": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:promotion",
+          "title": "Promotion Backend Delivery",
+          "why": "Promotion Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:promotion",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Promotion QA Backend",
+      "unmet": [],
+      "updated": null
     },
     "qa-backend:ring-access": {
       "affects": [],
@@ -166995,6 +171285,54 @@
       "unmet": [],
       "updated": "2026-11-08"
     },
+    "qa-backend:sponsors": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:sponsors",
+          "title": "Sponsors Backend Delivery",
+          "why": "Sponsors Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:sponsors",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Sponsors QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:subscription": {
       "affects": [],
       "blockedBy": [
@@ -167498,6 +171836,54 @@
       "title": "QF-04 Account QA Frontend",
       "unmet": [],
       "updated": "2026-11-09"
+    },
+    "qa-frontend:activities": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:activities",
+          "title": "Activities Frontend Delivery",
+          "why": "Activities Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:activities",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Activities QA Frontend",
+      "unmet": [],
+      "updated": null
     },
     "qa-frontend:app-shell": {
       "affects": [],
@@ -168797,6 +173183,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:event-page": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:event-page",
+          "title": "Event Page & Sharing Frontend Delivery",
+          "why": "Event Page & Sharing Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:event-page",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Event Page & Sharing QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
@@ -168836,6 +173270,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Event Ring Auto-creation QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:event-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:event-settings",
+          "title": "Event Settings & Templates Frontend Delivery",
+          "why": "Event Settings & Templates Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:event-settings",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Event Settings & Templates QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -169111,6 +173593,54 @@
       ],
       "updated": "2026-12-09"
     },
+    "qa-frontend:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:exhibitor-workspace",
+          "title": "Exhibitor Workspace Frontend Delivery",
+          "why": "Exhibitor Workspace Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:exhibitor-workspace",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Exhibitor Workspace QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:exhibitors-booths": {
       "affects": [],
       "blockedBy": [
@@ -169156,6 +173686,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Exhibitors & Booths QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:feedback-certificates",
+          "title": "Feedback & Certificates Frontend Delivery",
+          "why": "Feedback & Certificates Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:feedback-certificates",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Feedback & Certificates QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -169345,6 +173923,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:meeting-settings": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:meeting-settings",
+          "title": "Meeting Settings Frontend Delivery",
+          "why": "Meeting Settings Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:meeting-settings",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Meeting Settings QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:meetings": {
       "affects": [],
       "blockedBy": [
@@ -169390,6 +174016,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Meetings QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:messages": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:messages",
+          "title": "Messages Frontend Delivery",
+          "why": "Messages Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:messages",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Messages QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -170052,6 +174726,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:promotion": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:promotion",
+          "title": "Promotion Frontend Delivery",
+          "why": "Promotion Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:promotion",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Promotion QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:ring-access": {
       "affects": [],
       "blockedBy": [],
@@ -170259,6 +174981,54 @@
       "task": null,
       "template": "templates/QA Frontend Template.md",
       "title": "Rings QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-frontend:sponsors": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:sponsors",
+          "title": "Sponsors Frontend Delivery",
+          "why": "Sponsors Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:sponsors",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Sponsors QA Frontend",
       "unmet": [],
       "updated": null
     },
@@ -170515,7 +175285,7 @@
           "done": 0,
           "id": null,
           "partial": 0,
-          "total": 20
+          "total": 29
         }
       ],
       "rollup": {
@@ -170528,13 +175298,13 @@
         "draft": 23,
         "failing": 2,
         "in-progress": 63,
-        "missing": 107,
+        "missing": 170,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
         "ready": 1,
         "reference": 32,
-        "todo": 2,
+        "todo": 11,
         "verified": 55
       },
       "scope": null,
@@ -170651,6 +175421,48 @@
       "title": "S-01 Account Story",
       "unmet": [],
       "updated": "2026-11-17"
+    },
+    "story:activities": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "activities",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "activities",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:activities",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:activities"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story activities",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Activities Story",
+      "unmet": [],
+      "updated": null
     },
     "story:app-shell": {
       "affects": [],
@@ -172263,6 +177075,48 @@
       "unmet": [],
       "updated": "2026-12-09"
     },
+    "story:event-page": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "event-page",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-page",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:event-page",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story event-page",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Event Page & Sharing Story",
+      "unmet": [],
+      "updated": null
+    },
     "story:event-ring-auto": {
       "affects": [],
       "blockedBy": [],
@@ -172357,6 +177211,48 @@
       "title": "S-47 Event Ring Auto-creation Story",
       "unmet": [],
       "updated": "2026-11-30"
+    },
+    "story:event-settings": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "event-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "event-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:event-settings",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story event-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Event Settings & Templates Story",
+      "unmet": [],
+      "updated": null
     },
     "story:event-setup": {
       "affects": [
@@ -172684,6 +177580,48 @@
       "unmet": [],
       "updated": "2026-12-01"
     },
+    "story:exhibitor-workspace": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "exhibitor-workspace",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "exhibitor-workspace",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:exhibitor-workspace",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitor-workspace"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story exhibitor-workspace",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Exhibitor Workspace Story",
+      "unmet": [],
+      "updated": null
+    },
     "story:exhibitors-booths": {
       "affects": [
         "feature:event-analytics",
@@ -172744,6 +177682,48 @@
       "title": "S-123 Exhibitors & Booths Story",
       "unmet": [],
       "updated": "2026-12-09"
+    },
+    "story:feedback-certificates": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "feedback-certificates",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "feedback-certificates",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:feedback-certificates",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:feedback-certificates"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story feedback-certificates",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Feedback & Certificates Story",
+      "unmet": [],
+      "updated": null
     },
     "story:files": {
       "affects": [],
@@ -173037,6 +178017,48 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "story:meeting-settings": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "meeting-settings",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "meeting-settings",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:meeting-settings",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:meeting-settings"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story meeting-settings",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Meeting Settings Story",
+      "unmet": [],
+      "updated": null
+    },
     "story:meetings": {
       "affects": [],
       "blockedBy": [],
@@ -173112,6 +178134,48 @@
       "title": "S-64 Meetings Story",
       "unmet": [],
       "updated": "2026-10-29"
+    },
+    "story:messages": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "messages",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "messages",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:messages",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story messages",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Messages Story",
+      "unmet": [],
+      "updated": null
     },
     "story:notifications": {
       "affects": [],
@@ -173936,6 +179000,48 @@
       "unmet": [],
       "updated": "2026-11-09"
     },
+    "story:promotion": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "promotion",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "promotion",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:promotion",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:promotion"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story promotion",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Promotion Story",
+      "unmet": [],
+      "updated": null
+    },
     "story:ring-access": {
       "affects": [],
       "blockedBy": [],
@@ -174498,6 +179604,48 @@
       "title": "S-18 Rings Story",
       "unmet": [],
       "updated": "2026-11-12"
+    },
+    "story:sponsors": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "sponsors",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sponsors",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:sponsors",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sponsors"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story sponsors",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Sponsors Story",
+      "unmet": [],
+      "updated": null
     },
     "story:subscription": {
       "affects": [],
