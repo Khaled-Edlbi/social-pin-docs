@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Tickets & Registration · Frontend Requirements
 
+> ⚠ Affected by [[S-121 Tickets & Registration Story]] (2026-12-09): S7-S18 added (question types, conditional and per-level questions, registration window, form library, edit answers, add-ons, donations, timed entry, cancel and refund everyone, payouts and fees, invoices); the story is back to draft. For /frontend
+
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
