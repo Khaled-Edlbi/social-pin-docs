@@ -13,13 +13,13 @@ depends: ["S-62 Post-Event Story"]
 affects: ["BD-25 Post-Event Backend Delivery"]
 related: ["D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "FR-11 Rings Frontend Requirements", "FR-14 Connections Frontend Requirements", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-24 Exhibitor Frontend Requirements", "BI-08 Rings Backend Integration", "S-23 Connections Story", "S-59 Exhibitor Story"]
 created: 2026-10-18
-updated: 2026-12-03
+updated: 2026-12-09
 tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
 # 📨 Post-Event · Frontend Requirements
 
-**Feature:** [[F-25 Post-Event]] · **Status:** Approved by the backend 2026-12-03 (three contract lines corrected, see *Log*) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers and the event's follow-ups ✅ ([[BI-28 Post-Event Backend Integration|BI-28]], 2026-12-03); the leads export ❌ (FR-24) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]]
+**Feature:** [[F-25 Post-Event]] · **Status:** Approved by the backend 2026-12-03 (three contract lines corrected, see *Log*) · **Story:** [[S-62 Post-Event Story]] (approved 2026-11-30) · **API Integration:** the disposition ✅ ([[BI-08 Rings Backend Integration|BI-08]]); the recap's numbers and the event's follow-ups ✅ ([[BI-28 Post-Event Backend Integration|BI-28]], 2026-12-03); the leads export ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]) · **Delivery:** [[FD-29 Post-Event Frontend Delivery]] (done @ `24ebbfd` on the API, S1, S2, S3, S5; S3, S4's "Event ended" since `bf5b5ae`, 2026-12-09)
 
 What the client needs from the backend to build every part of [[S-62 Post-Event Story]], S1 to S5, and whether each need is met today. **Rewritten 2026-11-30** from the approved story and Omar Fostok's decisions of that day.
 
