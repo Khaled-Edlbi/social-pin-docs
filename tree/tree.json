@@ -10302,7 +10302,7 @@
     },
     "concepts": 489,
     "decisions": 52,
-    "edges": 14354,
+    "edges": 14353,
     "features": 48,
     "layerNotes": 217,
     "modules": 9,
@@ -16205,11 +16205,6 @@
       "from": "frontend-delivery:exhibitor",
       "kind": "pending",
       "to": "feature:payments"
-    },
-    {
-      "from": "frontend-delivery:exhibitor",
-      "kind": "pending",
-      "to": "frontend-delivery:events-before"
     },
     {
       "from": "frontend-delivery:exhibitor",
@@ -144555,12 +144550,7 @@
         },
         {
           "person": null,
-          "text": "the exhibitor tools on s49 and s53 still open the demo s64 and s65; they open the real booth once amExhibitor and the event are read from GET /events/:id",
-          "to": "frontend-delivery:events-before"
-        },
-        {
-          "person": null,
-          "text": "the deck and video views (POST /events/:id/exhibitors/:exhibitorId/views) are wired in the app but not called, until s55 reads the real stand",
+          "text": "the exhibitor tools in event mode (s53) are not recorded as opening the real booth yet (s49's shipped in 71d3243)",
           "to": "frontend-delivery:events-during"
         },
         {
