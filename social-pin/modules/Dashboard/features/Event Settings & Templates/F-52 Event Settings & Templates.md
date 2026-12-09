@@ -37,7 +37,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet.
+- [[ND-55 Parent and child events]] (open, Omar Fostok decides): whether an event can hold child events with their own tickets, list and reports; blocks this feature until decided.
 
 ## Related
 
