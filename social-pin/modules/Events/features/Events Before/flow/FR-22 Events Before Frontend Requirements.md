@@ -13,7 +13,7 @@ depends: ["S-49 Events Before Story"]
 affects: ["BD-22 Events Before Backend Delivery"]
 related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-07 Stripe for all four flows", "D-43 An organizer sees only what the attendee gave at registration", "D-45 Each attendee owns their own Event Ring", "FR-21 Event Ring Auto-creation Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "FD-26 Events Before Frontend Delivery", "S-89 Gemma AI Story", "S-23 Connections Story", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration"]
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-09
 tags: [frontend-requirements, frontend-requirements/approved, module/events, layer/frontend]
 ---
 
@@ -21,7 +21,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/events, lay
 
 > ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): five rows now ✅ (the four reads and the free RSVP; eventRingId on the free RSVP), on the backend's local main @ 01de38d, not pushed. The first line's API Integration segment can point at BI-22. E_EVENT_01, 02, 03, 05 ship as proposed. For /frontend
 
-**Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-12-01 by khaled (backend) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30) · **API Integration:** not yet (no events API: [[BD-22 Events Before Backend Delivery]]) · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (demo only)
+**Feature:** [[F-22 Events Before]] · **Status:** Approved 2026-12-01 by khaled (backend) · **Story:** [[S-49 Events Before Story]] (approved 2026-11-30) · **API Integration:** [[BI-22 Events Before Backend Integration]] · **Delivery:** [[FD-26 Events Before Frontend Delivery]] (done @ `71d3243` on the API, S1, S2, S3, S5, S6, S8; S4 and S7 pending, 2026-12-09)
 
 What the client needs from the backend to build every part of [[S-49 Events Before Story]], S1 to S8, and whether each need is met today. **Rewritten 2026-11-30** from the story's draft of that day. The story was approved on 2026-11-30, and S4's freed seat added on 2026-12-01 ([[D-53 A freed team seat is reassigned or released and refunded|D-53]]).
 
