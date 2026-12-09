@@ -542,7 +542,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [ND-45 Who owns the Event Ring](social-pin/needs-decisions/ND-45%20Who%20owns%20the%20Event%20Ring.md) (Needs decision)
         - (see above)
     - 🔵 [F-49 Exhibitors & Booths](social-pin/modules/Dashboard/features/Exhibitors%20%26%20Booths/F-49%20Exhibitors%20%26%20Booths.md) (release No release)
-      - 👍 [S-123 Exhibitors & Booths Story](social-pin/modules/Dashboard/features/Exhibitors%20%26%20Booths/S-123%20Exhibitors%20%26%20Booths%20Story.md) (User Story)
+      - ✏️ [S-123 Exhibitors & Booths Story](social-pin/modules/Dashboard/features/Exhibitors%20%26%20Booths/S-123%20Exhibitors%20%26%20Booths%20Story.md) (User Story)
       - 👍 [FR-49 Exhibitors & Booths Frontend Requirements](social-pin/modules/Dashboard/features/Exhibitors%20%26%20Booths/flow/FR-49%20Exhibitors%20%26%20Booths%20Frontend%20Requirements.md) (Frontend Requirements)
       - 🔵 [BD-49 Exhibitors & Booths Backend Delivery](social-pin/modules/Dashboard/features/Exhibitors%20%26%20Booths/flow/BD-49%20Exhibitors%20%26%20Booths%20Backend%20Delivery.md) (Backend Delivery)
       - ∅ _Exhibitors & Booths Backend Integration_ (Backend Integration, blocked by BD-49 Exhibitors & Booths Backend Delivery)

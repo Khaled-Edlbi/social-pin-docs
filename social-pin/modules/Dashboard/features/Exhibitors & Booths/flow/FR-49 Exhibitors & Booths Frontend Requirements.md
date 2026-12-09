@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Exhibitors & Booths · Frontend Requirements
 
+> ⚠ Affected by [[S-123 Exhibitors & Booths Story]] (2026-12-09): S7-S17 added (applications, booth packages, task list, staff passes, pavilions, zones, sectors, product browsing and enquiries, featured products and banners, profile completeness, downloadable floor plan); the story is back to draft. For /frontend
+
 > Blocked by default until [[S-123 Exhibitors & Booths Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-123 Exhibitors & Booths Story]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]]
