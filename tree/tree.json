@@ -1040,6 +1040,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during"
       ],
       "owner": null
@@ -1051,6 +1052,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during"
       ],
       "owner": null
@@ -3818,6 +3820,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during"
       ],
@@ -3852,6 +3855,7 @@
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during",
         "qa-backend:exhibitor"
@@ -3877,6 +3881,7 @@
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "frontend-requirements:exhibitor"
       ],
@@ -3943,6 +3948,7 @@
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "project:frontend-api-guide",
         "qa-backend:events-during"
@@ -3974,6 +3980,7 @@
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during",
         "qa-backend:exhibitor"
@@ -7139,12 +7146,14 @@
     },
     "POST /events/:id/exhibitors/:exhibitorId/views": {
       "containers": [
+        "feature:events-during",
         "feature:exhibitor"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
+        "frontend-delivery:events-during",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor"
@@ -7494,6 +7503,7 @@
         "backend-delivery:exhibitor",
         "backend-integration:events-during",
         "backend-integration:exhibitor",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during"
       ],
@@ -10292,12 +10302,12 @@
     },
     "concepts": 489,
     "decisions": 52,
-    "edges": 14347,
+    "edges": 14354,
     "features": 48,
     "layerNotes": 217,
     "modules": 9,
     "notes": 462,
-    "partial": 25,
+    "partial": 26,
     "placeholders": 117,
     "records": 51
   },
@@ -13170,11 +13180,6 @@
       "from": "frontend-delivery:event-setup",
       "kind": "blocks",
       "to": "qa-frontend:event-setup"
-    },
-    {
-      "from": "frontend-delivery:events-during",
-      "kind": "blocks",
-      "to": "qa-frontend:events-during"
     },
     {
       "from": "frontend-delivery:exhibitors-booths",
@@ -16180,6 +16185,21 @@
       "from": "frontend-delivery:events-before",
       "kind": "pending",
       "to": "feature:payments"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "pending",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "pending",
+      "to": "feature:payments"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "pending",
+      "to": "story:meetings"
     },
     {
       "from": "frontend-delivery:exhibitor",
@@ -22852,6 +22872,21 @@
       "to": "frontend-delivery:counts",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-delivery:events-during",
+      "via": [
+        "DELETE /events/:id/exhibitors/:exhibitorId/save",
+        "DELETE /events/:id/sessions/:sessionId/save",
+        "GET /events/:id/catalogue",
+        "GET /events/:id/exhibitors",
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "GET /events/:id/mode",
+        "GET /events/:id/smart-match",
+        "POST /rings/:eventRingId/pass"
       ]
     },
     {
@@ -36615,6 +36650,21 @@
     {
       "from": "backend-integration:events-during",
       "kind": "related",
+      "to": "frontend-delivery:events-during",
+      "via": [
+        "DELETE /events/:id/exhibitors/:exhibitorId/save",
+        "DELETE /events/:id/sessions/:sessionId/save",
+        "GET /events/:id/catalogue",
+        "GET /events/:id/exhibitors",
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "GET /events/:id/mode",
+        "GET /events/:id/smart-match",
+        "POST /rings/:eventRingId/pass"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
       "to": "frontend-delivery:post-event",
       "via": [
         "E_RING_02"
@@ -48636,7 +48686,24 @@
     {
       "from": "frontend-delivery:events-during",
       "kind": "related",
-      "to": "backend-delivery:events-during"
+      "to": "backend-delivery:exhibitor",
+      "via": [
+        "GET /events/:id/exhibitors",
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "GET /events/:id/mode",
+        "GET /events/:id/smart-match",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
+        "POST /rings/:eventRingId/pass"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-integration:exhibitor",
+      "via": [
+        "POST /events/:id/exhibitors/:exhibitorId/views",
+        "POST /rings/:eventRingId/pass"
+      ]
     },
     {
       "from": "frontend-delivery:events-during",
@@ -48646,7 +48713,75 @@
     {
       "from": "frontend-delivery:events-during",
       "kind": "related",
-      "to": "frontend-requirements:events-during"
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-delivery:exhibitor",
+      "via": [
+        "POST /events/:id/exhibitors/:exhibitorId/views"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-requirements:events-during",
+      "via": [
+        "GET /events/:id/catalogue",
+        "GET /events/:id/exhibitors",
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "GET /events/:id/mode",
+        "GET /events/:id/smart-match",
+        "POST /rings/:eventRingId/pass"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor",
+      "via": [
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "POST /events/:id/exhibitors/:exhibitorId/views"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "GET /events/:id/mode"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "qa-backend:events-during",
+      "via": [
+        "DELETE /events/:id/exhibitors/:exhibitorId/save",
+        "DELETE /events/:id/sessions/:sessionId/save",
+        "GET /events/:id/catalogue",
+        "GET /events/:id/exhibitors",
+        "GET /events/:id/exhibitors/:exhibitorId",
+        "GET /events/:id/mode",
+        "GET /events/:id/smart-match",
+        "POST /rings/:eventRingId/pass"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "qa-backend:exhibitor",
+      "via": [
+        "GET /events/:id/exhibitors",
+        "GET /events/:id/smart-match",
+        "POST /events/:id/exhibitors/:exhibitorId/views"
+      ]
     },
     {
       "from": "frontend-delivery:events-during",
@@ -48716,11 +48851,6 @@
       "from": "frontend-delivery:exhibitor",
       "kind": "related",
       "to": "frontend-delivery:companies"
-    },
-    {
-      "from": "frontend-delivery:exhibitor",
-      "kind": "related",
-      "to": "frontend-delivery:events-during"
     },
     {
       "from": "frontend-delivery:exhibitor",
@@ -104563,6 +104693,7 @@
         "GET /events/:id/mode",
         "GET /events/:id/smart-match",
         "GET /rings",
+        "POST /events/:id/exhibitors/:exhibitorId/views",
         "POST /rings/:eventRingId/pass",
         "POST /rings/:ringId/qr"
       ]
@@ -117128,21 +117259,6 @@
       "to": "frontend-requirements:exhibitor"
     },
     {
-      "from": "frontend-delivery:events-during",
-      "kind": "wikilink",
-      "to": "backend-delivery:exhibitor"
-    },
-    {
-      "from": "frontend-delivery:events-during",
-      "kind": "wikilink",
-      "to": "backend-integration:events-during"
-    },
-    {
-      "from": "frontend-delivery:events-during",
-      "kind": "wikilink",
-      "to": "story:event-ring-auto"
-    },
-    {
       "from": "frontend-delivery:post-event",
       "kind": "wikilink",
       "to": "frontend-requirements:event-ring-auto"
@@ -121066,11 +121182,6 @@
       "from": "qa-backend:events-during",
       "kind": "wikilink",
       "to": "feature:check-in"
-    },
-    {
-      "from": "qa-backend:events-during",
-      "kind": "wikilink",
-      "to": "frontend-delivery:events-during"
     },
     {
       "from": "qa-backend:events-during",
@@ -126622,6 +126733,7 @@
         "feature:exhibitors-booths",
         "project:api-conventions",
         "project:ring-access-model",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
@@ -126679,7 +126791,6 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:frontend-agent-prompt",
-        "frontend-delivery:events-during",
         "qa-frontend:exhibitor",
         "qa-frontend:counts",
         "backend-delivery:ring-members",
@@ -126787,6 +126898,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "qa-backend:events-during",
         "decision:D-16",
         "decision:D-42",
@@ -131585,6 +131697,7 @@
         "decision:D-44",
         "decision:D-45",
         "decision:D-51",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
@@ -131761,6 +131874,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "story:exhibitor",
@@ -140073,9 +140187,8 @@
         "approved": 2,
         "current": 1,
         "missing": 1,
-        "partial": 1,
-        "passing": 1,
-        "todo": 1
+        "partial": 2,
+        "passing": 1
       },
       "scope": null,
       "screens": [
@@ -140243,6 +140356,7 @@
         "project:api-conventions",
         "project:spec-map",
         "backend-delivery:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "story:events-during",
         "backend-delivery:exhibitor",
@@ -141141,6 +141255,7 @@
         "frontend-delivery:event-ring-auto",
         "frontend-delivery:events-before",
         "story:events-before",
+        "frontend-delivery:events-during",
         "backend-delivery:exhibitor",
         "frontend-delivery:exhibitor",
         "qa-frontend:exhibitor"
@@ -144314,7 +144429,7 @@
       "deadline": null,
       "depends": [],
       "deployedTo": [],
-      "effectiveStatus": "todo",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "events-during",
       "foundOn": null,
@@ -144332,19 +144447,49 @@
         "feature:events-during"
       ],
       "path": "social-pin/modules/Events/features/Events During/flow/FD-27 Events During Frontend Delivery.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "S4 · the floor map (s57), until the organizer's map exists",
+          "to": "feature:exhibitors-booths"
+        },
+        {
+          "person": null,
+          "text": "S5 · products in the catalogue (s58), until the organizer's products exist",
+          "to": "feature:exhibitors-booths"
+        },
+        {
+          "person": null,
+          "text": "S7 · upgrades show Not on sale yet, until the shared checkout exists",
+          "to": "feature:payments"
+        },
+        {
+          "person": null,
+          "text": "My meetings (s61) and meeting requests (s59), until the meetings routes",
+          "to": "story:meetings"
+        }
+      ],
       "priority": null,
       "related": [
         "frontend-delivery:event-ring-auto",
         "frontend-delivery:events-before",
+        "backend-delivery:events-during",
+        "backend-integration:events-during",
         "story:events-during",
         "frontend-requirements:events-during",
-        "backend-delivery:events-during",
+        "frontend-delivery:exhibitor",
+        "feature:exhibitors-booths",
+        "feature:payments",
         "story:meetings",
         "decision:D-44",
         "story:pincast",
         "story:gemma",
-        "frontend-delivery:exhibitor",
+        "qa-backend:events-during",
+        "backend-delivery:exhibitor",
+        "project:frontend-api-guide",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
+        "frontend-requirements:exhibitor",
         "qa-frontend:exhibitor"
       ],
       "release": null,
@@ -144361,18 +144506,18 @@
         "s60",
         "s61"
       ],
-      "status": "todo",
-      "summary": "What the client has for the visitor at the event, on socialpin main: event mode (s53), the pass (s56), exhibitors (s54, s55), the floor map (s57), the catalogue (s58), Smart Match (s60), and, from…",
+      "status": "done",
+      "summary": "What the client has for the visitor at the event, on the real API (BI-26) for S1, S2, S3, S5 (sessions), S6 and S7 (lounge states), committed on socialpin main @ b21fd8d (2026-12-09). The floor…",
       "tags": [
         "frontend-delivery",
-        "frontend-delivery/todo",
+        "frontend-delivery/done",
         "module/events",
         "layer/frontend"
       ],
       "task": null,
       "title": "FD-27 Events During Frontend Delivery",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-09"
     },
     "frontend-delivery:exhibitor": {
       "affects": [],
@@ -144438,6 +144583,7 @@
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
         "frontend-delivery:events-before",
+        "frontend-delivery:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
@@ -144450,7 +144596,6 @@
         "decision:D-44",
         "decision:D-16",
         "frontend-delivery:companies",
-        "frontend-delivery:events-during",
         "story:meetings",
         "feature:payments",
         "feature:exhibitors-booths",
@@ -149254,7 +149399,7 @@
       "task": null,
       "title": "FR-23 Events During Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-09"
     },
     "frontend-requirements:exhibitor": {
       "affects": [
@@ -149308,6 +149453,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
@@ -152941,9 +153087,9 @@
         "failing": 2,
         "in-progress": 5,
         "missing": 4,
-        "partial": 7,
+        "partial": 8,
         "passing": 4,
-        "todo": 2,
+        "todo": 1,
         "verified": 6
       },
       "scope": null,
@@ -158113,6 +158259,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
@@ -161597,6 +161744,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "frontend-requirements:events-during",
         "decision:D-40",
         "decision:D-44",
@@ -161737,6 +161885,7 @@
         "qa-backend:events-before",
         "backend-delivery:events-during",
         "backend-integration:events-during",
+        "frontend-delivery:events-during",
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
@@ -166173,13 +166322,7 @@
     },
     "qa-frontend:events-during": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-delivery:events-during",
-          "title": "FD-27 Events During Frontend Delivery",
-          "why": "FD-27 Events During Frontend Delivery is to do"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "events-during",
@@ -167779,11 +167922,11 @@
         "in-progress": 54,
         "missing": 117,
         "needs-decision": 1,
-        "partial": 25,
+        "partial": 26,
         "passing": 24,
         "ready": 11,
         "reference": 32,
-        "todo": 4,
+        "todo": 3,
         "verified": 55
       },
       "scope": null,

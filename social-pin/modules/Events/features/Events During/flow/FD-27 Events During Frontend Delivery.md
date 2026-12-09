@@ -3,77 +3,76 @@ id: FD-27
 type: frontend-delivery
 module: events
 feature: events-during
-status: todo
+status: done
 scope: feature
 deployedTo: []
 screens: [s53, s54, s55, s56, s57, s58, s59, s60, s61]
 owner: "Omar Fostok"
 depends: []
 affects: []
-related: ["S-53 Events During Story", "FR-23 Events During Frontend Requirements", "BD-23 Events During Backend Delivery", "FD-25 Event Ring Auto-creation Frontend Delivery", "FD-26 Events Before Frontend Delivery", "S-64 Meetings Story", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "S-45 PinCast & Nearby Story", "S-89 Gemma AI Story"]
-pending: []
+related: ["S-53 Events During Story", "FR-23 Events During Frontend Requirements", "BD-23 Events During Backend Delivery", "BI-26 Events During Backend Integration", "FD-25 Event Ring Auto-creation Frontend Delivery", "FD-26 Events Before Frontend Delivery", "FD-28 Exhibitor Frontend Delivery", "F-49 Exhibitors & Booths", "F-27 Payments & Orders", "S-64 Meetings Story", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "S-45 PinCast & Nearby Story", "S-89 Gemma AI Story", "GET /events/:id/mode", "POST /rings/:eventRingId/pass", "GET /events/:id/exhibitors", "GET /events/:id/exhibitors/:exhibitorId", "POST /events/:id/exhibitors/:exhibitorId/views", "GET /events/:id/catalogue", "GET /events/:id/smart-match"]
+pending: ["[[F-49 Exhibitors & Booths]]: S4 · the floor map (s57), until the organizer's map exists", "[[F-49 Exhibitors & Booths]]: S5 · products in the catalogue (s58), until the organizer's products exist", "[[F-27 Payments & Orders]]: S7 · upgrades show Not on sale yet, until the shared checkout exists", "[[S-64 Meetings Story]]: My meetings (s61) and meeting requests (s59), until the meetings routes"]
 created: 2026-11-30
-updated: 2026-11-30
-tags: [frontend-delivery, frontend-delivery/todo, module/events, layer/frontend]
+updated: 2026-12-09
+tags: [frontend-delivery, frontend-delivery/done, module/events, layer/frontend]
 ---
 
-# ⬜ Events During · Frontend Delivery
-
-> ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-04): New on backend main 7b1af11 (BI-26, BI-27): on s55, when an attendee opens the stand's deck or plays its video, send POST /events/:id/exhibitors/:exhibitorId/views { kind: DECK | VIDEO } once, fire and forget, never retried; 404 E_RING_ACCESS_01 means not counted, never block the material. For /frontend
+# ✅ Events During · Frontend Delivery
 
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): Since backend main 86a4826 (F-24 S5): a Smart Match card's booth is null unless the person's company turned on Discoverable via Gemma for the event, and only such stands are isSmartMatch true on the exhibitor list and detail. BI-26 updated. For /frontend
 
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-03): levelLabel is new on POST /rings/:eventRingId/pass and on GET /events/:id/mode (pass.levelLabel), backend main 5ba81b1: the level's words, Exhibitor · {company} for a stand team member, whose ticket.type reads the same and ticket.price and currency are null. BI-26 updated. For /frontend
 
-> ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): the hub, the pass, exhibitors and the stand, saving, the catalogue's sessions and Smart Match are on the backend's main @ f8b2e2f (pushed); how to call them: BI-26 (current). The pass is POST /rings/:eventRingId/pass, not GET. Before startsAt every event-mode read is 404 E_RING_ACCESS_01 and the pass E_RING_ACCESS_02: call nothing until the event starts. Floor map, products and upgrades not built. For /frontend
-
 > Blocked by default until [[BI-26 Events During Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-23 Events During]] · **Status:** To do · **Built from:** [[BI-26 Events During Backend Integration]] (not written: no events API yet) · **Against:** [[S-53 Events During Story]] (approved 2026-11-30) · **Requirements:** [[FR-23 Events During Frontend Requirements]] · **QA:** [[Events During QA Frontend]]
+**Feature:** [[F-23 Events During]] · **Status:** Done · **Built from:** [[BI-26 Events During Backend Integration]] · **Against:** [[S-53 Events During Story]] (approved 2026-11-30) · **Requirements:** [[FR-23 Events During Frontend Requirements]] · **QA:** [[Events During QA Frontend]]
 
-What the client has for the visitor at the event, on `social_pin` `main`: event mode (s53), the pass (s56), exhibitors (s54, s55), the floor map (s57), the catalogue (s58), Smart Match (s60), and, from the Meetings flow, *Pick a slot* (s59) and *My meetings* (s61), **on demo data only** (one sample event, TechSummit '26; `DemoWorld`, `SummitSession` in memory, nothing stored). The events data source is empty: no events endpoint exists. Nothing here is delivered against a backend: the note stays `todo` and blocked by the flow. `e7def59` (2026-11-30, pushed to `origin/main`) brought event mode, the floor map and Smart Match in line with S-53.
+What the client has for the visitor at the event, **on the real API** ([[BI-26 Events During Backend Integration|BI-26]]) for S1, S2, S3, S5 (sessions), S6 and S7 (lounge states), committed on `social_pin` `main` @ `b21fd8d` (2026-12-09). The floor map and the catalogue's products wait on [[F-49 Exhibitors & Booths|F-49]], upgrades on [[F-27 Payments & Orders|F-27]], and My meetings and meeting requests on [[S-64 Meetings Story|S-64]]: all `pending`. No QA run is recorded yet.
 
 ## Screens shipped
 
 | Screen | State | Note |
 |---|---|---|
-| [[Screen Index#s53\|s53]] Event mode | 🟡 demo | "{event} · Event Ring active · {when}", *Exit*; my pass (fixed code), Schedule (opens the Catalogue), Floor map, Catalogue, Exhibitors, Smart Match, Lounges, My meetings at the event, *Upgrade access*, *Get help* ("Coming soon"). **No PRO badge**, the lounge lock **names the ticket level** ("with the {level} pass"), and **no Nearby by Ring row** (`e7def59`). Entering switches no Ring, and *Exit* only goes back. |
-| [[Screen Index#s56\|s56]] The pass | 🟡 demo | "Show at the gate. The code rotates every 60s." over a **fixed pattern that doesn't rotate**; the ticket ("demo card"), the access, "Not on your pass" with "Upgrade to {level} · {price}"; the note "Show this pass at the gate. Your {event} Event Ring came with your registration and ends after the event, on {date}." *Show my badge* opens the default Ring's badge; *Wallet* and *Transfer* "Coming soon"; an "Invite a colleague" sheet. |
-| [[Screen Index#s54\|s54]] Exhibitors | 🟡 demo | Search, chips (All, AI, Fintech, Hall B, Saved), "Your Smart Matches are here" then "Everyone else", *Meet* → Pick a slot. "No stand matches. Try another word or chip." |
-| [[Screen Index#s55\|s55]] Exhibitor | 🟡 demo | Field, booth and hall, tags, about, materials ("Coming soon"), who is on the stand, *Save*, *Request a meeting* → Pick a slot. |
-| [[Screen Index#s57\|s57]] Floor map | 🟡 demo | **Halls, booths, the entrance ("Entrance · Gate 2") and saved booths only**: no "You are here", no "Nearest to you", no distances (`e7def59`). Search, hall chips, *Saved*, a booth → s55, *List* → s54. |
-| [[Screen Index#s58\|s58]] Catalogue | 🟡 demo | Search, chips (Everything, Exhibitors, Products, Talks), "Gemma picks for you", demo products (one per booth, no approval), demo talks with *Save*; "Nothing matches. Try another word." *Saved* opens the exhibitors list. |
-| [[Screen Index#s60\|s60]] Smart Match | 🟡 demo | Open to anyone, **no PRO pill** and **no "Near me" sort** (`e7def59`); chips Best first, Free now, Exhibitors; cards with *Request meeting* and *Skip*. Still a **percent** (94%, 88%, 81%) and a reason naming the interest. |
-| [[Screen Index#s59\|s59]] Pick a slot · [[Screen Index#s61\|s61]] My meetings | 🟡 demo | The Meetings flow's ([[S-64 Meetings Story\|S-64]]): demo slots, a message, *Send request*; confirmed, waiting on you, requests sent. Nothing is sent. |
+| [[Screen Index#s53\|s53]] Event mode (S1, S7) | ✅ API | The hub from `GET /events/:id/mode`. *Enter event mode* makes **my own Event Ring the active Ring**, and *Exit* puts mine back. **Nothing is called before the start**: "Opens on {date}". After the end it opens *Event ended*. The lounge states (S7). Event mode starts only from the event page or s52 (see Deviations). The Nearby row, the Pro badge and the meetings row are removed. |
+| [[Screen Index#s56\|s56]] The pass (S2) | ✅ API | **The server's code as a QR** (`POST /rings/:eventRingId/pass`), asked for again 5 s before it expires, at least 2 s between requests; offline, the last code is kept and marked "may be expired". The ticket and the access. *Show my badge* opens the badge **for the Event Ring**. |
+| [[Screen Index#s54\|s54]] Exhibitors (S3) | ✅ API | The stands, paged (`GET /events/:id/exhibitors`), with search and *Saved*; save and unsave (`PUT` / `DELETE …/exhibitors/:exhibitorId/save`). |
+| [[Screen Index#s55\|s55]] Exhibitor (S3) | ✅ API | The stand (`GET /events/:id/exhibitors/:exhibitorId`), its materials; opening the deck or playing the video is reported with `POST …/views` ([[FD-28 Exhibitor Frontend Delivery\|FD-28]]'s counts). |
+| [[Screen Index#s57\|s57]] Floor map (S4) | 🟡 not on the API | `pending`, [[F-49 Exhibitors & Booths\|F-49]]. |
+| [[Screen Index#s58\|s58]] Catalogue (S5) | ✅ API (sessions) | The sessions with their access state and *Save* (`PUT` / `DELETE …/sessions/:sessionId/save`); the *Exhibitors* chip searches the stands. **Products**: `pending`, [[F-49 Exhibitors & Booths\|F-49]]. |
+| [[Screen Index#s60\|s60]] Smart Match (S6) | ✅ API | `GET /events/:id/smart-match`: each card with its strength and reason; *Skip* kept on the phone. |
+| Upgrades (S7) | 🟡 not on sale | "Not on sale yet" (`pending`, [[F-27 Payments & Orders\|F-27]]). |
+| [[Screen Index#s59\|s59]] Pick a slot · [[Screen Index#s61\|s61]] My meetings | 🟡 not on the API | The Meetings flow's (`pending`, [[S-64 Meetings Story\|S-64]]). |
 
 ## Calls made
 
 | Endpoint | Where | Notes (retries, cache keys, optimistic updates) |
 |---|---|---|
-| none | s53 to s61 | Demo data. Only my own name is read (the pass). |
+| `GET /events/:id/mode` | s53 | never before the event starts |
+| `POST /rings/:eventRingId/pass` | s56 | again 5 s before expiry, at least 2 s between requests; offline keeps the last code, "may be expired" |
+| `GET /events/:id/exhibitors` | s54 | paged; search and *Saved*; also the catalogue's *Exhibitors* chip |
+| `GET /events/:id/exhibitors/:exhibitorId` | s55 | |
+| `PUT` / `DELETE /events/:id/exhibitors/:exhibitorId/save` | s54, s55 | |
+| `POST /events/:id/exhibitors/:exhibitorId/views` | s55, the deck or the video opened | `{ kind: DECK \| VIDEO }` |
+| `GET /events/:id/catalogue` | s58 | the sessions with their access state |
+| `PUT` / `DELETE /events/:id/sessions/:sessionId/save` | s58 | |
+| `GET /events/:id/smart-match` | s60 | *Skip* stays on the phone |
 
 ## State kept on the client
 
-- `SummitSession` (my pass level, saved booths, sent meeting requests), `DemoWorld`, `event_mode_data.dart`, `events_data.dart`, and the event mode, pass, exhibitors, floor map, catalogue, Smart Match, pick-a-slot and my-meetings controllers, under `lib/src/features/events/`. In memory only.
+- The active Ring set to my Event Ring while in event mode, and mine put back on *Exit*; the pass's last code, kept for offline; the Smart Match cards skipped, on the phone. The rest is not described for `b21fd8d`.
 
 ## Deviations from the story or the integration note
 
-- **Demo data, no API**: one sample event; nothing is scoped by an Event Ring on a server.
-- **Event mode switches no Ring**: *Enter* and *Exit* don't change the active Ring ([[S-53 Events During Story|S-53 S1]], [[S-47 Event Ring Auto-creation Story|S-47 S4]]).
-- **The pass's code doesn't rotate**, and *Show my badge* opens the default Ring ([[S-53 Events During Story|S-53 S2]]); the "Invite a colleague" sheet isn't in the story.
-- **Smart Match shows a percent and a reason naming the interest**, not Strong / Good / Weak with a general reason ([[S-53 Events During Story|S-53 S6]], [[S-89 Gemma AI Story|S-89 S4]]).
-- **The catalogue has no approval**: every demo product shows ([[S-53 Events During Story|S-53 S5]]).
-- **An upgrade charges the full order** through the booking flow and leaves event mode, not the difference ([[S-53 Events During Story|S-53 S7]]); it does use the simulated checkout (D-44, `4912ec8`).
+- **Event mode starts only from the event page or s52**: the Event Ring doesn't name its event, so it can't be entered from the Ring itself.
+- **Removed from s53**: the Nearby row, the Pro badge and the meetings row.
 
 ## Not done yet
 
-- Everything against a real API → [[FR-23 Events During Frontend Requirements]], [[BD-23 Events During Backend Delivery]].
-- The active-Ring switch on *Enter* and *Exit* (S1).
-- The pass's real rotating code, for the Event Ring (S2).
-- The catalogue's approved products (S5).
-- Smart Match's Strong / Good / Weak and general reasons (S6).
-- An upgrade for the difference that stays in event mode (S7).
+- The floor map (S4) and the catalogue's products (S5) → [[F-49 Exhibitors & Booths]] (`pending`).
+- Upgrades (S7) → [[F-27 Payments & Orders]] (`pending`).
+- My meetings and meeting requests → [[S-64 Meetings Story]] (`pending`).
 
 ## Log
 
 - 2026-11-30 · `main` @ `e7def59` (social_pin, pushed) · event mode without the PRO badge, the lounge lock naming the ticket level, no Nearby by Ring row; the floor map with halls, booths, the entrance and saved booths only (no "You are here", no "Nearest to you", no distances); Smart Match without the PRO pill or the "Near me" sort · S-53 S1, S4, S6, S7 · s53–s61 on demo data (TechSummit '26) · flagged nothing
+- 2026-12-09 · `main` @ `b21fd8d` (social_pin) · S-53 S1, S2, S3, S5 (sessions), S6, S7 (lounge states) on the API (BI-26): s53 from `GET /events/:id/mode`, *Enter* making my Event Ring the active Ring and *Exit* putting mine back, nothing called before the start ("Opens on {date}"), *Event ended* after; s56 the server's code as a QR, renewed 5 s before expiry, at least 2 s apart, the last code kept offline ("may be expired"), *Show my badge* for the Event Ring; s54 and s55 paged with search and *Saved*, save and unsave, materials, deck and video views reported; s58 sessions with access state and save, the *Exhibitors* chip searching stands; s60 strength and reason, *Skip* on the phone · `todo` → `done`; four `pending` entries (F-49 floor map, F-49 products, F-27 upgrades, S-64 meetings) · cleared BD-23's flag of 2026-12-01 and BD-24's of 2026-12-04 (the views), now covered here; BD-24's two of 2026-12-03 (Smart Match `booth`, `levelLabel`) kept · flagged nothing
