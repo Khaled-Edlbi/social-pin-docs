@@ -139808,8 +139808,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "decided": 1,
+        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 1
@@ -152505,9 +152506,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 18,
+        "approved": 17,
         "current": 1,
         "decided": 7,
+        "draft": 1,
         "in-progress": 17,
         "missing": 35,
         "partial": 1,
@@ -167364,13 +167366,13 @@
         }
       ],
       "rollup": {
-        "approved": 64,
+        "approved": 63,
         "blocked": 18,
         "current": 13,
         "decided": 51,
         "delivered": 22,
         "done": 61,
-        "draft": 16,
+        "draft": 17,
         "failing": 1,
         "in-progress": 63,
         "missing": 108,
@@ -169212,7 +169214,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -169248,18 +169250,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "draft",
       "summary": "An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. An event is a draft only the team sees, published on the app's Events…",
       "tags": [
         "story",
-        "story/approved",
+        "story/draft",
         "module/dashboard",
         "layer/business"
       ],
       "task": null,
       "title": "S-120 Event Setup & Publishing Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-09"
     },
     "story:events-before": {
       "affects": [],
