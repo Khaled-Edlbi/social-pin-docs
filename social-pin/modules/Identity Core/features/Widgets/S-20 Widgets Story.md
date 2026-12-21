@@ -5,13 +5,13 @@ module: identity
 feature: widgets
 status: approved
 scope: feature
-screens: [s36, s37]
+screens: [s14, s31, s36, s37, s44]
 approvedBy: "khaled"
 approvedAt: 2026-10-25
 owner: "Omar Fostok"
-related: ["D-03 Links entered once, switched on or off per Ring", "F-36 Gemma AI"]
+related: ["D-03 Links entered once, switched on or off per Ring", "F-36 Gemma AI", "S-64 Meetings Story", "F-26 Meetings", "S-17 Ring Projection Story", "D-56 The main button uses a contact detail on its Ring"]
 created: 2026-10-18
-updated: 2026-11-12
+updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -89,6 +89,23 @@ Screens: [[Screen Index#s37|s37]] Widgets
 
 Screens: [[Screen Index#s36|s36]] Add to this Ring · [[Screen Index#s37|s37]] Widgets
 
+### S8 · Availability widget ([[Screen Index#s37|s37]], [[Screen Index#s14|s14]], [[Screen Index#s44|s44]])
+
+*Added 2026-12-21 (app-ready plan item 16). Where the slots come from and what a booking makes: decided by Omar Fostok, 2026-12-21 (the Meetings slots; a meeting request, not a booked meeting). New scope. It defines the Availability `config` that S7 asked for.*
+
+**As a** Ring owner **I want** a widget that shows when I'm free and lets the people who see this Ring ask for one of those times **so that** "Book a meeting" works inside Social Pin, without an outside booking link; **and as** a viewer **I want** to pick a free time and send a request **so that** we agree on a time without a message thread.
+
+Acceptance criteria:
+- [ ] **One availability, the Meetings one:** the widget shows the owner's availability from Meetings ([[S-64 Meetings Story|Meetings · S8]]), the same times an event visitor picks from, **extended to times outside any event**. There is no second calendar: a time booked through an event is no longer free on the widget, and the other way round. The existing guard stops two requests confirming the same time.
+- [ ] **What the widget holds** (its `config`, S7): the **meeting length** (15, 30, 45 or 60 minutes; 30 to start) and **how far ahead** it shows (7, 14 or 30 days; 14 to start). Nothing else: the times themselves live in Meetings.
+- [ ] **The owner sets it up** from the widget (s37, then its row on s14): the length, how far ahead, and **Your available times**, which edits the Meetings availability (the same times everywhere). With no available time set, the widget says so to the owner and shows nothing to viewers.
+- [ ] Like every widget, it is entered once and switched on or off per Ring ([[D-03 Links entered once, switched on or off per Ring|D-03]]); its row on s14 follows S3.
+- [ ] **The viewer** (s44, and View As s31) sees "**Book a meeting**" with the next free times of that length, day by day, within the days it shows, in the viewer's time zone; times already requested and confirmed are not shown. Only someone who can see the Ring sees the widget (S4), and a hidden widget is never sent.
+- [ ] **Picking a time sends a meeting request**, never a booked meeting: the request carries the time, and an optional title and note, as [[S-64 Meetings Story|Meetings · S1]] does; "Send request · {time}" names it. The owner **confirms it or offers other times** ([[S-64 Meetings Story|Meetings · S4]]) or declines ([[S-64 Meetings Story|Meetings · S5]]); nothing is held until the owner says yes. A time taken between loading and sending fails cleanly and the list refreshes.
+- [ ] The request and the meeting are Meetings' from then on: My meetings, the temporary meeting Ring and the detail ([[S-64 Meetings Story|Meetings · S10, S11]]).
+- [ ] **The Ring's main button** may point at this widget: "Book a meeting" then opens it ([[S-17 Ring Projection Story|Ring Projection · S12]], [[D-56 The main button uses a contact detail on its Ring|D-56]]); until the widget exists, "Book a meeting" points at a booking link.
+- [ ] **Not available yet:** the `AVAILABILITY` type (S6), widget create, edit and remove (S7), availability outside an event, the free times for a viewer, and a meeting request made from a Ring rather than from an event ([[S-64 Meetings Story|Meetings · S9]]). The backend names the routes. **For the designer:** the widget on the card, its set-up sheet and the "Your available times" editor are not drawn.
+
 ## States and motion the design asks for
 
 - State: picker with selectable and "coming soon" types, selected count on the primary button, widget rows on Ring data (greyed when hidden), empty ("No widgets yet").
@@ -104,9 +121,11 @@ Screens: [[Screen Index#s36|s36]] Add to this Ring · [[Screen Index#s37|s37]] W
 
 - Decided: [[D-03 Links entered once, switched on or off per Ring]]; widgets are built on the library from the start ([[S-20 Widgets Story|Widgets · S7]], which still waits on [[S-20 Widgets Story|Widgets · S6]]).
 - Whether the order of widgets is shared or per Ring, as for links (D-03, *Still open*).
-- Per-type `config` schemas (what an Availability or Payment widget carries) are not defined; [[S-20 Widgets Story|Widgets · S7]] must specify them before the picker can validate.
+- Per-type `config` schemas (what an Availability or Payment widget carries) are not defined; [[S-20 Widgets Story|Widgets · S7]] must specify them before the picker can validate. **Availability's is defined by S8** (2026-12-21): the meeting length and how far ahead; Payment, Now playing and Testimonial are still open.
 
 ## Log
 
 - 2026-11-12 · `tickets/pm/M-01-identity/F-13-widgets/S-20-app-778d9b4` · S1: the Widget entry on s36 and Gemma's "Booking availability" suggestion are shown disabled with "Coming soon"; the Widget entry doesn't open s37 yet. Decided by Omar Fostok 2026-11-11, app 778d9b4
 - 2026-11-12 · flagged [[FR-13 Widgets Frontend Requirements]]: the same
+- 2026-12-21 · `tickets/pm/M-01-identity/F-13-widgets/S-20-availability-widget` · **S8 Availability widget** added (app-ready plan item 16): the slots are the owner's Meetings availability, extended outside events (one calendar); the widget holds the meeting length and how far ahead; picking a time sends a Meetings request the owner confirms or answers with other times; the main button may point at it. Both choices decided by Omar Fostok, 2026-12-21. Defines the Availability `config` S7 asked for. New scope, waiting on product approval
+- 2026-12-21 · flagged [[FR-13 Widgets Frontend Requirements]]: S8 Availability widget written: the slots are the owner's Meetings availability (also outside events), config holds the meeting length (15/30/45/60) and how far ahead (7/14/30 days), a picked time sends a Meetings request the owner confirms; the main button may point at it. FR-13 can leave draft once you add it; new scope, waiting on product approval
