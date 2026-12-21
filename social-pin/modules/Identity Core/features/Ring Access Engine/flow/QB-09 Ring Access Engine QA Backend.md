@@ -8,21 +8,19 @@ scope: feature
 screens: [s15, s16, s17, s26, s27, s44, s47, s62]
 depends: ["BD-08 Ring Access Engine Backend Delivery", "S-15 Ring Access Engine Story"]
 affects: []
-related: ["BI-05 Ring Access Engine Backend Integration", "FR-08 Ring Access Engine Frontend Requirements", "BI-06 Ring Members Backend Integration", "BI-07 Ring Projection Backend Integration", "BI-08 Rings Backend Integration", "BI-09 View As & Pin Views Backend Integration", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-19 View As & Pin Views Story", "S-29 Companies Story", "S-87 Error Contract Story", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /rings/shared-with-me", "GET /rings/shared-with-me/count", "PATCH /rings/:id", "POST /rings/:id/default", "POST /rings/:id/disposition", "DELETE /rings/:id", E_RING_02, E_RING_05]
+related: ["BI-05 Ring Access Engine Backend Integration", "FR-08 Ring Access Engine Frontend Requirements", "BI-06 Ring Members Backend Integration", "BI-07 Ring Projection Backend Integration", "BI-08 Rings Backend Integration", "BI-09 View As & Pin Views Backend Integration", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-19 View As & Pin Views Story", "S-29 Companies Story", "S-87 Error Contract Story", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /rings/shared-with-me", "GET /rings/shared-with-me/count", "PATCH /rings/:id", "POST /rings/:id/default", "POST /rings/:id/disposition", "DELETE /rings/:id", "GET /users/me", "PATCH /users/me", "D-62 Signed-in people may open a stranger's Core Ring", "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card", E_RING_02, E_RING_05]
 pending: ["[[BD-08 Ring Access Engine Backend Delivery]]: S-29 P9, a company's card Ring readable by every member of the company, not delivered yet; row B61 not run", "[[FR-08 Ring Access Engine Frontend Requirements]]: whether a non-member gets the not-shared body for an expired Ring (and for a Ring id nobody has) on GET /views/ring/:ringId, not decided yet; rows B59 and B60 record today's E_RING_ACCESS_02 body"]
 unmet: []
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-12-21
 tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 ---
 
 # 🧪 Ring Access Engine · QA Backend
 
-> ⚠ Affected by [[BD-08 Ring Access Engine Backend Delivery]] (2026-12-21): S-15 S9 shipped on backend local main 312cff2: coreRingOpenToStrangerFilter, resolvePinViewAccess on /views/pin (members never fall back), switch coreRingOpenToStrangers default true (migration 20261221150200); not run by QA yet
-
 > Blocked by default until [[BD-08 Ring Access Engine Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-08 Ring Access Engine]] · **Verifies:** [[BD-08 Ring Access Engine Backend Delivery]] against [[S-15 Ring Access Engine Story]] and [[FR-08 Ring Access Engine Frontend Requirements]], with the contract of [[BI-05 Ring Access Engine Backend Integration]] · **Verdict:** 🟢 Passing · 2026-11-09 · backend `main @ d8267d3` · 58 of 58 delivered rows as expected (B58, D-15, now built and passing); 2 rows waiting on a decision, 1 not built
+**Feature:** [[F-08 Ring Access Engine]] · **Verifies:** [[BD-08 Ring Access Engine Backend Delivery]] against [[S-15 Ring Access Engine Story]] and [[FR-08 Ring Access Engine Frontend Requirements]], with the contract of [[BI-05 Ring Access Engine Backend Integration]] · **Verdict:** 🟢 Passing · 2026-12-21 · backend local `main @ 312cff2` · S9 rows B62–B70 9 of 9 as expected · earlier 2026-11-09 · backend `main @ d8267d3` · 58 of 58 delivered rows as expected (B58, D-15, now built and passing); 2 rows waiting on a decision, 1 not built
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -56,7 +54,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B6 | SPAdmin, in no Ring of Sara's | `GET /views/pin/SaraAz` | 404 `E_RING_ACCESS_01` "This profile is not shared with you" | ✅ |
+| B6 | SPAdmin, in no Ring of Sara's, and (since S9, 2026-12-21) Sara's *Core Ring open to strangers* switched **off** | `GET /views/pin/SaraAz` | 404 `E_RING_ACCESS_01` "This profile is not shared with you"; with the switch on (the default) a stranger gets the Core Ring instead (B63) | ✅ (as B65 on `312cff2`) |
 | B7 | SPAdmin | `GET /views/pin/NoSuchPin` | 404, the same body as B6 | ✅ |
 | B8 | SPAdmin; *E-commerce Clients* is live | `GET /views/ring/:ringId` of it | 404, the same body as B6 | ✅ |
 | B9 | SPAdmin | `GET /views/user/:userId/perspectives` of Sara | 200 `[]` | ✅ |
@@ -150,6 +148,22 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B56 | the same | Sara: `DELETE /rings/:ringId/members/:userId`, then `POST` him back | 404 `E_RING_ACCESS_01` and `{ people: 0 }` on the next request; 200 and `{ people: 1 }`, `memberCount: 1` after the re-add | ✅ |
 | B57 | every window and block change of B12–B47 | made in the database while the API ran, nothing restarted, the same token held | the very next answer changed every time | ✅ |
 
+### A stranger opens the Core Ring — S9 (run 2026-12-21 on `312cff2`)
+
+Added 2026-12-21 from [[BD-08 Ring Access Engine Backend Delivery]] for S-15 S9 ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]). Owner O with a default (Core) Ring and a Ring R; stranger S, signed in, in none of O's Rings; M a member of R.
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B62 | a new account; a seeded one; accounts made before the migration | `GET /users/me` | `coreRingOpenToStrangers: true` | ✅ |
+| B63 | S | `GET /views/pin/<O>` | 200, O's Core Ring card, equal to O's own View as of that Ring; no `ringId` | ✅ |
+| B64 | M | `GET /views/pin/<O>` | R's card, never the Core Ring | ✅ |
+| B65 | O sends `PATCH /users/me { coreRingOpenToStrangers: false }`; then `true` | S, then M, `GET /views/pin/<O>`; S again | S 404 `E_RING_ACCESS_01`, the body of an unknown Pin name; M 200; once back on, S 200 at once | ✅ |
+| B66 | the switch on; a block S → O, then O → S | S `GET /views/pin/<O>` | 404, the same body | ✅ |
+| B67 | O deleted; O suspended | S `GET /views/pin/<O>` | 404 `E_RING_ACCESS_01` | ✅ |
+| B68 | the switch on | S `GET /views/ring/<Core id>`; `GET /views/user/<O>/perspectives` | 404 `E_RING_ACCESS_01`; 200 `[]`: the Core Ring opens to a stranger on `/views/pin` only | ✅ |
+| B69 | — | `PATCH /users/me { coreRingOpenToStrangers: "false" }`; `"yes"` | saved `false`; 400 | ✅ |
+| B70 | O has a second profile with its own Pin name | S `GET /views/pin/<second Pin name>` | 404, the body of an unknown Pin name: the Core Ring presents the default profile (a member of a Ring got 404 there too) | ✅ |
+
 ### Not delivered yet
 
 | # | Given | When | Then | Checked |
@@ -165,6 +179,9 @@ What one viewer gets from one of the owner's Rings, re-decided on every request.
 ```mermaid
 stateDiagram-v2
   [*] --> NotShared
+  NotShared --> CoreOpen: the owner's Core Ring switch on, no block (on /views/pin only, S9)
+  CoreOpen --> NotShared: switch off, a block, the owner deleted or suspended
+  CoreOpen --> Live: owner adds the viewer to a Ring
   NotShared --> Live: owner adds or reassigns the viewer in, both windows open, no block
   Live --> NotShared: removed, reassigned away, membership expires or not started
   Live --> RingClosed: Ring expiresAt reached, startsAt ahead, archived or deleted
@@ -174,6 +191,7 @@ stateDiagram-v2
   Blocked --> Live: block lifted, membership still live
   Blocked --> NotShared: block lifted, no live membership
   Live: 200 view on /views, a row on Shared with me, counted
+  CoreOpen: 200 Core Ring view on /views/pin; 404 on /views/ring, [] on perspectives, not listed, not counted
   NotShared: 404 E_RING_ACCESS_01, not listed, not counted
   Blocked: 404 E_RING_ACCESS_01, the same body, not listed, not counted, cannot be added (409)
   RingClosed: /views/ring 404 E_RING_ACCESS_02 to anyone, owner editing still 200
@@ -186,6 +204,8 @@ stateDiagram-v2
 | `/views`: live Ring, viewer not a live member (never added, removed, membership lapsed or not started) | 404 | `E_RING_ACCESS_01` "This profile is not shared with you" | — |
 | `/views`: a block either way | 404 | `E_RING_ACCESS_01` | not shared (B10, B11) |
 | `/views/pin`: no such Pin name | 404 | `E_RING_ACCESS_01` | not shared (B7) |
+| `/views/pin`: a stranger, the owner's Core Ring switch off; a second profile's Pin name | 404 | `E_RING_ACCESS_01` | an unknown Pin name (B65, B70) |
+| `PATCH /users/me`: `coreRingOpenToStrangers` not a boolean (`"yes"`) | 400 | validation | — (B69) |
 | `/views/ring`: Ring expired or not started (run), archived or deleted (BD-08, not run), any caller, the owner included | 404 | `E_RING_ACCESS_02` "Ring is not available" | ⏳ pending: a non-member may get the not-shared body (B59) |
 | `/views/ring`: an id no Ring has | 404 | `E_RING_ACCESS_02` | the expired Ring (B60), not "not shared" |
 | editing route, caller neither owner nor admin at the level | 403 | `E_RING_05` "You are not permitted to administer this ring" | — |
@@ -201,7 +221,13 @@ stateDiagram-v2
 
 ## Verdict
 
+- Run on: 2026-12-21 · build: backend local `main @ 312cff2` (not pushed; typecheck clean, unit tests 2169 of 2169), `localhost:3121`, Node 22.22.2, throwaway database `social_pin_qa_20261221` (migrated, seeded, dropped) · result: 🟢 passing, B62–B70 9 of 9 as expected · failing rows: none · story parts unmet: none · bugs: none. B6 reworded for S9 (a stranger is refused only with the switch off) and run as B65; B1–B5, B7–B58 not re-run: they stand from 2026-11-09. The suspended owner (B67) was set in the database. `/views/pin`'s refusals answer in 2–5 ms (no 300 ms floor on that route, as before).
+- Seen outside the rows: from the card a stranger opens by Pin name, relationship and block by Pin name still refuse them: [[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]], filed on [[QB-15 Connections QA Backend]]. The pending items below are unchanged.
 - Run on: 2026-11-09 · build: backend `main @ d8267d3` (D-15: the first Ring by the viewer's membership), `localhost:3108`, Node 22.22.2, a fresh throwaway database seeded with `pnpm db:seed` and dropped afterwards · result: 🟢 passing, 58 of 58 delivered rows as expected (B1–B58; every row re-run, not only B58) · failing rows: none · story parts unmet: none (S1 · D-15 cleared) · waiting: B59, B60 on the open question in `pending` (actual answers unchanged: `E_RING_ACCESS_02`); B61 not built (S-29 P9) · bugs: none
 - Earlier run: 2026-11-05 · build: backend `main @ 12172c6`, `localhost:3108`, Node 22.22.2, a throwaway database seeded with `pnpm db:seed` and dropped afterwards · result: 🔴 failing, on the unmet story part alone: 57 of 57 delivered rows as expected (B1–B57) · failing rows: B58 (a story part not built, no bug) · story parts unmet: S1 · D-15 on `GET /views/pin/:pinName` (B58) · waiting: B59, B60 on the open question in `pending`; B61 not built (S-29 P9) · bugs: none
 - Set up by SQL in the throwaway database only: the blocks (B10–B11, B42–B47), the admin levels (B32–B37), and the Ring and membership windows (B12–B23).
 - S-15 is not ready to fulfil: two rows wait on a decision (B59, B60), one on S-29 P9 (B61), and the QA Frontend is not written.
+
+## Log
+
+- 2026-12-21 · `docs/qa/M-01-identity/F-08-ring-access/QB-09-passing-312cff2` · B62–B70 added for S-15 S9 and run on backend local `main @ 312cff2`: 9 of 9 as expected; B6 reworded; stays passing (Partial on the same two pending items). The BD-08 flag (S9 shipped) cleared.
