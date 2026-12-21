@@ -57,3 +57,4 @@ tags: [decision, decision/decided]
 - 2026-12-21 · flagged [[FR-12 View As & Pin Views Frontend Requirements]]: the stranger's view of a Core Ring
 - 2026-12-21 · flagged [[FR-08 Ring Access Engine Frontend Requirements]]: the privacy switch that lets signed-in strangers open the Core Ring
 - 2026-12-21 · flagged [[FR-19 Discover Hub & Search Frontend Requirements]]: a Discover row opens the stranger's Core Ring when their switch is on
+- 2026-12-21 · flagged [[D-41 Discover searches people by part of their Pin name]]: rule 3 amended: a signed-in, unblocked stranger may open your Core Ring from search when 'Strangers can see my Core Ring' is on (on by default, S-15 S9, S-42 S2)

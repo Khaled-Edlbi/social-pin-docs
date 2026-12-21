@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ✅ D-11 · The badge code stays the same for its day
 
+> ⚠ Affected by [[D-59 The badge code changes every 60 seconds]] (2026-12-21): replaced: the badge code now changes every 60 seconds, with 10 minutes of grace for Connect after a scan (S-37 S16); this card no longer holds
+
 **Answers:** [[ND-11 Get or rotate the badge token]] · **Decided by:** Omar Fostok · **On:** 2026-11-04 · **Feature:** [[F-18 Badge & QR]]
 
 > This card is the answer to [[ND-11 Get or rotate the badge token]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-11 Get or rotate the badge token]] shows Fulfilled by itself and the cards it blocked continue.

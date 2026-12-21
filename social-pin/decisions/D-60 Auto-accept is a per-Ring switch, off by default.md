@@ -54,3 +54,4 @@ tags: [decision, decision/decided]
 - 2026-12-21 · flagged [[BD-18 Badge & QR Backend Delivery]]: an auto-accept setting (per Ring, off by default) on the Ring's badge and on each static code
 - 2026-12-21 · flagged [[BD-14 Connections Backend Delivery]]: POST /connections/requests { qrToken } accepts straight into the Ring, as a placed membership, when the code's auto-accept is on
 - 2026-12-21 · flagged [[FR-18 Badge & QR Frontend Requirements]]: the Accept automatically switch on s34 and on the static-code sheet
+- 2026-12-21 · flagged [[D-35 A join code can be shown as a QR]]: amended: a badge or static code may accept Connect straight into its Ring when its owner turns auto-accept on (off by default, the Ring's name hidden, S-37 S17); join codes unchanged

@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ✅ D-12 · The badge QR is a socialpin.me link
 
+> ⚠ Affected by [[D-61 Three free static codes on socialpin.me links]] (2026-12-21): static codes are built now as socialpin.me links: the /q/:token route and the app-link files go in with S-37 S18; the domain must be live before release
+
 **Answers:** [[ND-12 What the badge QR encodes]] · **Decided by:** Omar Fostok · **On:** 2026-11-08 · **Feature:** [[F-18 Badge & QR]]
 
 > This card is the answer to [[ND-12 What the badge QR encodes]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-12 What the badge QR encodes]] shows Fulfilled by itself and the cards it blocked continue.
