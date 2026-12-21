@@ -481,10 +481,10 @@
     "task:B-32": "B-32",
     "task:B-33": "B-33",
     "task:B-34": "B-34",
-    "task:B-35": "B-35"
+    "task:B-35": "B-35",
+    "task:B-36": "B-36"
   },
   "retired": {
-    "B-36": "task:B-36",
     "BD-40": "backend-delivery:T-065-be",
     "BD-41": "backend-delivery:pay-for-an-order",
     "BD-42": "backend-delivery:T-066-be",
