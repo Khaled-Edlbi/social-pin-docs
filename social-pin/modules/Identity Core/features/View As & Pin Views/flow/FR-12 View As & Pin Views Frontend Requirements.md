@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/identity, laye
 
 # 📨 View As & Pin Views · Frontend Requirements
 
+> ⚠ Affected by [[S-19 View As & Pin Views Story]] (2026-12-21): S1 View as teaser (s10) retired: sign-up ends on You're all set; View As stays on each Ring (S2); waiting on product approval
+
 **Feature:** [[F-12 View As & Pin Views]] · **Status:** Ready, 2026-11-15 (the backend's four review points of 2026-11-05 answered); a stranger's Core Ring and the main button on the views added 2026-12-21 · **Story:** [[S-19 View As & Pin Views Story]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
 
 > **The backend's review of 2026-11-05 (backend `main` f186ba1), answered 2026-11-15.** (1) 401: the plain 401 with no code, `E_AUTH_04` (wrong scope), `E_AUTH_03` (suspended) and `E_USER_01` (deleted) are rows in *Error states*. (2) 400: a malformed Pin name answers the same 404 as an unknown one; only a malformed `ringId` or `userId` is a 400. (3) The photo row: the view carries no `avatarFileId` since backend `main` `cb95a39` (2026-11-08). (4) The S-23 links point at Connections · S2–S4 (Connect), S13 (Block) and S8–S12 (Shared with me); *Blocked by* says the signed links are built. The screens below are also brought to the app as built (social_pin `rings/F-11/honest-rings` @ `778d9b4`, [[FD-17 View As & Pin Views Frontend Delivery]]).
