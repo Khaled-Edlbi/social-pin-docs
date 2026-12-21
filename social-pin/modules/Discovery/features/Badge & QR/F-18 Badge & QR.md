@@ -66,7 +66,10 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-3
 - [[ND-12 What the badge QR encodes]] — decided, a https://socialpin.me/q/<token> link the app reads without the domain ([[D-12 The badge QR is a socialpin.me link|D-12]])
 - [[D-22 The public page only says the Pin exists]] — the web page shows only the name and Pin name
 - [[D-28 Scan someone in is not in the MVP]] — a scan never adds anyone to a Ring
-- [[D-35 A join code can be shown as a QR]] — a Ring's join QR, never a badge, offers a Ring to join
+- [[D-35 A join code can be shown as a QR]] — a Ring's join QR, never a badge, offers a Ring to join (amended by D-60 for auto-accept)
+- [[ND-59 How long a badge code lives]] — decided, the badge code changes every 60 seconds, 10 minutes of grace for Connect; replaces D-11 ([[D-59 The badge code changes every 60 seconds|D-59]]); S-37 part to come
+- [[ND-60 Accepting badge scans automatically]] — decided, a per-Ring switch, off by default, the Ring's name hidden ([[D-60 Auto-accept is a per-Ring switch, off by default|D-60]]); S-37 part to come
+- [[ND-61 Three free static codes]] — decided, 3 free static codes on socialpin.me links, built now ([[D-61 Three free static codes on socialpin.me links|D-61]]); S-37 part to come
 
 ## Related
 

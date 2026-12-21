@@ -16,6 +16,8 @@ tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 
 # ✅ Ring Projection · Backend Delivery
 
+> ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): a main-button field on the Ring's projection (Connect, or the id of a link switched on in that Ring), set with PATCH /rings/:ringId/projection, returned to viewers, copied with the Ring, falling back to Connect when the link is off
+
 **Feature:** [[F-10 Ring Projection]] · **Status:** Done · **Integration guide:** [[BI-07 Ring Projection Backend Integration]] · **Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **QA:** [[QB-13 Ring Projection QA Backend]]
 
 What the backend shipped for this feature and how it works, as on backend `main` (`cb95a39`). S5 and S9 ([[D-03 Links entered once, switched on or off per Ring]]) shipped in `a249ab2`, S10 ([[D-02 One main profile every Ring starts from]], [[D-05 Inherit per field, copy without members]]) in `cb95a39`; nothing of the story is open.

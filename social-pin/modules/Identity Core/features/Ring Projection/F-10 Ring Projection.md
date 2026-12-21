@@ -68,6 +68,7 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-1
 - [[ND-02 Base profile work fields]] — decided, one main profile every Ring starts from ([[D-02 One main profile every Ring starts from|D-02]])
 - [[ND-03 Field library vs per-Ring copies]] — decided, links entered once, on or off per Ring ([[D-03 Links entered once, switched on or off per Ring|D-03]])
 - [[ND-05 Copy or inherit]] — decided, inherit per field, copy without members ([[D-05 Inherit per field, copy without members|D-05]])
+- [[ND-56 What a Ring's main button points at]] — decided, the main button uses a contact detail on its Ring, next to Connect for non-members ([[D-56 The main button uses a contact detail on its Ring|D-56]]); S-17 part to come
 
 ## Related
 

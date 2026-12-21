@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 
 # ✅ Ring Members · Backend Delivery
 
+> ⚠ Affected by [[D-65 Add back places them straight into your Ring]] (2026-12-21): Add back on Shared with me uses POST /rings/:ringId/members (no change expected, to confirm)
+
 **Feature:** [[F-09 Ring Members]] · **Status:** Done · **Integration guide:** [[BI-06 Ring Members Backend Integration]] · **Requirements:** [[FR-09 Ring Members Frontend Requirements]] · **QA:** [[QB-11 Ring Members QA Backend]]
 
 What the backend shipped for this feature and how it works.

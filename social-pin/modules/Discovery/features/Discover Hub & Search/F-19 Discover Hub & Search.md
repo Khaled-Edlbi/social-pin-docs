@@ -49,6 +49,10 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-4
 - T-031 · 2026-10-18 · created as the backend half of T-031
 - T-031 · 2026-10-18 · created as the frontend half of T-031
 
+## Decisions
+
+- [[ND-62 A stranger opening the Core Ring]] — decided, a stranger found in search may open the Core Ring when the owner's switch is on; amends rule 3 of D-41 ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]); S-42 part to come
+
 ## Related
 
 - [[F-12 View As & Pin Views]]

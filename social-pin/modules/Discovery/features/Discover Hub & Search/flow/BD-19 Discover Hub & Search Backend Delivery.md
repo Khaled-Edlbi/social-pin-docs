@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 
 # ✅ Discover Hub & Search · Backend Delivery
 
+> ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): canOpenCard is true for strangers whose Core Ring switch is on
+
 > ⚠ Affected by [[QB-18 Discover Hub & Search QA Backend]] (2026-11-25): /backend: third run on backend main 198d76f, passing, 63 of 63; B-30 re-tested (B43, B44) and closed, done, fixed. The Gaps entry 'B-30 is fixed and waits on QA's re-test' can go; B64 to B66 confirm How it works 6 and the relationship-route and Sent-row gaps as written
 
 **Feature:** [[F-19 Discover Hub & Search]] · **Status:** Done · **Integration guide:** [[BI-19 Discover Hub & Search Backend Integration]] · **Requirements:** [[FR-19 Discover Hub & Search Frontend Requirements]] (approved 2026-11-23) · **QA:** [[QB-18 Discover Hub & Search QA Backend]]

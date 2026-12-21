@@ -16,6 +16,12 @@ tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 
 # ✅ Badge & QR · Backend Delivery
 
+> ⚠ Affected by [[D-61 Three free static codes on socialpin.me links]] (2026-12-21): static codes on ring_qr_tokens (no expiry, a label, the chosen Ring, auto-accept, turned off, scan count), 3 per person, the socialpin.me link route and app-link files
+
+> ⚠ Affected by [[D-60 Auto-accept is a per-Ring switch, off by default]] (2026-12-21): an auto-accept setting (per Ring, off by default) on the Ring's badge and on each static code
+
+> ⚠ Affected by [[D-59 The badge code changes every 60 seconds]] (2026-12-21): the badge code lives 60 s (was 24 h), with a reuse margin; look again at the E_BADGE_01 rate limit
+
 > ⚠ Affected by [[QB-16 Badge & QR QA Backend]] (2026-11-09): QB-16 Badge & QR QA Backend is written: passing, 38 of 38, on backend main ebdca36 (2026-11-09); the Gaps line 'No QA Backend card yet' can go
 
 **Feature:** [[F-18 Badge & QR]] · **Status:** Done · **Integration guide:** [[BI-15 Badge & QR Backend Integration]] · **Requirements:** [[FR-18 Badge & QR Frontend Requirements]] · **QA:** [[QB-16 Badge & QR QA Backend]]

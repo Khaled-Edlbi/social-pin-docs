@@ -15,6 +15,10 @@ tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 
 # ✅ Rings · Backend Delivery
 
+> ⚠ Affected by [[D-57 Five Rings you made yourself, no paid extra in the MVP]] (2026-12-21): five Rings you made yourself: a count check in POST /rings and POST /rings/:id/copy (own, active, non-event, non-company Rings) with a new error code
+
+> ⚠ Affected by [[D-55 The default Ring is called the Core Ring]] (2026-12-21): the name registration gives the default Ring is Core (was Public)
+
 **Feature:** [[F-11 Rings]] · **Status:** Done · **Integration guide:** [[BI-08 Rings Backend Integration]] · **Requirements:** [[FR-11 Rings Frontend Requirements]] · **QA:** [[QB-12 Rings QA Backend]]
 
 What the backend shipped for this feature and how it works, as on backend `main` `e483d49`.

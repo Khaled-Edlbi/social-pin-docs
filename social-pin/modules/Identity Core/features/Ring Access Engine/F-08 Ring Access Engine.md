@@ -42,6 +42,7 @@ Prototype: `socialPin-design/.proto2.json` (screen ids above), click-through map
 ## Decisions
 
 - [[ND-04 Ring settings]] — decided, six settings at launch with private defaults ([[D-04 Ring settings at launch and their defaults|D-04]])
+- [[ND-62 A stranger opening the Core Ring]] — decided, signed-in, unblocked people may open a stranger's Core Ring, with a switch on by default ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]); S-15 part to come
 
 ## Related
 

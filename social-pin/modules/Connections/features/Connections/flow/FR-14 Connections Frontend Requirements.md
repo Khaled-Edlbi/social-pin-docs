@@ -20,6 +20,12 @@ tags: [frontend-requirements, frontend-requirements/approved, module/connections
 
 # 📨 Connections · Frontend Requirements
 
+> ⚠ Affected by [[D-65 Add back places them straight into your Ring]] (2026-12-21): Shared with me (s17): the list, the Add back button and the Ring picker
+
+> ⚠ Affected by [[D-64 A deleted request shows as declined]] (2026-12-21): the bin button on s45 and s46 and its confirm; a deleted request shows as declined
+
+> ⚠ Affected by [[D-63 Accept puts a person in several Rings at once]] (2026-12-21): ticks on s46 and the "Accept into 2 Rings" button
+
 > ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-11-23): From PinCast is delivered on backend main ecd93c0: GET /views/pincast/:token and pincastToken on POST /connections/requests, GET /connections/relationship and POST /blocks (the line set ✅ by the backend); the app keeps { pincastToken } for a card opened from a PinCast row, as it keeps { qrToken } (/frontend)
 
 > ⚠ Affected by [[FR-20 PinCast & Nearby Frontend Requirements]] (2026-11-16): PinCast (S-45 N1, in the MVP) opens a person by a PinCast token, like a scanned badge: add `{ pincastToken, note? }` to `POST /connections/requests` and `?pincastToken=` to `GET /connections/relationship` (and `POST /blocks`), next to `qrToken`; never by Pin name (S-23 S2)
