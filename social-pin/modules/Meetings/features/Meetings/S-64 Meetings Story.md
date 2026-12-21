@@ -6,8 +6,8 @@ feature: meetings
 status: approved
 scope: feature
 screens: [s59, s61, s64, s66, s67]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 related: ["S-20 Widgets Story", "F-13 Widgets"]
 created: 2026-10-18
@@ -17,7 +17,7 @@ tags: [story, story/approved, module/meetings, layer/business]
 
 # Meetings · User Story
 
-**Feature:** [[F-26 Meetings]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-26 Meetings Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-26 Meetings]] · **Status:** Approved 2026-12-21 by Omar Fostok (S8: availability outside events; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-26 Meetings Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A visitor wants to meet an exhibitor (or an exhibitor another exhibitor). They pick a slot from the other party's availability, the request spawns a temporary meeting Ring that holds the meeting's details, the other party accepts by offering slots or declines with a reason, and confirmed meetings land on a calendar. The meeting Ring makes both parties visible to each other for the meeting window only. The schema exists, with the exclusion constraint that stops two bookings of one slot; no endpoint does.
 
