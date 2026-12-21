@@ -56,7 +56,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
 | B6 | Omar can open Sara's card | `POST /connections/requests { pinName: SaraAz, note: "  We met at TechSummit  " }` | 201, `PENDING`, note trimmed, `source: PIN_NAME` | ✅ |
-| B7 | B6 | the answer | `expiresAt` exactly 30 days after `createdAt` | ✅ |
+| B7 | B6 | the answer | `expiresAt` 30 days after `createdAt`, to the second (on `cac4c83` the two stamps are 3 ms apart: each is taken by its own clock read; reworded 2026-12-21) | ✅ |
 | B8 | B6 | the answer | `to { displayName, pinName, avatarUrl }`; no `from`, no `userId`, no key naming a Ring | ✅ |
 | B9 | B6 pending | the same send, the Pin name in another case | 200, the same request `id` | ✅ |
 | B10 | B6 pending | Omar's relationship | `REQUESTED`, `requestId` = B6 | ✅ |
@@ -64,7 +64,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B12 | B6 pending | Sara asks Omar | 409 (`E_CONNECTION_REQUEST_03`, D-24) | ✅ |
 | B13 | — | a note of 201 characters | 400 | ✅ |
 | B14 | — | your own Pin name | 400 (`E_CONNECTION_REQUEST_04`) | ✅ |
-| B15 | Sara's card 404s for SPAdmin | SPAdmin sends `{ pinName: SaraAz }` | the card's 404, same body | ✅ |
+| B15 | Sara's card 404s for SPAdmin **and** Sara's "find me by Pin name" switch is off (since B-30, 2026-11-25, Connect by Pin name also reaches anyone the search can show: [[QB-18 Discover Hub & Search QA Backend]] B43, B64) | SPAdmin sends `{ pinName: SaraAz }` | the card's 404, same body; with the find-me switch on, 201 (reworded 2026-12-21: on `cac4c83` the row as first written gave 201, the B-30 rule) | ✅ |
 | B16 | — | `pinName` + `againFor`; only a note; a `userId` | 400 each | ✅ |
 | B17 | — | a `qrToken` of 129 characters | 400 | ✅ |
 
@@ -152,7 +152,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B65 | Sara resets her badge (`POST /rings/:ringId/qr/reset`) | relationship, Connect and Block with the old token | the card's 404, same body, on all three | ✅ |
 | B66 | Rami | 22 relationship calls with refused tokens inside a minute | calls 1–20 answer 404; call 21 answers 429 (`E_BADGE_01`) | ✅ |
 | B67 | Rami is limited | relationship with the live token | 429 | ✅ |
-| B68 | Yara | two successful relationship calls | 200 both; they do not count toward the limit | ✅ |
+| B68 | Yara | two successful relationship calls | 200 both; they do not count toward the limit (a successful scan does count, so a viewer who scanned reaches the 429 one call sooner: seen 2026-12-21, as the code intends) | ✅ |
 
 ### Block and unblock (S13)
 
@@ -243,7 +243,7 @@ Added 2026-12-21 from [[BD-14 Connections Backend Delivery]] for S-23 S18 ([[D-6
 | C4 | the same | two of `rings` / `ringIds` / `ringId`; none; 21 Rings; one id twice; an empty list | 400 each; the request still PENDING | ✅ |
 | C5 | one Ring of the list not mine; one bad window; one ended; one archived | accept | 403 `E_RING_05`; 400 `E_CONNECTION_REQUEST_05`; 404 `E_RING_02`; 404 `E_RING_02`; after each the request PENDING, no membership, no connection: all or none | ✅ |
 | C6 | the person is already live in A | accept into A and B | 201, two memberships, `ringCount` 2 | ✅ |
-| C7 | a stranger's request to me (by Pin name), my Core card open to strangers | I decline; the sender reads Sent and asks where they stand | decline 200; Sent shows DECLINED; relationship by `qrToken` 200 `DECLINED` ✅; **relationship by Pin name: expected 200 `DECLINED`, actual 404 `E_RING_ACCESS_01`**, though `GET /views/pin` opens the same card for them ([[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]]) | 🔴 |
+| C7 | a stranger's request to me (by Pin name), my Core card open to strangers | I decline; the sender reads Sent and asks where they stand | decline 200; Sent shows DECLINED; relationship by `qrToken` 200 `DECLINED` ✅; **relationship by Pin name: expected 200 `DECLINED`, actual 404 `E_RING_ACCESS_01`**, though `GET /views/pin` opens the same card for them ([[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]]). Re-test on `cac4c83` (the fix branch, not on `main`): 200 `DECLINED` | 🔴 on `312cff2` · ✅ on `cac4c83` |
 | C8 | P shares a Ring with me and is in none of mine | `GET /rings/shared-with-me`; `POST /rings/:mine/members { userId: P }`; again with a block between us | P's row `userId` = P, `inMyRings: false`; 201, then `inMyRings: true`; 409 `E_RING_MEMBER_04` | ✅ |
 | C9 | — | B22–B33 (accept) again | as before; B28's answer now also carries `memberships` (additive) | ✅ |
 
@@ -314,6 +314,7 @@ On `ebdca36` the bodies carry `statusCode`, `message`, `error`, `path` and `time
 - Run on: 2026-12-21 · build: backend local `main` `312cff2` (not pushed; `typecheck` clean, `pnpm test` 2,169/2,169), `localhost:3121`, Node 22.22.2, throwaway database `social_pin_qa_20261221` (migrated, seeded, dropped), with [[QB-16 Badge & QR QA Backend]]'s run · result: **failing** · failing rows: C7 · story parts unmet: none · bugs: [[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]] (for `/backend`). C1–C6, C8, C9 as expected. B1–B21, B34–B113 not re-run: they stand from their earlier runs. The BD-14 flag (S18, grace, auto-accept shipped) is answered by this run and QB-16's, and taken off. `passing` → `failing`; back to `passing` when B-36's re-test passes.
 - Outside the rows, flagged on [[BI-16 Connections Backend Integration]]: accept's `memberships[]` entries carry `origin`, and error bodies carry `errorCode`; neither is in BI-16.
 - Still waiting: blocking a colleague from a Ring's roster (BD-14 `pending`, not on `main`), and [[Connections QA Frontend]]. S-23 is not ready to fulfil.
+- Re-test of B-36: 2026-12-21 · build `cac4c83` (a local throwaway branch: `312cff2` plus the B-36 fix `connections/F-14/pin-name-core-ring` @ `8237574` and the B-35 fix @ `c1ad4fb`; not on backend `main`), `localhost:3122`, Node 22.22.2, throwaway database dropped · **C7 as expected** (relationship by Pin name 200 `DECLINED`; `NONE` before any request; block by Pin name 201); the switch off, a block, a deleted or suspended owner still answer the one 404; a member and Connect by Pin name unchanged. Regression: B1–B21, B68–B79, B85–B89, B105 re-run (B3, B15, B89 with the owner's Core switch off, the case they describe). Three differ, none from the fix: B7 (`expiresAt` 3 ms short of 30 days: reworded to the second), B15 (written before B-30; reworded to the find-me switch), B68 (holds; the scan count noted). Unit 2256 of 2256, e2e 78 of 82 (the four `main` failures). **Stays `failing`** with B-36 in `pending` until the fix is on backend `main` and B-36 is closed.
 
 ## Log
 
