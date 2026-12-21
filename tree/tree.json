@@ -93404,6 +93404,11 @@
       "to": "decision:D-02"
     },
     {
+      "from": "story:onboarding-imports",
+      "kind": "related",
+      "to": "story:profiles"
+    },
+    {
       "from": "story:operator-panel",
       "kind": "related",
       "to": "decision:D-42"
@@ -93757,11 +93762,6 @@
       "from": "story:profiles",
       "kind": "related",
       "to": "story:gemma"
-    },
-    {
-      "from": "story:profiles",
-      "kind": "related",
-      "to": "story:onboarding-imports"
     },
     {
       "from": "story:profiles",
@@ -187496,11 +187496,11 @@
         "qa-frontend:auth",
         "story:auth",
         "decision:D-02",
+        "story:profiles",
         "qa-frontend:photo-library",
         "story:photo-library",
         "frontend-requirements:profiles",
         "qa-backend:profiles",
-        "story:profiles",
         "frontend-requirements:rings",
         "story:rings"
       ],
@@ -187525,7 +187525,7 @@
       "task": null,
       "title": "S-08 Onboarding Imports Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-21"
     },
     "story:operator-panel": {
       "affects": [
@@ -188184,6 +188184,7 @@
         "frontend-requirements:files",
         "qa-backend:files",
         "frontend-requirements:onboarding-imports",
+        "story:onboarding-imports",
         "backend-delivery:photo-library",
         "backend-integration:photo-library",
         "frontend-delivery:photo-library",
@@ -188202,7 +188203,6 @@
         "needs-decision:ND-22",
         "decision:D-22",
         "story:account",
-        "story:onboarding-imports",
         "story:ring-projection",
         "story:view-as",
         "story:gemma",

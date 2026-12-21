@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/identity, laye
 
 # Onboarding Imports · Frontend Requirements
 
+> ⚠ Affected by [[S-08 Onboarding Imports Story]] (2026-12-21): S9 How to fill your profile: new words, the four choices kept (imports simulated), imported values prefill Name, Photo, Job title, Company, City; S5 Review import retired; new scope, waiting on product approval
+
 **Feature:** [[F-05 Onboarding Imports]] · **Status:** Draft · **Story:** [[S-08 Onboarding Imports Story]] · **API Integration:** not yet (backend not built)
 
 What the client needs from the backend so the import steps of sign-up work as the design draws them. The client already shows every one of these screens, with sample data; nothing is imported and nothing they show is saved. In the MVP since 2026-10-26.
