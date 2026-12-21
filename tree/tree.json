@@ -8286,7 +8286,8 @@
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
         "frontend-requirements:rings",
-        "qa-backend:ring-invitations"
+        "qa-backend:ring-invitations",
+        "story:ring-invitations"
       ],
       "owner": "feature:ring-invitations"
     },
@@ -10742,7 +10743,7 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15774,
+    "edges": 15775,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -29333,6 +29334,7 @@
         "GET /rings/join-requests/mine",
         "GET /rings/shared-with-me",
         "POST /rings/:ringId/leave",
+        "POST /rings/invitations/:id/decline",
         "PUT /rings/:ringId/my-card"
       ]
     },
@@ -83883,6 +83885,7 @@
         "GET /rings/join-requests/mine",
         "GET /rings/shared-with-me",
         "POST /rings/:ringId/leave",
+        "POST /rings/invitations/:id/decline",
         "PUT /rings/:ringId/my-card"
       ]
     },
@@ -94067,6 +94070,11 @@
       "from": "story:ring-invitations",
       "kind": "related",
       "to": "decision:D-36"
+    },
+    {
+      "from": "story:ring-invitations",
+      "kind": "related",
+      "to": "decision:D-64"
     },
     {
       "from": "story:ring-invitations",
@@ -150799,7 +150807,8 @@
         "decision:D-17",
         "decision:D-27",
         "frontend-requirements:connections",
-        "story:connections"
+        "story:connections",
+        "story:ring-invitations"
       ],
       "release": null,
       "resolution": null,
@@ -179705,8 +179714,8 @@
         "story:companies",
         "backend-delivery:exhibitor",
         "project:frontend-api-guide",
-        "frontend-requirements:badge-qr",
         "story:ring-invitations",
+        "frontend-requirements:badge-qr",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -188507,6 +188516,7 @@
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
         "qa-backend:ring-invitations",
+        "decision:D-64",
         "decision:D-04",
         "decision:D-14",
         "decision:D-15",
@@ -188551,7 +188561,7 @@
       "task": null,
       "title": "S-33 Ring Invitations & Join Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "story:ring-members": {
       "affects": [],

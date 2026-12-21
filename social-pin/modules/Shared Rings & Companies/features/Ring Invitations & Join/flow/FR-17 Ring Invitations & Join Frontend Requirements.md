@@ -18,6 +18,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Ring Invitations & Join · Frontend Requirements
 
+> ⚠ Affected by [[S-33 Ring Invitations & Join Story]] (2026-12-21): S13 Delete an invitation: a Delete next to Join on s74 and on the s17 card, a confirm, no undo, the decline call (POST /rings/invitations/:id/decline) sent at once; new scope, waiting on product approval; no backend change
+
 > ⚠ Affected by [[S-33 Ring Invitations & Join Story]] (2026-11-12): S2: the s17 invitation card can carry Join and Decline (the owner with name and !pinname, "Invited by {name}" when not the owner, "Access until / from …" when windowed; Decline "Undo · 5" before it is sent; tapping the card opens s74; Home's Join opens s74); S1: "· N people" only when the server sends memberCount (members can see each other). No new route: the existing accept and decline
 
 **Feature:** [[F-17 Ring Invitations & Join]] · **Status:** Approved 2026-11-08 by khaled · **Story:** [[S-33 Ring Invitations & Join Story]] (approved 2026-11-08) · **API Integration:** [[BI-17 Ring Invitations & Join Backend Integration]] (backend `main` `1c460b0`)
