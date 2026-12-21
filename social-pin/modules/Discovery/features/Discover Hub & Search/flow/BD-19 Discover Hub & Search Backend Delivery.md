@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 
 # ✅ Discover Hub & Search · Backend Delivery
 
+> ⚠ Affected by [[S-42 Discover Hub & Search Story]] (2026-12-21): S8: suggestions read GET /events?view=discover&q=&limit=3; confirm q matches part of an event's name from 3 letters (the small backend part)
+
 > ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): canOpenCard is true for strangers whose Core Ring switch is on
 
 > ⚠ Affected by [[QB-18 Discover Hub & Search QA Backend]] (2026-11-25): /backend: third run on backend main 198d76f, passing, 63 of 63; B-30 re-tested (B43, B44) and closed, done, fixed. The Gaps entry 'B-30 is fixed and waits on QA's re-test' can go; B64 to B66 confirm How it works 6 and the relationship-route and Sent-row gaps as written

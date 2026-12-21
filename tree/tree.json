@@ -2997,7 +2997,8 @@
         "project:frontend-api-guide",
         "project:frontend-contract",
         "qa-backend:discover-hub",
-        "qa-frontend:discover-hub"
+        "qa-frontend:discover-hub",
+        "story:discover-hub"
       ],
       "owner": null
     },
@@ -3961,6 +3962,7 @@
     },
     "GET /events": {
       "containers": [
+        "feature:discover-hub",
         "feature:event-setup",
         "feature:events-before",
         "project:frontend-api-guide"
@@ -3972,7 +3974,8 @@
         "backend-integration:events-before",
         "frontend-requirements:events-before",
         "project:frontend-api-guide",
-        "qa-backend:events-before"
+        "qa-backend:events-before",
+        "story:discover-hub"
       ],
       "owner": "feature:event-setup"
     },
@@ -4324,6 +4327,16 @@
       "kind": "endpoint",
       "notes": [
         "backend-integration:events-before"
+      ],
+      "owner": null
+    },
+    "GET /events?view=discover&q=&limit=3": {
+      "containers": [
+        "feature:discover-hub"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "story:discover-hub"
       ],
       "owner": null
     },
@@ -5655,7 +5668,8 @@
         "project:architecture",
         "project:frontend-api-guide",
         "qa-backend:discover-hub",
-        "qa-frontend:discover-hub"
+        "qa-frontend:discover-hub",
+        "story:discover-hub"
       ],
       "owner": null
     },
@@ -5681,6 +5695,16 @@
         "frontend-requirements:discover-hub"
       ],
       "owner": "feature:discover-hub"
+    },
+    "GET /search/pin-names?q=&limit=3": {
+      "containers": [
+        "feature:discover-hub"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "story:discover-hub"
+      ],
+      "owner": null
     },
     "GET /search/pin-names?q=<text>&limit=20": {
       "containers": [
@@ -10637,9 +10661,9 @@
       "qa": 32,
       "shared": 10
     },
-    "concepts": 497,
+    "concepts": 499,
     "decisions": 64,
-    "edges": 15560,
+    "edges": 15571,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -23338,6 +23362,8 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "E_SEARCH_02",
+        "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
     },
@@ -37128,6 +37154,8 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "E_SEARCH_02",
+        "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
     },
@@ -51295,6 +51323,8 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "E_SEARCH_02",
+        "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
     },
@@ -51965,6 +51995,14 @@
       "to": "qa-backend:post-event",
       "via": [
         "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-before",
+      "kind": "related",
+      "to": "story:discover-hub",
+      "via": [
+        "GET /events"
       ]
     },
     {
@@ -59343,6 +59381,7 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
     },
@@ -75454,6 +75493,8 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "E_SEARCH_02",
+        "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
     },
@@ -89742,6 +89783,8 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "E_SEARCH_02",
+        "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
     },
@@ -91696,6 +91739,30 @@
     {
       "from": "story:discover-hub",
       "kind": "related",
+      "to": "backend-delivery:event-setup",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "backend-delivery:events-before",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "backend-integration:events-before",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
       "to": "decision:D-15"
     },
     {
@@ -91711,12 +91778,30 @@
     {
       "from": "story:discover-hub",
       "kind": "related",
+      "to": "decision:D-62"
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
       "to": "feature:companies"
     },
     {
       "from": "story:discover-hub",
       "kind": "related",
       "to": "feature:connections"
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "feature:discover-hub",
+      "via": [
+        "GET /search/pin-names"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "feature:events-before"
     },
     {
       "from": "story:discover-hub",
@@ -91736,12 +91821,50 @@
     {
       "from": "story:discover-hub",
       "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "project:architecture",
+      "via": [
+        "GET /search/pin-names"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "GET /events",
+        "GET /search/pin-names"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "qa-backend:events-before",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
       "to": "story:account"
     },
     {
       "from": "story:discover-hub",
       "kind": "related",
       "to": "story:companies"
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "story:ring-access"
     },
     {
       "from": "story:event-analytics",
@@ -99482,7 +99605,10 @@
     {
       "from": "task:B-30",
       "kind": "related",
-      "to": "story:discover-hub"
+      "to": "story:discover-hub",
+      "via": [
+        "GET /search/pin-names"
+      ]
     },
     {
       "from": "task:B-30",
@@ -108861,7 +108987,8 @@
       "kind": "shares",
       "to": "feature:event-setup",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "GET /events"
       ]
     },
     {
@@ -108870,6 +108997,7 @@
       "to": "feature:events-before",
       "via": [
         "E_AUTH_04",
+        "GET /events",
         "GET /profiles"
       ]
     },
@@ -109211,6 +109339,7 @@
         "E_SEARCH_01",
         "E_SEARCH_02",
         "GET /connections/relationship",
+        "GET /events",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /search/pin-names",
         "GET /views/pin/:pinName",
@@ -124392,11 +124521,6 @@
     {
       "from": "decision:D-62",
       "kind": "wikilink",
-      "to": "story:discover-hub"
-    },
-    {
-      "from": "decision:D-62",
-      "kind": "wikilink",
       "to": "story:ring-access"
     },
     {
@@ -134525,6 +134649,7 @@
         "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "story:discover-hub",
         "project:architecture",
         "project:frontend-api-guide",
         "task:B-02",
@@ -134553,7 +134678,6 @@
         "decision:D-10",
         "story:connections",
         "story:badge-qr",
-        "story:discover-hub",
         "qa-backend:pincast",
         "qa-backend:files",
         "backend-integration:profiles",
@@ -135150,6 +135274,7 @@
         "backend-delivery:organizers-oversight",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:tickets-registration",
+        "story:discover-hub",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
@@ -135235,6 +135360,7 @@
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "qa-backend:discover-hub",
+        "story:discover-hub",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
@@ -140813,6 +140939,7 @@
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "qa-backend:discover-hub",
+        "story:discover-hub",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
@@ -148501,7 +148628,8 @@
       "related": [
         "needs-decision:ND-62",
         "decision:D-22",
-        "decision:D-66"
+        "decision:D-66",
+        "story:discover-hub"
       ],
       "release": null,
       "resolution": null,
@@ -150156,6 +150284,7 @@
         "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "story:discover-hub",
         "qa-backend:files",
         "qa-backend:photo-library",
         "qa-backend:profiles",
@@ -150837,7 +150966,8 @@
         "story:payments",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
-        "frontend-requirements:tickets-registration"
+        "frontend-requirements:tickets-registration",
+        "story:discover-hub"
       ],
       "release": null,
       "resolution": null,
@@ -155759,6 +155889,7 @@
         "story:gemma",
         "story:exhibitor",
         "backend-delivery:event-setup",
+        "story:discover-hub",
         "qa-backend:events-before",
         "project:frontend-api-guide",
         "feature:event-ring-auto",
@@ -161096,6 +161227,7 @@
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "qa-backend:discover-hub",
+        "story:discover-hub",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
@@ -170691,6 +170823,7 @@
         "frontend-delivery:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "story:discover-hub",
         "backend-delivery:pincast",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
@@ -171404,6 +171537,7 @@
         "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "story:discover-hub",
         "backend-delivery:pincast",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
@@ -174965,6 +175099,7 @@
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
         "qa-backend:badge-qr",
+        "story:discover-hub",
         "backend-delivery:pincast",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
@@ -183590,6 +183725,17 @@
         "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "decision:D-62",
+        "story:ring-access",
+        "feature:events-before",
+        "feature:discover-hub",
+        "project:architecture",
+        "project:frontend-api-guide",
+        "backend-delivery:event-setup",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
+        "frontend-requirements:events-before",
+        "qa-backend:events-before",
         "decision:D-41",
         "decision:D-37",
         "decision:D-15",
@@ -183600,6 +183746,7 @@
         "feature:companies",
         "feature:pincast",
         "feature:gemma",
+        "frontend-delivery:events-before",
         "qa-backend:auth",
         "qa-frontend:auth",
         "qa-backend:files",
@@ -183634,7 +183781,7 @@
       "task": null,
       "title": "S-42 Discover Hub & Search Story",
       "unmet": [],
-      "updated": "2026-11-23"
+      "updated": "2026-12-21"
     },
     "story:e2e-tests": {
       "affects": [],
@@ -185863,6 +186010,7 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "qa-backend:badge-qr",
+        "story:discover-hub",
         "backend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
