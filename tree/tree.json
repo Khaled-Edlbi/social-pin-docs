@@ -1805,7 +1805,8 @@
         "frontend-requirements:error-contract",
         "project:frontend-api-guide",
         "qa-backend:badge-qr",
-        "qa-backend:connections"
+        "qa-backend:connections",
+        "story:badge-qr"
       ],
       "owner": null
     },
@@ -10669,7 +10670,7 @@
     },
     "concepts": 499,
     "decisions": 64,
-    "edges": 15632,
+    "edges": 15634,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -19361,6 +19362,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
@@ -21141,6 +21143,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
@@ -32840,6 +32843,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -35029,6 +35033,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
@@ -49852,6 +49857,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -71307,6 +71313,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -73193,6 +73200,7 @@
       "kind": "related",
       "to": "story:badge-qr",
       "via": [
+        "E_BADGE_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
@@ -91496,6 +91504,11 @@
     {
       "from": "story:badge-qr",
       "kind": "related",
+      "to": "decision:D-18"
+    },
+    {
+      "from": "story:badge-qr",
+      "kind": "related",
       "to": "decision:D-22"
     },
     {
@@ -91507,6 +91520,26 @@
       "from": "story:badge-qr",
       "kind": "related",
       "to": "decision:D-35"
+    },
+    {
+      "from": "story:badge-qr",
+      "kind": "related",
+      "to": "decision:D-59"
+    },
+    {
+      "from": "story:badge-qr",
+      "kind": "related",
+      "to": "decision:D-60"
+    },
+    {
+      "from": "story:badge-qr",
+      "kind": "related",
+      "to": "decision:D-61"
+    },
+    {
+      "from": "story:badge-qr",
+      "kind": "related",
+      "to": "feature:notifications"
     },
     {
       "from": "story:badge-qr",
@@ -124987,11 +125020,6 @@
     {
       "from": "decision:D-59",
       "kind": "wikilink",
-      "to": "story:badge-qr"
-    },
-    {
-      "from": "decision:D-59",
-      "kind": "wikilink",
       "to": "story:subscription"
     },
     {
@@ -125027,11 +125055,6 @@
     {
       "from": "decision:D-60",
       "kind": "wikilink",
-      "to": "story:badge-qr"
-    },
-    {
-      "from": "decision:D-60",
-      "kind": "wikilink",
       "to": "story:connections"
     },
     {
@@ -125048,11 +125071,6 @@
       "from": "decision:D-61",
       "kind": "wikilink",
       "to": "frontend-requirements:badge-qr"
-    },
-    {
-      "from": "decision:D-61",
-      "kind": "wikilink",
-      "to": "story:badge-qr"
     },
     {
       "from": "decision:D-61",
@@ -146010,6 +146028,7 @@
         "frontend-requirements:connections",
         "qa-backend:connections",
         "story:connections",
+        "story:badge-qr",
         "frontend-requirements:pincast",
         "story:pincast",
         "backend-delivery:counts",
@@ -149002,7 +149021,8 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
-        "qa-backend:badge-qr"
+        "qa-backend:badge-qr",
+        "story:badge-qr"
       ],
       "release": null,
       "resolution": null,
@@ -149067,7 +149087,8 @@
       "related": [
         "needs-decision:ND-60",
         "decision:D-18",
-        "decision:D-61"
+        "decision:D-61",
+        "story:badge-qr"
       ],
       "release": null,
       "resolution": null,
@@ -149132,7 +149153,8 @@
         "needs-decision:ND-61",
         "decision:D-60",
         "decision:D-59",
-        "decision:D-35"
+        "decision:D-35",
+        "story:badge-qr"
       ],
       "release": null,
       "resolution": null,
@@ -152617,6 +152639,7 @@
         "feature:ring-invitations",
         "needs-decision:ND-40",
         "decision:D-40",
+        "story:badge-qr",
         "backend-delivery:pincast",
         "frontend-delivery:app-shell"
       ],
@@ -183334,6 +183357,11 @@
         "backend-integration:view-as",
         "feature:view-as",
         "feature:subscription",
+        "decision:D-59",
+        "decision:D-60",
+        "decision:D-61",
+        "decision:D-18",
+        "feature:notifications",
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "frontend-delivery:discover-hub",
@@ -183403,7 +183431,7 @@
       "task": null,
       "title": "S-37 Badge & QR Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "story:check-in": {
       "affects": [
