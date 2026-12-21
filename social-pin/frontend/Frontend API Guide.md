@@ -147,6 +147,7 @@ One body for every failure:
 ```json
 {
   "statusCode": 409,
+  "errorCode": "E_RING_01",
   "message": "You already have a ring with this name",
   "error": "Conflict",
   "path": "/api/v1/rings",
@@ -154,19 +155,15 @@ One body for every failure:
 }
 ```
 
-Domain errors are thrown with a stable `ErrorCode` (`E_RING_01`, `E_AUTH_04`, …)
-and the intent is **branch on the code, display the message**: the message is
-for humans and may be reworded at any time; the code will not change meaning.
+Domain errors carry a stable `errorCode` (`E_RING_01`, `E_AUTH_04`, …) on the
+body (since backend `70068f3`, on `main` since 2026-11-11, [[S-87 Error Contract Story|Error Contract]]),
+and `error` names the status (`NotFound`, `Conflict`, …). **Branch on the code,
+display the message**: the message is for humans and may be reworded at any
+time; the code will not change meaning. A few codes add a field of their own
+(`E_CONNECTION_REQUEST_03` carries `requestId`).
 
-**Today the code is not on the wire.** The exception filter writes only
-`statusCode`, `message`, `error`, `path` and `timestamp`, and `error` reads
-`HttpException` for domain errors. Until that is fixed (Error Contract · S4–S8 in
-`social-pin-docs`), branch on the status and the endpoint; the per-feature
-frontend notes in the docs vault list the code each endpoint will carry, so the
-switch can be written now and lit up later.
-
-Validation failures set `message` to a **string array**, one entry per failed
-constraint. Handle both shapes.
+Validation failures carry **no** `errorCode` and set `message` to a **string
+array**, one entry per failed constraint. Handle both shapes.
 
 Unknown body keys are rejected with a 400 rather than ignored, so a typo'd field
 name fails loudly in development.
@@ -511,7 +508,7 @@ ended, 409 `E_RING_03`. Details: BI-15 Badge & QR Backend Integration.
 | DELETE | `/connections/requests/:id` | Cancel your pending request (204) |
 | POST | `/connections/requests/:id/accept` | **Exactly one of** `rings: [{ ringId, startsAt?, expiresAt? }]`, `ringIds: string[]` or `ringId` (older apps), with top-level `startsAt?` / `expiresAt?` for any ring without its own; 1–20 rings. Every membership and the connection in one transaction, all or none → 201 `{ connection, memberships[], membership }` (`membership` = the first, deprecated) |
 | POST | `/connections/requests/:id/decline` | 200, no body |
-| GET | `/connections/relationship` | `?pinName=`, `?qrToken=` or `?pincastToken=`, exactly one: the card's button, `{ state, requestId }` |
+| GET | `/connections/relationship` | `?pinName=`, `?qrToken=` or `?pincastToken=`, exactly one: the card's button, `{ state, requestId }`; answers whoever that card opens for (by Pin name, `/views/pin`'s rule) |
 | GET | `/connections/count` | Your contacts |
 | GET | `/connections` | Your contacts, `?q=&noAccess=`, paginated |
 | GET | `/connections/:userId` | A contact, or a member of your Rings who is not one |
@@ -685,4 +682,5 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 - 2026-11-09 · flagged [[Frontend Contract]]: the Frontend API Guide now has a Connections section: 13 routes on backend main (F-14, 1c460b0), with qrToken on POST /connections/requests, POST /blocks and GET /connections/relationship since ebdca36 (local, not pushed yet); DELETE /users/me ends the account's connections, requests and blocks (D-25). The endpoint count and 'not yet available: connections' are out of date (/frontend)
 - 2026-11-09 · backend `main` `14c6916` ([[BD-17 Ring Invitations & Join Backend Delivery]], S-33 S10, S11) · *Joining a ring*: `GET` / `PUT /rings/:ringId/my-card`, `POST /rings/:ringId/leave`, `GET /rings/:ringId/colleagues` (four routes); Shared with me rows gain `myCardRingId` / `myCardRingName`. New code `E_RING_MEMBER_05`. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-21 · backend local `main` `b9cdcfa` (not pushed; [[BD-18 Badge & QR Backend Delivery]], [[BD-14 Connections Backend Delivery]]) · *Badge*: codes live 60 s (was 24 h), `autoAccept` on the issue and `PATCH /rings/:ringId/qr`, three static codes (`GET` / `POST` / `PATCH /qr/static`, `E_BADGE_02`, `E_BADGE_03`), 10 minutes of grace after a scan, Connect answering `ACCEPTED` on auto-accept, `GET /q/:token` and the app-link files; *Views*: `expiresAt` null for a static code; *Connections*: accept takes `rings[]` or `ringIds[]` (or `ringId`), all or none, and answers `memberships[]`
+- 2026-12-21 · backend local `main` `5e40fab` (not pushed; [[BD-18 Badge & QR Backend Delivery]], [[BD-14 Connections Backend Delivery]]) · B-35: the badge and static-code switches take booleans only (the *Booleans* rule above now holds there too); B-36: relationship and block by Pin name answer whoever `/views/pin` opens the card for. *Error shape* corrected: `errorCode` has been on the body since `70068f3` (2026-11-11); the "not on the wire" paragraph was out of date
 - 2026-12-21 · backend local `main` `312cff2` (not pushed; [[BD-11 Rings Backend Delivery]], [[BD-10 Ring Projection Backend Delivery]], [[BD-08 Ring Access Engine Backend Delivery]], [[BD-19 Discover Hub & Search Backend Delivery]], [[BD-12 View As & Pin Views Backend Delivery]]) · *Rings*: the default Ring named "Core", `meta.ringLimit` and 409 `E_RING_12` on create and copy, `userId` and `inMyRings` on Shared with me; *Ring projection*: `primaryAction` (400 `E_RING_PROFILE_07`); *Views*: `primaryAction` on every view, a stranger's Core Ring on `/views/pin`; *Account*: `coreRingOpenToStrangers`; *Search*: `canOpenCard` for a stranger with the switch on
