@@ -67077,6 +67077,11 @@
     {
       "from": "frontend-requirements:view-as",
       "kind": "related",
+      "to": "decision:D-62"
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
       "to": "feature:account",
       "via": [
         "E_USER_01"
@@ -126205,11 +126210,6 @@
       "to": "frontend-requirements:discover-hub"
     },
     {
-      "from": "decision:D-62",
-      "kind": "wikilink",
-      "to": "frontend-requirements:view-as"
-    },
-    {
       "from": "decision:D-63",
       "kind": "wikilink",
       "to": "backend-delivery:connections"
@@ -150307,7 +150307,8 @@
         "decision:D-66",
         "story:discover-hub",
         "frontend-requirements:ring-access",
-        "story:ring-access"
+        "story:ring-access",
+        "frontend-requirements:view-as"
       ],
       "release": null,
       "resolution": null,
@@ -166499,6 +166500,7 @@
         "qa-backend:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
+        "decision:D-62",
         "decision:D-16",
         "needs-decision:ND-12",
         "needs-decision:ND-22",
@@ -166626,7 +166628,7 @@
       "task": null,
       "title": "FR-12 View As & Pin Views Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-15"
+      "updated": "2026-12-21"
     },
     "frontend-requirements:widgets": {
       "affects": [
