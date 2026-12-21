@@ -3,7 +3,7 @@ id: B-36
 type: bug
 module: connections
 feature: connections
-status: in-progress
+status: ready
 priority: high
 effort: S
 foundOn: "BI-16 Connections Backend Integration"
@@ -14,12 +14,14 @@ related: ["BI-16 Connections Backend Integration", "BD-14 Connections Backend De
 pending: []
 created: 2026-12-21
 updated: 2026-12-21
-tags: [bug, bug/in-progress, module/connections, priority/high]
+tags: [bug, bug/ready, module/connections, priority/high]
 ---
 
-# 🟡 B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
+# 📨 B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
 
-**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** In progress · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+> ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-12-21): /qa: the fix is on backend local main 5e40fab (merge of connections/F-14/pin-name-core-ring 8237574, not pushed); typecheck clean, 2256/2256 unit tests; ready to re-test on main and close
+
+**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-15 Connections QA Backend]] row C7, on build backend `main` `312cff2` (local, not pushed).
 
