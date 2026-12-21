@@ -3,11 +3,11 @@ id: FR-19
 type: frontend-requirements
 module: discovery
 feature: discover-hub
-status: ready
+status: approved
 scope: feature
 screens: [s38, s44, s46, s68]
 approvedBy: "khaled"
-approvedAt: 2026-11-23
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 blockedBy: []
 depends: ["S-42 Discover Hub & Search Story", "D-41 Discover searches people by part of their Pin name"]
@@ -16,12 +16,12 @@ related: ["D-62 Signed-in people may open a stranger's Core Ring", "S-15 Ring Ac
 pending: []
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/discovery, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/discovery, layer/frontend]
 ---
 
 # 📨 Discover Hub & Search · Frontend Requirements
 
-**Feature:** [[F-19 Discover Hub & Search]] · **Status:** Ready 2026-12-21 (S8 and the stranger's Core Ring added; S1–S5 approved by the backend 2026-11-23) · **Story:** [[S-42 Discover Hub & Search Story]] (approved 2026-11-17 by Omar Fostok) · **Backend Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup only) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)
+**Feature:** [[F-19 Discover Hub & Search]] · **Status:** Approved 2026-12-21 by the backend (khaled): S8 and the stranger's Core Ring added; S1–S5 approved 2026-11-23 · **Story:** [[S-42 Discover Hub & Search Story]] (approved 2026-11-17 by Omar Fostok) · **Backend Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup only) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)
 
 What the client needs from the backend to build [[S-42 Discover Hub & Search Story]], and whether each need is met today. **Rewritten 2026-11-17** against the story as of that day and [[D-41 Discover searches people by part of their Pin name|D-41]]: the MVP is S1–S5. **Two routes don't exist yet:** the search by part of a Pin name, and reading and saving "Let people find me by Pin name". Opening a card, Connect and Accept reuse calls that exist. Recent searches stay on the phone. Gemma (S6), Import contacts (S7) and a business Pin opening s55 are later.
 
@@ -70,7 +70,7 @@ What the client needs from the backend to build [[S-42 Discover Hub & Search Sto
 
 - **From 3 letters**, on the same 300 ms debounce as S2, a list opens under the field with two groups, each loading on its own (one slow or failing never holds the other back):
   - **PEOPLE**: `GET /search/pin-names?q=&limit=3` ✅, the first 3 rows, each as in S2 (`accountName`, `avatarUrl`, `pinName`, `relationship` with Connect or Accept, `canOpenCard`), in the server's order; **See all people** opens the full results (S2) for the same text.
-  - **EVENTS**: `GET /events?view=discover&q=&limit=3` → `{ data: EventCard[], meta.total }`, published and not ended; each row shows the event's name, date and city from `EventCard` (`name`, `startsAt`, `city`); a tap opens the event ([[F-22 Events Before]]); **See all events** opens the Events tab with the same `q`. ❌ To confirm: the backend says whether `q` matches **part of an event's name from 3 letters**, as people do, or what it matches (the small backend part of S8).
+  - **EVENTS**: `GET /events?view=discover&q=&limit=3` → `{ data: EventCard[], meta.total }`, published and not ended; each row shows the event's name, date and city from `EventCard` (`name`, `startsAt`, `city`); a tap opens the event ([[F-22 Events Before]]); **See all events** opens the Events tab with the same `q`. ✅ Confirmed by the backend 2026-12-21: `q` matches **part of an event's name**, its venue or its city, or a whole topic, case ignored, from any length (`main` `f288a31`); nothing to build for S8.
 - A group with no match is left out; no match in either: "No Pin names or events match "{q}"".
 - A failing group: "Couldn't load" with **Try again** in its place.
 - **Recent searches** stay on the phone (S3, D-37): opening a person from a suggestion keeps them; events and the typed text are never kept. Fewer than 3 letters: no suggestions, recent searches show.
@@ -118,7 +118,7 @@ What the client needs from the backend to build [[S-42 Discover Hub & Search Sto
 | Accept | `POST /connections/requests/:id/accept` `{ ringId }`, through s46 | ✅ ([[BI-16 Connections Backend Integration\|BI-16]]) | S2 · S-23 S5 |
 | Recent searches | — (on the phone) | no backend need | S3 · D-37 |
 | Suggestions: the first 3 people | `GET /search/pin-names?q=&limit=3` | ✅ | S8 |
-| Suggestions: the first 3 published, not-ended events matching part of the name from 3 letters | `GET /events?view=discover&q=&limit=3` → `EventCard` `name`, `startsAt`, `city` | ✅ the route and `q`; ❌ to confirm: what `q` matches | S8 · [[F-22 Events Before]] |
+| Suggestions: the first 3 published, not-ended events matching part of the name from 3 letters | `GET /events?view=discover&q=&limit=3` → `EventCard` `name`, `startsAt`, `city` | ✅ (`q` matches part of the name, the venue or the city, confirmed 2026-12-21) | S8 · [[F-22 Events Before]] |
 | A stranger's row opens their Core Ring when they allow it | `canOpenCard: true` on `GET /search/pin-names` for a stranger whose switch is on, then `GET /views/pin/:pinName` | ❌ | S2 · [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
 | The tiles | — (other features) | no backend need | S1 |
 | Gemma, contact matching, a business Pin to s55 | — | later | S6, S7 · D-37 |
@@ -189,3 +189,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
 - 2026-12-21 · flagged [[BD-19 Discover Hub & Search Backend Delivery]]: S-42 S8: confirm what q matches on GET /events?view=discover (part of the name from 3 letters?); canOpenCard true for a stranger whose Core Ring switch is on (S-15 S9); set ready for review: take as pending
 
   Connect on a stranger's row is noted as not available yet ([[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]). Cleared the S-42 flag. It records decisions already made, so the list stays `approved`; no endpoint row changed
+- 2026-12-21 · `tickets/backend/M-04-discovery/F-19-discover-hub/FR-19-accepted` · approved by the backend (khaled): S8's events row is ✅, `q` on `GET /events?view=discover` already matches part of an event's name (and venue, city, a whole topic) from any length, so S8 needs nothing from the backend; `canOpenCard` for a stranger whose switch is on matches D-62 and is `pending` on [[BD-19 Discover Hub & Search Backend Delivery]], built with S-15 S9 ([[FR-08 Ring Access Engine Frontend Requirements|FR-08]])
