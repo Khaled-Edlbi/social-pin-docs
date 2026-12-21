@@ -9,17 +9,15 @@ screens: [s10, s31, s44, s62]
 owner: "Omar Fostok"
 depends: ["S-19 View As & Pin Views Story"]
 affects: ["BD-12 View As & Pin Views Backend Delivery"]
-related: ["BI-09 View As & Pin Views Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "ND-12 What the badge QR encodes", "ND-22 Public web page by Pin name", "ND-10 How Connect addresses the scanned person", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "S-23 Connections Story", "S-37 Badge & QR Story", "S-20 Widgets Story", "S-87 Error Contract Story", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /rings", "BD-10 Ring Projection Backend Delivery", "BI-15 Badge & QR Backend Integration", "D-15 Several Rings per connection, remove or disconnect", "FD-17 View As & Pin Views Frontend Delivery", "GET /views/qr/:token", "BI-16 Connections Backend Integration", "D-10 Connect sends what the requester already has", "E_AUTH_03", "E_AUTH_04", "E_USER_01"]
+related: ["D-62 Signed-in people may open a stranger's Core Ring", "S-15 Ring Access Engine Story", "FR-08 Ring Access Engine Frontend Requirements", "FR-19 Discover Hub & Search Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "BI-09 View As & Pin Views Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "ND-12 What the badge QR encodes", "ND-22 Public web page by Pin name", "ND-10 How Connect addresses the scanned person", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "S-23 Connections Story", "S-37 Badge & QR Story", "S-20 Widgets Story", "S-87 Error Contract Story", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /rings", "BD-10 Ring Projection Backend Delivery", "BI-15 Badge & QR Backend Integration", "D-15 Several Rings per connection, remove or disconnect", "FD-17 View As & Pin Views Frontend Delivery", "GET /views/qr/:token", "BI-16 Connections Backend Integration", "D-10 Connect sends what the requester already has", "E_AUTH_03", "E_AUTH_04", "E_USER_01"]
 created: 2026-10-18
-updated: 2026-11-15
+updated: 2026-12-21
 tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
 ---
 
 # 📨 View As & Pin Views · Frontend Requirements
 
-> ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): the stranger's view of a Core Ring
-
-**Feature:** [[F-12 View As & Pin Views]] · **Status:** Ready, 2026-11-15 (the backend's four review points of 2026-11-05 answered) · **Story:** [[S-19 View As & Pin Views Story]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
+**Feature:** [[F-12 View As & Pin Views]] · **Status:** Ready, 2026-11-15 (the backend's four review points of 2026-11-05 answered); a stranger's Core Ring and the main button on the views added 2026-12-21 · **Story:** [[S-19 View As & Pin Views Story]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
 
 > **The backend's review of 2026-11-05 (backend `main` f186ba1), answered 2026-11-15.** (1) 401: the plain 401 with no code, `E_AUTH_04` (wrong scope), `E_AUTH_03` (suspended) and `E_USER_01` (deleted) are rows in *Error states*. (2) 400: a malformed Pin name answers the same 404 as an unknown one; only a malformed `ringId` or `userId` is a 400. (3) The photo row: the view carries no `avatarFileId` since backend `main` `cb95a39` (2026-11-08). (4) The S-23 links point at Connections · S2–S4 (Connect), S13 (Block) and S8–S12 (Shared with me); *Blocked by* says the signed links are built. The screens below are also brought to the app as built (social_pin `rings/F-11/honest-rings` @ `778d9b4`, [[FD-17 View As & Pin Views Frontend Delivery]]).
 
@@ -54,6 +52,14 @@ What the client needs from the backend for every screen that renders another per
 - **⋯**: Block, `POST /blocks { pinName }` or `{ qrToken }` ([[S-23 Connections Story|Connections · S13]]).
 - States: scanning, no camera permission, invalid code, resolved, not available, an expired photo or file link (refetched), no contacts editor on the phone (a short message).
 - Source today: a scan resolves with `GET /views/qr/:token` (the QR carries `https://socialpin.me/q/<token>`, never a Ring id; [[BI-15 Badge & QR Backend Integration|BI-15]]), a handle with `GET /views/pin/:pinName`; the photo and files from the view's signed links (no file id on any `/views/*` route).
+
+### [[Screen Index#s44|s44]] A stranger's Core Ring, opened from search ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]])
+
+- Opened by Pin name from a search or Discover row whose `canOpenCard` is `true` ([[FR-19 Discover Hub & Search Frontend Requirements|FR-19]]): `GET /views/pin/:pinName` answers the owner's **Core Ring** in the same `RingProfileViewEntity` shape, read-only, no Ring id, name or "default" marker ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]). ❌ Not available yet: today a stranger gets 404 `E_RING_ACCESS_01`.
+- The card is the one above (S3, S4) with **Connect** and the owner's main button (`primaryAction`, [[FR-10 Ring Projection Frontend Requirements|FR-10]] S12); Save contact keeps to what the card shows.
+- **Not on this path:** no perspective switcher (one view), no `GET /views/user/:userId/perspectives` (a stranger holds no perspective), no `GET /views/ring/:ringId`.
+- Switched off, blocked or unknown: one 404 `E_RING_ACCESS_01`; the app keeps the search row's name and photo with Connect. The engine side is in [[FR-08 Ring Access Engine Frontend Requirements|FR-08]].
+- Cache by `(viewerUserId, pinName)` as every view; a short TTL, so the owner's switch takes effect on the next open.
 
 ### Perspective switcher (S5, no prototype screen)
 
@@ -97,6 +103,8 @@ What the client needs from the backend for every screen that renders another per
 | A `userId` to call `/perspectives` with | `GET /connections` | ✅ | [[S-23 Connections Story\|Connections · S8–S12]] |
 | Browser page for viewers without the app | — | ❌ | [[S-37 Badge & QR Story\|Badge & QR · S20]], [[ND-22 Public web page by Pin name]] |
 | Widgets rendered in the view | — | ❌ | [[S-20 Widgets Story\|Widgets · S7]] |
+| A signed-in stranger opens the owner's Core Ring by Pin name, when the owner allows it | `GET /views/pin/:pinName` → `RingProfileViewEntity` of the live default Ring | ❌ | [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
+| The owner's main button on every view | `GET /views/*` → `primaryAction: { type, label, value }` (proposed) | ❌ | [[S-17 Ring Projection Story\|Ring Projection · S12]] · D-56 |
 
 ## Behaviour expectations
 
@@ -117,7 +125,7 @@ What the client needs from the backend for every screen that renders another per
 
 | Status | ErrorCode | Show |
 |---|---|---|
-| 404 | `E_RING_ACCESS_01` | "This profile isn't available to you" |
+| 404 | `E_RING_ACCESS_01` | "This profile isn't available to you"; a stranger from a search row (Core Ring switched off, blocked, unknown) keeps the row's name and photo with Connect |
 | 404 | `E_RING_ACCESS_02` | same message to a viewer; "This Ring has expired" to the owner on View as |
 | 404 | — (a malformed Pin name) | the same "This profile isn't available to you": `GET /views/pin/:pinName` only trims and lowercases, so a bad Pin name answers like an unknown one |
 | 400 | — (validation; a malformed `ringId` or `userId`, not a UUID) | treat as the same "not available" message |
@@ -134,3 +142,8 @@ Branch on `ErrorCode` where the body carries one, else on status and endpoint ([
 - Nothing: [[D-16 Files load from signed links that expire in 15 minutes|D-16]]'s links are built, the QR resolves by token ([[BI-15 Badge & QR Backend Integration|BI-15]]), Connect and Block by Pin name or by `{ qrToken }` exist ([[D-10 Connect sends what the requester already has|D-10]], [[BI-16 Connections Backend Integration|BI-16]]).
 - Still open on the backend: whether a non-member asking `GET /views/ring/:ringId` for an expired Ring gets the expired body or the not-shared one (pending on [[BD-12 View As & Pin Views Backend Delivery]]).
 - Not built: the browser page ([[ND-22 Public web page by Pin name]]) and widgets on the view ([[S-20 Widgets Story|Widgets · S7]]).
+- Not built: a stranger's Core Ring by Pin name ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]], D-62) and the main button on the views ([[S-17 Ring Projection Story|Ring Projection · S12]], D-56).
+
+## Log
+
+- 2026-12-21 · flagged [[BD-12 View As & Pin Views Backend Delivery]]: a stranger's Core Ring on GET /views/pin/:pinName (S-15 S9) and primaryAction on the view responses (S-17 S12) added to the ready list
