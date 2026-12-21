@@ -19,6 +19,8 @@ tags: [qa-frontend, qa-frontend/passing, module/identity, layer/qa]
 
 # 🧪 Photo Library · QA Frontend
 
+> ⚠ Affected by [[S-11 Photo Library Story]] (2026-12-21): S-11 reopened: S9 Where each photo shows added (frontend only); the story is fulfilled again once QA Frontend passes on it
+
 **Feature:** [[F-06 Photo Library]] · **Verifies:** [[FD-08 Photo Library Frontend Delivery]] against [[S-11 Photo Library Story]] (approved 2026-11-25) and [[FR-06 Photo Library Frontend Requirements]] · **Verdict:** Passing on `social_pin` `main` `d790c11`, emulator Medium_Phone (Android 16), 2026-11-25: 56 of 56
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Frontend Delivery and goes in `pending`, and leaves the story alone.

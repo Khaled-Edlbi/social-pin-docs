@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 # Photo Library · Frontend Requirements
 
+> ⚠ Affected by [[S-11 Photo Library Story]] (2026-12-21): S9 Where each photo shows written and approved (main photo, your Rings, library; frontend only); S-11 reopened from fulfilled
+
 > ⚠ Affected by [[D-58 The photos page says where each photo shows]] (2026-12-21): the photos page (s30) says where each photo shows: page layout and copy
 
 > ⚠ Affected by [[S-11 Photo Library Story]] (2026-11-25): rewritten to what shipped, as a draft for Omar Fostok's review: no "coming soon" left (Make main, Delete, Use my Pin photo and Reset to Pin are live); S1 s29 has Pick a photo / Take a photo under "Use my Pin photo", which with no Pin photo yet reads "You have no Pin photo yet, so the Ring shows its colour"; S3 a denied camera links to Settings on iOS and Android, no camera means Library only. For /frontend
