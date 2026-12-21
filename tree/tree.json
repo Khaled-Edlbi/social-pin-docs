@@ -4872,6 +4872,7 @@
         "feature:events-before",
         "feature:events-during",
         "feature:exhibitor",
+        "feature:photo-library",
         "feature:pincast",
         "feature:post-event",
         "feature:profiles",
@@ -4960,6 +4961,7 @@
         "story:connections",
         "story:counts",
         "story:event-ring-auto",
+        "story:photo-library",
         "story:ring-projection",
         "story:rings",
         "task:B-02",
@@ -10667,7 +10669,7 @@
     },
     "concepts": 499,
     "decisions": 64,
-    "edges": 15608,
+    "edges": 15632,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -22161,6 +22163,14 @@
       "from": "backend-delivery:counts",
       "kind": "related",
       "to": "story:event-ring-auto",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:counts",
+      "kind": "related",
+      "to": "story:photo-library",
       "via": [
         "GET /rings"
       ]
@@ -35086,6 +35096,14 @@
     {
       "from": "backend-integration:connections",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "E_RING_02"
@@ -36011,6 +36029,14 @@
       "from": "backend-integration:counts",
       "kind": "related",
       "to": "story:event-ring-auto",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:counts",
+      "kind": "related",
+      "to": "story:photo-library",
       "via": [
         "GET /rings"
       ]
@@ -38221,6 +38247,14 @@
       "to": "story:meetings",
       "via": [
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "backend-integration:event-ring-auto",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -42218,6 +42252,14 @@
     {
       "from": "backend-integration:pincast",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:pincast",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "E_RING_02"
@@ -43152,6 +43194,14 @@
       "to": "story:meetings",
       "via": [
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "backend-integration:post-event",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -53081,6 +53131,14 @@
     {
       "from": "frontend-delivery:pincast",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-delivery:pincast",
+      "kind": "related",
       "to": "story:pincast"
     },
     {
@@ -54564,6 +54622,14 @@
     {
       "from": "frontend-delivery:ring-members",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-delivery:ring-members",
+      "kind": "related",
       "to": "story:ring-invitations",
       "via": [
         "GET /rings/:ringId/colleagues"
@@ -55463,6 +55529,14 @@
       "to": "story:files",
       "via": [
         "GET /rings/:ringId/projection"
+      ]
+    },
+    {
+      "from": "frontend-delivery:view-as",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -56559,7 +56633,8 @@
       "kind": "related",
       "to": "story:photo-library",
       "via": [
-        "GET /profiles"
+        "GET /profiles",
+        "GET /rings"
       ]
     },
     {
@@ -58143,6 +58218,14 @@
     {
       "from": "frontend-requirements:connections",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:connections",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "E_RING_02"
@@ -59082,6 +59165,14 @@
       "from": "frontend-requirements:delegated-admins",
       "kind": "related",
       "to": "story:notifications"
+    },
+    {
+      "from": "frontend-requirements:delegated-admins",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
     },
     {
       "from": "frontend-requirements:delegated-admins",
@@ -62775,6 +62866,14 @@
     {
       "from": "frontend-requirements:pincast",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:pincast",
+      "kind": "related",
       "to": "story:pincast"
     },
     {
@@ -65106,6 +65205,14 @@
     {
       "from": "frontend-requirements:ring-members",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:ring-members",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "E_RING_02"
@@ -66033,7 +66140,8 @@
       "to": "story:photo-library",
       "via": [
         "E_FILE_04",
-        "GET /profiles"
+        "GET /profiles",
+        "GET /rings"
       ]
     },
     {
@@ -67476,6 +67584,14 @@
       "to": "story:organizer-account",
       "via": [
         "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -73147,6 +73263,14 @@
     {
       "from": "qa-backend:connections",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "E_RING_02"
@@ -74285,6 +74409,14 @@
       "from": "qa-backend:counts",
       "kind": "related",
       "to": "story:event-ring-auto",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:counts",
+      "kind": "related",
+      "to": "story:photo-library",
       "via": [
         "GET /rings"
       ]
@@ -76668,6 +76800,14 @@
       "via": [
         "POST /rings",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -85523,6 +85663,14 @@
     {
       "from": "qa-backend:rings",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
       "to": "story:post-event",
       "via": [
         "E_RING_02",
@@ -87994,6 +88142,14 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "story:profiles",
       "via": [
         "E_PROFILE_02",
@@ -89170,6 +89326,14 @@
       "from": "qa-frontend:counts",
       "kind": "related",
       "to": "story:event-ring-auto",
+      "via": [
+        "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:counts",
+      "kind": "related",
+      "to": "story:photo-library",
       "via": [
         "GET /rings"
       ]
@@ -92442,6 +92606,16 @@
       "from": "story:photo-library",
       "kind": "related",
       "to": "decision:D-05"
+    },
+    {
+      "from": "story:photo-library",
+      "kind": "related",
+      "to": "decision:D-58"
+    },
+    {
+      "from": "story:photo-library",
+      "kind": "related",
+      "to": "decision:D-66"
     },
     {
       "from": "story:photo-library",
@@ -96073,6 +96247,14 @@
       "to": "story:meetings",
       "via": [
         "POST /rings"
+      ]
+    },
+    {
+      "from": "task:B-13",
+      "kind": "related",
+      "to": "story:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -103296,6 +103478,7 @@
       "to": "feature:photo-library",
       "via": [
         "GET /profiles",
+        "GET /rings",
         "GET /rings/:ringId/projection",
         "PATCH /profiles/:id"
       ]
@@ -103884,6 +104067,14 @@
       "to": "feature:payments",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:app-shell",
+      "kind": "shares",
+      "to": "feature:photo-library",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -104705,6 +104896,7 @@
       "to": "feature:photo-library",
       "via": [
         "GET /profiles",
+        "GET /rings",
         "PATCH /profiles/:id"
       ]
     },
@@ -105360,7 +105552,8 @@
       "kind": "shares",
       "to": "feature:photo-library",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -106101,7 +106294,8 @@
       "kind": "shares",
       "to": "feature:photo-library",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -106722,6 +106916,7 @@
       "via": [
         "E_RING_05",
         "GET /profiles",
+        "GET /rings",
         "PATCH /profiles/:id",
         "PATCH /rings/:ringId/projection"
       ]
@@ -107354,6 +107549,7 @@
       "via": [
         "E_RING_02",
         "E_RING_05",
+        "GET /rings",
         "GET /rings/:ringId/projection"
       ]
     },
@@ -108046,7 +108242,8 @@
       "to": "feature:photo-library",
       "via": [
         "E_RING_02",
-        "GET /files?kind=image"
+        "GET /files?kind=image",
+        "GET /rings"
       ]
     },
     {
@@ -108542,6 +108739,7 @@
         "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
+        "GET /rings",
         "GET /rings/:ringId/projection",
         "PATCH /rings/:ringId/projection",
         "POST /files"
@@ -110697,7 +110895,8 @@
       "kind": "shares",
       "to": "feature:photo-library",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -111298,7 +111497,8 @@
       "to": "feature:photo-library",
       "via": [
         "E_RING_02",
-        "GET /profiles"
+        "GET /profiles",
+        "GET /rings"
       ]
     },
     {
@@ -111702,7 +111902,8 @@
       "kind": "shares",
       "to": "feature:photo-library",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -112127,6 +112328,7 @@
       "via": [
         "DELETE /rings/:id",
         "E_FILE_04",
+        "GET /rings",
         "POST /files"
       ]
     },
@@ -114547,7 +114749,8 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -114555,7 +114758,8 @@
       "kind": "shares",
       "to": "feature:post-event",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "GET /rings"
       ]
     },
     {
@@ -114566,6 +114770,7 @@
         "E_FILE_02",
         "E_FILE_04",
         "GET /profiles",
+        "GET /rings",
         "GET /views/pin/SaraAz",
         "PATCH /profiles/:id",
         "PATCH /rings/:ringId/projection",
@@ -114580,6 +114785,7 @@
         "DELETE /rings/:id",
         "E_RING_02",
         "E_RING_05",
+        "GET /rings",
         "GET /rings/:ringId/projection",
         "GET /views/pin/SaraAz",
         "PATCH /rings/:ringId/projection"
@@ -114591,7 +114797,8 @@
       "to": "feature:ring-invitations",
       "via": [
         "E_RING_02",
-        "E_RING_05"
+        "E_RING_05",
+        "GET /rings"
       ]
     },
     {
@@ -114601,6 +114808,7 @@
       "via": [
         "E_RING_02",
         "E_RING_05",
+        "GET /rings",
         "GET /views/pin/SaraAz"
       ]
     },
@@ -114615,6 +114823,7 @@
         "E_RING_05",
         "GET /files/:id",
         "GET /profiles",
+        "GET /rings",
         "GET /rings/:ringId/projection",
         "PATCH /profiles/:id",
         "PATCH /rings/:ringId/projection",
@@ -114629,6 +114838,7 @@
         "DELETE /rings/:id",
         "E_RING_02",
         "E_RING_05",
+        "GET /rings",
         "GET /rings/:ringId/projection"
       ]
     },
@@ -114639,6 +114849,7 @@
       "via": [
         "DELETE /rings/:id",
         "E_FILE_01",
+        "GET /rings",
         "GET /rings/:ringId/projection",
         "GET /views/*",
         "GET /views/pin/SaraAz",
@@ -114747,6 +114958,7 @@
         "E_FILE_04",
         "E_RING_02",
         "E_RING_05",
+        "GET /rings",
         "POST /files"
       ]
     },
@@ -114755,6 +114967,7 @@
       "kind": "shares",
       "to": "project:frontend-contract",
       "via": [
+        "GET /rings",
         "POST /files"
       ]
     },
@@ -114772,6 +114985,7 @@
       "to": "project:spec-map",
       "via": [
         "GET /files?kind=image\\|document",
+        "GET /rings",
         "PATCH /rings/:ringId/projection"
       ]
     },
@@ -114781,6 +114995,7 @@
       "to": "project:status-report-2026-10-15",
       "via": [
         "DELETE /rings/:id",
+        "GET /rings",
         "PATCH /rings/:ringId/projection",
         "POST /files"
       ]
@@ -114790,7 +115005,8 @@
       "kind": "shares",
       "to": "task:B-02",
       "via": [
-        "GET /profiles"
+        "GET /profiles",
+        "GET /rings"
       ]
     },
     {
@@ -114816,6 +115032,14 @@
       "to": "task:B-11",
       "via": [
         "PATCH /rings/:ringId/projection"
+      ]
+    },
+    {
+      "from": "feature:photo-library",
+      "kind": "shares",
+      "to": "task:B-13",
+      "via": [
+        "GET /rings"
       ]
     },
     {
@@ -124751,11 +124975,6 @@
       "to": "frontend-requirements:photo-library"
     },
     {
-      "from": "decision:D-58",
-      "kind": "wikilink",
-      "to": "story:photo-library"
-    },
-    {
       "from": "decision:D-59",
       "kind": "wikilink",
       "to": "feature:connections"
@@ -134560,6 +134779,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -140091,6 +140311,7 @@
         "qa-frontend:auth",
         "story:auth",
         "qa-frontend:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "qa-backend:profiles",
         "frontend-requirements:ring-projection",
@@ -140260,6 +140481,7 @@
         "frontend-requirements:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -141043,6 +141265,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -142813,6 +143036,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -143054,6 +143278,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -148705,7 +148930,8 @@
       "related": [
         "needs-decision:ND-58",
         "decision:D-02",
-        "qa-frontend:photo-library"
+        "qa-frontend:photo-library",
+        "story:photo-library"
       ],
       "release": null,
       "resolution": null,
@@ -149251,6 +149477,7 @@
         "needs-decision:ND-66",
         "decision:D-62",
         "decision:D-22",
+        "story:photo-library",
         "qa-backend:ring-access",
         "frontend-requirements:ring-projection",
         "story:ring-projection",
@@ -152857,7 +153084,7 @@
       "deadline": null,
       "depends": [],
       "dir": "social-pin/modules/Identity Core/features/Photo Library",
-      "effectiveStatus": "done",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "photo-library",
       "foundOn": null,
@@ -152890,11 +153117,12 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 3,
         "delivered": 2,
         "done": 2,
         "passing": 2,
-        "verified": 4
+        "verified": 3
       },
       "scope": null,
       "screens": [
@@ -157582,6 +157810,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -158331,6 +158560,7 @@
         "frontend-requirements:auth",
         "qa-backend:auth",
         "story:auth",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -158899,6 +159129,7 @@
         "frontend-delivery:counts",
         "frontend-requirements:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "frontend-delivery:rings",
         "story:rings",
@@ -160036,6 +160267,7 @@
         "frontend-requirements:auth",
         "story:auth",
         "story:counts",
+        "story:photo-library",
         "story:ring-projection",
         "frontend-delivery:rings",
         "frontend-delivery:app-shell",
@@ -160079,7 +160311,6 @@
         "frontend-delivery:account",
         "story:account",
         "frontend-delivery:photo-library",
-        "story:photo-library",
         "story:profiles",
         "backend-delivery:auth",
         "backend-integration:files",
@@ -160275,6 +160506,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "qa-backend:profiles",
         "frontend-delivery:ring-members",
@@ -160684,6 +160916,7 @@
         "frontend-requirements:auth",
         "story:auth",
         "story:counts",
+        "story:photo-library",
         "story:ring-projection",
         "story:rings",
         "frontend-delivery:app-shell",
@@ -163439,6 +163672,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -164325,6 +164559,7 @@
         "qa-backend:auth",
         "story:auth",
         "frontend-delivery:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -165154,6 +165389,7 @@
         "frontend-delivery:counts",
         "frontend-requirements:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "frontend-delivery:rings",
         "story:rings",
@@ -165904,20 +166140,20 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 11,
+        "approved": 12,
         "blocked": 4,
         "current": 2,
         "decided": 15,
         "delivered": 16,
-        "done": 48,
+        "done": 47,
         "draft": 2,
-        "in-progress": 9,
+        "in-progress": 10,
         "missing": 14,
         "needs-decision": 1,
         "partial": 7,
         "passing": 13,
         "ready": 1,
-        "verified": 19
+        "verified": 18
       },
       "scope": null,
       "screens": [],
@@ -174202,6 +174438,7 @@
         "qa-frontend:auth",
         "story:auth",
         "qa-frontend:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "qa-backend:profiles",
         "frontend-requirements:ring-projection",
@@ -174385,6 +174622,7 @@
         "story:auth",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -175218,6 +175456,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -178430,6 +178669,7 @@
         "frontend-requirements:auth",
         "story:auth",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -179421,6 +179661,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "qa-backend:profiles",
         "qa-backend:ring-access",
         "frontend-delivery:ring-members",
@@ -179883,6 +180124,7 @@
         "story:auth",
         "frontend-delivery:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
@@ -182527,7 +182769,7 @@
       "release": null,
       "releases": [
         {
-          "done": 4,
+          "done": 3,
           "id": "mvp",
           "partial": 0,
           "total": 28
@@ -182552,15 +182794,15 @@
         }
       ],
       "rollup": {
-        "approved": 57,
+        "approved": 58,
         "blocked": 19,
         "current": 12,
         "decided": 62,
         "delivered": 23,
-        "done": 62,
+        "done": 61,
         "draft": 23,
         "failing": 2,
-        "in-progress": 63,
+        "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
@@ -182568,7 +182810,7 @@
         "ready": 1,
         "reference": 32,
         "todo": 10,
-        "verified": 66
+        "verified": 65
       },
       "scope": null,
       "screens": [],
@@ -185908,7 +186150,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "verified",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "photo-library",
       "foundOn": null,
@@ -185933,16 +186175,31 @@
       "priority": "critical",
       "related": [
         "task:B-07",
+        "task:B-13",
         "decision:D-16",
+        "backend-integration:connections",
+        "frontend-requirements:connections",
+        "qa-backend:connections",
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "qa-backend:discover-hub",
+        "backend-integration:pincast",
+        "frontend-delivery:pincast",
+        "frontend-requirements:pincast",
+        "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
+        "backend-integration:post-event",
         "qa-frontend:account",
+        "qa-frontend:auth",
+        "backend-delivery:counts",
+        "backend-integration:counts",
         "frontend-requirements:counts",
+        "qa-backend:counts",
+        "qa-frontend:counts",
         "story:counts",
         "backend-delivery:files",
         "backend-integration:files",
@@ -185962,14 +186219,22 @@
         "story:linked-accounts",
         "backend-delivery:photo-library",
         "backend-delivery:profiles",
+        "decision:D-58",
+        "decision:D-66",
         "backend-integration:profiles",
         "frontend-requirements:profiles",
         "qa-backend:profiles",
+        "frontend-delivery:ring-members",
+        "frontend-requirements:ring-members",
         "backend-delivery:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
+        "qa-backend:rings",
+        "frontend-delivery:view-as",
+        "frontend-requirements:view-as",
         "qa-backend:view-as",
         "frontend-requirements:companies",
+        "frontend-requirements:delegated-admins",
         "qa-frontend:delegated-admins"
       ],
       "release": "mvp",
@@ -185981,18 +186246,18 @@
         "s30",
         "s68"
       ],
-      "status": "verified",
+      "status": "approved",
       "summary": "A Ring owner keeps a handful of photos, a formal headshot, a casual one, a team picture, and picks a different one per Ring. The library is the owner's private pool of uploads; a photo reaches an…",
       "tags": [
         "story",
-        "story/verified",
+        "story/approved",
         "module/identity",
         "layer/business"
       ],
       "task": null,
       "title": "S-11 Photo Library Story",
       "unmet": [],
-      "updated": "2026-11-25"
+      "updated": "2026-12-21"
     },
     "story:pincast": {
       "affects": [
@@ -188545,6 +188810,7 @@
         "qa-backend:counts",
         "qa-frontend:counts",
         "story:counts",
+        "story:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "qa-backend:profiles",
