@@ -1782,6 +1782,7 @@
         "project:frontend-passwordless-migration",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "story:auth",
         "story:error-contract"
       ],
       "owner": null
@@ -6679,6 +6680,7 @@
         "qa-backend:view-as",
         "qa-frontend:photo-library",
         "story:account",
+        "story:auth",
         "story:profiles"
       ],
       "owner": "feature:profiles"
@@ -6950,6 +6952,7 @@
         "project:frontend-passwordless-migration",
         "project:status-report-2026-10-15",
         "qa-backend:auth",
+        "story:auth",
         "story:onboarding-imports",
         "story:profiles",
         "story:rings",
@@ -7605,6 +7608,7 @@
     },
     "POST /files": {
       "containers": [
+        "feature:auth",
         "feature:delegated-admins",
         "feature:discover-hub",
         "feature:exhibitor",
@@ -7654,6 +7658,7 @@
         "qa-backend:profiles",
         "qa-frontend:exhibitor",
         "qa-frontend:photo-library",
+        "story:auth",
         "story:files",
         "story:photo-library",
         "story:profiles",
@@ -8527,6 +8532,7 @@
     },
     "s03": {
       "containers": [
+        "feature:auth",
         "feature:onboarding-imports"
       ],
       "kind": "screen",
@@ -8534,6 +8540,7 @@
         "backend-delivery:onboarding-imports",
         "feature:onboarding-imports",
         "frontend-requirements:onboarding-imports",
+        "story:auth",
         "story:onboarding-imports"
       ],
       "owner": null
@@ -8656,6 +8663,7 @@
     },
     "s07": {
       "containers": [
+        "feature:auth",
         "feature:interests"
       ],
       "kind": "screen",
@@ -8664,6 +8672,7 @@
         "feature:interests",
         "frontend-delivery:interests",
         "frontend-requirements:interests",
+        "story:auth",
         "story:interests"
       ],
       "owner": null
@@ -10733,7 +10742,7 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15755,
+    "edges": 15774,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -26226,6 +26235,14 @@
     {
       "from": "backend-delivery:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-delivery:files",
+      "kind": "related",
       "to": "story:files",
       "via": [
         "E_FILE_01",
@@ -26524,6 +26541,14 @@
       "from": "backend-delivery:photo-library",
       "kind": "related",
       "to": "story:account",
+      "via": [
+        "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:photo-library",
+      "kind": "related",
+      "to": "story:auth",
       "via": [
         "PATCH /profiles/:id"
       ]
@@ -28378,7 +28403,9 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -40760,6 +40787,14 @@
     {
       "from": "backend-integration:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-integration:files",
+      "kind": "related",
       "to": "story:files",
       "via": [
         "DELETE /files/:id",
@@ -41232,6 +41267,15 @@
       "to": "story:account",
       "via": [
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:photo-library",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -43775,7 +43819,9 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -56673,7 +56719,8 @@
       "kind": "related",
       "to": "story:auth",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "PATCH /profiles/:id"
       ]
     },
     {
@@ -61139,6 +61186,14 @@
     {
       "from": "frontend-requirements:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
       "to": "story:companies",
       "via": [
         "E_RING_05"
@@ -62263,6 +62318,15 @@
       "via": [
         "GET /profiles",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -63577,7 +63641,10 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -66937,6 +67004,14 @@
       "via": [
         "GET /views/ring/:ringId",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:rings",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -70654,8 +70729,10 @@
         "E_AUTH_04",
         "E_AUTH_05",
         "E_AUTH_06",
+        "E_AUTH_08",
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
+        "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/logout",
         "POST /auth/logout-everywhere",
@@ -79232,6 +79309,14 @@
     {
       "from": "qa-backend:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
       "to": "story:badge-qr",
       "via": [
         "GET /views/pin/:pinName"
@@ -80358,6 +80443,15 @@
       "via": [
         "GET /profiles",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -82205,7 +82299,10 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -85014,6 +85111,14 @@
     {
       "from": "qa-backend:ring-projection",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
       "to": "story:badge-qr",
       "via": [
         "E_RING_02",
@@ -87397,7 +87502,8 @@
       "to": "story:auth",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "PATCH /profiles/:id"
       ]
     },
     {
@@ -88410,9 +88516,11 @@
         "E_AUTH_04",
         "E_AUTH_05",
         "E_AUTH_06",
+        "E_AUTH_08",
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
+        "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/logout",
         "POST /auth/logout-everywhere",
@@ -91411,6 +91519,15 @@
     {
       "from": "qa-frontend:photo-library",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:photo-library",
+      "kind": "related",
       "to": "story:badge-qr",
       "via": [
         "E_RING_02"
@@ -91840,6 +91957,11 @@
     {
       "from": "story:auth",
       "kind": "related",
+      "to": "decision:D-01"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
       "to": "decision:D-06"
     },
     {
@@ -91860,7 +91982,30 @@
     {
       "from": "story:auth",
       "kind": "related",
+      "to": "story:interests"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
+      "to": "story:onboarding-imports"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
       "to": "story:profiles"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
+      "to": "story:view-as"
     },
     {
       "from": "story:badge-qr",
@@ -95345,7 +95490,8 @@
       "kind": "related",
       "to": "story:auth",
       "via": [
-        "E_AUTH_05"
+        "E_AUTH_05",
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -95673,6 +95819,14 @@
       "from": "task:B-07",
       "kind": "related",
       "to": "qa-frontend:photo-library",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "task:B-07",
+      "kind": "related",
+      "to": "story:auth",
       "via": [
         "POST /files"
       ]
@@ -105881,7 +106035,8 @@
       "to": "feature:delegated-admins",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
       ]
     },
     {
@@ -105905,7 +106060,8 @@
         "GET /profiles",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /users/me",
-        "PATCH /profiles/:id"
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -105980,6 +106136,7 @@
       "via": [
         "E_AUTH_04",
         "GET /rings",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -105997,6 +106154,7 @@
       "to": "feature:files",
       "via": [
         "PATCH /profiles/:id",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -106052,7 +106210,8 @@
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
         "PATCH /profiles/:id",
-        "POST /auth/complete-registration"
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -106100,7 +106259,8 @@
       "via": [
         "GET /profiles",
         "GET /rings",
-        "PATCH /profiles/:id"
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -106133,6 +106293,7 @@
         "GET /rings",
         "PATCH /profiles/:id",
         "POST /auth/complete-registration",
+        "POST /files",
         "POST /profiles"
       ]
     },
@@ -106172,6 +106333,7 @@
         "GET /rings/:id/projection",
         "GET /users/me",
         "PATCH /profiles/:id",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -106237,6 +106399,14 @@
     {
       "from": "feature:auth",
       "kind": "shares",
+      "to": "needs-decision:ND-21",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
       "to": "needs-decision:ND-30",
       "via": [
         "E_AUTH_05",
@@ -106251,6 +106421,14 @@
       "to": "needs-decision:ND-57",
       "via": [
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "needs-decision:ND-58",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -106301,7 +106479,8 @@
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "POST /auth/logout-everywhere",
-        "POST /auth/refresh"
+        "POST /auth/refresh",
+        "POST /files"
       ]
     },
     {
@@ -106313,6 +106492,7 @@
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "POST /auth/sign-up",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -106366,6 +106546,7 @@
         "GET /rings",
         "POST /auth/complete-registration",
         "POST /auth/sign-up",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -106416,6 +106597,14 @@
       "via": [
         "E_AUTH_05",
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "task:B-07",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -126030,11 +126219,6 @@
     {
       "from": "decision:D-01",
       "kind": "wikilink",
-      "to": "story:auth"
-    },
-    {
-      "from": "decision:D-01",
-      "kind": "wikilink",
       "to": "story:linked-accounts"
     },
     {
@@ -137845,6 +138029,7 @@
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-integration:photo-library",
@@ -138688,6 +138873,7 @@
         "frontend-delivery:account",
         "story:account",
         "backend-delivery:auth",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "qa-backend:photo-library",
         "qa-frontend:photo-library",
@@ -143421,6 +143607,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-delivery:photo-library",
@@ -144142,6 +144329,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-delivery:photo-library",
@@ -145928,7 +146116,8 @@
         "needs-decision:ND-01",
         "feature:code-delivery",
         "frontend-requirements:organizer-account",
-        "story:organizer-account"
+        "story:organizer-account",
+        "story:auth"
       ],
       "release": null,
       "resolution": null,
@@ -163733,6 +163922,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "qa-backend:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -164797,6 +164987,7 @@
         "needs-decision:ND-58",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -166332,6 +166523,7 @@
         "backend-integration:auth",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "story:onboarding-imports",
         "backend-integration:profiles",
@@ -177728,6 +177920,7 @@
         "needs-decision:ND-58",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -178482,6 +178675,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -179912,6 +180106,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "frontend-delivery:photo-library",
         "story:photo-library",
@@ -180691,6 +180886,7 @@
         "backend-delivery:ring-projection",
         "backend-integration:ring-projection",
         "frontend-requirements:companies",
+        "story:auth",
         "backend-integration:files",
         "frontend-requirements:onboarding-imports",
         "qa-backend:photo-library",
@@ -180707,7 +180903,6 @@
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:auth",
-        "story:auth",
         "frontend-requirements:devices",
         "project:frontend-passwordless-migration",
         "frontend-requirements:payments",
@@ -183379,6 +183574,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "story:files",
         "frontend-requirements:onboarding-imports",
         "backend-delivery:profiles",
@@ -184614,6 +184810,7 @@
         "task:B-03",
         "task:B-04",
         "task:B-05",
+        "task:B-07",
         "task:B-13",
         "task:B-18",
         "task:B-19",
@@ -184644,14 +184841,28 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "decision:D-06",
+        "decision:D-01",
         "frontend-requirements:auth",
         "feature:onboarding-imports",
         "feature:interests",
         "story:profiles",
+        "story:onboarding-imports",
+        "story:rings",
+        "story:interests",
+        "story:view-as",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
+        "backend-delivery:files",
+        "backend-integration:files",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "backend-delivery:photo-library",
+        "backend-integration:photo-library",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "frontend-requirements:profiles",
@@ -184659,6 +184870,8 @@
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
+        "frontend-requirements:rings",
         "qa-backend:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -184674,7 +184887,9 @@
       "screens": [
         "s01",
         "s02",
+        "s03",
         "s06",
+        "s07",
         "s08",
         "s68",
         "s75"
@@ -184690,7 +184905,7 @@
       "task": null,
       "title": "S-02 Auth & Sign-up Story",
       "unmet": [],
-      "updated": "2026-11-23"
+      "updated": "2026-12-21"
     },
     "story:badge-qr": {
       "affects": [],
@@ -186920,6 +187135,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "story:auth",
         "frontend-delivery:interests"
       ],
       "release": "mvp",
@@ -187278,6 +187494,7 @@
         "needs-decision:ND-21",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "story:auth",
         "decision:D-02",
         "qa-frontend:photo-library",
         "story:photo-library",
@@ -188615,6 +188832,7 @@
         "story:post-event",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "story:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
@@ -188961,6 +189179,7 @@
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
+        "story:auth",
         "qa-backend:files",
         "story:files",
         "qa-backend:photo-library",
@@ -189535,6 +189754,7 @@
         "backend-delivery:auth",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "story:onboarding-imports",
         "backend-integration:profiles",
@@ -189550,7 +189770,6 @@
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "qa-frontend:auth",
-        "story:auth",
         "frontend-requirements:code-delivery",
         "story:code-delivery",
         "story:error-contract",
@@ -189697,6 +189916,7 @@
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:files",
         "frontend-requirements:onboarding-imports",

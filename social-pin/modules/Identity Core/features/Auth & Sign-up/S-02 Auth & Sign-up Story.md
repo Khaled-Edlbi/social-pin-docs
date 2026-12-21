@@ -5,13 +5,13 @@ module: identity
 feature: auth
 status: verified
 scope: feature
-screens: [s01, s02, s06, s08, s68, s75]
+screens: [s01, s02, s03, s06, s07, s08, s68, s75]
 approvedBy: "khaled"
 approvedAt: 2026-10-25
 owner: "Omar Fostok"
-related: ["D-06 Yearly rename, old name freed, case-insensitive", "FR-02 Auth & Sign-up Frontend Requirements", "F-05 Onboarding Imports", "F-37 Interests", "S-14 Profiles & Pin Name Story"]
+related: ["D-06 Yearly rename, old name freed, case-insensitive", "D-01 Code-only login", "FR-02 Auth & Sign-up Frontend Requirements", "F-05 Onboarding Imports", "F-37 Interests", "S-14 Profiles & Pin Name Story", "S-08 Onboarding Imports Story", "S-18 Rings Story", "S-92 Interests Story", "S-19 View As & Pin Views Story"]
 created: 2026-10-18
-updated: 2026-11-23
+updated: 2026-12-21
 tags: [story, story/verified, module/identity, layer/business]
 ---
 
@@ -23,7 +23,7 @@ A person arrives with nothing but an email address or a phone number and leaves 
 
 ## Persona
 
-A **personal user** on their phone, in two moments: the first minute with the app (sign-up: s01 → s02 → s03 Start from → *Profile basics* → s06 → s07 Interests → s08 → s09 → s10) and every later return (sign-in, s01 → s02 → Home). The steps between s02 and s06 and after s06 belong to [[F-05 Onboarding Imports]], [[F-07 Profiles & Pin Name]], [[F-37 Interests]] and [[F-11 Rings]]; this story covers the code, the Pin name, the session and the first Ring. The same screens serve a visitor arriving from an event invitation and an exhibitor who later upgrades to a business account; auth does not know the difference.
+A **personal user** on their phone, in two moments: the first minute with the app (sign-up, since 2026-12-21: s01 → s02 → s03 How to fill your profile → Name → s06 Pin name → the Pin moment → Photo → Job title → Company → City → s07 Interests → s08 First Ring → You're all set, S7) and every later return (sign-in, s01 → s02 → Home). The steps between s02 and s06 and after s06 belong to [[F-05 Onboarding Imports]], [[F-07 Profiles & Pin Name]], [[F-37 Interests]] and [[F-11 Rings]]; this story covers the code, the Pin name, the session and the first Ring. The same screens serve a visitor arriving from an event invitation and an exhibitor who later upgrades to a business account; auth does not know the difference.
 
 ## Stories
 
@@ -52,7 +52,7 @@ Acceptance criteria:
 
 ### S3 · Claim a Pin name ([[Screen Index#s06|s06]])
 
-The full name is asked **before** this screen, on *Profile basics*, where it is required; it reaches the backend with the handle.
+The full name is asked **before** this screen, on the **Name** step (S7; it was *Profile basics* until 2026-12-21), where it is required; it reaches the backend with the handle. The button reads **Create my Pin** and starts the Pin moment (S8).
 
 **As a** new user **I want** to pick my `!handle` and see at once whether it is free **so that** I own a name people can scan for.
 
@@ -69,7 +69,7 @@ Acceptance criteria:
 **As a** user who just registered **I want** to arrive on my default Ring immediately **so that** the app feels ready rather than empty.
 
 Acceptance criteria:
-- [ ] On 201 the session pair is stored atomically and the flow continues (s07 Interests, then s08) without any further auth call; the steps before s06 can no longer be gone back to.
+- [ ] On 201 the session pair is stored atomically and the flow continues (since 2026-12-21: the Pin moment, then Photo, Job title, Company, City, Interests and First Ring, S7, S8) without any further auth call; the steps before the Pin is created can no longer be gone back to.
 - [ ] The default Ring, its projection and the profile all exist (one transaction on the backend); the first-Ring screen reads them with `GET /rings` and `GET /rings/:id/projection`.
 - [ ] The onboarding token is discarded from memory once the session exists.
 
@@ -95,11 +95,50 @@ Acceptance criteria:
 - [ ] A suspended account (401 `E_AUTH_03` on any call) is signed out at once.
 - [ ] There is no "change password" entry anywhere; sign-out-everywhere is the only session control.
 
+### S7 · One question per step (sign-up, from Verify to "You're all set")
+
+*Added 2026-12-21 (sign-up round, 26 Nov points 1, 2, 4, 5), from the design "Social Pin sign-up: before and after", version 2 ([design](https://claude.ai/artifact/9t6JEH3ubZm4KEruCZSHFQ)). New scope: it changes S3 and S4.*
+
+**As a** new user **I want** one short question on each screen, with a counter that says how far I am, and the freedom to skip anything after my Pin exists **so that** sign-up feels quick and I never stop at a long form.
+
+Acceptance criteria:
+- [ ] After Verify (S2) the steps are, in this order: **How to fill your profile** (step 1 of 9, [[S-08 Onboarding Imports Story|Onboarding Imports · S9]]) → **Name** (2) → **Pin name** (3) → **Your Pin has been created** (S8, no counter) → **Photo** (4) → **Job title** (5) → **Company** (6) → **City** (7) → **Interests** (8, [[S-92 Interests Story|Interests · S1]]) → **First Ring** (9, [[S-18 Rings Story|Rings · S1]]) → **You're all set**. Welcome (S1) and Verify (S2) are unchanged.
+- [ ] Each step shows "Step {n} of 9" and asks one thing:
+  - Name: "What's your name?" · "This is the name people will see." · FULL NAME, required · **Continue**;
+  - Pin name: "Choose your Pin name" · "People type or scan it to find you. You can change it once a year." · the S3 field, availability and "Also free:" suggestions · **Create my Pin**;
+  - Photo: "Add a profile photo" · "So people can recognise you at events. You can skip this." · **Add a photo** · **Skip**;
+  - Job title: "What's your job title?" · "For example, Product designer. You can skip this." · **Continue** · **Skip**;
+  - Company: "Where do you work?" · "Your company or organisation. You can skip this." · **Continue** · **Skip**;
+  - City: "Which city do you live in?" · "It helps people at the same event find you. You can skip this." · **Continue** · **Skip**.
+- [ ] **Name and Pin name come before the account is created:** "Create my Pin" sends `POST /auth/complete-registration { onboardingToken, pinName, fullName }` (S3), and nothing before it writes to the server.
+- [ ] **Every step after the Pin is created can be skipped**; Continue is offered once something is typed or picked. A value imported on step 1 is already in its field (Name, Photo, Job title, Company, City) and is checked there, one at a time.
+- [ ] Photo, Job title, Company and City are sent after registration, as *Profile basics* was ([[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S9]]): `POST /files` for the photo, then `PATCH /profiles/:id`; a field left empty is not sent. A failure never undoes the account: the values stay on the phone and are sent again.
+- [ ] **The app closed after the Pin is created:** the next launch resumes **once** at the step they left, with what was typed kept; closed again, or past the last step, it opens Home. What was typed is sent, as today.
+- [ ] Sign-up ends on **You're all set** ([[S-18 Rings Story|Rings · S1]]); the View As step (s10) is no longer part of sign-up and stays on each Ring ([[S-19 View As & Pin Views Story]]).
+- [ ] **Not asked at sign-up:** birth date, and the second contact (the phone when they signed up by email, or the email when by phone). One code by email or phone stays ([[D-01 Code-only login|D-01]]); both are added later from Me, optional (birth date: [[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S4]]).
+- [ ] The Pin (S8) sits at the top of every step after it, and its ring fills a segment as each step is answered or skipped; each answer flies into it.
+- [ ] **No backend change:** every step uses a route the app already calls.
+
+### S8 · Your Pin has been created (the Pin moment)
+
+*Added 2026-12-21, same round and design (artboards "Your Pin has been created" and "Pin moment storyboard"). New scope: it replaces the s06 → s08 "new ring forming" motion in States and motion.*
+
+**As a** new user who just chose a Pin name **I want** to watch my Pin being made **so that** I understand that everything I add from now on is saved to it.
+
+Acceptance criteria:
+- [ ] Tapping **Create my Pin** (S7) starts the moment and sends `POST /auth/complete-registration` while it plays (about 4 seconds): the tags of what I gave so far (my name, `!pinname`, and the email or phone I signed up with) drift in → sparks → the core lights with my initials → three rings form around it → `!pinname` types out.
+- [ ] The contact tag shows **the address I signed up with**: the phone number when I signed up by phone, the email when by email (today it always reads the email).
+- [ ] It settles on "**Your Pin has been created**" · "!{pinname} is yours. It's the centre of your account: everything you add is saved to it, and you choose who sees what." · **Continue** (→ Photo, S7).
+- [ ] **A slow server** keeps the spiral turning until the answer comes; the moment never ends before the account exists.
+- [ ] **A failure** scatters the sparks and goes back to **Pin name** with the reason: the name was taken meanwhile (409 `E_PROFILE_02`, S3: focus on the field, "Also free:" refreshed); the sign-up has expired (400 `E_AUTH_05`, the onboarding token lasts 15 minutes: a new code from Verify, S2, with what was typed kept); the address already finished sign-up (409 `E_AUTH_08`: sign in instead, S5). No account is half made ("Rules the backend already enforces").
+- [ ] **Reduce Motion** shows the final state at once, with the same words and Continue.
+- [ ] From here on the Pin, with its filling ring, sits at the top of every step (S7).
+
 ## States and motion the design asks for
 
 - s01: idle, sending, "already registered" hint. s02: waiting, resend cool-down, wrong code, expired, locked after five tries.
 - The code screen is one component in both flows; only the endpoint and the resend purpose change, so the transition s01 → s02 looks the same whichever way the user came.
-- s06 → s08: the brief's "new ring forming" motion plays once registration returns 201; the Ring appears already named and themed by default.
+- The Pin moment (S8) replaces the "new ring forming" motion that played from s06 to s08: it plays while registration runs, not after it returns.
 - Reduced-motion users get the same states without the ring animation.
 
 ## Rules the backend already enforces
@@ -122,3 +161,5 @@ Acceptance criteria:
 - 2026-11-23 · `tickets/pm/M-01-identity/F-02-auth/S-02-fulfilled` · **fulfilled** on Omar Fostok's word: [[QB-05 Auth & Sign-up QA Backend]] and [[QF-05 Auth & Sign-up QA Frontend]] passing, nothing pending or unmet (QF-05: all 85 rows on `social_pin` `rings/F-11/honest-rings`, 2026-11-23; B-18 to B-22 closed). Two settled flags cleared:
   - FD-05's (2026-11-09): all three Verify buttons are pinned above the keyboard (QF-05 AU-66) and FD-05 has nothing pending. S3 now says the suggestion chips are each checked with the availability call, and only free ones show (AU-76);
   - QB-05's (2026-10-27): settled by [[D-30 The fifth wrong code try locks the code|D-30]], where the fifth wrong try itself answers 429 `E_AUTH_06`, as S2 says (QF-05 AU-16).
+- 2026-12-21 · `tickets/pm/M-01-identity/F-02-auth/S-02-sign-up-round` · the sign-up round (APP_READY_PLAN "Sign-up round", design v2): **S7 One question per step** (the new order, Name and Pin name before the account, "Step n of 9", every later step skippable, resume once then Home, no birth date or second contact, View As out of sign-up) and **S8 Your Pin has been created** (the Pin moment during `complete-registration`, the contact tag by sign-up method, failures back to Pin name, Reduce Motion). S3, S4, the persona line and States and motion follow. New scope, waiting on product approval; no backend change
+- 2026-12-21 · flagged [[FR-02 Auth & Sign-up Frontend Requirements]]: S7 One question per step (new order, Name and Pin name before the account, Step n of 9, later steps skippable, resume once then Home, View As out of sign-up) and S8 Your Pin has been created (the Pin moment during complete-registration, contact tag by sign-up method, failures back to Pin name) written; new scope, waiting on product approval; no backend change
