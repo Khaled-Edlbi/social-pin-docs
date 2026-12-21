@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/platform, laye
 
 # Interests · Frontend Requirements
 
+> ⚠ Affected by [[S-92 Interests Story]] (2026-12-21): S1 wording: step 8 of 9, the new line 'They help us suggest people to meet later. They're never shown on your profile.', picks stay on the phone; new scope, waiting on product approval
+
 **Feature:** [[F-37 Interests]] · **Status:** Draft · **Story:** [[S-92 Interests Story]] · **API Integration:** not yet (backend not built)
 
 What the client needs for the two interest pickers: the vocabulary, the person's own selection, a way to replace it, and the two preferences s71 shows. The client already shows both screens with a sample vocabulary; nothing is saved: a pick made at sign-up is lost. The tables and the seed exist on the backend; the routes do not. In the MVP since 2026-10-26, because sign-up as designed has this step.

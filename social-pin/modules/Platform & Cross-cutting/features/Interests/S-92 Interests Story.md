@@ -8,9 +8,10 @@ scope: feature
 screens: [s07, s71]
 approvedBy: "khaled"
 approvedAt: 2026-10-25
-owner: "khaled"
+owner: "Omar Fostok"
+related: ["S-02 Auth & Sign-up Story"]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-12-21
 tags: [story, story/approved, module/platform, layer/business]
 ---
 
@@ -31,10 +32,12 @@ A first-time user on step s07 of onboarding, who may skip; and the same user lat
 **As a** new user **I want** to tap a few interests from a grouped list **so that** matchmaking works from day one without me writing anything.
 
 Acceptance criteria:
+- [ ] *Since 2026-12-21 (sign-up round, design v2):* s07 is **step 8 of 9** ([[S-02 Auth & Sign-up Story|Auth & Sign-up · S7]]): "**Pick your interests**" · "**They help us suggest people to meet later. They're never shown on your profile.**" (the line says only what is true today: nothing on the server uses them yet, and nobody sees them, S4).
 - [ ] Interests are shown as chips grouped by category (the vocabulary carries a `category` such as Industry or Technology).
 - [ ] The primary button shows the running count ("Continue · 3 picked") and leads to s08.
 - [ ] "Skip" leads to s08 with nothing saved; the step is optional, as the brief's "add links & interests (optional, skippable)" says.
-- [ ] The onboarding progress ring fills one segment on Continue and on Skip alike.
+- [ ] **The picks stay on the phone**, as today; nothing is sent until S5 ships the endpoints.
+- [ ] The Pin's ring at the top of the step fills one segment on Continue and on Skip alike (S-02 S7).
 
 ### S2 · Edit interests from Me ([[Screen Index#s71|s71]])
 
@@ -82,4 +85,10 @@ Screens: [[Screen Index#s07|s07]] Interests · [[Screen Index#s71|s71]] Interest
 
 ## Open questions
 
+- Answered 2026-12-21 (sign-up round, APP_READY_PLAN S4): interests are **not** sent to the server now; they stay on the phone, and the line under the title says only what is true today.
 - No decision note names this feature. Whether a minimum number of picks is required, and whether the `weight` on `UserInterest` is exposed in the picker, are for [[S-92 Interests Story|Interests · S5]] to state.
+
+## Log
+
+- 2026-12-21 · `tickets/pm/M-08-platform/F-37-interests/S-92-sign-up-round` · S1 wording for the sign-up round (APP_READY_PLAN "Sign-up round", design v2): step 8 of 9, the title and the new line "They help us suggest people to meet later. They're never shown on your profile.", the picks stay on the phone, the Pin's ring fills on Continue or Skip. New scope, waiting on product approval; no backend change
+- 2026-12-21 · flagged [[FR-37 Interests Frontend Requirements]]: S1 wording: step 8 of 9, the new line 'They help us suggest people to meet later. They're never shown on your profile.', picks stay on the phone; new scope, waiting on product approval
