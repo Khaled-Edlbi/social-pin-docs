@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ✅ D-35 · A join code can be shown as a QR
 
+> ⚠ Affected by [[D-60 Auto-accept is a per-Ring switch, off by default]] (2026-12-21): amended: a badge or static code may accept Connect straight into its Ring when its owner turns auto-accept on (off by default, the Ring's name hidden, S-37 S17); join codes unchanged
+
 **Answers:** [[ND-35 A colleague's QR offering their company Ring]] · **Decided by:** Omar Fostok · **On:** 2026-11-08 · **Feature:** [[F-17 Ring Invitations & Join]]
 
 > This card is the answer to [[ND-35 A colleague's QR offering their company Ring]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-35 A colleague's QR offering their company Ring]] shows Fulfilled by itself and the cards it blocked continue.

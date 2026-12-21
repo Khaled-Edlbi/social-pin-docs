@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ✅ D-41 · Discover searches people by part of their Pin name
 
+> ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): rule 3 amended: a signed-in, unblocked stranger may open your Core Ring from search when 'Strangers can see my Core Ring' is on (on by default, S-15 S9, S-42 S2)
+
 **Answers:** [[ND-41 Who Discover finds by part of a Pin name]] · **Decided by:** Omar Fostok · **On:** 2026-11-17 · **Feature:** [[F-19 Discover Hub & Search]]
 
 > This card is the answer to [[ND-41 Who Discover finds by part of a Pin name]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-41 Who Discover finds by part of a Pin name]] shows Fulfilled by itself and the cards it blocked continue.

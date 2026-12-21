@@ -54,3 +54,4 @@ tags: [decision, decision/decided]
 - 2026-12-21 · decided by Omar Fostok, option 1, built now as if the socialpin.me link is ready · `/pm`
 - 2026-12-21 · flagged [[BD-18 Badge & QR Backend Delivery]]: static codes on ring_qr_tokens (no expiry, a label, the chosen Ring, auto-accept, turned off, scan count), 3 per person, the socialpin.me link route and app-link files
 - 2026-12-21 · flagged [[FR-18 Badge & QR Frontend Requirements]]: the Make a static code sheet and the Static codes list (3 free)
+- 2026-12-21 · flagged [[D-12 The badge QR is a socialpin.me link]]: static codes are built now as socialpin.me links: the /q/:token route and the app-link files go in with S-37 S18; the domain must be live before release

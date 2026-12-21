@@ -125224,6 +125224,11 @@
     {
       "from": "decision:D-12",
       "kind": "wikilink",
+      "to": "decision:D-61"
+    },
+    {
+      "from": "decision:D-12",
+      "kind": "wikilink",
       "to": "frontend-requirements:connections"
     },
     {
@@ -125307,6 +125312,11 @@
       "to": "decision:D-33"
     },
     {
+      "from": "decision:D-35",
+      "kind": "wikilink",
+      "to": "decision:D-60"
+    },
+    {
       "from": "decision:D-37",
       "kind": "wikilink",
       "to": "backend-delivery:discover-hub"
@@ -125375,6 +125385,11 @@
       "from": "decision:D-41",
       "kind": "wikilink",
       "to": "backend-delivery:discover-hub"
+    },
+    {
+      "from": "decision:D-41",
+      "kind": "wikilink",
+      "to": "decision:D-62"
     },
     {
       "from": "decision:D-41",
@@ -125499,11 +125514,6 @@
     {
       "from": "decision:D-60",
       "kind": "wikilink",
-      "to": "decision:D-35"
-    },
-    {
-      "from": "decision:D-60",
-      "kind": "wikilink",
       "to": "feature:notifications"
     },
     {
@@ -125519,11 +125529,6 @@
     {
       "from": "decision:D-61",
       "kind": "wikilink",
-      "to": "decision:D-12"
-    },
-    {
-      "from": "decision:D-61",
-      "kind": "wikilink",
       "to": "frontend-requirements:badge-qr"
     },
     {
@@ -125535,11 +125540,6 @@
       "from": "decision:D-62",
       "kind": "wikilink",
       "to": "backend-delivery:ring-access"
-    },
-    {
-      "from": "decision:D-62",
-      "kind": "wikilink",
-      "to": "decision:D-41"
     },
     {
       "from": "decision:D-62",

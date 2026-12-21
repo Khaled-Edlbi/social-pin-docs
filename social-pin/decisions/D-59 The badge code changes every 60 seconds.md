@@ -55,3 +55,4 @@ tags: [decision, decision/decided]
 - 2026-12-21 · flagged [[BD-18 Badge & QR Backend Delivery]]: the badge code lives 60 s (was 24 h), with a reuse margin; look again at the E_BADGE_01 rate limit
 - 2026-12-21 · flagged [[BD-14 Connections Backend Delivery]]: { qrToken } routes accept a badge code for 10 minutes after the scan (codes now change every 60 s)
 - 2026-12-21 · flagged [[FR-18 Badge & QR Frontend Requirements]]: the badge code changes every 60 s: countdown and refresh on s34
+- 2026-12-21 · flagged [[D-11 The badge code stays the same for its day]]: replaced: the badge code now changes every 60 seconds, with 10 minutes of grace for Connect after a scan (S-37 S16); this card no longer holds
