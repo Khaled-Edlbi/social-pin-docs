@@ -3,7 +3,8 @@ id: B-35
 type: bug
 module: discovery
 feature: badge-qr
-status: ready
+status: done
+resolution: fixed
 priority: high
 effort: S
 foundOn: "BI-15 Badge & QR Backend Integration"
@@ -14,14 +15,12 @@ related: ["BI-15 Badge & QR Backend Integration", "BD-18 Badge & QR Backend Deli
 pending: []
 created: 2026-12-21
 updated: 2026-12-21
-tags: [bug, bug/ready, module/discovery, priority/high]
+tags: [bug, bug/done, module/discovery, priority/high, resolution/fixed]
 ---
 
-# 📨 B-35 · Badge and static code switches turn on for any value
+# ✅ B-35 · Badge and static code switches turn on for any value
 
-> ⚠ Affected by [[BD-18 Badge & QR Backend Delivery]] (2026-12-21): /qa: the fix is on backend local main 5e40fab (merge 322aea8 of badge/F-18/strict-booleans c1ad4fb, not pushed); typecheck clean, 2256/2256 unit tests; ready to re-test on main and close
-
-**Found against:** [[BI-15 Badge & QR Backend Integration]] · **Feature:** [[F-18 Badge & QR]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[BI-15 Badge & QR Backend Integration]] · **Feature:** [[F-18 Badge & QR]] · **Status:** Done · **Resolution:** fixed · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-16 Badge & QR QA Backend]] row N8, on build backend `main` `312cff2` (local, not pushed).
 
@@ -63,12 +62,13 @@ Output of `node scripts/build-tree.mjs --impact B-35` when the bug was filed: th
 
 ## Definition of done
 
-- [ ] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
-- [ ] The QA row that found it re-run against the fix, on a named build
-- [ ] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
-- [ ] `node scripts/build-tree.mjs` run; tree, board and backlog committed
+- [x] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
+- [x] The QA row that found it re-run against the fix, on a named build
+- [x] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
+- [x] `node scripts/build-tree.mjs` run; tree, board and backlog committed
 
 ## Log
 
 - 2026-12-21 · filed with --scaffold bug, found against BI-15 Badge & QR Backend Integration, from QB-16 row N8 on backend `main` `312cff2`
 - 2026-12-21 · re-test · build `cac4c83` (local throwaway `qa/retest-b35-b36`: `312cff2` plus the fix branch `badge/F-18/strict-booleans` @ `c1ad4fb` and `connections/F-14/pin-name-core-ring` @ `8237574`, not on `main`), localhost:3122, Node 22.22.2, throwaway database dropped · **passed**: `PATCH /rings/:ringId/qr`, `POST /qr/static` and `PATCH /qr/static/:id` take `true`, `false`, `"true"`, `"false"` only; `"yes"`, `"abc"`, `1`, `2`, `0`, `null`, `{}`, `[]` each answer 400 with nothing written (checked from true and from false); `isActive: "false"` turns a static code off. N9–N17 unchanged. Side effect of the fix, as the fix branch says: `label: null` and `ringId: null` on `PATCH /qr/static/:id` now answer 400. Unit tests 2256 of 2256, e2e 78 of 82 (the four failures `main` has). Not closed: the fix is not on backend `main` yet; it closes once `/backend` merges it and sets this bug `ready`, on the user's word.
+- 2026-12-21 · `tickets/qa/M-04-discovery/F-18-badge-qr/B-35-closed` · **closed**, `done`, `resolution: fixed`, on khaled's word · the fix is on backend local `main` `5e40fab` (merge `322aea8` of `badge/F-18/strict-booleans` `c1ad4fb`, not pushed), set `ready` by `/backend` ([[BD-18 Badge & QR Backend Delivery]], [[BI-15 Badge & QR Backend Integration]] describe it). Confirmed the merged code is the code re-tested on `cac4c83`: `312cff2..322aea8` and `312cff2..c1ad4fb` carry the same patch (`git patch-id`), both based on `312cff2`; typecheck clean and 2256/2256 unit tests on the merged `main` (fix session). No live API run on `5e40fab` itself. [[QB-16 Badge & QR QA Backend]] N8 → passing.

@@ -143551,9 +143551,7 @@
       "labels": [],
       "layer": "backend",
       "module": "discovery",
-      "openBugs": [
-        "task:B-35"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:badge-qr"
@@ -154086,11 +154084,10 @@
         "current": 1,
         "decided": 6,
         "delivered": 1,
-        "done": 1,
+        "done": 2,
         "failing": 1,
         "missing": 1,
         "partial": 1,
-        "ready": 1,
         "verified": 6
       },
       "scope": null,
@@ -170155,13 +170152,12 @@
         "current": 1,
         "decided": 9,
         "delivered": 5,
-        "done": 8,
+        "done": 9,
         "failing": 1,
         "in-progress": 3,
         "missing": 1,
         "partial": 3,
         "passing": 2,
-        "ready": 1,
         "todo": 2,
         "verified": 9
       },
@@ -187092,7 +187088,7 @@
         "current": 12,
         "decided": 62,
         "delivered": 23,
-        "done": 61,
+        "done": 62,
         "draft": 23,
         "failing": 4,
         "in-progress": 64,
@@ -187100,7 +187096,7 @@
         "needs-decision": 2,
         "partial": 27,
         "passing": 22,
-        "ready": 2,
+        "ready": 1,
         "reference": 32,
         "todo": 10,
         "verified": 65
@@ -195178,7 +195174,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "badge-qr",
       "foundOn": "BI-15 Badge & QR Backend Integration",
@@ -195223,7 +195219,7 @@
         "qa-backend:ring-access"
       ],
       "release": "mvp",
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
@@ -195232,13 +195228,14 @@
         "s44",
         "s56"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "The same on the static codes: POST /qr/static { autoAccept: \"false\" } creates the code with auto-accept on, PATCH /qr/static/:id { autoAccept: \"false\" } turns it on, and PATCH /qr/static/:id {…",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
         "module/discovery",
-        "priority/high"
+        "priority/high",
+        "resolution/fixed"
       ],
       "task": null,
       "title": "B-35 Badge and static code switches turn on for any value",
