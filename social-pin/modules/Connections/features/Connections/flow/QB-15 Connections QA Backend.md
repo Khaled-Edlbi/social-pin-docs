@@ -3,24 +3,24 @@ id: QB-15
 type: qa-backend
 module: connections
 feature: connections
-status: failing
+status: passing
 scope: feature
 screens: [s11, s15, s17, s19, s38, s44, s45, s46, s47, s68]
 depends: ["BD-14 Connections Backend Delivery", "BI-16 Connections Backend Integration", "S-23 Connections Story"]
 affects: ["S-23 Connections Story"]
 related: ["FR-14 Connections Frontend Requirements", "BI-15 Badge & QR Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-06 Ring Members Backend Integration", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-24 One pending request per pair", "D-25 A deleted account's connections, requests and blocks end silently", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-06 Yearly rename, old name freed, case-insensitive", "D-63 Accept puts a person in several Rings at once", "D-64 A deleted request shows as declined", "D-65 Add back places them straight into your Ring", "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card", "POST /rings/:ringId/members", "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /views/qr/:token", "GET /views/user/:userId/perspectives", "GET /rings", "GET /rings/shared-with-me", "DELETE /users/me", E_BADGE_01, E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05]
-pending: ["[[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card]]: C7, relationship by Pin name reads the card's 404 for a stranger whose Core card opens"]
+pending: []
 unmet: []
 created: 2026-11-09
 updated: 2026-12-21
-tags: [qa-backend, qa-backend/failing, module/connections, layer/qa]
+tags: [qa-backend, qa-backend/passing, module/connections, layer/qa]
 ---
 
 # 🧪 Connections · QA Backend
 
 > Blocked by default until [[BD-14 Connections Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** 🔴 Failing: C1–C9 on backend local `main` `312cff2` (2026-12-21), C7 differs, [[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]] filed; B1–B105 passing on backend `main` `ebdca36` (2026-11-09), B106–B113 on backend local `main` `60a52c3` (2026-12-03)
+**Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** ✅ Passing: C7 on backend local `main` `5e40fab` (2026-12-21; the same tree as the re-tested build `cac4c83`), [[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]] fixed and closed; C1–C6, C8, C9 on `312cff2` (2026-12-21); B1–B105 passing on backend `main` `ebdca36` (2026-11-09), B106–B113 on backend local `main` `60a52c3` (2026-12-03)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -243,7 +243,7 @@ Added 2026-12-21 from [[BD-14 Connections Backend Delivery]] for S-23 S18 ([[D-6
 | C4 | the same | two of `rings` / `ringIds` / `ringId`; none; 21 Rings; one id twice; an empty list | 400 each; the request still PENDING | ✅ |
 | C5 | one Ring of the list not mine; one bad window; one ended; one archived | accept | 403 `E_RING_05`; 400 `E_CONNECTION_REQUEST_05`; 404 `E_RING_02`; 404 `E_RING_02`; after each the request PENDING, no membership, no connection: all or none | ✅ |
 | C6 | the person is already live in A | accept into A and B | 201, two memberships, `ringCount` 2 | ✅ |
-| C7 | a stranger's request to me (by Pin name), my Core card open to strangers | I decline; the sender reads Sent and asks where they stand | decline 200; Sent shows DECLINED; relationship by `qrToken` 200 `DECLINED` ✅; **relationship by Pin name: expected 200 `DECLINED`, actual 404 `E_RING_ACCESS_01`**, though `GET /views/pin` opens the same card for them ([[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]]). Re-test on `cac4c83` (the fix branch, not on `main`): 200 `DECLINED` | 🔴 on `312cff2` · ✅ on `cac4c83` |
+| C7 | a stranger's request to me (by Pin name), my Core card open to strangers | I decline; the sender reads Sent and asks where they stand | decline 200; Sent shows DECLINED; relationship by `qrToken` 200 `DECLINED` ✅; **relationship by Pin name: expected 200 `DECLINED`, actual 404 `E_RING_ACCESS_01`**, though `GET /views/pin` opens the same card for them ([[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]]). Re-test on `cac4c83`: 200 `DECLINED`, and block by Pin name 201. `cac4c83` and backend `main @ 5e40fab` are one tree | 🔴 on `312cff2` · ✅ on `cac4c83` = `5e40fab` |
 | C8 | P shares a Ring with me and is in none of mine | `GET /rings/shared-with-me`; `POST /rings/:mine/members { userId: P }`; again with a block between us | P's row `userId` = P, `inMyRings: false`; 201, then `inMyRings: true`; 409 `E_RING_MEMBER_04` | ✅ |
 | C9 | — | B22–B33 (accept) again | as before; B28's answer now also carries `memberships` (additive) | ✅ |
 
@@ -284,7 +284,7 @@ What relationship reads, as the requester (R) or the receiver (T): `NONE` before
 | accept: the Ring is gone, ended or archived (any Ring of the list) | 404 | `E_RING_02` | — | B27, C5 |
 | accept: not your Ring (any Ring of the list) | 403 | `E_RING_05` | — | B25, C5 |
 | add back: a block between us | 409 | `E_RING_MEMBER_04` | — | C8 |
-| relationship by Pin name, a stranger whose Core card opens | expected 200; **actual 404** | `E_RING_ACCESS_01` | — | C7 🔴 B-36 |
+| relationship or block by Pin name, a stranger whose Core card opens | 200 / 201, no error (on `312cff2`: 404 `E_RING_ACCESS_01`, [[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card\|B-36]], fixed) | — | — | C7 ✅ |
 | accept: this person cannot be added | 409 | `E_RING_MEMBER_04` | — | not reachable (*Scope*) |
 | detail, disconnect: not a contact or member (disconnected, blocked, deleted) | 404 | `E_CONNECTION_02` | — | B40, B41, B82, B84, B86, B92 |
 | block by `userId`: no one you can block from here; yourself by any key | 404 | `E_BLOCK_02` | — | B69, B70 |
@@ -292,7 +292,7 @@ What relationship reads, as the requester (R) or the receiver (T): `NONE` before
 | not exactly one key; note over 200; `qrToken` over 128; `direction` missing; `noAccess` not boolean; `limit` over 50 | 400 | validation, `message` an array | — | B4, B13, B16, B17, B21, B37, B71 |
 | no bearer | 401 | — | — | B5 |
 
-On `ebdca36` the bodies carry `statusCode`, `message`, `error`, `path` and `timestamp`, and no `ErrorCode` yet ([[S-87 Error Contract Story|Error Contract]]). On `312cff2` they carry `errorCode` too, and `error` reads `NotFound`, `Conflict`, …; BI-16 *Errors* still says otherwise (flagged).
+On `ebdca36` the bodies carry `statusCode`, `message`, `error`, `path` and `timestamp`, and no `ErrorCode` yet ([[S-87 Error Contract Story|Error Contract]]). On `312cff2` and `5e40fab` they carry `errorCode` too, and `error` reads `NotFound`, `Conflict`, …, as BI-16 *Errors* now says.
 
 ## Privacy and access checks
 
@@ -315,8 +315,10 @@ On `ebdca36` the bodies carry `statusCode`, `message`, `error`, `path` and `time
 - Outside the rows, flagged on [[BI-16 Connections Backend Integration]]: accept's `memberships[]` entries carry `origin`, and error bodies carry `errorCode`; neither is in BI-16.
 - Still waiting: blocking a colleague from a Ring's roster (BD-14 `pending`, not on `main`), and [[Connections QA Frontend]]. S-23 is not ready to fulfil.
 - Re-test of B-36: 2026-12-21 · build `cac4c83` (a local throwaway branch: `312cff2` plus the B-36 fix `connections/F-14/pin-name-core-ring` @ `8237574` and the B-35 fix @ `c1ad4fb`; not on backend `main`), `localhost:3122`, Node 22.22.2, throwaway database dropped · **C7 as expected** (relationship by Pin name 200 `DECLINED`; `NONE` before any request; block by Pin name 201); the switch off, a block, a deleted or suspended owner still answer the one 404; a member and Connect by Pin name unchanged. Regression: B1–B21, B68–B79, B85–B89, B105 re-run (B3, B15, B89 with the owner's Core switch off, the case they describe). Three differ, none from the fix: B7 (`expiresAt` 3 ms short of 30 days: reworded to the second), B15 (written before B-30; reworded to the find-me switch), B68 (holds; the scan count noted). Unit 2256 of 2256, e2e 78 of 82 (the four `main` failures). **Stays `failing`** with B-36 in `pending` until the fix is on backend `main` and B-36 is closed.
+- Passing on: 2026-12-21 · build: backend local `main` `5e40fab` (not pushed; the B-35 merge `322aea8`, then the merge of the B-36 fix `connections/F-14/pin-name-core-ring` @ `8237574`) · result: **passing** · its tree is `cac4c83`'s, byte for byte (`d8def20`), so the re-test above ran on this very code: C7 and the regression rows there; C1–C6, C8, C9 on `312cff2` (the B-36 merge touches only `block.service.ts`, `connection-request.service.ts`, their specs and the e2e suite; the B-35 merge only badge DTOs) · failing rows: none · story parts unmet: none · bugs: none open; [[B-36 Relationship and block by Pin name refuse a stranger who can open the Core card|B-36]] closed, `fixed`, on khaled's word. Typecheck clean and `pnpm test` 2,256/2,256 on `5e40fab` (the merge session); no new live run on `5e40fab`. BI-16 now lists `origin` and `errorCode` (the flag answered by `/backend`). `failing` → `passing`. Still waiting: blocking a colleague (not on `main`) and [[Connections QA Frontend]]; S-23 is not ready to fulfil.
 
 ## Log
 
 - 2026-12-21 · flagged [[BI-16 Connections Backend Integration]]: /backend: QB-15 ran on backend local main 312cff2 (2026-12-21), failing on C7 (B-36, filed here: relationship and block by Pin name answer 404 to a stranger whose Core card opens on /views/pin). Not in this note: accept's memberships[] entries carry origin; error bodies carry errorCode (Errors says not yet)
 - 2026-12-21 · flagged [[BD-14 Connections Backend Delivery]]: /backend: QB-15 on backend local main 312cff2 (2026-12-21): S18 and S20 as expected; failing on C7, B-36: GET /connections/relationship?pinName= and POST /blocks { pinName } refuse a stranger who can open the Core card (D-62)
+- 2026-12-21 · `docs/qa/M-02-connections/F-14-connections/QB-15-passing-5e40fab` · the fix is on backend `main @ 5e40fab`, whose tree equals `cac4c83`'s: B-36 closed (`fixed`, on khaled's word), `pending` cleared, written `passing`. C7, the error matrix and the error-body line brought to `5e40fab`.

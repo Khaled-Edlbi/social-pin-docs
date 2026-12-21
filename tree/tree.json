@@ -11068,7 +11068,7 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 15981,
+    "edges": 15979,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18096,16 +18096,6 @@
       "from": "frontend-delivery:view-as",
       "kind": "pending",
       "to": "story:widgets"
-    },
-    {
-      "from": "qa-backend:badge-qr",
-      "kind": "pending",
-      "to": "task:B-35"
-    },
-    {
-      "from": "qa-backend:connections",
-      "kind": "pending",
-      "to": "task:B-36"
     },
     {
       "from": "qa-backend:exhibitor",
@@ -143551,9 +143541,7 @@
       "labels": [],
       "layer": "backend",
       "module": "discovery",
-      "openBugs": [
-        "task:B-35"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:badge-qr"
@@ -144067,9 +144055,7 @@
       "labels": [],
       "layer": "backend",
       "module": "connections",
-      "openBugs": [
-        "task:B-36"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:connections"
@@ -154086,11 +154072,10 @@
         "current": 1,
         "decided": 6,
         "delivered": 1,
-        "done": 1,
-        "failing": 1,
+        "done": 2,
         "missing": 1,
         "partial": 1,
-        "ready": 1,
+        "passing": 1,
         "verified": 6
       },
       "scope": null,
@@ -154542,10 +154527,10 @@
         "approved": 2,
         "current": 1,
         "decided": 16,
-        "failing": 1,
+        "done": 1,
         "missing": 1,
         "partial": 2,
-        "ready": 1,
+        "passing": 1,
         "verified": 16
       },
       "scope": null,
@@ -170013,11 +169998,11 @@
         "approved": 2,
         "current": 1,
         "decided": 16,
-        "failing": 1,
+        "done": 1,
         "in-progress": 1,
         "missing": 1,
         "partial": 2,
-        "ready": 1,
+        "passing": 1,
         "verified": 16
       },
       "scope": null,
@@ -170155,13 +170140,11 @@
         "current": 1,
         "decided": 9,
         "delivered": 5,
-        "done": 8,
-        "failing": 1,
+        "done": 9,
         "in-progress": 3,
         "missing": 1,
         "partial": 3,
-        "passing": 2,
-        "ready": 1,
+        "passing": 3,
         "todo": 2,
         "verified": 9
       },
@@ -177991,7 +177974,7 @@
         "story:badge-qr",
         "backend-integration:badge-qr"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "badge-qr",
       "foundOn": null,
@@ -178012,13 +177995,7 @@
         "feature:badge-qr"
       ],
       "path": "social-pin/modules/Discovery/features/Badge & QR/flow/QB-16 Badge & QR QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "N8, a non-boolean autoAccept or isActive is saved (\"false\" as true)",
-          "to": "task:B-35"
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-03",
@@ -178169,11 +178146,11 @@
         "s44",
         "s56"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/failing",
+        "qa-backend/passing",
         "module/discovery",
         "layer/qa"
       ],
@@ -178486,7 +178463,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -178507,13 +178484,7 @@
         "feature:connections"
       ],
       "path": "social-pin/modules/Connections/features/Connections/flow/QB-15 Connections QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "C7, relationship by Pin name reads the card's 404 for a stranger whose Core card opens",
-          "to": "task:B-36"
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-13",
@@ -178717,11 +178688,11 @@
         "s47",
         "s68"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/failing",
+        "qa-backend/passing",
         "module/connections",
         "layer/qa"
       ],
@@ -187092,15 +187063,14 @@
         "current": 12,
         "decided": 62,
         "delivered": 23,
-        "done": 61,
+        "done": 63,
         "draft": 23,
-        "failing": 4,
+        "failing": 2,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
-        "passing": 22,
-        "ready": 2,
+        "passing": 24,
         "reference": 32,
         "todo": 10,
         "verified": 65
@@ -195178,7 +195148,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "badge-qr",
       "foundOn": "BI-15 Badge & QR Backend Integration",
@@ -195223,7 +195193,7 @@
         "qa-backend:ring-access"
       ],
       "release": "mvp",
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
@@ -195232,13 +195202,14 @@
         "s44",
         "s56"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "The same on the static codes: POST /qr/static { autoAccept: \"false\" } creates the code with auto-accept on, PATCH /qr/static/:id { autoAccept: \"false\" } turns it on, and PATCH /qr/static/:id {…",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
         "module/discovery",
-        "priority/high"
+        "priority/high",
+        "resolution/fixed"
       ],
       "task": null,
       "title": "B-35 Badge and static code switches turn on for any value",
@@ -195258,7 +195229,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "connections",
       "foundOn": "BI-16 Connections Backend Integration",
@@ -195329,7 +195300,7 @@
         "qa-backend:view-as"
       ],
       "release": "mvp",
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
@@ -195339,13 +195310,14 @@
         "s47",
         "s62"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "So the card's button cannot learn where the viewer stands (after a decline it should read Declined, C7; it reads the card's 404, while the same request read by ?qrToken= answers 200 DECLINED), and…",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
         "module/connections",
-        "priority/high"
+        "priority/high",
+        "resolution/fixed"
       ],
       "task": null,
       "title": "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card",
