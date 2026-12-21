@@ -11,15 +11,13 @@ approvedAt: 2026-11-05
 owner: "Omar Fostok"
 depends: ["S-17 Ring Projection Story"]
 affects: ["BD-10 Ring Projection Backend Delivery"]
-related: ["BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", E_RING_05, E_RING_02, E_FILE_04]
+related: ["BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-55 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-21
 tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Ring Projection · Frontend Requirements
-
-> ⚠ Affected by [[S-17 Ring Projection Story]] (2026-12-21): S11 Keep the Core Ring public: on s24 of the default Ring only, the notice "Only what you'd show a stranger", the subtitle "Seen by everyone who scans you" and a one-line warning under Phone and Email when turned on; frontend only
 
 > ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): the main-button picker on s24 and the main button on the card
 
@@ -52,6 +50,17 @@ What the client needs from the backend to build the "what this Ring shows" edito
 - Writes: each switch saved on its own `PATCH`; the switch reflects the response. s20 writes to the Ring created in step 1.
 - Off today: a link or custom field via `isVisible`; a file by detaching it. With S9: "not switched on for this Ring".
 - Source today: `PATCH …/projection` for `show*`; `PATCH …/links/:linkId`, `…/info-blocks/:blockId` for `isVisible`; previews from `GET /profiles` (`birthdate`, `gender`, `maritalStatus`) and `GET /users/me` (`email`, `phone`). Main-profile field switches and the library: not yet.
+
+### [[Screen Index#s24|s24]] Edit · what it shows, on the Core Ring (S11)
+
+- Needs: whether the Ring being edited is the default Ring, called the **Core Ring** ([[D-55 The default Ring is called the Core Ring]]): `isDefault` on the Ring.
+- On the default Ring only, never on another Ring:
+  - a notice above the switches: **"Only what you'd show a stranger"** · "This Ring is public. Put your phone, email and photos in a Ring you give to people you know.";
+  - the editor's subtitle reads "Seen by everyone who scans you";
+  - when **Phone** or **Email** is switched on, a one-line warning under the row: "Everyone who scans you will see this". The switch is still allowed and saved on its own `PATCH …/projection { showPhone | showEmail }`, as in S4. Both stay off by default, as on every Ring.
+- When another Ring becomes the default (`POST /rings/:id/default`, s26), the notice and the warning move to it on the next read.
+- States: the notice shows (default Ring), hidden (any other Ring), the warning under Phone / Email while on.
+- Source today: `GET /rings/:id` (or the row from `GET /rings`) → `isDefault` ✅; `showPhone` / `showEmail` on `GET` / `PATCH /rings/:ringId/projection` ✅ ([[BI-08 Rings Backend Integration]], [[BI-07 Ring Projection Backend Integration]]). Frontend only: no endpoint, field or error code is asked for.
 
 ### "Add a field" sheet (from [[Screen Index#s36|s36]] and s24) (S7)
 
@@ -107,10 +116,12 @@ What the client needs from the backend to build the "what this Ring shows" edito
 | Display the photo and attachments: a signed `avatarUrl` and a signed `url` per attachment on the owner projection, valid 15 minutes | `GET /rings/:ringId/projection` → `avatarUrl`, `attachments[].url` | ✅ | [[D-16 Files load from signed links that expire in 15 minutes]] (decided) |
 | Widgets add / edit / remove | — | ❌ | [[S-20 Widgets Story\|Widgets · S6]], [[S-20 Widgets Story\|Widgets · S7]] |
 | Member count on s14 | `GET /rings/:id` → `memberCount` | ✅ | [[S-03 Counts Story\|Counts · S6–S10]] |
+| Know whether the Ring edited is the default (Core) Ring, for the S11 notice and warnings | `GET /rings/:id` / `GET /rings` → `isDefault` | ✅ | [[S-17 Ring Projection Story\|Ring Projection · S11]] ([[D-55 The default Ring is called the Core Ring\|D-55]]) |
 
 ## Behaviour expectations
 
 - Refetch / realtime: one editor state per Ring, refetched after every write (the sub-resource writes return the updated row; `GET` returns the whole entity). After any write, invalidate `view:<viewer>:ring:<ringId>` so View as is never stale.
+- Core Ring (S11): the notice, the subtitle and the Phone / Email warning follow `isDefault` of the Ring being edited, never the Ring's name; after `POST /rings/:id/default`, invalidate `rings:<userId>` and the Ring rows so the notice moves with the default.
 - Caching keys: `projection:<ringId>` (owner entity); `profiles:<userId>` and `account:<userId>` for the value previews.
 - Pagination / ordering: none; render children by `sortOrder`. Reorder by sending the new `sortOrder` on each moved row; the server does not renumber. Each Ring keeps its own order.
 - Write semantics: send only changed keys; `null` clears a text or file field (falls back to the profile); `show*` as booleans; `isVisible` as a boolean on the child row.
