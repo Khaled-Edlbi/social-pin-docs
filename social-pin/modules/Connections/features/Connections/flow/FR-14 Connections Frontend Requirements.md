@@ -3,11 +3,11 @@ id: FR-14
 type: frontend-requirements
 module: connections
 feature: connections
-status: ready
+status: approved
 scope: feature
 screens: [s11, s15, s17, s19, s34, s38, s42, s43, s44, s45, s46, s47, s62, s68, s69]
 approvedBy: "khaled"
-approvedAt: 2026-11-08
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 blockedBy: []
 depends: ["S-23 Connections Story"]
@@ -16,7 +16,7 @@ related: ["D-63 Accept puts a person in several Rings at once", "D-64 A deleted 
 pending: []
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/connections, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/connections, layer/frontend]
 ---
 
 # 📨 Connections · Frontend Requirements
@@ -31,7 +31,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/connections, l
 
 > ⚠ Affected by [[D-12 The badge QR is a socialpin.me link]] (2026-11-08): "By scan" reads the token from the link https://socialpin.me/q/<token> before GET /views/qr/:token; Connect still sends { qrToken } (D-10)
 
-**Feature:** [[F-14 Connections]] · **Status:** Ready 2026-12-21 (S18–S20 added; the rest approved by the backend 2026-11-08) · **Story:** [[S-23 Connections Story]] (approved 2026-11-04) · **Backend Integration:** [[BI-16 Connections Backend Integration]] (backend `main` `1c460b0`)
+**Feature:** [[F-14 Connections]] · **Status:** Approved 2026-12-21 by the backend (khaled): S18–S20 and Introduce added; the rest approved 2026-11-08 · **Story:** [[S-23 Connections Story]] (approved 2026-11-04) · **Backend Integration:** [[BI-16 Connections Backend Integration]] (backend `main` `1c460b0`)
 
 What the client needs from the backend to build every part of [[S-23 Connections Story]], S1 to S16, and whether each need is met today. **Rewritten 2026-11-04** against the approved story and the decisions D-10, D-23 and D-24 to D-29: every link names the story's current parts, *Connect* sends `{ qrToken }` or `{ pinName }`, s47 shows the mutual count, and the questions the story left open are answered below. **Updated 2026-11-09** with Omar Fostok's decisions on [[S-23 Connections Story]]: the request states read "Not accepted" and "Request expired" (s44, s45 Sent), s47 lists my live Rings only, *Scan someone in* is not shown on s15 (D-28). All three are copy or phone-side filtering: no new endpoint or field is asked, so the backend's approval stands. **Updated 2026-11-11** with Omar Fostok's decisions on [[S-23 Connections Story|S-23 S11]]: s47 keeps *Revoke access* as a button on the page (asks first, removes from every Ring, then D-15's last-Ring question), *Disconnect* on its own lives in ⋯ beside *Block*, and unticking a Ring that isn't the last asks nothing. Both use routes that exist: no new endpoint or field is asked, so the approval stands.
 
@@ -401,3 +401,4 @@ The story is approved and its open questions are decided (D-24 to D-29), so this
 ## Log
 
 - 2026-12-21 · flagged [[BD-14 Connections Backend Delivery]]: S-23 S18 (ringIds on accept, all or none), S19 (delete is decline, no new route), S20 (userId and inMyRings on GET /rings/shared-with-me) and Connect accepted on auto-accept (S-37 S17) added; set ready for review: take as pending
+- 2026-12-21 · `tickets/backend/M-02-connections/F-14-connections/FR-14-accepted` · approved by the backend (khaled): S18, S19 and S20 match D-63, D-64 and D-65. S19 needs nothing: `POST /connections/requests/:id/decline` has no undo hold of its own and the requester sees `DECLINED` (`main` `f288a31`). Add back by `POST /rings/:ringId/members` needs no change ([[BD-09 Ring Members Backend Delivery|BD-09]]): no prior connection is required, a block either way is refused (409 `E_RING_MEMBER_04`), the membership is placed. The stopgap for S18 (first Ring on accept, the rest by the members route) is acceptable until `ringIds` ships. The asks are `pending` on [[BD-14 Connections Backend Delivery]], Introduce (D-38) with them
