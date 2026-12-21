@@ -3,28 +3,25 @@ id: FR-19
 type: frontend-requirements
 module: discovery
 feature: discover-hub
-status: approved
+status: ready
 scope: feature
 screens: [s38, s44, s46, s68]
 approvedBy: "khaled"
 approvedAt: 2026-11-23
+owner: "Omar Fostok"
 blockedBy: []
 depends: ["S-42 Discover Hub & Search Story", "D-41 Discover searches people by part of their Pin name"]
 affects: ["BD-19 Discover Hub & Search Backend Delivery"]
-related: ["S-42 Discover Hub & Search Story", "D-41 Discover searches people by part of their Pin name", "D-37 Discover opens a Pin by its exact Pin name in the MVP", "D-10 Connect sends what the requester already has", "BI-09 View As & Pin Views Backend Integration", "BI-16 Connections Backend Integration", "FR-14 Connections Frontend Requirements", "S-23 Connections Story", "S-01 Account Story", "S-29 Companies Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "Frontend Contract", "GET /views/pin/:pinName"]
+related: ["D-62 Signed-in people may open a stranger's Core Ring", "S-15 Ring Access Engine Story", "FR-08 Ring Access Engine Frontend Requirements", "F-22 Events Before", "GET /events", "S-42 Discover Hub & Search Story", "D-41 Discover searches people by part of their Pin name", "D-37 Discover opens a Pin by its exact Pin name in the MVP", "D-10 Connect sends what the requester already has", "BI-09 View As & Pin Views Backend Integration", "BI-16 Connections Backend Integration", "FR-14 Connections Frontend Requirements", "S-23 Connections Story", "S-01 Account Story", "S-29 Companies Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "Frontend Contract", "GET /views/pin/:pinName"]
 pending: []
 created: 2026-10-18
-updated: 2026-11-25
-tags: [frontend-requirements, frontend-requirements/approved, module/discovery, layer/frontend]
+updated: 2026-12-21
+tags: [frontend-requirements, frontend-requirements/ready, module/discovery, layer/frontend]
 ---
 
 # 📨 Discover Hub & Search · Frontend Requirements
 
-> ⚠ Affected by [[S-42 Discover Hub & Search Story]] (2026-12-21): S8 Suggestions while typing (people and events from 3 letters, See all) added, and the stranger row opens their Core Ring when their switch is on (D-62): add the rows
-
-> ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): a Discover row opens the stranger's Core Ring when their switch is on
-
-**Feature:** [[F-19 Discover Hub & Search]] · **Status:** Approved by the backend 2026-11-23 · **Story:** [[S-42 Discover Hub & Search Story]] (approved 2026-11-17 by Omar Fostok) · **Backend Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup only) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)
+**Feature:** [[F-19 Discover Hub & Search]] · **Status:** Ready 2026-12-21 (S8 and the stranger's Core Ring added; S1–S5 approved by the backend 2026-11-23) · **Story:** [[S-42 Discover Hub & Search Story]] (approved 2026-11-17 by Omar Fostok) · **Backend Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup only) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)
 
 What the client needs from the backend to build [[S-42 Discover Hub & Search Story]], and whether each need is met today. **Rewritten 2026-11-17** against the story as of that day and [[D-41 Discover searches people by part of their Pin name|D-41]]: the MVP is S1–S5. **Two routes don't exist yet:** the search by part of a Pin name, and reading and saving "Let people find me by Pin name". Opening a card, Connect and Accept reuse calls that exist. Recent searches stay on the phone. Gemma (S6), Import contacts (S7) and a business Pin opening s55 are later.
 
@@ -56,18 +53,30 @@ What the client needs from the backend to build [[S-42 Discover Hub & Search Sto
   | `avatarUrl` | the photo from sign-up, a signed link; `null` → a person outline |
   | `relationship` | where I stand: `CONNECTED`, `REQUESTED`, `ASKED_ME` or `NONE` |
   | `requestId` | for `REQUESTED` and `ASKED_ME`: the request to accept |
-  | `canOpenCard` | `true` only when they have me in one of their Rings |
+  | `canOpenCard` | `true` when they have me in one of their Rings, **or** (once S-15 S9 ships) when I'm a stranger and their "Strangers can see my Core Ring" switch is on ([[D-62 Signed-in people may open a stranger's Core Ring\|D-62]]); ❌ the second case: strangers get `false` today |
 
   The result never carries a user id, a Ring id or anything shared in a Ring.
 - **Every row shows the sign-up name and photo** (`accountName`, `avatarUrl`), the Connected row included, never a Ring's: a Ring's name or photo in the list would say which Ring I'm in (S-42 Q5). The card (s44) shows the Ring's.
 - **The four kinds of row:**
   - **Connected** (`canOpenCard: true`): the sign-up name and photo, like every row; a tap opens their card (s44), with the Ring's name and photo, read with `GET /views/pin/:pinName` ✅ ([[BI-09 View As & Pin Views Backend Integration|BI-09]]); the person goes into recent searches.
-  - **Not connected** (`NONE`): name, photo, Pin name and **Connect**. A tap on the row does nothing; only Connect works (Q2).
+  - **Not connected** (`NONE`): name, photo, Pin name and **Connect**. With `canOpenCard: true` a tap opens their **Core Ring** (s44, read-only, with Connect and their main button) by `GET /views/pin/:pinName` ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]], D-62; ❌ not available yet, the engine side is [[FR-08 Ring Access Engine Frontend Requirements|FR-08]]); with `false` a tap does nothing and only Connect works (Q2). A 404 on open keeps the row as it is.
   - **Requested:** the button reads **Requested** and does nothing.
   - **Asked to connect** (`ASKED_ME`): "Asked to connect" with **Accept**. Accept opens Accept into a Ring ([[Screen Index#s46|s46]]) for that `requestId`, as on [[S-23 Connections Story|Connections · S5]]. Once accepted, the row becomes Connected.
 - **Connect:** `POST /connections/requests` `{ pinName }` ✅ ([[BI-16 Connections Backend Integration|BI-16]]; [[D-10 Connect sends what the requester already has|D-10]]: what I have is the Pin name). On success the row reads Requested and "Request sent." shows. The button is disabled while it sends. A stranger's row (`canOpenCard: false`) is accepted too since backend `main @ 198d76f` ([[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]], fixed 2026-11-25, waiting on QA's re-test); an older build answers 404 `E_RING_ACCESS_01` there. A 404 on Connect now means the row went stale: the app shows "This Pin isn't available to you" and the row keeps Connect.
 - **Never in the list:** blocked people (either side), myself, and anyone with the switch off who doesn't have me in a Ring. The **server** filters all three; the app filters nothing and never hides rows on its own.
 - **Demo people:** outside production builds only, from the app's own samples. A production build never shows them and sends nothing for them.
+
+### [[Screen Index#s38|s38]] Suggestions while typing (S8)
+
+- **From 3 letters**, on the same 300 ms debounce as S2, a list opens under the field with two groups, each loading on its own (one slow or failing never holds the other back):
+  - **PEOPLE**: `GET /search/pin-names?q=&limit=3` ✅, the first 3 rows, each as in S2 (`accountName`, `avatarUrl`, `pinName`, `relationship` with Connect or Accept, `canOpenCard`), in the server's order; **See all people** opens the full results (S2) for the same text.
+  - **EVENTS**: `GET /events?view=discover&q=&limit=3` → `{ data: EventCard[], meta.total }`, published and not ended; each row shows the event's name, date and city from `EventCard` (`name`, `startsAt`, `city`); a tap opens the event ([[F-22 Events Before]]); **See all events** opens the Events tab with the same `q`. ❌ To confirm: the backend says whether `q` matches **part of an event's name from 3 letters**, as people do, or what it matches (the small backend part of S8).
+- A group with no match is left out; no match in either: "No Pin names or events match "{q}"".
+- A failing group: "Couldn't load" with **Try again** in its place.
+- **Recent searches** stay on the phone (S3, D-37): opening a person from a suggestion keeps them; events and the typed text are never kept. Fewer than 3 letters: no suggestions, recent searches show.
+- **The search limit** (`E_SEARCH_02`, 30 a minute) counts each people search, suggestions included; past it, PEOPLE shows "Too many searches, try again in a minute" and EVENTS still shows.
+- Cancelling: a new query cancels both groups' calls in flight; a stale answer is dropped, per group.
+- States: under 3 letters, both loading (shimmer), one loaded and the other loading, one failed, no matches, the limit.
 
 ### [[Screen Index#s38|s38]] The states (S4)
 
@@ -108,6 +117,9 @@ What the client needs from the backend to build [[S-42 Discover Hub & Search Sto
 | Connect | `POST /connections/requests` `{ pinName }` | ✅ ([[BI-16 Connections Backend Integration\|BI-16]]) | S2 · S-23 S2 |
 | Accept | `POST /connections/requests/:id/accept` `{ ringId }`, through s46 | ✅ ([[BI-16 Connections Backend Integration\|BI-16]]) | S2 · S-23 S5 |
 | Recent searches | — (on the phone) | no backend need | S3 · D-37 |
+| Suggestions: the first 3 people | `GET /search/pin-names?q=&limit=3` | ✅ | S8 |
+| Suggestions: the first 3 published, not-ended events matching part of the name from 3 letters | `GET /events?view=discover&q=&limit=3` → `EventCard` `name`, `startsAt`, `city` | ✅ the route and `q`; ❌ to confirm: what `q` matches | S8 · [[F-22 Events Before]] |
+| A stranger's row opens their Core Ring when they allow it | `canOpenCard: true` on `GET /search/pin-names` for a stranger whose switch is on, then `GET /views/pin/:pinName` | ❌ | S2 · [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
 | The tiles | — (other features) | no backend need | S1 |
 | Gemma, contact matching, a business Pin to s55 | — | later | S6, S7 · D-37 |
 
@@ -131,12 +143,15 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
 | `GET /views/pin/:pinName` | 404 | `E_RING_ACCESS_01` | "This Pin isn't available to you" (a recent entry stays; a result row may have changed since the search) |
 | `POST /connections/requests` | 4xx | `E_CONNECTION_REQUEST_*` ([[BI-16 Connections Backend Integration\|BI-16]]) | as on Connections: already requested → Requested; already connected → refresh the row; otherwise the row keeps Connect with the line |
 | `PATCH /users/me` | 4xx, 5xx | — | the switch goes back, with a line |
+| `GET /events` (suggestions) | — | offline, timeout, 5xx | "Couldn't load" with Try again in the EVENTS group; PEOPLE unaffected (S8) |
+| search (suggestions) | 429 | `E_SEARCH_02` | in the PEOPLE group only; EVENTS still shows (S8) |
 | any | 401 | `E_AUTH_04` | sign in again |
 
 ## Blocked by
 
 - Nothing from the story: [[S-42 Discover Hub & Search Story]] was approved 2026-11-17.
-- Nothing from the backend: approved 2026-11-23, and every endpoint row is ✅ on backend `main` the same day ([[BD-19 Discover Hub & Search Backend Delivery]]).
+- Nothing from the backend for S1–S5: approved 2026-11-23, and those rows are ✅ on backend `main` the same day ([[BD-19 Discover Hub & Search Backend Delivery]]).
+- New since 2026-12-21, for the backend to take as `pending` on BD-19: S8's events `q` matching (to confirm), and `canOpenCard` for a stranger's Core Ring ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]], with [[BD-08 Ring Access Engine Backend Delivery|BD-08]]).
 - **The account name and photo question is answered**: yes, apart from the Ring profiles. The default profile holds the sign-up name (`fullName`) and the main photo (`avatarFileId`, handed out as a signed `avatarUrl`, D-16), the same for every searcher. `accountName` and `avatarUrl` read those.
 
 ## Sign-off
@@ -171,5 +186,6 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
   - Q5: every result row, the Connected one included, shows the sign-up name and photo, never a Ring's; the card (s44) shows the Ring's (*Results*);
   - Q6: no "NEW" tag on the find-me switch (*Me › Privacy*);
   - Q7: the next page loads with shimmer rows (*The states*).
+- 2026-12-21 · flagged [[BD-19 Discover Hub & Search Backend Delivery]]: S-42 S8: confirm what q matches on GET /events?view=discover (part of the name from 3 letters?); canOpenCard true for a stranger whose Core Ring switch is on (S-15 S9); set ready for review: take as pending
 
   Connect on a stranger's row is noted as not available yet ([[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]). Cleared the S-42 flag. It records decisions already made, so the list stays `approved`; no endpoint row changed

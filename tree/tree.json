@@ -3973,6 +3973,7 @@
         "backend-delivery:event-setup",
         "backend-delivery:events-before",
         "backend-integration:events-before",
+        "frontend-requirements:discover-hub",
         "frontend-requirements:events-before",
         "project:frontend-api-guide",
         "qa-backend:events-before",
@@ -4337,6 +4338,7 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "frontend-requirements:discover-hub",
         "story:discover-hub"
       ],
       "owner": null
@@ -5716,6 +5718,7 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "frontend-requirements:discover-hub",
         "story:discover-hub"
       ],
       "owner": null
@@ -10730,7 +10733,7 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15746,
+    "edges": 15753,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -38632,14 +38635,6 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
-      "to": "frontend-requirements:discover-hub",
-      "via": [
-        "E_AUTH_04"
-      ]
-    },
-    {
-      "from": "backend-integration:events-before",
-      "kind": "related",
       "to": "frontend-requirements:error-contract",
       "via": [
         "E_AUTH_04"
@@ -52017,6 +52012,14 @@
     {
       "from": "frontend-delivery:events-before",
       "kind": "related",
+      "to": "frontend-requirements:discover-hub",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-before",
+      "kind": "related",
       "to": "frontend-requirements:event-ring-auto",
       "via": [
         "GET /events/:id",
@@ -59309,9 +59312,34 @@
     {
       "from": "frontend-requirements:discover-hub",
       "kind": "related",
+      "to": "backend-delivery:event-setup",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
+      "to": "backend-delivery:events-before",
+      "via": [
+        "GET /events"
+      ]
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
+      "to": "backend-integration:events-before",
+      "via": [
+        "E_AUTH_04",
+        "GET /events"
       ]
     },
     {
@@ -59353,10 +59381,20 @@
     {
       "from": "frontend-requirements:discover-hub",
       "kind": "related",
+      "to": "decision:D-62"
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
       "to": "feature:discover-hub",
       "via": [
         "GET /views/pin/:pinName"
       ]
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
+      "to": "feature:events-before"
     },
     {
       "from": "frontend-requirements:discover-hub",
@@ -59380,6 +59418,14 @@
       "to": "frontend-requirements:e2e-tests",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "GET /events"
       ]
     },
     {
@@ -59437,6 +59483,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "GET /events",
         "GET /views/pin/:pinName"
       ]
     },
@@ -59470,6 +59517,14 @@
         "PATCH /users/me",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
+      ]
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
+      "to": "qa-backend:events-before",
+      "via": [
+        "GET /events"
       ]
     },
     {
@@ -59550,6 +59605,7 @@
       "kind": "related",
       "to": "story:discover-hub",
       "via": [
+        "GET /events",
         "GET /search/pin-names",
         "GET /views/pin/:pinName"
       ]
@@ -126297,11 +126353,6 @@
       "to": "decision:D-56"
     },
     {
-      "from": "decision:D-62",
-      "kind": "wikilink",
-      "to": "frontend-requirements:discover-hub"
-    },
-    {
       "from": "decision:D-63",
       "kind": "wikilink",
       "to": "backend-delivery:connections"
@@ -127535,6 +127586,11 @@
       "from": "frontend-requirements:devices",
       "kind": "wikilink",
       "to": "story:notifications"
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "wikilink",
+      "to": "backend-delivery:ring-access"
     },
     {
       "from": "frontend-requirements:e2e-tests",
@@ -137004,6 +137060,7 @@
         "backend-delivery:organizers-oversight",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:tickets-registration",
+        "frontend-requirements:discover-hub",
         "story:discover-hub",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -137089,6 +137146,7 @@
         "backend-delivery:tickets-registration",
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
+        "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "story:discover-hub",
         "backend-integration:pincast",
@@ -142684,6 +142742,7 @@
         "qa-backend:connections",
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
+        "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "story:discover-hub",
         "backend-integration:pincast",
@@ -142737,7 +142796,6 @@
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
-        "frontend-requirements:discover-hub",
         "backend-integration:account",
         "frontend-delivery:account",
         "frontend-requirements:account",
@@ -150407,6 +150465,7 @@
         "needs-decision:ND-62",
         "decision:D-22",
         "decision:D-66",
+        "frontend-requirements:discover-hub",
         "story:discover-hub",
         "frontend-requirements:ring-access",
         "story:ring-access",
@@ -152092,10 +152151,11 @@
       "rollup": {
         "approved": 1,
         "decided": 3,
-        "delivered": 2,
+        "delivered": 1,
         "done": 5,
         "partial": 1,
         "passing": 1,
+        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -152759,6 +152819,7 @@
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:discover-hub",
         "story:discover-hub"
       ],
       "release": null,
@@ -157696,6 +157757,7 @@
         "story:gemma",
         "story:exhibitor",
         "backend-delivery:event-setup",
+        "frontend-requirements:discover-hub",
         "story:discover-hub",
         "qa-backend:events-before",
         "project:frontend-api-guide",
@@ -162279,7 +162341,6 @@
       "affects": [
         "backend-delivery:discover-hub"
       ],
-      "autoDelivered": true,
       "blockedBy": [],
       "card": "FR-19",
       "children": [],
@@ -162290,7 +162351,7 @@
         "story:discover-hub",
         "decision:D-41"
       ],
-      "effectiveStatus": "delivered",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "discover-hub",
       "foundOn": null,
@@ -162337,7 +162398,17 @@
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "frontend-delivery:discover-hub",
+        "decision:D-62",
+        "story:ring-access",
+        "frontend-requirements:ring-access",
+        "feature:events-before",
+        "backend-delivery:event-setup",
         "story:discover-hub",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
+        "frontend-requirements:events-before",
+        "qa-backend:events-before",
+        "project:frontend-api-guide",
         "decision:D-41",
         "decision:D-37",
         "decision:D-10",
@@ -162359,9 +162430,7 @@
         "qa-backend:pincast",
         "qa-backend:files",
         "backend-integration:profiles",
-        "frontend-requirements:ring-access",
         "qa-backend:ring-access",
-        "story:ring-access",
         "qa-backend:ring-members",
         "frontend-requirements:ring-projection",
         "backend-delivery:view-as",
@@ -162371,13 +162440,12 @@
         "story:view-as",
         "frontend-requirements:e2e-tests",
         "project:status-report-2026-10-15",
-        "project:frontend-api-guide",
         "backend-delivery:pincast",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "qa-frontend:pincast",
-        "backend-integration:events-before",
+        "frontend-delivery:events-before",
         "backend-integration:events-during",
         "backend-delivery:post-event",
         "backend-integration:post-event",
@@ -162406,18 +162474,18 @@
         "s46",
         "s68"
       ],
-      "status": "approved",
+      "status": "ready",
       "summary": "What the client needs from the backend to build S-42 Discover Hub & Search Story, and whether each need is met today. Rewritten 2026-11-17 against the story as of that day and D-41: the MVP is…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/discovery",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-19 Discover Hub & Search Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-25"
+      "updated": "2026-12-21"
     },
     "frontend-requirements:e2e-tests": {
       "affects": [],
@@ -163050,6 +163118,7 @@
         "qa-backend:connections",
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
+        "frontend-requirements:discover-hub",
         "qa-backend:discover-hub",
         "story:discover-hub",
         "backend-integration:pincast",
@@ -167307,13 +167376,13 @@
         "approved": 3,
         "blocked": 1,
         "decided": 9,
-        "delivered": 4,
+        "delivered": 3,
         "done": 8,
         "in-progress": 3,
         "missing": 1,
         "partial": 3,
         "passing": 3,
-        "ready": 1,
+        "ready": 2,
         "todo": 2,
         "verified": 9
       },
@@ -177029,6 +177098,7 @@
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
         "qa-backend:badge-qr",
+        "frontend-requirements:discover-hub",
         "story:discover-hub",
         "backend-delivery:pincast",
         "backend-integration:pincast",
@@ -184133,7 +184203,7 @@
         "blocked": 20,
         "current": 11,
         "decided": 62,
-        "delivered": 20,
+        "delivered": 19,
         "done": 61,
         "draft": 23,
         "failing": 2,
@@ -184142,7 +184212,7 @@
         "needs-decision": 2,
         "partial": 27,
         "passing": 24,
-        "ready": 6,
+        "ready": 7,
         "reference": 32,
         "todo": 10,
         "verified": 65

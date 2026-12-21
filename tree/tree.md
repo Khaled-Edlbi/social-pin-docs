@@ -311,7 +311,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
           - ⚖️ [D-41 Discover searches people by part of their Pin name](social-pin/decisions/D-41%20Discover%20searches%20people%20by%20part%20of%20their%20Pin%20name.md) (Decision)
         - ✅ [ND-62 A stranger opening the Core Ring](social-pin/needs-decisions/ND-62%20A%20stranger%20opening%20the%20Core%20Ring.md) (Needs decision)
           - (see above)
-      - ✅ [FR-19 Discover Hub & Search Frontend Requirements](social-pin/modules/Discovery/features/Discover%20Hub%20%26%20Search/flow/FR-19%20Discover%20Hub%20%26%20Search%20Frontend%20Requirements.md) (Frontend Requirements)
+      - 📨 [FR-19 Discover Hub & Search Frontend Requirements](social-pin/modules/Discovery/features/Discover%20Hub%20%26%20Search/flow/FR-19%20Discover%20Hub%20%26%20Search%20Frontend%20Requirements.md) (Frontend Requirements)
       - ✅ [BD-19 Discover Hub & Search Backend Delivery](social-pin/modules/Discovery/features/Discover%20Hub%20%26%20Search/flow/BD-19%20Discover%20Hub%20%26%20Search%20Backend%20Delivery.md) (Backend Delivery)
         - ✅ [B-30 Connect from a Discover search row is refused for a person you can't already open](social-pin/bugs/B-30%20Connect%20from%20a%20Discover%20search%20row%20is%20refused%20for%20a%20person%20you%20can't%20already%20open.md) (bug, Fixed, High)
       - ✅ [BI-19 Discover Hub & Search Backend Integration](social-pin/modules/Discovery/features/Discover%20Hub%20%26%20Search/flow/BI-19%20Discover%20Hub%20%26%20Search%20Backend%20Integration.md) (Backend Integration)
