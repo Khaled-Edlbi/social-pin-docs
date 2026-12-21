@@ -3,24 +3,24 @@ id: FR-08
 type: frontend-requirements
 module: identity
 feature: ring-access
-status: ready
+status: approved
 scope: feature
 screens: [s15, s16, s17, s26, s27, s31, s38, s44, s47, s62, s68]
 approvedBy: "khaled"
-approvedAt: 2026-11-08
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 depends: ["S-15 Ring Access Engine Story"]
 affects: ["BD-08 Ring Access Engine Backend Delivery"]
 related: ["D-62 Signed-in people may open a stranger's Core Ring", "D-66 The default Ring is called the Core Ring", "FR-19 Discover Hub & Search Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "BI-05 Ring Access Engine Backend Integration", "Ring Access Model", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "ND-23 Mutual connections and events in common", "FR-11 Rings Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "S-18 Rings Story", "S-16 Ring Members Story", "S-23 Connections Story", "S-31 Delegated Admins Story", "S-87 Error Contract Story", "GET /rings/shared-with-me", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", E_RING_05, E_RING_02]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Ring Access Engine · Frontend Requirements
 
 
-**Feature:** [[F-08 Ring Access Engine]] · **Status:** Ready 2026-12-21 (S9 added; the rest approved 2026-11-08 by khaled) · **Story:** [[S-15 Ring Access Engine Story]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]
+**Feature:** [[F-08 Ring Access Engine]] · **Status:** Approved 2026-12-21 by the backend (khaled): S9 added; the rest approved 2026-11-08 · **Story:** [[S-15 Ring Access Engine Story]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]
 
 The engine exposes no endpoint. What the client needs from it is a set of guarantees that other endpoints carry: which rows appear on Shared with me and what each may say, what every `/views` route answers, and when an owner route says 403. This note lists those guarantees per surface and the client behaviour they require; the assumptions are spelled out in [[BI-05 Ring Access Engine Backend Integration]] and [[Ring Access Model]]. The screens themselves belong to other features ([[F-11 Rings]], [[F-09 Ring Members]], [[F-12 View As & Pin Views]], [[F-14 Connections]]); each section here is only what the engine decides on it.
 
@@ -153,3 +153,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, the body ca
 ## Log
 
 - 2026-12-21 · flagged [[BD-08 Ring Access Engine Backend Delivery]]: S-15 S9: a stranger reads the live Core Ring by Pin name when coreRingOpenToStrangers (proposed, on GET/PATCH /users/me) is on; one 404 E_RING_ACCESS_01; set ready for review: take as pending
+- 2026-12-21 · `tickets/backend/M-01-identity/F-08-ring-access/FR-08-accepted` · approved by the backend (khaled): S9 matches D-62 (only the Core Ring, only by Pin name, members keep their Ring, one 404 for blocked, unknown and switched off). The switch is built as its own field on `GET` / `PATCH /users/me`, beside `findableByPinName`; the backend names it in [[BD-08 Ring Access Engine Backend Delivery]], where both asks are `pending`
