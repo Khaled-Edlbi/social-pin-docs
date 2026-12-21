@@ -144065,9 +144065,7 @@
       "labels": [],
       "layer": "backend",
       "module": "connections",
-      "openBugs": [
-        "task:B-36"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:connections"
@@ -154539,10 +154537,10 @@
         "approved": 2,
         "current": 1,
         "decided": 16,
+        "done": 1,
         "failing": 1,
         "missing": 1,
         "partial": 2,
-        "ready": 1,
         "verified": 16
       },
       "scope": null,
@@ -170010,11 +170008,11 @@
         "approved": 2,
         "current": 1,
         "decided": 16,
+        "done": 1,
         "failing": 1,
         "in-progress": 1,
         "missing": 1,
         "partial": 2,
-        "ready": 1,
         "verified": 16
       },
       "scope": null,
@@ -187088,7 +187086,7 @@
         "current": 12,
         "decided": 62,
         "delivered": 23,
-        "done": 62,
+        "done": 63,
         "draft": 23,
         "failing": 4,
         "in-progress": 64,
@@ -187096,7 +187094,6 @@
         "needs-decision": 2,
         "partial": 27,
         "passing": 22,
-        "ready": 1,
         "reference": 32,
         "todo": 10,
         "verified": 65
@@ -195255,7 +195252,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "connections",
       "foundOn": "BI-16 Connections Backend Integration",
@@ -195326,7 +195323,7 @@
         "qa-backend:view-as"
       ],
       "release": "mvp",
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
@@ -195336,13 +195333,14 @@
         "s47",
         "s62"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "So the card's button cannot learn where the viewer stands (after a decline it should read Declined, C7; it reads the card's 404, while the same request read by ?qrToken= answers 200 DECLINED), and…",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
         "module/connections",
-        "priority/high"
+        "priority/high",
+        "resolution/fixed"
       ],
       "task": null,
       "title": "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card",
