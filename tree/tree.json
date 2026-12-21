@@ -1386,7 +1386,6 @@
     "DELETE /users/me": {
       "containers": [
         "feature:account",
-        "feature:badge-qr",
         "feature:companies",
         "feature:connections",
         "feature:counts",
@@ -1400,7 +1399,6 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:account",
-        "backend-delivery:badge-qr",
         "backend-delivery:connections",
         "backend-integration:account",
         "backend-integration:connections",
@@ -7135,6 +7133,7 @@
       "containers": [
         "decision:D-20",
         "feature:account",
+        "feature:badge-qr",
         "feature:discover-hub",
         "feature:ring-access",
         "needs-decision:ND-20",
@@ -7148,6 +7147,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:account",
+        "backend-delivery:badge-qr",
         "backend-delivery:discover-hub",
         "backend-delivery:ring-access",
         "backend-integration:account",
@@ -11066,7 +11066,7 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 15973,
+    "edges": 15980,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18860,7 +18860,8 @@
       "to": "backend-delivery:account",
       "via": [
         "DELETE /users/me",
-        "GET /views/qr/:token"
+        "GET /views/qr/:token",
+        "PATCH /users/me"
       ]
     },
     {
@@ -18886,6 +18887,7 @@
       "via": [
         "GET /connections/relationship",
         "GET /views/pin/:pinName",
+        "PATCH /users/me",
         "POST /connections/requests"
       ]
     },
@@ -18998,7 +19000,8 @@
       "kind": "related",
       "to": "backend-integration:account",
       "via": [
-        "DELETE /users/me"
+        "DELETE /users/me",
+        "PATCH /users/me"
       ]
     },
     {
@@ -19058,6 +19061,7 @@
       "via": [
         "GET /connections/relationship",
         "GET /views/pin/:pinName",
+        "PATCH /users/me",
         "POST /connections/requests"
       ]
     },
@@ -19282,6 +19286,7 @@
       "to": "frontend-delivery:discover-hub",
       "via": [
         "GET /views/pin/:pinName",
+        "PATCH /users/me",
         "POST /connections/requests"
       ]
     },
@@ -19730,6 +19735,7 @@
       "via": [
         "DELETE /users/me",
         "GET /views/pin/:pinName",
+        "PATCH /users/me",
         "POST /connections/requests"
       ]
     },
@@ -19808,7 +19814,8 @@
       "via": [
         "E_RING_02",
         "GET /views/pin/:pinName",
-        "GET /views/ring/:ringId"
+        "GET /views/ring/:ringId",
+        "PATCH /users/me"
       ]
     },
     {
@@ -19866,7 +19873,8 @@
       "kind": "related",
       "to": "qa-frontend:account",
       "via": [
-        "DELETE /users/me"
+        "DELETE /users/me",
+        "PATCH /users/me"
       ]
     },
     {
@@ -19875,6 +19883,7 @@
       "to": "qa-frontend:discover-hub",
       "via": [
         "GET /views/pin/:pinName",
+        "PATCH /users/me",
         "POST /connections/requests"
       ]
     },
@@ -33516,6 +33525,11 @@
       "via": [
         "GET /views/pin/:pinName"
       ]
+    },
+    {
+      "from": "backend-integration:badge-qr",
+      "kind": "related",
+      "to": "story:error-contract"
     },
     {
       "from": "backend-integration:badge-qr",
@@ -101882,6 +101896,14 @@
     {
       "from": "task:B-25",
       "kind": "related",
+      "to": "backend-delivery:badge-qr",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "task:B-25",
+      "kind": "related",
       "to": "backend-delivery:discover-hub",
       "via": [
         "PATCH /users/me"
@@ -102079,14 +102101,6 @@
       "from": "task:B-26",
       "kind": "related",
       "to": "backend-delivery:account",
-      "via": [
-        "DELETE /users/me"
-      ]
-    },
-    {
-      "from": "task:B-26",
-      "kind": "related",
-      "to": "backend-delivery:badge-qr",
       "via": [
         "DELETE /users/me"
       ]
@@ -102739,6 +102753,14 @@
       "from": "task:B-29",
       "kind": "related",
       "to": "backend-delivery:account",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "task:B-29",
+      "kind": "related",
+      "to": "backend-delivery:badge-qr",
       "via": [
         "PATCH /users/me"
       ]
@@ -105122,6 +105144,14 @@
     {
       "from": "decision:D-20",
       "kind": "shares",
+      "to": "feature:badge-qr",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "decision:D-20",
+      "kind": "shares",
       "to": "feature:code-delivery",
       "via": [
         "POST /auth/login"
@@ -106606,11 +106636,11 @@
       "kind": "shares",
       "to": "feature:badge-qr",
       "via": [
-        "DELETE /users/me",
         "E_AUTH_04",
         "GET /rings",
         "GET /users/me",
-        "GET /views/qr/:token"
+        "GET /views/qr/:token",
+        "PATCH /users/me"
       ]
     },
     {
@@ -108718,7 +108748,6 @@
       "kind": "shares",
       "to": "feature:companies",
       "via": [
-        "DELETE /users/me",
         "E_AUTH_04",
         "GET /rings",
         "GET /views/ring/:ringId",
@@ -108730,7 +108759,6 @@
       "kind": "shares",
       "to": "feature:connections",
       "via": [
-        "DELETE /users/me",
         "E_AUTH_04",
         "E_BADGE_01",
         "E_CONNECTION_01",
@@ -108752,7 +108780,6 @@
       "kind": "shares",
       "to": "feature:counts",
       "via": [
-        "DELETE /users/me",
         "E_RING_02",
         "GET /rings",
         "GET /users/me"
@@ -108763,7 +108790,6 @@
       "kind": "shares",
       "to": "feature:delegated-admins",
       "via": [
-        "DELETE /users/me",
         "E_AUTH_04",
         "E_RING_02",
         "GET /rings",
@@ -108783,12 +108809,12 @@
       "kind": "shares",
       "to": "feature:discover-hub",
       "via": [
-        "DELETE /users/me",
         "E_AUTH_04",
         "E_CONNECTION_01",
         "GET /connections/relationship",
         "GET /users/me",
         "GET /views/pin/:pinName",
+        "PATCH /users/me",
         "POST /connections/requests"
       ]
     },
@@ -109013,6 +109039,7 @@
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
+        "PATCH /users/me",
         "POST /blocks"
       ]
     },
@@ -109035,7 +109062,6 @@
       "kind": "shares",
       "to": "feature:ring-members",
       "via": [
-        "DELETE /users/me",
         "E_RING_02",
         "GET /rings",
         "GET /views/pin/:pinName"
@@ -109127,6 +109153,14 @@
     {
       "from": "feature:badge-qr",
       "kind": "shares",
+      "to": "needs-decision:ND-20",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
       "to": "needs-decision:ND-22",
       "via": [
         "GET /views/pin/:pinName"
@@ -109201,7 +109235,6 @@
       "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
-        "DELETE /users/me",
         "E_AUTH_04",
         "E_BADGE_01",
         "E_BADGE_02",
@@ -109216,6 +109249,7 @@
         "GET /views/ring/:ringId",
         "PATCH /qr/static",
         "PATCH /rings/:ringId/qr",
+        "PATCH /users/me",
         "POST /blocks",
         "POST /connections/requests"
       ]
@@ -109258,6 +109292,7 @@
         "GET /rings",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
+        "PATCH /users/me",
         "POST /blocks",
         "POST /connections/requests",
         "POST /rings/:ringId/qr"
@@ -109276,9 +109311,16 @@
     {
       "from": "feature:badge-qr",
       "kind": "shares",
+      "to": "task:B-01",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
       "to": "task:B-02",
       "via": [
-        "DELETE /users/me",
         "GET /rings",
         "GET /users/me"
       ]
@@ -109350,10 +109392,25 @@
     {
       "from": "feature:badge-qr",
       "kind": "shares",
+      "to": "task:B-25",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
       "to": "task:B-28",
       "via": [
-        "DELETE /users/me",
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
+      "to": "task:B-29",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -109379,6 +109436,7 @@
       "via": [
         "PATCH /qr/static/:id",
         "PATCH /rings/:ringId/qr",
+        "PATCH /users/me",
         "POST /qr/static"
       ]
     },
@@ -128201,11 +128259,6 @@
       "to": "feature:events-during"
     },
     {
-      "from": "backend-integration:badge-qr",
-      "kind": "wikilink",
-      "to": "story:error-contract"
-    },
-    {
       "from": "backend-integration:companies",
       "kind": "wikilink",
       "to": "decision:D-33"
@@ -133078,6 +133131,11 @@
     {
       "from": "project:frontend-api-guide",
       "kind": "wikilink",
+      "to": "story:error-contract"
+    },
+    {
+      "from": "project:frontend-api-guide",
+      "kind": "wikilink",
       "to": "task:B-11"
     },
     {
@@ -137705,8 +137763,9 @@
       "priority": "critical",
       "related": [
         "task:B-17",
-        "task:B-26",
+        "task:B-25",
         "task:B-28",
+        "task:B-29",
         "task:B-30",
         "task:B-31",
         "task:B-33",
@@ -143621,6 +143680,7 @@
         "backend-delivery:ring-invitations",
         "decision:D-60",
         "decision:D-61",
+        "story:error-contract",
         "backend-integration:events-before",
         "qa-frontend:account",
         "qa-backend:auth",
@@ -154011,9 +154071,9 @@
         "delivered": 1,
         "done": 1,
         "failing": 1,
-        "in-progress": 1,
         "missing": 1,
         "partial": 1,
+        "ready": 1,
         "verified": 6
       },
       "scope": null,
@@ -170079,10 +170139,11 @@
         "delivered": 5,
         "done": 8,
         "failing": 1,
-        "in-progress": 4,
+        "in-progress": 3,
         "missing": 1,
         "partial": 3,
         "passing": 2,
+        "ready": 1,
         "todo": 2,
         "verified": 9
       },
@@ -187016,11 +187077,12 @@
         "done": 61,
         "draft": 23,
         "failing": 4,
-        "in-progress": 66,
+        "in-progress": 65,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
         "passing": 22,
+        "ready": 1,
         "reference": 32,
         "todo": 10,
         "verified": 65
@@ -188731,6 +188793,7 @@
         "decision:D-19",
         "decision:D-30",
         "frontend-requirements:connections",
+        "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
         "frontend-requirements:discover-hub",
@@ -194259,6 +194322,7 @@
         "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
+        "backend-delivery:badge-qr",
         "backend-delivery:discover-hub",
         "backend-integration:discover-hub",
         "frontend-delivery:discover-hub",
@@ -194342,7 +194406,6 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
-        "backend-delivery:badge-qr",
         "qa-backend:discover-hub",
         "backend-delivery:account",
         "backend-integration:account",
@@ -194609,6 +194672,7 @@
         "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
+        "backend-delivery:badge-qr",
         "frontend-delivery:discover-hub",
         "frontend-requirements:discover-hub",
         "qa-frontend:discover-hub",
@@ -195096,7 +195160,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "ready",
       "effort": "S",
       "feature": "badge-qr",
       "foundOn": "BI-15 Badge & QR Backend Integration",
@@ -195150,11 +195214,11 @@
         "s44",
         "s56"
       ],
-      "status": "in-progress",
+      "status": "ready",
       "summary": "The same on the static codes: POST /qr/static { autoAccept: \"false\" } creates the code with auto-accept on, PATCH /qr/static/:id { autoAccept: \"false\" } turns it on, and PATCH /qr/static/:id {…",
       "tags": [
         "bug",
-        "bug/in-progress",
+        "bug/ready",
         "module/discovery",
         "priority/high"
       ],

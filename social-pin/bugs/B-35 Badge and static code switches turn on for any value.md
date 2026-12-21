@@ -3,7 +3,7 @@ id: B-35
 type: bug
 module: discovery
 feature: badge-qr
-status: in-progress
+status: ready
 priority: high
 effort: S
 foundOn: "BI-15 Badge & QR Backend Integration"
@@ -14,12 +14,14 @@ related: ["BI-15 Badge & QR Backend Integration", "BD-18 Badge & QR Backend Deli
 pending: []
 created: 2026-12-21
 updated: 2026-12-21
-tags: [bug, bug/in-progress, module/discovery, priority/high]
+tags: [bug, bug/ready, module/discovery, priority/high]
 ---
 
-# 🟡 B-35 · Badge and static code switches turn on for any value
+# 📨 B-35 · Badge and static code switches turn on for any value
 
-**Found against:** [[BI-15 Badge & QR Backend Integration]] · **Feature:** [[F-18 Badge & QR]] · **Status:** In progress · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+> ⚠ Affected by [[BD-18 Badge & QR Backend Delivery]] (2026-12-21): /qa: the fix is on backend local main 5e40fab (merge 322aea8 of badge/F-18/strict-booleans c1ad4fb, not pushed); typecheck clean, 2256/2256 unit tests; ready to re-test on main and close
+
+**Found against:** [[BI-15 Badge & QR Backend Integration]] · **Feature:** [[F-18 Badge & QR]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-16 Badge & QR QA Backend]] row N8, on build backend `main` `312cff2` (local, not pushed).
 
