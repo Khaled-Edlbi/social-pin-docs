@@ -14,8 +14,6 @@ tags: [backend-integration, backend-integration/current, module/identity, layer/
 
 # 🔌 Rings · Backend Integration
 
-> ⚠ Affected by [[QB-12 Rings QA Backend]] (2026-12-21): /backend: QB-12 on backend local main 312cff2 (2026-12-21), passing: Shared with me rows carry myCardRingId and myCardRingName (since BD-17), which the row shape here does not list
-
 > ⚠ Affected by [[FD-12 Rings Frontend Delivery]] (2026-11-09): app @ 0005f00 shows named Shared with me rows from ringName / memberCount and the invitation and join-code flows; 'Rules the UI must respect' still says ringName is set 'never today', and 'Not available yet' still lists a Ring's name on Shared with me and joining by code, approvals and member invitations, all shipped since main 1c460b0 (/backend)
 
 **Feature:** [[F-11 Rings]] · **Backend:** ✅ Done · **Read first:** [[Frontend Contract]], [[Ring Access Model]]
@@ -99,11 +97,14 @@ s26's summary uses the same words ("Only with a code"); "Permissions · N set" c
   "expiresAt": null,
   "ringName": null,
   "memberCount": null,
+  "myCardRingId": null,
+  "myCardRingName": null,
   "userId": "4f2b…",
   "inMyRings": false
 }
 ```
 
+- `myCardRingId` / `myCardRingName` (since F-17, [[BD-17 Ring Invitations & Join Backend Delivery|BD-17]]; D-34): on a named row (`ringName` set), which of **your own** Rings the other members of that Ring see as your card, the one you picked, else your default Ring: "Your card here: Work ›". Change it with `PUT /rings/:ringId/my-card`. Both `null` on a row you were placed in. The name is your own Ring's, shown to you only.
 - `userId` (since `312cff2`): only to add the person back (`POST /rings/:ringId/members { userId }`) or open their connection detail; never show it. `inMyRings`: they are live in at least one of your Rings.
 
 - `ringId`: only to open `GET /views/ring/:ringId`; never show it, never compare it. When the person shares several Rings with you, it is the oldest one you joined knowingly, else the one you were put in first ([[D-15 Several Rings per connection, remove or disconnect]]; the knowing one first since `main` `1c460b0`).
@@ -164,4 +165,5 @@ Cache the owned list and the shared list separately, keyed by the signed-in user
 - 2026-11-05 · `docs/backend/M-01-identity/F-11-rings/BD-11-shipped-settings` · backend `main` `12172c6` merged the branch: this note now describes `main` (the branch banner and the ⏳ marks removed), `current`. Nothing in the shapes changed from what the branch described.
 - 2026-11-08 · `docs/backend/M-01-identity/F-11-rings/BD-11-bugs-fixed` · matches backend `main` `e483d49`: [[B-13 The string false is read as true on Ring filters and settings]], [[B-14 PATCH a Ring with null on a required field answers 500]], [[B-15 Disposition runs on a permanent Ring, the default included]] and [[B-16 Ring colour and purpose accept values the contract refuses]] fixed. Contract written down: booleans `true` / `false` only (*Flow* 1, 3); `null` only on the six fields that clear (*Flow* 5); disposition only on a temporary Ring whose window has ended, 409 `E_RING_10` (new) otherwise, `UNDECIDED` 400 (*Flow* 8, *Errors*). `colorHex` `#RRGGBB` and `purpose` 1–140 after trim were already this note's words; the server now enforces them. Routes and shapes unchanged.
 - 2026-11-08 · `docs/backend/M-01-identity/F-11-rings/BI-08-f17-shared-with-me` · matches backend `main` `1c460b0` (F-17, [[BD-17 Ring Invitations & Join Backend Delivery]]): `ringName` and `memberCount` on Shared with me are filled for a Ring joined knowingly (no longer always `null`), a row opens the oldest Ring joined knowingly first, and `joinPolicy`, `requireApproval`, `membersCanInvite` are enforced. Shapes unchanged; stays current
+- 2026-12-21 · `docs/backend/M-02-connections/F-14-connections/BD-14-pin-name-core-ring` · QB-12's flag answered: `myCardRingId` and `myCardRingName` (F-17, D-34) added to the Shared with me row shape, checked against `SharedWithMePersonEntity` on backend local `main` `5e40fab`; they were on the wire, only this note missed them
 - 2026-12-21 · `docs/backend/M-01-identity/F-11-rings/BD-11-core-ring-and-limit` · stays `current`, checked against backend local `main` `312cff2` (not pushed): the default Ring named "Core" (D-66), `meta.ringLimit { used, max }` on `GET /rings` and 409 `E_RING_12` on create and copy (D-57), `userId` and `inMyRings` on Shared with me rows (S-23 S20, D-65)

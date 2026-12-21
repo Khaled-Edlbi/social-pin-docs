@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/connections, layer/fron
 
 # ✅ Connections · Frontend Delivery
 
+> ⚠ Affected by [[BI-16 Connections Backend Integration]] (2026-12-21): /frontend: on backend local main 5e40fab (B-36): relationship and Block by pinName answer whoever GET /views/pin opens the card for, a stranger's open Core card included (D-62). The 409 E_CONNECTION_REQUEST_03 carries requestId and every error body errorCode (since 70068f3); accept's memberships[] carry origin
+
 > ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-12-21): On backend local main 312cff2: Shared with me rows carry userId and inMyRings, so Add back (S-23 S20) can list Not in my Rings and call POST /rings/:ringId/members (BI-08)
 
 > ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-12-21): On backend local main b9cdcfa: accept takes rings[] (a window per Ring) or ringIds[] in one call, all or none, answering memberships[] (S-23 S18, the stopgap can go); the qrToken calls work 10 minutes after the scan; Connect by a code with auto-accept on answers ACCEPTED (BI-16)
