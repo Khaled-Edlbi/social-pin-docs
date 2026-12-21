@@ -136722,11 +136722,6 @@
         },
         {
           "person": null,
-          "text": "S-23 S20, GET /rings/shared-with-me rows carry the person's userId and whether they are in one of my Rings (proposed inMyRings) (D-65; the route is BD-11's code)",
-          "to": "frontend-requirements:connections"
-        },
-        {
-          "person": null,
           "text": "S-23 Introduce (D-38, MVP), POST /connections/introductions { userId, toUserId, note? } (proposed), two of my connections, no Ring name or id; what the two people see waits on S-23's answer",
           "to": "frontend-requirements:connections"
         }
