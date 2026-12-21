@@ -3,7 +3,8 @@ id: B-36
 type: bug
 module: connections
 feature: connections
-status: ready
+status: done
+resolution: fixed
 priority: high
 effort: S
 foundOn: "BI-16 Connections Backend Integration"
@@ -14,14 +15,12 @@ related: ["BI-16 Connections Backend Integration", "BD-14 Connections Backend De
 pending: []
 created: 2026-12-21
 updated: 2026-12-21
-tags: [bug, bug/ready, module/connections, priority/high]
+tags: [bug, bug/done, module/connections, priority/high, resolution/fixed]
 ---
 
-# 📨 B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
+# ✅ B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
 
-> ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-12-21): /qa: the fix is on backend local main 5e40fab (merge of connections/F-14/pin-name-core-ring 8237574, not pushed); typecheck clean, 2256/2256 unit tests; ready to re-test on main and close
-
-**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** Done · **Resolution:** fixed · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-15 Connections QA Backend]] row C7, on build backend `main` `312cff2` (local, not pushed).
 
@@ -62,12 +61,13 @@ Output of `node scripts/build-tree.mjs --impact B-36` when the bug was filed: th
 
 ## Definition of done
 
-- [ ] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
-- [ ] The QA row that found it re-run against the fix, on a named build
-- [ ] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
-- [ ] `node scripts/build-tree.mjs` run; tree, board and backlog committed
+- [x] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
+- [x] The QA row that found it re-run against the fix, on a named build
+- [x] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
+- [x] `node scripts/build-tree.mjs` run; tree, board and backlog committed
 
 ## Log
 
 - 2026-12-21 · filed with --scaffold bug, found against BI-16 Connections Backend Integration, from QB-15 row C7 on backend `main` `312cff2`
 - 2026-12-21 · re-test · build `cac4c83` (local throwaway `qa/retest-b35-b36`: `312cff2` plus the fix branches `badge/F-18/strict-booleans` @ `c1ad4fb` and `connections/F-14/pin-name-core-ring` @ `8237574`, not on `main`), localhost:3122, Node 22.22.2, throwaway database dropped · **passed**: a stranger whose Core card opens reads relationship by Pin name 200 (`NONE` before any request, `DECLINED` with the request's id after a decline, the same as by `qrToken`) and blocks by Pin name 201 (then the card, the relationship and the owner's view of them answer the one 404; an unblock opens both cards again). The switch off, a block by the owner, a deleted and a suspended owner answer the 404 body of an unknown Pin name (3–6 ms, no floor on this path), and no block row is written. A member unchanged; Connect by Pin name unchanged (follows the find-me switch). Not closed: the fix is not on backend `main` yet; it closes once `/backend` merges it and sets this bug `ready`, on the user's word.
+- 2026-12-21 · `tickets/qa/M-02-connections/F-14-connections/B-36-closed` · **closed**, `done`, `resolution: fixed`, on khaled's word · the fix is on backend local `main` `5e40fab` (merge of `connections/F-14/pin-name-core-ring` `8237574`, not pushed), set `ready` by `/backend` ([[BD-14 Connections Backend Delivery]], [[BI-16 Connections Backend Integration]] describe it). Confirmed the merged code is the code re-tested on `cac4c83`: `322aea8..5e40fab` and `312cff2..8237574` carry the same patch (`git patch-id`), both based on `312cff2`; typecheck clean and 2256/2256 unit tests on the merged `main` (fix session). No live API run on `5e40fab` itself. [[QB-15 Connections QA Backend]] C7 → passing.
