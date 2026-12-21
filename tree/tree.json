@@ -8859,6 +8859,7 @@
         "story:files",
         "story:post-event",
         "story:ring-projection",
+        "story:widgets",
         "task:B-07",
         "task:B-08"
       ],
@@ -9474,6 +9475,7 @@
         "feature:ring-access",
         "feature:ring-projection",
         "feature:view-as",
+        "feature:widgets",
         "needs-decision:ND-16",
         "task:B-07",
         "task:B-17"
@@ -9496,6 +9498,7 @@
         "qa-backend:view-as",
         "story:files",
         "story:view-as",
+        "story:widgets",
         "task:B-07",
         "task:B-17"
       ],
@@ -9853,6 +9856,7 @@
         "story:ring-access",
         "story:ring-projection",
         "story:view-as",
+        "story:widgets",
         "task:B-07",
         "task:B-17",
         "task:B-28",
@@ -10743,7 +10747,7 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15775,
+    "edges": 15777,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -94664,7 +94668,22 @@
     {
       "from": "story:widgets",
       "kind": "related",
+      "to": "decision:D-56"
+    },
+    {
+      "from": "story:widgets",
+      "kind": "related",
       "to": "feature:gemma"
+    },
+    {
+      "from": "story:widgets",
+      "kind": "related",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "story:widgets",
+      "kind": "related",
+      "to": "story:meetings"
     },
     {
       "from": "task:B-01",
@@ -132395,11 +132414,6 @@
       "to": "needs-decision:ND-10"
     },
     {
-      "from": "story:widgets",
-      "kind": "wikilink",
-      "to": "feature:meetings"
-    },
-    {
       "from": "task:B-01",
       "kind": "wikilink",
       "to": "frontend-delivery:account"
@@ -150265,6 +150279,7 @@
         "qa-backend:ring-projection",
         "story:ring-projection",
         "frontend-requirements:widgets",
+        "story:widgets",
         "frontend-requirements:companies"
       ],
       "release": null,
@@ -153961,7 +153976,8 @@
         "project:api-conventions",
         "project:spec-map",
         "story:event-analytics",
-        "frontend-requirements:widgets"
+        "frontend-requirements:widgets",
+        "story:widgets"
       ],
       "release": null,
       "resolution": null,
@@ -187326,7 +187342,8 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "story:rings"
+        "story:rings",
+        "story:widgets"
       ],
       "release": null,
       "resolution": null,
@@ -189293,14 +189310,20 @@
         "frontend-requirements:view-as",
         "frontend-delivery:widgets",
         "decision:D-03",
-        "feature:gemma"
+        "feature:gemma",
+        "story:meetings",
+        "feature:meetings",
+        "decision:D-56"
       ],
       "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [
+        "s14",
+        "s31",
         "s36",
-        "s37"
+        "s37",
+        "s44"
       ],
       "status": "approved",
       "summary": "A Ring owner wants a Ring to do more than list facts: show availability for a meeting, a way to pay, what they are playing, a testimonial, a map, a gallery. Widgets are blocks on a Ring's…",
@@ -189313,7 +189336,7 @@
       "task": null,
       "title": "S-20 Widgets Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "task:B-01": {
       "affects": [
