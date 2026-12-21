@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ Ring Access Engine · Frontend Delivery
 
+> ⚠ Affected by [[BD-08 Ring Access Engine Backend Delivery]] (2026-12-21): On backend local main 312cff2: a signed-in stranger reads the Core Ring on GET /views/pin/:pinName while coreRingOpenToStrangers is on (on by default, GET / PATCH /users/me); off, blocked or unknown is the one 404 (BI-05)
+
 **Feature:** [[F-08 Ring Access Engine]] · **Status:** Done · **Built from:** [[BI-05 Ring Access Engine Backend Integration]] · **Against:** [[S-15 Ring Access Engine Story]] · **Requirements:** [[FR-08 Ring Access Engine Frontend Requirements]] · **QA:** [[Ring Access Engine QA Frontend]]
 
 The engine has no screen of its own: this note is where the client keeps its promises, on `social_pin` `rings/F-11/honest-rings` @ `0005f00` (2026-11-09), on `main` since 2026-11-24 at `866240a`. Shared with me as people (`1f3a88d`, 2026-11-01, on `main`); someone's card on the dark card (`eb9bdc4`, on `main`); the card read again when the app comes back (`2a10750`); View as from the view route with its expired state (`f801aaa`). The QA checklist is `test/features/rings/access_refresh_test.dart` and `test/features/ring_detail/view_as_test.dart` in the client.

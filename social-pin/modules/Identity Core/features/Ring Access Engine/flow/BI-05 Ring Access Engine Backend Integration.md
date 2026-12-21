@@ -7,7 +7,7 @@ status: current
 scope: feature
 screens: []
 created: 2026-10-15
-updated: 2026-12-01
+updated: 2026-12-21
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -27,6 +27,8 @@ The engine has no endpoints of its own; it is what decides every `/views` answer
 - **Both windows count.** A viewer loses access when the Ring's `expiresAt` passes **or** the membership's does, and gains it only when both `startsAt` have passed. Expiry is exclusive: at the instant of `expiresAt` the Ring is already closed.
 - **A block is mutual.** Neither party sees the other, whatever Rings they still share. (Nothing can create a block yet: [[S-23 Connections Story|Connections · S25]].)
 - **The owner always sees their own Rings** on `/views/ring/:ringId` while they are live, and always edits them, live or not.
+- **A stranger may open a Core Ring** (S-15 S9, [[D-62 Signed-in people may open a stranger's Core Ring|D-62]], since backend local `main` `312cff2`). On `GET /views/pin/:pinName` only, a signed-in person in none of the owner's Rings, with no block either way, gets the owner's live **Core (default) Ring**, read-only, while the owner's switch is on. A member always gets the Ring they were put in first, never the Core Ring. Switch off, blocked, or no live Core Ring: the same one 404 as an unknown Pin name. `GET /views/ring/:ringId` and the perspectives stay members-only. Discover's `canOpenCard` follows the same rule ([[BI-19 Discover Hub & Search Backend Integration|BI-19]]).
+- **The switch** is `coreRingOpenToStrangers` on `GET /users/me` and `PATCH /users/me { coreRingOpenToStrangers: boolean }` (`true` / `false` only): **on by default** for every account, old ones included; the app shows it in Me › Privacy as "Strangers can see my Core Ring", beside "Let people find me by Pin name" (its own field, not merged). Off applies at the next request.
 
 ## What the client must do
 
@@ -48,6 +50,10 @@ Delegated admins (`RingAdmin`, [[F-16 Delegated Admins]]) are checked per route,
 - Build a second permission model: no local "can this user see X" logic beyond reading the server's answer.
 - Surface which Ring a viewer is in, or that a membership row exists.
 - Distinguish the three 404 causes on `/views`.
+
+## Log
+
+- 2026-12-21 · `docs/backend/M-01-identity/F-08-ring-access/BD-08-core-ring-open-to-strangers` · checked against backend local `main` `312cff2` (not pushed): a stranger's Core Ring on `GET /views/pin/:pinName` and the switch `coreRingOpenToStrangers` on `GET` / `PATCH /users/me`, on by default (S-15 S9, D-62)
 
 ## Related frontend notes
 

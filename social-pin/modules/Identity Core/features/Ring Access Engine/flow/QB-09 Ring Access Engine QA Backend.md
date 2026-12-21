@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 
 # 🧪 Ring Access Engine · QA Backend
 
+> ⚠ Affected by [[BD-08 Ring Access Engine Backend Delivery]] (2026-12-21): S-15 S9 shipped on backend local main 312cff2: coreRingOpenToStrangerFilter, resolvePinViewAccess on /views/pin (members never fall back), switch coreRingOpenToStrangers default true (migration 20261221150200); not run by QA yet
+
 > Blocked by default until [[BD-08 Ring Access Engine Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-08 Ring Access Engine]] · **Verifies:** [[BD-08 Ring Access Engine Backend Delivery]] against [[S-15 Ring Access Engine Story]] and [[FR-08 Ring Access Engine Frontend Requirements]], with the contract of [[BI-05 Ring Access Engine Backend Integration]] · **Verdict:** 🟢 Passing · 2026-11-09 · backend `main @ d8267d3` · 58 of 58 delivered rows as expected (B58, D-15, now built and passing); 2 rows waiting on a decision, 1 not built
