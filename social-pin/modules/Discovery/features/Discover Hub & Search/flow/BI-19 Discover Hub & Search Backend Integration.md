@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/discovery, layer
 
 # 🔌 Discover Hub & Search · Backend Integration
 
+> ⚠ Affected by [[QB-18 Discover Hub & Search QA Backend]] (2026-12-21): /backend: QB-18 on backend local main 312cff2 (2026-12-21), passing (B67-B69). The relationship route 'needs a card that opens': a stranger's Core card now opens, yet relationship by Pin name still answers 404 for it, B-36 (filed against BI-16)
+
 > ⚠ Affected by [[QB-18 Discover Hub & Search QA Backend]] (2026-11-25): /backend: third run on backend main 198d76f, passing; Connect from every NONE row confirmed live (B43), B-30 closed. The first paragraph's 'QA's re-test of it is pending' and 'Checked by QB-18 on main @ e83682d' are out of date
 
 **Feature:** [[F-19 Discover Hub & Search]] · **Backend:** [[BD-19 Discover Hub & Search Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]], [[BI-09 View As & Pin Views Backend Integration]], [[BI-16 Connections Backend Integration]]
