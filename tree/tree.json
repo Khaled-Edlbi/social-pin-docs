@@ -78,6 +78,7 @@
     "B-32 A live PinCast outlives its session": "task:B-32",
     "B-33 A request is tagged with the event when the other person is not at it": "task:B-33",
     "B-34 Discoverable switch turns on for any string": "task:B-34",
+    "B-35 Badge and static code switches turn on for any value": "task:B-35",
     "BD-01 Account Backend Delivery": "backend-delivery:account",
     "BD-02 Auth & Sign-up Backend Delivery": "backend-delivery:auth",
     "BD-03 Counts Backend Delivery": "backend-delivery:counts",
@@ -570,6 +571,7 @@
     "B-32": "task:B-32",
     "B-33": "task:B-33",
     "B-34": "task:B-34",
+    "B-35": "task:B-35",
     "BD-01": "backend-delivery:account",
     "BD-02": "backend-delivery:auth",
     "BD-03": "backend-delivery:counts",
@@ -6712,6 +6714,26 @@
       ],
       "owner": null
     },
+    "PATCH /api/v1/qr/static/:id": {
+      "containers": [
+        "task:B-35"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-35"
+      ],
+      "owner": null
+    },
+    "PATCH /api/v1/rings/:ringId/qr": {
+      "containers": [
+        "task:B-35"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-35"
+      ],
+      "owner": null
+    },
     "PATCH /businesses/:id": {
       "containers": [
         "feature:exhibitor",
@@ -7007,6 +7029,16 @@
       ],
       "owner": "feature:badge-qr"
     },
+    "PATCH /rings/<ringId>/qr": {
+      "containers": [
+        "task:B-35"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-35"
+      ],
+      "owner": null
+    },
     "PATCH /users/me": {
       "containers": [
         "decision:D-20",
@@ -7018,7 +7050,8 @@
         "project:spec-map",
         "task:B-01",
         "task:B-25",
-        "task:B-29"
+        "task:B-29",
+        "task:B-35"
       ],
       "kind": "endpoint",
       "notes": [
@@ -7043,7 +7076,8 @@
         "story:account",
         "task:B-01",
         "task:B-25",
-        "task:B-29"
+        "task:B-29",
+        "task:B-35"
       ],
       "owner": "feature:account"
     },
@@ -7070,6 +7104,16 @@
         "story:operator-panel"
       ],
       "owner": "feature:operator-panel"
+    },
+    "POST /api/v1/qr/static": {
+      "containers": [
+        "task:B-35"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-35"
+      ],
+      "owner": null
     },
     "POST /auth/change-password": {
       "containers": [
@@ -8414,6 +8458,16 @@
       ],
       "owner": null
     },
+    "POST /rings/<ringId>/qr": {
+      "containers": [
+        "task:B-35"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "task:B-35"
+      ],
+      "owner": null
+    },
     "POST /rings/invitations/:id/accept": {
       "containers": [
         "feature:exhibitor",
@@ -9666,7 +9720,8 @@
         "needs-decision:ND-35",
         "needs-decision:ND-59",
         "needs-decision:ND-60",
-        "needs-decision:ND-61"
+        "needs-decision:ND-61",
+        "task:B-35"
       ],
       "kind": "screen",
       "notes": [
@@ -9686,7 +9741,8 @@
         "needs-decision:ND-60",
         "needs-decision:ND-61",
         "qa-backend:badge-qr",
-        "story:badge-qr"
+        "story:badge-qr",
+        "task:B-35"
       ],
       "owner": null
     },
@@ -9888,7 +9944,8 @@
         "feature:ring-invitations",
         "needs-decision:ND-10",
         "needs-decision:ND-12",
-        "needs-decision:ND-35"
+        "needs-decision:ND-35",
+        "task:B-35"
       ],
       "kind": "screen",
       "notes": [
@@ -9910,7 +9967,8 @@
         "qa-backend:ring-invitations",
         "story:badge-qr",
         "story:connections",
-        "story:ring-invitations"
+        "story:ring-invitations",
+        "task:B-35"
       ],
       "owner": null
     },
@@ -9941,7 +9999,8 @@
         "task:B-07",
         "task:B-17",
         "task:B-28",
-        "task:B-30"
+        "task:B-30",
+        "task:B-35"
       ],
       "kind": "screen",
       "notes": [
@@ -10011,7 +10070,8 @@
         "task:B-07",
         "task:B-17",
         "task:B-28",
-        "task:B-30"
+        "task:B-30",
+        "task:B-35"
       ],
       "owner": null
     },
@@ -10318,7 +10378,8 @@
         "feature:event-ring-auto",
         "feature:events-during",
         "feature:exhibitor",
-        "needs-decision:ND-52"
+        "needs-decision:ND-52",
+        "task:B-35"
       ],
       "kind": "screen",
       "notes": [
@@ -10342,7 +10403,8 @@
         "qa-backend:events-during",
         "story:badge-qr",
         "story:event-ring-auto",
-        "story:events-during"
+        "story:events-during",
+        "task:B-35"
       ],
       "owner": null
     },
@@ -10873,7 +10935,7 @@
   },
   "counts": {
     "blocked": 19,
-    "bugs": 34,
+    "bugs": 35,
     "byKind": {
       "backend-delivery": 48,
       "backend-integration": 24,
@@ -10887,22 +10949,22 @@
       "qa-backend": 23,
       "qa-frontend": 9,
       "story": 48,
-      "task": 34
+      "task": 35
     },
     "byLayer": {
       "backend": 80,
-      "business": 271,
+      "business": 272,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
-    "concepts": 512,
+    "concepts": 517,
     "decisions": 64,
-    "edges": 15825,
+    "edges": 15852,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
-    "notes": 504,
+    "notes": 505,
     "partial": 27,
     "placeholders": 170,
     "records": 62
@@ -13911,6 +13973,11 @@
       "from": "task:B-34",
       "kind": "affects",
       "to": "qa-backend:exhibitor"
+    },
+    {
+      "from": "task:B-35",
+      "kind": "affects",
+      "to": "qa-backend:badge-qr"
     },
     {
       "from": "backend-delivery:activities",
@@ -18444,6 +18511,14 @@
         "PATCH /users/me",
         "POST /auth/login",
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "backend-delivery:account",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -23789,6 +23864,14 @@
       "to": "task:B-08",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "backend-delivery:discover-hub",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -32070,6 +32153,14 @@
       ]
     },
     {
+      "from": "backend-integration:account",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "backend-integration:auth",
       "kind": "related",
       "to": "backend-delivery:view-as",
@@ -37655,6 +37746,14 @@
       "to": "task:B-08",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "backend-integration:discover-hub",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -51995,6 +52094,14 @@
       "to": "task:B-08",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "frontend-delivery:discover-hub",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -76678,6 +76785,14 @@
       ]
     },
     {
+      "from": "qa-backend:discover-hub",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "qa-backend:event-ring-auto",
       "kind": "related",
       "to": "backend-delivery:companies",
@@ -88165,6 +88280,14 @@
       ]
     },
     {
+      "from": "qa-frontend:account",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "qa-frontend:auth",
       "kind": "related",
       "to": "backend-delivery:companies",
@@ -91136,6 +91259,14 @@
       "to": "task:B-08",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-frontend:discover-hub",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -101135,6 +101266,14 @@
       ]
     },
     {
+      "from": "task:B-25",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "task:B-26",
       "kind": "related",
       "to": "backend-delivery:account",
@@ -101955,6 +102094,14 @@
       "from": "task:B-29",
       "kind": "related",
       "to": "task:B-13"
+    },
+    {
+      "from": "task:B-29",
+      "kind": "related",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
     },
     {
       "from": "task:B-30",
@@ -102831,6 +102978,59 @@
       "from": "task:B-34",
       "kind": "related",
       "to": "story:exhibitor"
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "backend-delivery:badge-qr",
+      "via": [
+        "PATCH /qr/static/:id",
+        "PATCH /rings/:ringId/qr",
+        "POST /qr/static"
+      ]
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "backend-integration:badge-qr",
+      "via": [
+        "PATCH /qr/static/:id",
+        "PATCH /rings/:ringId/qr",
+        "POST /qr/static"
+      ]
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "PATCH /qr/static/:id",
+        "PATCH /rings/:ringId/qr",
+        "POST /qr/static"
+      ]
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "PATCH /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "qa-backend:badge-qr"
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "story:badge-qr"
+    },
+    {
+      "from": "task:B-35",
+      "kind": "related",
+      "to": "task:B-34"
     },
     {
       "from": "decision:D-10",
@@ -104051,6 +104251,14 @@
       "from": "decision:D-20",
       "kind": "shares",
       "to": "task:B-29",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "decision:D-20",
+      "kind": "shares",
+      "to": "task:B-35",
       "via": [
         "PATCH /users/me"
       ]
@@ -105975,6 +106183,14 @@
       "to": "task:B-32",
       "via": [
         "POST /auth/logout"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -112198,6 +112414,14 @@
       "to": "task:B-33",
       "via": [
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
       ]
     },
     {
@@ -118671,6 +118895,14 @@
       ]
     },
     {
+      "from": "feature:ring-access",
+      "kind": "shares",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "feature:ring-invitations",
       "kind": "shares",
       "to": "feature:ring-members",
@@ -121069,6 +121301,14 @@
       ]
     },
     {
+      "from": "needs-decision:ND-20",
+      "kind": "shares",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "needs-decision:ND-21",
       "kind": "shares",
       "to": "needs-decision:ND-58",
@@ -122194,6 +122434,14 @@
       ]
     },
     {
+      "from": "project:frontend-api-guide",
+      "kind": "shares",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "project:frontend-contract",
       "kind": "shares",
       "to": "project:frontend-passwordless-migration",
@@ -122606,6 +122854,14 @@
       ]
     },
     {
+      "from": "project:spec-map",
+      "kind": "shares",
+      "to": "task:B-35",
+      "via": [
+        "PATCH /users/me"
+      ]
+    },
+    {
       "from": "project:status-report-2026-10-15",
       "kind": "shares",
       "to": "task:B-02",
@@ -122780,6 +123036,11 @@
       "from": "backend-integration:auth",
       "kind": "tree",
       "to": "task:B-05"
+    },
+    {
+      "from": "backend-integration:badge-qr",
+      "kind": "tree",
+      "to": "task:B-35"
     },
     {
       "from": "backend-integration:discover-hub",
@@ -133340,6 +133601,11 @@
       "from": "task:B-34",
       "kind": "wikilink",
       "to": "feature:exhibitor"
+    },
+    {
+      "from": "task:B-35",
+      "kind": "wikilink",
+      "to": "feature:badge-qr"
     }
   ],
   "emoji": {
@@ -133610,6 +133876,10 @@
     },
     "social-pin/bugs/B-34 Discoverable switch turns on for any string.md": {
       "name": "B-34 Discoverable switch turns on for any string",
+      "type": "bug"
+    },
+    "social-pin/bugs/B-35 Badge and static code switches turn on for any value.md": {
+      "name": "B-35 Badge and static code switches turn on for any value",
       "type": "bug"
     },
     "social-pin/business/Feature Graph.md": {
@@ -135752,6 +136022,7 @@
         "qa-backend:delegated-admins",
         "project:frontend-api-guide",
         "decision:D-25",
+        "task:B-35",
         "needs-decision:ND-20",
         "frontend-requirements:discover-hub",
         "backend-delivery:ring-access",
@@ -136194,6 +136465,7 @@
         "task:B-30",
         "task:B-31",
         "task:B-33",
+        "task:B-35",
         "needs-decision:ND-59",
         "needs-decision:ND-60",
         "needs-decision:ND-61",
@@ -137470,6 +137742,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:linked-accounts",
         "task:B-01",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:ring-access",
@@ -141595,6 +141868,7 @@
         "backend-delivery:account",
         "task:B-02",
         "decision:D-20",
+        "task:B-35",
         "needs-decision:ND-20",
         "frontend-requirements:discover-hub",
         "frontend-delivery:account",
@@ -141923,7 +142197,9 @@
       ],
       "blockedBy": [],
       "card": "BI-15",
-      "children": [],
+      "children": [
+        "task:B-35"
+      ],
       "code": "badge-qr",
       "created": "2026-11-08",
       "deadline": null,
@@ -141947,7 +142223,9 @@
       "labels": [],
       "layer": "backend",
       "module": "discovery",
-      "openBugs": [],
+      "openBugs": [
+        "task:B-35"
+      ],
       "parentTask": null,
       "parents": [
         "feature:badge-qr"
@@ -141960,6 +142238,7 @@
         "task:B-13",
         "task:B-17",
         "task:B-28",
+        "task:B-35",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -143185,6 +143464,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:linked-accounts",
         "task:B-01",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:ring-access",
@@ -152453,6 +152733,7 @@
         "missing": 1,
         "partial": 1,
         "passing": 1,
+        "todo": 1,
         "verified": 6
       },
       "scope": null,
@@ -158326,6 +158607,7 @@
         "story:counts",
         "frontend-requirements:linked-accounts",
         "task:B-01",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "project:spec-map",
@@ -162173,6 +162455,7 @@
         "task:B-30",
         "task:B-31",
         "task:B-33",
+        "task:B-35",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -168497,7 +168780,7 @@
         "missing": 1,
         "partial": 3,
         "passing": 3,
-        "todo": 2,
+        "todo": 3,
         "verified": 9
       },
       "scope": null,
@@ -174610,6 +174893,7 @@
         "task:B-30",
         "task:B-31",
         "task:B-33",
+        "task:B-35",
         "needs-decision:ND-30",
         "decision:D-16",
         "decision:D-30",
@@ -176343,6 +176627,7 @@
         "task:B-03",
         "task:B-17",
         "task:B-28",
+        "task:B-35",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -177619,6 +177904,7 @@
         "story:counts",
         "frontend-requirements:linked-accounts",
         "task:B-01",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "project:spec-map",
@@ -181765,6 +182051,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:linked-accounts",
         "task:B-29",
+        "task:B-35",
         "needs-decision:ND-20",
         "qa-frontend:discover-hub",
         "backend-delivery:ring-access",
@@ -183035,6 +183322,7 @@
         "qa-backend:post-event",
         "project:spec-map",
         "task:B-01",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:account",
@@ -185341,7 +185629,7 @@
         "partial": 27,
         "passing": 24,
         "reference": 32,
-        "todo": 10,
+        "todo": 11,
         "verified": 65
       },
       "scope": null,
@@ -185837,6 +186125,7 @@
       "related": [
         "task:B-17",
         "task:B-28",
+        "task:B-35",
         "needs-decision:ND-35",
         "story:subscription",
         "backend-delivery:connections",
@@ -192564,6 +192853,7 @@
         "story:account",
         "task:B-01",
         "task:B-29",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "backend-delivery:discover-hub",
@@ -192910,6 +193200,7 @@
         "task:B-13",
         "task:B-11",
         "task:B-01",
+        "task:B-35",
         "needs-decision:ND-20",
         "decision:D-20",
         "frontend-delivery:discover-hub",
@@ -193359,6 +193650,7 @@
         "story:exhibitor",
         "qa-backend:exhibitor",
         "frontend-delivery:exhibitor",
+        "task:B-35",
         "qa-frontend:exhibitor"
       ],
       "release": null,
@@ -193383,6 +193675,85 @@
       "title": "B-34 Discoverable switch turns on for any string",
       "unmet": [],
       "updated": "2026-12-03"
+    },
+    "task:B-35": {
+      "affects": [
+        "qa-backend:badge-qr"
+      ],
+      "blockedBy": [],
+      "card": "B-35",
+      "children": [],
+      "code": "B-35",
+      "created": "2026-12-21",
+      "deadline": null,
+      "decision": null,
+      "depends": [],
+      "dir": null,
+      "effectiveStatus": "todo",
+      "effort": "S",
+      "feature": "badge-qr",
+      "foundOn": "BI-15 Badge & QR Backend Integration",
+      "frontendOnly": false,
+      "id": "task:B-35",
+      "inherits": {
+        "release": "feature:badge-qr"
+      },
+      "kind": "task",
+      "label": "Bug",
+      "labels": [
+        "bug"
+      ],
+      "layer": "business",
+      "module": "discovery",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "backend-integration:badge-qr"
+      ],
+      "path": "social-pin/bugs/B-35 Badge and static code switches turn on for any value.md",
+      "pending": [],
+      "priority": "high",
+      "related": [
+        "task:B-25",
+        "task:B-29",
+        "backend-integration:badge-qr",
+        "backend-delivery:badge-qr",
+        "story:badge-qr",
+        "qa-backend:badge-qr",
+        "task:B-34",
+        "frontend-requirements:badge-qr",
+        "project:frontend-api-guide",
+        "backend-delivery:discover-hub",
+        "backend-integration:discover-hub",
+        "frontend-delivery:discover-hub",
+        "qa-backend:discover-hub",
+        "qa-frontend:discover-hub",
+        "backend-delivery:account",
+        "backend-integration:account",
+        "qa-frontend:account"
+      ],
+      "release": "mvp",
+      "resolution": null,
+      "rollup": {},
+      "scope": null,
+      "screens": [
+        "s34",
+        "s43",
+        "s44",
+        "s56"
+      ],
+      "status": "todo",
+      "summary": "The same on the static codes: POST /qr/static { autoAccept: \"false\" } creates the code with auto-accept on, PATCH /qr/static/:id { autoAccept: \"false\" } turns it on, and PATCH /qr/static/:id {…",
+      "tags": [
+        "bug",
+        "bug/todo",
+        "module/discovery",
+        "priority/high"
+      ],
+      "task": null,
+      "title": "B-35 Badge and static code switches turn on for any value",
+      "unmet": [],
+      "updated": "2026-12-21"
     }
   },
   "priorities": [
