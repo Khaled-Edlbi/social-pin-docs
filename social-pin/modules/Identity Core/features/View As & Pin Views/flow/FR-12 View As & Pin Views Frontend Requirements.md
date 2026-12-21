@@ -3,21 +3,23 @@ id: FR-12
 type: frontend-requirements
 module: identity
 feature: view-as
-status: ready
+status: approved
 scope: feature
 screens: [s10, s31, s44, s62]
+approvedBy: "khaled"
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 depends: ["S-19 View As & Pin Views Story"]
 affects: ["BD-12 View As & Pin Views Backend Delivery"]
 related: ["D-62 Signed-in people may open a stranger's Core Ring", "S-15 Ring Access Engine Story", "FR-08 Ring Access Engine Frontend Requirements", "FR-19 Discover Hub & Search Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "BI-09 View As & Pin Views Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "ND-12 What the badge QR encodes", "ND-22 Public web page by Pin name", "ND-10 How Connect addresses the scanned person", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "S-23 Connections Story", "S-37 Badge & QR Story", "S-20 Widgets Story", "S-87 Error Contract Story", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /rings", "BD-10 Ring Projection Backend Delivery", "BI-15 Badge & QR Backend Integration", "D-15 Several Rings per connection, remove or disconnect", "FD-17 View As & Pin Views Frontend Delivery", "GET /views/qr/:token", "BI-16 Connections Backend Integration", "D-10 Connect sends what the requester already has", "E_AUTH_03", "E_AUTH_04", "E_USER_01"]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # 📨 View As & Pin Views · Frontend Requirements
 
-**Feature:** [[F-12 View As & Pin Views]] · **Status:** Ready, 2026-11-15 (the backend's four review points of 2026-11-05 answered); a stranger's Core Ring and the main button on the views added 2026-12-21 · **Story:** [[S-19 View As & Pin Views Story]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
+**Feature:** [[F-12 View As & Pin Views]] · **Status:** Approved 2026-12-21 by the backend (khaled): ready since 2026-11-15 (the backend's four review points of 2026-11-05 answered), with a stranger's Core Ring and the main button on the views added 2026-12-21 · **Story:** [[S-19 View As & Pin Views Story]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
 
 > **The backend's review of 2026-11-05 (backend `main` f186ba1), answered 2026-11-15.** (1) 401: the plain 401 with no code, `E_AUTH_04` (wrong scope), `E_AUTH_03` (suspended) and `E_USER_01` (deleted) are rows in *Error states*. (2) 400: a malformed Pin name answers the same 404 as an unknown one; only a malformed `ringId` or `userId` is a 400. (3) The photo row: the view carries no `avatarFileId` since backend `main` `cb95a39` (2026-11-08). (4) The S-23 links point at Connections · S2–S4 (Connect), S13 (Block) and S8–S12 (Shared with me); *Blocked by* says the signed links are built. The screens below are also brought to the app as built (social_pin `rings/F-11/honest-rings` @ `778d9b4`, [[FD-17 View As & Pin Views Frontend Delivery]]).
 
@@ -147,3 +149,4 @@ Branch on `ErrorCode` where the body carries one, else on status and endpoint ([
 ## Log
 
 - 2026-12-21 · flagged [[BD-12 View As & Pin Views Backend Delivery]]: a stranger's Core Ring on GET /views/pin/:pinName (S-15 S9) and primaryAction on the view responses (S-17 S12) added to the ready list
+- 2026-12-21 · `tickets/backend/M-01-identity/F-12-view-as/FR-12-accepted` · approved by the backend (khaled): the ✅ rows hold on backend `main` `f288a31`; the stranger's Core Ring matches D-62 (only by Pin name, no perspectives, no Ring view) and the main button D-56. Both are `pending` on [[BD-12 View As & Pin Views Backend Delivery]]; the browser page and widgets stay with [[S-37 Badge & QR Story]] and [[S-20 Widgets Story]]
