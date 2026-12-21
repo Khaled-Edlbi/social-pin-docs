@@ -8,21 +8,19 @@ scope: feature
 screens: [s10, s31, s44, s62]
 depends: ["BD-12 View As & Pin Views Backend Delivery", "S-19 View As & Pin Views Story"]
 affects: ["BI-09 View As & Pin Views Backend Integration"]
-related: ["BI-09 View As & Pin Views Backend Integration", "FR-12 View As & Pin Views Frontend Requirements", "D-16 Files load from signed links that expire in 15 minutes", "BD-08 Ring Access Engine Backend Delivery", "BD-10 Ring Projection Backend Delivery", "BI-07 Ring Projection Backend Integration", "S-17 Ring Projection Story", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "D-15 Several Rings per connection, remove or disconnect", "BI-03 Files Upload Backend Integration", "QB-06 Files Upload QA Backend", "S-87 Error Contract Story", "B-17 A new Ring answers 404 to its own owner until its projection is opened", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /files/content/:token", E_AUTH_03, E_USER_01, E_FILE_01]
+related: ["BI-09 View As & Pin Views Backend Integration", "FR-12 View As & Pin Views Frontend Requirements", "D-16 Files load from signed links that expire in 15 minutes", "BD-08 Ring Access Engine Backend Delivery", "BD-10 Ring Projection Backend Delivery", "BI-07 Ring Projection Backend Integration", "S-17 Ring Projection Story", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "D-15 Several Rings per connection, remove or disconnect", "BI-03 Files Upload Backend Integration", "QB-06 Files Upload QA Backend", "S-87 Error Contract Story", "B-17 A new Ring answers 404 to its own owner until its projection is opened", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", "GET /files/content/:token", "GET /views/qr/:token", "D-56 The main button uses a contact detail on its Ring", "D-62 Signed-in people may open a stranger's Core Ring", "QB-13 Ring Projection QA Backend", "QB-09 Ring Access Engine QA Backend", E_AUTH_03, E_USER_01, E_FILE_01]
 pending: ["[[BD-12 View As & Pin Views Backend Delivery]]: row B32 re-run once BD-08 decides what a non-member gets for an expired Ring"]
 unmet: []
 created: 2026-11-05
-updated: 2026-11-08
+updated: 2026-12-21
 tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 ---
 
 # 🧪 View As & Pin Views · QA Backend
 
-> ⚠ Affected by [[BD-12 View As & Pin Views Backend Delivery]] (2026-12-21): A stranger's Core Ring on /views/pin and primaryAction on every view shipped on backend local main 312cff2; not run by QA yet
-
 > Blocked by default until [[BD-12 View As & Pin Views Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-12 View As & Pin Views]] · **Verifies:** [[BD-12 View As & Pin Views Backend Delivery]] against [[S-19 View As & Pin Views Story]] and [[FR-12 View As & Pin Views Frontend Requirements]], with the shapes and errors of [[BI-09 View As & Pin Views Backend Integration]] · **Verdict:** 🟢 Passing · 2026-11-09 · `main @ d8267d3 · localhost:3112, Node 22.22.2` · 74 of 74 delivered rows as expected, 1 not delivered yet (B32, BD-12 pending)
+**Feature:** [[F-12 View As & Pin Views]] · **Verifies:** [[BD-12 View As & Pin Views Backend Delivery]] against [[S-19 View As & Pin Views Story]] and [[FR-12 View As & Pin Views Frontend Requirements]], with the shapes and errors of [[BI-09 View As & Pin Views Backend Integration]] · **Verdict:** 🟢 Passing · 2026-12-21 · `main @ 312cff2 (local) · localhost:3121, Node 22.22.2` · B76–B79 4 of 4 as expected · earlier 2026-11-09 · `main @ d8267d3 · localhost:3112, Node 22.22.2` · 74 of 74 delivered rows as expected, 1 not delivered yet (B32, BD-12 pending)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -59,7 +57,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B8 | Omar, in Sara's default *My Ring*, but put in *E-commerce Clients* first ([[D-15 Several Rings per connection, remove or disconnect]]) | `GET /views/pin/SaraAz` | 200, the Ring he was **put in first** (*E-commerce Clients*), **not the default** | ✅ |
 | B9 | the organizer, put in *Family* first, then *E-commerce Clients* (the older Ring) | `GET /views/pin/SaraAz` | 200, the Ring they were put in first (*Family*), not the oldest Ring | ✅ |
 | B10 | the organizer | `GET /views/pin/saraaz` | 200, the same view as B9 (*Family*): the handle is matched normalised | ✅ |
-| B11 | the admin, in none of Sara's Rings | `GET /views/pin/SaraAz` | 404 `E_RING_ACCESS_01` "This profile is not shared with you" | ✅ |
+| B11 | the admin, in none of Sara's Rings, and (since S-15 S9, 2026-12-21) Sara's *Core Ring open to strangers* switched **off** | `GET /views/pin/SaraAz` | 404 `E_RING_ACCESS_01` "This profile is not shared with you"; with the switch on (the default) a stranger gets her Core Ring (B78) | ✅ (switch off: QB-09 B65 on `312cff2`) |
 | B12 | the admin | `GET /views/pin/NoSuchPinXyz` | 404, **the same body as B11** apart from `path` and `timestamp` | ✅ |
 | B13 | the admin | `GET /views/pin/!!bad%20name` | 404, the same body as B11 apart from `path` and `timestamp` (no route validates a Pin name) | ✅ |
 | B14 | Sara blocked the organizer | the organizer: `GET /views/pin/SaraAz` | 404, the same body as B11 apart from `path` and `timestamp` | ✅ |
@@ -113,7 +111,7 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 
 | # | Given | When | Then | Checked |
 |---|---|---|---|---|
-| B46 | Omar's view of *E-commerce Clients* (B20) | its keys | exactly `pinName`, `displayName`, `nickname`, `headline`, `role`, `company`, `location`, `bio`, `avatarUrl`, `themeConfig`, `birthdate`, `gender`, `maritalStatus`, `email`, `phone`, `links`, `infoBlocks`, `widgets`, `attachments`: **no `avatarFileId`, no `ringId`, no owner `userId`, no `profileId`, no membership, no `show*` flag or field mode, no Ring name** | ✅ |
+| B46 | Omar's view of *E-commerce Clients* (B20) | its keys | exactly `pinName`, `displayName`, `nickname`, `headline`, `role`, `company`, `location`, `bio`, `avatarUrl`, `themeConfig`, `birthdate`, `gender`, `maritalStatus`, `email`, `phone`, `links`, `infoBlocks`, `widgets`, `attachments`, and since S-17 S12 `primaryAction` (B76): **no `avatarFileId`, no `ringId`, no owner `userId`, no `profileId`, no membership, no `show*` flag or field mode, no Ring name** | ✅ |
 | B47 | the same body | search it for the Ring's id, Sara's user id, her profile id | none of them appears anywhere | ✅ |
 | B48 | *E-commerce Clients* shows email and phone | Omar's view | `email`, `phone` set; `birthdate`, `gender`, `maritalStatus` `null` though the profile has all three | ✅ |
 | B49 | *Family* shows phone and birthdate | Omar's view | `phone`, `birthdate` set; `email`, `gender`, `maritalStatus` `null` | ✅ |
@@ -139,6 +137,17 @@ Expected behaviour of the API, as artefacts a person can check a build against: 
 | B71 | Sara sets `showHeadline: true` on both again | the same two reads | *E-commerce Clients*: "Wholesale desk lead" again (the own value was kept while off); *Family*: follows "Head of GCC operations" again | ✅ |
 | B72 | B71 | the view's keys; Sara's `GET /rings/<E-commerce Clients>/projection` | the view has no `show*`, mode or follow key: nothing tells a viewer whether a value is the Ring's own or the main one. The owner's projection carries `showHeadline: true`, its own `headline` and the `headlineMode`, `roleMode`, `companyMode`, `locationMode`, `bioMode`, `photoMode` keys | ✅ |
 | B73 | *Family* has no photo of its own; Sara sets a main-profile photo (`PATCH /profiles/:id` `avatarFileId`) | the organizer reads *Family* | `avatarUrl` set, the main photo, and it loads with no token (200 `image/png`); no `avatarFileId`, and the file id appears nowhere in the body | ✅ |
+
+### The main button and the stranger's Core Ring — S-17 S12, S-15 S9 on views (run 2026-12-21 on `312cff2`)
+
+Added 2026-12-21 from [[BD-12 View As & Pin Views Backend Delivery]]: the main button resolved on every view ([[D-56 The main button uses a contact detail on its Ring|D-56]], set and checked on [[QB-13 Ring Projection QA Backend]] B147–B154), and the Core Ring a signed-in stranger reads on `/views/pin` ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]], access checked on [[QB-09 Ring Access Engine QA Backend]] B62–B70).
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B76 | a member of a Ring with a button set | `GET /views/ring/:ringId`, `GET /views/pin/:pinName`, `GET /views/qr/:token`, each entry of `GET /views/user/:userId/perspectives` | each carries `primaryAction` with exactly `type`, `linkType`, `label`, `value` | ✅ |
+| B77 | the same Ring, EMAIL as its button | the owner's View as and the member's view | the same body, `primaryAction` included | ✅ |
+| B78 | a stranger, signed in, the owner's switch on, the Core Ring's button EMAIL | `GET /views/pin/<owner>` | 200, the Core Ring's view in the same shape as B46, with the Core Ring's own `primaryAction` (`mailto:…`) | ✅ |
+| B79 | a Ring left on Connect | any view | `primaryAction: { type: "CONNECT", linkType: null, label: null, value: null }` | ✅ |
 
 ### Signed links on the view — D-16
 
@@ -181,7 +190,7 @@ stateDiagram-v2
 | account suspended | all three | 401 | `E_AUTH_03` | "Account is not active" | — | B5 |
 | account deleted | all three | 404 | `E_USER_01` | "User not found" | — | B6 |
 | no such Pin name, malformed Pin name | pin | 404 | `E_RING_ACCESS_01` | "This profile is not shared with you" | not shared, blocked | B12, B13 |
-| not shared (not a member, membership expired) | pin, ring | 404 | `E_RING_ACCESS_01` | "This profile is not shared with you" | no such Pin, blocked | B11, B22, B25 |
+| not shared (not a member, membership expired; on pin, a stranger only while the owner's Core Ring switch is off) | pin, ring | 404 | `E_RING_ACCESS_01` | "This profile is not shared with you" | no such Pin, blocked | B11, B22, B25 |
 | blocked, either way | pin, ring | 404 | `E_RING_ACCESS_01` | "This profile is not shared with you" | no such Pin, not shared | B14, B15, B23 |
 | nothing shared, blocked, unknown user | perspectives | 200 | — | `[]` | — | B38, B39, B43 |
 | Ring expired, not started, deleted, unknown id | ring | 404 | `E_RING_ACCESS_02` | "Ring is not available" | the owner's and the member's are one body | B26–B30 |
@@ -202,6 +211,7 @@ stateDiagram-v2
 
 ## Verdict
 
+- Run on: 2026-12-21 · build: backend local `main @ 312cff2` (not pushed; typecheck clean, unit tests 2169 of 2169), `localhost:3121`, Node 22.22.2, throwaway database `social_pin_qa_20261221` (migrated, seeded, dropped) · result: 🟢 passing, B76–B79 4 of 4 as expected · failing rows: none · story parts unmet: none · bugs: none. B11 reworded for S-15 S9 (a stranger is refused only with the switch off) and B46's key list takes `primaryAction`; the other rows are not re-run and stand from 2026-11-09. B32 stays not delivered yet (BD-12 pending).
 - Run on: 2026-11-09 · build: `main @ d8267d3 · localhost:3112, Node 22.22.2`, a fresh throwaway database `social_pin_qa_f12` (seeded, then dropped) · result: 🟢 passing, 74 of 74 delivered rows as expected · failing rows: none · not delivered yet: B32 (BD-12 pending, not a failure) · story parts unmet: none · bugs: none open.
 - The order rows follow S-19 S4/S5 as changed on 2026-11-09 by [[D-15 Several Rings per connection, remove or disconnect]]: a viewer's `/views/pin` and perspectives go by the order they were put in a Ring. B8, B9, B10, B16, B17, B18, B25, B36, B42 and B69 were rewritten. B74 (the owner's own lookup follows her default) and B75 (a later membership goes last) are new.
 - 72 rows were re-run on `d8267d3`: every `/views/*` row, auth, shape, the S10 rows and links B57–B61. B62 and B63 (the 15-minute link expiry) were not waited out again and stand from the 2026-11-05 run. `file-link.service.ts`, which signs the links and sets their 15-minute lifetime, has not changed since `12172c6`.
@@ -215,3 +225,4 @@ stateDiagram-v2
 - 2026-11-08 · re-run on `main @ e483d49` (localhost:3112, fresh throwaway database `social_pin_qa_f12`): 63 of 63 delivered rows as expected. B33, B34 and B45 now pass; B64 and B65 added (a viewer in the new Ring alone; reads write no projection row). B-17 closed on its own branch. Status → passing. B32 and B56 stay not delivered yet (BD-12 pending)
 - 2026-11-08 · re-run on `main @ cb95a39` (localhost:3112, fresh throwaway database `social_pin_qa_f12`): 72 of 72 delivered rows as expected. B56 is now a real row and passes (no file id on any `/views/*` route; the owner's projection keeps `avatarFileId`). B46's key list now has `headline`, `role`, `company`, `location` and no `avatarFileId`. S-17 S10 rows B66–B73 added: follow, own and off for `headline` on two Rings, each read by its own member, plus the main photo. B56 removed from `pending`. Cleared the [[BD-10 Ring Projection Backend Delivery]] and [[BD-12 View As & Pin Views Backend Delivery]] flags. B32 stays not delivered yet (BD-12 pending)
 - 2026-11-09 · re-run on `main @ d8267d3` (localhost:3112, fresh throwaway database `social_pin_qa_f12`): 74 of 74 delivered rows as expected. The order rows follow D-15 (S-19 S4/S5, 2026-11-09): B8, B9, B10, B16, B17, B18, B25, B36, B42 and B69 rewritten to the order the viewer was put in a Ring. Added B74 (the owner's own lookup follows her default) and B75 (a later membership goes last). Cleared the [[S-19 View As & Pin Views Story]] flag. B32 stays not delivered yet (BD-12 pending)
+- 2026-12-21 · `docs/qa/M-01-identity/F-12-view-as/QB-14-passing-312cff2` · B76–B79 added (the main button on every view, the stranger's Core Ring) and run on backend local `main @ 312cff2`: 4 of 4 as expected; B11 and B46 reworded; stays passing (Partial on B32). The BD-12 flag cleared.

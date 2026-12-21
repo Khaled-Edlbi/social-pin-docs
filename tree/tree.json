@@ -6230,6 +6230,16 @@
       ],
       "owner": null
     },
+    "GET /views/pin/<owner>": {
+      "containers": [
+        "feature:view-as"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "qa-backend:view-as"
+      ],
+      "owner": null
+    },
     "GET /views/pin/<pin>": {
       "containers": [
         "task:B-36"
@@ -6481,6 +6491,7 @@
         "qa-backend:badge-qr",
         "qa-backend:connections",
         "qa-backend:events-during",
+        "qa-backend:view-as",
         "story:badge-qr",
         "story:connections"
       ],
@@ -11046,9 +11057,9 @@
       "qa": 32,
       "shared": 10
     },
-    "concepts": 523,
+    "concepts": 524,
     "decisions": 64,
-    "edges": 15966,
+    "edges": 15972,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18535,7 +18546,8 @@
       "to": "qa-backend:view-as",
       "via": [
         "E_AUTH_03",
-        "E_USER_01"
+        "E_USER_01",
+        "GET /views/qr/:token"
       ]
     },
     {
@@ -19838,6 +19850,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -21648,7 +21661,8 @@
       "kind": "related",
       "to": "qa-backend:view-as",
       "via": [
-        "GET /views/pin/:pinName"
+        "GET /views/pin/:pinName",
+        "GET /views/qr/:token"
       ]
     },
     {
@@ -33426,6 +33440,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -35603,6 +35618,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/user/:userId/perspectives"
       ]
     },
@@ -46152,6 +46168,7 @@
       "via": [
         "GET /files/content/:token",
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -50596,7 +50613,8 @@
       "kind": "related",
       "to": "qa-backend:view-as",
       "via": [
-        "GET /views/pin/:pinName"
+        "GET /views/pin/:pinName",
+        "GET /views/qr/:token"
       ]
     },
     {
@@ -56374,6 +56392,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -59028,6 +59047,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -65222,6 +65242,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -67161,6 +67182,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "POST /rings/:id/default"
       ]
@@ -68726,6 +68748,7 @@
         "E_USER_01",
         "GET /files/content/:token",
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -72584,6 +72607,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -74471,6 +74495,7 @@
       "to": "qa-backend:view-as",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/user/:userId/perspectives"
       ]
     },
@@ -86411,6 +86436,7 @@
       "via": [
         "GET /files/content/:token",
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -87591,10 +87617,19 @@
     {
       "from": "qa-backend:view-as",
       "kind": "related",
+      "to": "backend-delivery:events-during",
+      "via": [
+        "GET /views/qr/:token"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
       "to": "backend-delivery:ring-projection",
       "via": [
         "GET /files/content/:token",
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -87607,6 +87642,7 @@
         "E_USER_01",
         "GET /files/content/:token",
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -87682,6 +87718,14 @@
     {
       "from": "qa-backend:view-as",
       "kind": "related",
+      "to": "decision:D-12",
+      "via": [
+        "GET /views/qr/:token"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
       "to": "decision:D-15",
       "via": [
         "GET /views/user/:userId/perspectives"
@@ -87694,6 +87738,16 @@
       "via": [
         "E_AUTH_03"
       ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
+      "to": "decision:D-56"
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
+      "to": "decision:D-62"
     },
     {
       "from": "qa-backend:view-as",
@@ -87734,6 +87788,7 @@
       "kind": "related",
       "to": "frontend-delivery:ring-access",
       "via": [
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -87760,6 +87815,7 @@
       "to": "frontend-requirements:badge-qr",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -87937,6 +87993,7 @@
         "E_AUTH_03",
         "E_FILE_01",
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -87962,9 +88019,18 @@
     {
       "from": "qa-backend:view-as",
       "kind": "related",
+      "to": "project:ring-access-model",
+      "via": [
+        "GET /views/qr/:token"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
       "to": "project:spec-map",
       "via": [
         "GET /files/content/:token",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -87986,6 +88052,14 @@
       "via": [
         "E_AUTH_03",
         "E_USER_01"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
+      "to": "qa-backend:events-during",
+      "via": [
+        "GET /views/qr/:token"
       ]
     },
     {
@@ -88027,6 +88101,7 @@
       "to": "story:badge-qr",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId"
       ]
     },
@@ -88044,6 +88119,7 @@
       "to": "story:connections",
       "via": [
         "GET /views/pin/:pinName",
+        "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
       ]
@@ -137644,6 +137720,7 @@
         "frontend-requirements:ring-projection",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
+        "qa-backend:view-as",
         "project:ring-access-model",
         "project:frontend-api-guide",
         "task:B-11",
@@ -137668,7 +137745,6 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
@@ -139843,6 +139919,7 @@
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "qa-backend:view-as",
         "frontend-requirements:companies"
       ],
       "release": null,
@@ -143422,6 +143499,7 @@
         "frontend-requirements:ring-projection",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
+        "qa-backend:view-as",
         "project:ring-access-model",
         "project:frontend-api-guide",
         "task:B-11",
@@ -143446,7 +143524,6 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
@@ -143951,6 +144028,7 @@
         "backend-delivery:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "qa-backend:view-as",
         "project:ring-access-model",
         "project:spec-map",
         "project:frontend-api-guide",
@@ -144014,7 +144092,6 @@
         "backend-integration:ring-access",
         "qa-backend:ring-access",
         "story:ring-access",
-        "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:e2e-tests",
         "project:status-report-2026-10-15",
@@ -149226,7 +149303,8 @@
         "qa-backend:ring-projection",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
-        "frontend-requirements:view-as"
+        "frontend-requirements:view-as",
+        "qa-backend:view-as"
       ],
       "release": null,
       "resolution": null,
@@ -152589,6 +152667,7 @@
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
         "story:ring-projection",
+        "qa-backend:view-as",
         "frontend-requirements:widgets",
         "frontend-requirements:companies"
       ],
@@ -153019,7 +153098,8 @@
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
         "story:ring-access",
-        "frontend-requirements:view-as"
+        "frontend-requirements:view-as",
+        "qa-backend:view-as"
       ],
       "release": null,
       "resolution": null,
@@ -158809,6 +158889,7 @@
         "backend-delivery:ring-projection",
         "frontend-requirements:ring-projection",
         "frontend-delivery:view-as",
+        "qa-backend:view-as",
         "project:ring-access-model",
         "project:frontend-api-guide",
         "feature:discover-hub",
@@ -158833,7 +158914,6 @@
         "qa-backend:ring-access",
         "story:ring-access",
         "qa-backend:ring-members",
-        "qa-backend:view-as",
         "frontend-requirements:e2e-tests",
         "project:status-report-2026-10-15",
         "project:frontend-contract",
@@ -176937,6 +177017,7 @@
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "qa-backend:view-as",
         "backend-delivery:companies",
         "frontend-requirements:companies",
         "qa-backend:companies",
@@ -177878,6 +177959,7 @@
         "backend-delivery:ring-projection",
         "frontend-requirements:ring-projection",
         "frontend-delivery:view-as",
+        "qa-backend:view-as",
         "project:ring-access-model",
         "task:B-11",
         "needs-decision:ND-10",
@@ -177901,7 +177983,6 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
@@ -179951,6 +180032,7 @@
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "qa-backend:view-as",
         "frontend-requirements:companies"
       ],
       "release": null,
@@ -183160,6 +183242,12 @@
         "needs-decision:ND-14",
         "needs-decision:ND-15",
         "needs-decision:ND-16",
+        "decision:D-12",
+        "backend-delivery:events-during",
+        "qa-backend:events-during",
+        "project:ring-access-model",
+        "decision:D-56",
+        "decision:D-62",
         "task:B-01",
         "task:B-02",
         "needs-decision:ND-20",
@@ -183203,7 +183291,7 @@
       "task": null,
       "title": "QB-14 View As & Pin Views QA Backend",
       "unmet": [],
-      "updated": "2026-11-08"
+      "updated": "2026-12-21"
     },
     "qa-backend:widgets": {
       "affects": [],
