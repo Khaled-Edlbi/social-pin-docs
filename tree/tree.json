@@ -11068,7 +11068,7 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 15981,
+    "edges": 15980,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18096,11 +18096,6 @@
       "from": "frontend-delivery:view-as",
       "kind": "pending",
       "to": "story:widgets"
-    },
-    {
-      "from": "qa-backend:badge-qr",
-      "kind": "pending",
-      "to": "task:B-35"
     },
     {
       "from": "qa-backend:connections",
@@ -154083,9 +154078,9 @@
         "decided": 6,
         "delivered": 1,
         "done": 2,
-        "failing": 1,
         "missing": 1,
         "partial": 1,
+        "passing": 1,
         "verified": 6
       },
       "scope": null,
@@ -170151,11 +170146,10 @@
         "decided": 9,
         "delivered": 5,
         "done": 9,
-        "failing": 1,
         "in-progress": 3,
         "missing": 1,
         "partial": 3,
-        "passing": 2,
+        "passing": 3,
         "todo": 2,
         "verified": 9
       },
@@ -177985,7 +177979,7 @@
         "story:badge-qr",
         "backend-integration:badge-qr"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "badge-qr",
       "foundOn": null,
@@ -178006,13 +178000,7 @@
         "feature:badge-qr"
       ],
       "path": "social-pin/modules/Discovery/features/Badge & QR/flow/QB-16 Badge & QR QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "N8, a non-boolean autoAccept or isActive is saved (\"false\" as true)",
-          "to": "task:B-35"
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-03",
@@ -178163,11 +178151,11 @@
         "s44",
         "s56"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/failing",
+        "qa-backend/passing",
         "module/discovery",
         "layer/qa"
       ],
@@ -187088,12 +187076,12 @@
         "delivered": 23,
         "done": 63,
         "draft": 23,
-        "failing": 4,
+        "failing": 3,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
-        "passing": 22,
+        "passing": 23,
         "reference": 32,
         "todo": 10,
         "verified": 65
