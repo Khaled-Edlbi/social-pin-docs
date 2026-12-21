@@ -3,7 +3,7 @@ id: B-35
 type: bug
 module: discovery
 feature: badge-qr
-status: todo
+status: in-progress
 priority: high
 effort: S
 foundOn: "BI-15 Badge & QR Backend Integration"
@@ -14,12 +14,12 @@ related: ["BI-15 Badge & QR Backend Integration", "BD-18 Badge & QR Backend Deli
 pending: []
 created: 2026-12-21
 updated: 2026-12-21
-tags: [bug, bug/todo, module/discovery, priority/high]
+tags: [bug, bug/in-progress, module/discovery, priority/high]
 ---
 
-# ⬜ B-35 · Badge and static code switches turn on for any value
+# 🟡 B-35 · Badge and static code switches turn on for any value
 
-**Found against:** [[BI-15 Badge & QR Backend Integration]] · **Feature:** [[F-18 Badge & QR]] · **Status:** To do · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[BI-15 Badge & QR Backend Integration]] · **Feature:** [[F-18 Badge & QR]] · **Status:** In progress · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-16 Badge & QR QA Backend]] row N8, on build backend `main` `312cff2` (local, not pushed).
 
@@ -69,3 +69,4 @@ Output of `node scripts/build-tree.mjs --impact B-35` when the bug was filed: th
 ## Log
 
 - 2026-12-21 · filed with --scaffold bug, found against BI-15 Badge & QR Backend Integration, from QB-16 row N8 on backend `main` `312cff2`
+- 2026-12-21 · re-test · build `cac4c83` (local throwaway `qa/retest-b35-b36`: `312cff2` plus the fix branch `badge/F-18/strict-booleans` @ `c1ad4fb` and `connections/F-14/pin-name-core-ring` @ `8237574`, not on `main`), localhost:3122, Node 22.22.2, throwaway database dropped · **passed**: `PATCH /rings/:ringId/qr`, `POST /qr/static` and `PATCH /qr/static/:id` take `true`, `false`, `"true"`, `"false"` only; `"yes"`, `"abc"`, `1`, `2`, `0`, `null`, `{}`, `[]` each answer 400 with nothing written (checked from true and from false); `isActive: "false"` turns a static code off. N9–N17 unchanged. Side effect of the fix, as the fix branch says: `label: null` and `ringId: null` on `PATCH /qr/static/:id` now answer 400. Unit tests 2256 of 2256, e2e 78 of 82 (the four failures `main` has). Not closed: the fix is not on backend `main` yet; it closes once `/backend` merges it and sets this bug `ready`, on the user's word.
