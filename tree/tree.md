@@ -106,7 +106,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [S-15 Ring Access Engine Story](social-pin/modules/Identity%20Core/features/Ring%20Access%20Engine/S-15%20Ring%20Access%20Engine%20Story.md) (User Story, Critical)
         - ✅ [ND-62 A stranger opening the Core Ring](social-pin/needs-decisions/ND-62%20A%20stranger%20opening%20the%20Core%20Ring.md) (Needs decision)
           - ⚖️ [D-62 Signed-in people may open a stranger's Core Ring](social-pin/decisions/D-62%20Signed-in%20people%20may%20open%20a%20stranger's%20Core%20Ring.md) (Decision)
-      - 👍 [FR-08 Ring Access Engine Frontend Requirements](social-pin/modules/Identity%20Core/features/Ring%20Access%20Engine/flow/FR-08%20Ring%20Access%20Engine%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
+      - 📨 [FR-08 Ring Access Engine Frontend Requirements](social-pin/modules/Identity%20Core/features/Ring%20Access%20Engine/flow/FR-08%20Ring%20Access%20Engine%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
       - 🟡 [BD-08 Ring Access Engine Backend Delivery](social-pin/modules/Identity%20Core/features/Ring%20Access%20Engine/flow/BD-08%20Ring%20Access%20Engine%20Backend%20Delivery.md) (Backend Delivery, 2 pending notes, Critical)
       - 🔵 [BI-05 Ring Access Engine Backend Integration](social-pin/modules/Identity%20Core/features/Ring%20Access%20Engine/flow/BI-05%20Ring%20Access%20Engine%20Backend%20Integration.md) (Backend Integration, Critical)
       - 🟡 [QB-09 Ring Access Engine QA Backend](social-pin/modules/Identity%20Core/features/Ring%20Access%20Engine/flow/QB-09%20Ring%20Access%20Engine%20QA%20Backend.md) (QA Backend, 2 pending notes, Critical)

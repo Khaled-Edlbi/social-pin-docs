@@ -15,6 +15,8 @@ tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 
 # ✅ Ring Access Engine · Backend Delivery
 
+> ⚠ Affected by [[FR-08 Ring Access Engine Frontend Requirements]] (2026-12-21): S-15 S9: a stranger reads the live Core Ring by Pin name when coreRingOpenToStrangers (proposed, on GET/PATCH /users/me) is on; one 404 E_RING_ACCESS_01; set ready for review: take as pending
+
 > ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): new rule: the default (Core) Ring is readable by signed-in, unblocked users when the owner's switch is on
 
 > ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-11-09): RingAccessService.resolveColleagueCard on backend branch FR-14/connection/block-a-colleague @ 7af98be (not merged): whether a person is listed to the viewer in a roster they may read (GET /rings/:ringId/colleagues rules, person-level) and with which Ring's card; POST /blocks { userId } uses it to block a colleague
