@@ -6063,6 +6063,7 @@
     "GET /views/pin": {
       "containers": [
         "feature:connections",
+        "feature:discover-hub",
         "feature:ring-access",
         "feature:ring-invitations",
         "feature:view-as",
@@ -6078,6 +6079,7 @@
         "frontend-requirements:view-as",
         "project:frontend-api-guide",
         "qa-backend:connections",
+        "qa-backend:discover-hub",
         "story:ring-invitations",
         "story:view-as"
       ],
@@ -11046,7 +11048,7 @@
     },
     "concepts": 523,
     "decisions": 64,
-    "edges": 15965,
+    "edges": 15966,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -76491,6 +76493,11 @@
     {
       "from": "qa-backend:discover-hub",
       "kind": "related",
+      "to": "decision:D-62"
+    },
+    {
+      "from": "qa-backend:discover-hub",
+      "kind": "related",
       "to": "feature:discover-hub",
       "via": [
         "GET /search/pin-names",
@@ -110703,6 +110710,7 @@
         "E_CONNECTION_01",
         "GET /connections/relationship",
         "GET /connections/relationship?pinName=",
+        "GET /views/pin",
         "GET /views/pin/:pinName",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
@@ -113065,6 +113073,7 @@
       "to": "feature:ring-access",
       "via": [
         "GET /users/me",
+        "GET /views/pin",
         "GET /views/pin/:pinName",
         "GET /views/pin/SaraAz",
         "PATCH /users/me"
@@ -113075,7 +113084,8 @@
       "kind": "shares",
       "to": "feature:ring-invitations",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "GET /views/pin"
       ]
     },
     {
@@ -113125,6 +113135,7 @@
         "E_AUTH_03",
         "E_AUTH_04",
         "GET /connections/relationship",
+        "GET /views/pin",
         "GET /views/pin/!!bad%20name",
         "GET /views/pin/:pinName",
         "GET /views/pin/SaraAz",
@@ -113244,6 +113255,7 @@
         "GET /events",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /search/pin-names",
+        "GET /views/pin",
         "GET /views/pin/:pinName",
         "PATCH /users/me",
         "POST /connections/requests",
@@ -153002,6 +153014,7 @@
         "decision:D-22",
         "decision:D-66",
         "frontend-requirements:discover-hub",
+        "qa-backend:discover-hub",
         "story:discover-hub",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
@@ -179137,6 +179150,7 @@
         "qa-backend:post-event",
         "needs-decision:ND-63",
         "frontend-requirements:pincast",
+        "decision:D-62",
         "frontend-requirements:operator-panel",
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
@@ -179180,7 +179194,7 @@
       "task": null,
       "title": "QB-18 Discover Hub & Search QA Backend",
       "unmet": [],
-      "updated": "2026-11-25"
+      "updated": "2026-12-21"
     },
     "qa-backend:e2e-tests": {
       "affects": [],
