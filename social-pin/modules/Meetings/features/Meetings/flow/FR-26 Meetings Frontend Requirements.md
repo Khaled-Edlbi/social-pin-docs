@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/meetings, laye
 
 # Meetings · Frontend Requirements
 
+> ⚠ Affected by [[S-64 Meetings Story]] (2026-12-21): S8: availability also exists outside events (the Ring's Availability widget, S-20 S8); a request from the widget is a meeting request answered as S4/S5; new scope, waiting on product approval
+
 **Feature:** [[F-26 Meetings]] · **Status:** Draft · **Story:** [[S-64 Meetings Story]] · **API Integration:** not yet (backend not built)
 
 What the client needs for the slot-based request, the incoming list, the calendar and the detail, and whether each need is met today. Only the Ring lifecycle (list, view, disposition) exists.

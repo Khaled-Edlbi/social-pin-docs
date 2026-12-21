@@ -8,9 +8,10 @@ scope: feature
 screens: [s59, s61, s64, s66, s67]
 approvedBy: "khaled"
 approvedAt: 2026-10-25
-owner: "khaled"
+owner: "Omar Fostok"
+related: ["S-20 Widgets Story", "F-13 Widgets"]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-12-21
 tags: [story, story/approved, module/meetings, layer/business]
 ---
 
@@ -93,6 +94,8 @@ Acceptance criteria:
 
 Exclusion constraint already guards overlaps; map the DB error to a domain error.
 
+*Since 2026-12-21 ([[S-20 Widgets Story|Widgets · S8]], decided by Omar Fostok): availability is not only per event. A person's available times also exist **outside any event**, and the Availability widget on a Ring shows them; it is the same availability, so a time requested through an event or through the widget is free in neither once confirmed. A request made from the widget is a meeting request like S1's (a time, an optional title and note), answered as S4 and S5 say. Not available yet.*
+
 Screens: [[Screen Index#s59|s59]] Request a meeting · [[Screen Index#s64|s64]] Incoming meetings
 
 
@@ -144,3 +147,9 @@ Screens: [[Screen Index#s61|s61]] My meetings · [[Screen Index#s66|s66]] Meetin
 - [[S-64 Meetings Story|Meetings · S10]] — who owns the meeting Ring (requester, receiver, or both as members of a Ring without an owner) decides who sees the disposition sheet in S7.
 - [[S-64 Meetings Story|Meetings · S9]] — the margin around the meeting window and whether offering alternatives holds those slots.
 - [[S-96 Notifications Story|Notifications · S7]] — the decline notification and its reason depend on it.
+- [[S-64 Meetings Story|Meetings · S10]] — a meeting requested from a Ring's Availability widget has no event: which Ring it starts in, and its window, follow S10's answer.
+
+## Log
+
+- 2026-12-21 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-availability-outside-events` · S8: availability also exists outside events, shown by the Ring's Availability widget ([[S-20 Widgets Story|Widgets · S8]]); one availability for both; a request from the widget is a meeting request answered as S4 and S5. Decided by Omar Fostok; an open question added on S10 (a meeting with no event). New scope, waiting on product approval
+- 2026-12-21 · flagged [[FR-26 Meetings Frontend Requirements]]: S8: availability also exists outside events (the Ring's Availability widget, S-20 S8); a request from the widget is a meeting request answered as S4/S5; new scope, waiting on product approval
