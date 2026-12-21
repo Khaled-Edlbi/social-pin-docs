@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 
 # ✅ Badge & QR · Backend Delivery
 
+> ⚠ Affected by [[QB-16 Badge & QR QA Backend]] (2026-12-21): /backend: QB-16 on backend local main 312cff2 (2026-12-21): failing on N8, B-35 (a non-boolean autoAccept / isActive is saved, the string false as true, on PATCH /rings/:ringId/qr and POST / PATCH /qr/static). The Gaps line on a deleted account's live code no longer holds: resolve, Connect and Block all answer the one 404 at the 300 ms floor (B38)
+
 **Feature:** [[F-18 Badge & QR]] · **Status:** Done · **Integration guide:** [[BI-15 Badge & QR Backend Integration]] · **Requirements:** [[FR-18 Badge & QR Frontend Requirements]] · **QA:** [[QB-16 Badge & QR QA Backend]]
 
 What the backend shipped for this feature and how it works. **On backend `main` since `1c460b0`** (2026-11-08): the code branch `FR-18/badge/qr-token-issue-resolve` (`a566a2e`) merged first, then F-14 and F-17; 981 unit tests green on the combination. Since 2026-11-09 (local `main` `ebdca36`, not pushed yet): `BadgeService.resolvePresenter` and `BadgeRateLimitService.assertWithinLimit`, which Connect, Block and the relationship by scanned code call ([[BD-14 Connections Backend Delivery]]). **Since 2026-12-21 (local `main` `b9cdcfa`, merge `b144e26` of `badge/F-18/static-codes`, not pushed):** S16 (the 60-second code and 10 minutes of grace, D-59), S17 (auto-accept, D-60) and S18 (three static codes, the `/q/:token` page and the app-link files, D-61).

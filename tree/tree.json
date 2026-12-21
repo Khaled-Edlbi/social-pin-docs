@@ -2083,6 +2083,7 @@
     },
     "E_CONNECTION_01": {
       "containers": [
+        "feature:badge-qr",
         "feature:connections",
         "feature:discover-hub",
         "feature:pincast"
@@ -2095,6 +2096,7 @@
         "backend-integration:pincast",
         "frontend-requirements:connections",
         "frontend-requirements:pincast",
+        "qa-backend:badge-qr",
         "qa-backend:connections",
         "qa-backend:discover-hub"
       ],
@@ -3156,7 +3158,8 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:badge-qr",
-        "backend-integration:badge-qr"
+        "backend-integration:badge-qr",
+        "qa-backend:badge-qr"
       ],
       "owner": "feature:badge-qr"
     },
@@ -4973,7 +4976,8 @@
       ],
       "kind": "endpoint",
       "notes": [
-        "backend-integration:badge-qr"
+        "backend-integration:badge-qr",
+        "qa-backend:badge-qr"
       ],
       "owner": null
     },
@@ -4985,7 +4989,8 @@
       "notes": [
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
-        "frontend-requirements:badge-qr"
+        "frontend-requirements:badge-qr",
+        "qa-backend:badge-qr"
       ],
       "owner": "feature:badge-qr"
     },
@@ -10960,7 +10965,7 @@
     },
     "concepts": 517,
     "decisions": 64,
-    "edges": 15852,
+    "edges": 15855,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -17985,6 +17990,11 @@
       "to": "story:widgets"
     },
     {
+      "from": "qa-backend:badge-qr",
+      "kind": "pending",
+      "to": "task:B-35"
+    },
+    {
       "from": "qa-backend:exhibitor",
       "kind": "pending",
       "to": "backend-delivery:exhibitor"
@@ -19548,12 +19558,17 @@
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /q/:token",
+        "GET /qr/static",
         "GET /rings/:ringId/qr/scans",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
+        "PATCH /qr/static/:id",
+        "PATCH /rings/:ringId/qr",
         "POST /blocks",
         "POST /connections/requests",
+        "POST /qr/static",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
       ]
@@ -21300,6 +21315,7 @@
       "to": "qa-backend:badge-qr",
       "via": [
         "E_BADGE_01",
+        "E_CONNECTION_01",
         "E_RING_02",
         "GET /connections/relationship",
         "GET /views/pin/:pinName",
@@ -33119,10 +33135,14 @@
         "E_BADGE_03",
         "E_RING_02",
         "E_RING_03",
+        "GET /qr/static",
         "GET /rings/:ringId/qr/scans",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
+        "PATCH /qr/static/:id",
+        "PATCH /rings/:ringId/qr",
+        "POST /qr/static",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
       ]
@@ -35195,6 +35215,7 @@
       "to": "qa-backend:badge-qr",
       "via": [
         "E_BADGE_01",
+        "E_CONNECTION_01",
         "E_RING_02",
         "GET /connections/relationship",
         "GET /views/pin/:pinName",
@@ -50272,6 +50293,8 @@
       "to": "qa-backend:badge-qr",
       "via": [
         "E_BADGE_01",
+        "E_BADGE_02",
+        "E_BADGE_03",
         "E_RING_02",
         "E_RING_03",
         "GET /rings/:ringId/qr/scans",
@@ -71773,6 +71796,16 @@
     {
       "from": "qa-backend:badge-qr",
       "kind": "related",
+      "to": "decision:D-60"
+    },
+    {
+      "from": "qa-backend:badge-qr",
+      "kind": "related",
+      "to": "decision:D-61"
+    },
+    {
+      "from": "qa-backend:badge-qr",
+      "kind": "related",
       "to": "feature:discover-hub",
       "via": [
         "GET /views/pin/:pinName"
@@ -71846,15 +71879,21 @@
       "to": "frontend-requirements:badge-qr",
       "via": [
         "E_BADGE_01",
+        "E_BADGE_02",
+        "E_BADGE_03",
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /qr/static",
         "GET /rings/:ringId/qr/scans",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
+        "PATCH /qr/static/:id",
+        "PATCH /rings/:ringId/qr",
         "POST /blocks",
         "POST /connections/requests",
+        "POST /qr/static",
         "POST /rings/:ringId/qr",
         "POST /rings/:ringId/qr/reset"
       ]
@@ -72145,12 +72184,16 @@
       "to": "project:frontend-api-guide",
       "via": [
         "E_BADGE_01",
+        "E_BADGE_02",
+        "E_BADGE_03",
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /q/:token",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
+        "PATCH /rings/:ringId/qr",
         "POST /blocks",
         "POST /connections/requests"
       ]
@@ -72160,6 +72203,8 @@
       "kind": "related",
       "to": "project:frontend-contract",
       "via": [
+        "E_BADGE_02",
+        "E_BADGE_03",
         "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
@@ -73990,6 +74035,7 @@
       "to": "qa-backend:badge-qr",
       "via": [
         "E_BADGE_01",
+        "E_CONNECTION_01",
         "E_RING_02",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -107673,6 +107719,7 @@
         "DELETE /users/me",
         "E_AUTH_04",
         "E_BADGE_01",
+        "E_CONNECTION_01",
         "E_RING_02",
         "GET /connections/relationship",
         "GET /connections/relationship?qrToken=",
@@ -107724,6 +107771,7 @@
       "via": [
         "DELETE /users/me",
         "E_AUTH_04",
+        "E_CONNECTION_01",
         "GET /connections/relationship",
         "GET /users/me",
         "GET /views/pin/:pinName",
@@ -107908,6 +107956,7 @@
       "to": "feature:pincast",
       "via": [
         "E_AUTH_04",
+        "E_CONNECTION_01",
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
@@ -151701,6 +151750,7 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
+        "qa-backend:badge-qr",
         "story:badge-qr"
       ],
       "release": null,
@@ -151771,6 +151821,7 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
+        "qa-backend:badge-qr",
         "story:badge-qr"
       ],
       "release": null,
@@ -152730,9 +152781,9 @@
         "decided": 6,
         "delivered": 1,
         "done": 1,
+        "failing": 1,
         "missing": 1,
         "partial": 1,
-        "passing": 1,
         "todo": 1,
         "verified": 6
       },
@@ -168776,10 +168827,11 @@
         "decided": 9,
         "delivered": 5,
         "done": 8,
+        "failing": 1,
         "in-progress": 3,
         "missing": 1,
         "partial": 3,
-        "passing": 3,
+        "passing": 2,
         "todo": 3,
         "verified": 9
       },
@@ -176600,7 +176652,7 @@
         "story:badge-qr",
         "backend-integration:badge-qr"
       ],
-      "effectiveStatus": "passing",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "badge-qr",
       "foundOn": null,
@@ -176621,7 +176673,13 @@
         "feature:badge-qr"
       ],
       "path": "social-pin/modules/Discovery/features/Badge & QR/flow/QB-16 Badge & QR QA Backend.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "N8, a non-boolean autoAccept or isActive is saved (\"false\" as true)",
+          "to": "task:B-35"
+        }
+      ],
       "priority": "critical",
       "related": [
         "task:B-03",
@@ -176642,6 +176700,9 @@
         "decision:D-11",
         "decision:D-12",
         "decision:D-28",
+        "decision:D-59",
+        "decision:D-60",
+        "decision:D-61",
         "story:error-contract",
         "needs-decision:ND-11",
         "needs-decision:ND-59",
@@ -176652,6 +176713,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "project:spec-map",
+        "project:frontend-api-guide",
         "story:connections",
         "backend-delivery:account",
         "frontend-delivery:ring-access",
@@ -176660,7 +176722,6 @@
         "frontend-requirements:ring-projection",
         "frontend-delivery:view-as",
         "project:ring-access-model",
-        "project:frontend-api-guide",
         "task:B-11",
         "needs-decision:ND-10",
         "backend-delivery:pincast",
@@ -176750,7 +176811,6 @@
         "project:docs-tree",
         "project:api-conventions",
         "project:frontend-agent-prompt",
-        "decision:D-59",
         "frontend-requirements:error-contract",
         "backend-integration:events-before",
         "qa-frontend:account",
@@ -176769,18 +176829,18 @@
         "s44",
         "s56"
       ],
-      "status": "passing",
+      "status": "failing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/passing",
+        "qa-backend/failing",
         "module/discovery",
         "layer/qa"
       ],
       "task": null,
       "title": "QB-16 Badge & QR QA Backend",
       "unmet": [],
-      "updated": "2026-11-10"
+      "updated": "2026-12-21"
     },
     "qa-backend:check-in": {
       "affects": [],
@@ -185622,12 +185682,12 @@
         "delivered": 23,
         "done": 61,
         "draft": 23,
-        "failing": 2,
+        "failing": 3,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
-        "passing": 24,
+        "passing": 23,
         "reference": 32,
         "todo": 11,
         "verified": 65

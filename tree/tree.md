@@ -301,7 +301,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - ✅ [BD-18 Badge & QR Backend Delivery](social-pin/modules/Discovery/features/Badge%20%26%20QR/flow/BD-18%20Badge%20%26%20QR%20Backend%20Delivery.md) (Backend Delivery, Critical)
       - 🔵 [BI-15 Badge & QR Backend Integration](social-pin/modules/Discovery/features/Badge%20%26%20QR/flow/BI-15%20Badge%20%26%20QR%20Backend%20Integration.md) (Backend Integration, open bug B-35, Critical)
         - ⬜ [B-35 Badge and static code switches turn on for any value](social-pin/bugs/B-35%20Badge%20and%20static%20code%20switches%20turn%20on%20for%20any%20value.md) (bug, High)
-      - 🟢 [QB-16 Badge & QR QA Backend](social-pin/modules/Discovery/features/Badge%20%26%20QR/flow/QB-16%20Badge%20%26%20QR%20QA%20Backend.md) (QA Backend, Critical)
+      - 🔴 [QB-16 Badge & QR QA Backend](social-pin/modules/Discovery/features/Badge%20%26%20QR/flow/QB-16%20Badge%20%26%20QR%20QA%20Backend.md) (QA Backend, 1 pending note, Critical)
       - 🟡 [FD-16 Badge & QR Frontend Delivery](social-pin/modules/Discovery/features/Badge%20%26%20QR/flow/FD-16%20Badge%20%26%20QR%20Frontend%20Delivery.md) (Frontend Delivery, 1 pending note, Critical)
       - ∅ _Badge & QR QA Frontend_ (QA Frontend)
     - 🔵 [F-19 Discover Hub & Search](social-pin/modules/Discovery/features/Discover%20Hub%20%26%20Search/F-19%20Discover%20Hub%20%26%20Search.md) (release MVP)

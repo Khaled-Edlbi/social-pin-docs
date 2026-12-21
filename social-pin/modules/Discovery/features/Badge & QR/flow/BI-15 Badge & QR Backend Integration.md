@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/discovery, layer
 
 # 🔌 Badge & QR · Backend Integration
 
+> ⚠ Affected by [[QB-16 Badge & QR QA Backend]] (2026-12-21): /backend: QB-16 ran on backend local main 312cff2 (2026-12-21), failing on N8 (B-35, filed here). Out of date here: (1) Errors says the body carries no ErrorCode; it carries errorCode and error reads NotFound / Conflict; (2) Not available yet says a deleted account's live code still opens its card and Connect / Block answer in ~5 ms; all three now answer the one 404 at the 300 ms floor; (3) a lapsed code's row is left to expire, not revoked, when the next one is issued (D-59)
+
 > ⚠ Affected by [[FD-16 Badge & QR Frontend Delivery]] (2026-11-09): the app sends the resolve token through Uri.encodeComponent (unchanged for a well-formed token); Connect, Block and the relationship by qrToken are built and read the 400 "qrToken should not exist" as coming soon until ebdca36 is deployed
 **Feature:** [[F-18 Badge & QR]] · **Backend:** ✅ [[BD-18 Badge & QR Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]], [[BI-09 View As & Pin Views Backend Integration]]
 
