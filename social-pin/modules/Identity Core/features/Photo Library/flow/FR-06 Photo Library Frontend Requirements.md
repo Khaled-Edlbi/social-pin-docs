@@ -3,25 +3,25 @@ id: FR-06
 type: frontend-requirements
 module: identity
 feature: photo-library
-status: ready
+status: approved
 scope: feature
 screens: [s23, s29, s30, s68]
 approvedBy: "khaled"
-approvedAt: 2026-11-05
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 depends: ["S-11 Photo Library Story"]
 affects: ["BD-06 Photo Library Backend Delivery"]
 related: ["D-58 The photos page says where each photo shows", "D-66 The default Ring is called the Core Ring", "BI-03 Files Upload Backend Integration", "BI-07 Ring Projection Backend Integration", "FR-04 Files Upload Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "FR-01 Account Frontend Requirements", "S-14 Profiles & Pin Name Story", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "POST /files", "GET /files", "GET /files/:id", "DELETE /files/:id", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /profiles", "PATCH /profiles/:id", E_FILE_01, E_FILE_02, E_FILE_03, E_FILE_04, E_RING_02, E_RING_05]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Photo Library · Frontend Requirements
 
 > ⚠ Affected by [[S-11 Photo Library Story]] (2026-11-25): rewritten to what shipped, as a draft for Omar Fostok's review: no "coming soon" left (Make main, Delete, Use my Pin photo and Reset to Pin are live); S1 s29 has Pick a photo / Take a photo under "Use my Pin photo", which with no Pin photo yet reads "You have no Pin photo yet, so the Ring shows its colour"; S3 a denied camera links to Settings on iOS and Android, no camera means Library only. For /frontend
 
-**Feature:** [[F-06 Photo Library]] · **Status:** Ready 2026-12-21 (S9 added, frontend only; the rest approved 2026-11-05 by khaled) · **Story:** [[S-11 Photo Library Story]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-06 Photo Library]] · **Status:** Approved 2026-12-21 by the backend (khaled): S9 added, frontend only; the rest approved 2026-11-05 · **Story:** [[S-11 Photo Library Story]] · **API Integration:** [[BI-13 Photo Library Backend Integration]]
 
 What the client needs to build the per-Ring photo picker, the library grid and its management mode, and which of it exists. Upload works ([[BI-03 Files Upload Backend Integration]]); setting a Ring's photo works ([[BI-07 Ring Projection Backend Integration]]); listing, the Rings per photo, the main photo and displaying do not.
 
@@ -130,3 +130,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 ## Log
 
 - 2026-11-25 · error table, 404 `E_RING_02`: decided by Omar Fostok: on a delete, a Ring deleted meanwhile stops the delete like any failed step ([[S-11 Photo Library Story|S-11 S5]]) and the photo is kept; the list read again no longer names that Ring, so deleting again works. Replaces "on delete, skip that Ring and go on". The list stays approved.
+- 2026-12-21 · `tickets/backend/M-01-identity/F-06-photo-library/FR-06-accepted` · approved by the backend (khaled): S9 needs nothing new, as D-58 says. On backend `main` `f288a31`, `GET /files?kind=image` gives `usedBy`, `isMainPhoto: true` with `followerCount` on the main photo (`false` / `null` on every other file), and `GET /rings` gives `id`, `name`, `isDefault`. [[BD-06 Photo Library Backend Delivery]] stays done with nothing pending. *API Integration* now points to [[BI-13 Photo Library Backend Integration]]

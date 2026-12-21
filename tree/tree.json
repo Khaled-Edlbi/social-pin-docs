@@ -154667,10 +154667,9 @@
       "rollup": {
         "approved": 1,
         "decided": 3,
-        "delivered": 1,
+        "delivered": 2,
         "done": 2,
         "passing": 2,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -164951,6 +164950,7 @@
       "affects": [
         "backend-delivery:photo-library"
       ],
+      "autoDelivered": true,
       "blockedBy": [],
       "card": "FR-06",
       "children": [],
@@ -164960,7 +164960,7 @@
       "depends": [
         "story:photo-library"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "delivered",
       "effort": null,
       "feature": "photo-library",
       "foundOn": null,
@@ -165142,11 +165142,11 @@
         "s30",
         "s68"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs to build the per-Ring photo picker, the library grid and its management mode, and which of it exists. Upload works (BI-03 Files Upload Backend Integration); setting a Ring's…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/identity",
         "layer/frontend"
       ],
@@ -167786,7 +167786,7 @@
         "blocked": 4,
         "current": 2,
         "decided": 15,
-        "delivered": 14,
+        "delivered": 15,
         "done": 46,
         "draft": 2,
         "in-progress": 10,
@@ -167794,7 +167794,6 @@
         "needs-decision": 1,
         "partial": 8,
         "passing": 13,
-        "ready": 1,
         "verified": 18
       },
       "scope": null,
@@ -184474,7 +184473,7 @@
         "blocked": 19,
         "current": 12,
         "decided": 62,
-        "delivered": 19,
+        "delivered": 20,
         "done": 58,
         "draft": 23,
         "failing": 2,
@@ -184483,7 +184482,6 @@
         "needs-decision": 2,
         "partial": 30,
         "passing": 24,
-        "ready": 1,
         "reference": 32,
         "todo": 10,
         "verified": 65

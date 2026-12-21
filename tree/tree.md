@@ -78,7 +78,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 👍 [S-11 Photo Library Story](social-pin/modules/Identity%20Core/features/Photo%20Library/S-11%20Photo%20Library%20Story.md) (User Story, Critical)
         - ✅ [ND-58 What the photos page clarifies](social-pin/needs-decisions/ND-58%20What%20the%20photos%20page%20clarifies.md) (Needs decision)
           - ⚖️ [D-58 The photos page says where each photo shows](social-pin/decisions/D-58%20The%20photos%20page%20says%20where%20each%20photo%20shows.md) (Decision)
-      - 📨 [FR-06 Photo Library Frontend Requirements](social-pin/modules/Identity%20Core/features/Photo%20Library/flow/FR-06%20Photo%20Library%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
+      - ✅ [FR-06 Photo Library Frontend Requirements](social-pin/modules/Identity%20Core/features/Photo%20Library/flow/FR-06%20Photo%20Library%20Frontend%20Requirements.md) (Frontend Requirements, Critical)
       - ✅ [BD-06 Photo Library Backend Delivery](social-pin/modules/Identity%20Core/features/Photo%20Library/flow/BD-06%20Photo%20Library%20Backend%20Delivery.md) (Backend Delivery, Critical)
       - ✅ [BI-13 Photo Library Backend Integration](social-pin/modules/Identity%20Core/features/Photo%20Library/flow/BI-13%20Photo%20Library%20Backend%20Integration.md) (Backend Integration, Critical)
       - 🟢 [QB-08 Photo Library QA Backend](social-pin/modules/Identity%20Core/features/Photo%20Library/flow/QB-08%20Photo%20Library%20QA%20Backend.md) (QA Backend, Critical)
