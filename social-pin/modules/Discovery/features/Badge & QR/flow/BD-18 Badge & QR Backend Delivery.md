@@ -8,23 +8,14 @@ scope: feature
 screens: [s34, s43, s44, s56]
 depends: ["FR-18 Badge & QR Frontend Requirements", "S-37 Badge & QR Story", "D-10 Connect sends what the requester already has", "D-11 The badge code stays the same for its day", "D-12 The badge QR is a socialpin.me link", "D-28 Scan someone in is not in the MVP", "BD-08 Ring Access Engine Backend Delivery", "BD-12 View As & Pin Views Backend Delivery"]
 affects: ["FR-18 Badge & QR Frontend Requirements", "BD-14 Connections Backend Delivery"]
-related: ["POST /rings/:ringId/qr", "POST /rings/:ringId/qr/reset", "GET /rings/:ringId/qr/scans", "GET /views/qr/:token", "GET /views/ring/:ringId", "E_RING_02", "E_RING_03", "E_BADGE_01", "POST /connections/requests", "POST /blocks", "GET /connections/relationship", "DELETE /users/me", "BD-01 Account Backend Delivery", "D-25 A deleted account's connections, requests and blocks end silently", "D-22 The public page only says the Pin exists", "D-35 A join code can be shown as a QR", "Ring Access Model", "F-28 Subscription (Free vs Pro)", "F-23 Events During"]
+related: ["POST /rings/:ringId/qr", "POST /rings/:ringId/qr/reset", "GET /rings/:ringId/qr/scans", "GET /views/qr/:token", "GET /views/ring/:ringId", "E_RING_02", "E_RING_03", "E_BADGE_01", "POST /connections/requests", "POST /blocks", "GET /connections/relationship", "DELETE /users/me", "BD-01 Account Backend Delivery", "D-25 A deleted account's connections, requests and blocks end silently", "D-22 The public page only says the Pin exists", "D-35 A join code can be shown as a QR", "Ring Access Model", "F-28 Subscription (Free vs Pro)", "F-23 Events During", "D-59 The badge code changes every 60 seconds", "D-60 Auto-accept is a per-Ring switch, off by default", "D-61 Three free static codes on socialpin.me links"]
+pending: ["[[FR-18 Badge & QR Frontend Requirements]]: S-37 S16, the badge code lives 60 s (was 24 h) with a reuse margin, the scan count per Ring across every code, and the E_BADGE_01 limit reviewed for 60 s codes (D-59)", "[[FR-18 Badge & QR Frontend Requirements]]: S-37 S16, Connect, Block and the relationship by qrToken accepted for 10 minutes after the scan, opening the card with an old code still the neutral 404 (D-59; the routes are BD-14's, the grace is decided here)", "[[FR-18 Badge & QR Frontend Requirements]]: S-37 S17, the Ring's badge auto-accept setting, off by default (proposed autoAccept on POST /rings/:ringId/qr and PATCH /rings/:ringId/qr) (D-60)", "[[FR-18 Badge & QR Frontend Requirements]]: S-37 S18, three free static codes (proposed GET / POST / PATCH /qr/static: label, chosen Ring, auto-accept, turned off, scan count, no expiry, a fourth refused with a new code), resolved by GET /views/qr/:token, the /q/:token web route and the app-link files (D-61)"]
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-21
 tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 ---
 
 # ✅ Badge & QR · Backend Delivery
-
-> ⚠ Affected by [[FR-18 Badge & QR Frontend Requirements]] (2026-12-21): S-37 S16 (60 s code, reuse margin, 10 min grace), S17 (autoAccept on the Ring's badge), S18 (static codes routes, the /q/:token route and app-link files) added; set ready for review: take as pending
-
-> ⚠ Affected by [[D-61 Three free static codes on socialpin.me links]] (2026-12-21): static codes on ring_qr_tokens (no expiry, a label, the chosen Ring, auto-accept, turned off, scan count), 3 per person, the socialpin.me link route and app-link files
-
-> ⚠ Affected by [[D-60 Auto-accept is a per-Ring switch, off by default]] (2026-12-21): an auto-accept setting (per Ring, off by default) on the Ring's badge and on each static code
-
-> ⚠ Affected by [[D-59 The badge code changes every 60 seconds]] (2026-12-21): the badge code lives 60 s (was 24 h), with a reuse margin; look again at the E_BADGE_01 rate limit
-
-> ⚠ Affected by [[QB-16 Badge & QR QA Backend]] (2026-11-09): QB-16 Badge & QR QA Backend is written: passing, 38 of 38, on backend main ebdca36 (2026-11-09); the Gaps line 'No QA Backend card yet' can go
 
 **Feature:** [[F-18 Badge & QR]] · **Status:** Done · **Integration guide:** [[BI-15 Badge & QR Backend Integration]] · **Requirements:** [[FR-18 Badge & QR Frontend Requirements]] · **QA:** [[QB-16 Badge & QR QA Backend]]
 
@@ -81,12 +72,12 @@ On backend `main` (`1c460b0`):
 
 - **A deleted or suspended account's badge still opens their card.** `GET /views/qr/:token` does not read the badge owner's account status: `assertRingPresented` checks the Ring (`ringLiveFilter`: status, `deletedAt`, window) and blocks, never the owner's `users` row, and `DELETE /users/me` ([[BD-01 Account Backend Delivery]]) neither revokes the codes nor ends the Rings. So a code issued before the deletion resolves for the rest of its 24 h. Connect, Block and the relationship by that code do refuse it (BD-14 checks the owner after `resolvePresenter`), but that one 404 comes after the lookup, so it is neither floored nor counted against the limit. Not decided: an owner check inside the resolve, or the deletion revoking the account's codes.
 - **Scan someone in** is not built, by decision: not in the MVP ([[D-28 Scan someone in is not in the MVP|D-28]]); a scan never adds anyone to a Ring.
-- **No QA Backend card yet** ([[QB-16 Badge & QR QA Backend]] is not written): QA writes it.
 - The 429 limit is kept in the process's memory: behind several instances each counts alone.
 - A deleted Ring's codes are not revoked on delete (`RingService.remove` is F-11's); they are refused because the engine requires a live Ring. The same holds for an ended Ring.
 - The 429 carries no `Retry-After`; the window is one minute.
-- **Later, with the domain (D-12, D-22):** the `/q/<token>` web route, the public page and the app-link files.
-- A Pro permanent code ([[F-28 Subscription (Free vs Pro)]]) and the 60 s event pass ([[F-23 Events During]]): the same rows with other windows, not built.
+- **The badge code lives 24 h**, not the 60 s [[D-59 The badge code changes every 60 seconds|D-59]] asks, and no `{ qrToken }` route has a grace after a scan ([[S-37 Badge & QR Story|Badge & QR · S16]]).
+- **No auto-accept**: Connect by a code always sends a request ([[S-37 Badge & QR Story|Badge & QR · S17]], [[D-60 Auto-accept is a per-Ring switch, off by default|D-60]]).
+- **No static codes**, and the `/q/<token>` web route, the public page and the app-link files are not built ([[S-37 Badge & QR Story|Badge & QR · S18]], [[D-61 Three free static codes on socialpin.me links|D-61]], which replaces the Pro permanent code; the domain must be live before release, D-12).
 - Telling a join QR from a badge: BD-17's (D-35).
 
 ## Log
@@ -102,3 +93,4 @@ On backend `main` (`1c460b0`):
 - 2026-11-08 · flagged [[FR-14 Connections Frontend Requirements]]: GET /views/qr/:token is on backend main 1c460b0: the 'By scan' and 'The card by scanned code' rows can read ✅ (BI-15); Connect by { qrToken } is still ❌
 - 2026-11-08 · flagged [[BD-14 Connections Backend Delivery]]: BadgeService.resolveCode (BadgeModule export, main 1c460b0) is the token lookup and access decision for POST /connections/requests { qrToken }; the 'By scan waits on the QR resolve' gap can now be built
 - 2026-12-01 · backend `main` `f8b2e2f` (merge of `BD-23/events/*`, pushed; slice `BD-23/events/event-pass`, `675975f`, `dfcf9e3`) · F-23's event pass shares `ring_qr_tokens`: migration `20261201170000_qr_token_purpose` adds `purpose` (`BADGE`, `PASS`, default `BADGE`); every badge query now asks `BADGE`, so a pass never opens a card, never revokes the badge and is not counted as a scan; `BadgeService.issuePass` added. No badge route's shape changed; the badge e2e cases pass ([[BD-23 Events During Backend Delivery]])
+- 2026-12-21 · `tickets/backend/M-04-discovery/F-18-badge-qr/FR-18-accepted` · [[FR-18 Badge & QR Frontend Requirements]] approved with S-37 S16 (60 s code and 10 minutes of grace, D-59), S17 (auto-accept, D-60) and S18 (static codes and the link, D-61): four asks taken as `pending`, so this note shows Partial until they ship. *Gaps* corrected: the QA Backend line removed (QB-16 passes, 38 of 38, on `ebdca36`), the domain and Pro lines replaced by S16–S18. The flags from FR-18, D-59, D-60, D-61 and QB-16 under the H1 are cleared, this entry is their work. The code is built in the backend repository

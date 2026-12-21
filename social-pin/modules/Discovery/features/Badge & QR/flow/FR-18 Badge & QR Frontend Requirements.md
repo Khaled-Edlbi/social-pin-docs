@@ -3,24 +3,24 @@ id: FR-18
 type: frontend-requirements
 module: discovery
 feature: badge-qr
-status: ready
+status: approved
 scope: feature
 screens: [s34, s43, s44, s56]
 approvedBy: "khaled"
-approvedAt: 2026-11-08
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 affects: ["BD-18 Badge & QR Backend Delivery"]
 related: ["D-59 The badge code changes every 60 seconds", "D-60 Auto-accept is a per-Ring switch, off by default", "D-61 Three free static codes on socialpin.me links", "BD-14 Connections Backend Delivery", "S-37 Badge & QR Story", "BI-09 View As & Pin Views Backend Integration", "FR-14 Connections Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "D-10 Connect sends what the requester already has", "D-11 The badge code stays the same for its day", "D-12 The badge QR is a socialpin.me link", "D-22 The public page only says the Pin exists", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-53 Events During Story", "S-71 Subscription (Free vs Pro) Story", "S-82 Devices & NFC Story", "S-87 Error Contract Story", "Frontend Contract"]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/discovery, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/discovery, layer/frontend]
 ---
 
 # 📨 Badge & QR · Frontend Requirements
 
 > ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7. Repoint the links that name Events During · S8–S12. For /frontend
 
-**Feature:** [[F-18 Badge & QR]] · **Status:** Ready 2026-12-21 (S16–S18 added; S1–S15 approved 2026-11-08 by khaled) · **Story:** [[S-37 Badge & QR Story]] (approved 2026-11-08) · **API Integration:** not yet (backend not built)
+**Feature:** [[F-18 Badge & QR]] · **Status:** Approved 2026-12-21 by the backend (khaled): S16–S18 added; S1–S15 approved 2026-11-08 · **Story:** [[S-37 Badge & QR Story]] (approved 2026-11-08) · **API Integration:** [[BI-15 Badge & QR Backend Integration]]
 
 What the client needs from the backend to build [[S-37 Badge & QR Story]] S1–S15, and whether each need is met today. **Rewritten 2026-11-08** against the approved story and [[D-10 Connect sends what the requester already has|D-10]], [[D-11 The badge code stays the same for its day|D-11]], [[D-12 The badge QR is a socialpin.me link|D-12]], [[D-35 A join code can be shown as a QR|D-35]]. The route names come from the story and the decisions; anything they don't name is asked as a need, for the backend to name in [[BD-18 Badge & QR Backend Delivery]].
 
@@ -184,3 +184,4 @@ Each screen ends with **What changes in the app**: the app as it is today (`soci
 - 2026-11-15 · `tickets/frontend/M-04-discovery/F-18-badge-qr/FR-18-own-ended-code` · the `E_RING_ACCESS_02` row: my own ended code reads "This profile isn't available", as the app does (social_pin `rings/F-11/honest-rings` @ `778d9b4`), not "This Ring has ended"; client copy only, no backend change; status kept
 - 2026-12-21 · `tickets/frontend/M-04-discovery/F-18-badge-qr/FR-18-app-ready-parts` · S-37 S16 (the 60 s code, its reuse margin and the 10 minutes of grace), S17 (the auto-accept switch and Connect answering accepted) and S18 (static codes, their routes, the link route and app-link files) added, with their ❌ rows, two error rows and the Blocked-by lines; S14's Pro note replaced (D-61). Clears the 2026-12-21 flags from S-37, D-59, D-60, D-61 and the 2026-11-12 S-37 flag (the 24 h note is gone). Set back to ready for `/backend` to review the new rows
 - 2026-12-21 · flagged [[BD-18 Badge & QR Backend Delivery]]: S-37 S16 (60 s code, reuse margin, 10 min grace), S17 (autoAccept on the Ring's badge), S18 (static codes routes, the /q/:token route and app-link files) added; set ready for review: take as pending
+- 2026-12-21 · `tickets/backend/M-04-discovery/F-18-badge-qr/FR-18-accepted` · approved by the backend (khaled): S16–S18 match D-59, D-60 and D-61. The backend chooses how the 10 minutes of grace are kept (preferred: the scan kept with the viewer, so the `{ qrToken }` routes and the app change nothing), names the static-code routes and the fourth-code error in [[BD-18 Badge & QR Backend Delivery]]; the four asks are `pending` there. *API Integration* now points to [[BI-15 Badge & QR Backend Integration]], written since 2026-11-08
