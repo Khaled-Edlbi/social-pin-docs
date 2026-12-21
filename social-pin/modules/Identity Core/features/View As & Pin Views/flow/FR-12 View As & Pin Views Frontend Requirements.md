@@ -57,7 +57,7 @@ What the client needs from the backend for every screen that renders another per
 
 ### [[Screen Index#s44|s44]] A stranger's Core Ring, opened from search ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]])
 
-- Opened by Pin name from a search or Discover row whose `canOpenCard` is `true` ([[FR-19 Discover Hub & Search Frontend Requirements|FR-19]]): `GET /views/pin/:pinName` answers the owner's **Core Ring** in the same `RingProfileViewEntity` shape, read-only, no Ring id, name or "default" marker ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]). ❌ Not available yet: today a stranger gets 404 `E_RING_ACCESS_01`.
+- Opened by Pin name from a search or Discover row whose `canOpenCard` is `true` ([[FR-19 Discover Hub & Search Frontend Requirements|FR-19]]): `GET /views/pin/:pinName` answers the owner's **Core Ring** in the same `RingProfileViewEntity` shape, read-only, no Ring id, name or "default" marker ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]). ✅ on backend local `main` `312cff2` while the owner's switch is on ([[BI-09 View As & Pin Views Backend Integration|BI-09]]).
 - The card is the one above (S3, S4) with **Connect** and the owner's main button (`primaryAction`, [[FR-10 Ring Projection Frontend Requirements|FR-10]] S12); Save contact keeps to what the card shows.
 - **Not on this path:** no perspective switcher (one view), no `GET /views/user/:userId/perspectives` (a stranger holds no perspective), no `GET /views/ring/:ringId`.
 - Switched off, blocked or unknown: one 404 `E_RING_ACCESS_01`; the app keeps the search row's name and photo with Connect. The engine side is in [[FR-08 Ring Access Engine Frontend Requirements|FR-08]].
@@ -105,8 +105,8 @@ What the client needs from the backend for every screen that renders another per
 | A `userId` to call `/perspectives` with | `GET /connections` | ✅ | [[S-23 Connections Story\|Connections · S8–S12]] |
 | Browser page for viewers without the app | — | ❌ | [[S-37 Badge & QR Story\|Badge & QR · S20]], [[ND-22 Public web page by Pin name]] |
 | Widgets rendered in the view | — | ❌ | [[S-20 Widgets Story\|Widgets · S7]] |
-| A signed-in stranger opens the owner's Core Ring by Pin name, when the owner allows it | `GET /views/pin/:pinName` → `RingProfileViewEntity` of the live default Ring | ❌ | [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
-| The owner's main button on every view | `GET /views/*` → `primaryAction: { type, label, value }` (proposed) | ❌ | [[S-17 Ring Projection Story\|Ring Projection · S12]] · D-56 |
+| A signed-in stranger opens the owner's Core Ring by Pin name, when the owner allows it | `GET /views/pin/:pinName` → `RingProfileViewEntity` of the live default Ring | ✅ (backend local `main` `312cff2`) | [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
+| The owner's main button on every view | `GET /views/*` → `primaryAction: { type, linkType, label, value }` | ✅ (`312cff2`) | [[S-17 Ring Projection Story\|Ring Projection · S12]] · D-56 |
 
 ## Behaviour expectations
 
@@ -150,3 +150,4 @@ Branch on `ErrorCode` where the body carries one, else on status and endpoint ([
 
 - 2026-12-21 · flagged [[BD-12 View As & Pin Views Backend Delivery]]: a stranger's Core Ring on GET /views/pin/:pinName (S-15 S9) and primaryAction on the view responses (S-17 S12) added to the ready list
 - 2026-12-21 · `tickets/backend/M-01-identity/F-12-view-as/FR-12-accepted` · approved by the backend (khaled): the ✅ rows hold on backend `main` `f288a31`; the stranger's Core Ring matches D-62 (only by Pin name, no perspectives, no Ring view) and the main button D-56. Both are `pending` on [[BD-12 View As & Pin Views Backend Delivery]]; the browser page and widgets stay with [[S-37 Badge & QR Story]] and [[S-20 Widgets Story]]
+- 2026-12-21 · `docs/backend/M-01-identity/F-12-view-as/BD-12-stranger-and-main-button` · the stranger's Core Ring and the main-button rows ✅ on backend local `main` `312cff2` (not pushed). Shapes in [[BI-09 View As & Pin Views Backend Integration]]

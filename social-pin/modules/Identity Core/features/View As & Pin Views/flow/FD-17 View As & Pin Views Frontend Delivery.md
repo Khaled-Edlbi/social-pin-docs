@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ View As & Pin Views · Frontend Delivery
 
+> ⚠ Affected by [[BD-12 View As & Pin Views Backend Delivery]] (2026-12-21): On backend local main 312cff2: primaryAction { type, linkType, label, value } on every view (CONNECT when the card hides the detail), and a stranger's Core Ring on GET /views/pin/:pinName (BI-09)
+
 > ⚠ Affected by [[S-19 View As & Pin Views Story]] (2026-11-12): S1 (s10) now describes the app: the labelled card with no flip, "This is what {ring} sees", the sign-up preview while slow, Go to the app; the s10 row can be checked against it
 
 **Feature:** [[F-12 View As & Pin Views]] · **Status:** Done · **Built from:** [[BI-09 View As & Pin Views Backend Integration]] · **Against:** [[S-19 View As & Pin Views Story]] · **Requirements:** [[FR-12 View As & Pin Views Frontend Requirements]] · **QA:** [[View As & Pin Views QA Frontend]]

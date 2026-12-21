@@ -3718,8 +3718,10 @@
         "backend-delivery:connections",
         "backend-delivery:discover-hub",
         "backend-delivery:ring-projection",
+        "backend-delivery:view-as",
         "backend-integration:connections",
         "backend-integration:discover-hub",
+        "backend-integration:view-as",
         "frontend-requirements:badge-qr",
         "frontend-requirements:connections",
         "frontend-requirements:discover-hub",
@@ -10896,7 +10898,7 @@
     },
     "concepts": 512,
     "decisions": 64,
-    "edges": 15821,
+    "edges": 15825,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18779,6 +18781,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "POST /rings/:ringId/qr"
@@ -18941,6 +18944,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId"
@@ -20304,6 +20308,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
       ]
@@ -20505,6 +20510,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
@@ -26903,6 +26909,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/ring/:ringId"
       ]
     },
@@ -27038,6 +27045,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/ring/:ringId"
       ]
     },
@@ -32332,6 +32340,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
@@ -32472,6 +32481,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId"
@@ -34047,6 +34057,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
       ]
@@ -34240,6 +34251,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -41767,6 +41779,14 @@
     {
       "from": "backend-integration:pincast",
       "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "GET /connections/relationship"
+      ]
+    },
+    {
+      "from": "backend-integration:pincast",
+      "kind": "related",
       "to": "backend-integration:counts",
       "via": [
         "E_RING_02",
@@ -41879,6 +41899,14 @@
       "via": [
         "E_RING_02",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:pincast",
+      "kind": "related",
+      "to": "backend-integration:view-as",
+      "via": [
+        "GET /connections/relationship"
       ]
     },
     {
@@ -49555,6 +49583,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "POST /rings/:ringId/qr"
@@ -49679,6 +49708,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token"
       ]
@@ -53079,6 +53109,14 @@
     {
       "from": "frontend-delivery:pincast",
       "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "GET /connections/relationship"
+      ]
+    },
+    {
+      "from": "frontend-delivery:pincast",
+      "kind": "related",
       "to": "backend-integration:counts",
       "via": [
         "GET /rings"
@@ -53148,6 +53186,14 @@
       "to": "backend-integration:rings",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "frontend-delivery:pincast",
+      "kind": "related",
+      "to": "backend-integration:view-as",
+      "via": [
+        "GET /connections/relationship"
       ]
     },
     {
@@ -71419,6 +71465,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
@@ -71555,6 +71602,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId"
@@ -72834,6 +72882,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/user/:userId/perspectives"
@@ -73028,6 +73077,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
@@ -81273,6 +81323,7 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/ring/:ringId"
       ]
     },
@@ -81376,6 +81427,7 @@
       "kind": "related",
       "to": "backend-integration:view-as",
       "via": [
+        "GET /connections/relationship",
         "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
@@ -136738,6 +136790,7 @@
         "project:frontend-api-guide",
         "frontend-requirements:pincast",
         "backend-delivery:ring-projection",
+        "backend-integration:view-as",
         "frontend-requirements:view-as",
         "backend-delivery:account",
         "backend-delivery:counts",
@@ -136783,7 +136836,6 @@
         "backend-integration:ring-access",
         "story:ring-access",
         "frontend-requirements:ring-projection",
-        "backend-integration:view-as",
         "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:e2e-tests",
@@ -141328,16 +141380,6 @@
           "person": null,
           "text": "GET /views/ring/:ringId answers an expired Ring with its own 404 body before the membership check; decide with BD-08 whether a non-member gets the not-shared body",
           "to": "frontend-requirements:view-as"
-        },
-        {
-          "person": null,
-          "text": "S-15 S9, GET /views/pin/:pinName answers a signed-in stranger the owner's Core Ring in the same RingProfileViewEntity, read-only, no Ring id, name or default marker, when the owner's switch is on (D-62; the access rule is BD-08's)",
-          "to": "frontend-requirements:view-as"
-        },
-        {
-          "person": null,
-          "text": "S-17 S12, the owner's resolved main button on every /views/* response (proposed primaryAction { type, label, value }; the field is BD-10's) (D-56)",
-          "to": "frontend-requirements:view-as"
         }
       ],
       "priority": "critical",
@@ -141366,6 +141408,8 @@
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
         "backend-delivery:pincast",
+        "backend-integration:pincast",
+        "frontend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
@@ -145335,6 +145379,8 @@
         "backend-delivery:post-event",
         "qa-backend:post-event",
         "backend-delivery:ring-projection",
+        "backend-delivery:view-as",
+        "backend-integration:view-as",
         "needs-decision:ND-63",
         "qa-backend:events-before",
         "frontend-requirements:ring-access",
@@ -146761,6 +146807,8 @@
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
         "backend-delivery:pincast",
+        "backend-integration:pincast",
+        "frontend-delivery:pincast",
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
@@ -146863,7 +146911,7 @@
       "task": null,
       "title": "BI-09 View As & Pin Views Backend Integration",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-21"
     },
     "backend-integration:widgets": {
       "affects": [],
@@ -160198,6 +160246,8 @@
         "backend-delivery:post-event",
         "qa-backend:post-event",
         "backend-delivery:ring-projection",
+        "backend-delivery:view-as",
+        "backend-integration:view-as",
         "qa-backend:events-before",
         "frontend-requirements:ring-access",
         "qa-backend:delegated-admins",
@@ -176829,6 +176879,7 @@
         "needs-decision:ND-63",
         "frontend-requirements:pincast",
         "backend-delivery:ring-projection",
+        "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "backend-delivery:account",
         "backend-delivery:counts",
@@ -176870,7 +176921,6 @@
         "story:ring-access",
         "qa-backend:ring-members",
         "frontend-requirements:ring-projection",
-        "backend-delivery:view-as",
         "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:e2e-tests",
