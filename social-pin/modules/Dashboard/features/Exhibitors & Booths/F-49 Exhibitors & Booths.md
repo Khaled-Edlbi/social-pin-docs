@@ -17,7 +17,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-123 Exhibitors & Booths Story|Story]] · [[FR-49 Exhibitors & Booths Frontend Requirements|Frontend Requirements]] · [[Exhibitors & Booths Backend Delivery|Backend Delivery]] · [[Exhibitors & Booths Backend Integration|Backend Integration]] · [[Exhibitors & Booths Frontend Delivery|Frontend Delivery]] · [[Exhibitors & Booths QA Backend|QA Backend]] · [[Exhibitors & Booths QA Frontend|QA Frontend]]
+**Layers:** [[S-123 Exhibitors & Booths Story|Story]] · [[FR-49 Exhibitors & Booths Frontend Requirements|Frontend Requirements]] · [[BD-49 Exhibitors & Booths Backend Delivery|Backend Delivery]] · [[Exhibitors & Booths Backend Integration|Backend Integration]] · [[Exhibitors & Booths Frontend Delivery|Frontend Delivery]] · [[Exhibitors & Booths QA Backend|QA Backend]] · [[Exhibitors & Booths QA Frontend|QA Frontend]]
 
 The organizer brings exhibitors to an event: invites exhibitor companies, assigns their booths, draws the floor map, approves what each exhibitor puts in the catalogue, and sets up the lounges. The exhibitor's own tools stay in [[F-24 Exhibitor]], and what visitors see during the event (the exhibitors list, the floor map, the catalogue) in [[F-23 Events During]]; this is the organizer's side of both.
 

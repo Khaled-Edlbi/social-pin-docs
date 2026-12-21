@@ -3,7 +3,7 @@ id: S-123
 type: story
 module: dashboard
 feature: exhibitors-booths
-status: approved
+status: draft
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -14,13 +14,13 @@ affects: ["F-51 Event Analytics & Reports", "F-23 Events During"]
 related: ["D-52 Each stand team member gets their own Event Ring and pass", "D-51 A lead is someone who connected or met", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-15 Companies", "S-121 Tickets & Registration Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [story, story/approved, module/dashboard, layer/business]
+updated: 2026-12-09
+tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Exhibitors & Booths · User Story
 
-**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]
+**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled; S7–S17 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]
 
 The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets into each lounge, and asks every exhibitor for the files the event needs. The exhibitor's own tools stay in [[F-24 Exhibitor]], and what visitors see during the event (exhibitors list, floor map, catalogue, lounges) in [[F-23 Events During]] (s54, s55, s57, s58); this is the organizer's side of both. Each stand team member is registered as an exhibitor of the event, with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]). The screens are Organizer · Exhibitors & booths and Exhibitor dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
@@ -96,6 +96,118 @@ Acceptance criteria:
 - [ ] "An exhibitor still at Invited is asked once it accepts."
 - [ ] Not available yet: no route, and the exhibitor's upload in the app is [[F-24 Exhibitor]]'s.
 
+S7 to S17 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): trade-show tools that Swapcard, Cvent and the SGI Mena show app offer, and a product catalogue visitors can browse. The exhibitor's own web area (profile, catalogue, stand team, tasks) is the Exhibitor Workspace feature the owner has yet to create; this is the organizer's side. No screens are designed for them yet.
+
+### S7 · Exhibitor applications
+
+**As an** organizer **I want** companies to apply for a booth **so that** I am not limited to the ones I invite.
+
+Acceptance criteria:
+- [ ] A share link where a Social Pin company asks to exhibit, with the questions the organizer sets and the booth package it wants (S8).
+- [ ] An **Applications** filter on Exhibitors (S1): **Approve** (the company becomes Invited, as S2) or **Decline**, with a reason the company sees.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S8 · Booth packages
+
+**As an** organizer **I want** to define booth types and prices **so that** exhibitors choose a package and a free booth themselves.
+
+Acceptance criteria:
+- [ ] A package has a name, a price (or free), a booth size, the number of stand team passes it includes (S10) and what else it includes (featured products, S15; meeting slots).
+- [ ] An invitation (S2) or an approved application (S7) names the package.
+- [ ] The exhibitor picks a free booth of the package's size on the floor map (S3); the organizer can still move it.
+- [ ] Paid through the same checkout as tickets, simulated until Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+- [ ] Not available yet.
+
+### S9 · Exhibitor task list
+
+**As an** organizer **I want** to set tasks with deadlines for every exhibitor **so that** I see who is ready without chasing each one.
+
+Acceptance criteria:
+- [ ] A task has a name, a deadline and what done means: a file uploaded (as S6), a form answered, or a box ticked by the exhibitor.
+- [ ] A grid of exhibitors against tasks, as S6, with overdue ones marked.
+- [ ] Reminders go out on their own before and after a deadline.
+- [ ] File requests (S6) become one kind of task.
+- [ ] Not available yet.
+
+### S10 · Booth staff passes
+
+**As an** organizer **I want** to give each exhibitor a number of stand team passes **so that** a booth does not bring fifty people on one package.
+
+Acceptance criteria:
+- [ ] Each exhibitor has a number of passes, from its package (S8) or set by hand.
+- [ ] The exhibitor assigns them to its stand team in the app ([[F-24 Exhibitor]]); each member is registered as an exhibitor with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]).
+- [ ] Exhibitors (S1) shows passes used against passes given.
+- [ ] Not available yet.
+
+### S11 · Pavilions
+
+**As an** organizer of an international show **I want** to group exhibitors under one banner, usually a country **so that** visitors find a country's companies together.
+
+Acceptance criteria:
+- [ ] A pavilion has a name and a flag or logo, and holds exhibitors and their booths.
+- [ ] The pavilion shows on the floor map and in the app's search.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S12 · Floor map zones
+
+**As an** organizer **I want** to mark areas that are not booths **so that** the map shows the lounge, the stage, the meeting tables and the activity area.
+
+Acceptance criteria:
+- [ ] On a hall (S3), **+ Add a zone**: a name and a kind (lounge, stage, meeting tables, activity area, other).
+- [ ] Meetings and activities can use a zone as their place (the owner's Meeting Settings and Activities features, not created yet).
+- [ ] The app's floor map shows zones with booths ([[F-23 Events During]], s57).
+- [ ] Not available yet.
+
+### S13 · Sectors
+
+**As an** organizer **I want** one list of sectors for the whole event **so that** products, exhibitors and attendees use the same words.
+
+Acceptance criteria:
+- [ ] The organizer defines the event's sectors (six in the SGI Mena app, for example).
+- [ ] Each exhibitor and each catalogue item is tagged with one or more sectors.
+- [ ] The list can be offered as a registration question ([[S-121 Tickets & Registration Story|Tickets & Registration · S3]]).
+- [ ] Not available yet.
+
+### S14 · Product browsing and enquiries
+
+**As an** organizer **I want** visitors to browse the approved catalogue and ask about a product **so that** exhibitors get questions about what they show.
+
+Acceptance criteria:
+- [ ] **Product browsing**, switched on per event: visitors search approved items (S4) by product name, company, country and sector (S13) in the app ([[F-23 Events During]], s58).
+- [ ] **Make Enquiry**, an option: a button on each product; the exhibitor's stand team receives the enquiry with the product named ([[F-24 Exhibitor]]).
+- [ ] The organizer sees enquiries per exhibitor and per product as counts, never who asked.
+- [ ] Not available yet.
+
+### S15 · Featured products and home banners
+
+**As an** organizer **I want** to feature some products and show sponsor and premium exhibitor banners **so that** I can sell visibility.
+
+Acceptance criteria:
+- [ ] The organizer picks products to show at the top of the catalogue, or a package (S8) includes a number of featured places.
+- [ ] Banners at the top of the event's home screen in the app, each with an image and the exhibitor it opens.
+- [ ] Both are options, off unless the organizer turns them on.
+- [ ] Not available yet.
+
+### S16 · Profile completeness
+
+**As an** organizer **I want** to see which exhibitors are missing a logo, contacts or products **so that** the catalogue is full on opening day.
+
+Acceptance criteria:
+- [ ] Exhibitors (S1) shows each exhibitor's profile as complete or what it lacks: logo, description, contact details, sectors, at least one approved item.
+- [ ] **Remind** sends the exhibitor a message in the app listing what is missing.
+- [ ] Not available yet.
+
+### S17 · Downloadable floor plan
+
+**As an** organizer **I want** visitors to save the floor plan **so that** they find their way when the venue has no signal.
+
+Acceptance criteria:
+- [ ] The floor plan of each hall, with booths and zones, offered as a file visitors save in the app.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
 ## States and motion the design asks for
 
 - State: the dialogs open over their screen, which dims behind it.
@@ -109,8 +221,12 @@ None yet: no backend work exists for this feature. The rules it must enforce: an
 ## Open questions
 
 - Who may add or change a lounge: the design shows the list only (S5).
+- Whether a product enquiry makes the visitor a lead for that booth, and what the exhibitor sees of them (S14): [[D-51 A lead is someone who connected or met]] says a lead is only someone who connected or met.
+- Whether an exhibitor's products live at company level and are reused across events, or belong to one event (S4, S14).
 
 ## Log
 
 - 2026-12-04 · written from Organizer · Exhibitors & booths and Exhibitor dialogs of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
+- 2026-12-09 · S7 to S17 added from the Dynamic Event Model research: applications, booth packages, task list, staff passes, pavilions, zones, sectors, product browsing and enquiries, featured products and banners, profile completeness, downloadable floor plan; new scope, so the story is back to draft for approval on khaled's word · `/pm`
+- 2026-12-09 · flagged [[FR-49 Exhibitors & Booths Frontend Requirements]]: S7-S17 added (applications, booth packages, task list, staff passes, pavilions, zones, sectors, product browsing and enquiries, featured products and banners, profile completeness, downloadable floor plan); the story is back to draft. For /frontend

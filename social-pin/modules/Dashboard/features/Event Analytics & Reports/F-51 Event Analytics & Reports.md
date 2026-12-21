@@ -17,7 +17,7 @@ tags: [feature, module/dashboard]
 
 **Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-125 Event Analytics & Reports Story|Story]] · [[FR-51 Event Analytics & Reports Frontend Requirements|Frontend Requirements]] · [[Event Analytics & Reports Backend Delivery|Backend Delivery]] · [[Event Analytics & Reports Backend Integration|Backend Integration]] · [[Event Analytics & Reports Frontend Delivery|Frontend Delivery]] · [[Event Analytics & Reports QA Backend|QA Backend]] · [[Event Analytics & Reports QA Frontend|QA Frontend]]
+**Layers:** [[S-125 Event Analytics & Reports Story|Story]] · [[FR-51 Event Analytics & Reports Frontend Requirements|Frontend Requirements]] · [[BD-51 Event Analytics & Reports Backend Delivery|Backend Delivery]] · [[Event Analytics & Reports Backend Integration|Backend Integration]] · [[Event Analytics & Reports Frontend Delivery|Frontend Delivery]] · [[Event Analytics & Reports QA Backend|QA Backend]] · [[Event Analytics & Reports QA Frontend|QA Frontend]]
 
 How an event went, for its organizer: registrations, attendance, the activity at the event in aggregate, the leads each exhibitor collected, and the post-event report. Everything here is a count; the organizer never sees what one person did.
 

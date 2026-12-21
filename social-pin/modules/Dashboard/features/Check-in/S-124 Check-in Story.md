@@ -3,7 +3,7 @@ id: S-124
 type: story
 module: dashboard
 feature: check-in
-status: approved
+status: draft
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -14,13 +14,13 @@ affects: ["F-51 Event Analytics & Reports"]
 related: ["D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [story, story/approved, module/dashboard, layer/business]
+updated: 2026-12-09
+tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Check-in · User Story
 
-**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
+**Feature:** [[F-50 Check-in]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S12 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
 
@@ -74,6 +74,87 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] "The camera is blocked" · "Allow this site to use the camera in your browser's settings, then try again." · **Try again**.
 
+S5 to S12 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#five-settings) research (2026-12-07): entry control becomes a setting of the event (None, guest-list tick-off, QR scan, self check-in), held by the owner's Event Settings & Templates feature, not created yet. The QR scan of S1 to S4 is one of the four. A scan or a tick still shows only the name and ticket ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
+
+### S5 · Guest-list tick-off
+
+**As a** door person at a small event **I want** to find a name and mark it arrived **so that** I need no pass and no camera.
+
+Acceptance criteria:
+- [ ] When entry control is guest-list tick-off, Check-in shows the list with a search by name; **Arrived** marks the person checked in.
+- [ ] The row shows the name and ticket only, as a scan does (S2).
+- [ ] The counts of S1 move as people are ticked off.
+- [ ] Not available yet.
+
+### S6 · Self check-in
+
+**As an** organizer with no door staff **I want** attendees to check themselves in **so that** a meetup runs without anyone at the door.
+
+Acceptance criteria:
+- [ ] When entry control is self check-in, the organizer downloads one QR code for the door to print.
+- [ ] An attendee scans it with the app and is checked in; someone not registered is told so and is not.
+- [ ] The QR code works only during the event's hours.
+- [ ] Not available yet.
+
+### S7 · Walk-in registration
+
+**As a** door person **I want** to register someone at the door, and charge them if needed **so that** people who turn up are not turned away.
+
+Acceptance criteria:
+- [ ] **Register a walk-in**: name, email, ticket level and the required questions; on a paid level, the payment at the door (simulated until Stripe, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+- [ ] The person is registered and checked in at once, and appears on Attendees ([[F-48 Attendees]]).
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S8 · Headcount for open events
+
+**As an** organizer of an open event **I want** to count people in and out **so that** I know how many are inside without registering anyone.
+
+Acceptance criteria:
+- [ ] When entry control is None, Check-in shows a counter: **+1** in and **−1** out, and how many are inside now.
+- [ ] Several staff can count at once, at several doors; the total adds them up.
+- [ ] It counts people, never names them.
+- [ ] Not available yet.
+
+### S9 · Session check-in
+
+**As an** organizer **I want** to record who attended which session **so that** certificates and reports reflect real attendance.
+
+Acceptance criteria:
+- [ ] At a room, a door scanner scans passes for a session, or the room shows a QR code attendees scan with the app (as S6).
+- [ ] Session attendance shows per session in reports ([[F-51 Event Analytics & Reports]]).
+- [ ] An option, off unless the organizer turns it on; it needs the agenda ([[F-46 Event Setup & Publishing]]).
+- [ ] Not available yet.
+
+### S10 · Badges
+
+**As an** organizer **I want** to design a badge and print it ahead or on arrival **so that** people wear their name at the event.
+
+Acceptance criteria:
+- [ ] A badge template from a few presets: name, company and role (from the answers), ticket level and a colour per level, the event's logo.
+- [ ] Print all badges ahead, or one on arrival when the person is checked in.
+- [ ] A badge carries only what the attendee gave at registration.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S11 · Undo a check-in
+
+**As a** door scanner **I want** to reverse a mistaken check-in **so that** the counts and the list stay right.
+
+Acceptance criteria:
+- [ ] **Undo** on a row of Latest at the door (S1), or on the attendee, takes the person back to Not yet.
+- [ ] Each undo is in the event's activity log ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S12]]).
+- [ ] Not available yet.
+
+### S12 · Join tracking for online and hybrid events
+
+**As an** organizer of an online or hybrid event **I want** to see how many joined online next to how many came in **so that** I know the real attendance.
+
+Acceptance criteria:
+- [ ] Opening a session's join link from the app ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S14]]) counts as attending it; the event's first join counts as check-in.
+- [ ] Check-in shows **Joined online** beside **Checked in at the venue**.
+- [ ] Not available yet.
+
 ## States and motion the design asks for
 
 - State: the result panel changes with each scan (S2); the design's "Try a scan (prototype)" buttons stand in for real passes and are not part of the product.
@@ -88,8 +169,11 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 
 - Where a scanner's door number ("door 1") is set: the design shows it, nothing sets it.
 - Whether the door scanner role is the `EVENT_SCANNER` scoped grant ([[S-117 Operator Panel Story|Operator Panel · S9]]): open with [[S-119 Organizer Account & Team Story]].
+- Whether the door scanner role disappears when entry control is None or tick-off (S5, S8).
 
 ## Log
 
 - 2026-12-04 · written from Organizer · Check-in, Door scanner · phone and the camera-blocked state of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
+- 2026-12-09 · S5 to S12 added from the Dynamic Event Model research: guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking; new scope, so the story is back to draft for approval on khaled's word · `/pm`
+- 2026-12-09 · flagged [[FR-50 Check-in Frontend Requirements]]: S5-S12 added (guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking); the story is back to draft. For /frontend

@@ -3,7 +3,7 @@ id: S-122
 type: story
 module: dashboard
 feature: attendees
-status: approved
+status: draft
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -14,13 +14,13 @@ affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
 related: ["D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets", "S-121 Tickets & Registration Story", "D-54 The organizer refunds in full until the event starts"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [story, story/approved, module/dashboard, layer/business]
+updated: 2026-12-09
+tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Attendees · User Story
 
-**Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
+**Feature:** [[F-48 Attendees]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S13 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
 
 The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]). From here the team gives free tickets, invites people by Pin name, exports the list and refunds a paid ticket in full until the event starts ([[D-54 The organizer refunds in full until the event starts]]). The screens are Organizer · Attendees and the People dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
@@ -100,6 +100,72 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] "Nobody has registered yet" · "People show here as they register in the app. A draft can't take registrations: publish it first." · **Go to setup** ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S6]]).
 
+S8 to S13 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#five-settings) research (2026-12-07): the list becomes a guest list with more states than registered, following the event's access setting (open, free RSVP, paid, approval required, invite-only), which the owner's Event Settings & Templates feature, not created yet, will hold. The organizer still sees only what each person gave at registration ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
+
+### S8 · Approval queue
+
+**As an** organizer of an event that needs approval **I want** to review each request with its answers **so that** only the people I accept come.
+
+Acceptance criteria:
+- [ ] A **Requests** filter on the list: people who asked to join, with their answers (S2) and when they asked.
+- [ ] **Approve** or **Decline**, one by one or for several ticked at once; the person is told in the app.
+- [ ] On a paid level, the payment is taken only on approval (simulated until Stripe, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+- [ ] Approving decides on the answers alone; nothing else of the person's profile is shown.
+- [ ] Not available yet.
+
+### S9 · Waitlist
+
+**As an** organizer **I want** people to join a waitlist when a level is full **so that** a freed seat goes to someone who still wants it.
+
+Acceptance criteria:
+- [ ] When a level or the event is full, the app offers **Join the waitlist**; the list shows them under a **Waitlist** filter, in order.
+- [ ] A freed seat (a refund, a cancellation) is offered to the next person for a set time (24 hours by default); if they do not take it, it goes to the one after.
+- [ ] The organizer can also move someone from the waitlist by hand.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S10 · Invite-only guest list
+
+**As an** organizer of a private event **I want** only the people on my guest list to register **so that** the event stays private.
+
+Acceptance criteria:
+- [ ] The organizer picks guests by Pin name (as S4) or uploads a list of names and emails.
+- [ ] Only someone on the list can register; anyone else who opens the event is told it is by invitation.
+- [ ] Each guest can be allowed a number of **plus-ones**, who register under the guest.
+- [ ] The list shows each guest as Invited, Registered or Declined, with their plus-ones.
+- [ ] Not available yet.
+
+### S11 · Unlock codes
+
+**As an** organizer **I want** to hide a ticket level behind a code **so that** members, press or partners get a level the public does not see.
+
+Acceptance criteria:
+- [ ] A level ([[S-121 Tickets & Registration Story|Tickets & Registration · S1]]) can be hidden; it shows in the app only after a code is typed.
+- [ ] A code can be limited in uses and dates.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S12 · Cancel or transfer
+
+**As an** attendee **I want** to give up my place or pass my ticket to a colleague **so that** the seat is not wasted.
+
+Acceptance criteria:
+- [ ] Until a cut-off the organizer sets, an attendee can **cancel** a free registration in the app; the seat goes back to the level (or to the waitlist, S9).
+- [ ] Until the same cut-off, an attendee can **transfer** a ticket, free or paid, to another person by Pin name; the new holder answers the questions themselves, and the old one loses the pass and the Event Ring ([[D-45 Each attendee owns their own Event Ring]]).
+- [ ] A paid ticket is refunded only by the organizer (S6); the attendee cannot refund it themselves.
+- [ ] The list shows a transferred ticket under its new holder.
+- [ ] An option, off unless the organizer turns it on.
+- [ ] Not available yet.
+
+### S13 · An open event
+
+**As an** organizer of an open event **I want** to know how many people are interested **so that** I can plan for them without a registration.
+
+Acceptance criteria:
+- [ ] When the event's access is Open, there is no attendee list: the screen shows how many tapped **I'm interested** in the app, and how many arrived if a headcount is kept ([[F-50 Check-in]]).
+- [ ] The organizer never sees who tapped I'm interested.
+- [ ] Not available yet.
+
 ## States and motion the design asks for
 
 - State: the dialogs open over the list, which dims behind them; the side panel opens beside it.
@@ -114,9 +180,12 @@ None yet: no backend work exists for this feature. The rules it must enforce: [[
 
 - [[ND-54 Refund rules for paid tickets]]: decided 2026-12-04 as [[D-54 The organizer refunds in full until the event starts]] (S6, and the take-down in [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]).
 - What a refund does to the person's registration, pass and own Event Ring, and whether they are told in the app: left open on D-54.
+- For an open event with no registration, who gets an Event Ring, and when (S13).
 
 ## Log
 
 - 2026-12-04 · written from Organizer · Attendees, People dialogs and the empty state of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`; it stays blocked by [[ND-54 Refund rules for paid tickets]] alone · `/pm`
 - 2026-12-04 · S6 written from [[D-54 The organizer refunds in full until the event starts]]: full refund until the event starts, simulated until Stripe; no longer blocked · `/pm`
+- 2026-12-09 · S8 to S13 added from the Dynamic Event Model research: approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count; new scope, so the story is back to draft for approval on khaled's word · `/pm`
+- 2026-12-09 · flagged [[FR-48 Attendees Frontend Requirements]]: S8-S13 added (approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count); the story is back to draft. For /frontend

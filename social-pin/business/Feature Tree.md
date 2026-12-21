@@ -3,7 +3,7 @@ id: P-02
 type: map
 layer: business
 created: 2026-10-15
-updated: 2026-10-29
+updated: 2026-12-09
 tags: [map]
 ---
 
@@ -59,18 +59,37 @@ Social Pin backend
 ├── Commerce  (❌2)
 │   ├── ❌ Payments & Orders  [High]
 │   └── ❌ Subscription (Free vs Pro)  [High]
-└── Platform & Cross-cutting  (🟡5 ❌5 ⬜1)
-    ├── 🟡 Error Contract  [Critical]
-    ├── 🟡 Code Delivery  [Critical]
-    ├── 🟡 Devices & NFC  [High]
-    ├── 🟡 Interests  [High]
-    ├── 🟡 Linked Accounts (OAuth)  [High]
-    ├── ❌ Notifications  [High]
-    ├── ❌ Gemma AI  [Medium]
-    ├── ❌ Audit Log  [Critical]
-    ├── ❌ Cleanup Jobs  [High]
-    ├── ❌ E2E Test Run  [Critical]
-    └── ⬜ App Shell & Onboarding Narrative  [Medium]
+├── Platform & Cross-cutting  (🟡5 ❌5 ⬜1)
+│   ├── 🟡 Error Contract  [Critical]
+│   ├── 🟡 Code Delivery  [Critical]
+│   ├── 🟡 Devices & NFC  [High]
+│   ├── 🟡 Interests  [High]
+│   ├── 🟡 Linked Accounts (OAuth)  [High]
+│   ├── ❌ Notifications  [High]
+│   ├── ❌ Gemma AI  [Medium]
+│   ├── ❌ Audit Log  [Critical]
+│   ├── ❌ Cleanup Jobs  [High]
+│   ├── ❌ E2E Test Run  [Critical]
+│   └── ⬜ App Shell & Onboarding Narrative  [Medium]
+└── Dashboard  (🟡2 ❌16)
+    ├── 🟡 Operator Panel
+    ├── ❌ Organizers & Events Oversight
+    ├── 🟡 Organizer Account & Team
+    ├── ❌ Event Setup & Publishing
+    ├── ❌ Tickets & Registration
+    ├── ❌ Attendees
+    ├── ❌ Exhibitors & Booths
+    ├── ❌ Check-in
+    ├── ❌ Event Analytics & Reports
+    ├── ❌ Event Settings & Templates
+    ├── ❌ Event Page & Sharing
+    ├── ❌ Promotion
+    ├── ❌ Messages
+    ├── ❌ Activities
+    ├── ❌ Sponsors
+    ├── ❌ Meeting Settings
+    ├── ❌ Feedback & Certificates
+    └── ❌ Exhibitor Workspace
 ```
 
 ## Identity Core
@@ -167,6 +186,31 @@ The error contract, notifications, Gemma AI, devices, interests, widgets, linked
 | [[F-31 Cleanup Jobs]] | ❌ TODO | High | — | 0 |
 | [[F-34 E2E Test Run]] | ❌ TODO | Critical | — | 0 |
 | [[F-29 App Shell & Onboarding Narrative]] | ⬜ Frontend only | Medium | s00a, s00b, s00c, s00d | 0 |
+
+## Dashboard
+
+The web console at a desk: the Admin Console for Social Pin staff, and the Organizer Workspace where an approved company creates and runs its events. Since 2026-12-09 an event is made of modules switched on from a template ([[F-52 Event Settings & Templates]]). No prototype screens exist for it yet.
+
+| Feature | Status | Priority | Screens | Open tasks |
+|---|---|---|---|---|
+| [[F-42 Operator Panel]] | 🟡 In progress | — | — | 0 |
+| [[F-44 Organizers & Events Oversight]] | ❌ TODO | — | — | 0 |
+| [[F-45 Organizer Account & Team]] | 🟡 In progress | — | — | 0 |
+| [[F-46 Event Setup & Publishing]] | ❌ TODO | — | — | 0 |
+| [[F-47 Tickets & Registration]] | ❌ TODO | — | — | 0 |
+| [[F-48 Attendees]] | ❌ TODO | — | — | 0 |
+| [[F-49 Exhibitors & Booths]] | ❌ TODO | — | — | 0 |
+| [[F-50 Check-in]] | ❌ TODO | — | — | 0 |
+| [[F-51 Event Analytics & Reports]] | ❌ TODO | — | — | 0 |
+| [[F-52 Event Settings & Templates]] | ❌ TODO | — | — | 0 |
+| [[F-53 Event Page & Sharing]] | ❌ TODO | — | — | 0 |
+| [[F-54 Promotion]] | ❌ TODO | — | — | 0 |
+| [[F-55 Messages]] | ❌ TODO | — | — | 0 |
+| [[F-56 Activities]] | ❌ TODO | — | — | 0 |
+| [[F-57 Sponsors]] | ❌ TODO | — | — | 0 |
+| [[F-58 Meeting Settings]] | ❌ TODO | — | — | 0 |
+| [[F-59 Feedback & Certificates]] | ❌ TODO | — | — | 0 |
+| [[F-60 Exhibitor Workspace]] | ❌ TODO | — | — | 0 |
 
 ## Live view (Dataview plugin)
 

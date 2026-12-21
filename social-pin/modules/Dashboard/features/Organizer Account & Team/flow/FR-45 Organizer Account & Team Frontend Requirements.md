@@ -3,24 +3,28 @@ id: FR-45
 type: frontend-requirements
 module: dashboard
 feature: organizer-account
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
 related: ["S-119 Organizer Account & Team Story", "F-02 Auth & Sign-up", "S-02 Auth & Sign-up Story", "D-01 Code-only login", "D-42 An organizer is an approved company", "F-15 Companies", "FR-43 Operator Panel Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-50 Check-in Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+updated: 2026-12-05
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Organizer Account & Team · Frontend Requirements
 
+> ⚠ Affected by [[S-119 Organizer Account & Team Story]] (2026-12-09): S8-S12 added (roles built from modules, per-event roles, sensitive actions, an owner per module, the event's activity log); the story is back to draft. For /frontend
+
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Ready · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[Organizer Account & Team Backend Integration]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the organize request) and the organizer's events team need, and whether each need is met today. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start); they have no ids in [[Screen Index]], so each section links its artboard. Code sign-in exists ([[F-02 Auth & Sign-up]]); everything after it does not.
 
@@ -69,13 +73,13 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 | Verify the code, get the session | `POST /auth/login/verify` | ✅ | S1 |
 | Refresh and sign out | the app's refresh and logout routes ([[Frontend Contract]]) | ✅ | S1 |
 | The person and platform role | the app's current-user route ([[Frontend Contract]]) | ✅ | S3 |
-| My organizer workspaces: company, state, events count, my team role | — | ❌ | S3 |
-| My company, if I own one, with its organize-request state | — | ❌ | S4, S5 |
-| Send (or send again) an organize request with an optional note | — | ❌ | S5, [[D-42 An organizer is an approved company]] |
-| The events team of a company | — | ❌ | S6 |
-| Members of the company not on the team | — | ❌ | S6 |
-| Add a member to the team with a role; change a role; remove | — | ❌ | S6 |
-| "Last here" per team member (and the door for a scanner) | — | ❌ | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
+| My organizer workspaces: company, state, events count, my team role | `GET /organizer/workspaces` | ✅ ([[BI-29 Organizer Account & Team Backend Integration\|BI-29]]); `eventsCount` reads 0 until Event Setup | S3 |
+| My company, if I own one, with its organize-request state | `ownedCompany` on `GET /organizer/workspaces`; `GET /businesses/:id/organizer-request` | ✅ | S4, S5 |
+| Send (or send again) an organize request with an optional note | `POST /businesses/:id/organizer-request` `{ note }` | ✅ | S5, [[D-42 An organizer is an approved company]] |
+| The events team of a company | `GET /businesses/:id/events-team` | ✅ | S6 |
+| Members of the company not on the team | `GET /businesses/:id/events-team/candidates` | ✅ | S6 |
+| Add a member to the team with a role; change a role; remove | `POST /businesses/:id/events-team`, `PATCH` / `DELETE /businesses/:id/events-team/:userId` | ✅ staff only; the door scanner role waits on [[S-124 Check-in Story\|S-124]] | S6 |
+| "Last here" per team member (and the door for a scanner) | `lastHereAt` on the team members | ❌ returned but always null until check-in writes it; the door is not returned | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
 
 ## Behaviour expectations
 
@@ -109,4 +113,4 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 
 ## Sign-off
 
-- Approved by: — · on: —
+- Approved by: khaled · on: 2026-12-04

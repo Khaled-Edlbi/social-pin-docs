@@ -1,0 +1,50 @@
+---
+id: F-58
+type: feature
+module: dashboard
+feature: meeting-settings
+screens: []
+owner: "khaled"
+depends: ["F-26 Meetings", "F-46 Event Setup & Publishing"]
+affects: ["F-26 Meetings", "F-51 Event Analytics & Reports"]
+related: ["F-49 Exhibitors & Booths", "F-47 Tickets & Registration", "F-57 Sponsors", "F-52 Event Settings & Templates"]
+created: 2026-12-09
+updated: 2026-12-09
+tags: [feature, module/dashboard]
+---
+
+# Meeting Settings
+
+**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+
+**Layers:** [[Meeting Settings Story|Story]] · [[Meeting Settings Frontend Requirements|Frontend Requirements]] · [[Meeting Settings Backend Delivery|Backend Delivery]] · [[Meeting Settings Backend Integration|Backend Integration]] · [[Meeting Settings Frontend Delivery|Frontend Delivery]] · [[Meeting Settings QA Backend|QA Backend]] · [[Meeting Settings QA Frontend|QA Frontend]]
+
+The organizer's control over the meetings people book at an event. The app already lets visitors and exhibitors book time slots, each with a temporary meeting Ring ([[F-26 Meetings]]); the Dashboard only shows a count. Here the organizer switches meetings on and chooses who can meet whom (visitors with exhibitors, exhibitors with each other, attendees with each other, speakers, sponsors), sets meeting hours, slot length and a cap on requests, chooses where meetings happen (at the booth, at meeting tables or zones, on a video link for online events), sets how many requests each ticket level includes, marks agenda breaks as meeting time, records that a meeting took place, and can start a proposed schedule from Smart Match. Meetings also stop depending on exhibitors, so a networking event can use them.
+
+## Design reference
+
+No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30); the screens are still to be designed. What the app shows: [[F-26 Meetings]] (s59, s61, s64, s66, s67). The model it comes from: the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#modules) research (2026-12-07).
+
+## Product rules
+
+- On by default for meetups, conferences and trade shows; off with open access, since a meeting needs a registered person.
+- The organizer never sees who met whom: only counts.
+- A meeting table is never booked twice, and a slot never overlaps a session the person has reserved.
+
+## Decisions
+
+- None yet. Open in the research: whether attendees can request meetings with each other and what Smart Match suggests then; who provides availability when the person being met is not an exhibitor.
+
+## Related
+
+- [[F-26 Meetings]] — the meetings in the app that this sets up.
+- [[F-49 Exhibitors & Booths]] — booths and floor map zones as meeting places.
+- [[F-47 Tickets & Registration]] — meeting requests per ticket level.
+- [[F-57 Sponsors]] — meeting capacity in sponsor tiers and booth packages.
+- [[F-51 Event Analytics & Reports]] — meeting counts.
+
+Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]] · [[Spec Map]]
+
+## Log
+
+- 2026-12-09 · created on khaled's word, from the Dynamic Event Model research
