@@ -11,13 +11,11 @@ affects: ["BI-06 Ring Members Backend Integration", "QB-11 Ring Members QA Backe
 related: ["BD-17 Ring Invitations & Join Backend Delivery", "D-18 Ring names shown when joined knowingly", "D-29 Connection detail opens a member who is not a connection", "GET /rings/:ringId/members", "POST /rings/:ringId/members", "PATCH /rings/:ringId/members/:userId", "DELETE /rings/:ringId/members/:userId", "POST /rings/:ringId/members/:userId/reassign", "GET /connections/:userId", E_RING_02, E_RING_05, E_RING_07]
 pending: []
 created: 2026-10-15
-updated: 2026-12-01
+updated: 2026-12-21
 tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 ---
 
 # ✅ Ring Members · Backend Delivery
-
-> ⚠ Affected by [[D-65 Add back places them straight into your Ring]] (2026-12-21): Add back on Shared with me uses POST /rings/:ringId/members (no change expected, to confirm)
 
 **Feature:** [[F-09 Ring Members]] · **Status:** Done · **Integration guide:** [[BI-06 Ring Members Backend Integration]] · **Requirements:** [[FR-09 Ring Members Frontend Requirements]] · **QA:** [[QB-11 Ring Members QA Backend]]
 
@@ -71,3 +69,4 @@ What the backend shipped for this feature and how it works.
 - 2026-11-09 · S8's `pending` entry names backend branch `FR-17/ring-invitation/picked-ring-and-roster` @ `75fdabd` (not merged), where [[BD-17 Ring Invitations & Join Backend Delivery]] built the member-facing roster, `GET /rings/:ringId/colleagues`. The owner's routes are unchanged apart from every write that ends or re-makes a membership (`add`, `reassign`, `remove`) now also clearing the member's card choice (`shown_ring_id`, D-34); `RingMemberEntity` does not expose it. [[BI-06 Ring Members Backend Integration]] and FR-09's S8 row change with the merge.
 - 2026-11-09 · backend `main` `14c6916` (merge of `FR-17/ring-invitation/picked-ring-and-roster`) · S8 shipped with [[BD-17 Ring Invitations & Join Backend Delivery]]: the `pending` entry leaves (none left), *Gaps* says where the roster is. [[BI-06 Ring Members Backend Integration]] points to the route; FR-09's S8 row ✅.
 - 2026-12-01 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-merged` · backend `main` `ea0648f` (merge of `ring/F-16/admin-routes`, [[BD-16 Delegated Admins Backend Delivery]]): admins can be appointed, and the level order is S-31 A3's, so the roster and the member writes answer the owner and a `MEMBER_MANAGER`, no longer a `CONTENT_MANAGER`; every write that ends a membership also deletes the person's admin row (D-49). No route of this note changed shape. *Gaps* line corrected
+- 2026-12-21 · `docs/backend/M-01-identity/F-09-ring-members/BD-09-add-back-checked` · checked for [[D-65 Add back places them straight into your Ring|D-65]] ([[S-23 Connections Story|Connections · S20]]) on backend `main` `f288a31`: Add back needs **no change** to `POST /rings/:ringId/members { userId }`. `RingMemberService.add` asks for no connection, refuses the owner themself (`E_RING_MEMBER_03`) and a block either way (409 `E_RING_MEMBER_04`, the same body as an unknown user), treats a live member as 409 `E_RING_MEMBER_01`, and the membership it makes is placed, so the Ring is never named to the person (D-18). What Add back needs on the list (`userId`, "already in my Rings") is on `GET /rings/shared-with-me`, pending on [[BD-14 Connections Backend Delivery]]. The D-65 flag under the H1 is cleared, this entry is its work
