@@ -45,16 +45,16 @@ What the client needs from the backend to build the Ring lists, the create wizar
 ### [[Screen Index#s08|s08]] · [[Screen Index#s16|s16]] · [[Screen Index#s26|s26]] The Core Ring (S10)
 
 - Needs: which Ring is the default (`isDefault` on `GET /rings`, ✅); the app calls it the **Core Ring** wherever it said "Public Ring" (s08 line, My Rings, the default row on s26, the s24 editor in [[FR-10 Ring Projection Frontend Requirements|FR-10]]). The copy follows `isDefault`, never the Ring's name.
-- Registration names the default Ring **Core**: `POST /auth/complete-registration` creates it with `name: "Core"`. ❌ Not available yet: today it is created as "My Ring" (social_pin `RingService.createDefaultRing`, `main` `f288a31`).
+- Registration names the default Ring **Core**: `POST /auth/complete-registration` creates it with `name: "Core"`. ✅ on backend local `main` `312cff2`; existing defaults still named "My Ring" were renamed "Core" unless the person already had a live Ring called "Core" ([[BI-08 Rings Backend Integration|BI-08]]).
 - Existing accounts whose default Ring still carries the name registration gave it ("My Ring"): renamed or left is the backend's answer ([[D-66 The default Ring is called the Core Ring|D-66]], *Still open*); the app shows whatever `name` says.
 - Unchanged and ✅: one default per owner, `DELETE` refuses it (409 `E_RING_04`), `POST /rings/:id/default` moves it (S7).
 
 ### [[Screen Index#s16|s16]] My Rings · [[Screen Index#s18|s18]] New Ring · Copy: the Ring limit (S11)
 
-- Needs, on `GET /rings`: **how many Rings count toward the limit and the limit itself**, so the app never counts by itself (Event Rings, company Rings and archived Rings don't count; a temporary Ring I made does, [[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]). Proposed: `meta.ringLimit: { used, max }` (`max` 5). ❌ Not available yet.
+- Needs, on `GET /rings`: **how many Rings count toward the limit and the limit itself**, so the app never counts by itself (Event Rings, company Rings and archived Rings don't count; a temporary Ring I made does, [[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]). Proposed: `meta.ringLimit: { used, max }` (`max` 5). ✅ as proposed (`312cff2`).
 - s16: "**{used} of {max} Rings**" next to "My Rings" ("7 of 5 Rings" for someone already over).
 - At `used >= max`: "+ New", "Create a Ring" and **Copy** (s18 step 1) open the limit sheet instead: "**5 of 5 Rings**" · "Merge or delete a Ring to make room." · **Go to my Rings**, and "More Rings with a paid account isn't decided yet." No Go Pro.
-- The server refuses a sixth on `POST /rings` and `POST /rings/:id/copy` with **a new error code** (the backend names it, a 409 proposed); the app shows the same sheet. ❌ Not available yet: no limit is checked.
+- The server refuses a sixth on `POST /rings` and `POST /rings/:id/copy` with **a new error code** (the backend names it, a 409 proposed); the app shows the same sheet. ✅ 409 `E_RING_12` (`312cff2`).
 - Over the limit, every other action stays: edit, merge (s62), delete, make default. Joining someone else's Ring or registering for an event is never limited.
 - States: count, at the limit (sheet), over the limit, the refusal from the server.
 
@@ -135,9 +135,9 @@ What the client needs from the backend to build the Ring lists, the create wizar
 | Review / decline an invite, join with a code (s17) | `GET /rings/invitations/mine`, `POST /rings/invitations/:id/accept`, `POST /rings/invitations/:id/decline`, `POST /rings/join-codes/resolve`, `POST /rings/join-codes/join` ([[BI-17 Ring Invitations & Join Backend Integration\|BI-17]]) | ✅ | [[S-33 Ring Invitations & Join Story|Ring Invitations & Join · S1–S3]] |
 | Delegated admins (s26, s27; company Rings only) | — | ❌ | [[S-31 Delegated Admins Story]] |
 | Purge of AUTO_DELETE Rings | — | ❌ | [[S-76 Cleanup Jobs Story|Cleanup Jobs · S4]] |
-| The default Ring created at registration is named **Core** | `POST /auth/complete-registration` (default Ring `name: "Core"`) | ❌ | [[S-18 Rings Story\|Rings · S10]] ([[D-66 The default Ring is called the Core Ring\|D-66]]) |
-| How many of my Rings count toward the limit, and the limit | `GET /rings` → `meta.ringLimit: { used, max }` (proposed) | ❌ | [[S-18 Rings Story\|Rings · S11]] ([[D-57 Five Rings you made yourself, no paid extra in the MVP\|D-57]]) |
-| Refuse a sixth own Ring on create and copy | `POST /rings`, `POST /rings/:id/copy` → a new error code | ❌ | [[S-18 Rings Story\|Rings · S11]] (D-57) |
+| The default Ring created at registration is named **Core** | `POST /auth/complete-registration` (default Ring `name: "Core"`) | ✅ (backend local `main` `312cff2`) | [[S-18 Rings Story\|Rings · S10]] ([[D-66 The default Ring is called the Core Ring\|D-66]]) |
+| How many of my Rings count toward the limit, and the limit | `GET /rings` → `meta.ringLimit: { used, max }` | ✅ (`312cff2`) | [[S-18 Rings Story\|Rings · S11]] ([[D-57 Five Rings you made yourself, no paid extra in the MVP\|D-57]]) |
+| Refuse a sixth own Ring on create and copy | `POST /rings`, `POST /rings/:id/copy` → 409 `E_RING_12` | ✅ (`312cff2`) | [[S-18 Rings Story\|Rings · S11]] (D-57) |
 
 ## Behaviour expectations
 
@@ -166,7 +166,7 @@ What the client needs from the backend to build the Ring lists, the create wizar
 | 400 | `E_RING_06` / `E_RING_08` | parent Ring or profile is not mine: validation |
 | 400 | `E_RING_07` | MERGE without a Ring of mine: ask for a target |
 | 409 | `E_RING_04` | deleting the default: "Choose another default first" |
-| 409 (proposed) | a new code, named by the backend (❌ not available yet) | a sixth own Ring on create or copy: the "5 of 5 Rings" sheet (S11) |
+| 409 | `E_RING_12` | a sixth own Ring on create or copy: the "5 of 5 Rings" sheet (S11) |
 | 400 | — (validation; `message` is a string array) | inline (name length, `#RRGGBB`, ISO dates, `limit` > 50) |
 
 Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on status and endpoint.
@@ -183,3 +183,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 
 - 2026-12-21 · flagged [[BD-11 Rings Backend Delivery]]: S-18 S10 (registration names the default Ring Core) and S11 (meta.ringLimit on GET /rings, a new error code on POST /rings and /copy) added; set ready for review: take as pending
 - 2026-12-21 · `tickets/backend/M-01-identity/F-11-rings/FR-11-accepted` · approved by the backend (khaled): S10 and S11 match D-66 and D-57; the ✅ rows hold on backend `main` `f288a31`. Corrected: registration names the default Ring "My Ring" today, not "Public". The backend names the limit's error code and the shape of the count in [[BD-11 Rings Backend Delivery]]; both asks are `pending` there
+- 2026-12-21 · `docs/backend/M-01-identity/F-11-rings/BD-11-core-ring-and-limit` · S10 and S11 rows ✅ on backend local `main` `312cff2` (not pushed): the default Ring named "Core" (old "My Ring" defaults renamed), `meta.ringLimit { used, max }`, 409 `E_RING_12` on create and copy. Shapes in [[BI-08 Rings Backend Integration]]

@@ -222,7 +222,7 @@ it.
 | Method | Path | |
 |---|---|---|
 | GET | `/users/me` | The authenticated account |
-| PATCH | `/users/me` | Email / phone (changing either clears its verified flag), and `findableByPinName` (the Discover switch, see *Search*) |
+| PATCH | `/users/me` | Email / phone (changing either clears its verified flag), `findableByPinName` (the Discover switch, see *Search*) and `coreRingOpenToStrangers` ("Strangers can see my Core Ring", on by default, D-62) |
 | DELETE | `/users/me` | Soft-deletes and revokes every session; ends the account's connections, closes its pending requests both ways and removes its blocks, silently (D-25) |
 
 There is no `GET /users/:id`. Another person is reachable by Pin name through
@@ -240,7 +240,8 @@ Never in a result: yourself, a blocked pair either way, or someone who turned
 by default) and does not have you in a Ring. A row carries no user id and
 nothing from any Ring: the name and photo are the sign-up ones, the same for
 every searcher. Opening a row is `GET /views/pin/:pinName`, allowed only when
-`canOpenCard`; Connect and Accept are the Connections routes with the row's
+`canOpenCard` (true when they have you in a Ring, or their Core Ring is open to
+strangers, D-62); Connect and Accept are the Connections routes with the row's
 `pinName` or `requestId`. Details: BI-19 Discover Hub & Search Backend
 Integration.
 
@@ -263,8 +264,8 @@ audience sees them is set per ring, not here.
 
 | Method | Path | |
 |---|---|---|
-| GET | `/rings` | Rings you own ("My Rings") |
-| GET | `/rings/shared-with-me` | The **people** who share with you, one row each: `{ ringId, pinName, displayName, avatarUrl, expiresAt, ringName, memberCount }`; pagination only (D-14). `ringName` only on a Ring you joined knowingly (an invitation, a code, an approved request, D-18), `memberCount` there only when its members may see each other; both `null` otherwise. On such a row, `myCardRingId` / `myCardRingName`: which of **your own** Rings its members see (D-34) |
+| GET | `/rings` | Rings you own ("My Rings"); `meta.ringLimit: { used, max }`, at most 5 of your own (D-57; Event, company and archived Rings don't count). The default Ring is named "Core" (D-66) |
+| GET | `/rings/shared-with-me` | The **people** who share with you, one row each: `{ ringId, pinName, displayName, avatarUrl, expiresAt, ringName, memberCount, userId, inMyRings }` (`userId` and `inMyRings` for *Add back*, D-65); pagination only (D-14). `ringName` only on a Ring you joined knowingly (an invitation, a code, an approved request, D-18), `memberCount` there only when its members may see each other; both `null` otherwise. On such a row, `myCardRingId` / `myCardRingName`: which of **your own** Rings its members see (D-34) |
 | GET | `/rings/shared-with-me/count` | `{ people }`, equal to the list's `meta.total` |
 | POST | `/rings` | PERSONAL or CORPORATE only; takes the six D-04 settings |
 | GET | `/rings/managed` | The Rings **you administer** (not your own): `{ id, name, colorHex, style, ownerDisplayName, myLevel }`, A to Z; pagination only |
@@ -275,7 +276,7 @@ audience sees them is set per ring, not here.
 | PATCH | `/rings/:ringId/admins/:userId` | The owner only: `{ level }`; 404 `E_RING_ADMIN_03` |
 | DELETE | `/rings/:ringId/admins/:userId` | The owner only; the membership stays (204); 404 `E_RING_ADMIN_03` |
 | POST | `/rings/:id/default` | Owner only; 409 `E_RING_09` on a temporary ring |
-| POST | `/rings/:id/copy` | Owner only; a new ring with the settings and what it shows, never the members (D-05) |
+| POST | `/rings/:id/copy` | Owner only; a new ring with the settings, what it shows and its main button, never the members (D-05). A sixth Ring of your own (here or on `POST /rings`) is 409 `E_RING_12` |
 | POST | `/rings/:id/disposition` | `KEEP` / `MERGE` / `AUTO_DELETE` for a temporary ring whose window has ended; 409 `E_RING_10` on any other ring, the default included |
 | DELETE | `/rings/:id` | 409 on the default |
 
@@ -422,7 +423,7 @@ rows, which the viewer shape never does.
 | Method | Path | |
 |---|---|---|
 | GET | `/rings/:ringId/projection` | Created on first access |
-| PATCH | `/rings/:ringId/projection` | Bio, nickname, avatar, theme, and the `show*` opt-ins |
+| PATCH | `/rings/:ringId/projection` | Bio, nickname, avatar, theme, the `show*` opt-ins, and `primaryAction: { type: CONNECT \| LINK \| PHONE \| EMAIL, linkId? }`, the main button, only on a detail switched on in this Ring (400 `E_RING_PROFILE_07`, D-56) |
 | POST / PATCH / DELETE | `…/links[/:linkId]` | Social and contact links |
 | POST / PATCH / DELETE | `…/info-blocks[/:blockId]` | "Add information to your ring" |
 | POST / DELETE | `…/attachments[/:attachmentId]` | Files |
@@ -440,7 +441,7 @@ for that ring specifically.
 
 | Method | Path | |
 |---|---|---|
-| GET | `/views/pin/:pinName` | Resolve a person by handle |
+| GET | `/views/pin/:pinName` | Resolve a person by handle; a stranger gets their Core Ring while its switch is on (D-62), else the one 404 |
 | GET | `/views/ring/:ringId` | Render one named ring — the owner's "View as" |
 | GET | `/views/user/:userId/perspectives` | Every perspective you hold of one person |
 | GET | `/views/qr/:token` | Resolve a scanned badge or static code: the ring's view plus the code's `expiresAt` (`null` for a static code) |
@@ -532,7 +533,10 @@ Integration.
 
 `GET /views/ring/:ringId` is the same code path for the owner and for a member,
 which is what makes "View as" trustworthy rather than an approximation: the
-owner sees byte-for-byte what that audience sees.
+owner sees byte-for-byte what that audience sees. Every view carries
+`primaryAction: { type, linkType, label, value }`, the owner's main button
+resolved for the viewer: anything the card does not show reads as `CONNECT`
+(D-56). Details: BI-07, BI-09.
 
 ### Files — `/files`
 
@@ -681,3 +685,4 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 - 2026-11-09 · flagged [[Frontend Contract]]: the Frontend API Guide now has a Connections section: 13 routes on backend main (F-14, 1c460b0), with qrToken on POST /connections/requests, POST /blocks and GET /connections/relationship since ebdca36 (local, not pushed yet); DELETE /users/me ends the account's connections, requests and blocks (D-25). The endpoint count and 'not yet available: connections' are out of date (/frontend)
 - 2026-11-09 · backend `main` `14c6916` ([[BD-17 Ring Invitations & Join Backend Delivery]], S-33 S10, S11) · *Joining a ring*: `GET` / `PUT /rings/:ringId/my-card`, `POST /rings/:ringId/leave`, `GET /rings/:ringId/colleagues` (four routes); Shared with me rows gain `myCardRingId` / `myCardRingName`. New code `E_RING_MEMBER_05`. Flagged [[Frontend Contract]] (/frontend).
 - 2026-12-21 · backend local `main` `b9cdcfa` (not pushed; [[BD-18 Badge & QR Backend Delivery]], [[BD-14 Connections Backend Delivery]]) · *Badge*: codes live 60 s (was 24 h), `autoAccept` on the issue and `PATCH /rings/:ringId/qr`, three static codes (`GET` / `POST` / `PATCH /qr/static`, `E_BADGE_02`, `E_BADGE_03`), 10 minutes of grace after a scan, Connect answering `ACCEPTED` on auto-accept, `GET /q/:token` and the app-link files; *Views*: `expiresAt` null for a static code; *Connections*: accept takes `rings[]` or `ringIds[]` (or `ringId`), all or none, and answers `memberships[]`
+- 2026-12-21 · backend local `main` `312cff2` (not pushed; [[BD-11 Rings Backend Delivery]], [[BD-10 Ring Projection Backend Delivery]], [[BD-08 Ring Access Engine Backend Delivery]], [[BD-19 Discover Hub & Search Backend Delivery]], [[BD-12 View As & Pin Views Backend Delivery]]) · *Rings*: the default Ring named "Core", `meta.ringLimit` and 409 `E_RING_12` on create and copy, `userId` and `inMyRings` on Shared with me; *Ring projection*: `primaryAction` (400 `E_RING_PROFILE_07`); *Views*: `primaryAction` on every view, a stranger's Core Ring on `/views/pin`; *Account*: `coreRingOpenToStrangers`; *Search*: `canOpenCard` for a stranger with the switch on
