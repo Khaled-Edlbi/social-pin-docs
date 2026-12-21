@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/identity, laye
 
 # Rings · Frontend Requirements
 
+> ⚠ Affected by [[S-18 Rings Story]] (2026-12-21): S1 changed for sign-up: step 9 of 9, two templates (Work, Personal), one tap creates the Ring with no s09 first, Later goes on, You're all set names the Core Ring and ends sign-up; new scope, waiting on product approval
+
 > ⚠ Affected by [[S-18 Rings Story]] (2026-11-12): matched to app 778d9b4: S1 s09 is one screen (Your Pin / Own here / Hidden per field, a dates row, More options; no name chips, no 7/30-day expiry); S4 steps are Name and kind · Who's in it · What it shows (photo, bio, Copy from another Ring s28) · Who can join (dates, join policy, approve each one, three member switches, summary), the Ring is created at Create and Copy runs through all four; S6 delete copy; S8 Let it go offers no way back
 
 **Feature:** [[F-11 Rings]] · **Status:** Ready 2026-12-21 (S10, S11 added; the rest approved 2026-11-05 by khaled) · **Story:** [[S-18 Rings Story]] · **Backend Integration:** [[BI-08 Rings Backend Integration]]

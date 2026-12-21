@@ -9,7 +9,7 @@ screens: [s08, s09, s16, s17, s18, s19, s20, s21, s22, s26, s27, s28, s62]
 approvedBy: "Omar Fostok"
 approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-15 Ring Access Engine Story", "S-16 Ring Members Story", "S-17 Ring Projection Story", "S-23 Connections Story", "S-33 Ring Invitations & Join Story", "S-89 Gemma AI Story", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-19 View As & Pin Views Story", "D-66 The default Ring is called the Core Ring", "D-57 Five Rings you made yourself, no paid extra in the MVP", "D-45 Each attendee owns their own Event Ring", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "POST /rings", "POST /rings/:id/copy", "POST /rings/:id/default", "POST /auth/complete-registration"]
+related: ["S-02 Auth & Sign-up Story", "D-45 Each attendee owns their own Event Ring", "D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-15 Ring Access Engine Story", "S-16 Ring Members Story", "S-17 Ring Projection Story", "S-23 Connections Story", "S-33 Ring Invitations & Join Story", "S-89 Gemma AI Story", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-19 View As & Pin Views Story", "D-66 The default Ring is called the Core Ring", "D-57 Five Rings you made yourself, no paid extra in the MVP", "D-45 Each attendee owns their own Event Ring", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "POST /rings", "POST /rings/:id/copy", "POST /rings/:id/default", "POST /auth/complete-registration"]
 created: 2026-10-18
 updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
@@ -40,24 +40,28 @@ A Ring owner on My Rings ([[Screen Index#s16|s16]]), in the create wizard ([[Scr
 **As a** new user **I want** to see my default Ring and create a first real one from a template **so that** I learn Rings by doing.
 
 Acceptance criteria:
-- [ ] s08 reads `GET /rings`: "Your Pin is live. Right now everyone who scans you sees your **Core Ring**. Add your first real Ring to control the rest." (the default Ring created at registration, S10).
-- [ ] s08 offers three **templates**, which only pre-fill s09 (nothing is sent until "Create Ring"):
+*Changed 2026-12-21 (sign-up round, APP_READY_PLAN, design v2 [design](https://claude.ai/artifact/9t6JEH3ubZm4KEruCZSHFQ)): two templates, one tap creates the Ring, sign-up ends on "You're all set". New scope. The s09 criteria further down are no longer part of sign-up and are kept as the record of what was approved.*
 
-  | Template | Name | What it shows (on) | Window |
-  |---|---|---|---|
-  | **Work** (picked by default) | "Work" | Headline, Role & company, Booking link, Email | none |
-  | **Events** | "Event" | Headline, Role & company, Email | temporary, ends in 7 days |
-  | **Personal** | "Personal" | Phone, the photo | none |
+- [ ] s08 is **step 9 of 9** of sign-up ([[S-02 Auth & Sign-up Story|Auth & Sign-up · S7]]): "**Create your first Ring**" · "A Ring is a group of people. You decide what each Ring can see about you."
+- [ ] **Two templates**, Work picked to start; there is no Events template (Event Rings come when you join an event, [[D-45 Each attendee owns their own Event Ring|D-45]]):
 
-  A field that can't be switched on yet (headline, role & company before [[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S9–S11]]) is left off. "Create my first Ring" → s09; "Take me to the app" → Home, nothing created.
-- [ ] **s09 is one screen** ("Your first Ring": "A Ring is a group of people and the version of you they see."), top to bottom:
+  | Template | Line on the card | Name | What it shows (on) | Window |
+  |---|---|---|---|---|
+  | **Work** (picked to start) | "For colleagues and clients: job title, company, email" | "Work" | Headline, Role & company, Booking link, Email | none |
+  | **Personal** | "For friends and family: phone and photos" | "Personal" | Phone, the photo | none |
+
+  A field that can't be switched on yet is left off.
+- [ ] **One tap creates the Ring from its template:** "**Create {Template} Ring**" ("Create Work Ring") sends `POST /rings { name, colorHex }` with the template's name and the first colour no other Ring of mine uses, then the projection writes for the template's fields; no editor opens first. The Ring is edited later from the Ring (s22, s24). A failure keeps the step: "Couldn't create {ring}" · "Check your connection." with Try again.
+- [ ] **Later** creates nothing and goes on to "You're all set".
+- [ ] **You're all set** ends sign-up: the Core Ring and the new Ring as two rings · "**You're all set**" · "People who scan your Pin see your **Core** card. People you add to {Ring} see your work details." (for Personal, "…see your phone and photos") · **Go to the app** (→ Home). It says **Core**, never "Public" ([[D-66 The default Ring is called the Core Ring|D-66]]). After **Later**, it names the Core Ring only. No View As step follows ([[S-02 Auth & Sign-up Story|Auth & Sign-up · S7]]).
+- [ ] *Before 2026-12-21:* **s09 is one screen** ("Your first Ring": "A Ring is a group of people and the version of you they see."), top to bottom:
   - **NAME** (1–24), with the line "**Only you see this name, unless someone joins it with an invitation or a code.**" There are no name chips.
   - **Colour**: "Change the colour" (the s18 swatches; pre-selected: the template's colour, or the first one no other Ring of mine uses).
   - **WHAT {ring} SEES**: one row per field, each set to **Your Pin / Own here / Hidden** ([[S-17 Ring Projection Story|Ring Projection · S10]]); "+ Add one for {ring}" where my Pin has none.
   - **A dates row**: always, or "Or give it an end date, for an event or a project" ("Until {date}"; "Members stop seeing it after that day"). There is no none / 7 / 30-day expiry choice.
   - "**More options: photo, bio, files, who can join ›**" opens the New Ring wizard (S4) with what s09 holds.
   - **Later** (→ Home, with "Make Rings any time from the Rings tab.") and **Create Ring** ("Give it a name" under it while the name is empty; "You already have a Ring called {name}." on a clash).
-- [ ] "Create Ring" sends `POST /rings { name, colorHex, isTemporary?, startsAt?, expiresAt? }`, then the projection writes for what was set, then continues to the View as teaser (s10, [[S-19 View As & Pin Views Story|View As · S1]]). A failure keeps everything: "Couldn't create {ring}" · "Check your connection. Everything you picked is still here."
+- [ ] *Before 2026-12-21:* "Create Ring" sends `POST /rings { name, colorHex, isTemporary?, startsAt?, expiresAt? }`, then the projection writes for what was set, then continues to the View as teaser (s10, [[S-19 View As & Pin Views Story|View As · S1]]). A failure keeps everything: "Couldn't create {ring}" · "Check your connection. Everything you picked is still here."
 - [ ] A new Ring animates as a ring forming and taking its place in the carousel.
 - [ ] **For the designer:** s09's Colour section is not drawn (between the name and "WHAT {ring} SEES").
 
@@ -214,3 +218,5 @@ Acceptance criteria:
 - 2026-11-12 · `tickets/pm/M-01-identity/F-11-rings/S-18-app-778d9b4` · matched to the app: S1 s09 is one screen (name, colour, WHAT {ring} SEES with Your Pin / Own here / Hidden, a dates row, More options, Later; no name chips, no none/7/30-day expiry); S4 four steps (Name and kind · Who's in it · What it shows with photo, bio and Copy from another Ring (s28) · Who can join with the dates, join policy, approve each one, the three member switches and the summary), Copy runs through all four, Create and Copy open s14, join codes on the People tab; S6 the delete copy; S7 the default row and its confirmation; S8 Let it go "can't be undone in the app" (AUTO_DELETE → KEEP not offered); S9 the join choices "Anyone with a join code or its QR" (clears FD-12's 2026-11-11 flag); decided by Omar Fostok 2026-11-11, app 778d9b4. The story stays approved. Flagged [[FR-11 Rings Frontend Requirements]] and [[FD-12 Rings Frontend Delivery]]
 - 2026-12-21 · S10 *The Core Ring* ([[D-66 The default Ring is called the Core Ring|D-66]]) and S11 *Ring limit* ([[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]) added (app-ready plan items 4 and 6, 26 Nov 2026 meeting notes); S1's s08 line reads "Core Ring"; the open question on the default Ring's name answered. New scope approved by Omar Fostok 2026-12-21, so the story stays approved
 - 2026-12-21 · flagged [[FR-11 Rings Frontend Requirements]]: S10 The Core Ring and S11 Ring limit ('4 of 5 Rings', the 5 of 5 sheet, a new error code) written and approved: add the rows
+- 2026-12-21 · `tickets/pm/M-01-identity/F-11-rings/S-18-sign-up-round` · S1 changed for the sign-up round (APP_READY_PLAN, design v2): step 9 of 9, two templates (Work, Personal; Events dropped, D-45), one tap creates the Ring from its template with no editor first, Later goes on, "You're all set" names the Core Ring (D-66) and ends sign-up with no View As step. The old s09 lines stay, marked as before 2026-12-21. New scope, waiting on product approval; no backend change
+- 2026-12-21 · flagged [[FR-11 Rings Frontend Requirements]]: S1 changed for sign-up: step 9 of 9, two templates (Work, Personal), one tap creates the Ring with no s09 first, Later goes on, You're all set names the Core Ring and ends sign-up; new scope, waiting on product approval
