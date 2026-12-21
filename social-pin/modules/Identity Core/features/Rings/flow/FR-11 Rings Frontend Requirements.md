@@ -3,25 +3,25 @@ id: FR-11
 type: frontend-requirements
 module: identity
 feature: rings
-status: ready
+status: approved
 scope: feature
 screens: [s08, s09, s16, s17, s18, s19, s20, s21, s22, s26, s27, s62]
 approvedBy: "khaled"
-approvedAt: 2026-11-05
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 depends: ["S-18 Rings Story"]
 affects: ["BD-11 Rings Backend Delivery"]
 related: ["D-66 The default Ring is called the Core Ring", "D-57 Five Rings you made yourself, no paid extra in the MVP", "POST /auth/complete-registration", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-15 Ring Access Engine Story", "FR-08 Ring Access Engine Frontend Requirements", "GET /rings/shared-with-me", "PATCH /rings/:id", "POST /rings"]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Rings · Frontend Requirements
 
 > ⚠ Affected by [[S-18 Rings Story]] (2026-11-12): matched to app 778d9b4: S1 s09 is one screen (Your Pin / Own here / Hidden per field, a dates row, More options; no name chips, no 7/30-day expiry); S4 steps are Name and kind · Who's in it · What it shows (photo, bio, Copy from another Ring s28) · Who can join (dates, join policy, approve each one, three member switches, summary), the Ring is created at Create and Copy runs through all four; S6 delete copy; S8 Let it go offers no way back
 
-**Feature:** [[F-11 Rings]] · **Status:** Ready 2026-12-21 (S10, S11 added; the rest approved 2026-11-05 by khaled) · **Story:** [[S-18 Rings Story]] · **Backend Integration:** [[BI-08 Rings Backend Integration]]
+**Feature:** [[F-11 Rings]] · **Status:** Approved 2026-12-21 by the backend (khaled): S10, S11 added; the rest approved 2026-11-05 · **Story:** [[S-18 Rings Story]] · **Backend Integration:** [[BI-08 Rings Backend Integration]]
 
 What the client needs from the backend to build the Ring lists, the create wizard, the edit screens and the post-event choice, and whether each need is met today. Field rules, enums and the disposition semantics are in [[BI-08 Rings Backend Integration]].
 
@@ -45,8 +45,8 @@ What the client needs from the backend to build the Ring lists, the create wizar
 ### [[Screen Index#s08|s08]] · [[Screen Index#s16|s16]] · [[Screen Index#s26|s26]] The Core Ring (S10)
 
 - Needs: which Ring is the default (`isDefault` on `GET /rings`, ✅); the app calls it the **Core Ring** wherever it said "Public Ring" (s08 line, My Rings, the default row on s26, the s24 editor in [[FR-10 Ring Projection Frontend Requirements|FR-10]]). The copy follows `isDefault`, never the Ring's name.
-- Registration names the default Ring **Core**: `POST /auth/complete-registration` creates it with `name: "Core"`. ❌ Not available yet: today it is created as "Public".
-- Existing accounts whose default Ring is still named "Public": renamed or left is the backend's answer ([[D-66 The default Ring is called the Core Ring|D-66]], *Still open*); the app shows whatever `name` says.
+- Registration names the default Ring **Core**: `POST /auth/complete-registration` creates it with `name: "Core"`. ❌ Not available yet: today it is created as "My Ring" (social_pin `RingService.createDefaultRing`, `main` `f288a31`).
+- Existing accounts whose default Ring still carries the name registration gave it ("My Ring"): renamed or left is the backend's answer ([[D-66 The default Ring is called the Core Ring|D-66]], *Still open*); the app shows whatever `name` says.
 - Unchanged and ✅: one default per owner, `DELETE` refuses it (409 `E_RING_04`), `POST /rings/:id/default` moves it (S7).
 
 ### [[Screen Index#s16|s16]] My Rings · [[Screen Index#s18|s18]] New Ring · Copy: the Ring limit (S11)
@@ -173,7 +173,7 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 
 ## Blocked by
 
-- [[S-18 Rings Story|Rings · S10]] — registration still names the default Ring "Public".
+- [[S-18 Rings Story|Rings · S10]] — registration still names the default Ring "My Ring".
 - [[S-18 Rings Story|Rings · S11]] — the limit count on `GET /rings` and the refusal on create and copy.
 - [[S-31 Delegated Admins Story]] — admins on a company Ring (s26, s27).
 - [[S-76 Cleanup Jobs Story|Cleanup Jobs · S4]] — the purge of `AUTO_DELETE` Rings.
@@ -182,3 +182,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 ## Log
 
 - 2026-12-21 · flagged [[BD-11 Rings Backend Delivery]]: S-18 S10 (registration names the default Ring Core) and S11 (meta.ringLimit on GET /rings, a new error code on POST /rings and /copy) added; set ready for review: take as pending
+- 2026-12-21 · `tickets/backend/M-01-identity/F-11-rings/FR-11-accepted` · approved by the backend (khaled): S10 and S11 match D-66 and D-57; the ✅ rows hold on backend `main` `f288a31`. Corrected: registration names the default Ring "My Ring" today, not "Public". The backend names the limit's error code and the shape of the count in [[BD-11 Rings Backend Delivery]]; both asks are `pending` there

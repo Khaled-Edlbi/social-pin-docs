@@ -10733,7 +10733,7 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15755,
+    "edges": 15756,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -17641,6 +17641,11 @@
       "from": "backend-delivery:ring-invitations",
       "kind": "pending",
       "to": "story:ring-members"
+    },
+    {
+      "from": "backend-delivery:rings",
+      "kind": "pending",
+      "to": "frontend-requirements:rings"
     },
     {
       "from": "backend-delivery:rings",
@@ -139992,6 +139997,16 @@
           "person": null,
           "text": "membersCanSaveAttachments is saved but enforced only when a save-attachment flow exists (D-04, S-15 S8)",
           "to": "story:ring-access"
+        },
+        {
+          "person": null,
+          "text": "S-18 S10, POST /auth/complete-registration names the default Ring Core (today My Ring), and the backend's answer for existing default Rings still named My Ring (D-66)",
+          "to": "frontend-requirements:rings"
+        },
+        {
+          "person": null,
+          "text": "S-18 S11, at most 5 own Rings (Event, company and archived Rings not counted): the count and the limit on GET /rings (proposed meta.ringLimit { used, max }) and a refusal with a new error code on POST /rings and POST /rings/:id/copy (D-57)",
+          "to": "frontend-requirements:rings"
         }
       ],
       "priority": "critical",
@@ -140136,7 +140151,7 @@
       "task": null,
       "title": "BD-11 Rings Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-21"
     },
     "backend-delivery:sponsors": {
       "affects": [],
@@ -155251,14 +155266,13 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 4,
         "delivered": 1,
         "done": 5,
         "missing": 1,
         "partial": 1,
         "passing": 1,
-        "ready": 1,
         "verified": 4
       },
       "scope": null,
@@ -166240,7 +166254,7 @@
       "depends": [
         "story:rings"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "rings",
       "foundOn": null,
@@ -166407,11 +166421,11 @@
         "s27",
         "s62"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build the Ring lists, the create wizard, the edit screens and the post-event choice, and whether each need is met today. Field rules, enums and the…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/identity",
         "layer/frontend"
       ],
@@ -167538,7 +167552,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 10,
+        "approved": 11,
         "blocked": 4,
         "current": 2,
         "decided": 15,
@@ -167550,7 +167564,7 @@
         "needs-decision": 1,
         "partial": 7,
         "passing": 13,
-        "ready": 5,
+        "ready": 4,
         "verified": 18
       },
       "scope": null,
@@ -184223,7 +184237,7 @@
         }
       ],
       "rollup": {
-        "approved": 55,
+        "approved": 56,
         "blocked": 21,
         "current": 10,
         "decided": 62,
@@ -184236,7 +184250,7 @@
         "needs-decision": 2,
         "partial": 27,
         "passing": 24,
-        "ready": 8,
+        "ready": 7,
         "reference": 32,
         "todo": 10,
         "verified": 65

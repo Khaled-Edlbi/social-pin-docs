@@ -7,19 +7,13 @@ status: done
 scope: feature
 screens: [s08, s09, s16, s17, s18, s19, s20, s21, s22, s26, s62]
 related: ["BD-03 Counts Backend Delivery", "BD-08 Ring Access Engine Backend Delivery", "BI-08 Rings Backend Integration", "D-03 Links entered once, switched on or off per Ring", "D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-15 Ring Access Engine Story", "GET /rings/shared-with-me", "GET /rings/shared-with-me/count", "POST /rings/:id/copy", "POST /rings/:id/default", "PATCH /rings/:id", "POST /rings/:id/disposition", "E_RING_09", "E_RING_10", "B-13 The string false is read as true on Ring filters and settings", "B-14 PATCH a Ring with null on a required field answers 500", "B-15 Disposition runs on a permanent Ring, the default included", "B-16 Ring colour and purpose accept values the contract refuses"]
-pending: ["[[S-15 Ring Access Engine Story]]: membersCanSaveAttachments is saved but enforced only when a save-attachment flow exists (D-04, S-15 S8)"]
+pending: ["[[S-15 Ring Access Engine Story]]: membersCanSaveAttachments is saved but enforced only when a save-attachment flow exists (D-04, S-15 S8)", "[[FR-11 Rings Frontend Requirements]]: S-18 S10, POST /auth/complete-registration names the default Ring Core (today My Ring), and the backend's answer for existing default Rings still named My Ring (D-66)", "[[FR-11 Rings Frontend Requirements]]: S-18 S11, at most 5 own Rings (Event, company and archived Rings not counted): the count and the limit on GET /rings (proposed meta.ringLimit { used, max }) and a refusal with a new error code on POST /rings and POST /rings/:id/copy (D-57)"]
 created: 2026-10-15
-updated: 2026-12-01
+updated: 2026-12-21
 tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 ---
 
 # ✅ Rings · Backend Delivery
-
-> ⚠ Affected by [[FR-11 Rings Frontend Requirements]] (2026-12-21): S-18 S10 (registration names the default Ring Core) and S11 (meta.ringLimit on GET /rings, a new error code on POST /rings and /copy) added; set ready for review: take as pending
-
-> ⚠ Affected by [[D-57 Five Rings you made yourself, no paid extra in the MVP]] (2026-12-21): five Rings you made yourself: a count check in POST /rings and POST /rings/:id/copy (own, active, non-event, non-company Rings) with a new error code
-
-> ⚠ Affected by [[D-66 The default Ring is called the Core Ring]] (2026-12-21): the name registration gives the default Ring is Core (was Public)
 
 **Feature:** [[F-11 Rings]] · **Status:** Done · **Integration guide:** [[BI-08 Rings Backend Integration]] · **Requirements:** [[FR-11 Rings Frontend Requirements]] · **QA:** [[QB-12 Rings QA Backend]]
 
@@ -79,6 +73,8 @@ What the backend shipped for this feature and how it works, as on backend `main`
 - Whether a copied Ring's fields keep inheriting the main profile (D-05, *Still open*): the copy takes the source's projection values as they are; per-field inheritance is [[F-10 Ring Projection]]'s.
 - `POST /rings` creates no projection row (the owner's first `GET /rings/:ringId/projection` does); since `main` `e483d49` the viewer paths render such a Ring as the empty perspective, so `GET /views/ring/:ringId` no longer answers 404 for it ([[B-17 A new Ring answers 404 to its own owner until its projection is opened]], `90fc7b3`).
 - The sweeper that materialises `RING_STATUS.EXPIRED` and purges `AUTO_DELETE` Rings is not written. See [[F-31 Cleanup Jobs]].
+- Registration names the default Ring "My Ring" (`RingService.createDefaultRing`); "Core" is not built yet ([[S-18 Rings Story|Rings · S10]], [[D-66 The default Ring is called the Core Ring|D-66]]).
+- No limit on how many Rings a person makes: `POST /rings` and `POST /rings/:id/copy` count nothing ([[S-18 Rings Story|Rings · S11]], [[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]).
 
 ## Log
 
@@ -103,3 +99,4 @@ What the backend shipped for this feature and how it works, as on backend `main`
 - 2026-11-08 · flagged [[QB-12 Rings QA Backend]]: backend main e483d49 fixes B-13, B-14, B-15 and B-16 (rows B4, B22, B30, B36, B37, B63, B64): the four bugs are ready for re-test; disposition outside a lapsed temporary Ring is now 409 E_RING_10 (/qa)
 - 2026-12-01 · `docs/backend/M-03-shared-rings/F-16-delegated-admins/BD-16-merged` · backend `main` `ea0648f` (merge of `ring/F-16/admin-routes`, [[BD-16 Delegated Admins Backend Delivery]]): `PATCH /rings/:id` checks each field against the caller's level (one field above it: 403 `E_RING_05`, nothing saved); `GET /rings/:id` answers a live admin with `myLevel`, without `purpose`, `membersCanSeeEachOther`, `membersCanSaveAttachments`, and `PATCH`'s answer is cut the same way for an admin. The owner's shapes are unchanged. *Gaps* line replaced; [[BI-08 Rings Backend Integration]] points to [[BI-23 Delegated Admins Backend Integration]]
 - 2026-11-08 · backend `main` `1c460b0` (merge of `FR-17/ring-invitation/invitations-codes-origin` @ `21899a6`, [[BD-17 Ring Invitations & Join Backend Delivery]]) · two `pending` entries closed: `RingMember.origin` records how a membership was made, so `GET /rings/shared-with-me` names a Ring joined knowingly (invitation, join code, approved request) and gives its `memberCount` when members can see each other, and a row opens the oldest Ring joined knowingly before an older placed one; `joinPolicy`, `requireApproval` and `membersCanInvite` are enforced by the invitation, join-code and join-request routes. Left in `pending`: `membersCanSaveAttachments`. The BD-17 flag under the H1 cleared. [[FR-11 Rings Frontend Requirements]] and [[FR-08 Ring Access Engine Frontend Requirements]] rows updated on their own branches
+- 2026-12-21 · `tickets/backend/M-01-identity/F-11-rings/FR-11-accepted` · [[FR-11 Rings Frontend Requirements]] approved with S-18 S10 (the default Ring named Core, D-66) and S11 (five own Rings, D-57): both taken as `pending`, so this note shows Partial until they ship. The flags from FR-11, D-57 and D-66 under the H1 are cleared, this entry is their work. The code is built in the backend repository on `ring/F-11/core-ring-and-limit`
