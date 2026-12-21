@@ -4858,6 +4858,16 @@
       ],
       "owner": null
     },
+    "GET /qr/static": {
+      "containers": [
+        "feature:badge-qr"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:badge-qr"
+      ],
+      "owner": null
+    },
     "GET /rings": {
       "containers": [
         "feature:account",
@@ -6670,6 +6680,16 @@
       ],
       "owner": "feature:profiles"
     },
+    "PATCH /qr/static/:id": {
+      "containers": [
+        "feature:badge-qr"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:badge-qr"
+      ],
+      "owner": null
+    },
     "PATCH /rings": {
       "containers": [
         "feature:rings"
@@ -7747,6 +7767,16 @@
       "kind": "endpoint",
       "notes": [
         "qa-backend:profiles"
+      ],
+      "owner": null
+    },
+    "POST /qr/static": {
+      "containers": [
+        "feature:badge-qr"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:badge-qr"
       ],
       "owner": null
     },
@@ -10674,7 +10704,7 @@
     }
   },
   "counts": {
-    "blocked": 19,
+    "blocked": 20,
     "bugs": 34,
     "byKind": {
       "backend-delivery": 48,
@@ -10698,9 +10728,9 @@
       "qa": 32,
       "shared": 10
     },
-    "concepts": 499,
+    "concepts": 502,
     "decisions": 64,
-    "edges": 15745,
+    "edges": 15746,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -14368,6 +14398,11 @@
       "from": "frontend-requirements:audit-log",
       "kind": "blocks",
       "to": "backend-delivery:audit-log"
+    },
+    {
+      "from": "frontend-requirements:badge-qr",
+      "kind": "blocks",
+      "to": "backend-integration:badge-qr"
     },
     {
       "from": "frontend-requirements:cleanup-jobs",
@@ -55811,6 +55846,21 @@
       "from": "frontend-requirements:badge-qr",
       "kind": "related",
       "to": "decision:D-35"
+    },
+    {
+      "from": "frontend-requirements:badge-qr",
+      "kind": "related",
+      "to": "decision:D-59"
+    },
+    {
+      "from": "frontend-requirements:badge-qr",
+      "kind": "related",
+      "to": "decision:D-60"
+    },
+    {
+      "from": "frontend-requirements:badge-qr",
+      "kind": "related",
+      "to": "decision:D-61"
     },
     {
       "from": "frontend-requirements:badge-qr",
@@ -126207,11 +126257,6 @@
       "to": "feature:connections"
     },
     {
-      "from": "decision:D-59",
-      "kind": "wikilink",
-      "to": "frontend-requirements:badge-qr"
-    },
-    {
       "from": "decision:D-60",
       "kind": "wikilink",
       "to": "backend-delivery:badge-qr"
@@ -126232,19 +126277,9 @@
       "to": "feature:notifications"
     },
     {
-      "from": "decision:D-60",
-      "kind": "wikilink",
-      "to": "frontend-requirements:badge-qr"
-    },
-    {
       "from": "decision:D-61",
       "kind": "wikilink",
       "to": "backend-delivery:badge-qr"
-    },
-    {
-      "from": "decision:D-61",
-      "kind": "wikilink",
-      "to": "frontend-requirements:badge-qr"
     },
     {
       "from": "decision:D-62",
@@ -140782,7 +140817,13 @@
       "affects": [
         "frontend-requirements:badge-qr"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:badge-qr",
+          "title": "FR-18 Badge & QR Frontend Requirements",
+          "why": "FR-18 Badge & QR Frontend Requirements is ready"
+        }
+      ],
       "card": "BI-15",
       "children": [],
       "code": "badge-qr",
@@ -140793,7 +140834,7 @@
         "frontend-requirements:badge-qr",
         "story:badge-qr"
       ],
-      "effectiveStatus": "current",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "badge-qr",
       "foundOn": null,
@@ -150159,6 +150200,7 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
+        "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
         "story:badge-qr"
       ],
@@ -150227,6 +150269,7 @@
         "decision:D-18",
         "decision:D-61",
         "story:connections",
+        "frontend-requirements:badge-qr",
         "story:badge-qr"
       ],
       "release": null,
@@ -150294,6 +150337,7 @@
         "decision:D-59",
         "decision:D-35",
         "story:subscription",
+        "frontend-requirements:badge-qr",
         "story:badge-qr"
       ],
       "release": null,
@@ -151244,13 +151288,13 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "current": 1,
+        "blocked": 1,
         "decided": 6,
-        "delivered": 1,
         "done": 1,
         "missing": 1,
         "partial": 1,
         "passing": 1,
+        "ready": 1,
         "verified": 6
       },
       "scope": null,
@@ -160922,7 +160966,6 @@
       "affects": [
         "backend-delivery:badge-qr"
       ],
-      "autoDelivered": true,
       "blockedBy": [],
       "card": "FR-18",
       "children": [],
@@ -160930,7 +160973,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "delivered",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "badge-qr",
       "foundOn": null,
@@ -160971,6 +161014,9 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
+        "decision:D-59",
+        "decision:D-60",
+        "decision:D-61",
         "story:badge-qr",
         "backend-integration:view-as",
         "frontend-requirements:ring-invitations",
@@ -161058,18 +161104,18 @@
         "s44",
         "s56"
       ],
-      "status": "approved",
+      "status": "ready",
       "summary": "What the client needs from the backend to build S-37 Badge & QR Story S1–S15, and whether each need is met today. Rewritten 2026-11-08 against the approved story and D-10, D-11, D-12, D-35. The…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/discovery",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-18 Badge & QR Frontend Requirements",
       "unmet": [],
-      "updated": "2026-11-15"
+      "updated": "2026-12-21"
     },
     "frontend-requirements:check-in": {
       "affects": [
@@ -167259,14 +167305,15 @@
       "resolution": null,
       "rollup": {
         "approved": 3,
-        "current": 1,
+        "blocked": 1,
         "decided": 9,
-        "delivered": 5,
+        "delivered": 4,
         "done": 8,
         "in-progress": 3,
         "missing": 1,
         "partial": 3,
         "passing": 3,
+        "ready": 1,
         "todo": 2,
         "verified": 9
       },
@@ -184083,10 +184130,10 @@
       ],
       "rollup": {
         "approved": 56,
-        "blocked": 19,
-        "current": 12,
+        "blocked": 20,
+        "current": 11,
         "decided": 62,
-        "delivered": 21,
+        "delivered": 20,
         "done": 61,
         "draft": 23,
         "failing": 2,
@@ -184095,7 +184142,7 @@
         "needs-decision": 2,
         "partial": 27,
         "passing": 24,
-        "ready": 5,
+        "ready": 6,
         "reference": 32,
         "todo": 10,
         "verified": 65

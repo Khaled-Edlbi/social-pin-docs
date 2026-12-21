@@ -3,34 +3,24 @@ id: FR-18
 type: frontend-requirements
 module: discovery
 feature: badge-qr
-status: approved
+status: ready
 scope: feature
 screens: [s34, s43, s44, s56]
 approvedBy: "khaled"
 approvedAt: 2026-11-08
 owner: "Omar Fostok"
 affects: ["BD-18 Badge & QR Backend Delivery"]
-related: ["S-37 Badge & QR Story", "BI-09 View As & Pin Views Backend Integration", "FR-14 Connections Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "D-10 Connect sends what the requester already has", "D-11 The badge code stays the same for its day", "D-12 The badge QR is a socialpin.me link", "D-22 The public page only says the Pin exists", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-53 Events During Story", "S-71 Subscription (Free vs Pro) Story", "S-82 Devices & NFC Story", "S-87 Error Contract Story", "Frontend Contract"]
+related: ["D-59 The badge code changes every 60 seconds", "D-60 Auto-accept is a per-Ring switch, off by default", "D-61 Three free static codes on socialpin.me links", "BD-14 Connections Backend Delivery", "S-37 Badge & QR Story", "BI-09 View As & Pin Views Backend Integration", "FR-14 Connections Frontend Requirements", "FR-17 Ring Invitations & Join Frontend Requirements", "D-10 Connect sends what the requester already has", "D-11 The badge code stays the same for its day", "D-12 The badge QR is a socialpin.me link", "D-22 The public page only says the Pin exists", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-53 Events During Story", "S-71 Subscription (Free vs Pro) Story", "S-82 Devices & NFC Story", "S-87 Error Contract Story", "Frontend Contract"]
 created: 2026-10-18
-updated: 2026-11-15
-tags: [frontend-requirements, frontend-requirements/approved, module/discovery, layer/frontend]
+updated: 2026-12-21
+tags: [frontend-requirements, frontend-requirements/ready, module/discovery, layer/frontend]
 ---
 
 # 📨 Badge & QR · Frontend Requirements
 
-> ⚠ Affected by [[S-37 Badge & QR Story]] (2026-12-21): S16 60-second code, S17 Accept scans automatically and S18 Static codes written and approved; S14's Pro note replaced
-
-> ⚠ Affected by [[D-61 Three free static codes on socialpin.me links]] (2026-12-21): the Make a static code sheet and the Static codes list (3 free)
-
-> ⚠ Affected by [[D-60 Auto-accept is a per-Ring switch, off by default]] (2026-12-21): the Accept automatically switch on s34 and on the static-code sheet
-
-> ⚠ Affected by [[D-59 The badge code changes every 60 seconds]] (2026-12-21): the badge code changes every 60 s: countdown and refresh on s34
-
 > ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7. Repoint the links that name Events During · S8–S12. For /frontend
 
-> ⚠ Affected by [[S-37 Badge & QR Story]] (2026-11-12): S14's rotate note is "This code is temporary — it rotates every 24 h. A permanent code you can print on a card or badge is part of Pro." (was "changes every 24 h")
-
-**Feature:** [[F-18 Badge & QR]] · **Status:** Approved 2026-11-08 by khaled · **Story:** [[S-37 Badge & QR Story]] (approved 2026-11-08) · **API Integration:** not yet (backend not built)
+**Feature:** [[F-18 Badge & QR]] · **Status:** Ready 2026-12-21 (S16–S18 added; S1–S15 approved 2026-11-08 by khaled) · **Story:** [[S-37 Badge & QR Story]] (approved 2026-11-08) · **API Integration:** not yet (backend not built)
 
 What the client needs from the backend to build [[S-37 Badge & QR Story]] S1–S15, and whether each need is met today. **Rewritten 2026-11-08** against the approved story and [[D-10 Connect sends what the requester already has|D-10]], [[D-11 The badge code stays the same for its day|D-11]], [[D-12 The badge QR is a socialpin.me link|D-12]], [[D-35 A join code can be shown as a QR|D-35]]. The route names come from the story and the decisions; anything they don't name is asked as a need, for the backend to name in [[BD-18 Badge & QR Backend Delivery]].
 
@@ -54,7 +44,40 @@ Each screen ends with **What changes in the app**: the app as it is today (`soci
   - **Removed:** "Accept scans automatically" and "Auto-accept until 18:00" (D-28: a scan never adds anyone to a Ring); the caption "Anyone without the app lands on your {ring} card in a browser" (D-22: no Ring is shown without the app).
   - **Save image** saves the badge to photos with "Works until {time}"; **Share link** reads "Not available yet" until `socialpin.me` works; **NFC tap** "Not available yet" (Devices & NFC).
   - The scan count shows nothing until its route exists (no sample number).
-  - The "rotates every 24 h" note and *Get Pro* stay; the permanent code is S-71's and waits on the domain.
+  - ~~The "rotates every 24 h" note and *Get Pro* stay~~ — replaced 2026-12-21 (S14, [[D-61 Three free static codes on socialpin.me links|D-61]]): the note says the code changes every 60 seconds and points to **Static codes**; no *Get Pro*, so `accountType` is no longer read on s34.
+
+### [[Screen Index#s34|s34]] Badge · the 60-second code (S16)
+
+- **Needs** ([[D-59 The badge code changes every 60 seconds|D-59]], replacing D-11):
+  - the code from `POST /rings/:ringId/qr` with a **60 s window** (`expiresAt` = `issuedAt` + 60 s); ❌ not available yet: the window is 24 h today;
+  - **a reuse margin**: a code with only a few seconds left is not handed out, the route answers a fresh one (as the event pass does); ❌;
+  - the **scan count** (`GET /rings/:ringId/qr/scans`, ✅) keeps adding up every code the Ring has had (the backend confirms it counts per Ring, not per token).
+- **What changes in the app:** a live countdown **"New code in 0:42"** from the server's `expiresAt` (Date-header offset, as today); at zero the app asks the next code and re-draws in place; *Refreshing* / *Expired* offline as today; the cache keeps one code per Ring for its 60 s.
+- **Rate limits:** one new code a minute per open badge must stay well under any limit on `POST /rings/:ringId/qr`; resolving keeps `E_BADGE_01` (20 a minute per account, [[BD-18 Badge & QR Backend Delivery|BD-18]]), which the backend reviews for 60 s codes (D-59).
+
+### [[Screen Index#s44|s44]] Scanned card · 10 minutes of grace (S16)
+
+- **Needs:** after a scan, **Connect**, **Block** and the relationship by `{ qrToken }` (`POST /connections/requests`, `POST /blocks`, `GET /connections/relationship`, [[BI-16 Connections Backend Integration|BI-16]]) still accept that token for **10 minutes after the scan**, even once it has changed; opening the card (`GET /views/qr/:token`) with an old token still fails with the neutral 404. ❌ Not available yet; how the grace is kept (a short-lived token returned by the resolve, or the scan time kept with the code) is the backend's (D-59, *Still open*). If it is a separate token, proposed: `GET /views/qr/:token` → `connectToken`, `connectTokenExpiresAt`, and the `{ qrToken }` routes take it.
+- **What changes in the app:** a saved scan (S8) connects until the grace ends, not until `expiresAt`: "Saved on this phone. Works until {time}" reads the grace's end.
+
+### [[Screen Index#s34|s34]] · [[Screen Index#s44|s44]] Accept scans automatically (S17)
+
+- **s34, owner:** a switch **"Accept scans automatically"** for the picked Ring, **off by default**, with "People who scan this code and tap Connect are added to {ring} at once. They don't see its name."
+- **Needs** ([[D-60 Auto-accept is a per-Ring switch, off by default|D-60]]): the Ring's badge setting, proposed `autoAccept: boolean` read on `POST /rings/:ringId/qr` and written with `PATCH /rings/:ringId/qr { autoAccept }` (owner only); ❌ not available yet.
+- **s44, scanner:** `POST /connections/requests { qrToken }` on a code with auto-accept on answers that the person is **in** (proposed: the response's `status: "ACCEPTED"`), as a **placed** membership (never the Ring's name, D-18); the button reads **Connected**. ❌ Not available yet ([[FR-14 Connections Frontend Requirements|FR-14]], BD-14).
+- Connect by Pin name always sends a request; only a scanned code accepts automatically. Whether the owner is told is not decided (D-60, *Still open*).
+
+### [[Screen Index#s34|s34]] Static codes (S18)
+
+- **s34, owner:** **Static codes · {n} of 3**: each with its label, the Ring it opens (owner only), auto-accept on or off, its scan count, on or turned off; **Make a static code** while `n < 3` opens a sheet: **label**, **Ring** (my live Rings), **Accept scans automatically** (off). Saved: the code with **Save image** and **Share link**; **Turn off** asks first.
+- **Needs** ([[D-61 Three free static codes on socialpin.me links|D-61]]), all ❌ not available yet; proposed routes:
+  - `GET /qr/static` → `[{ id, label, ringId, autoAccept, isActive, scanCount, url, createdAt }]`;
+  - `POST /qr/static { label, ringId, autoAccept? }` → the code; a fourth is refused (409, a new code the backend names);
+  - `PATCH /qr/static/:id { label?, ringId?, autoAccept?, isActive? }`; `isActive: false` turns it off at once;
+  - **no expiry**; the token is opaque (no Ring id, no user id); `url` is `https://socialpin.me/q/<token>`;
+  - resolving is the same `GET /views/qr/:token` (the chosen Ring's card, never its name); a turned-off code is the neutral 404; each scan counts for the code and for its Ring.
+- **The link** ([[D-12 The badge QR is a socialpin.me link|D-12]]): the `/q/<token>` web route (the [[D-22 The public page only says the Pin exists|D-22]] page without the app) and the app-link files (`/.well-known/apple-app-site-association`, `/.well-known/assetlinks.json`) are built with this part; the domain must be live before release. ❌.
+- What a turned-off code's link shows on the web is not decided (D-61, *Still open*); the app shows "This profile isn't available".
 
 ### [[Screen Index#s43|s43]] Scanner (S5–S7, S9)
 
@@ -96,7 +119,7 @@ Each screen ends with **What changes in the app**: the app as it is today (`soci
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
 | My Rings (the badge's picker) | `GET /rings` | ✅ | S1 |
-| My Pro state | `GET /users/me` (`accountType`) | ✅ | S14 |
+| My Pro state (no longer read on the badge since S14 changed, D-61) | `GET /users/me` (`accountType`) | ✅ | S14 |
 | A card by Pin name | `GET /views/pin/:pinName` | ✅ | S9 |
 | The picked Ring's code `{ token, issuedAt, expiresAt, url }`, same while valid | `POST /rings/:ringId/qr` (404 `E_RING_02` not mine, 409 `E_RING_03` ended) | ✅ | S1, D-11, D-12 |
 | Reset the code | `POST /rings/:ringId/qr/reset` | ✅ | S2, D-11 |
@@ -105,8 +128,14 @@ Each screen ends with **What changes in the app**: the app as it is today (`soci
 | Tell a join QR from a badge | a join QR is `socialpin://join/<CODE>` → `POST /rings/join-codes/resolve` ([[BD-17 Ring Invitations & Join Backend Delivery\|BD-17]]) | ✅ | S6, D-35 |
 | Connect by scanned code / by Pin name | `POST /connections/requests`: `{ pinName }` ✅, `{ qrToken }` ✅ (and `POST /blocks`, `GET /connections/relationship` by `qrToken`, [[BI-16 Connections Backend Integration\|BI-16]]) | ✅ | S8, S9, D-10, FR-14 |
 | Scan count for a Ring | `GET /rings/:ringId/qr/scans` → `{ scanCount }` | ✅ | S13 |
-| Permanent code (Pro) | — | ❌ | S14, [[S-71 Subscription (Free vs Pro) Story|S-71]] |
-| The `/q/<token>` web page, app links (deep links), Share link | the domain | later | S12, D-12, D-22 |
+| ~~Permanent code (Pro)~~ | replaced by static codes (S18, D-61) | — | S14 |
+| The badge code lives 60 s, with a reuse margin | `POST /rings/:ringId/qr` → `expiresAt` = `issuedAt` + 60 s | ❌ (24 h today) | S16, [[D-59 The badge code changes every 60 seconds\|D-59]] |
+| Connect, Block and the relationship by `qrToken` for 10 minutes after the scan | the `{ qrToken }` routes; or `GET /views/qr/:token` → `connectToken`, `connectTokenExpiresAt` (proposed) | ❌ | S16 (D-59) |
+| The Ring's auto-accept switch | `POST /rings/:ringId/qr` → `autoAccept`; `PATCH /rings/:ringId/qr { autoAccept }` (proposed) | ❌ | S17, [[D-60 Auto-accept is a per-Ring switch, off by default\|D-60]] |
+| Connect by a code with auto-accept on joins the Ring at once (placed) | `POST /connections/requests { qrToken }` → `status: "ACCEPTED"` (proposed) | ❌ | S17 (D-60), FR-14 |
+| Static codes: list, make (3 per person), edit, turn off | `GET /qr/static`, `POST /qr/static`, `PATCH /qr/static/:id` (proposed) → `{ id, label, ringId, autoAccept, isActive, scanCount, url, createdAt }` | ❌ | S18, [[D-61 Three free static codes on socialpin.me links\|D-61]] |
+| A static code resolves like the badge, turned off is the neutral 404 | `GET /views/qr/:token` | ❌ (no static tokens yet) | S18 |
+| The `/q/<token>` web page, app-link files, Share link | `https://socialpin.me/q/<token>`, `/.well-known/apple-app-site-association`, `/.well-known/assetlinks.json` | ❌ (built with S18; the domain live before release) | S12, S18, D-12, D-22 |
 
 ## Behaviour expectations
 
@@ -131,14 +160,17 @@ Each screen ends with **What changes in the app**: the app as it is today (`soci
 | 409 | `E_RING_03` | a code or reset asked for my Ring that has ended: pick another live Ring, or *No Ring*. The reset and the count add no code of their own; branch on `statusCode` until [[S-87 Error Contract Story|Error Contract · S4–S8]] |
 | client | camera permission denied | inline, *Open settings* |
 | client | not a Social Pin code | "Not a Social Pin code", keep scanning |
-| client | a saved scan past `expiresAt` | "This code has expired. Scan {name} again to connect." |
+| client | a saved scan past `expiresAt` | "This code has expired. Scan {name} again to connect." (past the 10 minutes of grace once S16 ships) |
+| 409 | a new code, named by the backend (❌) | a fourth static code: "3 of 3", the sheet closes (S18) |
+| 404 | `E_RING_ACCESS_01` | a turned-off static code: "This profile isn't available" (S18) |
 
 ## Blocked by
 
 - [[BD-18 Badge & QR Backend Delivery]]: the code, reset, resolve, rate limit and count rows.
 - [[BD-17 Ring Invitations & Join Backend Delivery]]: telling a join QR from a badge.
 - [[FR-14 Connections Frontend Requirements]] / BD-14: Connect.
-- The `socialpin.me` domain and app links (D-12): Share link, the web page, deep links, the Pro code.
+- The `socialpin.me` domain (D-12): live before release; the link route and the app-link files are built with S18.
+- [[BD-18 Badge & QR Backend Delivery]] / [[BD-14 Connections Backend Delivery|BD-14]]: the 60 s code and its grace (S16), auto-accept (S17), static codes (S18).
 - [[S-87 Error Contract Story|Error Contract · S4–S8]]: the error table is by status until then.
 
 ## Log
@@ -150,3 +182,5 @@ Each screen ends with **What changes in the app**: the app as it is today (`soci
 - 2026-11-09 · `tickets/backend/M-04-discovery/F-18-badge-qr/FR-18-scan-presenter` · backend local `main` `ebdca36` (not pushed yet): the Connect row ✅, `{ qrToken }` accepted on `POST /connections/requests`, with Block and the relationship by the same token ([[BD-14 Connections Backend Delivery]], [[BD-18 Badge & QR Backend Delivery]] `resolvePresenter`). Lines only
 - 2026-11-09 · `docs/frontend/M-04-discovery/F-18-badge-qr/FD-16-shipped` · the two S-37 S8 flags (Save for later stays on the card with Remove from saved; Save contact only with a phone) settled in the s44 lines and cleared: the app does both ([[FD-16 Badge & QR Frontend Delivery]]); status kept
 - 2026-11-15 · `tickets/frontend/M-04-discovery/F-18-badge-qr/FR-18-own-ended-code` · the `E_RING_ACCESS_02` row: my own ended code reads "This profile isn't available", as the app does (social_pin `rings/F-11/honest-rings` @ `778d9b4`), not "This Ring has ended"; client copy only, no backend change; status kept
+- 2026-12-21 · `tickets/frontend/M-04-discovery/F-18-badge-qr/FR-18-app-ready-parts` · S-37 S16 (the 60 s code, its reuse margin and the 10 minutes of grace), S17 (the auto-accept switch and Connect answering accepted) and S18 (static codes, their routes, the link route and app-link files) added, with their ❌ rows, two error rows and the Blocked-by lines; S14's Pro note replaced (D-61). Clears the 2026-12-21 flags from S-37, D-59, D-60, D-61 and the 2026-11-12 S-37 flag (the 24 h note is gone). Set back to ready for `/backend` to review the new rows
+- 2026-12-21 · flagged [[BD-18 Badge & QR Backend Delivery]]: S-37 S16 (60 s code, reuse margin, 10 min grace), S17 (autoAccept on the Ring's badge), S18 (static codes routes, the /q/:token route and app-link files) added; set ready for review: take as pending

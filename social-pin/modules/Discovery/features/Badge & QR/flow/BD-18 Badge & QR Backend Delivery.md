@@ -16,6 +16,8 @@ tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 
 # ✅ Badge & QR · Backend Delivery
 
+> ⚠ Affected by [[FR-18 Badge & QR Frontend Requirements]] (2026-12-21): S-37 S16 (60 s code, reuse margin, 10 min grace), S17 (autoAccept on the Ring's badge), S18 (static codes routes, the /q/:token route and app-link files) added; set ready for review: take as pending
+
 > ⚠ Affected by [[D-61 Three free static codes on socialpin.me links]] (2026-12-21): static codes on ring_qr_tokens (no expiry, a label, the chosen Ring, auto-accept, turned off, scan count), 3 per person, the socialpin.me link route and app-link files
 
 > ⚠ Affected by [[D-60 Auto-accept is a per-Ring switch, off by default]] (2026-12-21): an auto-accept setting (per Ring, off by default) on the Ring's badge and on each static code
