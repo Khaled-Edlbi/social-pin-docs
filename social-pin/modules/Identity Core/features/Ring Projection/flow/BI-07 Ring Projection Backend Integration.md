@@ -16,6 +16,8 @@ tags: [backend-integration, backend-integration/current, module/identity, layer/
 
 # 🔌 Ring Projection · Backend Integration
 
+> ⚠ Affected by [[QB-13 Ring Projection QA Backend]] (2026-12-21): /backend: QB-13 on backend local main 312cff2 (2026-12-21), passing: once the main button's library link is deleted, the owner's projection reads primaryAction { type: CONNECT, linkId: null } (the database keeps type LINK, link id null); this note does not say what the owner sees then
+
 **Feature:** [[F-10 Ring Projection]] · **Backend:** ✅ Done · **Read first:** [[Frontend Contract]], [[Ring Access Model]]
 
 What the client builds: the owner's "what this Ring shows" editor: display name, nickname, the main-profile fields headline, role, company and location (each hidden, following the Pin or this Ring's own), bio, photo, theme, social and contact links, custom fields ("Add a field", info blocks), file attachments, and the five opt-ins for sensitive fields. Then "View as" to check the result ([[BI-09 View As & Pin Views Backend Integration]]).

@@ -8,19 +8,17 @@ scope: feature
 screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s68]
 depends: ["BD-10 Ring Projection Backend Delivery", "BI-07 Ring Projection Backend Integration"]
 affects: ["S-17 Ring Projection Story"]
-related: ["S-17 Ring Projection Story", "BD-10 Ring Projection Backend Delivery", "BI-07 Ring Projection Backend Integration", "FR-10 Ring Projection Frontend Requirements", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-02 One main profile every Ring starts from", "BI-04 Profiles & Pin Name Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "BI-03 Files Upload Backend Integration", "BI-09 View As & Pin Views Backend Integration", "S-87 Error Contract Story", "B-11 Projection switches read any string as true", "B-12 Null on a link or custom field's required field answers 500", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "POST /rings/:ringId/projection/links", "PATCH /rings/:ringId/projection/links/:linkId", "POST /rings/:ringId/projection/attachments", "DELETE /rings/:ringId/projection/attachments/:attachmentId", "GET /views/ring/:ringId", "GET /files/content/:token", "POST /files", E_RING_05, E_RING_02, E_PROFILE_01, E_FILE_04]
+related: ["S-17 Ring Projection Story", "BD-10 Ring Projection Backend Delivery", "BI-07 Ring Projection Backend Integration", "FR-10 Ring Projection Frontend Requirements", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-02 One main profile every Ring starts from", "BI-04 Profiles & Pin Name Backend Integration", "D-16 Files load from signed links that expire in 15 minutes", "BI-03 Files Upload Backend Integration", "BI-09 View As & Pin Views Backend Integration", "S-87 Error Contract Story", "B-11 Projection switches read any string as true", "B-12 Null on a link or custom field's required field answers 500", "D-56 The main button uses a contact detail on its Ring", "POST /rings/:id/copy", "GET /views/pin/:pinName", "GET /views/qr/:token", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "POST /rings/:ringId/projection/links", "PATCH /rings/:ringId/projection/links/:linkId", "POST /rings/:ringId/projection/attachments", "DELETE /rings/:ringId/projection/attachments/:attachmentId", "GET /views/ring/:ringId", "GET /files/content/:token", "POST /files", E_RING_05, E_RING_02, E_PROFILE_01, E_FILE_04]
 pending: []
 unmet: []
 created: 2026-11-05
-updated: 2026-11-08
+updated: 2026-12-21
 tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 ---
 
 # 🧪 Ring Projection · QA Backend
 
-> ⚠ Affected by [[BD-10 Ring Projection Backend Delivery]] (2026-12-21): S-17 S12 main button shipped on backend local main 312cff2 (migration 20261221150100_ring_primary_action, E_RING_PROFILE_07, resolved to CONNECT when the detail is hidden, copy); not run by QA yet
-
-**Feature:** [[F-10 Ring Projection]] · **Verifies:** [[BD-10 Ring Projection Backend Delivery]] against [[S-17 Ring Projection Story]] and [[FR-10 Ring Projection Frontend Requirements]], through the contract in [[BI-07 Ring Projection Backend Integration]] · **Verdict:** Passing on backend `main @ cb95a39`, 2026-11-08, S10 included (passing on `e483d49` the same day; failing on `12172c6`, 2026-11-05: [[B-11 Projection switches read any string as true]] and [[B-12 Null on a link or custom field's required field answers 500]], both fixed)
+**Feature:** [[F-10 Ring Projection]] · **Verifies:** [[BD-10 Ring Projection Backend Delivery]] against [[S-17 Ring Projection Story]] and [[FR-10 Ring Projection Frontend Requirements]], through the contract in [[BI-07 Ring Projection Backend Integration]] · **Verdict:** Passing on backend local `main @ 312cff2`, 2026-12-21, S12 (B147–B154) added; passing on `main @ cb95a39`, 2026-11-08, S10 included (passing on `e483d49` the same day; failing on `12172c6`, 2026-11-05: [[B-11 Projection switches read any string as true]] and [[B-12 Null on a link or custom field's required field answers 500]], both fixed)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -242,6 +240,21 @@ Sara's main profile: headline "Operations lead, GCC logistics", role "Head of Op
 | B145 | B144's A | the owner's `GET /views/ring/:ringId` ("View as") and the member's | the same resolved headline, role, company and location (location `null`, off) | ✅ |
 | B146 | — | view A | carries `headline`, `role`, `company`, `location` resolved; no `show<Field>`, no `<field>Mode`, no `avatarFileId` | ✅ |
 
+### 10 · The main button (S12; run 2026-12-21 on `312cff2`)
+
+Added 2026-12-21 from [[BD-10 Ring Projection Backend Delivery]] for S-17 S12 ([[D-56 The main button uses a contact detail on its Ring|D-56]]). The owner stores `primaryAction { type, linkId }`; every view resolves it to `{ type, linkType, label, value }`.
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B147 | a Ring never given a button | the owner's `GET /rings/:ringId/projection` | `primaryAction: { type: "CONNECT", linkId: null }` | ✅ |
+| B148 | a WEBSITE link switched on in this Ring | `PATCH { primaryAction: { type: "LINK", linkId } }` | 200 with that value | ✅ |
+| B149 | — | LINK to a link switched off in this Ring; to an INSTAGRAM link; LINK without `linkId`; CONNECT with a `linkId`; PHONE with `showPhone` off; PHONE on an account with no phone | 400 `E_RING_PROFILE_07` each, the stored button unchanged | ✅ |
+| B150 | an account with a phone; `showEmail` on | `{ showPhone: true, primaryAction: { type: "PHONE" } }` in one call; `{ primaryAction: { type: "EMAIL" } }` | 200 each | ✅ |
+| B151 | a member of the Ring | `GET /views/ring/:ringId` | `primaryAction { type, linkType, label, value }`: LINK → `{LINK, WEBSITE, "Site", "https://…"}`, EMAIL → `mailto:…`, PHONE → E.164 (`+971…`) | ✅ |
+| B152 | the button on a link | switch the link off; on again; delete the library link | off: viewers `{ type: "CONNECT", linkType: null, label: null, value: null }`, the owner still reads the stored LINK; on: restored; deleted: viewers CONNECT, and the owner's projection reads `{ type: "CONNECT", linkId: null }` | ✅ |
+| B153 | LINK, then PHONE, on Ring A | `POST /rings/:id/copy` | the copy keeps the button (the same library link; PHONE with `showPhone` on) | ✅ |
+| B154 | the `CONTENT_MANAGER` admin of a Ring | `PATCH { primaryAction: { type: "EMAIL" } }` | 200 | ✅ |
+
 ## State diagram
 
 One library item (a link or a custom field) as one Ring sees it. The owner lists it in every state but *Deleted*; a viewer of that Ring gets it only while it is **On**.
@@ -303,6 +316,7 @@ stateDiagram-v2
 | the Ring has no profile to present | 409 | `E_PROFILE_01` | — |
 | a field over its limit, a wrong type, an unknown property, a non-uuid id | 400 | — | the validation body |
 | a blank `headline`, `role`, `company` or `location` (empty or whitespace only), one over its limit, or a `<field>Mode` / `bioMode` / `photoMode` sent | 400 | — | the validation body |
+| a main button the Ring cannot show: a link off here or of a type not allowed, LINK without `linkId`, CONNECT with one, PHONE or EMAIL switched off or missing (B149) | 400 | `E_RING_PROFILE_07` | — |
 | `E_RING_PROFILE_01`, `E_RING_PROFILE_02` | — | — | in the enum, returned by no route |
 | a `show*` or `isVisible` switch that is not `true` / `false` (`"yes"`, `"0"`, `"1"`, `null`); the strings `"true"` / `"false"` are read as booleans | 400 | — | the validation body (fixed on `e483d49`, [[B-11 Projection switches read any string as true]]) |
 | `null` for a link's `type`, `value`, `isVisible` or a field's `title` | 400 | — | the validation body (fixed on `e483d49`, [[B-12 Null on a link or custom field's required field answers 500]]) |
@@ -319,6 +333,8 @@ stateDiagram-v2
 
 ## Verdict
 
+- Run on: 2026-12-21 · build: backend local `main @ 312cff2` (not pushed; typecheck clean, unit tests 2169 of 2169), `localhost:3121`, Node 22.22.2, throwaway database `social_pin_qa_20261221` (migrated, seeded, dropped) · result: **passing**, B147–B154 8 of 8 ✅ · story parts unmet: none · bugs: none. B1–B146 not re-run: they stand from 2026-11-08. The delegated admin of B154 was set in the database.
+- Seen outside the rows: what the owner reads once the button's library link is deleted (`{ type: "CONNECT", linkId: null }`, B152) is not written in [[BI-07 Ring Projection Backend Integration]]: flagged.
 - Run on: 2026-11-08 · build: backend `main @ cb95a39` · localhost:3110, a fresh throwaway database `social_pin_qa_f10` (migrated and seeded from that commit, migration `20261108120000_ring_profile_main_fields` included, dropped afterwards), Node 22.22.2 · result: **passing**, 146 of 146 rows ✅: the 34 S10 rows (B113–B146) new, and every earlier row re-run on this build but B110, the 15-minute expiry, which passed on `12172c6` and whose link code has not changed since. Nothing earlier moved: the owner entity gained S10's fields (B1) and the view lost `avatarFileId` (B146), as [[BI-07 Ring Projection Backend Integration]] says · story parts unmet: none · bugs: none
 - Run on: 2026-11-08 · build: backend `main @ e483d49` · localhost:3110, a fresh throwaway database `social_pin_qa_f10` (migrated and seeded from that commit, dropped afterwards), Node 22.22.2 · result: **passing**, 112 of 112 rows ✅: every row re-run on this build but B110, the 15-minute expiry, which passed on `12172c6` and whose link code did not change. Nothing else moved, though the view path changed in between (a Ring with no projection now renders as the empty one) · story parts unmet: none (S10 is not delivered yet, open on [[BD-10 Ring Projection Backend Delivery]]) · bugs: none open ([[B-11 Projection switches read any string as true]] and [[B-12 Null on a link or custom field's required field answers 500]] closed, fixed)
 - Run on: 2026-11-05 · build: backend `main @ 12172c6` · localhost:3110, throwaway database `social_pin_qa_f10` (migrated and seeded from that commit), Node 22.22.2 · result: **failing**, 106 of 112 rows ✅, 6 🔴 (B25, B26, B64, B65, B67, B90), none ⬜ · story parts unmet: none (S10 is not delivered yet, open on [[BD-10 Ring Projection Backend Delivery]]) · bugs: [[B-11 Projection switches read any string as true]], [[B-12 Null on a link or custom field's required field answers 500]]
@@ -328,4 +344,6 @@ stateDiagram-v2
 - 2026-11-05 · written and run on backend `main @ 12172c6` (localhost:3110, throwaway database `social_pin_qa_f10`, dropped afterwards): 112 rows; failing; filed [[B-11 Projection switches read any string as true]] (B25, B26) and [[B-12 Null on a link or custom field's required field answers 500]] (B64, B65, B67, B90) against [[BI-07 Ring Projection Backend Integration]]. S10 not delivered yet, no rows.
 - 2026-11-08 · re-run on backend `main @ e483d49` (fresh throwaway database, dropped afterwards): all rows but B110 again; B25, B26, B64, B65, B67, B90 now ✅; B26's expectation follows [[BI-07 Ring Projection Backend Integration]] as it now reads (`"false"` is false). Passing; [[B-11 Projection switches read any string as true]] and [[B-12 Null on a link or custom field's required field answers 500]] closed (resolution fixed) on their own branches and removed from `pending`; the BD-10 flag cleared.
 - 2026-11-08 · re-run on backend `main @ cb95a39` for [[S-17 Ring Projection Story|S10]] (fresh throwaway database, dropped afterwards): 34 rows added (B113–B146: each mode of each field on the owner's entity and on a view, a main-profile change, off on a following field, the defaults of a new and a seeded Ring, the limits, read-only modes, bio and photo modes, the copy, View as, the view's shape); every earlier row but B110 re-run; B1 lists S10's fields. 146 of 146 passing, no bug. The BD-10 flag cleared.
+- 2026-12-21 · `docs/qa/M-01-identity/F-10-ring-projection/QB-13-passing-312cff2` · B147–B154 added for [[S-17 Ring Projection Story|S12]] and run on backend local `main @ 312cff2`: 8 of 8 passing; stays `passing`. The BD-10 flag cleared; [[BI-07 Ring Projection Backend Integration]] flagged (the owner's button after the link is deleted).
 - 2026-11-05 · flagged [[BI-07 Ring Projection Backend Integration]]: failing on main 12172c6: a string for show* / isVisible is stored as true, so "false" turns sharing on (B-11); null on a link's type, value, isVisible or a field's title answers 500, not 400 (B-12); for /backend
+- 2026-12-21 · flagged [[BI-07 Ring Projection Backend Integration]]: /backend: QB-13 on backend local main 312cff2 (2026-12-21), passing: once the main button's library link is deleted, the owner's projection reads primaryAction { type: CONNECT, linkId: null } (the database keeps type LINK, link id null); this note does not say what the owner sees then
