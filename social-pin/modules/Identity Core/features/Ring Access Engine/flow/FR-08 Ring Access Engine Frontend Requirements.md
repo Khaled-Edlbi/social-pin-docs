@@ -3,27 +3,24 @@ id: FR-08
 type: frontend-requirements
 module: identity
 feature: ring-access
-status: approved
+status: ready
 scope: feature
-screens: [s15, s16, s17, s26, s27, s31, s44, s47, s62]
+screens: [s15, s16, s17, s26, s27, s31, s38, s44, s47, s62, s68]
 approvedBy: "khaled"
 approvedAt: 2026-11-08
 owner: "Omar Fostok"
 depends: ["S-15 Ring Access Engine Story"]
 affects: ["BD-08 Ring Access Engine Backend Delivery"]
-related: ["BI-05 Ring Access Engine Backend Integration", "Ring Access Model", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "ND-23 Mutual connections and events in common", "FR-11 Rings Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "S-18 Rings Story", "S-16 Ring Members Story", "S-23 Connections Story", "S-31 Delegated Admins Story", "S-87 Error Contract Story", "GET /rings/shared-with-me", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", E_RING_05, E_RING_02]
+related: ["D-62 Signed-in people may open a stranger's Core Ring", "D-66 The default Ring is called the Core Ring", "FR-19 Discover Hub & Search Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "BI-05 Ring Access Engine Backend Integration", "Ring Access Model", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "ND-23 Mutual connections and events in common", "FR-11 Rings Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "S-18 Rings Story", "S-16 Ring Members Story", "S-23 Connections Story", "S-31 Delegated Admins Story", "S-87 Error Contract Story", "GET /rings/shared-with-me", "GET /views/pin/:pinName", "GET /views/ring/:ringId", "GET /views/user/:userId/perspectives", E_RING_05, E_RING_02]
 created: 2026-10-18
-updated: 2026-11-09
-tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
+updated: 2026-12-21
+tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
 ---
 
 # Ring Access Engine · Frontend Requirements
 
-> ⚠ Affected by [[S-15 Ring Access Engine Story]] (2026-12-21): S9 A stranger sees the Core Ring written and approved: the 'Strangers can see my Core Ring' switch, on by default (where it sits still open, D-62)
 
-> ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): the privacy switch that lets signed-in strangers open the Core Ring
-
-**Feature:** [[F-08 Ring Access Engine]] · **Status:** Approved 2026-11-08 by khaled · **Story:** [[S-15 Ring Access Engine Story]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]
+**Feature:** [[F-08 Ring Access Engine]] · **Status:** Ready 2026-12-21 (S9 added; the rest approved 2026-11-08 by khaled) · **Story:** [[S-15 Ring Access Engine Story]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]
 
 The engine exposes no endpoint. What the client needs from it is a set of guarantees that other endpoints carry: which rows appear on Shared with me and what each may say, what every `/views` route answers, and when an owner route says 403. This note lists those guarantees per surface and the client behaviour they require; the assumptions are spelled out in [[BI-05 Ring Access Engine Backend Integration]] and [[Ring Access Model]]. The screens themselves belong to other features ([[F-11 Rings]], [[F-09 Ring Members]], [[F-12 View As & Pin Views]], [[F-14 Connections]]); each section here is only what the engine decides on it.
 
@@ -44,6 +41,16 @@ The engine exposes no endpoint. What the client needs from it is a set of guaran
 
 - Needs: the server's answer to "may I see this, now"; one shape (`RingProfileViewEntity`) with no Ring or owner identifiers; one 404 for every refused case.
 - Source today: `GET /views/pin/:pinName`, `GET /views/ring/:ringId`, `GET /views/user/:userId/perspectives`.
+
+### [[Screen Index#s38|s38]] → [[Screen Index#s44|s44]] A stranger opens the Core Ring · [[Screen Index#s68|s68]] the switch (S9)
+
+- **Viewer (s44):** a signed-in person I'm not connected with, found in search or Discover, opens my **Core Ring** read-only with `GET /views/pin/:pinName`, when my switch is on ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]). The card shows it as it is, with **Connect** and the main button ([[FR-10 Ring Projection Frontend Requirements|FR-10]], S12); no "Core" or "default" wording, no Ring id or name on the view.
+- **Needs from the engine** (`RingAccessService`, next to the membership check): on `GET /views/pin/:pinName`, a signed-in, not-blocked viewer with no membership gets the owner's **live default Ring** when the owner's switch is on; a member keeps the Ring they're in (S1), never the Core Ring instead. ❌ Not available yet: today a stranger gets the not-shared 404 ([[BD-08 Ring Access Engine Backend Delivery|BD-08]]).
+- `GET /views/ring/:ringId` and `GET /views/user/:userId/perspectives` stay membership-only (only the Core Ring, and only by Pin name); the search row says whether the card opens: `canOpenCard: true` for a stranger whose switch is on ([[FR-19 Discover Hub & Search Frontend Requirements|FR-19]]).
+- **Refusals:** blocked (either side), unknown and switched off are all **404 `E_RING_ACCESS_01`**, the same body and timing; the app shows the name and photo from the search row with Connect, and "This profile isn't available to you" when opened by a typed Pin name.
+- **Owner (s68):** a switch **"Strangers can see my Core Ring"**, **on by default**, with the line "Signed-in people you're not connected with can open your Core Ring from search. Turned off, they see only your name and photo." Proposed field: `coreRingOpenToStrangers: boolean` on `GET /users/me` and `PATCH /users/me` (beside `findableByPinName`, [[FR-19 Discover Hub & Search Frontend Requirements|FR-19]] S5), `true` when never set; applies on the next request. ❌ Not available yet.
+- Not decided yet (D-62, *Still open*): where the switch lives (Me › Privacy, or the Core Ring's settings) and whether it merges with `findableByPinName`. The app places it in Me › Privacy until the answer; the field name follows the backend.
+- The public web page is unchanged ([[D-22 The public page only says the Pin exists|D-22]]).
 
 ### Any owner editing screen ([[Screen Index#s14|s14]], [[Screen Index#s15|s15]], [[Screen Index#s22|s22]] – [[Screen Index#s27|s27]])
 
@@ -108,6 +115,9 @@ The engine exposes no endpoint. What the client needs from it is a set of guaran
 | Grant or revoke a delegated admin level | — | ❌ | [[S-31 Delegated Admins Story#What the backend has to build\|Delegated Admins · What the backend has to build]] |
 | Mutual connections (a count, no names); events in common stay hidden | `GET /connections/:userId` → `mutualCount` (backend `main` `1c460b0`) | ✅ | [[D-23 A count of mutual connections, events where both were visible]] |
 | Resolve a scanned QR token through the engine | `GET /views/qr/:token` (one 404 for every refused case) | ✅ | [[S-37 Badge & QR Story\|Badge & QR · S13–S18]] |
+| A signed-in, not-blocked stranger reads the owner's live Core Ring by Pin name, when the owner allows it; members keep their Ring | `GET /views/pin/:pinName` (rule in `RingAccessService`) | ❌ | S-15 S9 · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
+| The owner's switch "Strangers can see my Core Ring", on by default | `GET /users/me`, `PATCH /users/me` → `coreRingOpenToStrangers` (proposed; where it lives still open, D-62) | ❌ | S-15 S9 · D-62 |
+| One 404 for blocked, unknown and switched off | `GET /views/pin/:pinName` → 404 `E_RING_ACCESS_01` | ❌ (switched off doesn't exist yet) | S-15 S9, S7 |
 
 ## Behaviour expectations
 
@@ -126,7 +136,7 @@ The engine exposes no endpoint. What the client needs from it is a set of guaran
 
 | Status | ErrorCode | Show |
 |---|---|---|
-| 404 | `E_RING_ACCESS_01` | "This profile isn't available to you" (no such Pin, not shared, or blocked) |
+| 404 | `E_RING_ACCESS_01` | "This profile isn't available to you" (no such Pin, not shared, blocked, or a stranger when the owner's Core Ring switch is off, S9); from a search row, the row's name and photo with Connect instead |
 | 404 | `E_RING_ACCESS_02` | the same message to a viewer; "This Ring has expired" to the owner on View as |
 | 403 | `E_RING_05` | hide the editing UI; the caller is a member or an admin below the level |
 | 404 | `E_RING_02` | Ring not found, or an owner-only action (default, disposition, delete) by anyone but the owner: treat as missing |
@@ -136,5 +146,10 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, the body ca
 
 ## Blocked by
 
+- [[S-15 Ring Access Engine Story|Ring Access Engine · S9]]: a stranger reading the Core Ring, and the owner's switch ([[BD-08 Ring Access Engine Backend Delivery|BD-08]] takes it as `pending`).
 - [[S-31 Delegated Admins Story#What the backend has to build|Delegated Admins · What the backend has to build]]: admin management behind Edit Ring's *Joining and permissions* (s26 / s27 merged); today only owners pass the level check.
 - Settled: the six settings exist ([[S-18 Rings Story|Rings · S9]], backend `12172c6`); blocks can be made and removed ([[S-23 Connections Story|Connections · S13]], `1c460b0`); the mutual count is decided and served ([[D-23 A count of mutual connections, events where both were visible]]).
+
+## Log
+
+- 2026-12-21 · flagged [[BD-08 Ring Access Engine Backend Delivery]]: S-15 S9: a stranger reads the live Core Ring by Pin name when coreRingOpenToStrangers (proposed, on GET/PATCH /users/me) is on; one 404 E_RING_ACCESS_01; set ready for review: take as pending
