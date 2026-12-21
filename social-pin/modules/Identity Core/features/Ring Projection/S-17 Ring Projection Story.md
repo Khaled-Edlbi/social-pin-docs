@@ -5,11 +5,11 @@ module: identity
 feature: ring-projection
 status: approved
 scope: feature
-screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s68]
+screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s44, s68]
 approvedBy: "Omar Fostok"
 approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-66 The default Ring is called the Core Ring", "D-56 The main button uses a contact detail on its Ring", "S-06 Files Upload Story", "S-14 Profiles & Pin Name Story", "S-19 View As & Pin Views Story", "S-89 Gemma AI Story", "F-38 Linked Accounts (OAuth)"]
+related: ["D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-66 The default Ring is called the Core Ring", "D-56 The main button uses a contact detail on its Ring", "S-20 Widgets Story", "F-12 View As & Pin Views", "S-18 Rings Story", "S-06 Files Upload Story", "S-14 Profiles & Pin Name Story", "S-19 View As & Pin Views Story", "S-89 Gemma AI Story", "F-38 Linked Accounts (OAuth)"]
 created: 2026-10-18
 updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
@@ -19,7 +19,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 > ⚠ Affected by [[FD-11 Ring Projection Frontend Delivery]] (2026-11-15): app 778d9b4 has no s23 screen: the photo, bio, nickname and the four profile fields are ABOUT YOU on s24 (Your Pin / Own here / Hidden; the photo, bio and nickname without Hidden), and Copy from a Ring (s28) is reached from New Ring step 3 only, not from the editor; S3 still puts the photo, nickname, bio and Copy a Ring on s23
 
-**Feature:** [[F-10 Ring Projection]] · **Status:** Approved 2026-12-21 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S3, S4, S5, S7 changed, S9 and S10 added; S11 added and approved 2026-12-21) · **Frontend Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
+**Feature:** [[F-10 Ring Projection]] · **Status:** Approved 2026-12-21 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S3, S4, S5, S7 changed, S9 and S10 added; S11 and S12 added and approved 2026-12-21) · **Frontend Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
 
 A Ring owner decides what one audience sees: the headline, role, company and location they go by there (or none of them), the nickname, the bio, the photo, which social and contact links, which custom fields, which files, and whether this Ring may see their birthdate, gender, marital status, phone and email. The projection is the Ring's perspective of the one profile; editing it and then checking it with "View as" is the core loop of the product. Decided, built in this story's S9 and S10: links, custom fields and files are one library each Ring switches on or off ([[D-03 Links entered once, switched on or off per Ring]]), and each main-profile field follows the main profile until the Ring changes or hides it ([[D-02 One main profile every Ring starts from]], [[D-05 Inherit per field, copy without members]]).
 
@@ -160,6 +160,20 @@ Acceptance criteria:
 - [ ] When the owner makes another Ring the default (`POST /rings/:id/default`), the notice and the warning move with it.
 - [ ] Frontend only: no endpoint, field or error code is added.
 
+### S12 · Main button ([[Screen Index#s24|s24]], [[Screen Index#s44|s44]])
+
+**As a** Ring owner **I want** to pick one contact detail as my Ring's main button **so that** the people who open that Ring reach me the way I prefer, in one tap ([[D-56 The main button uses a contact detail on its Ring]]).
+
+Acceptance criteria:
+- [ ] On What it shows (s24), a row **Main button**, set to **Connect** by default. It opens a picker listing **Connect** and the contact details **switched on in this Ring**: a booking link (`BOOKING`), a website (`WEBSITE`, `CUSTOM_URL`), an email (`EMAIL`), a phone or WhatsApp (`PHONE`, `WHATSAPP`, `WHATSAPP_BUSINESS`). Nothing is typed again: a detail that isn't on in this Ring isn't listed ("Switch a contact detail on to use it here").
+- [ ] The choice is saved with the Ring's projection (`PATCH /rings/:ringId/projection`) and read back on `GET /rings/:ringId/projection`. Not available yet: the projection has no main-button field ([[BD-10 Ring Projection Backend Delivery|BD-10]]).
+- [ ] The button's label says what it does: **Book a meeting** (booking link), **Visit website**, **Email me**, **Call me**, **WhatsApp me**; tapping it opens that link, the mail app, the dialer or WhatsApp.
+- [ ] **Who sees it** on the Ring's card (s44, [[F-12 View As & Pin Views]]): someone **not connected** sees **Connect** and the main button side by side; someone **already in the Ring** sees the main button only. View as (S8) shows it as the audience would.
+- [ ] **It never shows what the Ring hides:** when the chosen detail is switched off in the Ring, or deleted, the button falls back to **Connect** at once, for every viewer; the owner's row on s24 then reads Connect.
+- [ ] Copying the Ring (Copy a Ring, [[S-18 Rings Story|Rings · S4]]) copies its main button; it falls back to Connect if the detail isn't on in the copy.
+- [ ] "Book a meeting" uses the Ring's booking link. An Availability widget can be the target once Widgets has one ([[S-20 Widgets Story]]; not available yet).
+- [ ] Not decided yet (D-56, *Still open*): what a member sees when the target is Connect (they are already in): no button, or the next contact detail.
+
 ## States and motion the design asks for
 
 - State: empty projection, a section with nothing on, switch on / off with the value preview, a field following the Pin / own for this Ring / hidden in this Ring, saving, read-only (403), invalid link value, the "Add a field" and "Add a social profile" sheets, "coming soon" for the main-profile fields and widgets until they ship.
@@ -179,10 +193,12 @@ Acceptance criteria:
 - Decided: [[D-02 One main profile every Ring starts from]], [[D-03 Links entered once, switched on or off per Ring]], [[D-05 Inherit per field, copy without members]]; built in S9 and S10 (design review 2026-10-29). The main profile fields are [[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S9–S11]].
 - Answered 2026-10-29: custom fields and files follow the same on/off rule as links (S9).
 - The order of links within a Ring: shared, or per Ring (D-03, *Still open*); S9 keeps it per Ring until product says otherwise.
-- Decided 2026-12-21 for the next part, *Main button* (not written yet): [[D-56 The main button uses a contact detail on its Ring]].
+- Decided 2026-12-21: [[D-56 The main button uses a contact detail on its Ring]], built in S12. Still open (D-56): what a member sees when the target is Connect.
 
 ## Log
 
 - 2026-11-12 · `tickets/pm/M-01-identity/F-10-ring-projection/S-17-app-778d9b4` · S10 matched to the app: the per-field control is Your Pin / Own here / Hidden ("Your Pin" replaces Reset to Pin), a section of s24 saved with its Save; the photo, bio and nickname are a Your Pin / Own here row; links and custom fields can be reordered per Ring; S3's s23 rows point to S10 (no Inherit / Reset to Pin); decided by Omar Fostok 2026-11-11, app 778d9b4. Clears FD-11's 2026-11-09 flag. The story stays approved. Flagged [[FR-10 Ring Projection Frontend Requirements]] and [[FD-11 Ring Projection Frontend Delivery]]
 - 2026-12-21 · S11 *Keep the Core Ring public* added (26 Nov 2026 meeting notes, canvas screen 03), frontend only; new scope approved by Omar Fostok 2026-12-21, so the story stays approved. D-56 decided for the main-button part to come. Flagged [[FR-10 Ring Projection Frontend Requirements]]
 - 2026-12-21 · flagged [[FR-10 Ring Projection Frontend Requirements]]: S11 Keep the Core Ring public: on s24 of the default Ring only, the notice "Only what you'd show a stranger", the subtitle "Seen by everyone who scans you" and a one-line warning under Phone and Email when turned on; frontend only
+- 2026-12-21 · S12 *Main button* added ([[D-56 The main button uses a contact detail on its Ring|D-56]], app-ready plan item 5): the picker on s24, Connect + main button for non-members and the main button alone for members on s44, the fall-back to Connect; s44 added to the screens. New scope approved by Omar Fostok 2026-12-21, so the story stays approved
+- 2026-12-21 · flagged [[FR-10 Ring Projection Frontend Requirements]]: S12 Main button written and approved: the picker on s24, Connect + main button for non-members, main button alone for members, fall-back to Connect

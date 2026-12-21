@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 # Ring Projection · Frontend Requirements
 
+> ⚠ Affected by [[S-17 Ring Projection Story]] (2026-12-21): S12 Main button written and approved: the picker on s24, Connect + main button for non-members, main button alone for members, fall-back to Connect
+
 > ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): the main-button picker on s24 and the main button on the card
 
 > ⚠ Affected by [[S-17 Ring Projection Story]] (2026-11-12): S10 matched to app 778d9b4: the per-field control is Your Pin / Own here / Hidden (no Reset to Pin) on s24; photo, bio and nickname are Your Pin / Own here; links and custom fields reorder per Ring (sortOrder with Save); S3's s23 rows point to S10
