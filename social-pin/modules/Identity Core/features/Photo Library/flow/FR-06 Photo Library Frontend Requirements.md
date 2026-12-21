@@ -3,7 +3,7 @@ id: FR-06
 type: frontend-requirements
 module: identity
 feature: photo-library
-status: approved
+status: ready
 scope: feature
 screens: [s23, s29, s30, s68]
 approvedBy: "khaled"
@@ -11,21 +11,17 @@ approvedAt: 2026-11-05
 owner: "Omar Fostok"
 depends: ["S-11 Photo Library Story"]
 affects: ["BD-06 Photo Library Backend Delivery"]
-related: ["BI-03 Files Upload Backend Integration", "BI-07 Ring Projection Backend Integration", "FR-04 Files Upload Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "FR-01 Account Frontend Requirements", "S-14 Profiles & Pin Name Story", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "POST /files", "GET /files", "GET /files/:id", "DELETE /files/:id", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /profiles", "PATCH /profiles/:id", E_FILE_01, E_FILE_02, E_FILE_03, E_FILE_04, E_RING_02, E_RING_05]
+related: ["D-58 The photos page says where each photo shows", "D-66 The default Ring is called the Core Ring", "BI-03 Files Upload Backend Integration", "BI-07 Ring Projection Backend Integration", "FR-04 Files Upload Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-10 Ring Projection Frontend Requirements", "FR-01 Account Frontend Requirements", "S-14 Profiles & Pin Name Story", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "POST /files", "GET /files", "GET /files/:id", "DELETE /files/:id", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /profiles", "PATCH /profiles/:id", E_FILE_01, E_FILE_02, E_FILE_03, E_FILE_04, E_RING_02, E_RING_05]
 created: 2026-10-18
-updated: 2026-11-25
-tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
+updated: 2026-12-21
+tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
 ---
 
 # Photo Library · Frontend Requirements
 
-> ⚠ Affected by [[S-11 Photo Library Story]] (2026-12-21): S9 Where each photo shows written and approved (main photo, your Rings, library; frontend only); S-11 reopened from fulfilled
-
-> ⚠ Affected by [[D-58 The photos page says where each photo shows]] (2026-12-21): the photos page (s30) says where each photo shows: page layout and copy
-
 > ⚠ Affected by [[S-11 Photo Library Story]] (2026-11-25): rewritten to what shipped, as a draft for Omar Fostok's review: no "coming soon" left (Make main, Delete, Use my Pin photo and Reset to Pin are live); S1 s29 has Pick a photo / Take a photo under "Use my Pin photo", which with no Pin photo yet reads "You have no Pin photo yet, so the Ring shows its colour"; S3 a denied camera links to Settings on iOS and Android, no camera means Library only. For /frontend
 
-**Feature:** [[F-06 Photo Library]] · **Status:** Approved 2026-11-05 by khaled · **Story:** [[S-11 Photo Library Story]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-06 Photo Library]] · **Status:** Ready 2026-12-21 (S9 added, frontend only; the rest approved 2026-11-05 by khaled) · **Story:** [[S-11 Photo Library Story]] · **API Integration:** not yet (backend not built)
 
 What the client needs to build the per-Ring photo picker, the library grid and its management mode, and which of it exists. Upload works ([[BI-03 Files Upload Backend Integration]]); setting a Ring's photo works ([[BI-07 Ring Projection Backend Integration]]); listing, the Rings per photo, the main photo and displaying do not.
 
@@ -65,6 +61,17 @@ The screen is [[FR-10 Ring Projection Frontend Requirements|Ring Projection's]];
 - States: grid, empty ("No photos yet"), uploading tile, selected tile, usage line, tile sheet, delete confirmation (three wordings), camera permission (asking, denied with a link to settings, no camera: Library only), "coming soon" on Make main and Delete.
 - Source today: `POST /files`, `DELETE /files/:id`, `GET /files/:id`. List, Rings per photo, main photo: not available yet. Thumbnails: from each photo's signed `url` (valid 15 minutes) on the list, once the backend ships it (D-16).
 
+### [[Screen Index#s30|s30]] opened from Me: where each photo shows (S9, frontend only)
+
+The page opened from Me (management mode) is laid out in three parts, top to bottom ([[D-58 The photos page says where each photo shows|D-58]]); picking from s29 keeps today's grid (S2).
+
+- **MAIN PHOTO**: the list item with `isMainPhoto: true`, with "Shows on your Pin and your Core Ring, and on every Ring without its own photo. Everyone who scans you sees it." and **"Used by N Rings"** from its `followerCount`. No item with `isMainPhoto`: "No main photo yet" with **Add one** (upload, then Make main). The Core Ring is named so, from `isDefault` ([[D-66 The default Ring is called the Core Ring|D-66]]).
+- **YOUR RINGS**: one row per live Ring from `GET /rings` (`id`, `name`, `isDefault`), with the photo it shows: its own, when the Ring's id is in some photo's `usedBy`; otherwise **"Uses your main photo"**. Worked out on the phone from the list's `usedBy`, so no projection call per Ring; a tap opens that Ring's photo screen (s29, S1).
+- **LIBRARY**: the grid (S2) under "Upload once, then pick which Rings show each photo. A photo in no Ring is private: only you see it."; a photo with an empty `usedBy` that isn't the main photo reads **"Private · not in any Ring"** (was "Not used yet").
+- Source: `GET /files?kind=image` → `usedBy: [{ ringId, name }]`, `isMainPhoto`, `followerCount`, `url` ✅; `GET /rings` → `id`, `name`, `isDefault` ✅. **No backend change**; every part refetches after Make main, Delete, upload, or a return from s29.
+- States: main photo set / none, a Ring with its own photo / using the main one, a private photo, the empty library, loading (shimmer per part).
+- Not in this part (D-58): a "no photo in this Ring" mode, a cover photo, a gallery.
+
 ### [[Screen Index#s68|s68]] Me: the Photo library row (S4)
 
 The screen is [[FR-01 Account Frontend Requirements|Account's]]; this section is its Photo library row.
@@ -85,6 +92,7 @@ The screen is [[FR-01 Account Frontend Requirements|Account's]]; this section is
 | Rings using each photo: `usedBy: [{ ringId, name }]` (live Rings whose `avatarFileId` is the file; attachments not counted) and `followerCount` on the main photo, on the list items | `GET /files?kind=image` | ✅ `usedBy` (2026-11-05); `followerCount` on the main photo, `null` on the others (2026-11-08) | [[S-11 Photo Library Story\|Photo Library · S8]] |
 | Read and set the main photo (by file id); which list item is the main photo | `GET /profiles`, `PATCH /profiles/:id { avatarFileId }`; `isMainPhoto` on `GET /files?kind=image` | ✅ (main photo on the profile, 2026-11-05; `isMainPhoto` on the list, 2026-11-08) | the main profile fields: [[S-14 Profiles & Pin Name Story\|Profiles & Pin Name · S9–S11]], as [[FR-07 Profiles & Pin Name Frontend Requirements\|FR-07]] asks; not asked twice here |
 | Thumbnails and the full photo: a signed `url` per image on the `GET /files?kind=image` list, and `avatarUrl` on a Ring's projection, valid 15 minutes | `GET /files?kind=image`, `GET …/projection` | ✅ `url` on the list, `avatarUrl` on the projection and the view (2026-11-05) | [[D-16 Files load from signed links that expire in 15 minutes]] (decided) |
+| The three parts of s30 from Me: the main photo and its Ring count, each live Ring and the photo it shows, private photos | `GET /files?kind=image` (`isMainPhoto`, `followerCount`, `usedBy`), `GET /rings` (`isDefault`) | ✅ no backend change | S9 · [[D-58 The photos page says where each photo shows\|D-58]] |
 | A photo's name (`label`) | — | not asked | later, not in v1 (S2) |
 | A crop frame per Ring | — | not asked | later, not in v1 (S1) |
 
