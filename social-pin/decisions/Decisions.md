@@ -1,6 +1,6 @@
 ---
 type: map
-updated: 2026-12-04
+updated: 2026-12-21
 tags: [map]
 ---
 
@@ -44,6 +44,17 @@ Where the design and the backend disagree, and every other decision a card needs
 | [[ND-35 A colleague's QR offering their company Ring]] | fulfilled (2, a join code shown as a QR) | [[D-35 A join code can be shown as a QR]] | [[F-17 Ring Invitations & Join]], [[F-18 Badge & QR]] | s34, s43, s44, s74 |
 | [[ND-36 Whether an invitee sees who a Ring is for]] | fulfilled (1, owner-only as built) | [[D-36 Who it's for stays the owner's alone]] | [[F-17 Ring Invitations & Join]], [[F-11 Rings]] | s22, s72, s74 |
 | [[ND-54 Refund rules for paid tickets]] | fulfilled (1, full refund until the event starts; simulated until Stripe) | [[D-54 The organizer refunds in full until the event starts]] | [[F-48 Attendees]], [[F-44 Organizers & Events Oversight]], [[F-27 Payments & Orders]], [[F-47 Tickets & Registration]] | — (Dashboard design: Organizer · Attendees, Admin · Events) |
+| [[ND-55 The default Ring is called Core]] | fulfilled (1, Core Ring) | [[D-55 The default Ring is called the Core Ring]] | [[F-11 Rings]] | s08, s16, s24 |
+| [[ND-56 What a Ring's main button points at]] | fulfilled (1, a contact detail on the Ring, next to Connect) | [[D-56 The main button uses a contact detail on its Ring]] | [[F-10 Ring Projection]], [[F-13 Widgets]], [[F-12 View As & Pin Views]] | s24, s37, s44 |
+| [[ND-57 How many Rings a person can make]] | fulfilled (1, 5 own Rings, no paid extra) | [[D-57 Five Rings you made yourself, no paid extra in the MVP]] | [[F-11 Rings]], [[F-28 Subscription (Free vs Pro)]] | s16, s18 |
+| [[ND-58 What the photos page clarifies]] | fulfilled (1, a clearer page only) | [[D-58 The photos page says where each photo shows]] | [[F-06 Photo Library]] | s29, s30 |
+| [[ND-59 How long a badge code lives]] | fulfilled (1, 60 s, 10 min grace; replaces D-11) | [[D-59 The badge code changes every 60 seconds]] | [[F-18 Badge & QR]], [[F-14 Connections]], [[F-28 Subscription (Free vs Pro)]] | s34, s44 |
+| [[ND-60 Accepting badge scans automatically]] | fulfilled (1, per Ring, off by default) | [[D-60 Auto-accept is a per-Ring switch, off by default]] | [[F-18 Badge & QR]], [[F-14 Connections]] | s34, s44 |
+| [[ND-61 Three free static codes]] | fulfilled (1, 3 free, socialpin.me links, built now) | [[D-61 Three free static codes on socialpin.me links]] | [[F-18 Badge & QR]], [[F-28 Subscription (Free vs Pro)]] | s34 |
+| [[ND-62 A stranger opening the Core Ring]] | fulfilled (1, signed-in, switch on by default) | [[D-62 Signed-in people may open a stranger's Core Ring]] | [[F-08 Ring Access Engine]], [[F-19 Discover Hub & Search]], [[F-12 View As & Pin Views]] | s38, s44 |
+| [[ND-63 Accepting into several Rings at once]] | fulfilled (1, several in one step) | [[D-63 Accept puts a person in several Rings at once]] | [[F-14 Connections]] | s46 |
+| [[ND-64 What deleting a received request shows]] | fulfilled (1, same as a decline) | [[D-64 A deleted request shows as declined]] | [[F-14 Connections]] | s45, s46 |
+| [[ND-65 Adding back someone who added you]] | fulfilled (1, straight into my Ring) | [[D-65 Add back places them straight into your Ring]] | [[F-14 Connections]], [[F-09 Ring Members]] | s17, s47 |
 
 ```dataview
 TABLE status, features FROM #needs-decision

@@ -46,6 +46,12 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-7
 - T-049 · 2026-10-18 · created as the backend half of T-049
 - T-049 · 2026-10-18 · created as the frontend half of T-049
 
+## Decisions
+
+- [[ND-61 Three free static codes]] — decided, 3 static codes are free, so a permanent code is no longer a Pro benefit ([[D-61 Three free static codes on socialpin.me links|D-61]]); S-71 to update
+- [[ND-57 How many Rings a person can make]] — decided, 5 Rings, no paid extra in the MVP ([[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]])
+- [[ND-59 How long a badge code lives]] — decided, the Free badge code changes every 60 seconds, no longer 24 h ([[D-59 The badge code changes every 60 seconds|D-59]]); S-71 to update
+
 ## Related
 
 - [[F-18 Badge & QR]]

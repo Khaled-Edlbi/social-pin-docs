@@ -86,6 +86,10 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-2
 - [[ND-15 One Ring or several per connection]] — decided, several Rings per connection, remove or disconnect ([[D-15 Several Rings per connection, remove or disconnect|D-15]])
 - [[ND-17 Request expiry, note and asking again]] — decided, 30-day expiry, optional note, ask again at once ([[D-17 Requests expire after 30 days, optional note, ask again at once|D-17]])
 - [[ND-23 Mutual connections and events in common]] — open: what s47 may show about the people and events two connections share; blocks [[S-23 Connections Story|Connections · S24]]
+- [[ND-60 Accepting badge scans automatically]] — decided, a scan with auto-accept on places the person straight into the Ring ([[D-60 Auto-accept is a per-Ring switch, off by default|D-60]])
+- [[ND-63 Accepting into several Rings at once]] — decided, accept puts a person in several Rings in one step ([[D-63 Accept puts a person in several Rings at once|D-63]]); S-23 part to come
+- [[ND-64 What deleting a received request shows]] — decided, a deleted request shows the sender a decline ([[D-64 A deleted request shows as declined|D-64]]); S-23 part to come
+- [[ND-65 Adding back someone who added you]] — decided, Add back places them straight into your Ring ([[D-65 Add back places them straight into your Ring|D-65]]); S-23 part to come
 
 ## Related
 

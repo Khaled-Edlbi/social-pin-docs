@@ -13,6 +13,8 @@ tags: [backend-delivery, backend-delivery/in-progress, module/identity, layer/ba
 
 # 🟡 Widgets · Backend Delivery
 
+> ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): an Availability widget, when built, can be the target of a Ring's main button ("Book a meeting")
+
 **Feature:** [[F-13 Widgets]] · **Status:** In progress · **Integration guide:** [[Widgets Backend Integration]] · **Requirements:** [[FR-13 Widgets Frontend Requirements]] · **QA:** [[Widgets QA Backend]]
 
 What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the *Tasks* table below).

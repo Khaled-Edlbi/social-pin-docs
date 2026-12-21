@@ -18,6 +18,12 @@ tags: [frontend-requirements, frontend-requirements/approved, module/discovery, 
 
 # 📨 Badge & QR · Frontend Requirements
 
+> ⚠ Affected by [[D-61 Three free static codes on socialpin.me links]] (2026-12-21): the Make a static code sheet and the Static codes list (3 free)
+
+> ⚠ Affected by [[D-60 Auto-accept is a per-Ring switch, off by default]] (2026-12-21): the Accept automatically switch on s34 and on the static-code sheet
+
+> ⚠ Affected by [[D-59 The badge code changes every 60 seconds]] (2026-12-21): the badge code changes every 60 s: countdown and refresh on s34
+
 > ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7. Repoint the links that name Events During · S8–S12. For /frontend
 
 > ⚠ Affected by [[S-37 Badge & QR Story]] (2026-11-12): S14's rotate note is "This code is temporary — it rotates every 24 h. A permanent code you can print on a card or badge is part of Pro." (was "changes every 24 h")

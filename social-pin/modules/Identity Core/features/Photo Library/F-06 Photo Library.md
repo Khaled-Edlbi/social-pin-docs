@@ -55,6 +55,7 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-1
 
 - [[ND-02 Base profile work fields]] — decided, one main profile every Ring starts from; a Ring may pick its own photo ([[D-02 One main profile every Ring starts from|D-02]])
 - [[ND-05 Copy or inherit]] — decided, inherit per field, copy without members ([[D-05 Inherit per field, copy without members|D-05]])
+- [[ND-58 What the photos page clarifies]] — decided, a clearer page that says where each photo shows ([[D-58 The photos page says where each photo shows|D-58]]); S-11 part to come
 
 ## Related
 

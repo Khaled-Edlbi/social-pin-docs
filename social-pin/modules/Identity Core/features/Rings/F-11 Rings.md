@@ -70,6 +70,8 @@ One story per feature (since 2026-10-27): all of this feature's work is in [[S-1
 - [[ND-04 Ring settings]] — decided, six settings at launch with private defaults ([[D-04 Ring settings at launch and their defaults|D-04]])
 - [[ND-05 Copy or inherit]] — decided, inherit per field, copy without members ([[D-05 Inherit per field, copy without members|D-05]])
 - [[ND-14 Connection-granted Ring on Shared with me]] — decided, Shared with me lists people, never the Ring ([[D-14 Shared with me lists people, never the Ring|D-14]])
+- [[ND-55 The default Ring is called Core]] — decided, the default Ring is called the Core Ring ([[D-55 The default Ring is called the Core Ring|D-55]]); S-18 part to come
+- [[ND-57 How many Rings a person can make]] — decided, 5 Rings you made yourself, no paid extra in the MVP ([[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]); S-18 part to come
 
 ## Related
 
