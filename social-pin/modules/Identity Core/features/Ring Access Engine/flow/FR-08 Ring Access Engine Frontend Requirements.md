@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 # Ring Access Engine · Frontend Requirements
 
+> ⚠ Affected by [[S-15 Ring Access Engine Story]] (2026-12-21): S9 A stranger sees the Core Ring written and approved: the 'Strangers can see my Core Ring' switch, on by default (where it sits still open, D-62)
+
 > ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): the privacy switch that lets signed-in strangers open the Core Ring
 
 **Feature:** [[F-08 Ring Access Engine]] · **Status:** Approved 2026-11-08 by khaled · **Story:** [[S-15 Ring Access Engine Story]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]

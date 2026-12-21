@@ -6013,6 +6013,7 @@
         "story:badge-qr",
         "story:connections",
         "story:discover-hub",
+        "story:ring-access",
         "story:view-as",
         "task:B-08",
         "task:B-28"
@@ -9554,6 +9555,7 @@
         "feature:companies",
         "feature:connections",
         "feature:discover-hub",
+        "feature:ring-access",
         "needs-decision:ND-37",
         "needs-decision:ND-41",
         "needs-decision:ND-62",
@@ -9581,6 +9583,7 @@
         "story:companies",
         "story:connections",
         "story:discover-hub",
+        "story:ring-access",
         "task:B-28",
         "task:B-30"
       ],
@@ -10360,6 +10363,7 @@
         "feature:payments",
         "feature:photo-library",
         "feature:profiles",
+        "feature:ring-access",
         "feature:ring-projection",
         "needs-decision:ND-20",
         "needs-decision:ND-25",
@@ -10448,6 +10452,7 @@
         "story:payments",
         "story:photo-library",
         "story:profiles",
+        "story:ring-access",
         "story:ring-projection",
         "task:B-01",
         "task:B-02",
@@ -10670,7 +10675,7 @@
     },
     "concepts": 499,
     "decisions": 64,
-    "edges": 15634,
+    "edges": 15664,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -19410,6 +19415,7 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
+        "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
     },
@@ -21212,7 +21218,8 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
-        "E_RING_05"
+        "E_RING_05",
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -23398,6 +23405,14 @@
       "to": "story:profiles",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "backend-delivery:discover-hub",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -32901,6 +32916,7 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
+        "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
     },
@@ -35119,7 +35135,8 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
-        "E_RING_05"
+        "E_RING_05",
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -37209,6 +37226,14 @@
       "to": "story:profiles",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "backend-integration:discover-hub",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -49912,6 +49937,14 @@
     {
       "from": "frontend-delivery:badge-qr",
       "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "frontend-delivery:badge-qr",
+      "kind": "related",
       "to": "story:ring-invitations"
     },
     {
@@ -50435,6 +50468,14 @@
       "from": "frontend-delivery:connections",
       "kind": "related",
       "to": "story:gemma"
+    },
+    {
+      "from": "frontend-delivery:connections",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "frontend-delivery:connections",
@@ -51387,6 +51428,14 @@
       "from": "frontend-delivery:discover-hub",
       "kind": "related",
       "to": "story:pincast"
+    },
+    {
+      "from": "frontend-delivery:discover-hub",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "frontend-delivery:discover-hub",
@@ -55556,14 +55605,6 @@
     {
       "from": "frontend-delivery:view-as",
       "kind": "related",
-      "to": "story:ring-access",
-      "via": [
-        "GET /views/ring/:ringId"
-      ]
-    },
-    {
-      "from": "frontend-delivery:view-as",
-      "kind": "related",
       "to": "story:ring-projection",
       "via": [
         "GET /rings",
@@ -58242,7 +58283,8 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
-        "E_RING_05"
+        "E_RING_05",
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -59487,6 +59529,14 @@
       "from": "frontend-requirements:discover-hub",
       "kind": "related",
       "to": "story:gemma"
+    },
+    {
+      "from": "frontend-requirements:discover-hub",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "frontend-requirements:discover-hub",
@@ -64263,6 +64313,7 @@
       "to": "story:ring-access",
       "via": [
         "E_RING_05",
+        "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
     },
@@ -67604,14 +67655,6 @@
       "from": "frontend-requirements:view-as",
       "kind": "related",
       "to": "story:post-event",
-      "via": [
-        "GET /views/ring/:ringId"
-      ]
-    },
-    {
-      "from": "frontend-requirements:view-as",
-      "kind": "related",
-      "to": "story:ring-access",
       "via": [
         "GET /views/ring/:ringId"
       ]
@@ -71376,6 +71419,7 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
+        "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
     },
@@ -73289,7 +73333,8 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
-        "E_RING_05"
+        "E_RING_05",
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -75675,6 +75720,14 @@
       "to": "story:profiles",
       "via": [
         "GET /profiles"
+      ]
+    },
+    {
+      "from": "qa-backend:discover-hub",
+      "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -78952,7 +79005,8 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
-        "E_RING_05"
+        "E_RING_05",
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -80130,7 +80184,8 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
-        "E_RING_05"
+        "E_RING_05",
+        "GET /views/pin/:pinName"
       ]
     },
     {
@@ -80978,6 +81033,7 @@
       "kind": "related",
       "to": "story:ring-access",
       "via": [
+        "GET /views/pin/:pinName",
         "GET /views/ring/:ringId"
       ]
     },
@@ -81908,6 +81964,14 @@
     {
       "from": "qa-backend:profiles",
       "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:profiles",
+      "kind": "related",
       "to": "story:ring-projection",
       "via": [
         "E_FILE_04",
@@ -82833,6 +82897,7 @@
       "to": "story:ring-access",
       "via": [
         "E_RING_05",
+        "GET /views/pin/:pinName",
         "GET /views/ring/:ringId",
         "PATCH /rings/:id"
       ]
@@ -84022,14 +84087,6 @@
       "via": [
         "E_RING_02",
         "E_RING_07"
-      ]
-    },
-    {
-      "from": "qa-backend:ring-members",
-      "kind": "related",
-      "to": "story:ring-access",
-      "via": [
-        "E_RING_05"
       ]
     },
     {
@@ -86270,14 +86327,6 @@
       "from": "qa-backend:view-as",
       "kind": "related",
       "to": "story:post-event",
-      "via": [
-        "GET /views/ring/:ringId"
-      ]
-    },
-    {
-      "from": "qa-backend:view-as",
-      "kind": "related",
-      "to": "story:ring-access",
       "via": [
         "GET /views/ring/:ringId"
       ]
@@ -89980,6 +90029,14 @@
     {
       "from": "qa-frontend:discover-hub",
       "kind": "related",
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-frontend:discover-hub",
+      "kind": "related",
       "to": "story:view-as",
       "via": [
         "GET /views/pin/:pinName"
@@ -92078,7 +92135,10 @@
     {
       "from": "story:discover-hub",
       "kind": "related",
-      "to": "story:ring-access"
+      "to": "story:ring-access",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "story:event-analytics",
@@ -92798,7 +92858,39 @@
     {
       "from": "story:ring-access",
       "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "backend-integration:profiles",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "backend-integration:view-as",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
       "to": "decision:D-04"
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "decision:D-10",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "story:ring-access",
@@ -92818,7 +92910,149 @@
     {
       "from": "story:ring-access",
       "kind": "related",
-      "to": "story:connections"
+      "to": "decision:D-22"
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "decision:D-62"
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "decision:D-66"
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "feature:discover-hub",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "frontend-delivery:view-as",
+      "via": [
+        "GET /views/pin/:pinName",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "frontend-requirements:e2e-tests",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "frontend-requirements:view-as",
+      "via": [
+        "GET /views/pin/:pinName",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "needs-decision:ND-10",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "needs-decision:ND-22",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "needs-decision:ND-41",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "needs-decision:ND-62",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "project:status-report-2026-10-15",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "qa-backend:ring-members",
+      "via": [
+        "E_RING_05",
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "qa-backend:view-as",
+      "via": [
+        "GET /views/pin/:pinName",
+        "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "story:badge-qr",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "story:connections",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "story:ring-access",
@@ -92828,7 +93062,28 @@
     {
       "from": "story:ring-access",
       "kind": "related",
+      "to": "story:ring-projection"
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
       "to": "story:rings"
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "story:view-as",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "story:ring-access",
+      "kind": "related",
+      "to": "task:B-08",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
     },
     {
       "from": "story:ring-invitations",
@@ -99733,6 +99988,14 @@
       "from": "task:B-28",
       "kind": "related",
       "to": "story:discover-hub",
+      "via": [
+        "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "task:B-28",
+      "kind": "related",
+      "to": "story:ring-access",
       "via": [
         "GET /views/pin/:pinName"
       ]
@@ -125113,11 +125376,6 @@
       "to": "frontend-requirements:view-as"
     },
     {
-      "from": "decision:D-62",
-      "kind": "wikilink",
-      "to": "story:ring-access"
-    },
-    {
       "from": "decision:D-63",
       "kind": "wikilink",
       "to": "backend-delivery:connections"
@@ -134604,6 +134862,7 @@
         "story:discover-hub",
         "qa-backend:files",
         "backend-integration:profiles",
+        "story:ring-access",
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:view-as",
@@ -134666,7 +134925,6 @@
         "decision:D-46",
         "frontend-requirements:files",
         "backend-integration:ring-access",
-        "story:ring-access",
         "backend-delivery:ring-projection",
         "qa-frontend:delegated-admins",
         "qa-frontend:pincast",
@@ -135259,6 +135517,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
@@ -139172,6 +139431,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-delivery:ring-projection",
         "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
@@ -140304,6 +140564,7 @@
         "qa-backend:files",
         "backend-integration:profiles",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:view-as",
         "story:view-as",
         "frontend-requirements:e2e-tests",
@@ -140373,7 +140634,6 @@
         "decision:D-46",
         "frontend-requirements:files",
         "backend-integration:ring-access",
-        "story:ring-access",
         "backend-delivery:ring-projection",
         "backend-integration:companies",
         "story:companies",
@@ -140928,6 +141188,7 @@
         "qa-backend:files",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "backend-integration:view-as",
@@ -143512,6 +143773,7 @@
         "story:error-contract",
         "qa-frontend:delegated-admins",
         "frontend-requirements:ring-access",
+        "story:ring-access",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "qa-backend:rings",
@@ -144502,6 +144764,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
@@ -145306,6 +145569,7 @@
         "qa-backend:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as"
@@ -146286,7 +146550,8 @@
         "backend-delivery:profiles",
         "frontend-delivery:profiles",
         "qa-backend:profiles",
-        "story:profiles"
+        "story:profiles",
+        "story:ring-access"
       ],
       "release": null,
       "resolution": null,
@@ -149223,7 +149488,8 @@
         "needs-decision:ND-62",
         "decision:D-22",
         "decision:D-66",
-        "story:discover-hub"
+        "story:discover-hub",
+        "story:ring-access"
       ],
       "release": null,
       "resolution": null,
@@ -149501,6 +149767,7 @@
         "decision:D-22",
         "story:photo-library",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-requirements:ring-projection",
         "story:ring-projection",
         "backend-delivery:rings",
@@ -150886,6 +151153,7 @@
         "qa-backend:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -155006,6 +155274,7 @@
         "qa-backend:files",
         "backend-integration:profiles",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "qa-backend:view-as",
         "frontend-requirements:e2e-tests",
@@ -155464,6 +155733,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "backend-integration:view-as",
@@ -155934,6 +156204,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "backend-integration:view-as",
@@ -159072,6 +159343,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "backend-delivery:ring-projection",
@@ -159097,7 +159369,6 @@
         "frontend-requirements:post-event",
         "story:post-event",
         "frontend-delivery:ring-access",
-        "story:ring-access",
         "story:ring-projection",
         "backend-delivery:rings",
         "backend-integration:rings",
@@ -159860,6 +160131,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-delivery:ring-members",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
@@ -160483,6 +160755,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "frontend-delivery:view-as",
@@ -160597,7 +160870,6 @@
         "needs-decision:ND-46",
         "decision:D-46",
         "backend-integration:ring-access",
-        "story:ring-access",
         "qa-frontend:delegated-admins",
         "qa-frontend:pincast",
         "backend-delivery:post-event",
@@ -161149,6 +161421,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "frontend-delivery:view-as",
@@ -161256,6 +161529,7 @@
         "qa-backend:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -164245,6 +164519,7 @@
         "story:badge-qr",
         "story:discover-hub",
         "backend-integration:profiles",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "backend-integration:view-as",
@@ -164256,7 +164531,6 @@
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:post-event",
         "story:post-event",
-        "story:ring-access",
         "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
@@ -165339,6 +165613,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "backend-delivery:ring-projection",
@@ -165377,7 +165652,6 @@
         "frontend-requirements:post-event",
         "story:post-event",
         "frontend-delivery:ring-access",
-        "story:ring-access",
         "story:ring-projection",
         "backend-delivery:rings",
         "backend-integration:rings",
@@ -166922,6 +167196,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
         "qa-backend:rings",
@@ -167865,6 +168140,7 @@
         "story:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -169187,6 +169463,7 @@
         "qa-backend:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -170646,6 +170923,7 @@
         "qa-backend:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -172206,6 +172484,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-delivery:ring-members",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
@@ -172371,6 +172650,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "frontend-requirements:ring-projection",
@@ -173276,6 +173556,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "backend-delivery:ring-projection",
@@ -174423,6 +174704,7 @@
         "qa-backend:files",
         "backend-integration:profiles",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "qa-backend:view-as",
@@ -174515,7 +174797,6 @@
         "decision:D-46",
         "frontend-requirements:files",
         "backend-integration:ring-access",
-        "story:ring-access",
         "backend-delivery:ring-projection",
         "qa-frontend:delegated-admins",
         "qa-frontend:pincast"
@@ -175090,6 +175371,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "frontend-delivery:view-as",
@@ -176382,6 +176664,7 @@
         "story:badge-qr",
         "story:discover-hub",
         "frontend-requirements:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "qa-backend:view-as",
         "story:view-as",
@@ -176391,7 +176674,6 @@
         "decision:D-46",
         "backend-delivery:ring-access",
         "backend-integration:ring-access",
-        "story:ring-access",
         "backend-delivery:ring-members",
         "backend-integration:ring-members",
         "frontend-requirements:ring-members",
@@ -177142,6 +177424,7 @@
         "qa-frontend:discover-hub",
         "story:discover-hub",
         "frontend-requirements:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "story:view-as",
         "frontend-requirements:e2e-tests",
@@ -177204,7 +177487,6 @@
         "needs-decision:ND-46",
         "decision:D-46",
         "backend-integration:ring-access",
-        "story:ring-access",
         "backend-delivery:ring-members",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -177687,6 +177969,7 @@
         "qa-frontend:discover-hub",
         "qa-backend:pincast",
         "frontend-requirements:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "backend-integration:view-as",
@@ -177897,6 +178180,7 @@
         "frontend-requirements:badge-qr",
         "story:badge-qr",
         "story:discover-hub",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "frontend-delivery:view-as",
@@ -177910,7 +178194,6 @@
         "frontend-requirements:post-event",
         "story:post-event",
         "frontend-delivery:ring-access",
-        "story:ring-access",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
         "story:ring-projection",
@@ -178266,6 +178549,7 @@
         "qa-backend:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-delivery:ring-members",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
@@ -178328,7 +178612,6 @@
         "needs-decision:ND-46",
         "decision:D-46",
         "backend-integration:ring-access",
-        "story:ring-access",
         "backend-delivery:ring-projection",
         "qa-backend:companies",
         "qa-frontend:delegated-admins",
@@ -179040,6 +179323,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
@@ -179083,7 +179367,6 @@
         "frontend-requirements:post-event",
         "story:post-event",
         "frontend-delivery:ring-access",
-        "story:ring-access",
         "frontend-requirements:widgets",
         "frontend-requirements:meetings",
         "backend-integration:companies",
@@ -180504,6 +180787,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "backend-integration:view-as",
@@ -183391,6 +183675,7 @@
         "frontend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "backend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "qa-backend:ring-members",
@@ -186669,14 +186954,23 @@
         "task:B-14",
         "task:B-16",
         "task:B-17",
+        "task:B-28",
         "needs-decision:ND-23",
         "backend-delivery:connections",
         "backend-integration:connections",
+        "frontend-delivery:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
+        "frontend-delivery:badge-qr",
         "qa-backend:badge-qr",
+        "backend-delivery:discover-hub",
+        "backend-integration:discover-hub",
+        "frontend-delivery:discover-hub",
+        "frontend-requirements:discover-hub",
+        "qa-backend:discover-hub",
+        "qa-frontend:discover-hub",
         "story:discover-hub",
         "backend-delivery:pincast",
         "qa-backend:pincast",
@@ -186686,6 +186980,7 @@
         "qa-backend:files",
         "frontend-requirements:photo-library",
         "qa-backend:photo-library",
+        "qa-backend:profiles",
         "backend-delivery:ring-access",
         "frontend-delivery:ring-access",
         "frontend-requirements:ring-access",
@@ -186697,9 +186992,33 @@
         "story:rings",
         "story:ring-members",
         "story:connections",
+        "decision:D-62",
+        "decision:D-66",
+        "decision:D-22",
+        "story:ring-projection",
+        "feature:discover-hub",
+        "task:B-08",
+        "needs-decision:ND-10",
+        "needs-decision:ND-22",
+        "needs-decision:ND-41",
+        "needs-decision:ND-62",
+        "decision:D-10",
+        "frontend-requirements:badge-qr",
+        "story:badge-qr",
+        "backend-integration:profiles",
+        "qa-backend:ring-members",
+        "backend-delivery:view-as",
+        "backend-integration:view-as",
+        "frontend-delivery:view-as",
+        "frontend-requirements:view-as",
+        "qa-backend:view-as",
+        "story:view-as",
+        "frontend-requirements:e2e-tests",
+        "project:status-report-2026-10-15",
+        "project:frontend-api-guide",
+        "project:frontend-contract",
         "backend-delivery:ring-members",
         "frontend-requirements:ring-members",
-        "qa-backend:ring-members",
         "backend-delivery:ring-projection",
         "backend-integration:ring-projection",
         "frontend-requirements:ring-projection",
@@ -186708,9 +187027,6 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "frontend-delivery:view-as",
-        "frontend-requirements:view-as",
-        "qa-backend:view-as",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "story:companies",
@@ -186730,9 +187046,11 @@
         "s17",
         "s26",
         "s27",
+        "s38",
         "s44",
         "s47",
-        "s62"
+        "s62",
+        "s68"
       ],
       "status": "approved",
       "summary": "The engine has no screen of its own; it is the answer to the product's one question, what is this viewer allowed to see about this person, in this context, at this moment? These stories are the…",
@@ -186745,7 +187063,7 @@
       "task": null,
       "title": "S-15 Ring Access Engine Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-21"
     },
     "story:ring-invitations": {
       "affects": [],
@@ -187029,6 +187347,7 @@
         "backend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "backend-delivery:ring-projection",
@@ -187499,6 +187818,7 @@
         "frontend-delivery:ring-access",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
         "story:ring-projection",
@@ -188372,6 +188692,7 @@
         "backend-integration:photo-library",
         "qa-backend:photo-library",
         "frontend-requirements:ring-access",
+        "story:ring-access",
         "qa-backend:view-as"
       ],
       "release": "mvp",
@@ -190223,6 +190544,7 @@
         "backend-integration:profiles",
         "frontend-requirements:ring-access",
         "qa-backend:ring-access",
+        "story:ring-access",
         "qa-backend:ring-members",
         "backend-delivery:view-as",
         "frontend-delivery:view-as",
