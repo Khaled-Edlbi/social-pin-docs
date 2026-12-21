@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/connections, layer/backen
 
 # ✅ Connections · Backend Delivery
 
+> ⚠ Affected by [[FR-14 Connections Frontend Requirements]] (2026-12-21): S-23 S18 (ringIds on accept, all or none), S19 (delete is decline, no new route), S20 (userId and inMyRings on GET /rings/shared-with-me) and Connect accepted on auto-accept (S-37 S17) added; set ready for review: take as pending
+
 > ⚠ Affected by [[D-65 Add back places them straight into your Ring]] (2026-12-21): GET /rings/shared-with-me gains the person's id and an "already in one of my Rings" flag
 
 > ⚠ Affected by [[D-64 A deleted request shows as declined]] (2026-12-21): a deleted request shows as declined: decline can be called without the phone's undo hold, no new status (to confirm)

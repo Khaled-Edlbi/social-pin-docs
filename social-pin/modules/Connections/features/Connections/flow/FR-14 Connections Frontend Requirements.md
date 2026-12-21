@@ -3,30 +3,23 @@ id: FR-14
 type: frontend-requirements
 module: connections
 feature: connections
-status: approved
+status: ready
 scope: feature
 screens: [s11, s15, s17, s19, s34, s38, s42, s43, s44, s45, s46, s47, s62, s68, s69]
 approvedBy: "khaled"
 approvedAt: 2026-11-08
+owner: "Omar Fostok"
 blockedBy: []
 depends: ["S-23 Connections Story"]
 affects: ["BD-14 Connections Backend Delivery"]
-related: ["S-23 Connections Story", "D-04 Ring settings at launch and their defaults", "D-06 Yearly rename, old name freed, case-insensitive", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-18 Ring names shown when joined knowingly", "D-23 A count of mutual connections, events where both were visible", "D-24 One pending request per pair", "D-25 A deleted account's connections, requests and blocks end silently", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-28 Scan someone in is not in the MVP", "D-29 Connection detail opens a member who is not a connection", "BI-06 Ring Members Backend Integration", "BI-08 Rings Backend Integration", "BI-09 View As & Pin Views Backend Integration", "FR-03 Counts Frontend Requirements", "FR-09 Ring Members Frontend Requirements", "FR-11 Rings Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "FR-16 Delegated Admins Frontend Requirements", "FR-18 Badge & QR Frontend Requirements", "FR-39 Notifications Frontend Requirements", "S-87 Error Contract Story", "Frontend Contract", "GET /views/pin/:pinName", "GET /views/user/:userId/perspectives", "GET /rings", "GET /rings/shared-with-me", "POST /rings/:ringId/members", "PATCH /rings/:ringId/members/:userId", "DELETE /rings/:ringId/members/:userId", "POST /rings/:ringId/members/:userId/reassign", "GET /rings/:ringId/projection", "E_RING_02", "E_RING_05"]
+related: ["D-63 Accept puts a person in several Rings at once", "D-64 A deleted request shows as declined", "D-65 Add back places them straight into your Ring", "D-60 Auto-accept is a per-Ring switch, off by default", "FR-18 Badge & QR Frontend Requirements", "S-23 Connections Story", "D-04 Ring settings at launch and their defaults", "D-06 Yearly rename, old name freed, case-insensitive", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-18 Ring names shown when joined knowingly", "D-23 A count of mutual connections, events where both were visible", "D-24 One pending request per pair", "D-25 A deleted account's connections, requests and blocks end silently", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-28 Scan someone in is not in the MVP", "D-29 Connection detail opens a member who is not a connection", "BI-06 Ring Members Backend Integration", "BI-08 Rings Backend Integration", "BI-09 View As & Pin Views Backend Integration", "FR-03 Counts Frontend Requirements", "FR-09 Ring Members Frontend Requirements", "FR-11 Rings Frontend Requirements", "FR-12 View As & Pin Views Frontend Requirements", "FR-16 Delegated Admins Frontend Requirements", "FR-18 Badge & QR Frontend Requirements", "FR-39 Notifications Frontend Requirements", "S-87 Error Contract Story", "Frontend Contract", "GET /views/pin/:pinName", "GET /views/user/:userId/perspectives", "GET /rings", "GET /rings/shared-with-me", "POST /rings/:ringId/members", "PATCH /rings/:ringId/members/:userId", "DELETE /rings/:ringId/members/:userId", "POST /rings/:ringId/members/:userId/reassign", "GET /rings/:ringId/projection", "E_RING_02", "E_RING_05"]
 pending: []
 created: 2026-10-18
-updated: 2026-11-15
-tags: [frontend-requirements, frontend-requirements/approved, module/connections, layer/frontend]
+updated: 2026-12-21
+tags: [frontend-requirements, frontend-requirements/ready, module/connections, layer/frontend]
 ---
 
 # 📨 Connections · Frontend Requirements
-
-> ⚠ Affected by [[S-23 Connections Story]] (2026-12-21): S18 Accept into several Rings, S19 Delete a request and S20 Add them back written and approved
-
-> ⚠ Affected by [[D-65 Add back places them straight into your Ring]] (2026-12-21): Shared with me (s17): the list, the Add back button and the Ring picker
-
-> ⚠ Affected by [[D-64 A deleted request shows as declined]] (2026-12-21): the bin button on s45 and s46 and its confirm; a deleted request shows as declined
-
-> ⚠ Affected by [[D-63 Accept puts a person in several Rings at once]] (2026-12-21): ticks on s46 and the "Accept into 2 Rings" button
 
 > ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-11-23): From PinCast is delivered on backend main ecd93c0: GET /views/pincast/:token and pincastToken on POST /connections/requests, GET /connections/relationship and POST /blocks (the line set ✅ by the backend); the app keeps { pincastToken } for a card opened from a PinCast row, as it keeps { qrToken } (/frontend)
 
@@ -38,7 +31,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/connections
 
 > ⚠ Affected by [[D-12 The badge QR is a socialpin.me link]] (2026-11-08): "By scan" reads the token from the link https://socialpin.me/q/<token> before GET /views/qr/:token; Connect still sends { qrToken } (D-10)
 
-**Feature:** [[F-14 Connections]] · **Status:** Approved by the backend 2026-11-08 · **Story:** [[S-23 Connections Story]] (approved 2026-11-04) · **Backend Integration:** [[BI-16 Connections Backend Integration]] (backend `main` `1c460b0`)
+**Feature:** [[F-14 Connections]] · **Status:** Ready 2026-12-21 (S18–S20 added; the rest approved by the backend 2026-11-08) · **Story:** [[S-23 Connections Story]] (approved 2026-11-04) · **Backend Integration:** [[BI-16 Connections Backend Integration]] (backend `main` `1c460b0`)
 
 What the client needs from the backend to build every part of [[S-23 Connections Story]], S1 to S16, and whether each need is met today. **Rewritten 2026-11-04** against the approved story and the decisions D-10, D-23 and D-24 to D-29: every link names the story's current parts, *Connect* sends `{ qrToken }` or `{ pinName }`, s47 shows the mutual count, and the questions the story left open are answered below. **Updated 2026-11-09** with Omar Fostok's decisions on [[S-23 Connections Story]]: the request states read "Not accepted" and "Request expired" (s44, s45 Sent), s47 lists my live Rings only, *Scan someone in* is not shown on s15 (D-28). All three are copy or phone-side filtering: no new endpoint or field is asked, so the backend's approval stands. **Updated 2026-11-11** with Omar Fostok's decisions on [[S-23 Connections Story|S-23 S11]]: s47 keeps *Revoke access* as a button on the page (asks first, removes from every Ring, then D-15's last-Ring question), *Disconnect* on its own lives in ⋯ beside *Block*, and unticking a Ring that isn't the last asks nothing. Both use routes that exist: no new endpoint or field is asked, so the approval stands.
 
@@ -261,9 +254,31 @@ What the client needs to introduce one connection to another from Connection det
 
 - The pending incoming requests created during the event: `GET /connections/requests?direction=incoming&eventRingId=` ❌, one s46 sheet each, *Not now* skips. Out of the MVP; listed so `source` / `eventRingId` are on the request from the start.
 
-### [[Screen Index#s34|s34]] Badge: the auto-accept switch (open question)
+### [[Screen Index#s34|s34]] Badge: the auto-accept switch (answered by D-60)
 
-- The app's switch starts *on*, but D-04 makes "approve each one" the default. Until auto-accept is defined (into which Ring?), the app **hides the switch**; nothing is sent. No backend need today.
+- Defined: a switch per Ring, **off by default**, into the badge's own Ring, as a placed membership ([[D-60 Auto-accept is a per-Ring switch, off by default|D-60]], [[S-37 Badge & QR Story|Badge & QR · S17]]). The switch, its field and Connect answering accepted are in [[FR-18 Badge & QR Frontend Requirements|FR-18]]; here only what Connect does: `POST /connections/requests { qrToken }` → `status: "ACCEPTED"` (proposed) with the connection made, and the button reads *Connected*. ❌ Not available yet.
+
+### [[Screen Index#s46|s46]] Accept into several Rings (S18)
+
+- The s46 list gets **ticks** instead of one pick: my default Ring ticked to start; the button reads **"Accept into {n} Rings"** ("Accept" for one) ([[D-63 Accept puts a person in several Rings at once|D-63]]).
+- The window (*Starts* / *Expires*) applies to every ticked Ring; each Ring's own end still caps it.
+- **Needs:** `POST /connections/requests/:id/accept { ringIds: string[], startsAt?, expiresAt? }` (proposed; `ringId` kept for older apps), **one transaction**: the connection, a membership per Ring, `grantedRingId` the first ticked; **all or none**. → 201 `{ connection, memberships: RingMemberEntity[] }`. ❌ Not available yet: `accept` takes one `ringId` today.
+- A Ring among them gone or not mine: the whole accept is refused (404 `E_RING_02` / 403 `E_RING_05`) and nothing is made; the app refetches the Rings and keeps the other ticks. Already a member of one of them: counted as done, as for one Ring.
+- Until it ships, the app sends the first ticked Ring only and adds the rest with `POST /rings/:ringId/members { userId }` after the 201 (not one transaction): the backend's choice whether that stopgap is acceptable.
+
+### [[Screen Index#s45|s45]] / [[Screen Index#s46|s46]] Delete a request (S19)
+
+- A **bin** on an incoming row (s45) and on s46; a confirm: "Delete this request? {name} won't be told, and you can't undo it." · **Delete** · *Cancel*. No 5-second undo.
+- **Needs:** nothing new; it is `POST /connections/requests/:id/decline` ✅ sent **at once** (no undo hold), and the sender sees it as **declined**, like any decline ([[D-64 A deleted request shows as declined|D-64]]). The row leaves after the 200.
+- Errors: those of decline (409 `E_CONNECTION_REQUEST_02` proposed: nothing shown, the row stays gone).
+
+### [[Screen Index#s17|s17]] Add them back (S20)
+
+- A section on Shared with me: people who **share a Ring with me** but **aren't in any of my Rings**, each with **Add back**; Add back opens the s46 Ring list (ticks, S18) and puts them straight in, no request ([[D-65 Add back places them straight into your Ring|D-65]]).
+- **Needs on `GET /rings/shared-with-me`:** the person's `userId` (to add them) and `inMyRings: boolean` (to choose the section), proposed; ❌ not available yet: today a row carries `{ ringId, pinName, displayName, avatarUrl, expiresAt, ringName, memberCount }`.
+- **Add:** `POST /rings/:ringId/members { userId }` ✅ per ticked Ring; the connection exists already through their Ring. Errors as for a tick: 409 `E_RING_MEMBER_04` "Can't add this person", 409 `E_RING_MEMBER_01` treated as done.
+- Whether Add back is refused when they have blocked me, or I them, is the backend's (BD-14); the app shows "Can't add this person" either way.
+- After adding: the row leaves the section; `GET /rings/shared-with-me` and the Ring's members are refetched.
 
 ### Account changes (S16)
 
@@ -323,6 +338,11 @@ What the client needs to introduce one connection to another from Connection det
 | **Introduce two of my connections**, no Ring name or id, one open per pair, quietly refused for a blocked pair | `POST /connections/introductions { userId, toUserId, note? }` (proposed) | ❌ | S-23 Introduce · [[D-38 Introduce is in the MVP\|D-38]] (MVP) |
 | What the two people introduced see | — (with the story's answer) | ❌ | S-23 Introduce · [[FR-39 Notifications Frontend Requirements\|FR-39]] |
 | Push on request and accept | — | ❌ | S3, S7 · [[FR-39 Notifications Frontend Requirements\|FR-39]] |
+| Accept into several Rings at once, all or none | `POST /connections/requests/:id/accept { ringIds[], startsAt?, expiresAt? }` → `{ connection, memberships[] }` (proposed) | ❌ (one `ringId` today) | S18 · [[D-63 Accept puts a person in several Rings at once\|D-63]] |
+| Delete a request: a decline sent at once, shown as declined | `POST /connections/requests/:id/decline` | ✅ | S19 · [[D-64 A deleted request shows as declined\|D-64]] |
+| Who shares with me but isn't in my Rings, and their id | `GET /rings/shared-with-me` → `userId`, `inMyRings` (proposed) | ❌ | S20 · [[D-65 Add back places them straight into your Ring\|D-65]] |
+| Add them back into my Rings | `POST /rings/:ringId/members { userId }` | ✅ | S20 · D-65 |
+| Connect by a code with auto-accept on: accepted at once | `POST /connections/requests { qrToken }` → `status: "ACCEPTED"` (proposed) | ❌ | [[S-37 Badge & QR Story\|Badge & QR · S17]] · D-60 · [[FR-18 Badge & QR Frontend Requirements\|FR-18]] |
 | Photos | signed links | ✅ (not on Blocked people) | D-16 |
 
 ## Behaviour expectations
@@ -365,7 +385,8 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
 The story is approved and its open questions are decided (D-24 to D-29), so this list isn't blocked by it. Rows wait on:
 
 - **Introduce** (s47): in the MVP ([[D-38 Introduce is in the MVP]]); the route is ❌ and what the two people see waits on [[S-23 Connections Story]]'s answer. The new rows are for the backend to take as `pending` on [[BD-14 Connections Backend Delivery]] (its delivery is done).
-- **Auto-accept on the badge** (s34): hidden until defined.
+- **Auto-accept on the badge** (s34): defined by D-60; Connect answering accepted is ❌ ([[S-37 Badge & QR Story|Badge & QR · S17]]).
+- [[S-23 Connections Story|Connections · S18, S20]]: `ringIds` on accept, and `userId` / `inMyRings` on Shared with me. The new rows are for the backend to take as `pending` on [[BD-14 Connections Backend Delivery|BD-14]].
 - [[S-37 Badge & QR Story|Badge & QR · S13–S18]]: `GET /views/qr/:token`. Scanning, and *Connect* or *Block* after a scan.
 - [[S-89 Gemma AI Story|Gemma AI · S7]]: the suggested Ring on s46.
 - [[S-31 Delegated Admins Story]]: Rings I administer on s46 and s47.
@@ -376,3 +397,7 @@ The story is approved and its open questions are decided (D-24 to D-29), so this
 ## Sign-off
 
 - Approved by: khaled · on: 2026-11-08
+
+## Log
+
+- 2026-12-21 · flagged [[BD-14 Connections Backend Delivery]]: S-23 S18 (ringIds on accept, all or none), S19 (delete is decline, no new route), S20 (userId and inMyRings on GET /rings/shared-with-me) and Connect accepted on auto-accept (S-37 S17) added; set ready for review: take as pending
