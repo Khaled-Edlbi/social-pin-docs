@@ -11068,7 +11068,7 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 15980,
+    "edges": 15979,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18096,11 +18096,6 @@
       "from": "frontend-delivery:view-as",
       "kind": "pending",
       "to": "story:widgets"
-    },
-    {
-      "from": "qa-backend:connections",
-      "kind": "pending",
-      "to": "task:B-36"
     },
     {
       "from": "qa-backend:exhibitor",
@@ -154533,9 +154528,9 @@
         "current": 1,
         "decided": 16,
         "done": 1,
-        "failing": 1,
         "missing": 1,
         "partial": 2,
+        "passing": 1,
         "verified": 16
       },
       "scope": null,
@@ -170004,10 +169999,10 @@
         "current": 1,
         "decided": 16,
         "done": 1,
-        "failing": 1,
         "in-progress": 1,
         "missing": 1,
         "partial": 2,
+        "passing": 1,
         "verified": 16
       },
       "scope": null,
@@ -178468,7 +178463,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -178489,13 +178484,7 @@
         "feature:connections"
       ],
       "path": "social-pin/modules/Connections/features/Connections/flow/QB-15 Connections QA Backend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "C7, relationship by Pin name reads the card's 404 for a stranger whose Core card opens",
-          "to": "task:B-36"
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-13",
@@ -178699,11 +178688,11 @@
         "s47",
         "s68"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/failing",
+        "qa-backend/passing",
         "module/connections",
         "layer/qa"
       ],
@@ -187076,12 +187065,12 @@
         "delivered": 23,
         "done": 63,
         "draft": 23,
-        "failing": 3,
+        "failing": 2,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
-        "passing": 23,
+        "passing": 24,
         "reference": 32,
         "todo": 10,
         "verified": 65
