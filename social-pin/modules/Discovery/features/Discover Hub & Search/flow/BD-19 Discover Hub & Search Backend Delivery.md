@@ -9,21 +9,13 @@ screens: [s38, s44, s68]
 depends: ["FR-19 Discover Hub & Search Frontend Requirements", "S-42 Discover Hub & Search Story", "D-41 Discover searches people by part of their Pin name"]
 affects: ["BI-19 Discover Hub & Search Backend Integration", "QB-18 Discover Hub & Search QA Backend", "Frontend API Guide"]
 related: ["BD-12 View As & Pin Views Backend Delivery", "BD-14 Connections Backend Delivery", "BD-07 Profiles & Pin Name Backend Delivery", "BD-18 Badge & QR Backend Delivery", "BD-01 Account Backend Delivery", "D-16 Files load from signed links that expire in 15 minutes", "D-24 One pending request per pair", "D-15 Several Rings per connection, remove or disconnect", "Ring Access Model", "Database & Migrations", "GET /search/pin-names", "GET /users/me", "PATCH /users/me", "GET /views/pin/:pinName", "GET /profiles", "POST /connections/requests", "POST /connections/requests/:id/accept", "E_SEARCH_01", "E_SEARCH_02"]
-pending: []
+pending: ["[[FR-19 Discover Hub & Search Frontend Requirements]]: S-42 S2, canOpenCard true on GET /search/pin-names for a signed-in stranger whose Core Ring switch is on, the same rule as S-15 S9's (D-62)"]
 created: 2026-10-18
 updated: 2026-11-25
 tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 ---
 
 # ✅ Discover Hub & Search · Backend Delivery
-
-> ⚠ Affected by [[FR-19 Discover Hub & Search Frontend Requirements]] (2026-12-21): S-42 S8: confirm what q matches on GET /events?view=discover (part of the name from 3 letters?); canOpenCard true for a stranger whose Core Ring switch is on (S-15 S9); set ready for review: take as pending
-
-> ⚠ Affected by [[S-42 Discover Hub & Search Story]] (2026-12-21): S8: suggestions read GET /events?view=discover&q=&limit=3; confirm q matches part of an event's name from 3 letters (the small backend part)
-
-> ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): canOpenCard is true for strangers whose Core Ring switch is on
-
-> ⚠ Affected by [[QB-18 Discover Hub & Search QA Backend]] (2026-11-25): /backend: third run on backend main 198d76f, passing, 63 of 63; B-30 re-tested (B43, B44) and closed, done, fixed. The Gaps entry 'B-30 is fixed and waits on QA's re-test' can go; B64 to B66 confirm How it works 6 and the relationship-route and Sent-row gaps as written
 
 **Feature:** [[F-19 Discover Hub & Search]] · **Status:** Done · **Integration guide:** [[BI-19 Discover Hub & Search Backend Integration]] · **Requirements:** [[FR-19 Discover Hub & Search Frontend Requirements]] (approved 2026-11-23) · **QA:** [[QB-18 Discover Hub & Search QA Backend]]
 
@@ -65,11 +57,11 @@ What the backend shipped for this feature and how it works. Two scopes: the exac
 
 ### Gaps
 
-- **B-30 is fixed on `main @ 198d76f` and waits on QA's re-test** (QB-18 B43, and B44 with the request made from the row). It has unit specs (the findable stranger, the switch off with a shared Ring, hidden / blocked / unknown with one identical 404 body, own Pin name, already connected, their request, my request); it was not run against a live API or a database by the backend.
+- **A stranger's row never opens**: `canOpenCard` is `true` only for someone who has the viewer in one of their Rings; the Core Ring rule is not built ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]], [[D-62 Signed-in people may open a stranger's Core Ring|D-62]]). Pending.
+- **Event suggestions need nothing new** (S8): `GET /events?view=discover&q=` matches part of an event's name, its venue or its city, or a whole topic, case ignored, with no minimum length of its own (`SearchEventDto`, `main` `f288a31`); the app sends it from 3 letters.
 - **`GET /connections/relationship?pinName=` still needs a card that opens.** It was left on the card's check: for a findable stranger it answers 404 `E_RING_ACCESS_01` before and after the request is sent. The state of a person found by search comes from the search row or from the Sent list, never from this route.
 - **The Sent row of a stranger is sparse.** After Connect from a row that cannot open, the request's `to` carries the Pin name only; `displayName` and `avatarUrl` are `null`, the Connections rule for a person who shares nothing with me (the same as after a scan, [[BD-14 Connections Backend Delivery]]). The search row shows more (`accountName`, the sign-up photo) than the Sent list does for the same person.
 - **Only the default profile's Pin name is made findable.** The switch counts for the name the search lists; another Pin name of the same person still needs a card the requester can open, so Connect confirms no name the search never shows.
-- **B-28 and B-29 are fixed on `main @ e83682d` and wait on QA's re-test** (QB-18 B7, B14, B61). Both have unit specs; neither was run against a live API by the backend. A build older than `e83682d` still opens a deleted account's card for a member of its Ring and still saves `"false"` as true.
 - **GitHub's `main` is behind.** `198d76f` (B-30's fix `45f6fa2` and its merge) is on the GitLab remote only; GitHub's `main` ends at `e83682d` until it is pushed there.
 - **Deploy the migration.** `20261123120000_findable_by_pin_name` is one additive column; `pnpm prisma:deploy` on each environment before the search is called there (`deployedTo` says where it runs).
 - **The limit is per process.** `SlidingWindowLimiter` keeps the window in memory, as the badge scanner's limit does: one instance, one count; behind several instances the effective limit multiplies. A shared store is the fix when the API scales out (the same gap as [[BD-18 Badge & QR Backend Delivery]]).
@@ -102,3 +94,4 @@ What the backend shipped for this feature and how it works. Two scopes: the exac
 - 2026-11-23 · flagged [[B-29 The find-me switch reads the string false as true]]: fixed on backend main e83682d (branch B-29/user/findable-switch-boolean, 812d6a4), ready for re-test: QB-18 row B61
 - 2026-11-25 · `tickets/backend/M-04-discovery/F-19-discover-hub/B-30-in-progress` · [[B-30 Connect from a Discover search row is refused for a person you can't already open]] fixed on backend branch `B-30/connection/connect-from-search` (`45f6fa2`), merged to `main` (`198d76f`, a merge commit) and pushed to the GitLab remote on khaled's word; GitHub's `main` not pushed (still `e83682d`). S-42 S2: `POST /connections/requests` `{ pinName }` answers 201 for anyone the requester's search can show, through `RingAccessService.assertFoundByPinName`, with `findableByPinNameFilter` shared with the search. No shape and no code moved: every refusal is still 404 `E_RING_ACCESS_01`. Typecheck clean, 54 suites and 1191 unit tests green on the branch (the merged tree is the same; not rerun on `main`); no e2e and no live run. The S2 `pending` entry removed (D-41 rule 5 is the decision it waited on) and B-30's flag cleared; *How it works* 6, *What exists* and *Gaps* brought to `198d76f`. [[BI-19 Discover Hub & Search Backend Integration]], [[BD-14 Connections Backend Delivery]] and [[BI-16 Connections Backend Integration]] corrected with it. B-30 `todo` → `ready` (the card never read `in-progress`: the fix was merged before the vault was updated)
 - 2026-11-25 · flagged [[B-30 Connect from a Discover search row is refused for a person you can't already open]]: fixed on backend main 198d76f (branch B-30/connection/connect-from-search, 45f6fa2), ready for re-test: QB-18 rows B43 and B44. POST /connections/requests { pinName } answers 201 for anyone the requester's search can show; unit specs only, no live run by the backend
+- 2026-12-21 · `tickets/backend/M-04-discovery/F-19-discover-hub/FR-19-accepted` · [[FR-19 Discover Hub & Search Frontend Requirements]] approved with S-42 S8 and the stranger's Core Ring: S8 needs nothing (`q` on `GET /events?view=discover` already matches part of an event's name, from any length); `canOpenCard` for a stranger whose switch is on taken as `pending`. *Gaps* corrected: the B-28, B-29 and B-30 re-test lines removed (all three closed, QB-18 passing 63 of 63 on `198d76f`). The flags from FR-19, S-42, D-62 and QB-18 under the H1 are cleared, this entry is their work. The code is built in the backend repository with S-15 S9

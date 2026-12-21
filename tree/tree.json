@@ -4314,13 +4314,26 @@
     },
     "GET /events?view=discover": {
       "containers": [
+        "feature:discover-hub",
         "feature:events-before"
       ],
       "kind": "endpoint",
       "notes": [
-        "frontend-delivery:events-before"
+        "backend-delivery:discover-hub",
+        "frontend-delivery:events-before",
+        "frontend-requirements:discover-hub"
       ],
       "owner": null
+    },
+    "GET /events?view=discover&q=": {
+      "containers": [
+        "feature:discover-hub"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:discover-hub"
+      ],
+      "owner": "feature:discover-hub"
     },
     "GET /events?view=discover&q=&category=&city=&from=&to=&maxPrice=&limit=&skip=": {
       "containers": [
@@ -10735,14 +10748,14 @@
       "qa": 32,
       "shared": 10
     },
-    "concepts": 502,
+    "concepts": 503,
     "decisions": 64,
-    "edges": 15766,
+    "edges": 15767,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
     "notes": 504,
-    "partial": 29,
+    "partial": 30,
     "placeholders": 170,
     "records": 62
   },
@@ -17590,6 +17603,11 @@
       "from": "backend-delivery:delegated-admins",
       "kind": "pending",
       "to": "story:notifications"
+    },
+    {
+      "from": "backend-delivery:discover-hub",
+      "kind": "pending",
+      "to": "frontend-requirements:discover-hub"
     },
     {
       "from": "backend-delivery:event-ring-auto",
@@ -110895,6 +110913,7 @@
       "via": [
         "E_AUTH_04",
         "GET /events",
+        "GET /events?view=discover",
         "GET /profiles"
       ]
     },
@@ -136565,7 +136584,7 @@
         "story:discover-hub",
         "decision:D-41"
       ],
-      "effectiveStatus": "done",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "discover-hub",
       "foundOn": null,
@@ -136585,7 +136604,13 @@
         "feature:discover-hub"
       ],
       "path": "social-pin/modules/Discovery/features/Discover Hub & Search/flow/BD-19 Discover Hub & Search Backend Delivery.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "S-42 S2, canOpenCard true on GET /search/pin-names for a signed-in stranger whose Core Ring switch is on, the same rule as S-15 S9's (D-62)",
+          "to": "frontend-requirements:discover-hub"
+        }
+      ],
       "priority": null,
       "related": [
         "task:B-23",
@@ -152381,13 +152406,12 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 3,
         "delivered": 1,
-        "done": 5,
-        "partial": 1,
+        "done": 4,
+        "partial": 2,
         "passing": 1,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -162586,7 +162610,7 @@
         "story:discover-hub",
         "decision:D-41"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "discover-hub",
       "foundOn": null,
@@ -162710,11 +162734,11 @@
         "s46",
         "s68"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build S-42 Discover Hub & Search Story, and whether each need is met today. Rewritten 2026-11-17 against the story as of that day and D-41: the MVP is…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/discovery",
         "layer/frontend"
       ],
@@ -167609,16 +167633,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
+        "approved": 5,
         "current": 1,
         "decided": 9,
         "delivered": 3,
-        "done": 7,
+        "done": 6,
         "in-progress": 3,
         "missing": 1,
-        "partial": 4,
+        "partial": 5,
         "passing": 3,
-        "ready": 1,
         "todo": 2,
         "verified": 9
       },
@@ -184438,20 +184461,20 @@
         }
       ],
       "rollup": {
-        "approved": 60,
+        "approved": 61,
         "blocked": 19,
         "current": 12,
         "decided": 62,
         "delivered": 19,
-        "done": 59,
+        "done": 58,
         "draft": 23,
         "failing": 2,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
-        "partial": 29,
+        "partial": 30,
         "passing": 24,
-        "ready": 3,
+        "ready": 2,
         "reference": 32,
         "todo": 10,
         "verified": 65
