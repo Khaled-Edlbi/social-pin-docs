@@ -31,7 +31,7 @@ The 26 Nov 2026 notes want people to see the public (Core) Ring of someone they 
 - A scan already shows the presented Ring without membership (`assertRingPresented`, [[BD-18 Badge & QR Backend Delivery]]): the same path can serve the Core Ring.
 - [[D-41 Discover searches people by part of their Pin name]] rule 3: a stranger's row "doesn't open their card". S-42 S5 and the Privacy screen promise strangers never see anything shared in Rings.
 - [[D-22 The public page only says the Pin exists]]: the public web page shows nothing from a Ring.
-- Email and phone are off by default in every Ring; [[D-55 The default Ring is called the Core Ring]] and S-17's *Keep the Core Ring public* make the Core Ring the public one.
+- Email and phone are off by default in every Ring; [[D-66 The default Ring is called the Core Ring]] and S-17's *Keep the Core Ring public* make the Core Ring the public one.
 - Design: canvas screen 10 (*Someone you don't know*).
 
 ## Options

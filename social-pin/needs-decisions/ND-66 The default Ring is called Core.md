@@ -1,5 +1,5 @@
 ---
-id: ND-55
+id: ND-66
 type: needs-decision
 status: open
 features: [rings]
@@ -8,17 +8,17 @@ decider: "owner"
 screens: [s08, s16, s24]
 owner: "Omar Fostok"
 affects: []
-related: ["D-55 The default Ring is called the Core Ring", "D-22 The public page only says the Pin exists", "S-29 Companies Story", "BD-11 Rings Backend Delivery"]
+related: ["D-66 The default Ring is called the Core Ring", "D-22 The public page only says the Pin exists", "S-29 Companies Story", "BD-11 Rings Backend Delivery"]
 created: 2026-12-21
 updated: 2026-12-21
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ✅ ND-55 · The default Ring is called Core
+# ✅ ND-66 · The default Ring is called Core
 
 **Status:** open · **Decider:** owner · **Raised:** 2026-12-21 · **Needed by:** [[S-18 Rings Story]] · **Feature:** [[F-11 Rings]]
 
-> The needs-decision card: `draft` while the question is written, `open` once it is ready for the decider; it shows **Fulfilled** by itself once its decision card (D-NN) is `decided`. The cards in `blocks` are **Blocked · ND-55** while this is `draft` or `open` and return to their own status once it is fulfilled. Nobody edits their `status:` for this, and nobody types `fulfilled` or `decided` here.
+> The needs-decision card: `draft` while the question is written, `open` once it is ready for the decider; it shows **Fulfilled** by itself once its decision card (D-NN) is `decided`. The cards in `blocks` are **Blocked · ND-66** while this is `draft` or `open` and return to their own status once it is fulfilled. Nobody edits their `status:` for this, and nobody types `fulfilled` or `decided` here.
 
 ## What has to be decided
 
@@ -42,4 +42,8 @@ What the default Ring is called. The 26 Nov 2026 meeting notes call it the **Cor
 
 ## Decision
 
-Fulfilled by [[D-55 The default Ring is called the Core Ring]], decided 2026-12-21 by Omar Fostok: option 1.
+Fulfilled by [[D-66 The default Ring is called the Core Ring]], decided 2026-12-21 by Omar Fostok: option 1.
+
+## Log
+
+- 2026-12-21 · renumbered from ND-55 (and D-55 → D-66): the code collided with ND-55 Parent and child events, raised on another machine and pushed first; it keeps 55 · `docs/admin/project/nd-55-collision` · `/admin`

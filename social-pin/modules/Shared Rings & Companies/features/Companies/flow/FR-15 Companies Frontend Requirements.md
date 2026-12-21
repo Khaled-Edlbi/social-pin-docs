@@ -20,7 +20,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Companies · Frontend Requirements
 
-> ⚠ Affected by [[D-55 The default Ring is called the Core Ring]] (2026-12-21): "Show company on my Public Ring" reads "Core Ring" (wording only; company changes are later)
+> ⚠ Affected by [[D-66 The default Ring is called the Core Ring]] (2026-12-21): "Show company on my Public Ring" reads "Core Ring" (wording only; company changes are later)
 
 > ⚠ Affected by [[S-29 Companies Story]] (2026-12-01): P13, S1 and S13 now say how the setup saves (decided by Omar Fostok): step 1 creates the company as a draft with its first company Ring, each later step saves, Finish makes it active; "Finish setting up {name}" reopens the setup at the step where the owner stopped. P14: a second creation is refused, draft or active.
 
