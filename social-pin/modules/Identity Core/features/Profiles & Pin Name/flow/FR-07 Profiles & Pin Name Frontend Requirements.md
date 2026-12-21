@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 # Profiles & Pin Name · Frontend Requirements
 
+> ⚠ Affected by [[S-14 Profiles & Pin Name Story]] (2026-12-21): S9 checked: Profile basics split into Name (before the Pin) and Photo, Job title, Company, City (after it, skippable); still sent by ProfileBasicsSender; Job title fills headline, City location; no rule change
+
 > ⚠ Affected by [[S-14 Profiles & Pin Name Story]] (2026-11-09): S4 Clear on a private field (birthdate, gender, marital status) first turns it off on every Ring that shows it, then sends null for the value; if hiding fails, the value is not cleared
 
 > ⚠ Affected by [[BD-07 Profiles & Pin Name Backend Delivery]] (2026-11-05): backend main a249ab2 shipped S3, S4, S9-S12 and D-16's avatarUrl; the rows are ticked ✅; for /frontend: the prose still reads as before (Source today on s05b and the editor, Behaviour expectations 'until then', Blocked by S9-S11, S12-S13, D-16)
