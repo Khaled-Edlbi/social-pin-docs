@@ -14,6 +14,8 @@ tags: [backend-integration, backend-integration/current, module/identity, layer/
 
 # 🔌 Rings · Backend Integration
 
+> ⚠ Affected by [[QB-12 Rings QA Backend]] (2026-12-21): /backend: QB-12 on backend local main 312cff2 (2026-12-21), passing: Shared with me rows carry myCardRingId and myCardRingName (since BD-17), which the row shape here does not list
+
 > ⚠ Affected by [[FD-12 Rings Frontend Delivery]] (2026-11-09): app @ 0005f00 shows named Shared with me rows from ringName / memberCount and the invitation and join-code flows; 'Rules the UI must respect' still says ringName is set 'never today', and 'Not available yet' still lists a Ring's name on Shared with me and joining by code, approvals and member invitations, all shipped since main 1c460b0 (/backend)
 
 **Feature:** [[F-11 Rings]] · **Backend:** ✅ Done · **Read first:** [[Frontend Contract]], [[Ring Access Model]]

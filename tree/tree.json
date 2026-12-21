@@ -31603,6 +31603,7 @@
         "E_RING_08",
         "E_RING_09",
         "E_RING_10",
+        "E_RING_12",
         "GET /rings",
         "GET /rings/:id",
         "GET /rings/shared-with-me",
@@ -45520,6 +45521,7 @@
         "E_RING_08",
         "E_RING_09",
         "E_RING_10",
+        "E_RING_12",
         "GET /rings",
         "GET /rings/:id",
         "GET /rings/shared-with-me",
@@ -55638,6 +55640,7 @@
         "DELETE /rings/:id",
         "E_RING_09",
         "E_RING_10",
+        "E_RING_12",
         "GET /rings",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
@@ -67717,6 +67720,7 @@
         "E_RING_07",
         "E_RING_08",
         "E_RING_09",
+        "E_RING_12",
         "GET /rings",
         "GET /rings/:id",
         "GET /rings/shared-with-me",
@@ -86831,6 +86835,7 @@
         "E_RING_05",
         "E_RING_09",
         "E_RING_10",
+        "E_RING_12",
         "GET /rings",
         "GET /rings/:id",
         "GET /rings/shared-with-me",
@@ -86848,6 +86853,7 @@
       "via": [
         "E_RING_09",
         "E_RING_10",
+        "E_RING_12",
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
@@ -182341,7 +182347,7 @@
       "task": null,
       "title": "QB-12 Rings QA Backend",
       "unmet": [],
-      "updated": "2026-11-08"
+      "updated": "2026-12-21"
     },
     "qa-backend:sponsors": {
       "affects": [],
