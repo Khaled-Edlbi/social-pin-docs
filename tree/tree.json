@@ -9471,8 +9471,7 @@
         "needs-decision:ND-60",
         "needs-decision:ND-61",
         "qa-backend:badge-qr",
-        "story:badge-qr",
-        "story:subscription"
+        "story:badge-qr"
       ],
       "owner": null
     },
@@ -10036,6 +10035,7 @@
         "feature:event-ring-auto",
         "feature:events-during",
         "feature:payments",
+        "feature:subscription",
         "needs-decision:ND-45"
       ],
       "kind": "screen",
@@ -10054,7 +10054,8 @@
         "qa-backend:events-during",
         "story:event-ring-auto",
         "story:events-during",
-        "story:payments"
+        "story:payments",
+        "story:subscription"
       ],
       "owner": null
     },
@@ -91386,11 +91387,6 @@
     {
       "from": "story:badge-qr",
       "kind": "related",
-      "to": "story:subscription"
-    },
-    {
-      "from": "story:badge-qr",
-      "kind": "related",
       "to": "story:view-as"
     },
     {
@@ -93819,6 +93815,26 @@
       "via": [
         "POST /rings"
       ]
+    },
+    {
+      "from": "story:subscription",
+      "kind": "related",
+      "to": "decision:D-57"
+    },
+    {
+      "from": "story:subscription",
+      "kind": "related",
+      "to": "decision:D-59"
+    },
+    {
+      "from": "story:subscription",
+      "kind": "related",
+      "to": "decision:D-61"
+    },
+    {
+      "from": "story:subscription",
+      "kind": "related",
+      "to": "story:badge-qr"
     },
     {
       "from": "story:tickets-registration",
@@ -125451,11 +125467,6 @@
       "to": "backend-delivery:widgets"
     },
     {
-      "from": "decision:D-57",
-      "kind": "wikilink",
-      "to": "story:subscription"
-    },
-    {
       "from": "decision:D-58",
       "kind": "wikilink",
       "to": "frontend-requirements:photo-library"
@@ -125469,11 +125480,6 @@
       "from": "decision:D-59",
       "kind": "wikilink",
       "to": "frontend-requirements:badge-qr"
-    },
-    {
-      "from": "decision:D-59",
-      "kind": "wikilink",
-      "to": "story:subscription"
     },
     {
       "from": "decision:D-60",
@@ -125519,11 +125525,6 @@
       "from": "decision:D-61",
       "kind": "wikilink",
       "to": "frontend-requirements:badge-qr"
-    },
-    {
-      "from": "decision:D-61",
-      "kind": "wikilink",
-      "to": "story:subscription"
     },
     {
       "from": "decision:D-62",
@@ -149304,6 +149305,7 @@
         "needs-decision:ND-57",
         "decision:D-40",
         "decision:D-45",
+        "story:subscription",
         "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
         "backend-delivery:rings",
@@ -149435,6 +149437,7 @@
         "needs-decision:ND-59",
         "decision:D-11",
         "decision:D-61",
+        "story:subscription",
         "backend-delivery:connections",
         "backend-integration:connections",
         "qa-backend:connections",
@@ -149575,6 +149578,7 @@
         "decision:D-60",
         "decision:D-59",
         "decision:D-35",
+        "story:subscription",
         "story:badge-qr"
       ],
       "release": null,
@@ -183785,6 +183789,7 @@
         "task:B-17",
         "task:B-28",
         "needs-decision:ND-35",
+        "story:subscription",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-delivery:connections",
@@ -183808,7 +183813,6 @@
         "story:view-as",
         "story:ring-invitations",
         "story:events-during",
-        "story:subscription",
         "story:devices",
         "backend-integration:view-as",
         "feature:view-as",
@@ -187858,20 +187862,23 @@
         "needs-decision:ND-57",
         "needs-decision:ND-59",
         "decision:D-11",
+        "decision:D-59",
+        "decision:D-61",
+        "decision:D-57",
+        "story:badge-qr",
         "frontend-delivery:badge-qr",
         "frontend-requirements:badge-qr",
-        "story:badge-qr",
         "frontend-delivery:account"
       ],
       "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [
-        "s34",
+        "s53",
         "s70"
       ],
       "status": "approved",
-      "summary": "A user meets a Pro lock somewhere in the app (a permanent QR on the badge, Smart Match, any-lounge access, Gemma automation) and lands on one subscription screen that explains the two plans and…",
+      "summary": "A user meets a Pro lock somewhere in the app (Smart Match, any-lounge access, Gemma automation) and lands on one subscription screen that explains the two plans and lets them go Pro. The lock…",
       "tags": [
         "story",
         "story/approved",
@@ -187881,7 +187888,7 @@
       "task": null,
       "title": "S-71 Subscription (Free vs Pro) Story",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-21"
     },
     "story:tickets-registration": {
       "affects": [
