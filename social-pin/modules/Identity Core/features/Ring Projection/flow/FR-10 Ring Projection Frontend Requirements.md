@@ -3,25 +3,21 @@ id: FR-10
 type: frontend-requirements
 module: identity
 feature: ring-projection
-status: approved
+status: ready
 scope: feature
-screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s68]
+screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s44, s68]
 approvedBy: "khaled"
 approvedAt: 2026-11-05
 owner: "Omar Fostok"
 depends: ["S-17 Ring Projection Story"]
 affects: ["BD-10 Ring Projection Backend Delivery"]
-related: ["BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-66 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
+related: ["D-56 The main button uses a contact detail on its Ring", "GET /views/pin/:pinName", "GET /views/qr/:token", "POST /rings/:id/copy", "FR-13 Widgets Frontend Requirements", "FR-14 Connections Frontend Requirements", "BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-66 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
 ---
 
 # Ring Projection · Frontend Requirements
-
-> ⚠ Affected by [[S-17 Ring Projection Story]] (2026-12-21): S12 Main button written and approved: the picker on s24, Connect + main button for non-members, main button alone for members, fall-back to Connect
-
-> ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): the main-button picker on s24 and the main button on the card
 
 > ⚠ Affected by [[S-17 Ring Projection Story]] (2026-11-12): S10 matched to app 778d9b4: the per-field control is Your Pin / Own here / Hidden (no Reset to Pin) on s24; photo, bio and nickname are Your Pin / Own here; links and custom fields reorder per Ring (sortOrder with Save); S3's s23 rows point to S10
 
@@ -29,7 +25,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 > ⚠ Affected by [[BD-10 Ring Projection Backend Delivery]] (2026-11-05): S5 and S9 are on main a249ab2: the prose that still says 15 LINK_TYPE values, per-Ring copies and the phone-side imitation (s25, Blocked by) is the frontend's to update
 
-**Feature:** [[F-10 Ring Projection]] · **Status:** Approved 2026-11-05 by khaled · **Story:** [[S-17 Ring Projection Story]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
+**Feature:** [[F-10 Ring Projection]] · **Status:** Ready 2026-12-21 (S12 added; the rest approved 2026-11-05 by khaled) · **Story:** [[S-17 Ring Projection Story]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
 
 What the client needs from the backend to build the "what this Ring shows" editor across its screens, and whether each need is met today. Shapes, the link-type table and field limits are in [[BI-07 Ring Projection Backend Integration]]. Today each Ring holds **its own copies** of links and custom fields, and main-profile fields have nowhere to live; the app imitates the library on the phone (`save_ring_exposure_use_case.dart`) until S9 and S10 ship.
 
@@ -63,6 +59,18 @@ What the client needs from the backend to build the "what this Ring shows" edito
 - When another Ring becomes the default (`POST /rings/:id/default`, s26), the notice and the warning move to it on the next read.
 - States: the notice shows (default Ring), hidden (any other Ring), the warning under Phone / Email while on.
 - Source today: `GET /rings/:id` (or the row from `GET /rings`) → `isDefault` ✅; `showPhone` / `showEmail` on `GET` / `PATCH /rings/:ringId/projection` ✅ ([[BI-08 Rings Backend Integration]], [[BI-07 Ring Projection Backend Integration]]). Frontend only: no endpoint, field or error code is asked for.
+
+### [[Screen Index#s24|s24]] Edit · Main button · [[Screen Index#s44|s44]] the card (S12)
+
+- **s24, owner:** a row **Main button**, Connect by default; its picker lists **Connect** and the contact details **switched on in this Ring**: links of type `BOOKING`, `WEBSITE`, `CUSTOM_URL`, `EMAIL`, `PHONE`, `WHATSAPP`, `WHATSAPP_BUSINESS` (`links[]` with `isVisible: true`, ✅), and the Ring's phone / email when `showPhone` / `showEmail` is on (✅). A detail that isn't on isn't listed.
+- **The field ❌ not available yet** ([[D-56 The main button uses a contact detail on its Ring|D-56]]): on the Ring's projection, proposed `primaryAction: { type: "CONNECT" | "LINK" | "PHONE" | "EMAIL", linkId? }`, read on `GET /rings/:ringId/projection`, written with `PATCH /rings/:ringId/projection { primaryAction }`; `linkId` must be a link of this Ring that is switched on and of one of the seven types, otherwise a 400. Default `{ type: "CONNECT" }`.
+- **Copy a Ring** (`POST /rings/:id/copy`, [[FR-11 Rings Frontend Requirements|FR-11]]) copies `primaryAction`; the server falls back to Connect when the detail isn't on in the copy.
+- **s44, viewer** (the card from a scan, a Pin name, Discover, Shared with me, View as): the resolved button on every viewer response (`GET /views/ring/:ringId`, `GET /views/pin/:pinName`, `GET /views/qr/:token`), proposed `primaryAction: { type, label, value }` where `value` is the URL, `mailto:` address or E.164 number to open; **`CONNECT` when the chosen detail is switched off or deleted**, so the button never shows what the Ring hides. ❌ Not available yet.
+- s44 layout: someone **not connected** sees **Connect** and the main button side by side; someone **already in the Ring** sees the main button only. The app tells them apart from the connection state the card already has (Connect / Requested / Connected, [[FR-14 Connections Frontend Requirements|FR-14]]).
+- Labels on the app: **Book a meeting** (`BOOKING`), **Visit website** (`WEBSITE`, `CUSTOM_URL`), **Email me** (`EMAIL`), **Call me** (`PHONE`), **WhatsApp me** (`WHATSAPP`, `WHATSAPP_BUSINESS`); the tap opens the link, the mail app, the dialer or WhatsApp.
+- An Availability widget as the target of "Book a meeting": later, once Widgets has one ([[FR-13 Widgets Frontend Requirements|FR-13]]).
+- Not decided yet (D-56, *Still open*): what a member sees when the target is Connect (no button, or the next contact detail); the response shape above serves either answer.
+- States: Connect (default), a detail chosen, the detail switched off since (the row reads Connect), saving, the 400.
 
 ### "Add a field" sheet (from [[Screen Index#s36|s36]] and s24) (S7)
 
@@ -118,6 +126,9 @@ What the client needs from the backend to build the "what this Ring shows" edito
 | Display the photo and attachments: a signed `avatarUrl` and a signed `url` per attachment on the owner projection, valid 15 minutes | `GET /rings/:ringId/projection` → `avatarUrl`, `attachments[].url` | ✅ | [[D-16 Files load from signed links that expire in 15 minutes]] (decided) |
 | Widgets add / edit / remove | — | ❌ | [[S-20 Widgets Story\|Widgets · S6]], [[S-20 Widgets Story\|Widgets · S7]] |
 | Member count on s14 | `GET /rings/:id` → `memberCount` | ✅ | [[S-03 Counts Story\|Counts · S6–S10]] |
+| The Ring's main button, set by the owner: Connect, or a contact detail switched on in this Ring | `GET` / `PATCH /rings/:ringId/projection` → `primaryAction: { type, linkId? }` (proposed) | ❌ | [[S-17 Ring Projection Story\|Ring Projection · S12]] ([[D-56 The main button uses a contact detail on its Ring\|D-56]]) |
+| The resolved main button for a viewer, Connect when the detail is off | `GET /views/ring/:ringId`, `GET /views/pin/:pinName`, `GET /views/qr/:token` → `primaryAction: { type, label, value }` (proposed) | ❌ | [[S-17 Ring Projection Story\|Ring Projection · S12]] (D-56) |
+| Copy a Ring keeps its main button | `POST /rings/:id/copy` copies `primaryAction` | ❌ | [[S-17 Ring Projection Story\|Ring Projection · S12]] |
 | Know whether the Ring edited is the default (Core) Ring, for the S11 notice and warnings | `GET /rings/:id` / `GET /rings` → `isDefault` | ✅ | [[S-17 Ring Projection Story\|Ring Projection · S11]] ([[D-66 The default Ring is called the Core Ring\|D-66]]) |
 
 ## Behaviour expectations
@@ -145,6 +156,7 @@ What the client needs from the backend to build the "what this Ring shows" edito
 | 404 | `E_RING_PROFILE_04` | attachment not in this projection: refetch the editor |
 | 400 | `E_FILE_04` | `avatarFileId` / `fileId` is not the caller's file: pick again |
 | 409 | `E_PROFILE_01` | the Ring's profile is gone: re-pick the profile on the Ring |
+| 400 | proposed: a code for "this link is not switched on in this Ring, or can't be a main button" (❌ not available yet) | the main-button picker refetches the projection and shows the row as Connect (S12) |
 | 400 | — (validation; `message` is a string array) | inline on the field (lengths, enum, JSON) |
 
 Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on status and endpoint.
@@ -154,3 +166,8 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 - [[S-17 Ring Projection Story|Ring Projection · S9]]: one library switched on per Ring (s20, s24, s25); the phone-side imitation until then.
 - [[S-17 Ring Projection Story|Ring Projection · S10]] and [[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S9–S11]]: headline, role, company, location per Ring (s23, s24), and "Reset to Pin" on the photo (s29).
 - [[D-16 Files load from signed links that expire in 15 minutes]] (decided, not built): every photo and attachment preview.
+- [[S-17 Ring Projection Story|Ring Projection · S12]]: the main button (`primaryAction` on the projection and on every viewer response).
+
+## Log
+
+- 2026-12-21 · flagged [[BD-10 Ring Projection Backend Delivery]]: S-17 S12 main button: primaryAction on GET/PATCH /rings/:ringId/projection, on the view responses, copied by POST /rings/:id/copy; set ready for review: take as pending
