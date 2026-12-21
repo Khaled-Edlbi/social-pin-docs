@@ -18,6 +18,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ Ring Projection · Frontend Delivery
 
+> ⚠ Affected by [[BD-10 Ring Projection Backend Delivery]] (2026-12-21): On backend local main 312cff2: primaryAction on PATCH /rings/:ringId/projection (CONNECT, LINK with linkId, PHONE, EMAIL; 400 E_RING_PROFILE_07), { type, linkId } for the owner, copied with the Ring (BI-07)
+
 > ⚠ Affected by [[S-17 Ring Projection Story]] (2026-11-12): S10 and S3 now describe app 778d9b4 (Your Pin / Own here / Hidden, the bio as a Your Pin / Own here row, reorder per Ring); the pending item about the bio's Inherit / Reset to Pin can be checked against them
 
 **Feature:** [[F-10 Ring Projection]] · **Status:** Done · **Built from:** [[BI-07 Ring Projection Backend Integration]] · **Against:** [[S-17 Ring Projection Story]] · **Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **QA:** [[Ring Projection QA Frontend]]

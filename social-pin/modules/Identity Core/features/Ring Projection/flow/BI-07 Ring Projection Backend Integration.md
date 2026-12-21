@@ -10,7 +10,7 @@ depends: ["BD-10 Ring Projection Backend Delivery"]
 affects: ["FR-10 Ring Projection Frontend Requirements"]
 related: ["D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "BI-04 Profiles & Pin Name Backend Integration", "BI-09 View As & Pin Views Backend Integration", "D-03 Links entered once, switched on or off per Ring", "D-16 Files load from signed links that expire in 15 minutes", "BI-03 Files Upload Backend Integration", "GET /files/content/:token", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "POST /rings/:ringId/projection/links", E_RING_05]
 created: 2026-10-15
-updated: 2026-11-08
+updated: 2026-12-21
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -66,6 +66,11 @@ What the client builds: the owner's "what this Ring shows" editor: display name,
 4. **Custom fields (info blocks)**, the same rule: `POST …/info-blocks` with `{ title (≤120), body? (≤4000), sortOrder?, isVisible? }` adds to the library and switches on here (an identical `title` + `body` is reused); `PATCH …/info-blocks/:blockId` with `title` / `body` edits everywhere (owner only), with `isVisible` / `sortOrder` this Ring only; `DELETE` deletes everywhere (owner only). `null` clears `body` and nothing else: `null` on `title`, `isVisible` or `sortOrder` is a 400 validation error.
 5. **Attachments.** Upload first ([[BI-03 Files Upload Backend Integration]]), then `POST …/attachments` with `{ fileId, label?, sortOrder?, isVisible? }` → 201. `DELETE …/attachments/:attachmentId` detaches (the file itself stays in the library). Files were already "upload once, attach per Ring"; nothing changed here.
 6. **Preview.** `GET /views/ring/:ringId` as the owner returns exactly what a member of that Ring sees: that is the "View as" screen.
+7. **The main button (S12, D-56, since backend local `main` `312cff2`).** `PATCH /rings/:ringId/projection` with `primaryAction`:
+   - `{ "type": "CONNECT" }`: the default; every existing Ring starts here.
+   - `{ "type": "LINK", "linkId": "<library link id>" }`: a link switched on in this Ring, of type `BOOKING`, `WEBSITE`, `CUSTOM_URL`, `EMAIL`, `PHONE`, `WHATSAPP` or `WHATSAPP_BUSINESS`.
+   - `{ "type": "PHONE" }` / `{ "type": "EMAIL" }`: the account's phone / email, while this Ring shows it (`showPhone` / `showEmail`).
+   The check reads the Ring as this same `PATCH` leaves it, so `{ "showPhone": true, "primaryAction": { "type": "PHONE" } }` works in one call. Anything else is 400 `E_RING_PROFILE_07`. The picker offers only what is on in this Ring, so nothing is typed. The owner entity answers `primaryAction: { type, linkId }` (the stored choice, `linkId` null unless `LINK`). Switching the detail off later is allowed: viewers then see *Connect*, and the choice comes back when the detail is switched on again. A copied Ring takes the button; a link not on in the copy becomes `CONNECT`.
 
 ## Shapes that matter
 
@@ -74,7 +79,7 @@ What the client builds: the owner's "what this Ring shows" editor: display name,
 - `links[]`: `{ id, type, label, value, sortOrder, isVisible }`. `id` is the library link's id (the same in every Ring); `type`, `label`, `value` are the link's, the same in every Ring; `sortOrder` and `isVisible` are **this Ring's**.
 - `infoBlocks[]`: `{ id, title, body, sortOrder, isVisible }`, the same way.
 - `attachments[]`: `id`, `label`, `sortOrder`, `isVisible`, `fileId`, `filename`, `mimeType`, `sizeBytes` and **`url`**.
-- The viewer's shape ([[BI-09 View As & Pin Views Backend Integration]]) carries `headline`, `role`, `company` and `location` as **resolved** for this Ring (S10; never a switch or a mode), and no file id. Its `links[]` `{ id, type, label, value, sortOrder }`, `infoBlocks[]` `{ id, title, body, sortOrder }`, only what is on. There, `id` is the Ring's own row id, not the library id: do not use a viewer id on an owner route.
+- The viewer's shape ([[BI-09 View As & Pin Views Backend Integration]]) carries `headline`, `role`, `company` and `location` as **resolved** for this Ring (S10; never a switch or a mode), and no file id. Its `links[]` `{ id, type, label, value, sortOrder }`, `infoBlocks[]` `{ id, title, body, sortOrder }`, only what is on. There, `id` is the Ring's own row id, not the library id: do not use a viewer id on an owner route. Since `312cff2` the viewer's shape carries `primaryAction: { type, linkType, label, value }`, already resolved: `value` is a URL, a `mailto:` address or an E.164 number, and anything this Ring hides reads `{ "type": "CONNECT", "linkType": null, "label": null, "value": null }`.
 - **`avatarUrl` and `attachments[].url` are signed links, valid 15 minutes** ([[D-16 Files load from signed links that expire in 15 minutes]]): load them like any web image or download, with no bearer token. `avatarUrl` is `null` when the Ring has no photo. Every attachment the owner sees has one, hidden rows included. When a link fails to load, `GET …/projection` again for fresh links; never build a URL from `avatarFileId` or `fileId` ([[BI-03 Files Upload Backend Integration]]).
 
 **Link `value` by `type`** (`LINK_TYPE`, 20 values):
@@ -104,6 +109,7 @@ One editor state per Ring, refetched after every write (every write but `DELETE`
 | 403 | `E_RING_05` | a delegated admin sends `type`, `value`, `label` (`title`, `body`) or a `DELETE` on a link or field: that would change the owner's other Rings | hide edit and delete for delegated admins; offer the switch |
 | 404 | `E_RING_02` | Ring not found | missing |
 | 400 | `E_RING_PROFILE_03` | link `value` does not match `type` | inline, message from the server |
+| 400 | `E_RING_PROFILE_07` | `primaryAction` on a detail not switched on in this Ring, a `LINK` without a usable `linkId`, or a `linkId` on another type | refresh the picker from the projection |
 | 400 | — (validation) | a `show*` or `isVisible` that is not `true` / `false` (`"yes"`, `"0"`, `null`) | a client bug: send a boolean |
 | 400 | — (validation) | a blank `headline`, `role`, `company` or `location` (whitespace only), one over its limit, or a `<field>Mode` sent | send `null` to follow, switch the field off to hide it; never send a mode |
 | 400 | — (validation) | `null` on a link's `type`, `value`, `isVisible` or `sortOrder`, or on a field's `title`, `isVisible` or `sortOrder` (only `label` and `body` take `null`) | a client bug: leave the field out instead |
@@ -147,3 +153,4 @@ One editor state per Ring, refetched after every write (every write but `DELETE`
 - 2026-11-08 · matches backend `main` `e483d49`: [[B-12 Null on a link or custom field's required field answers 500]] is fixed (`52bb683`). `null` on a required field of a link or a custom field answers 400 (validation), not 500; `label` and `body` still take `null`. The rule is written in *Flow* 3 and 4, the *Errors* table and the *Checklist*. Routes and shapes are unchanged.
 - 2026-11-08 · `docs/backend/M-01-identity/F-10-ring-projection/BD-10-b-11-fixed` · matches backend `main` `e483d49`: [[B-11 Projection switches read any string as true]] is fixed (`562368b`). `show*` and `isVisible` take `true` / `false` only, anything else a 400 (*Shapes that matter*, *Errors*). Routes and shapes unchanged. The [[QB-13 Ring Projection QA Backend]] flag under the H1 is cleared: B-11 and B-12 are both fixed on that build.
 - 2026-11-08 · `docs/backend/M-01-identity/F-10-ring-projection/BI-07-s10-per-field` · matches backend `main` `cb95a39`: [[S-17 Ring Projection Story|Ring Projection · S10]] shipped (`ffb05c8`, `7e99942`), as [[BD-10 Ring Projection Backend Delivery]] logs it. New owner fields `headline`, `role`, `company`, `location`, `showHeadline`, `showRole`, `showCompany`, `showLocation` and the read-only modes `headlineMode` … `locationMode`, `bioMode`, `photoMode` (*Flow* 2a, *Shapes*, *Errors*, *Checklist*); the viewer's view gains the four resolved values. Routes unchanged; no new `ErrorCode`. The [[D-02 One main profile every Ring starts from]] and [[D-05 Inherit per field, copy without members]] flags are cleared: this note describes their work.
+- 2026-12-21 · `docs/backend/M-01-identity/F-10-ring-projection/BD-10-main-button` · stays `current`, checked against backend local `main` `312cff2` (not pushed): S-17 S12's main button, `primaryAction` on `PATCH` (400 `E_RING_PROFILE_07`), `{ type, linkId }` for the owner, resolved `{ type, linkType, label, value }` on the views, copied with the Ring
