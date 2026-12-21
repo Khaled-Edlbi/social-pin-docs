@@ -20,6 +20,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/discovery, layer/fronte
 
 # ✅ Discover Hub & Search · Frontend Delivery
 
+> ⚠ Affected by [[BD-19 Discover Hub & Search Backend Delivery]] (2026-12-21): On backend local main 312cff2: canOpenCard is also true for a stranger whose Core Ring switch is on; the tap opens their Core Ring by GET /views/pin/:pinName (BI-19)
+
 > ⚠ Affected by [[BI-19 Discover Hub & Search Backend Integration]] (2026-11-25): /frontend: Connect from a search row is accepted for every NONE row since backend main 198d76f (B-30), canOpenCard false included: 201 with the request. A 404 on Connect now means a stale row. Do not call GET /connections/relationship for a search row (404 for a stranger, also after the request); a stranger's Sent row has the Pin name only. BI-19 Flow 5, Errors, Checklist
 
 > ⚠ Affected by [[QF-06 Discover Hub & Search QA Frontend]] (2026-11-23): /frontend: QF-06 ran DS-01 to DS-11 on social_pin db62e4d (fake backend), all passing. Two lines to correct here: (1) on that build the Requested button reads "Requested" (connect.requested) and Connect confirms with "Request sent." (connect.requestSent), as S-42 says; s38's note and Deviations say "Request sent" and "Request sent to {name}"; (2) the status line links the QA note as [[Discover Hub & Search QA Frontend]]; it is now QF-06 Discover Hub & Search QA Frontend

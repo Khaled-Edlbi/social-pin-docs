@@ -53,7 +53,7 @@ What the client needs from the backend to build [[S-42 Discover Hub & Search Sto
   | `avatarUrl` | the photo from sign-up, a signed link; `null` → a person outline |
   | `relationship` | where I stand: `CONNECTED`, `REQUESTED`, `ASKED_ME` or `NONE` |
   | `requestId` | for `REQUESTED` and `ASKED_ME`: the request to accept |
-  | `canOpenCard` | `true` when they have me in one of their Rings, **or** (once S-15 S9 ships) when I'm a stranger and their "Strangers can see my Core Ring" switch is on ([[D-62 Signed-in people may open a stranger's Core Ring\|D-62]]); ❌ the second case: strangers get `false` today |
+  | `canOpenCard` | `true` when they have me in one of their Rings, **or** (✅ since backend local `main` `312cff2`) when I'm a stranger and their "Strangers can see my Core Ring" switch is on ([[D-62 Signed-in people may open a stranger's Core Ring\|D-62]]); ❌ the second case: strangers get `false` today |
 
   The result never carries a user id, a Ring id or anything shared in a Ring.
 - **Every row shows the sign-up name and photo** (`accountName`, `avatarUrl`), the Connected row included, never a Ring's: a Ring's name or photo in the list would say which Ring I'm in (S-42 Q5). The card (s44) shows the Ring's.
@@ -119,7 +119,7 @@ What the client needs from the backend to build [[S-42 Discover Hub & Search Sto
 | Recent searches | — (on the phone) | no backend need | S3 · D-37 |
 | Suggestions: the first 3 people | `GET /search/pin-names?q=&limit=3` | ✅ | S8 |
 | Suggestions: the first 3 published, not-ended events matching part of the name from 3 letters | `GET /events?view=discover&q=&limit=3` → `EventCard` `name`, `startsAt`, `city` | ✅ (`q` matches part of the name, the venue or the city, confirmed 2026-12-21) | S8 · [[F-22 Events Before]] |
-| A stranger's row opens their Core Ring when they allow it | `canOpenCard: true` on `GET /search/pin-names` for a stranger whose switch is on, then `GET /views/pin/:pinName` | ❌ | S2 · [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
+| A stranger's row opens their Core Ring when they allow it | `canOpenCard: true` on `GET /search/pin-names` for a stranger whose switch is on, then `GET /views/pin/:pinName` | ✅ (backend local `main` `312cff2`, [[BI-19 Discover Hub & Search Backend Integration\|BI-19]]) | S2 · [[S-15 Ring Access Engine Story\|Ring Access Engine · S9]] · [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]] |
 | The tiles | — (other features) | no backend need | S1 |
 | Gemma, contact matching, a business Pin to s55 | — | later | S6, S7 · D-37 |
 
@@ -190,3 +190,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
 
   Connect on a stranger's row is noted as not available yet ([[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]). Cleared the S-42 flag. It records decisions already made, so the list stays `approved`; no endpoint row changed
 - 2026-12-21 · `tickets/backend/M-04-discovery/F-19-discover-hub/FR-19-accepted` · approved by the backend (khaled): S8's events row is ✅, `q` on `GET /events?view=discover` already matches part of an event's name (and venue, city, a whole topic) from any length, so S8 needs nothing from the backend; `canOpenCard` for a stranger whose switch is on matches D-62 and is `pending` on [[BD-19 Discover Hub & Search Backend Delivery]], built with S-15 S9 ([[FR-08 Ring Access Engine Frontend Requirements|FR-08]])
+- 2026-12-21 · `docs/backend/M-04-discovery/F-19-discover-hub/BD-19-stranger-can-open-card` · the stranger's-row row ✅ on backend local `main` `312cff2` (not pushed): `canOpenCard` true for a stranger whose Core Ring switch is on. [[BI-19 Discover Hub & Search Backend Integration]]

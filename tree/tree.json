@@ -10896,12 +10896,12 @@
     },
     "concepts": 512,
     "decisions": 64,
-    "edges": 15822,
+    "edges": 15821,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
     "notes": 504,
-    "partial": 28,
+    "partial": 27,
     "placeholders": 170,
     "records": 62
   },
@@ -17739,11 +17739,6 @@
       "from": "backend-delivery:delegated-admins",
       "kind": "pending",
       "to": "story:notifications"
-    },
-    {
-      "from": "backend-delivery:discover-hub",
-      "kind": "pending",
-      "to": "frontend-requirements:discover-hub"
     },
     {
       "from": "backend-delivery:event-ring-auto",
@@ -137349,7 +137344,7 @@
         "story:discover-hub",
         "decision:D-41"
       ],
-      "effectiveStatus": "partial",
+      "effectiveStatus": "done",
       "effort": null,
       "feature": "discover-hub",
       "foundOn": null,
@@ -137369,13 +137364,7 @@
         "feature:discover-hub"
       ],
       "path": "social-pin/modules/Discovery/features/Discover Hub & Search/flow/BD-19 Discover Hub & Search Backend Delivery.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "S-42 S2, canOpenCard true on GET /search/pin-names for a signed-in stranger whose Core Ring switch is on, the same rule as S-15 S9's (D-62)",
-          "to": "frontend-requirements:discover-hub"
-        }
-      ],
+      "pending": [],
       "priority": null,
       "related": [
         "task:B-23",
@@ -143234,7 +143223,7 @@
       "task": null,
       "title": "BI-19 Discover Hub & Search Backend Integration",
       "unmet": [],
-      "updated": "2026-11-25"
+      "updated": "2026-12-21"
     },
     "backend-integration:e2e-tests": {
       "affects": [],
@@ -153216,11 +153205,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
         "decided": 3,
-        "delivered": 1,
-        "done": 4,
-        "partial": 2,
+        "delivered": 2,
+        "done": 5,
+        "partial": 1,
         "passing": 1,
         "verified": 3
       },
@@ -163415,6 +163404,7 @@
       "affects": [
         "backend-delivery:discover-hub"
       ],
+      "autoDelivered": true,
       "blockedBy": [],
       "card": "FR-19",
       "children": [],
@@ -163425,7 +163415,7 @@
         "story:discover-hub",
         "decision:D-41"
       ],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "delivered",
       "effort": null,
       "feature": "discover-hub",
       "foundOn": null,
@@ -168453,14 +168443,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 4,
+        "approved": 3,
         "current": 1,
         "decided": 9,
-        "delivered": 4,
-        "done": 7,
+        "delivered": 5,
+        "done": 8,
         "in-progress": 3,
         "missing": 1,
-        "partial": 4,
+        "partial": 3,
         "passing": 3,
         "todo": 2,
         "verified": 9
@@ -185292,18 +185282,18 @@
         }
       ],
       "rollup": {
-        "approved": 60,
+        "approved": 59,
         "blocked": 19,
         "current": 12,
         "decided": 62,
-        "delivered": 22,
-        "done": 60,
+        "delivered": 23,
+        "done": 61,
         "draft": 23,
         "failing": 2,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
-        "partial": 28,
+        "partial": 27,
         "passing": 24,
         "reference": 32,
         "todo": 10,
