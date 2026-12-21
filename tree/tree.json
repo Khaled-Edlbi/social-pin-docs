@@ -140592,6 +140592,16 @@
           "person": null,
           "text": "GET /views/ring/:ringId answers an expired Ring with its own 404 body before the membership check; decide with BD-08 whether a non-member gets the not-shared body",
           "to": "frontend-requirements:view-as"
+        },
+        {
+          "person": null,
+          "text": "S-15 S9, GET /views/pin/:pinName answers a signed-in stranger the owner's Core Ring in the same RingProfileViewEntity, read-only, no Ring id, name or default marker, when the owner's switch is on (D-62; the access rule is BD-08's)",
+          "to": "frontend-requirements:view-as"
+        },
+        {
+          "person": null,
+          "text": "S-17 S12, the owner's resolved main button on every /views/* response (proposed primaryAction { type, label, value }; the field is BD-10's) (D-56)",
+          "to": "frontend-requirements:view-as"
         }
       ],
       "priority": "critical",
@@ -140680,7 +140690,7 @@
       "task": null,
       "title": "BD-12 View As & Pin Views Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-21"
     },
     "backend-delivery:widgets": {
       "affects": [],
@@ -155839,12 +155849,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "current": 1,
         "done": 1,
         "missing": 1,
-        "partial": 3,
-        "ready": 1
+        "partial": 3
       },
       "scope": null,
       "screens": [
@@ -166851,7 +166860,7 @@
       "depends": [
         "story:view-as"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "view-as",
       "foundOn": null,
@@ -167059,11 +167068,11 @@
         "s44",
         "s62"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend for every screen that renders another person, and for the owner's preview, and whether each need is met today. The viewer shape and the cache rule are in…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/identity",
         "layer/frontend"
       ],
@@ -167773,7 +167782,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 13,
+        "approved": 14,
         "blocked": 4,
         "current": 2,
         "decided": 15,
@@ -167785,7 +167794,7 @@
         "needs-decision": 1,
         "partial": 8,
         "passing": 13,
-        "ready": 2,
+        "ready": 1,
         "verified": 18
       },
       "scope": null,
@@ -184461,7 +184470,7 @@
         }
       ],
       "rollup": {
-        "approved": 61,
+        "approved": 62,
         "blocked": 19,
         "current": 12,
         "decided": 62,
@@ -184474,7 +184483,7 @@
         "needs-decision": 2,
         "partial": 30,
         "passing": 24,
-        "ready": 2,
+        "ready": 1,
         "reference": 32,
         "todo": 10,
         "verified": 65
