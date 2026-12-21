@@ -5,13 +5,13 @@ module: identity
 feature: ring-access
 status: approved
 scope: feature
-screens: [s15, s16, s17, s26, s27, s44, s47, s62]
+screens: [s15, s16, s17, s26, s27, s38, s44, s47, s62, s68]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-10-29
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-18 Rings Story", "S-16 Ring Members Story", "S-23 Connections Story"]
+related: ["D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-18 Rings Story", "S-16 Ring Members Story", "S-23 Connections Story", "D-62 Signed-in people may open a stranger's Core Ring", "D-66 The default Ring is called the Core Ring", "D-22 The public page only says the Pin exists", "S-42 Discover Hub & Search Story", "S-17 Ring Projection Story", "BD-19 Discover Hub & Search Backend Delivery", "GET /views/pin/:pinName"]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -27,7 +27,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
 
-**Feature:** [[F-08 Ring Access Engine]] · **Status:** Approved 2026-10-29 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1 and S8 changed, screens listed) · **Frontend Requirements:** [[FR-08 Ring Access Engine Frontend Requirements]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]
+**Feature:** [[F-08 Ring Access Engine]] · **Status:** Approved 2026-12-21 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1 and S8 changed, screens listed; S9 added and approved 2026-12-21) · **Frontend Requirements:** [[FR-08 Ring Access Engine Frontend Requirements]] · **Backend Integration:** [[BI-05 Ring Access Engine Backend Integration]]
 
 The engine has no screen of its own; it is the answer to the product's one question, *what is this viewer allowed to see about this person, in this context, at this moment?* These stories are the promises the app makes because of it: access is live, expiry is real, a block is mutual, and a viewer never learns which Ring they are in. They are written from the two sides, the Ring owner and the viewer, so every screen that renders another person can be tested against them.
 
@@ -118,6 +118,21 @@ Acceptance criteria:
 - [ ] **Where they're built:** [[S-18 Rings Story|Rings · S9]] builds and saves the settings on a Ring (s19, s26, s27); this part is how the engine enforces them.
 - [ ] Not available yet: none of the settings exist; the engine enforces the owner-only roster today. Until then every Ring behaves as all-off.
 
+### S9 · A stranger sees the Core Ring ([[Screen Index#s38|s38]] → [[Screen Index#s44|s44]], [[Screen Index#s68|s68]])
+
+**As a** signed-in person who found someone I'm not connected with **I want** to open their Core Ring **so that** I see who they are before I ask to connect; **and as** the person found, **I want** to choose whether strangers may do that ([[D-62 Signed-in people may open a stranger's Core Ring]]).
+
+Acceptance criteria:
+- [ ] A **signed-in** viewer who is **not blocked** (either side) may read the owner's **Core Ring**, the default Ring ([[D-66 The default Ring is called the Core Ring|D-66]]), without being a member of it, when the owner's switch is on. It opens from search and Discover ([[S-42 Discover Hub & Search Story|Discover · S2]]) with `GET /views/pin/:pinName`.
+- [ ] The viewer sees it **read-only**, exactly as the Core Ring shows it, with **Connect** and the owner's main button ([[S-17 Ring Projection Story|Ring Projection · S12]]); nothing says it is the "Core" or default Ring.
+- [ ] **Only the Core Ring:** no other Ring of the owner ever opens for a stranger. A viewer who is a member of one of the owner's Rings keeps seeing that Ring (S1), never the Core Ring instead.
+- [ ] A switch **"Strangers can see my Core Ring"**, **on by default**, with the line "Signed-in people you're not connected with can open your Core Ring from search. Turned off, they see only your name and photo." Turned off, a stranger sees the name and photo only, as today; the change applies on the next request.
+- [ ] **One 404 for every refusal** (S7): blocked, unknown and switched off all answer `E_RING_ACCESS_01`, so nothing tells them apart.
+- [ ] The engine decides it, like every other read (golden rule 8): the rule sits in `RingAccessService`, next to the membership check, and the default Ring must be live.
+- [ ] The public web page is unchanged: someone without the app sees only the name and Pin name ([[D-22 The public page only says the Pin exists|D-22]]).
+- [ ] Not available yet: today a stranger's read is the not-shared 404 ([[BD-08 Ring Access Engine Backend Delivery|BD-08]]), and search rows carry `canOpenCard: false` for strangers ([[BD-19 Discover Hub & Search Backend Delivery|BD-19]]).
+- [ ] Not decided yet (D-62, *Still open*): where the switch lives (Me › Privacy, s68, or the Core Ring's settings) and whether it merges with "Let people find me by Pin name" (`findableByPinName`).
+
 ## States and motion the design asks for
 
 - State: live, lapsed (owner-computed), expired (owner-computed), not available (viewer, one message), read-only (403).
@@ -136,3 +151,9 @@ Acceptance criteria:
 - Decided: [[D-04 Ring settings at launch and their defaults]] (S8), [[D-14 Shared with me lists people, never the Ring]], [[D-15 Several Rings per connection, remove or disconnect]] and [[D-18 Ring names shown when joined knowingly]] (S1). Until the settings are built, no screen may imply members see one another. They are built in [[S-18 Rings Story|Rings · S9]] (design review 2026-10-29).
 - Whether an admin may change every setting or only some (D-04, *Still open*).
 - **What one person may learn about another's connections and events** (s47: "4 mutual connections · Omar, Lina, Rami +1", "2 events in common"): a needs-decision card raised from [[S-23 Connections Story]] (design review 2026-10-29); the engine enforces the answer. Until it's decided, s47 shows neither.
+- Decided 2026-12-21: [[D-62 Signed-in people may open a stranger's Core Ring]] (S9). Still open (D-62): where the switch lives, and whether it merges with `findableByPinName`.
+
+## Log
+
+- 2026-12-21 · S9 *A stranger sees the Core Ring* added ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]], app-ready plan item 11): signed-in, unblocked strangers read the Core Ring when the owner's switch is on (on by default), one 404 for every refusal. New scope approved by Omar Fostok 2026-12-21, so the story stays approved
+- 2026-12-21 · flagged [[FR-08 Ring Access Engine Frontend Requirements]]: S9 A stranger sees the Core Ring written and approved: the 'Strangers can see my Core Ring' switch, on by default (where it sits still open, D-62)
