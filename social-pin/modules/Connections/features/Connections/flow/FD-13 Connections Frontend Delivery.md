@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/connections, layer/fron
 
 # ✅ Connections · Frontend Delivery
 
+> ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-12-21): On backend local main b9cdcfa: accept takes rings[] (a window per Ring) or ringIds[] in one call, all or none, answering memberships[] (S-23 S18, the stopgap can go); the qrToken calls work 10 minutes after the scan; Connect by a code with auto-accept on answers ACCEPTED (BI-16)
+
 > ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): backend local main 60a52c3 (B-33) changes what the sender sees: on Sent and the send answer, source is always how you addressed the person (PIN_NAME, SCAN, PINCAST), never EVENT; on Incoming a request from an event you are both at reads EVENT. eventId on GET /connections/requests works with direction=incoming only, a validation 400 with sent ([[BI-16 Connections Backend Integration]]).
 
 > ⚠ Affected by [[BD-25 Post-Event Backend Delivery]] (2026-12-03): backend main b0a41db adds an optional eventId on POST /connections/requests (the request is tagged with the event only while both people are at it, else sent untagged, never refused) and an eventId filter on GET /connections/requests; additive, nothing the app sends today changes. A Connect sent from event mode (s53) should pass eventId, or it never counts in the post-event recap (BI-28). (/frontend)

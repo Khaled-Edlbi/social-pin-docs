@@ -10865,7 +10865,7 @@
     },
     "concepts": 511,
     "decisions": 64,
-    "edges": 15774,
+    "edges": 15777,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -17693,11 +17693,6 @@
       "from": "backend-delivery:companies",
       "kind": "pending",
       "to": "frontend-requirements:companies"
-    },
-    {
-      "from": "backend-delivery:connections",
-      "kind": "pending",
-      "to": "frontend-requirements:badge-qr"
     },
     {
       "from": "backend-delivery:connections",
@@ -34274,6 +34269,21 @@
       "via": [
         "E_BADGE_01"
       ]
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
+      "to": "decision:D-60"
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
+      "to": "decision:D-63"
+    },
+    {
+      "from": "backend-integration:connections",
+      "kind": "related",
+      "to": "decision:D-64"
     },
     {
       "from": "backend-integration:connections",
@@ -125615,6 +125625,11 @@
     {
       "from": "backend-delivery:connections",
       "kind": "wikilink",
+      "to": "feature:notifications"
+    },
+    {
+      "from": "backend-delivery:connections",
+      "kind": "wikilink",
       "to": "feature:ring-invitations"
     },
     {
@@ -136120,23 +136135,8 @@
         },
         {
           "person": null,
-          "text": "S-23 S18, POST /connections/requests/:id/accept takes several Rings (proposed ringIds[], ringId kept) in one transaction, all or none, grantedRingId the first (D-63)",
-          "to": "frontend-requirements:connections"
-        },
-        {
-          "person": null,
           "text": "S-23 S20, GET /rings/shared-with-me rows carry the person's userId and whether they are in one of my Rings (proposed inMyRings) (D-65; the route is BD-11's code)",
           "to": "frontend-requirements:connections"
-        },
-        {
-          "person": null,
-          "text": "S-37 S16, POST /connections/requests, POST /blocks and GET /connections/relationship accept a qrToken for 10 minutes after the viewer scanned it (D-59)",
-          "to": "frontend-requirements:badge-qr"
-        },
-        {
-          "person": null,
-          "text": "S-37 S17, POST /connections/requests { qrToken } on a code with auto-accept on accepts straight into its Ring as a placed membership and answers accepted (D-60)",
-          "to": "frontend-requirements:badge-qr"
         },
         {
           "person": null,
@@ -142091,6 +142091,9 @@
         "backend-integration:companies",
         "story:companies",
         "qa-frontend:delegated-admins",
+        "decision:D-60",
+        "decision:D-63",
+        "decision:D-64",
         "qa-frontend:pincast"
       ],
       "release": "mvp",
@@ -142119,7 +142122,7 @@
       "task": null,
       "title": "BI-16 Connections Backend Integration",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-21"
     },
     "backend-integration:counts": {
       "affects": [
@@ -150820,6 +150823,7 @@
         "needs-decision:ND-60",
         "decision:D-18",
         "decision:D-61",
+        "backend-integration:connections",
         "frontend-requirements:connections",
         "story:connections",
         "backend-delivery:badge-qr",
@@ -151028,6 +151032,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-63",
+        "backend-integration:connections",
         "frontend-requirements:connections",
         "story:connections"
       ],
@@ -151091,6 +151096,7 @@
         "decision:D-13",
         "decision:D-17",
         "decision:D-27",
+        "backend-integration:connections",
         "frontend-requirements:connections",
         "story:connections"
       ],

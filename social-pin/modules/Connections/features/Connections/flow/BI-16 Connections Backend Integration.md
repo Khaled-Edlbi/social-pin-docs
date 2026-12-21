@@ -8,10 +8,10 @@ scope: feature
 screens: [s11, s15, s17, s19, s38, s44, s45, s46, s47, s68]
 depends: ["BD-14 Connections Backend Delivery", "FR-14 Connections Frontend Requirements"]
 affects: ["FR-14 Connections Frontend Requirements"]
-related: ["S-23 Connections Story", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-23 A count of mutual connections, events where both were visible", "D-24 One pending request per pair", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-12 The badge QR is a socialpin.me link", "D-25 A deleted account's connections, requests and blocks end silently", "BI-06 Ring Members Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-15 Badge & QR Backend Integration", "Frontend Contract", "GET /views/qr/:token", "DELETE /users/me", E_BADGE_01, "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /rings", "POST /rings/:ringId/members", E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05]
+related: ["S-23 Connections Story", "D-10 Connect sends what the requester already has", "D-13 The requester sees a declined request", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-23 A count of mutual connections, events where both were visible", "D-24 One pending request per pair", "D-26 A disconnect is not announced", "D-27 Sent keeps declined and expired requests for 30 days", "D-29 Connection detail opens a member who is not a connection", "D-12 The badge QR is a socialpin.me link", "D-25 A deleted account's connections, requests and blocks end silently", "BI-06 Ring Members Backend Integration", "BI-09 View As & Pin Views Backend Integration", "BI-15 Badge & QR Backend Integration", "Frontend Contract", "GET /views/qr/:token", "DELETE /users/me", E_BADGE_01, "POST /connections/requests", "GET /connections/requests", "DELETE /connections/requests/:id", "POST /connections/requests/:id/accept", "POST /connections/requests/:id/decline", "GET /connections/relationship", "GET /connections/count", "GET /connections", "GET /connections/:userId", "DELETE /connections/:userId", "POST /blocks", "GET /blocks", "DELETE /blocks/:id", "GET /views/pin/:pinName", "GET /rings", "POST /rings/:ringId/members", E_CONNECTION_01, E_CONNECTION_02, E_BLOCK_01, E_BLOCK_02, E_RING_02, E_RING_05, "D-59 The badge code changes every 60 seconds", "D-60 Auto-accept is a per-Ring switch, off by default", "D-63 Accept puts a person in several Rings at once", "D-64 A deleted request shows as declined"]
 pending: []
 created: 2026-11-08
-updated: 2026-12-03
+updated: 2026-12-21
 tags: [backend-integration, backend-integration/current, module/connections, layer/backend]
 ---
 
@@ -23,7 +23,7 @@ tags: [backend-integration, backend-integration/current, module/connections, lay
 
 **Feature:** [[F-14 Connections]] · **Backend:** [[BD-14 Connections Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-Written by the **backend** team for the frontend: how to call what was delivered. It matches backend `main` `ebdca36` (local, not pushed yet): F-14 merged as `25fcc8c` in `1c460b0`, with F-18 and F-17 on either side, then the scanned-badge addressing (`6361710`) and D-25's account deletion (`ebdca36`) on 2026-11-09. Every route is under `/api/v1`, bearer-authenticated, and acts for the signed-in user.
+Written by the **backend** team for the frontend: how to call what was delivered. It matches backend `main` `ebdca36` (local, not pushed yet): F-14 merged as `25fcc8c` in `1c460b0`, with F-18 and F-17 on either side, then the scanned-badge addressing (`6361710`) and D-25's account deletion (`ebdca36`) on 2026-11-09. **Since 2026-12-21, backend local `main` `b9cdcfa`** (not pushed): accept into several Rings (S-23 S18, D-63), 10 minutes of grace on the `qrToken` calls (D-59) and Connect accepted at once on a code with auto-accept on (D-60). Every route is under `/api/v1`, bearer-authenticated, and acts for the signed-in user.
 
 ## Screens → calls
 
@@ -44,7 +44,8 @@ Written by the **backend** team for the frontend: how to call what was delivered
 | [[Screen Index#s45|s45]] Incoming row | ✕ *Decline* (after the 5-second Undo) | `POST /connections/requests/:id/decline` |
 | [[Screen Index#s45|s45]] Incoming row | tap the row | `GET /views/user/:userId/perspectives` with `from.userId` |
 | [[Screen Index#s46|s46]] Accept into a Ring | the Ring list | `GET /rings` (filter live Rings on the phone; `memberCount` is there) |
-| [[Screen Index#s46|s46]] | *Accept & add to Ring* | `POST /connections/requests/:id/accept` `{ ringId, startsAt?, expiresAt? }` |
+| [[Screen Index#s46|s46]] | *Accept & add to {n} Rings* | `POST /connections/requests/:id/accept` `{ rings: [{ ringId, startsAt?, expiresAt? }] }` (or `{ ringIds, startsAt?, expiresAt? }` when they share one window) |
+| [[Screen Index#s45|s45]] Incoming row | *Delete* (S19) | `POST /connections/requests/:id/decline`, the same call: the sender sees `DECLINED` (D-64) |
 | [[Screen Index#s38|s38]] / [[Screen Index#s68|s68]] Contacts | list, search, *No Ring yet* | `GET /connections` `?q=&noAccess=&limit=&skip=` |
 | [[Screen Index#s68|s68]] Me | "N connections" | `GET /connections/count`, or `meta.total` of `GET /connections` `?limit=1` |
 | [[Screen Index#s38|s38]], [[Screen Index#s11|s11]] | pending count | `meta.total` of `GET /connections/requests` `?direction=incoming&limit=1` |
@@ -58,8 +59,8 @@ Written by the **backend** team for the frontend: how to call what was delivered
 ## Flow
 
 1. **Open a card by Pin name or by scan**, then ask where you stand: `GET /connections/relationship` `?pinName=` or `?qrToken=` (whichever the card was opened with) → `{ state, requestId }`. Both 404 the same way when the card is not available; show the card's "This profile isn't available to you".
-2. **Connect**: `POST /connections/requests` `{ pinName, note? }` or `{ qrToken, note? }` → **201** (new) or **200** (yours was already pending: the same request). Show *Requested* only after the answer.
-3. **The receiver** sees it on Incoming, opens s46, picks a Ring, and accepts. One call does all of it: the membership, the connection, the Ring kept private. Open s47 from the answer.
+2. **Connect**: `POST /connections/requests` `{ pinName, note? }` or `{ qrToken, note? }` → **201** (new) or **200** (yours was already pending: the same request). Show *Requested* only after the answer. By a `qrToken` whose code has auto-accept on, the answer's `status` is **`ACCEPTED`**: you are connected and in their Ring already (never named); show *Connected*, skip steps 3–4.
+3. **The receiver** sees it on Incoming, opens s46, picks one Ring or several, and accepts. One call does all of it: every membership, the connection, the Rings kept private; all or none. Open s47 from the answer.
 4. **The requester** refetches: the request leaves Sent, relationship reads `CONNECTED`, and the person appears on Shared with me (`GET /rings/shared-with-me`, unchanged).
 5. **Decline** closes it as `DECLINED`; the requester sees it on Sent and on the card, and may ask again at once with `againFor`.
 6. **Disconnect** or **Block** end it. Neither is announced.
@@ -87,16 +88,30 @@ Where you stand with the card (`state`: `NONE`, `REQUESTED`, `DECLINED`, `EXPIRE
 { "state": "THEY_ASKED", "requestId": "9a0d…" }
 ```
 
+The accept body takes **exactly one of** (since `b9cdcfa`):
+
+```json
+{ "rings": [ { "ringId": "a1…", "expiresAt": "2027-01-31T00:00:00.000Z" }, { "ringId": "b2…" } ] }
+{ "ringIds": ["a1…", "b2…"], "startsAt": null, "expiresAt": null }
+{ "ringId": "a1…", "startsAt": null, "expiresAt": null }
+```
+
+`rings` gives each Ring its own window; `ringIds` shares the top-level one; `ringId` is the old one-Ring form (deprecated, still works). Top-level `startsAt` / `expiresAt` fill in for a Ring that names none; `null` means until removed. 1–20 Rings, none twice.
+
 The accept answer (to the receiver only):
 
 ```json
 {
   "connection": { "userId": "…", "displayName": "Maya Fadel", "pinName": "mayafadel", "avatarUrl": null,
-                  "connectedAt": "2026-11-08T10:02:11.000Z", "source": "PIN_NAME", "ringCount": 1 },
-  "membership": { "id": "…", "ringId": "…", "userId": "…", "status": "ACTIVE", "addedById": "…",
-                  "startsAt": null, "expiresAt": null, "createdAt": "…", "updatedAt": "…" }
+                  "connectedAt": "2026-11-08T10:02:11.000Z", "source": "PIN_NAME", "ringCount": 2 },
+  "memberships": [ { "id": "…", "ringId": "a1…", "userId": "…", "status": "ACTIVE", "addedById": "…",
+                     "startsAt": null, "expiresAt": "2027-01-31T00:00:00.000Z", "createdAt": "…", "updatedAt": "…" },
+                   { "id": "…", "ringId": "b2…", "…": "…" } ],
+  "membership": { "id": "…", "ringId": "a1…", "…": "…" }
 }
 ```
+
+`memberships` follows the order sent; `membership` is the first (deprecated, for older apps).
 
 A contact (a `GET /connections` row) is `connection` above. Connection detail adds `mutualCount` and `memberships`; `connectedAt` and `source` are `null` for a member of your Rings who is not a connection (D-29):
 
@@ -126,22 +141,22 @@ Until [[S-87 Error Contract Story|Error Contract]] puts `ErrorCode` on the wire,
 | 409 | `E_CONNECTION_01` | send: already connected | the button becomes *Connected* |
 | 409 | `E_CONNECTION_REQUEST_03` | send: they asked you first (D-24) | refetch relationship (`THEY_ASKED` gives their `requestId`), open s46 |
 | 404 | `E_CONNECTION_REQUEST_01` | cancel, accept, decline, `againFor`: no such request, or not yours | refetch, no error |
-| 409 | `E_CONNECTION_REQUEST_02` | cancel, accept, decline: answered, cancelled or expired | refetch; on s46 "This request is no longer open" |
+| 409 | `E_CONNECTION_REQUEST_02` | cancel, accept, decline: answered, cancelled or expired; send by `qrToken` with auto-accept on: your pending request was cancelled meanwhile | refetch; on s46 "This request is no longer open" |
 | 400 | `E_CONNECTION_REQUEST_04` | send: your own Pin name or your own badge | not reachable from the app (your card is a preview) |
-| 400 | `E_CONNECTION_REQUEST_05` | accept: `expiresAt` not after now and after `startsAt` | inline under *Expires* |
-| 404 | `E_RING_02` | accept: the Ring is gone, ended or archived | "That Ring isn't available any more", refetch `GET /rings` |
-| 403 | `E_RING_05` | accept: you don't administer that Ring | the same, refetch |
-| 409 | `E_RING_MEMBER_04` | accept: this person cannot be added (a block) | "Can't add this person", never why |
+| 400 | `E_CONNECTION_REQUEST_05` | accept: any Ring's `expiresAt` not after now and after its `startsAt`; nothing is written | inline under that Ring's *Expires* |
+| 404 | `E_RING_02` | accept: one of the Rings is gone, ended or archived; nothing is written | "That Ring isn't available any more", refetch `GET /rings` |
+| 403 | `E_RING_05` | accept: you don't administer one of the Rings; nothing is written | the same, refetch |
+| 409 | `E_RING_MEMBER_04` | accept, or send by `qrToken` with auto-accept on: this person cannot be added (a block) | "Can't add this person", never why |
 | 404 | `E_CONNECTION_02` | detail, disconnect: not a contact or member of your Rings (disconnected, blocked, deleted) | "This person isn't in your contacts any more", back to Contacts |
 | 404 | `E_BLOCK_02` | block by `userId`: not someone you can block from here; by any key: yourself (your own badge included) | refetch |
 | 404 | `E_BLOCK_01` | unblock: no such block of yours | refetch, no error |
-| 400 | validation (`message` is an array) | not exactly one of `qrToken` / `pinName` / `againFor` on send, `qrToken` / `pinName` / `userId` on block, `pinName` / `qrToken` on relationship; a `qrToken` over 128 characters; a note over 200, `direction` missing, `noAccess` not `true`/`false`, `limit` over 50, `eventId` not a UUID or sent with `direction=sent` | inline |
+| 400 | validation (`message` is an array) | not exactly one of `rings` / `ringIds` / `ringId` on accept, or more than 20 Rings, or one twice; not exactly one of `qrToken` / `pinName` / `againFor` on send, `qrToken` / `pinName` / `userId` on block, `pinName` / `qrToken` on relationship; a `qrToken` over 128 characters; a note over 200, `direction` missing, `noAccess` not `true`/`false`, `limit` over 50, `eventId` not a UUID or sent with `direction=sent` | inline |
 
 ## Rules the UI must respect
 
 - **Status codes**: send and block answer 201 when they made something and 200 when it already existed; both are success. Cancel, disconnect and unblock answer **204**; decline answers **200** with no body; accept answers 201.
 - **Who you can ask by Pin name** (since backend `main @ 198d76f`, 2026-11-25; [[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]): someone whose card you can open, or anyone the Discover search can show you: "Let people find me by Pin name" on, no block either way, and the Pin name is their main one (the one the search lists). So a stranger connects from a search row ([[BI-19 Discover Hub & Search Backend Integration|BI-19]]) as well as by scan. Anyone else answers the card's 404, one body. `GET /connections/relationship?pinName=` did not change: it still needs a card that opens, so it answers 404 for a stranger you just asked; their Sent row's `to` has the Pin name only.
-- **After a scan**: send the token the card was opened with. Whoever the scan let open the card may Connect and Block from it, without being in any of the person's Rings (D-10, D-28). The token works while the code is live (`expiresAt` from the resolve, [[BI-15 Badge & QR Backend Integration]]); once it expires or the owner resets it, the three calls answer the card's 404, so keep *Connect* off after `expiresAt`. Refused tokens count toward the same 20-a-minute limit as the resolve (429 `E_BADGE_01`); successful calls do not.
+- **After a scan**: send the token the card was opened with. Whoever the scan let open the card may Connect and Block from it, without being in any of the person's Rings (D-10, D-28). A badge token works for **10 minutes after you scanned it**, even once the badge shows a newer code (D-59, [[BI-15 Badge & QR Backend Integration]]); a static code works while it is on. Past that, or once the owner resets the badge, the three calls answer the card's 404, so keep *Connect* off 10 minutes after the scan. **Auto-accept** (the Ring's switch, or a static code's own): Connect by that token answers `status: "ACCEPTED"`, connected and in the Ring at once; by Pin name it is always a request. Refused tokens count toward the same 20-a-minute limit as the resolve (429 `E_BADGE_01`); successful calls do not.
 - **A note** is trimmed; an empty one is no note; over 200 characters is a 400. Show it as plain text, never as a link.
 - **Sent** returns `PENDING`, `DECLINED` and `EXPIRED`; a declined or expired row for 30 days after it ended, then it is gone. Count nothing on the phone.
 - **Expiry**: a request lapses 30 days after it was sent (`expiresAt`). It leaves Incoming at once and reads `EXPIRED` on Sent.
@@ -169,9 +184,14 @@ Until [[S-87 Error Contract Story|Error Contract]] puts `ErrorCode` on the wire,
 - [ ] The card calls relationship after the view and picks the button from `state`.
 - [ ] *Connect* treats 201 and 200 as sent; a 409 refetches relationship.
 - [ ] Sent's *Connect* again uses `againFor`; nothing on the phone counts the 30 days.
-- [ ] s46 sends one accept call and opens s47 from its answer; no optimistic accept.
+- [ ] s46 sends one accept call with every picked Ring (`rings` or `ringIds`) and opens s47 from its answer; no optimistic accept.
+- [ ] *Connect* by `qrToken` reads `status`: `ACCEPTED` shows *Connected*.
 - [ ] Decline waits for the 5-second Undo on the phone, then sends.
 - [ ] Contacts search goes to the server, debounced.
 - [ ] A block drops every Connections cache.
 - [ ] No screen shows a Ring's name, colour or type to the person in it.
-- [ ] A card opened by scan sends its `qrToken` with relationship, *Connect* and *Block*; *Connect* off after the code's `expiresAt`; a 429 shows "Slow down".
+- [ ] A card opened by scan sends its `qrToken` with relationship, *Connect* and *Block*; *Connect* off 10 minutes after the scan; a 429 shows "Slow down".
+
+## Log
+
+- 2026-12-21 · `docs/backend/M-02-connections/F-14-connections/BD-14-shipped` · checked against backend local `main` `b9cdcfa` (not pushed): accept takes `rings[]`, `ringIds[]` or `ringId`, all or none, and answers `memberships[]` (S-23 S18, D-63); *Delete* on Incoming is the decline call (S19, D-64); the `qrToken` calls accept a badge code for 10 minutes after the scan (D-59) and Connect answers `ACCEPTED` on a code with auto-accept on (D-60). Screens, flow, shapes, errors, rules and checklist updated
