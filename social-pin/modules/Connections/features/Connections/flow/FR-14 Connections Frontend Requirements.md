@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/connections
 
 # 📨 Connections · Frontend Requirements
 
+> ⚠ Affected by [[S-23 Connections Story]] (2026-12-21): S18 Accept into several Rings, S19 Delete a request and S20 Add them back written and approved
+
 > ⚠ Affected by [[D-65 Add back places them straight into your Ring]] (2026-12-21): Shared with me (s17): the list, the Add back button and the Ring picker
 
 > ⚠ Affected by [[D-64 A deleted request shows as declined]] (2026-12-21): the bin button on s45 and s46 and its confirm; a deleted request shows as declined
