@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/discovery, 
 
 # 📨 Discover Hub & Search · Frontend Requirements
 
+> ⚠ Affected by [[S-42 Discover Hub & Search Story]] (2026-12-21): S8 Suggestions while typing (people and events from 3 letters, See all) added, and the stranger row opens their Core Ring when their switch is on (D-62): add the rows
+
 > ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): a Discover row opens the stranger's Core Ring when their switch is on
 
 **Feature:** [[F-19 Discover Hub & Search]] · **Status:** Approved by the backend 2026-11-23 · **Story:** [[S-42 Discover Hub & Search Story]] (approved 2026-11-17 by Omar Fostok) · **Backend Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup only) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)

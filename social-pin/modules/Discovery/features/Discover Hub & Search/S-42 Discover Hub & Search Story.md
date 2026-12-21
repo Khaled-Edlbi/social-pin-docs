@@ -7,21 +7,21 @@ status: approved
 scope: feature
 screens: [s38, s44, s68]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-11-17
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-41 Discover searches people by part of their Pin name", "D-37 Discover opens a Pin by its exact Pin name in the MVP", "D-15 Several Rings per connection, remove or disconnect", "S-01 Account Story", "S-23 Connections Story", "S-29 Companies Story", "F-12 View As & Pin Views", "F-14 Connections", "F-15 Companies", "F-20 PinCast & Nearby", "F-36 Gemma AI"]
+related: ["D-62 Signed-in people may open a stranger's Core Ring", "S-15 Ring Access Engine Story", "F-22 Events Before", "GET /search/pin-names", "GET /events", "D-41 Discover searches people by part of their Pin name", "D-37 Discover opens a Pin by its exact Pin name in the MVP", "D-15 Several Rings per connection, remove or disconnect", "S-01 Account Story", "S-23 Connections Story", "S-29 Companies Story", "F-12 View As & Pin Views", "F-14 Connections", "F-15 Companies", "F-20 PinCast & Nearby", "F-36 Gemma AI"]
 created: 2026-10-18
-updated: 2026-11-23
+updated: 2026-12-21
 tags: [story, story/approved, module/discovery, layer/business]
 ---
 
 # Discover Hub & Search · User Story
 
-**Feature:** [[F-19 Discover Hub & Search]] · **Status:** Approved 2026-11-17 by Omar Fostok, as rewritten that day to [[D-41 Discover searches people by part of their Pin name|D-41]] with Q1–Q4; Q5–Q7 added 2026-11-23 · **Frontend Requirements:** [[FR-19 Discover Hub & Search Frontend Requirements]] · **API Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup, and the search on backend `main`; Connect from a stranger's row not yet, [[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)
+**Feature:** [[F-19 Discover Hub & Search]] · **Status:** Approved 2026-11-17 by Omar Fostok, as rewritten that day to [[D-41 Discover searches people by part of their Pin name|D-41]] with Q1–Q4; Q5–Q7 added 2026-11-23; S8 and the D-62 changes approved 2026-12-21 by Omar Fostok · **Frontend Requirements:** [[FR-19 Discover Hub & Search Frontend Requirements]] · **API Integration:** [[BI-19 Discover Hub & Search Backend Integration]] (the exact-name lookup, and the search on backend `main`; Connect from a stranger's row not yet, [[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]) · **Design:** [Discover search, 8 screens](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd)
 
-Discover is the tab for finding someone on purpose: a person whose Pin name you know or partly remember, an event, a company, an exhibitor, the people around you. You type part of a Pin name and see who matches. Someone who has you in one of their Rings opens as their card. Anyone else shows only the name and photo they signed up with, and a Connect button, so you can ask to connect without seeing anything they share in their Rings.
+Discover is the tab for finding someone on purpose: a person whose Pin name you know or partly remember, an event, a company, an exhibitor, the people around you. You type part of a Pin name and see who matches. Someone who has you in one of their Rings opens as their card. Anyone else shows the name and photo they signed up with, and a Connect button; since 2026-12-21 a tap opens their **Core Ring** when they let strangers see it ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]), and nothing else they share in their Rings.
 
-**In the MVP** ([[D-41 Discover searches people by part of their Pin name|D-41]], decided 2026-11-17 by Omar Fostok, replacing [[D-37 Discover opens a Pin by its exact Pin name in the MVP|D-37]]'s exact-name rule): S1–S5. **Later** (D-37, unchanged): Gemma queries (S6), matching imported contacts (S7), and a business Pin opening its company screen.
+**In the MVP** ([[D-41 Discover searches people by part of their Pin name|D-41]], decided 2026-11-17 by Omar Fostok, replacing [[D-37 Discover opens a Pin by its exact Pin name in the MVP|D-37]]'s exact-name rule): S1–S5, and S8 (suggestions while typing, added 2026-12-21). **Later** (D-37, unchanged): Gemma queries (S6), matching imported contacts (S7), and a business Pin opening its company screen.
 
 ## Persona
 
@@ -46,12 +46,12 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] The search runs **as I type, from 3 letters**. A leading `!` or `@` is ignored, and case doesn't matter. It matches Pin names only, never display names or anything shared in a Ring.
 - [ ] **The letters may be anywhere in the Pin name** (`rek` finds `!tareknassar`). **People who have me in one of their Rings come first** (Q1).
-- [ ] **A full Pin name typed** is listed first; no card opens by itself. A tap on a connected person opens their card; a tap on someone I'm not connected with does nothing, and only Connect works (Q2).
+- [ ] **A full Pin name typed** is listed first; no card opens by itself. A tap on a connected person opens their card; a tap on someone I'm not connected with opens their **Core Ring** when their "Strangers can see my Core Ring" switch is on (`canOpenCard: true`), and otherwise does nothing, only Connect working (Q2, amended by D-62).
 - [ ] Results come **20 per page**; the next page loads when I reach the bottom of the list (S4).
 - [ ] **Every row shows the account name and photo from sign-up**, the Connected row included, never a Ring's: a Ring's name or photo in the list would say which Ring I'm in (Q5). The card (s44) shows the Ring's.
 - [ ] **Four kinds of row:**
   - **Connected**: someone who has me in one of their Rings. The row shows their sign-up name and photo, and a tap opens their card (s44), which shows the name and photo of the Ring I'm in.
-  - **Not connected**: only their account name and photo (from sign-up, nothing from their Rings), their Pin name, and **Connect**. The row doesn't open their card.
+  - **Not connected**: only their account name and photo (from sign-up, nothing from their Rings), their Pin name, and **Connect**. A tap opens their **Core Ring**, read-only with Connect, when their switch is on ([[S-15 Ring Access Engine Story|Ring Access Engine · S9]], [[D-62 Signed-in people may open a stranger's Core Ring|D-62]]); with it off, the row doesn't open. Not available yet: stranger rows carry `canOpenCard: false` today.
   - **Requested**: after I tap Connect, or when my request is already waiting, the button reads **Requested** and does nothing more.
   - **Asked to connect**: someone who sent me a request shows "Asked to connect" with **Accept**. Accept accepts their request as on [[S-23 Connections Story|Connections · S5]], and the row becomes Connected.
 - [ ] **Connect** sends the normal connection request ([[S-23 Connections Story|Connections · S2]]), and "Request sent." confirms it (S4). Not available yet for a stranger's row (one that doesn't open a card): the request is refused today, [[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]].
@@ -91,7 +91,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] A switch, **"Let people find me by Pin name"**, on the Privacy screen (Me › Privacy, [[S-01 Account Story|Account · S1]]), under **PEOPLE**. On by default. No "NEW" tag on it (Q6).
-- [ ] Under it, what a stranger sees: only my account name and photo from sign-up and a Connect button, never anything I share in my Rings.
+- [ ] Under it, what a stranger sees: my account name and photo from sign-up and a Connect button, and my **Core Ring** if I let strangers see it ("Strangers can see my Core Ring", on by default, [[S-15 Ring Access Engine Story|Ring Access Engine · S9]]); never anything from my other Rings. Where that second switch sits, and whether it merges with this one, is not decided yet (D-62, *Still open*).
 - [ ] **On:** anyone can find me in Discover (S2).
 - [ ] **Off:** only people already in my Rings find me. I disappear from new searches **at once** (Q3).
 - [ ] Blocked people never find me, whichever way the switch is set.
@@ -114,6 +114,22 @@ Acceptance criteria:
 - [ ] The matching (hashed emails and phone numbers against users) needs a privacy review before it ships.
 - [ ] Not available yet, and not in the MVP: the *Import contacts* card says "Coming soon" and doesn't open s03 until the privacy review is done.
 
+### S8 · Suggestions while typing ([[Screen Index#s38|s38]])
+
+**As a** user typing in Discover **I want** the people and events that match to show under the field as I type **so that** I reach the one I mean before I finish typing.
+
+Acceptance criteria:
+- [ ] **From 3 letters**, as I type (300 ms after the last keystroke, as S2), a suggestion list opens under the field with two groups:
+  - **PEOPLE**: the first 3 matches from `GET /search/pin-names?q=&limit=3`, each row as in S2 (sign-up name and photo, Pin name, relationship, Connect or Accept), in S2's order;
+  - **EVENTS**: the first 3 matches from `GET /events?view=discover&q=&limit=3` (published, not ended), each with its name, date and city; a tap opens the event ([[F-22 Events Before]]).
+- [ ] **See all people** under PEOPLE opens the full results (S2) for what I typed; **See all events** opens the Events tab searching the same words.
+- [ ] A group with no match is left out; with no match in either, "No Pin names or events match …" (S4's wording, widened).
+- [ ] The two groups load on their own: one that fails or is slow doesn't hold the other back; a failed group shows "Couldn't load" with **Try again** in its place.
+- [ ] **Recent searches stay on the phone** (S3, [[D-37 Discover opens a Pin by its exact Pin name in the MVP|D-37]]): opening a person's card from a suggestion keeps them, as S3 says; events and typed text are never kept.
+- [ ] The search limit (S4, `E_SEARCH_02`) counts each people search; past it, PEOPLE shows "Too many searches, try again in a minute" and EVENTS still shows.
+- [ ] Fewer than 3 letters: no suggestions, and recent searches show (S1).
+- [ ] People exist today (`GET /search/pin-names`, [[BD-19 Discover Hub & Search Backend Delivery|BD-19]]). For events, `q` exists on `GET /events`; the backend confirms it matches part of an event's name from 3 letters, as people do, or says what it matches (the small backend part).
+
 ## States and motion the design asks for
 
 - State: the hub with recent searches, fewer than 3 letters, searching (shimmer), results, the next page loading (shimmer rows) or failing, no matches, no connection with Try again, Request sent., the Privacy switch. The 8 screens are in the [design](https://claude.ai/artifact/VtuKA2ezgz1snhMbBUmSbd).
@@ -123,8 +139,8 @@ Acceptance criteria:
 
 - **Search by part of a Pin name**, and only by Pin name: as you type, from 3 letters, 20 per page (D-41).
 - **Anyone can be found,** unless they turned the switch off (S5). Off, only people already in their Rings find them.
-- **A stranger sees only the account name and photo** from sign-up, the Pin name, and their relationship to me (Connect, Requested, Asked to connect). Nothing from any Ring, and no way to open their card.
-- **A card opens only for someone who has me in one of their Rings,** with what that Ring shows me. Which Ring it is is never said: the view of my oldest live membership in their Rings ([[D-15 Several Rings per connection, remove or disconnect|D-15]], [[F-12 View As & Pin Views]]).
+- **A stranger sees the account name and photo** from sign-up, the Pin name, and their relationship to me (Connect, Requested, Asked to connect); **and their Core Ring, read-only, when they let strangers see it** ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]], amending D-41's rule 3). Nothing from any other Ring.
+- **A card opens for someone who has me in one of their Rings,** with what that Ring shows me, **or a stranger's Core Ring** as above. Which Ring it is is never said: the view of my oldest live membership in their Rings ([[D-15 Several Rings per connection, remove or disconnect|D-15]], [[F-12 View As & Pin Views]]).
 - **Blocked people never appear,** whichever side blocked, and I never see myself.
 - The Pin-name availability check (`GET /profiles/pin-name/:pinName/availability`) is for choosing a Pin name; Discover never uses it.
 
@@ -150,7 +166,7 @@ Answers to the open questions D-41 left, decided by Omar Fostok 2026-11-17 (Q1�
 | # | Question | Decided |
 |---|---|---|
 | Q1 | Matching and order | The letters may be anywhere in the Pin name. People who have me in a Ring come first (S2). |
-| Q2 | A full Pin name typed | Listed first, no card opens by itself. A tap opens a connected person's card; a tap on someone not connected does nothing, only Connect works (S2). |
+| Q2 | A full Pin name typed | Listed first, no card opens by itself. A tap opens a connected person's card; a tap on someone not connected does nothing, only Connect works (S2). **Amended 2026-12-21** by [[D-62 Signed-in people may open a stranger's Core Ring\|D-62]]: a tap on a stranger opens their Core Ring when their switch is on. |
 | Q3 | Turning the switch off | They disappear from new searches at once (S5). |
 | Q4 | Abuse | A limit on searches per person, about 30 a minute, the exact number the backend's. Over it: "Too many searches, try again in a minute" (S4). |
 | Q5 | Which name and photo a row shows | Every row, the Connected one included, shows the sign-up name and photo, never a Ring's; the card (s44) then shows the Ring's (S2). |
@@ -200,3 +216,6 @@ Later, from D-37:
   - Q7: "Loading more" shows shimmer rows (S4).
 
   Aligned with the BD-19 flag of 2026-11-23 and cleared it: the account name and photo question is answered (the default profile from sign-up). The header's API line and S2's Connect now say a stranger's row can't be asked yet ([[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]]). The story stays approved: these record what was decided and built. Flagged [[FR-19 Discover Hub & Search Frontend Requirements]]
+- 2026-12-21 · S8 *Suggestions while typing* added (app-ready plan item 3, 26 Nov 2026 meeting notes): people and events from 3 letters, See all, recent searches still on the phone; the events `q` match is the small backend part. The stranger lines follow [[D-62 Signed-in people may open a stranger's Core Ring|D-62]]: the intro, S2's Q2 and Not connected row, S5's "what a stranger sees", *What the decision allows* and Q2 in *Decided in this story*. New scope approved by Omar Fostok 2026-12-21, so the story stays approved
+- 2026-12-21 · flagged [[FR-19 Discover Hub & Search Frontend Requirements]]: S8 Suggestions while typing (people and events from 3 letters, See all) added, and the stranger row opens their Core Ring when their switch is on (D-62): add the rows
+- 2026-12-21 · flagged [[BD-19 Discover Hub & Search Backend Delivery]]: S8: suggestions read GET /events?view=discover&q=&limit=3; confirm q matches part of an event's name from 3 letters (the small backend part)
