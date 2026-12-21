@@ -10747,7 +10747,7 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15777,
+    "edges": 15778,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -93406,6 +93406,11 @@
       "to": "decision:D-06"
     },
     {
+      "from": "story:meetings",
+      "kind": "related",
+      "to": "feature:widgets"
+    },
+    {
       "from": "story:onboarding-imports",
       "kind": "related",
       "to": "decision:D-02"
@@ -155893,7 +155898,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "needs-decision:ND-56"
+        "needs-decision:ND-56",
+        "story:meetings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -187343,7 +187349,8 @@
         "frontend-requirements:rings",
         "qa-backend:rings",
         "story:rings",
-        "story:widgets"
+        "story:widgets",
+        "feature:widgets"
       ],
       "release": null,
       "resolution": null,
@@ -187366,7 +187373,7 @@
       "task": null,
       "title": "S-64 Meetings Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-21"
     },
     "story:messages": {
       "affects": [],
