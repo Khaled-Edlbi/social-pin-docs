@@ -10733,12 +10733,12 @@
     },
     "concepts": 502,
     "decisions": 64,
-    "edges": 15756,
+    "edges": 15757,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
     "notes": 504,
-    "partial": 27,
+    "partial": 28,
     "placeholders": 170,
     "records": 62
   },
@@ -17641,6 +17641,11 @@
       "from": "backend-delivery:ring-invitations",
       "kind": "pending",
       "to": "story:ring-members"
+    },
+    {
+      "from": "backend-delivery:ring-projection",
+      "kind": "pending",
+      "to": "frontend-requirements:ring-projection"
     },
     {
       "from": "backend-delivery:rings",
@@ -139787,7 +139792,7 @@
         "frontend-requirements:ring-projection",
         "decision:D-03"
       ],
-      "effectiveStatus": "done",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "ring-projection",
       "foundOn": null,
@@ -139808,7 +139813,23 @@
         "feature:ring-projection"
       ],
       "path": "social-pin/modules/Identity Core/features/Ring Projection/flow/BD-10 Ring Projection Backend Delivery.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "S-17 S12, the Ring's main button set by the owner, Connect or a contact detail switched on in this Ring (proposed primaryAction on GET / PATCH /rings/:ringId/projection, a 400 with a new code for a detail that is not on) (D-56)",
+          "to": "frontend-requirements:ring-projection"
+        },
+        {
+          "person": null,
+          "text": "S-17 S12, the resolved main button on GET /views/ring/:ringId, GET /views/pin/:pinName and GET /views/qr/:token, Connect when the chosen detail is off or deleted (D-56)",
+          "to": "frontend-requirements:ring-projection"
+        },
+        {
+          "person": null,
+          "text": "S-17 S12, POST /rings/:id/copy copies the main button, Connect when the detail is not on in the copy (D-56)",
+          "to": "frontend-requirements:ring-projection"
+        }
+      ],
       "priority": "critical",
       "related": [
         "task:B-08",
@@ -139960,7 +139981,7 @@
       "task": null,
       "title": "BD-10 Ring Projection Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-08"
+      "updated": "2026-12-21"
     },
     "backend-delivery:rings": {
       "affects": [],
@@ -155135,13 +155156,13 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 4,
         "delivered": 1,
-        "done": 5,
+        "done": 4,
         "missing": 1,
+        "partial": 1,
         "passing": 1,
-        "ready": 1,
         "verified": 4
       },
       "scope": null,
@@ -166003,7 +166024,7 @@
       "depends": [
         "story:ring-projection"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "ring-projection",
       "foundOn": null,
@@ -166228,11 +166249,11 @@
         "s44",
         "s68"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build the \"what this Ring shows\" editor across its screens, and whether each need is met today. Shapes, the link-type table and field limits are in BI-07…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/identity",
         "layer/frontend"
       ],
@@ -167552,19 +167573,19 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 11,
+        "approved": 12,
         "blocked": 4,
         "current": 2,
         "decided": 15,
         "delivered": 14,
-        "done": 47,
+        "done": 46,
         "draft": 2,
         "in-progress": 10,
         "missing": 14,
         "needs-decision": 1,
-        "partial": 7,
+        "partial": 8,
         "passing": 13,
-        "ready": 4,
+        "ready": 3,
         "verified": 18
       },
       "scope": null,
@@ -184237,20 +184258,20 @@
         }
       ],
       "rollup": {
-        "approved": 56,
+        "approved": 57,
         "blocked": 21,
         "current": 10,
         "decided": 62,
         "delivered": 19,
-        "done": 61,
+        "done": 60,
         "draft": 23,
         "failing": 2,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
-        "partial": 27,
+        "partial": 28,
         "passing": 24,
-        "ready": 7,
+        "ready": 6,
         "reference": 32,
         "todo": 10,
         "verified": 65

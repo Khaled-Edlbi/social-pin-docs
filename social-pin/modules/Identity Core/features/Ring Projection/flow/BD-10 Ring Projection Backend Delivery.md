@@ -9,16 +9,13 @@ screens: [s14, s20, s23, s24, s25, s29, s36]
 depends: ["FR-10 Ring Projection Frontend Requirements", "D-03 Links entered once, switched on or off per Ring"]
 affects: ["BI-07 Ring Projection Backend Integration"]
 related: ["S-17 Ring Projection Story", "D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "D-16 Files load from signed links that expire in 15 minutes", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "POST /rings/:ringId/projection/links", E_RING_05, E_RING_02, E_FILE_04, E_PROFILE_01, "B-11 Projection switches read any string as true"]
+pending: ["[[FR-10 Ring Projection Frontend Requirements]]: S-17 S12, the Ring's main button set by the owner, Connect or a contact detail switched on in this Ring (proposed primaryAction on GET / PATCH /rings/:ringId/projection, a 400 with a new code for a detail that is not on) (D-56)", "[[FR-10 Ring Projection Frontend Requirements]]: S-17 S12, the resolved main button on GET /views/ring/:ringId, GET /views/pin/:pinName and GET /views/qr/:token, Connect when the chosen detail is off or deleted (D-56)", "[[FR-10 Ring Projection Frontend Requirements]]: S-17 S12, POST /rings/:id/copy copies the main button, Connect when the detail is not on in the copy (D-56)"]
 created: 2026-10-15
-updated: 2026-11-08
+updated: 2026-12-21
 tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 ---
 
 # ✅ Ring Projection · Backend Delivery
-
-> ⚠ Affected by [[FR-10 Ring Projection Frontend Requirements]] (2026-12-21): S-17 S12 main button: primaryAction on GET/PATCH /rings/:ringId/projection, on the view responses, copied by POST /rings/:id/copy; set ready for review: take as pending
-
-> ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): a main-button field on the Ring's projection (Connect, or the id of a link switched on in that Ring), set with PATCH /rings/:ringId/projection, returned to viewers, copied with the Ring, falling back to Connect when the link is off
 
 **Feature:** [[F-10 Ring Projection]] · **Status:** Done · **Integration guide:** [[BI-07 Ring Projection Backend Integration]] · **Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **QA:** [[QB-13 Ring Projection QA Backend]]
 
@@ -100,6 +97,7 @@ The viewer shape is produced in exactly one place, `toView`: `displayName` falls
 - A delegated admin cannot correct the value of a link or field, even one they added: the change would reach the owner's other Rings (403 `E_RING_05`). They can switch it off and add a corrected one.
 - Type detection from a pasted link is the client's (S5); the backend validates the value against the type it is sent.
 - Widgets (s37) have a table but no endpoints. See [[F-13 Widgets]].
+- A Ring has no main button: the projection and the views carry none, and Copy has nothing to copy ([[S-17 Ring Projection Story|Ring Projection · S12]], [[D-56 The main button uses a contact detail on its Ring|D-56]]).
 
 ## Log
 
@@ -119,4 +117,5 @@ The viewer shape is produced in exactly one place, `toView`: `displayName` falls
 - 2026-11-08 · flagged [[QB-13 Ring Projection QA Backend]]: backend main cb95a39 ships S-17 S10, per field, per Ring: new projection fields headline, role, company, location (own value; null follows the main profile) and showHeadline, showRole, showCompany, showLocation (default true; false is off), read-only headlineMode, roleMode, companyMode, locationMode (OFF / FOLLOW / OWN) and bioMode, photoMode (FOLLOW / OWN) on GET and PATCH /rings/:ringId/projection; a blank value is 400; existing projections migrated to on, following; copying a Ring copies the eight fields as they are; new behaviour to test (/qa)
 - 2026-11-08 · flagged [[QB-14 View As & Pin Views QA Backend]]: backend main cb95a39 ships S-17 S10: GET /views/ring/:ringId, GET /views/pin/:pinName and every perspective now carry headline, role, company and location, each resolved per Ring: null when the Ring has the field off, the main profile's current value when it follows (a main-profile change shows at once), the Ring's own value when it owns it (a main-profile change does not); no switch, mode or main value the Ring hides is on the view; new behaviour to test (/qa)
 - 2026-11-08 · flagged [[BD-07 Profiles & Pin Name Backend Delivery]]: backend main cb95a39 ships S-17 S10: the Gaps line 'the viewer's view has no headline, role, company or location, and a Ring cannot set its own value for them' no longer holds: each Ring now has each of them off, following the main profile, or its own, and the view carries the resolved values; bio and photo still follow while null (no off, by design); for /backend
+- 2026-12-21 · `tickets/backend/M-01-identity/F-10-ring-projection/FR-10-accepted` · [[FR-10 Ring Projection Frontend Requirements]] approved with S-17 S12 (the main button, D-56): its three asks taken as `pending`, so this note shows Partial until they ship; S11 (the Core Ring notice) is frontend only. The flags from FR-10 and D-56 under the H1 are cleared, this entry is their work. The code is built in the backend repository
 - 2026-11-08 · flagged [[BI-04 Profiles & Pin Name Backend Integration]]: backend main cb95a39 ships S-17 S10: 'Headline, role, company and location are not on a viewer's view' and the Not available yet line on a Ring's own value per field no longer hold: a viewer's view carries headline, role, company and location resolved per Ring (off: null; following: the main value; own: the Ring's), set on PATCH /rings/:ringId/projection (BI-07); for /backend

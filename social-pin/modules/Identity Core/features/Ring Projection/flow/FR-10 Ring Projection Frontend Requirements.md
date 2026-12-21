@@ -3,18 +3,18 @@ id: FR-10
 type: frontend-requirements
 module: identity
 feature: ring-projection
-status: ready
+status: approved
 scope: feature
 screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s44, s68]
 approvedBy: "khaled"
-approvedAt: 2026-11-05
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 depends: ["S-17 Ring Projection Story"]
 affects: ["BD-10 Ring Projection Backend Delivery"]
 related: ["D-56 The main button uses a contact detail on its Ring", "GET /views/pin/:pinName", "GET /views/qr/:token", "POST /rings/:id/copy", "FR-13 Widgets Frontend Requirements", "FR-14 Connections Frontend Requirements", "BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-66 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [frontend-requirements, frontend-requirements/ready, module/identity, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Ring Projection · Frontend Requirements
@@ -25,7 +25,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/identity, laye
 
 > ⚠ Affected by [[BD-10 Ring Projection Backend Delivery]] (2026-11-05): S5 and S9 are on main a249ab2: the prose that still says 15 LINK_TYPE values, per-Ring copies and the phone-side imitation (s25, Blocked by) is the frontend's to update
 
-**Feature:** [[F-10 Ring Projection]] · **Status:** Ready 2026-12-21 (S12 added; the rest approved 2026-11-05 by khaled) · **Story:** [[S-17 Ring Projection Story]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
+**Feature:** [[F-10 Ring Projection]] · **Status:** Approved 2026-12-21 by the backend (khaled): S12 added; the rest approved 2026-11-05 · **Story:** [[S-17 Ring Projection Story]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
 
 What the client needs from the backend to build the "what this Ring shows" editor across its screens, and whether each need is met today. Shapes, the link-type table and field limits are in [[BI-07 Ring Projection Backend Integration]]. Today each Ring holds **its own copies** of links and custom fields, and main-profile fields have nowhere to live; the app imitates the library on the phone (`save_ring_exposure_use_case.dart`) until S9 and S10 ship.
 
@@ -171,3 +171,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 ## Log
 
 - 2026-12-21 · flagged [[BD-10 Ring Projection Backend Delivery]]: S-17 S12 main button: primaryAction on GET/PATCH /rings/:ringId/projection, on the view responses, copied by POST /rings/:id/copy; set ready for review: take as pending
+- 2026-12-21 · `tickets/backend/M-01-identity/F-10-ring-projection/FR-10-accepted` · approved by the backend (khaled): S12 matches D-56 (the button never shows a detail the Ring hides; Connect for a member stays open in D-56, the shape serves either answer); S11 is frontend only and holds on `isDefault`, `showPhone`, `showEmail`. The backend names the field and the 400 code in [[BD-10 Ring Projection Backend Delivery]]; the three asks are `pending` there
