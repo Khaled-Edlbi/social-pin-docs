@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/connections, layer/backen
 
 # ✅ Connections · Backend Delivery
 
+> ⚠ Affected by [[QB-15 Connections QA Backend]] (2026-12-21): /backend: QB-15 on backend local main 312cff2 (2026-12-21): S18 and S20 as expected; failing on C7, B-36: GET /connections/relationship?pinName= and POST /blocks { pinName } refuse a stranger who can open the Core card (D-62)
+
 **Feature:** [[F-14 Connections]] · **Status:** Done · **Integration guide:** [[BI-16 Connections Backend Integration]] · **Requirements:** [[FR-14 Connections Frontend Requirements]] · **QA:** [[QB-15 Connections QA Backend]]
 
 What the backend shipped for this feature and how it works. On backend `main` since 2026-11-08 (`1c460b0`, the merge of `FR-14/connection/requests-accept-contacts-block`: `345daf1`, `7b58cc8`, `4beb29e`), merged after F-18 Badge & QR and before F-17 Ring Invitations & Join. Since 2026-11-09 (local `main` `ebdca36`): Connect, Block and the relationship by scanned code (`{ qrToken }`, D-10), and a deleted account's connections, requests and blocks ending with it (D-25). Built on a branch, not merged: blocking a colleague met only in a Ring's roster (*Block*, below; `pending`).

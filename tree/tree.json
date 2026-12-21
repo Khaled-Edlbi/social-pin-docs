@@ -6061,6 +6061,7 @@
     },
     "GET /views/pin": {
       "containers": [
+        "feature:connections",
         "feature:ring-access",
         "feature:ring-invitations",
         "feature:view-as",
@@ -6075,6 +6076,7 @@
         "backend-integration:view-as",
         "frontend-requirements:view-as",
         "project:frontend-api-guide",
+        "qa-backend:connections",
         "story:ring-invitations",
         "story:view-as"
       ],
@@ -11029,7 +11031,7 @@
     },
     "concepts": 522,
     "decisions": 64,
-    "edges": 15920,
+    "edges": 15925,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -18064,6 +18066,11 @@
       "to": "task:B-35"
     },
     {
+      "from": "qa-backend:connections",
+      "kind": "pending",
+      "to": "task:B-36"
+    },
+    {
       "from": "qa-backend:exhibitor",
       "kind": "pending",
       "to": "backend-delivery:exhibitor"
@@ -21432,7 +21439,8 @@
         "POST /blocks",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept",
-        "POST /connections/requests/:id/decline"
+        "POST /connections/requests/:id/decline",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -35342,7 +35350,8 @@
         "POST /blocks",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept",
-        "POST /connections/requests/:id/decline"
+        "POST /connections/requests/:id/decline",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -58759,7 +58768,8 @@
         "GET /views/user/:userId/perspectives",
         "POST /blocks",
         "POST /connections/requests",
-        "POST /connections/requests/:id/decline"
+        "POST /connections/requests/:id/decline",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73120,7 +73130,8 @@
         "E_RING_05",
         "GET /connections",
         "GET /connections/:userId",
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73318,7 +73329,8 @@
       "via": [
         "E_RING_02",
         "E_RING_05",
-        "GET /connections/:userId"
+        "GET /connections/:userId",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73385,7 +73397,8 @@
       "kind": "related",
       "to": "decision:D-14",
       "via": [
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73393,7 +73406,8 @@
       "kind": "related",
       "to": "decision:D-15",
       "via": [
-        "GET /views/user/:userId/perspectives"
+        "GET /views/user/:userId/perspectives",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73465,9 +73479,20 @@
     {
       "from": "qa-backend:connections",
       "kind": "related",
+      "to": "decision:D-63"
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
+      "to": "decision:D-64"
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
       "to": "decision:D-65",
       "via": [
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73618,7 +73643,8 @@
         "GET /connections",
         "GET /connections/:userId",
         "GET /rings",
-        "GET /rings/:ringId/colleagues"
+        "GET /rings/:ringId/colleagues",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73628,7 +73654,8 @@
       "via": [
         "GET /connections",
         "GET /rings",
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73724,7 +73751,8 @@
         "E_RING_02",
         "E_RING_05",
         "GET /rings",
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73871,7 +73899,8 @@
         "E_RING_05",
         "GET /connections",
         "GET /connections/:userId",
-        "GET /rings"
+        "GET /rings",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73895,7 +73924,8 @@
         "E_RING_05",
         "GET /connections",
         "GET /rings",
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73936,7 +73966,8 @@
       "to": "needs-decision:ND-14",
       "via": [
         "GET /rings/shared-with-me",
-        "GET /views/user/:userId/perspectives"
+        "GET /views/user/:userId/perspectives",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -73944,7 +73975,8 @@
       "kind": "related",
       "to": "needs-decision:ND-15",
       "via": [
-        "GET /views/user/:userId/perspectives"
+        "GET /views/user/:userId/perspectives",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74008,7 +74040,8 @@
       "kind": "related",
       "to": "needs-decision:ND-63",
       "via": [
-        "POST /connections/requests/:id/accept"
+        "POST /connections/requests/:id/accept",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74025,7 +74058,8 @@
       "kind": "related",
       "to": "needs-decision:ND-65",
       "via": [
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74115,7 +74149,8 @@
         "GET /views/user/:userId/perspectives",
         "POST /blocks",
         "POST /connections/requests",
-        "POST /connections/requests/:id/accept"
+        "POST /connections/requests/:id/accept",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74199,7 +74234,8 @@
         "E_RING_02",
         "E_RING_05",
         "GET /rings/shared-with-me",
-        "POST /blocks"
+        "POST /blocks",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74301,7 +74337,8 @@
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/pin/:pinName",
-        "GET /views/user/:userId/perspectives"
+        "GET /views/user/:userId/perspectives",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74325,7 +74362,8 @@
         "DELETE /users/me",
         "E_RING_02",
         "E_RING_05",
-        "GET /views/pin/:pinName"
+        "GET /views/pin/:pinName",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74461,7 +74499,8 @@
         "GET /views/user/:userId/perspectives",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept",
-        "POST /connections/requests/:id/decline"
+        "POST /connections/requests/:id/decline",
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -74575,6 +74614,22 @@
       "to": "task:B-08",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
+      "to": "task:B-09",
+      "via": [
+        "POST /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "qa-backend:connections",
+      "kind": "related",
+      "to": "task:B-10",
+      "via": [
+        "POST /rings/:ringId/members"
       ]
     },
     {
@@ -110457,6 +110512,7 @@
         "GET /rings",
         "GET /rings/:ringId/projection",
         "GET /rings/shared-with-me",
+        "GET /views/pin",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
@@ -110476,6 +110532,7 @@
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
+        "GET /views/pin",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives",
         "POST /blocks"
@@ -110563,6 +110620,7 @@
         "GET /connections/relationship?qrToken=",
         "GET /rings",
         "GET /rings/:ringId/projection",
+        "GET /views/pin",
         "GET /views/pin/:pinName",
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
@@ -110790,6 +110848,7 @@
         "GET /rings",
         "GET /rings/:ringId/colleagues",
         "GET /rings/shared-with-me",
+        "GET /views/pin",
         "GET /views/pin/:pinName",
         "GET /views/pincast/:token",
         "GET /views/qr/:token",
@@ -152559,6 +152618,7 @@
         "needs-decision:ND-63",
         "backend-integration:connections",
         "frontend-requirements:connections",
+        "qa-backend:connections",
         "story:connections"
       ],
       "release": null,
@@ -152623,6 +152683,7 @@
         "decision:D-27",
         "backend-integration:connections",
         "frontend-requirements:connections",
+        "qa-backend:connections",
         "story:connections"
       ],
       "release": null,
@@ -153838,9 +153899,9 @@
         "approved": 2,
         "current": 1,
         "decided": 16,
+        "failing": 1,
         "missing": 1,
         "partial": 2,
-        "passing": 1,
         "todo": 1,
         "verified": 16
       },
@@ -169299,10 +169360,10 @@
         "approved": 2,
         "current": 1,
         "decided": 16,
+        "failing": 1,
         "in-progress": 1,
         "missing": 1,
         "partial": 2,
-        "passing": 1,
         "todo": 1,
         "verified": 16
       },
@@ -177764,7 +177825,7 @@
         "backend-integration:connections",
         "story:connections"
       ],
-      "effectiveStatus": "passing",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "connections",
       "foundOn": null,
@@ -177785,7 +177846,13 @@
         "feature:connections"
       ],
       "path": "social-pin/modules/Connections/features/Connections/flow/QB-15 Connections QA Backend.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "C7, relationship by Pin name reads the card's 404 for a stranger whose Core card opens",
+          "to": "task:B-36"
+        }
+      ],
       "priority": "critical",
       "related": [
         "task:B-13",
@@ -177814,9 +177881,28 @@
         "decision:D-27",
         "decision:D-29",
         "decision:D-06",
+        "decision:D-63",
+        "decision:D-64",
+        "decision:D-65",
+        "task:B-09",
+        "task:B-10",
+        "needs-decision:ND-14",
+        "needs-decision:ND-15",
+        "needs-decision:ND-63",
+        "needs-decision:ND-65",
+        "story:connections",
+        "qa-backend:ring-access",
+        "backend-delivery:ring-members",
+        "frontend-delivery:ring-members",
+        "frontend-requirements:ring-members",
+        "qa-backend:ring-members",
+        "frontend-delivery:rings",
+        "frontend-requirements:rings",
+        "frontend-requirements:delegated-admins",
+        "qa-backend:delegated-admins",
+        "project:spec-map",
         "needs-decision:ND-10",
         "needs-decision:ND-24",
-        "story:connections",
         "backend-delivery:badge-qr",
         "frontend-requirements:badge-qr",
         "backend-delivery:discover-hub",
@@ -177832,10 +177918,8 @@
         "backend-integration:post-event",
         "frontend-delivery:post-event",
         "qa-backend:post-event",
-        "project:spec-map",
         "project:frontend-api-guide",
         "needs-decision:ND-64",
-        "needs-decision:ND-63",
         "frontend-requirements:pincast",
         "backend-delivery:ring-projection",
         "backend-delivery:view-as",
@@ -177848,17 +177932,11 @@
         "qa-backend:counts",
         "story:counts",
         "backend-delivery:events-before",
-        "backend-delivery:ring-members",
-        "frontend-delivery:ring-members",
-        "frontend-requirements:ring-members",
-        "frontend-delivery:rings",
-        "frontend-requirements:rings",
         "story:rings",
         "frontend-delivery:view-as",
         "qa-backend:companies",
         "needs-decision:ND-29",
         "frontend-requirements:ring-access",
-        "qa-backend:delegated-admins",
         "qa-backend:events-before",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
@@ -177876,9 +177954,7 @@
         "backend-integration:profiles",
         "backend-delivery:ring-access",
         "backend-integration:ring-access",
-        "qa-backend:ring-access",
         "story:ring-access",
-        "qa-backend:ring-members",
         "frontend-requirements:ring-projection",
         "qa-backend:view-as",
         "story:view-as",
@@ -177890,8 +177966,6 @@
         "qa-backend:events-during",
         "frontend-delivery:ring-access",
         "project:ring-access-model",
-        "needs-decision:ND-14",
-        "needs-decision:ND-15",
         "task:B-02",
         "backend-integration:pincast",
         "backend-delivery:event-ring-auto",
@@ -177929,14 +178003,11 @@
         "frontend-requirements:cleanup-jobs",
         "backend-delivery:companies",
         "frontend-requirements:companies",
-        "frontend-requirements:delegated-admins",
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
         "feature:rings",
         "needs-decision:ND-18",
-        "needs-decision:ND-65",
         "decision:D-18",
-        "decision:D-65",
         "frontend-requirements:meetings",
         "backend-integration:companies",
         "story:companies",
@@ -177985,18 +178056,18 @@
         "s47",
         "s68"
       ],
-      "status": "passing",
+      "status": "failing",
       "summary": "Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, not test code (the specs live in the backend repo). status: passing or failing after a run; the…",
       "tags": [
         "qa-backend",
-        "qa-backend/passing",
+        "qa-backend/failing",
         "module/connections",
         "layer/qa"
       ],
       "task": null,
       "title": "QB-15 Connections QA Backend",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-21"
     },
     "qa-backend:counts": {
       "affects": [
@@ -186312,12 +186383,12 @@
         "delivered": 23,
         "done": 61,
         "draft": 23,
-        "failing": 3,
+        "failing": 4,
         "in-progress": 64,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
-        "passing": 23,
+        "passing": 22,
         "reference": 32,
         "todo": 12,
         "verified": 65
@@ -192020,6 +192091,7 @@
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
         "project:spec-map",
+        "qa-backend:connections",
         "qa-backend:counts",
         "qa-backend:ring-invitations"
       ],
@@ -192111,6 +192183,7 @@
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
         "project:spec-map",
+        "qa-backend:connections",
         "qa-backend:counts",
         "qa-backend:ring-invitations"
       ],

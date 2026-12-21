@@ -221,7 +221,7 @@ Layers: **Business** (User Story) · **Frontend** (Frontend Requirements, Fronte
       - 🟡 [BD-14 Connections Backend Delivery](social-pin/modules/Connections/features/Connections/flow/BD-14%20Connections%20Backend%20Delivery.md) (Backend Delivery, 2 pending notes, Critical)
       - 🔵 [BI-16 Connections Backend Integration](social-pin/modules/Connections/features/Connections/flow/BI-16%20Connections%20Backend%20Integration.md) (Backend Integration, open bug B-36, Critical)
         - ⬜ [B-36 Relationship and block by Pin name refuse a stranger who can open the Core card](social-pin/bugs/B-36%20Relationship%20and%20block%20by%20Pin%20name%20refuse%20a%20stranger%20who%20can%20open%20the%20Core%20card.md) (bug, High)
-      - 🟢 [QB-15 Connections QA Backend](social-pin/modules/Connections/features/Connections/flow/QB-15%20Connections%20QA%20Backend.md) (QA Backend, Critical)
+      - 🔴 [QB-15 Connections QA Backend](social-pin/modules/Connections/features/Connections/flow/QB-15%20Connections%20QA%20Backend.md) (QA Backend, 1 pending note, Critical)
       - 🟡 [FD-13 Connections Frontend Delivery](social-pin/modules/Connections/features/Connections/flow/FD-13%20Connections%20Frontend%20Delivery.md) (Frontend Delivery, 3 pending notes, Critical)
       - ∅ _Connections QA Frontend_ (QA Frontend)
   - 🔵 [M-03 Shared Rings & Companies Module](social-pin/modules/Shared%20Rings%20%26%20Companies/M-03%20Shared%20Rings%20%26%20Companies%20Module.md)
