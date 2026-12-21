@@ -9700,6 +9700,7 @@
         "feature:pincast",
         "feature:profiles",
         "feature:ring-access",
+        "feature:ring-projection",
         "feature:view-as",
         "needs-decision:ND-10",
         "needs-decision:ND-13",
@@ -9779,6 +9780,7 @@
         "story:files",
         "story:profiles",
         "story:ring-access",
+        "story:ring-projection",
         "story:view-as",
         "task:B-07",
         "task:B-17",
@@ -10665,7 +10667,7 @@
     },
     "concepts": 499,
     "decisions": 64,
-    "edges": 15606,
+    "edges": 15608,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -92784,12 +92786,30 @@
     {
       "from": "story:ring-projection",
       "kind": "related",
+      "to": "feature:view-as"
+    },
+    {
+      "from": "story:ring-projection",
+      "kind": "related",
       "to": "story:gemma"
     },
     {
       "from": "story:ring-projection",
       "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:ring-projection",
+      "kind": "related",
       "to": "story:view-as"
+    },
+    {
+      "from": "story:ring-projection",
+      "kind": "related",
+      "to": "story:widgets"
     },
     {
       "from": "story:rings",
@@ -93134,14 +93154,6 @@
       "from": "story:rings",
       "kind": "related",
       "to": "story:ring-invitations"
-    },
-    {
-      "from": "story:rings",
-      "kind": "related",
-      "to": "story:ring-projection",
-      "via": [
-        "POST /rings/:id/default"
-      ]
     },
     {
       "from": "story:rings",
@@ -154052,7 +154064,8 @@
         "decision:D-16",
         "decision:D-37",
         "story:badge-qr",
-        "story:discover-hub"
+        "story:discover-hub",
+        "story:ring-projection"
       ],
       "release": "mvp",
       "resolution": null,
@@ -186735,13 +186748,15 @@
         "decision:D-05",
         "decision:D-66",
         "decision:D-56",
+        "story:widgets",
+        "feature:view-as",
+        "story:rings",
         "story:view-as",
         "story:gemma",
         "feature:linked-accounts",
         "backend-delivery:rings",
         "backend-integration:rings",
         "qa-backend:rings",
-        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
@@ -186765,6 +186780,7 @@
         "s30",
         "s36",
         "s37",
+        "s44",
         "s68"
       ],
       "status": "approved",
@@ -186858,6 +186874,7 @@
         "qa-backend:ring-members",
         "story:ring-members",
         "frontend-requirements:ring-projection",
+        "story:ring-projection",
         "backend-delivery:rings",
         "backend-integration:rings",
         "frontend-delivery:rings",
@@ -186868,7 +186885,6 @@
         "decision:D-14",
         "decision:D-15",
         "decision:D-18",
-        "story:ring-projection",
         "story:connections",
         "story:ring-invitations",
         "story:gemma",
@@ -187278,6 +187294,7 @@
         "frontend-delivery:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
+        "story:ring-projection",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-delivery:widgets",
