@@ -3,7 +3,7 @@ id: B-36
 type: bug
 module: connections
 feature: connections
-status: todo
+status: in-progress
 priority: high
 effort: S
 foundOn: "BI-16 Connections Backend Integration"
@@ -14,12 +14,12 @@ related: ["BI-16 Connections Backend Integration", "BD-14 Connections Backend De
 pending: []
 created: 2026-12-21
 updated: 2026-12-21
-tags: [bug, bug/todo, module/connections, priority/high]
+tags: [bug, bug/in-progress, module/connections, priority/high]
 ---
 
-# ⬜ B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
+# 🟡 B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
 
-**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** To do · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** In progress · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QB-15 Connections QA Backend]] row C7, on build backend `main` `312cff2` (local, not pushed).
 
@@ -68,3 +68,4 @@ Output of `node scripts/build-tree.mjs --impact B-36` when the bug was filed: th
 ## Log
 
 - 2026-12-21 · filed with --scaffold bug, found against BI-16 Connections Backend Integration, from QB-15 row C7 on backend `main` `312cff2`
+- 2026-12-21 · re-test · build `cac4c83` (local throwaway `qa/retest-b35-b36`: `312cff2` plus the fix branches `badge/F-18/strict-booleans` @ `c1ad4fb` and `connections/F-14/pin-name-core-ring` @ `8237574`, not on `main`), localhost:3122, Node 22.22.2, throwaway database dropped · **passed**: a stranger whose Core card opens reads relationship by Pin name 200 (`NONE` before any request, `DECLINED` with the request's id after a decline, the same as by `qrToken`) and blocks by Pin name 201 (then the card, the relationship and the owner's view of them answer the one 404; an unblock opens both cards again). The switch off, a block by the owner, a deleted and a suspended owner answer the 404 body of an unknown Pin name (3–6 ms, no floor on this path), and no block row is written. A member unchanged; Connect by Pin name unchanged (follows the find-me switch). Not closed: the fix is not on backend `main` yet; it closes once `/backend` merges it and sets this bug `ready`, on the user's word.
