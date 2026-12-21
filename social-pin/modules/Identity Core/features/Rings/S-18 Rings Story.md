@@ -7,11 +7,11 @@ status: approved
 scope: feature
 screens: [s08, s09, s16, s17, s18, s19, s20, s21, s22, s26, s27, s28, s62]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-10-29
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-15 Ring Access Engine Story", "S-16 Ring Members Story", "S-17 Ring Projection Story", "S-23 Connections Story", "S-33 Ring Invitations & Join Story", "S-89 Gemma AI Story", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-19 View As & Pin Views Story"]
+related: ["D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "S-15 Ring Access Engine Story", "S-16 Ring Members Story", "S-17 Ring Projection Story", "S-23 Connections Story", "S-33 Ring Invitations & Join Story", "S-89 Gemma AI Story", "D-28 Scan someone in is not in the MVP", "D-35 A join code can be shown as a QR", "S-19 View As & Pin Views Story", "D-66 The default Ring is called the Core Ring", "D-57 Five Rings you made yourself, no paid extra in the MVP", "D-45 Each attendee owns their own Event Ring", "D-40 The bell count, the tab cross-fade and Go Pro coming soon stay", "POST /rings", "POST /rings/:id/copy", "POST /rings/:id/default", "POST /auth/complete-registration"]
 created: 2026-10-18
-updated: 2026-11-12
+updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -25,7 +25,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
 
-**Feature:** [[F-11 Rings]] · **Status:** Approved 2026-10-29 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S2, S3, S4, S5, S6, S7, S9 changed) · **Frontend Requirements:** [[FR-11 Rings Frontend Requirements]] · **Backend Integration:** [[BI-08 Rings Backend Integration]]
+**Feature:** [[F-11 Rings]] · **Status:** Approved 2026-12-21 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S2, S3, S4, S5, S6, S7, S9 changed; S10 and S11 added and approved 2026-12-21) · **Frontend Requirements:** [[FR-11 Rings Frontend Requirements]] · **Backend Integration:** [[BI-08 Rings Backend Integration]]
 
 A person has one profile and many audiences. A Ring is one audience bound to one perspective: Family, Clients, Company, a temporary Event Ring. The owner creates Rings, names and colours them, gives them a window, picks the default (what a scanned badge or a Pin-name lookup resolves to), and, when a temporary Ring lapses, decides whether to keep it, merge it into another, or let it go. Each Ring has a few settings (who it's for, who can join, approve each request, what members may do), all private by default ([[D-04 Ring settings at launch and their defaults]]). Members see the people who share with them on a separate list, never the owner's roster, and never a Ring's name unless they joined it knowingly ([[D-14 Shared with me lists people, never the Ring]], [[D-18 Ring names shown when joined knowingly]]).
 
@@ -40,7 +40,7 @@ A Ring owner on My Rings ([[Screen Index#s16|s16]]), in the create wizard ([[Scr
 **As a** new user **I want** to see my default Ring and create a first real one from a template **so that** I learn Rings by doing.
 
 Acceptance criteria:
-- [ ] s08 reads `GET /rings`: "Your Pin is live. Right now everyone who scans you sees your **Public Ring**. Add your first real Ring to control the rest." (the default Ring created at registration).
+- [ ] s08 reads `GET /rings`: "Your Pin is live. Right now everyone who scans you sees your **Core Ring**. Add your first real Ring to control the rest." (the default Ring created at registration, S10).
 - [ ] s08 offers three **templates**, which only pre-fill s09 (nothing is sent until "Create Ring"):
 
   | Template | Name | What it shows (on) | Window |
@@ -162,6 +162,30 @@ Acceptance criteria:
 - [ ] The engine enforces them ([[S-15 Ring Access Engine Story|Ring Access Engine · S8]]).
 - [ ] Not available yet: none of these settings exist on a Ring.
 
+### S10 · The Core Ring ([[Screen Index#s08|s08]], [[Screen Index#s16|s16]], [[Screen Index#s24|s24]])
+
+**As a** new user **I want** my default Ring to have a name that says what it is **so that** I understand it is the card everyone who scans me sees, and what belongs on it ([[D-66 The default Ring is called the Core Ring]]).
+
+Acceptance criteria:
+- [ ] The default Ring is called the **Core Ring** wherever the app said "Public Ring": s08 (S1), My Rings (s16), the Ring's editor ([[S-17 Ring Projection Story|Ring Projection · S11]]) and the default row on s26 (S7).
+- [ ] Registration (`POST /auth/complete-registration`) creates the default Ring named **Core**. Not available yet: today it is named "Public".
+- [ ] On My Rings (s16) the default Ring comes first with its mark, as today (S2).
+- [ ] The rules don't change: one default per person (`isDefault`), it can't be deleted (409 `E_RING_04`), and another Ring can be made the default with `POST /rings/:id/default` (S7). The Core Ring is always the default Ring: there is no separate Core flag (D-66 ruled it out).
+- [ ] Accounts whose default Ring is already named "Public": renamed or left as they are is the backend's to say (D-66, *Still open*).
+
+### S11 · Ring limit ([[Screen Index#s16|s16]], [[Screen Index#s18|s18]])
+
+**As a** Ring owner **I want** to know how many Rings I can make and what to do when I reach the limit **so that** I'm never stopped without a way forward ([[D-57 Five Rings you made yourself, no paid extra in the MVP]]).
+
+Acceptance criteria:
+- [ ] A person can have **at most 5 Rings they made themselves**, the Core Ring included. A temporary Ring made in the wizard (S4) counts.
+- [ ] **Not counted:** Event Rings created by an event registration (type `EVENT`, [[D-45 Each attendee owns their own Event Ring]]), company Rings (`CORPORATE`, [[F-15 Companies]]) and archived Rings (merged or let go, S8).
+- [ ] My Rings (s16) shows the count next to "My Rings": **"4 of 5 Rings"**.
+- [ ] At 5, **"+ New"**, "Create a Ring" and **Copy** (S4) open the limit sheet instead of the wizard: **"5 of 5 Rings"** · "Merge or delete a Ring to make room." with **Go to my Rings**, and the line "More Rings with a paid account isn't decided yet." No Go Pro button ([[D-40 The bell count, the tab cross-fade and Go Pro coming soon stay|D-40]]).
+- [ ] The server refuses a sixth: `POST /rings` and `POST /rings/:id/copy` answer with a new error code (named by the backend); the app shows the same sheet. Not available yet: no limit is checked today.
+- [ ] **Someone already over 5 keeps their Rings** and can use, edit, merge and delete them; they can't make or copy a new one until they are under 5. The count reads "7 of 5 Rings".
+- [ ] Joining a Ring someone else owns, or registering for an event, is never limited by this.
+
 ## States and motion the design asks for
 
 - State: default mark, temporary / EVENT badge, expired chip, archived, disposition pending, empty lists, read-only (403), name clash, template picked, copying a Ring, a write that failed after Create, temporary Ring can't be default.
@@ -181,9 +205,12 @@ Acceptance criteria:
 - Decided: [[D-04 Ring settings at launch and their defaults]] (S9, built in this story), [[D-05 Inherit per field, copy without members]] (Copy a Ring, S4; needs a copy endpoint), [[D-14 Shared with me lists people, never the Ring]] and [[D-18 Ring names shown when joined knowingly]] (S3; the membership's origin is [[S-15 Ring Access Engine Story|Ring Access Engine · S1]]).
 - Whose card a member sees when members can see each other; whether an admin may change every setting (D-04, *Still open*).
 - Whether a copied Ring's fields keep following the Pin where the source Ring followed it (D-05, *Still open*).
-- The default Ring created at registration is called "**Public**" in the design (s08, s16); to confirm with the backend what name registration gives it.
+- Answered 2026-12-21: the default Ring is called the **Core Ring** ([[D-66 The default Ring is called the Core Ring]], S10). Still open (D-66): rename existing "Public" default Rings, or leave them.
+- Decided 2026-12-21: at most 5 Rings you made yourself ([[D-57 Five Rings you made yourself, no paid extra in the MVP]], S11). Still open (D-57): whether more Rings becomes a Pro benefit once Pro can be bought.
 
 ## Log
 
 - 2026-11-11 · `tickets/pm/M-01-identity/F-11-rings/S-18-design-nov-2026` · the Nov 2026 design's s09 "Only you see its name." refused, decided by Omar Fostok: S1 keeps the full line with "…unless someone joins it with an invitation or a code." (D-18); a for-the-designer line added. The story's status is unchanged
 - 2026-11-12 · `tickets/pm/M-01-identity/F-11-rings/S-18-app-778d9b4` · matched to the app: S1 s09 is one screen (name, colour, WHAT {ring} SEES with Your Pin / Own here / Hidden, a dates row, More options, Later; no name chips, no none/7/30-day expiry); S4 four steps (Name and kind · Who's in it · What it shows with photo, bio and Copy from another Ring (s28) · Who can join with the dates, join policy, approve each one, the three member switches and the summary), Copy runs through all four, Create and Copy open s14, join codes on the People tab; S6 the delete copy; S7 the default row and its confirmation; S8 Let it go "can't be undone in the app" (AUTO_DELETE → KEEP not offered); S9 the join choices "Anyone with a join code or its QR" (clears FD-12's 2026-11-11 flag); decided by Omar Fostok 2026-11-11, app 778d9b4. The story stays approved. Flagged [[FR-11 Rings Frontend Requirements]] and [[FD-12 Rings Frontend Delivery]]
+- 2026-12-21 · S10 *The Core Ring* ([[D-66 The default Ring is called the Core Ring|D-66]]) and S11 *Ring limit* ([[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]) added (app-ready plan items 4 and 6, 26 Nov 2026 meeting notes); S1's s08 line reads "Core Ring"; the open question on the default Ring's name answered. New scope approved by Omar Fostok 2026-12-21, so the story stays approved
+- 2026-12-21 · flagged [[FR-11 Rings Frontend Requirements]]: S10 The Core Ring and S11 Ring limit ('4 of 5 Rings', the 5 of 5 sheet, a new error code) written and approved: add the rows
