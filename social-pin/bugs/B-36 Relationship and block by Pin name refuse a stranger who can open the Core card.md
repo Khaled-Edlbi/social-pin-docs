@@ -1,0 +1,70 @@
+---
+id: B-36
+type: bug
+module: connections
+feature: connections
+status: todo
+priority: high
+effort: S
+foundOn: "BI-16 Connections Backend Integration"
+screens: [s44, s45, s46, s47, s62]
+depends: []
+affects: ["QB-15 Connections QA Backend"]
+related: ["BI-16 Connections Backend Integration", "BD-14 Connections Backend Delivery", "S-23 Connections Story", "QB-15 Connections QA Backend", "BD-08 Ring Access Engine Backend Delivery", "BI-05 Ring Access Engine Backend Integration", "BI-19 Discover Hub & Search Backend Integration", "D-62 Signed-in people may open a stranger's Core Ring", "GET /connections/relationship", "POST /blocks"]
+pending: []
+created: 2026-12-21
+updated: 2026-12-21
+tags: [bug, bug/todo, module/connections, priority/high]
+---
+
+# ⬜ B-36 · Relationship and block by Pin name refuse a stranger who can open the Core card
+
+**Found against:** [[BI-16 Connections Backend Integration]] · **Feature:** [[F-14 Connections]] · **Status:** To do · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+
+**Found by:** [[QB-15 Connections QA Backend]] row C7, on build backend `main` `312cff2` (local, not pushed).
+
+## What
+
+**What happens.** Since D-62 a signed-in stranger opens someone's Core Ring card by Pin name (`GET /views/pin/:pinName` 200, while the owner's *Core Ring open to strangers* switch is on). From that same card, the two calls that act on it by Pin name refuse the same viewer:
+
+| Call, by the stranger, on the card that just opened | Answer |
+|---|---|
+| `GET /views/pin/<pin>` | 200, the Core Ring card |
+| `GET /connections/relationship?pinName=<pin>` | **404 `E_RING_ACCESS_01`** |
+| `POST /blocks { pinName: <pin> }` | **404 `E_RING_ACCESS_01`** |
+
+So the card's button cannot learn where the viewer stands (after a decline it should read *Declined*, C7; it reads the card's 404, while the same request read by `?qrToken=` answers 200 `DECLINED`), and the viewer cannot block the person whose card is in front of them.
+
+**What should happen.** [[BI-16 Connections Backend Integration]]: relationship "needs a card that opens", and *Block* is `POST /blocks { pinName }` on a card opened by Pin name; both answer the card's 404 only "when the card is not available". This card is available ([[BI-05 Ring Access Engine Backend Integration]], [[D-62 Signed-in people may open a stranger's Core Ring|D-62]]), so relationship answers 200 `{ state, requestId }` (here `DECLINED`, [[S-23 Connections Story]] S19) and block answers 201. Turning the switch off, or a block, still gives the one 404.
+
+**Where.** `GET /api/v1/connections/relationship?pinName=` and `POST /api/v1/blocks { pinName }`: their "can this viewer open the card" check does not use the D-62 rule (`coreRingOpenToStrangerFilter` / `resolvePinViewAccess`), which only `/views/pin` reads. Connect by Pin name has its own rule (`assertFoundByPinName`, the find-me switch), and whether it should follow D-62 too is the open gap in [[BD-08 Ring Access Engine Backend Delivery]]: not part of this bug.
+
+**To reproduce.** Owner O (switch on, no shared Ring with S), stranger S: S sends `POST /connections/requests { pinName: <O> }` (201 PENDING, O findable), O declines it (200), then S calls `GET /views/pin/<O>` → 200 and `GET /connections/relationship?pinName=<O>` → 404 `E_RING_ACCESS_01`; `POST /blocks { pinName: <O> }` → 404.
+
+**On which build.** Backend `main` `312cff2` (local, not pushed), 2026-12-21, Node 22.22.2, on the scratch database `social_pin_qa_20261221` (migrated, seeded, dropped).
+
+The fix is `/backend`'s. It sets `in-progress` when it starts and `ready` when the fix ships (status, tag, H1 and the Status segment only; the fix itself is recorded in its own delivery note, with a flag line here); QA re-tests C7 on a named build and closes the bug or reopens it.
+
+## Design
+
+- [[Screen Index#s44|s44]], [[Screen Index#s45|s45]], [[Screen Index#s46|s46]], [[Screen Index#s47|s47]], [[Screen Index#s62|s62]]
+
+## Impact
+
+Output of `node scripts/build-tree.mjs --impact B-36` when the bug was filed: the notes the fix touches and that must be updated or flagged when it ships.
+
+- [[BI-16 Connections Backend Integration]] — related →
+- [[F-14 Connections]] — wikilink →
+- [[BD-14 Connections Backend Delivery]] — where the fix is recorded
+- [[QB-15 Connections QA Backend]] — affects → (C7 re-run)
+
+## Definition of done
+
+- [ ] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
+- [ ] The QA row that found it re-run against the fix, on a named build
+- [ ] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
+- [ ] `node scripts/build-tree.mjs` run; tree, board and backlog committed
+
+## Log
+
+- 2026-12-21 · filed with --scaffold bug, found against BI-16 Connections Backend Integration, from QB-15 row C7 on backend `main` `312cff2`
