@@ -8,17 +8,15 @@ scope: feature
 screens: [s08, s09, s16, s17, s18, s19, s20, s21, s22, s26, s27, s62]
 depends: ["BD-11 Rings Backend Delivery", "S-18 Rings Story"]
 affects: []
-related: ["BI-08 Rings Backend Integration", "FR-11 Rings Frontend Requirements", "BD-03 Counts Backend Delivery", "BI-14 Counts Backend Integration", "S-15 Ring Access Engine Story", "D-03 Links entered once, switched on or off per Ring", "D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "B-13 The string false is read as true on Ring filters and settings", "B-14 PATCH a Ring with null on a required field answers 500", "B-15 Disposition runs on a permanent Ring, the default included", "B-16 Ring colour and purpose accept values the contract refuses", "GET /rings", "POST /rings", "GET /rings/:id", "PATCH /rings/:id", "POST /rings/:id/default", "POST /rings/:id/copy", "POST /rings/:id/disposition", "DELETE /rings/:id", "GET /rings/shared-with-me", "GET /rings/shared-with-me/count", "GET /views/ring/:ringId", E_RING_01, E_RING_02, E_RING_04, E_RING_05, E_RING_06, E_RING_07, E_RING_08, E_RING_09, E_RING_10]
+related: ["BI-08 Rings Backend Integration", "FR-11 Rings Frontend Requirements", "BD-03 Counts Backend Delivery", "BI-14 Counts Backend Integration", "S-15 Ring Access Engine Story", "D-03 Links entered once, switched on or off per Ring", "D-04 Ring settings at launch and their defaults", "D-05 Inherit per field, copy without members", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-18 Ring names shown when joined knowingly", "B-13 The string false is read as true on Ring filters and settings", "B-14 PATCH a Ring with null on a required field answers 500", "B-15 Disposition runs on a permanent Ring, the default included", "B-16 Ring colour and purpose accept values the contract refuses", "GET /rings", "POST /rings", "GET /rings/:id", "PATCH /rings/:id", "POST /rings/:id/default", "POST /rings/:id/copy", "POST /rings/:id/disposition", "DELETE /rings/:id", "GET /rings/shared-with-me", "GET /rings/shared-with-me/count", "GET /views/ring/:ringId", "D-57 Five Rings you made yourself, no paid extra in the MVP", "D-66 The default Ring is called the Core Ring", E_RING_12, E_RING_01, E_RING_02, E_RING_04, E_RING_05, E_RING_06, E_RING_07, E_RING_08, E_RING_09, E_RING_10]
 pending: []
 unmet: []
 created: 2026-11-05
-updated: 2026-11-08
+updated: 2026-12-21
 tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 ---
 
 # 🧪 Rings · QA Backend
-
-> ⚠ Affected by [[BD-11 Rings Backend Delivery]] (2026-12-21): S-18 S10 (Core name, migration 20261221150000_core_ring_name) and S11 (5 own Rings, ringLimitFilter, 409 E_RING_12, meta.ringLimit) shipped on backend local main 312cff2; not run by QA yet
 
 > ⚠ Affected by [[BD-17 Ring Invitations & Join Backend Delivery]] (2026-11-09): backend main 14c6916: GET /rings/shared-with-me rows gain myCardRingId and myCardRingName on a named row (null on a placed one); four new routes under /rings/:ringId (my-card, leave, colleagues), see BI-17 (/qa)
 
@@ -28,7 +26,7 @@ tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 
 > Blocked by default until [[BD-11 Rings Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-11 Rings]] · **Verifies:** [[BD-11 Rings Backend Delivery]] against [[S-18 Rings Story]] and [[FR-11 Rings Frontend Requirements]], with the shapes and errors of [[BI-08 Rings Backend Integration]] · **Verdict:** 🟢 Passing · 2026-11-08 · backend `main @ e483d49` · 78 of 78 as expected, nothing pending, no story part unmet ([[B-13 The string false is read as true on Ring filters and settings|B-13]], [[B-14 PATCH a Ring with null on a required field answers 500|B-14]], [[B-15 Disposition runs on a permanent Ring, the default included|B-15]], [[B-16 Ring colour and purpose accept values the contract refuses|B-16]] re-tested and closed)
+**Feature:** [[F-11 Rings]] · **Verifies:** [[BD-11 Rings Backend Delivery]] against [[S-18 Rings Story]] and [[FR-11 Rings Frontend Requirements]], with the shapes and errors of [[BI-08 Rings Backend Integration]] · **Verdict:** 🟢 Passing · 2026-12-21 · backend local `main @ 312cff2` · B79–B84 (S10, S11) 6 of 6 as expected · earlier: 2026-11-08 · backend `main @ e483d49` · 78 of 78 as expected, nothing pending, no story part unmet ([[B-13 The string false is read as true on Ring filters and settings|B-13]], [[B-14 PATCH a Ring with null on a required field answers 500|B-14]], [[B-15 Disposition runs on a permanent Ring, the default included|B-15]], [[B-16 Ring colour and purpose accept values the contract refuses|B-16]] re-tested and closed)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -168,6 +166,19 @@ The source is E-commerce Clients after it was given colour `#123456`, style `{ i
 | B77 | a block Omar → Sara; then Sara → Omar | both people's lists and counts; `GET /views/ring/:ringId` | each way, Sara leaves Omar's list and count and Omar leaves Sara's; the card answers 404 "This profile is not shared with you"; removing the block brings both back | ✅ |
 | B78 | Sara (owner of many Rings, a member of one of Omar's); the admin account (in none of anyone's at that point); no token | the list and the count | Sara's list shows Omar only, never her own Rings; the stranger gets `[]` and `{ people: 0 }`; 401 | ✅ |
 
+### The Core Ring and the limit of five — S10, S11 (run 2026-12-21 on `312cff2`)
+
+Added 2026-12-21 from [[BD-11 Rings Backend Delivery]] for S-18 S10 ([[D-66 The default Ring is called the Core Ring|D-66]]) and S11 ([[D-57 Five Rings you made yourself, no paid extra in the MVP|D-57]]).
+
+| # | Given | When | Then | Checked |
+|---|---|---|---|---|
+| B79 | a new registration; a seeded account | read the default Ring | named `Core` | ✅ |
+| B80 | a database at `20261221130300_static_qr_codes` with four owners: (a) default `My Ring`; (b) default `My Ring` and a live Ring `Core`; (c) default renamed `Family`; (d) a deleted non-default `My Ring` | deploy the rest | (a) becomes `Core`; (b), (c), (d) unchanged | ✅ |
+| B81 | a new account; then PERSONAL, CORPORATE without a business, an EXPIRED temporary Ring; then ARCHIVED, deleted, EVENT, MINI_EVENT, MEETING and two company Rings | `GET /rings` `meta.ringLimit` | `{used: 1, max: 5}`, then `used` 4, and still 4 after the second batch: only own PERSONAL and CORPORATE Rings without a business count | ✅ |
+| B82 | `used` 5 | `POST /rings`; `POST /rings/:id/copy`; `POST /rings { type: CORPORATE }` | 409 `E_RING_12` "You can have 5 Rings you made yourself: merge or delete one first" each; nothing written | ✅ |
+| B83 | delete one (`used` 4) | `POST /rings` | 201 | ✅ |
+| B84 | `used` 3 | five creates at once | exactly two 201, three 409 `E_RING_12`; `used` 5 after | ✅ |
+
 ## State diagram
 
 A Ring's life as the routes move it. `status` holds four values; **`EXPIRED` is never written**: "expired" is computed from `expiresAt` on every read.
@@ -206,6 +217,7 @@ What each state means to someone else: a **member** reads the Ring (Shared with 
 | `MERGE` without a target or into itself | 400 | `E_RING_07` | "MERGE requires a different ring of yours to merge into" | — |
 | `MERGE` into a Ring not yours or missing | 400 | `E_RING_07` | "That ring is not one of yours" | B18's body |
 | `profileId` not yours | 400 | `E_RING_08` | "That profile is not one of yours" | — |
+| Create or copy with five own Rings already (B82, B84) | 409 | `E_RING_12` | "You can have 5 Rings you made yourself: merge or delete one first" | — |
 | A temporary Ring as default; the default made temporary | 409 | `E_RING_09` | "A temporary ring cannot be your default ring" | each other (B50, B51) |
 | Disposition on a permanent Ring, the default, or a temporary Ring whose window has not ended | 409 | `E_RING_10` | "Only a temporary ring whose window has ended can be kept, merged or let go" | each other (B57, B64) |
 | Validation: name length, `colorHex` not `#RRGGBB`, dates, `purpose` empty after trim or over 140, a boolean other than `true` / `false`, `null` on a field that does not clear, unknown `joinPolicy`, `disposition` outside the three (`UNDECIDED` included), `limit` over 50, an unknown key, a Ring filter on Shared with me | 400 | — | an array naming the field | — |
@@ -224,6 +236,8 @@ What each state means to someone else: a **member** reads the Ring (Shared with 
 
 ## Verdict
 
+- Run on: 2026-12-21 · build: backend local `main @ 312cff2` (not pushed; typecheck clean, unit tests 2169 of 2169), `localhost:3121`, Node 22.22.2, throwaway databases `social_pin_qa_20261221` and, for B80, `social_pin_qa_20261221_r2` (both dropped) · result: **passing**, B79–B84 6 of 6 as expected · failing rows: none · story parts unmet: none · bugs: none. B1–B78 not re-run: they stand from 2026-11-08. Set in the database: the EXPIRED, archived, Event-type and company Rings of B81, and B80's four owners.
+- Seen outside the rows: Shared with me rows carry `myCardRingId` and `myCardRingName` (since BD-17), which [[BI-08 Rings Backend Integration]]'s row shape does not list: flagged.
 - Run on: 2026-11-08 · build: backend `main @ e483d49` (localhost:3111, Node 22.22.2, a fresh throwaway database `social_pin_qa_f11`, dropped after) · result: **passing**, 78 of 78 rows as expected · failing rows: none · story parts unmet: none · bugs: [[B-13 The string false is read as true on Ring filters and settings|B-13]] (B4, B37), [[B-14 PATCH a Ring with null on a required field answers 500|B-14]] (B30), [[B-15 Disposition runs on a permanent Ring, the default included|B-15]] (B63, B64), [[B-16 Ring colour and purpose accept values the contract refuses|B-16]] (B22, B36) re-tested and closed `done`, `resolution: fixed`.
 - Previous run: 2026-11-05 on backend `main @ 12172c6`, failing, 71 of 78 (the seven rows above differed; the four bugs were filed from them).
 - Set up with SQL in the throwaway database only, on both runs: the two delegated admins, every block (B10, B77), and the membership windows moved after the fact (B9, B72, B74, B75).
@@ -235,3 +249,5 @@ What each state means to someone else: a **member** reads the Ring (Shared with 
 - 2026-11-05 · written (78 rows) and run on backend `main @ 12172c6`: failing, 7 rows differ, B-13 to B-16 filed against [[BI-08 Rings Backend Integration]].
 - 2026-11-05 · flagged [[BD-11 Rings Backend Delivery]]: QA run on backend main 12172c6 (failing, 71/78): the isTemporary=false filter returns temporary Rings and a string 'false' turns a setting on (B-13); PATCH null on a required field is 500 (B-14); disposition runs on a permanent Ring and the default, and UNDECIDED acts as KEEP (B-15); colorHex and an empty purpose are not refused (B-16). Bugs filed against BI-08 for /backend
 - 2026-11-08 · re-run on backend `main @ e483d49`: passing, 78 of 78. B4, B22, B30, B36, B37, B63, B64 now as expected (rows reworded to BI-08's 2026-11-08 text: string booleans, `null` on the fields that clear, `E_RING_10`); the other 71 unchanged. B-13 to B-16 closed on their own branches; `pending` cleared; the BD-11 flag line cleared.
+- 2026-12-21 · `docs/qa/M-01-identity/F-11-rings/QB-12-passing-312cff2` · B79–B84 added for S-18 S10 and S11 and run on backend local `main @ 312cff2`: 6 of 6 as expected; stays `passing`. The BD-11 flag (S10, S11 shipped) cleared; [[BI-08 Rings Backend Integration]] flagged (`myCardRingId`, `myCardRingName`).
+- 2026-12-21 · flagged [[BI-08 Rings Backend Integration]]: /backend: QB-12 on backend local main 312cff2 (2026-12-21), passing: Shared with me rows carry myCardRingId and myCardRingName (since BD-17), which the row shape here does not list
