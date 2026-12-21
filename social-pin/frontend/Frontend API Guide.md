@@ -3,7 +3,7 @@ id: P-07
 type: project
 layer: frontend
 created: 2026-10-15
-updated: 2026-12-04
+updated: 2026-12-21
 tags: [project]
 ---
 # Frontend API guide
@@ -443,7 +443,7 @@ for that ring specifically.
 | GET | `/views/pin/:pinName` | Resolve a person by handle |
 | GET | `/views/ring/:ringId` | Render one named ring — the owner's "View as" |
 | GET | `/views/user/:userId/perspectives` | Every perspective you hold of one person |
-| GET | `/views/qr/:token` | Resolve a scanned badge code: the ring's view plus the code's `expiresAt` |
+| GET | `/views/qr/:token` | Resolve a scanned badge or static code: the ring's view plus the code's `expiresAt` (`null` for a static code) |
 | GET | `/views/pincast/:token` | The card of a person your PinCast reached, by the token from the people or results list: the ring's view plus the token's `expiresAt` |
 
 ### PinCast — `/pincasts`
@@ -478,14 +478,24 @@ ended 409 `E_RING_03`. Details: BI-20 PinCast & Nearby Backend Integration.
 
 | Method | Path | |
 |---|---|---|
-| POST | `/rings/:ringId/qr` | The ring's badge code `{ token, issuedAt, expiresAt, url }`: the same for its 24 h window, then a new one (201) |
-| POST | `/rings/:ringId/qr/reset` | Revoke the code now and issue a new one (201) |
-| GET | `/rings/:ringId/qr/scans` | `{ scanCount }` across every code the ring has had |
+| POST | `/rings/:ringId/qr` | The ring's badge code `{ token, issuedAt, expiresAt, url, autoAccept }`: a code lives 60 s; the same while more than 15 s are left, then a new one (201) |
+| POST | `/rings/:ringId/qr/reset` | Revoke every live code now and issue a new one (201, same body); ends the scan grace |
+| PATCH | `/rings/:ringId/qr` | `{ autoAccept }` → `{ autoAccept }`: Connect by this ring's badge joins the ring at once (off by default) |
+| GET | `/rings/:ringId/qr/scans` | `{ scanCount }` across every code the ring has had, static codes' scans of it included |
+| GET | `/qr/static` | Your static codes (≤ 3): `{ data: [{ id, label, ringId, autoAccept, isActive, scanCount, url, createdAt }], meta }` |
+| POST | `/qr/static` | `{ label, ringId, autoAccept? }` → 201 a static code; a fourth is 409 `E_BADGE_02` |
+| PATCH | `/qr/static/:id` | `{ label?, ringId?, autoAccept?, isActive? }`; not yours is 404 `E_BADGE_03` |
 
 A badge code is 32 opaque base64url characters; the QR draws `url`,
-`https://socialpin.me/q/<token>`. Any signed-in user may scan
-(`GET /views/qr/:token`): a valid code is the owner presenting that ring, and a
-scan adds nobody to it. Every refusal (malformed, unknown, expired, reset, an
+`https://socialpin.me/q/<token>`; a static code is the same kind of token that
+never expires. Any signed-in user may scan (`GET /views/qr/:token`): a valid code
+is the owner presenting that ring, and a scan alone adds nobody to it. A scan
+starts 10 minutes of grace: Connect, Block and the relationship by that
+`qrToken` work for that viewer until 10 minutes after the scan, even once the
+badge shows a newer code. With auto-accept on (the ring's, or a static code's
+own), Connect by the code answers `status: "ACCEPTED"`: the person is placed in
+the ring, never told its name. Outside `/api`, without sign-in: `GET /q/:token`
+(one page for every token) and the two app-link files under `/.well-known/`. Every refusal (malformed, unknown, expired, reset, an
 ended or deleted ring, a block) is the views' one 404 body, `E_RING_ACCESS_01`,
 with the same answer time; more than 20 scans a minute is 429 `E_BADGE_01`. A
 code for a ring that is not yours is 404 `E_RING_02`; for your ring that has
@@ -498,7 +508,7 @@ ended, 409 `E_RING_03`. Details: BI-15 Badge & QR Backend Integration.
 | POST | `/connections/requests` | Ask the person on a card, with **exactly one of** `qrToken` (the card was opened by scan), `pincastToken` (the person was reached by your PinCast), `pinName` (opened by Pin name) or `againFor` (one of your own requests), plus `note?` (≤ 200) and, from event mode, `eventId?` (F-25: tagged with the event only while both are at it; the answer never says which). 201 new, 200 yours already pending |
 | GET | `/connections/requests` | `?direction=incoming` or `sent`, paginated; `eventId` with `incoming` only (the event's requests waiting on you), a 400 with `sent`. `source` on Sent is how you addressed the person, never `EVENT`; on Incoming a request from an event you are both at reads `EVENT` |
 | DELETE | `/connections/requests/:id` | Cancel your pending request (204) |
-| POST | `/connections/requests/:id/accept` | `{ ringId, startsAt?, expiresAt? }`: the membership and the connection in one call (201) |
+| POST | `/connections/requests/:id/accept` | **Exactly one of** `rings: [{ ringId, startsAt?, expiresAt? }]`, `ringIds: string[]` or `ringId` (older apps), with top-level `startsAt?` / `expiresAt?` for any ring without its own; 1–20 rings. Every membership and the connection in one transaction, all or none → 201 `{ connection, memberships[], membership }` (`membership` = the first, deprecated) |
 | POST | `/connections/requests/:id/decline` | 200, no body |
 | GET | `/connections/relationship` | `?pinName=`, `?qrToken=` or `?pincastToken=`, exactly one: the card's button, `{ state, requestId }` |
 | GET | `/connections/count` | Your contacts |
@@ -642,8 +652,9 @@ each.
 
 Badge codes are available (see *Badge* above), and so are Connect, Block and
 the relationship by a scanned code or a PinCast token (see *Connections*) and
-PinCast itself (see *PinCast*); the `socialpin.me/q/<token>` web page, the app
-links, the PinCast notifications ("PinCast ended", "pins nearby") and the
+PinCast itself (see *PinCast*). The `socialpin.me/q/<token>` page and the app
+links are built (see *Badge*) but work on phones only once the domain routes
+`/q/*` and `/.well-known/*` to the API; the PinCast notifications ("PinCast ended", "pins nearby") and the
 30-day purge of PinCast results are not yet.
 
 Per-feature client guides (screens → calls, flows, error tables, what is not
@@ -669,3 +680,4 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 - 2026-11-09 · backend local `main` `ebdca36` (not pushed yet; [[BD-14 Connections Backend Delivery]], [[D-10 Connect sends what the requester already has]], [[D-25 A deleted account's connections, requests and blocks end silently]]) · new section *Connections*: the 13 routes F-14 shipped on `1c460b0`, now with `qrToken` on send, block and relationship (the badge resolve's 404, floor and 429). `DELETE /users/me` ends the account's connections, requests and blocks. *Not yet available* no longer lists connections or Connect by scanned code. No new error code.
 - 2026-11-09 · flagged [[Frontend Contract]]: the Frontend API Guide now has a Connections section: 13 routes on backend main (F-14, 1c460b0), with qrToken on POST /connections/requests, POST /blocks and GET /connections/relationship since ebdca36 (local, not pushed yet); DELETE /users/me ends the account's connections, requests and blocks (D-25). The endpoint count and 'not yet available: connections' are out of date (/frontend)
 - 2026-11-09 · backend `main` `14c6916` ([[BD-17 Ring Invitations & Join Backend Delivery]], S-33 S10, S11) · *Joining a ring*: `GET` / `PUT /rings/:ringId/my-card`, `POST /rings/:ringId/leave`, `GET /rings/:ringId/colleagues` (four routes); Shared with me rows gain `myCardRingId` / `myCardRingName`. New code `E_RING_MEMBER_05`. Flagged [[Frontend Contract]] (/frontend).
+- 2026-12-21 · backend local `main` `b9cdcfa` (not pushed; [[BD-18 Badge & QR Backend Delivery]], [[BD-14 Connections Backend Delivery]]) · *Badge*: codes live 60 s (was 24 h), `autoAccept` on the issue and `PATCH /rings/:ringId/qr`, three static codes (`GET` / `POST` / `PATCH /qr/static`, `E_BADGE_02`, `E_BADGE_03`), 10 minutes of grace after a scan, Connect answering `ACCEPTED` on auto-accept, `GET /q/:token` and the app-link files; *Views*: `expiresAt` null for a static code; *Connections*: accept takes `rings[]` or `ringIds[]` (or `ringId`), all or none, and answers `memberships[]`

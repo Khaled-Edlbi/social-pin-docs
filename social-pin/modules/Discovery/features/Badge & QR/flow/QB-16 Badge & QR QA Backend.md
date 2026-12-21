@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/discovery, layer/qa]
 
 # 🧪 Badge & QR · QA Backend
 
+> ⚠ Affected by [[BD-18 Badge & QR Backend Delivery]] (2026-12-21): S-37 S16–S18 shipped on backend local main b9cdcfa: 60 s code with a 15 s reuse margin, scan grace (badge_scans, a reset ends it), auto-accept, three static codes (E_BADGE_02, E_BADGE_03), GET /q/:token and /.well-known files; not run by QA yet
+
 > ⚠ Affected by [[BD-23 Events During Backend Delivery]] (2026-12-01): backend main f8b2e2f: ring_qr_tokens has a purpose (BADGE, PASS); every badge query asks BADGE, so a pass code never resolves as a badge, never revokes it, and is not counted in scanCount. No badge route's shape changed; worth a re-run. For /qa
 
 **Feature:** [[F-18 Badge & QR]] · **Verifies:** [[BD-18 Badge & QR Backend Delivery]] against [[S-37 Badge & QR Story]] and [[FR-18 Badge & QR Frontend Requirements]], with the shapes and errors of [[BI-15 Badge & QR Backend Integration]] · **Verdict:** ✅ Passing · re-run 2026-11-10 · `main @ 3024dcc · localhost:3100, Node 22.22.2` (first run 2026-11-09 on `ebdca36`)
