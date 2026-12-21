@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/connections, layer/qa]
 
 # 🧪 Connections · QA Backend
 
+> ⚠ Affected by [[BD-14 Connections Backend Delivery]] (2026-12-21): S-23 S18 shipped on backend local main b9cdcfa (accept into 1–20 Rings, all or none, E_CONNECTION_REQUEST_05 / E_RING_05 / E_RING_02 write nothing), plus the qrToken grace and acceptOnConnect from F-18; not run by QA yet
+
 > Blocked by default until [[BD-14 Connections Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-14 Connections]] · **Verifies:** [[BD-14 Connections Backend Delivery]] against [[S-23 Connections Story]] and [[FR-14 Connections Frontend Requirements]], with the shapes, errors and rules of [[BI-16 Connections Backend Integration]] · **Verdict:** Passing: B1–B105 on backend `main` `ebdca36` (2026-11-09), B106–B113 on backend local `main` `60a52c3` (2026-12-03), all as expected

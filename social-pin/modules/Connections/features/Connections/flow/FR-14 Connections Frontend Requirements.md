@@ -262,7 +262,7 @@ What the client needs to introduce one connection to another from Connection det
 
 - The s46 list gets **ticks** instead of one pick: my default Ring ticked to start; the button reads **"Accept into {n} Rings"** ("Accept" for one) ([[D-63 Accept puts a person in several Rings at once|D-63]]).
 - The window (*Starts* / *Expires*) applies to every ticked Ring; each Ring's own end still caps it.
-- **Needs:** `POST /connections/requests/:id/accept { ringIds: string[], startsAt?, expiresAt? }` (proposed; `ringId` kept for older apps), **one transaction**: the connection, a membership per Ring, `grantedRingId` the first ticked; **all or none**. → 201 `{ connection, memberships: RingMemberEntity[] }`. ❌ Not available yet: `accept` takes one `ringId` today.
+- **Needs:** `POST /connections/requests/:id/accept { ringIds: string[], startsAt?, expiresAt? }` (proposed; `ringId` kept for older apps), **one transaction**: the connection, a membership per Ring, `grantedRingId` the first ticked; **all or none**. → 201 `{ connection, memberships: RingMemberEntity[] }`. ✅ on backend local `main` `b9cdcfa`, with `membership` (the first) kept and `rings: [{ ringId, startsAt?, expiresAt? }]` for a window per Ring ([[BI-16 Connections Backend Integration|BI-16]]).
 - A Ring among them gone or not mine: the whole accept is refused (404 `E_RING_02` / 403 `E_RING_05`) and nothing is made; the app refetches the Rings and keeps the other ticks. Already a member of one of them: counted as done, as for one Ring.
 - Until it ships, the app sends the first ticked Ring only and adds the rest with `POST /rings/:ringId/members { userId }` after the 201 (not one transaction): the backend's choice whether that stopgap is acceptable.
 
@@ -338,11 +338,11 @@ What the client needs to introduce one connection to another from Connection det
 | **Introduce two of my connections**, no Ring name or id, one open per pair, quietly refused for a blocked pair | `POST /connections/introductions { userId, toUserId, note? }` (proposed) | ❌ | S-23 Introduce · [[D-38 Introduce is in the MVP\|D-38]] (MVP) |
 | What the two people introduced see | — (with the story's answer) | ❌ | S-23 Introduce · [[FR-39 Notifications Frontend Requirements\|FR-39]] |
 | Push on request and accept | — | ❌ | S3, S7 · [[FR-39 Notifications Frontend Requirements\|FR-39]] |
-| Accept into several Rings at once, all or none | `POST /connections/requests/:id/accept { ringIds[], startsAt?, expiresAt? }` → `{ connection, memberships[] }` (proposed) | ❌ (one `ringId` today) | S18 · [[D-63 Accept puts a person in several Rings at once\|D-63]] |
+| Accept into several Rings at once, all or none | `POST /connections/requests/:id/accept { ringIds[], startsAt?, expiresAt? }`, or `{ rings: [{ ringId, startsAt?, expiresAt? }] }` for a window per Ring → `{ connection, memberships[], membership }` | ✅ (backend local `main` `b9cdcfa`, [[BI-16 Connections Backend Integration\|BI-16]]) | S18 · [[D-63 Accept puts a person in several Rings at once\|D-63]] |
 | Delete a request: a decline sent at once, shown as declined | `POST /connections/requests/:id/decline` | ✅ | S19 · [[D-64 A deleted request shows as declined\|D-64]] |
 | Who shares with me but isn't in my Rings, and their id | `GET /rings/shared-with-me` → `userId`, `inMyRings` (proposed) | ❌ | S20 · [[D-65 Add back places them straight into your Ring\|D-65]] |
 | Add them back into my Rings | `POST /rings/:ringId/members { userId }` | ✅ | S20 · D-65 |
-| Connect by a code with auto-accept on: accepted at once | `POST /connections/requests { qrToken }` → `status: "ACCEPTED"` (proposed) | ❌ | [[S-37 Badge & QR Story\|Badge & QR · S17]] · D-60 · [[FR-18 Badge & QR Frontend Requirements\|FR-18]] |
+| Connect by a code with auto-accept on: accepted at once | `POST /connections/requests { qrToken }` → `status: "ACCEPTED"` | ✅ (`b9cdcfa`) | [[S-37 Badge & QR Story\|Badge & QR · S17]] · D-60 · [[FR-18 Badge & QR Frontend Requirements\|FR-18]] |
 | Photos | signed links | ✅ (not on Blocked people) | D-16 |
 
 ## Behaviour expectations
@@ -385,7 +385,7 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] puts `ErrorCode` o
 The story is approved and its open questions are decided (D-24 to D-29), so this list isn't blocked by it. Rows wait on:
 
 - **Introduce** (s47): in the MVP ([[D-38 Introduce is in the MVP]]); the route is ❌ and what the two people see waits on [[S-23 Connections Story]]'s answer. The new rows are for the backend to take as `pending` on [[BD-14 Connections Backend Delivery]] (its delivery is done).
-- **Auto-accept on the badge** (s34): defined by D-60; Connect answering accepted is ❌ ([[S-37 Badge & QR Story|Badge & QR · S17]]).
+- **Auto-accept on the badge** (s34): defined by D-60; Connect answering accepted is ✅ on backend local `main` `b9cdcfa` ([[S-37 Badge & QR Story|Badge & QR · S17]]).
 - [[S-23 Connections Story|Connections · S18, S20]]: `ringIds` on accept, and `userId` / `inMyRings` on Shared with me. The new rows are for the backend to take as `pending` on [[BD-14 Connections Backend Delivery|BD-14]].
 - [[S-37 Badge & QR Story|Badge & QR · S13–S18]]: `GET /views/qr/:token`. Scanning, and *Connect* or *Block* after a scan.
 - [[S-89 Gemma AI Story|Gemma AI · S7]]: the suggested Ring on s46.
@@ -402,3 +402,4 @@ The story is approved and its open questions are decided (D-24 to D-29), so this
 
 - 2026-12-21 · flagged [[BD-14 Connections Backend Delivery]]: S-23 S18 (ringIds on accept, all or none), S19 (delete is decline, no new route), S20 (userId and inMyRings on GET /rings/shared-with-me) and Connect accepted on auto-accept (S-37 S17) added; set ready for review: take as pending
 - 2026-12-21 · `tickets/backend/M-02-connections/F-14-connections/FR-14-accepted` · approved by the backend (khaled): S18, S19 and S20 match D-63, D-64 and D-65. S19 needs nothing: `POST /connections/requests/:id/decline` has no undo hold of its own and the requester sees `DECLINED` (`main` `f288a31`). Add back by `POST /rings/:ringId/members` needs no change ([[BD-09 Ring Members Backend Delivery|BD-09]]): no prior connection is required, a block either way is refused (409 `E_RING_MEMBER_04`), the membership is placed. The stopgap for S18 (first Ring on accept, the rest by the members route) is acceptable until `ringIds` ships. The asks are `pending` on [[BD-14 Connections Backend Delivery]], Introduce (D-38) with them
+- 2026-12-21 · `docs/backend/M-02-connections/F-14-connections/BD-14-shipped` · S18 (`ringIds[]`, or `rings[]` with a window per Ring, all or none, `memberships[]`) and Connect by `qrToken` answering `ACCEPTED` on auto-accept ✅ on backend local `main` `b9cdcfa` (not pushed); the S18 stopgap is no longer needed. S20 and Introduce stay ❌. Shapes in [[BI-16 Connections Backend Integration]]
