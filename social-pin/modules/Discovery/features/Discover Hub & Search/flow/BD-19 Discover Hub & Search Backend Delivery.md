@@ -17,6 +17,8 @@ tags: [backend-delivery, backend-delivery/done, module/discovery, layer/backend]
 
 # ✅ Discover Hub & Search · Backend Delivery
 
+> ⚠ Affected by [[FR-19 Discover Hub & Search Frontend Requirements]] (2026-12-21): S-42 S8: confirm what q matches on GET /events?view=discover (part of the name from 3 letters?); canOpenCard true for a stranger whose Core Ring switch is on (S-15 S9); set ready for review: take as pending
+
 > ⚠ Affected by [[S-42 Discover Hub & Search Story]] (2026-12-21): S8: suggestions read GET /events?view=discover&q=&limit=3; confirm q matches part of an event's name from 3 letters (the small backend part)
 
 > ⚠ Affected by [[D-62 Signed-in people may open a stranger's Core Ring]] (2026-12-21): canOpenCard is true for strangers whose Core Ring switch is on
