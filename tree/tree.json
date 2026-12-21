@@ -6942,6 +6942,7 @@
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
+        "qa-backend:badge-qr",
         "task:B-35"
       ],
       "owner": "feature:badge-qr"
