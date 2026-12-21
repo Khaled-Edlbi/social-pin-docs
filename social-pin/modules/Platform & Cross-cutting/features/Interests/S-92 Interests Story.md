@@ -6,8 +6,8 @@ feature: interests
 status: approved
 scope: feature
 screens: [s07, s71]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 related: ["S-02 Auth & Sign-up Story"]
 created: 2026-10-18
@@ -17,7 +17,7 @@ tags: [story, story/approved, module/platform, layer/business]
 
 # Interests · User Story
 
-**Feature:** [[F-37 Interests]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-37 Interests Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-37 Interests]] · **Status:** Approved 2026-12-21 by Omar Fostok (S1 wording for sign-up; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-37 Interests Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 During onboarding, and later from Me, the user picks a few interests from a fixed vocabulary. Nobody else ever sees them; they exist so search and Smart Match can find the right people. The vocabulary is seeded and the tables exist; there is no endpoint to read or save a selection.
 
