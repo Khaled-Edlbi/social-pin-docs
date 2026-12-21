@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/discovery, layer/fronte
 
 # ✅ Badge & QR · Frontend Delivery
 
+> ⚠ Affected by [[BD-18 Badge & QR Backend Delivery]] (2026-12-21): S-37 S16–S18 on backend local main b9cdcfa: codes live 60 s (redraw at expiresAt), 10 minutes of grace after a scan (same qrToken), autoAccept on the issue and PATCH /rings/:ringId/qr, Connect answers ACCEPTED, GET/POST/PATCH /qr/static (E_BADGE_02, E_BADGE_03), expiresAt null for a static code, GET /q/:token and the app-link files (BI-15)
+
 > ⚠ Affected by [[S-53 Events During Story]] (2026-11-30): rewritten as S1–S7; the old parts moved: S8 exhibitors → S3, S9 the pass → S2, S10 floor map → S4, S11 catalogue → S5, S12 lounges and upgrades → S7. Repoint the links that name Events During · S8–S12. For /frontend
 
 **Feature:** [[F-18 Badge & QR]] · **Status:** Done · **Built from:** [[BI-15 Badge & QR Backend Integration]] · **Against:** [[S-37 Badge & QR Story]] · **Requirements:** [[FR-18 Badge & QR Frontend Requirements]] · **QA:** [[Badge & QR QA Frontend]]
