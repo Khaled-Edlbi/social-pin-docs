@@ -15,6 +15,8 @@ tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 
 # ✅ Rings · Backend Delivery
 
+> ⚠ Affected by [[FR-11 Rings Frontend Requirements]] (2026-12-21): S-18 S10 (registration names the default Ring Core) and S11 (meta.ringLimit on GET /rings, a new error code on POST /rings and /copy) added; set ready for review: take as pending
+
 > ⚠ Affected by [[D-57 Five Rings you made yourself, no paid extra in the MVP]] (2026-12-21): five Rings you made yourself: a count check in POST /rings and POST /rings/:id/copy (own, active, non-event, non-company Rings) with a new error code
 
 > ⚠ Affected by [[D-66 The default Ring is called the Core Ring]] (2026-12-21): the name registration gives the default Ring is Core (was Public)
