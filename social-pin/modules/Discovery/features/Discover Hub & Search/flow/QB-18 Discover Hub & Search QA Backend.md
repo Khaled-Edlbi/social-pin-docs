@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/discovery, layer/qa]
 
 # 🧪 Discover Hub & Search · QA Backend
 
+> ⚠ Affected by [[BD-19 Discover Hub & Search Backend Delivery]] (2026-12-21): canOpenCard for a stranger with the Core Ring switch on shipped on backend local main 312cff2 (resolveCoreRingsOpenTo; e2e added in 0f7a1c2); not run by QA yet
+
 **Feature:** [[F-19 Discover Hub & Search]] · **Verifies:** [[BD-19 Discover Hub & Search Backend Delivery]] against [[S-42 Discover Hub & Search Story]] and [[FR-19 Discover Hub & Search Frontend Requirements]], with the calls and errors of [[BI-19 Discover Hub & Search Backend Integration]] · **Verdict:** ✅ Passing · 2026-11-25 · backend `main @ 198d76f` · 63 of 63 rows as expected; B43 passes, [[B-30 Connect from a Discover search row is refused for a person you can't already open|B-30]] closed
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
