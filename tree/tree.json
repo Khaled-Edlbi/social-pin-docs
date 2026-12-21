@@ -151435,7 +151435,7 @@
       "deadline": null,
       "depends": [],
       "dir": "social-pin/modules/Identity Core/features/Auth & Sign-up",
-      "effectiveStatus": "done",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "auth",
       "foundOn": null,
@@ -151487,11 +151487,12 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 2,
         "delivered": 2,
         "done": 11,
         "passing": 2,
-        "verified": 3
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -167761,20 +167762,20 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 10,
+        "approved": 11,
         "blocked": 4,
         "current": 2,
         "decided": 15,
         "delivered": 14,
-        "done": 47,
+        "done": 46,
         "draft": 2,
-        "in-progress": 10,
+        "in-progress": 11,
         "missing": 14,
         "needs-decision": 1,
         "partial": 7,
         "passing": 13,
         "ready": 5,
-        "verified": 18
+        "verified": 17
       },
       "scope": null,
       "screens": [],
@@ -184425,7 +184426,7 @@
       "release": null,
       "releases": [
         {
-          "done": 3,
+          "done": 2,
           "id": "mvp",
           "partial": 0,
           "total": 28
@@ -184450,15 +184451,15 @@
         }
       ],
       "rollup": {
-        "approved": 55,
+        "approved": 56,
         "blocked": 21,
         "current": 10,
         "decided": 62,
         "delivered": 19,
-        "done": 61,
+        "done": 60,
         "draft": 23,
         "failing": 2,
-        "in-progress": 64,
+        "in-progress": 65,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
@@ -184466,7 +184467,7 @@
         "ready": 8,
         "reference": 32,
         "todo": 10,
-        "verified": 65
+        "verified": 64
       },
       "scope": null,
       "screens": [],
@@ -184814,7 +184815,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "verified",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "auth",
       "foundOn": null,
@@ -184925,11 +184926,11 @@
         "s68",
         "s75"
       ],
-      "status": "verified",
+      "status": "approved",
       "summary": "A person arrives with nothing but an email address or a phone number and leaves with a working identity: an active account, a Pin name, a default Ring and its projection. Coming back later costs…",
       "tags": [
         "story",
-        "story/verified",
+        "story/approved",
         "module/identity",
         "layer/business"
       ],
