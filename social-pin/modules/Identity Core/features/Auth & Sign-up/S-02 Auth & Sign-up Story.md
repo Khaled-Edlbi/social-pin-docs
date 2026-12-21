@@ -3,21 +3,21 @@ id: S-02
 type: story
 module: identity
 feature: auth
-status: verified
+status: approved
 scope: feature
 screens: [s01, s02, s03, s06, s07, s08, s68, s75]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 related: ["D-06 Yearly rename, old name freed, case-insensitive", "D-01 Code-only login", "FR-02 Auth & Sign-up Frontend Requirements", "F-05 Onboarding Imports", "F-37 Interests", "S-14 Profiles & Pin Name Story", "S-08 Onboarding Imports Story", "S-18 Rings Story", "S-92 Interests Story", "S-19 View As & Pin Views Story"]
 created: 2026-10-18
 updated: 2026-12-21
-tags: [story, story/verified, module/identity, layer/business]
+tags: [story, story/approved, module/identity, layer/business]
 ---
 
 # Auth & Sign-up · User Story
 
-**Feature:** [[F-02 Auth & Sign-up]] · **Status:** Fulfilled 2026-11-23 (approved 2026-10-25 by khaled; QB-05 and QF-05 passing, nothing pending) · **Frontend Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
+**Feature:** [[F-02 Auth & Sign-up]] · **Status:** Approved 2026-12-21 by Omar Fostok (S7, S8 added; S1–S6 fulfilled 2026-11-23, approved 2026-10-25 by khaled, QB-05 and QF-05 passing) · **Frontend Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
 
 A person arrives with nothing but an email address or a phone number and leaves with a working identity: an active account, a Pin name, a default Ring and its projection. Coming back later costs them one code, never a password. The welcome screen's promise, *"We send a one-time code. No password to remember"*, is the whole contract ([[ND-01 Passwordless login]], decided 2026-10-15).
 
