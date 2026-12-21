@@ -6893,6 +6893,7 @@
         "feature:error-contract",
         "feature:onboarding-imports",
         "feature:profiles",
+        "feature:rings",
         "project:frontend-passwordless-migration",
         "project:status-report-2026-10-15",
         "task:B-05"
@@ -6912,6 +6913,7 @@
         "qa-backend:auth",
         "story:onboarding-imports",
         "story:profiles",
+        "story:rings",
         "task:B-05"
       ],
       "owner": "feature:auth"
@@ -10663,7 +10665,7 @@
     },
     "concepts": 499,
     "decisions": 64,
-    "edges": 15571,
+    "edges": 15606,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -31212,6 +31214,7 @@
         "E_RING_09",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
+        "POST /rings",
         "POST /rings/:id/copy",
         "POST /rings/:id/default"
       ]
@@ -38251,7 +38254,8 @@
       "kind": "related",
       "to": "story:rings",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /rings"
       ]
     },
     {
@@ -44893,6 +44897,7 @@
         "E_RING_09",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
+        "POST /rings",
         "POST /rings/:id/copy",
         "POST /rings/:id/default"
       ]
@@ -45398,14 +45403,6 @@
       "from": "backend-integration:view-as",
       "kind": "related",
       "to": "story:ring-invitations",
-      "via": [
-        "GET /rings/shared-with-me"
-      ]
-    },
-    {
-      "from": "backend-integration:view-as",
-      "kind": "related",
-      "to": "story:rings",
       "via": [
         "GET /rings/shared-with-me"
       ]
@@ -52278,7 +52275,10 @@
     {
       "from": "frontend-delivery:files",
       "kind": "related",
-      "to": "story:rings"
+      "to": "story:rings",
+      "via": [
+        "POST /rings"
+      ]
     },
     {
       "from": "frontend-delivery:files",
@@ -54756,7 +54756,10 @@
       "kind": "related",
       "to": "story:rings",
       "via": [
-        "E_RING_09"
+        "E_RING_09",
+        "POST /rings",
+        "POST /rings/:id/copy",
+        "POST /rings/:id/default"
       ]
     },
     {
@@ -56607,16 +56610,6 @@
     {
       "from": "frontend-requirements:companies",
       "kind": "related",
-      "to": "story:rings",
-      "via": [
-        "GET /rings",
-        "GET /rings/shared-with-me",
-        "PATCH /rings/:id"
-      ]
-    },
-    {
-      "from": "frontend-requirements:companies",
-      "kind": "related",
       "to": "story:view-as",
       "via": [
         "GET /views/ring/:ringId"
@@ -58192,7 +58185,8 @@
       "to": "story:rings",
       "via": [
         "GET /rings",
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings"
       ]
     },
     {
@@ -63365,6 +63359,14 @@
     {
       "from": "frontend-requirements:profiles",
       "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "frontend-requirements:profiles",
+      "kind": "related",
       "to": "task:B-02",
       "via": [
         "GET /profiles"
@@ -64183,7 +64185,8 @@
       "kind": "related",
       "to": "story:rings",
       "via": [
-        "GET /rings/shared-with-me"
+        "GET /rings/shared-with-me",
+        "POST /rings/:id/default"
       ]
     },
     {
@@ -66578,7 +66581,9 @@
       "via": [
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
-        "POST /rings"
+        "POST /rings",
+        "POST /rings/:id/copy",
+        "POST /rings/:id/default"
       ]
     },
     {
@@ -70245,6 +70250,14 @@
       "via": [
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
+      "to": "story:rings",
+      "via": [
         "POST /auth/complete-registration"
       ]
     },
@@ -74773,14 +74786,6 @@
       "to": "story:ring-access",
       "via": [
         "E_RING_05",
-        "PATCH /rings/:id"
-      ]
-    },
-    {
-      "from": "qa-backend:delegated-admins",
-      "kind": "related",
-      "to": "story:rings",
-      "via": [
         "PATCH /rings/:id"
       ]
     },
@@ -81762,6 +81767,14 @@
     {
       "from": "qa-backend:profiles",
       "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "qa-backend:profiles",
+      "kind": "related",
       "to": "story:view-as",
       "via": [
         "GET /views/pin/:pinName"
@@ -82699,6 +82712,7 @@
         "DELETE /rings/:id",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id",
+        "POST /rings/:id/copy",
         "POST /rings/:id/default"
       ]
     },
@@ -87998,7 +88012,8 @@
       "kind": "related",
       "to": "story:rings",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -92779,6 +92794,63 @@
     {
       "from": "story:rings",
       "kind": "related",
+      "to": "backend-delivery:auth",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-delivery:event-ring-auto",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-integration:auth",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-integration:profiles",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-integration:ring-projection",
+      "via": [
+        "POST /rings/:id/copy"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-integration:view-as",
+      "via": [
+        "GET /rings/shared-with-me",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
       "to": "decision:D-04"
     },
     {
@@ -92814,7 +92886,220 @@
     {
       "from": "story:rings",
       "kind": "related",
+      "to": "decision:D-40"
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "decision:D-57",
+      "via": [
+        "POST /rings",
+        "POST /rings/:id/copy"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "decision:D-66",
+      "via": [
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "frontend-delivery:auth",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "frontend-requirements:auth",
+      "via": [
+        "POST /auth/complete-registration",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "frontend-requirements:companies",
+      "via": [
+        "GET /rings",
+        "GET /rings/shared-with-me",
+        "PATCH /rings/:id",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "frontend-requirements:error-contract",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "frontend-requirements:event-ring-auto",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "frontend-requirements:onboarding-imports",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "needs-decision:ND-05",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "needs-decision:ND-57",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "needs-decision:ND-66",
+      "via": [
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "POST /rings/:id/copy"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "POST /rings",
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "project:spec-map",
+      "via": [
+        "POST /rings",
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "project:status-report-2026-10-15",
+      "via": [
+        "POST /auth/complete-registration",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "qa-backend:companies",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "qa-backend:delegated-admins",
+      "via": [
+        "PATCH /rings/:id",
+        "POST /rings/:id/copy",
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "qa-backend:ring-projection",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "qa-backend:view-as",
+      "via": [
+        "POST /rings",
+        "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "story:companies",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
       "to": "story:connections"
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "story:event-ring-auto",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "story:exhibitor",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "story:files",
+      "via": [
+        "POST /rings"
+      ]
     },
     {
       "from": "story:rings",
@@ -92824,17 +93109,52 @@
     {
       "from": "story:rings",
       "kind": "related",
+      "to": "story:meetings",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "story:onboarding-imports",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "story:profiles",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
       "to": "story:ring-invitations"
     },
     {
       "from": "story:rings",
       "kind": "related",
-      "to": "story:ring-projection"
+      "to": "story:ring-projection",
+      "via": [
+        "POST /rings/:id/default"
+      ]
     },
     {
       "from": "story:rings",
       "kind": "related",
       "to": "story:view-as"
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "task:B-17",
+      "via": [
+        "POST /rings"
+      ]
     },
     {
       "from": "story:tickets-registration",
@@ -93784,6 +94104,14 @@
       "from": "task:B-05",
       "kind": "related",
       "to": "story:profiles",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "task:B-05",
+      "kind": "related",
+      "to": "story:rings",
       "via": [
         "POST /auth/complete-registration"
       ]
@@ -95962,7 +96290,8 @@
       "kind": "related",
       "to": "story:rings",
       "via": [
-        "PATCH /rings/:id"
+        "PATCH /rings/:id",
+        "POST /rings"
       ]
     },
     {
@@ -104445,6 +104774,7 @@
       "via": [
         "GET /rings",
         "GET /rings/:id/projection",
+        "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /rings"
       ]
@@ -109850,7 +110180,8 @@
         "DELETE /rings/:id",
         "E_RING_01",
         "E_RING_02",
-        "E_RING_04"
+        "E_RING_04",
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -113540,6 +113871,14 @@
     {
       "from": "feature:onboarding-imports",
       "kind": "shares",
+      "to": "feature:rings",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "feature:onboarding-imports",
+      "kind": "shares",
       "to": "feature:view-as",
       "via": [
         "PATCH /profiles/:id"
@@ -115221,7 +115560,8 @@
       "kind": "shares",
       "to": "feature:rings",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -116939,6 +117279,7 @@
       "kind": "shares",
       "to": "project:frontend-passwordless-migration",
       "via": [
+        "POST /auth/complete-registration",
         "POST /auth/login"
       ]
     },
@@ -116975,6 +117316,7 @@
         "GET /rings",
         "GET /rings/shared-with-me",
         "GET /views/ring/:ringId",
+        "POST /auth/complete-registration",
         "POST /rings",
         "POST /rings/:id/disposition"
       ]
@@ -116993,6 +117335,14 @@
       "to": "task:B-02",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "feature:rings",
+      "kind": "shares",
+      "to": "task:B-05",
+      "via": [
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -124381,11 +124731,6 @@
     {
       "from": "decision:D-57",
       "kind": "wikilink",
-      "to": "story:rings"
-    },
-    {
-      "from": "decision:D-57",
-      "kind": "wikilink",
       "to": "story:subscription"
     },
     {
@@ -124587,11 +124932,6 @@
       "from": "decision:D-66",
       "kind": "wikilink",
       "to": "story:companies"
-    },
-    {
-      "from": "decision:D-66",
-      "kind": "wikilink",
-      "to": "story:rings"
     },
     {
       "from": "feature:account",
@@ -129874,11 +130214,6 @@
       "to": "story:ring-members"
     },
     {
-      "from": "story:companies",
-      "kind": "wikilink",
-      "to": "story:rings"
-    },
-    {
       "from": "story:connections",
       "kind": "wikilink",
       "to": "backend-integration:ring-access"
@@ -130087,11 +130422,6 @@
       "from": "story:files",
       "kind": "wikilink",
       "to": "story:linked-accounts"
-    },
-    {
-      "from": "story:files",
-      "kind": "wikilink",
-      "to": "story:rings"
     },
     {
       "from": "story:files",
@@ -130337,11 +130667,6 @@
       "from": "story:rings",
       "kind": "wikilink",
       "to": "story:delegated-admins"
-    },
-    {
-      "from": "story:rings",
-      "kind": "wikilink",
-      "to": "story:profiles"
     },
     {
       "from": "story:subscription",
@@ -133329,6 +133654,7 @@
         "backend-integration:profiles",
         "frontend-requirements:profiles",
         "qa-backend:profiles",
+        "story:rings",
         "frontend-requirements:companies"
       ],
       "release": "mvp",
@@ -135156,6 +135482,7 @@
         "backend-delivery:ring-members",
         "frontend-delivery:ring-members",
         "backend-delivery:ring-projection",
+        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
@@ -138601,6 +138928,7 @@
         "qa-backend:ring-projection",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -139052,7 +139380,8 @@
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "frontend-requirements:profiles",
-        "qa-backend:profiles"
+        "qa-backend:profiles",
+        "story:rings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -142931,6 +143260,7 @@
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -143491,7 +143821,8 @@
         "story:delegated-admins",
         "backend-integration:ring-invitations",
         "qa-backend:ring-invitations",
-        "project:frontend-api-guide"
+        "project:frontend-api-guide",
+        "story:rings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -143922,6 +144253,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "decision:D-02",
         "decision:D-05",
         "decision:D-16",
@@ -143971,7 +144303,6 @@
         "story:counts",
         "backend-delivery:rings",
         "frontend-delivery:rings",
-        "story:rings",
         "frontend-requirements:meetings",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -147030,6 +147361,7 @@
         "frontend-requirements:events-during",
         "qa-backend:events-during",
         "story:events-during",
+        "story:rings",
         "frontend-delivery:app-shell",
         "frontend-delivery:notifications"
       ],
@@ -147474,7 +147806,8 @@
         "backend-integration:post-event",
         "frontend-delivery:post-event",
         "frontend-requirements:post-event",
-        "qa-backend:post-event"
+        "qa-backend:post-event",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -148300,7 +148633,8 @@
         "backend-delivery:rings",
         "backend-integration:rings",
         "frontend-requirements:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -148910,7 +149244,8 @@
         "story:ring-projection",
         "backend-delivery:rings",
         "backend-integration:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -154273,6 +154608,7 @@
         "frontend-requirements:ring-members",
         "frontend-requirements:ring-projection",
         "qa-backend:rings",
+        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
@@ -159117,6 +159453,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
@@ -159641,6 +159978,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -159687,7 +160025,6 @@
         "story:counts",
         "story:ring-projection",
         "frontend-delivery:rings",
-        "story:rings",
         "frontend-delivery:app-shell",
         "frontend-requirements:app-shell",
         "frontend-requirements:cleanup-jobs",
@@ -160736,6 +161073,7 @@
         "frontend-requirements:profiles",
         "qa-backend:profiles",
         "qa-backend:rings",
+        "story:rings",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "story:error-contract",
@@ -161035,6 +161373,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
@@ -162449,6 +162788,7 @@
         "frontend-requirements:profiles",
         "qa-backend:profiles",
         "qa-backend:ring-projection",
+        "story:rings",
         "frontend-requirements:companies"
       ],
       "release": "mvp",
@@ -163411,6 +163751,7 @@
         "backend-delivery:auth",
         "qa-backend:ring-projection",
         "qa-backend:view-as",
+        "story:rings",
         "frontend-requirements:error-contract",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
@@ -166072,7 +166413,8 @@
         "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
         "frontend-requirements:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -169666,7 +170008,8 @@
         "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
         "frontend-requirements:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -170340,7 +170683,8 @@
         "qa-backend:ring-access",
         "frontend-requirements:ring-projection",
         "backend-integration:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -171603,6 +171947,7 @@
         "frontend-delivery:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -171763,6 +172108,7 @@
         "frontend-delivery:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -171847,6 +172193,7 @@
         "backend-integration:profiles",
         "frontend-requirements:profiles",
         "qa-backend:profiles",
+        "story:rings",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "frontend-requirements:error-contract",
@@ -172541,6 +172888,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -172666,6 +173014,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -173101,6 +173450,7 @@
         "story:onboarding-imports",
         "frontend-requirements:profiles",
         "story:profiles",
+        "story:rings",
         "frontend-requirements:error-contract",
         "task:B-01",
         "needs-decision:ND-20",
@@ -173618,6 +173968,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "backend-delivery:companies",
@@ -174250,6 +174601,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "backend-delivery:companies",
@@ -174288,7 +174640,6 @@
         "needs-decision:ND-46",
         "story:ring-access",
         "frontend-delivery:rings",
-        "story:rings",
         "frontend-requirements:ring-invitations",
         "backend-delivery:events-before",
         "frontend-requirements:events-before",
@@ -177040,6 +177391,7 @@
         "story:files",
         "task:B-05",
         "story:onboarding-imports",
+        "story:rings",
         "frontend-requirements:error-contract",
         "feature:discover-hub",
         "task:B-28",
@@ -177910,7 +178262,8 @@
         "project:docs-tree",
         "project:api-conventions",
         "project:ring-access-model",
-        "project:frontend-agent-prompt"
+        "project:frontend-agent-prompt",
+        "story:rings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -178418,6 +178771,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -179012,6 +179366,7 @@
         "backend-integration:profiles",
         "frontend-requirements:profiles",
         "story:profiles",
+        "story:rings",
         "qa-backend:events-before",
         "frontend-requirements:app-shell",
         "frontend-requirements:devices",
@@ -179063,7 +179418,6 @@
         "backend-integration:rings",
         "frontend-delivery:rings",
         "frontend-requirements:rings",
-        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-delivery:app-shell",
@@ -183070,6 +183424,7 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -184104,6 +184459,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-requirements:companies",
@@ -184471,6 +184827,7 @@
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "backend-delivery:companies",
         "backend-integration:companies",
         "qa-backend:companies",
@@ -184718,6 +185075,7 @@
         "qa-backend:ring-projection",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "story:rings",
         "frontend-delivery:view-as",
         "qa-backend:view-as",
         "qa-frontend:delegated-admins"
@@ -185029,7 +185387,8 @@
         "backend-delivery:rings",
         "backend-integration:rings",
         "frontend-requirements:rings",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "story:rings"
       ],
       "release": null,
       "resolution": null,
@@ -185211,7 +185570,8 @@
         "story:photo-library",
         "frontend-requirements:profiles",
         "qa-backend:profiles",
-        "story:profiles"
+        "story:profiles",
+        "story:rings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -185895,6 +186255,7 @@
         "feature:badge-qr",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
+        "story:rings",
         "frontend-requirements:companies",
         "story:companies"
       ],
@@ -186455,6 +186816,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "task:B-05",
         "task:B-13",
         "task:B-14",
         "task:B-15",
@@ -186473,6 +186835,7 @@
         "backend-delivery:post-event",
         "backend-integration:post-event",
         "story:post-event",
+        "qa-backend:auth",
         "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
@@ -186482,6 +186845,8 @@
         "qa-frontend:counts",
         "frontend-delivery:files",
         "qa-backend:photo-library",
+        "frontend-requirements:profiles",
+        "qa-backend:profiles",
         "backend-delivery:ring-access",
         "frontend-delivery:ring-access",
         "frontend-requirements:ring-access",
@@ -186510,14 +186875,48 @@
         "decision:D-28",
         "decision:D-35",
         "story:view-as",
+        "decision:D-66",
+        "decision:D-57",
+        "decision:D-45",
+        "decision:D-40",
+        "task:B-17",
+        "needs-decision:ND-05",
+        "needs-decision:ND-57",
+        "backend-delivery:event-ring-auto",
+        "frontend-requirements:event-ring-auto",
+        "story:event-ring-auto",
+        "story:exhibitor",
+        "frontend-requirements:auth",
+        "story:files",
+        "qa-backend:ring-projection",
+        "backend-delivery:view-as",
         "backend-integration:view-as",
+        "qa-backend:view-as",
+        "story:meetings",
+        "frontend-requirements:companies",
+        "qa-backend:companies",
+        "story:companies",
+        "project:spec-map",
+        "project:status-report-2026-10-15",
+        "project:frontend-contract",
+        "backend-integration:ring-projection",
+        "qa-backend:delegated-admins",
+        "project:frontend-api-guide",
+        "needs-decision:ND-66",
+        "backend-delivery:auth",
+        "backend-integration:auth",
+        "frontend-delivery:auth",
+        "frontend-requirements:onboarding-imports",
+        "story:onboarding-imports",
+        "backend-integration:profiles",
+        "story:profiles",
+        "frontend-requirements:error-contract",
+        "project:frontend-passwordless-migration",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
-        "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
-        "qa-backend:delegated-admins",
         "backend-delivery:ring-invitations",
         "backend-integration:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -186552,7 +186951,7 @@
       "task": null,
       "title": "S-18 Rings Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "story:sponsors": {
       "affects": [],
@@ -187359,6 +187758,7 @@
         "backend-integration:profiles",
         "frontend-requirements:profiles",
         "story:profiles",
+        "story:rings",
         "frontend-requirements:error-contract",
         "project:status-report-2026-10-15",
         "project:frontend-passwordless-migration",
@@ -188635,7 +189035,8 @@
         "qa-backend:delegated-admins",
         "qa-backend:pincast",
         "qa-backend:event-ring-auto",
-        "qa-backend:photo-library"
+        "qa-backend:photo-library",
+        "story:rings"
       ],
       "release": "mvp",
       "resolution": "fixed",

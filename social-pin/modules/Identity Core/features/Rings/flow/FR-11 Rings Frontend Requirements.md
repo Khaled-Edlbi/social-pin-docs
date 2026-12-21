@@ -19,6 +19,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 # Rings · Frontend Requirements
 
+> ⚠ Affected by [[S-18 Rings Story]] (2026-12-21): S10 The Core Ring and S11 Ring limit ('4 of 5 Rings', the 5 of 5 sheet, a new error code) written and approved: add the rows
+
 > ⚠ Affected by [[D-57 Five Rings you made yourself, no paid extra in the MVP]] (2026-12-21): five Rings you made yourself: the count on My Rings ("4 of 5 Rings") and the limit sheet
 
 > ⚠ Affected by [[D-66 The default Ring is called the Core Ring]] (2026-12-21): the default Ring is called the Core Ring: "Public" becomes "Core" in the copy
