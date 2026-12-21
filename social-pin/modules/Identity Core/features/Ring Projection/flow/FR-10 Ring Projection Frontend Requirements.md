@@ -11,7 +11,7 @@ approvedAt: 2026-11-05
 owner: "Omar Fostok"
 depends: ["S-17 Ring Projection Story"]
 affects: ["BD-10 Ring Projection Backend Delivery"]
-related: ["BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-55 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
+related: ["BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-66 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
 created: 2026-10-18
 updated: 2026-12-21
 tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
@@ -53,7 +53,7 @@ What the client needs from the backend to build the "what this Ring shows" edito
 
 ### [[Screen Index#s24|s24]] Edit · what it shows, on the Core Ring (S11)
 
-- Needs: whether the Ring being edited is the default Ring, called the **Core Ring** ([[D-55 The default Ring is called the Core Ring]]): `isDefault` on the Ring.
+- Needs: whether the Ring being edited is the default Ring, called the **Core Ring** ([[D-66 The default Ring is called the Core Ring]]): `isDefault` on the Ring.
 - On the default Ring only, never on another Ring:
   - a notice above the switches: **"Only what you'd show a stranger"** · "This Ring is public. Put your phone, email and photos in a Ring you give to people you know.";
   - the editor's subtitle reads "Seen by everyone who scans you";
@@ -116,7 +116,7 @@ What the client needs from the backend to build the "what this Ring shows" edito
 | Display the photo and attachments: a signed `avatarUrl` and a signed `url` per attachment on the owner projection, valid 15 minutes | `GET /rings/:ringId/projection` → `avatarUrl`, `attachments[].url` | ✅ | [[D-16 Files load from signed links that expire in 15 minutes]] (decided) |
 | Widgets add / edit / remove | — | ❌ | [[S-20 Widgets Story\|Widgets · S6]], [[S-20 Widgets Story\|Widgets · S7]] |
 | Member count on s14 | `GET /rings/:id` → `memberCount` | ✅ | [[S-03 Counts Story\|Counts · S6–S10]] |
-| Know whether the Ring edited is the default (Core) Ring, for the S11 notice and warnings | `GET /rings/:id` / `GET /rings` → `isDefault` | ✅ | [[S-17 Ring Projection Story\|Ring Projection · S11]] ([[D-55 The default Ring is called the Core Ring\|D-55]]) |
+| Know whether the Ring edited is the default (Core) Ring, for the S11 notice and warnings | `GET /rings/:id` / `GET /rings` → `isDefault` | ✅ | [[S-17 Ring Projection Story\|Ring Projection · S11]] ([[D-66 The default Ring is called the Core Ring\|D-66]]) |
 
 ## Behaviour expectations
 

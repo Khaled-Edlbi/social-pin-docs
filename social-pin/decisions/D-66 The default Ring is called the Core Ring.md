@@ -1,24 +1,24 @@
 ---
-id: D-55
+id: D-66
 type: decision
 status: decided
 features: [rings]
-decision: ND-55
+decision: ND-66
 decidedBy: "Omar Fostok"
 decidedAt: 2026-12-21
 owner: "Omar Fostok"
 affects: ["F-11 Rings", "S-18 Rings Story", "FR-11 Rings Frontend Requirements", "BD-11 Rings Backend Delivery", "S-29 Companies Story", "FR-15 Companies Frontend Requirements"]
-related: ["ND-55 The default Ring is called Core", "D-22 The public page only says the Pin exists"]
+related: ["ND-66 The default Ring is called Core", "D-22 The public page only says the Pin exists"]
 created: 2026-12-21
 updated: 2026-12-21
 tags: [decision, decision/decided]
 ---
 
-# ✅ D-55 · The default Ring is called the Core Ring
+# ✅ D-66 · The default Ring is called the Core Ring
 
-**Answers:** [[ND-55 The default Ring is called Core]] · **Decided by:** Omar Fostok · **On:** 2026-12-21 · **Feature:** [[F-11 Rings]]
+**Answers:** [[ND-66 The default Ring is called Core]] · **Decided by:** Omar Fostok · **On:** 2026-12-21 · **Feature:** [[F-11 Rings]]
 
-> This card is the answer to [[ND-55 The default Ring is called Core]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-55 The default Ring is called Core]] shows Fulfilled by itself and the cards it blocked continue.
+> This card is the answer to [[ND-66 The default Ring is called Core]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-66 The default Ring is called Core]] shows Fulfilled by itself and the cards it blocked continue.
 
 ## What was decided
 
@@ -50,3 +50,4 @@ tags: [decision, decision/decided]
 - 2026-12-21 · flagged [[FR-11 Rings Frontend Requirements]]: the default Ring is called the Core Ring: "Public" becomes "Core" in the copy
 - 2026-12-21 · flagged [[BD-11 Rings Backend Delivery]]: the name registration gives the default Ring is Core (was Public)
 - 2026-12-21 · flagged [[FR-15 Companies Frontend Requirements]]: "Show company on my Public Ring" reads "Core Ring" (wording only; company changes are later)
+- 2026-12-21 · renumbered from D-55 (and ND-55 → ND-66): the code collided with ND-55 Parent and child events, raised on another machine and pushed first; it keeps 55 · `docs/admin/project/nd-55-collision` · `/admin`

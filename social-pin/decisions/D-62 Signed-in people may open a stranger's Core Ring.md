@@ -8,7 +8,7 @@ decidedBy: "Omar Fostok"
 decidedAt: 2026-12-21
 owner: "Omar Fostok"
 affects: ["F-08 Ring Access Engine", "S-15 Ring Access Engine Story", "BD-08 Ring Access Engine Backend Delivery", "FR-08 Ring Access Engine Frontend Requirements", "F-19 Discover Hub & Search", "S-42 Discover Hub & Search Story", "BD-19 Discover Hub & Search Backend Delivery", "FR-19 Discover Hub & Search Frontend Requirements", "F-12 View As & Pin Views", "FR-12 View As & Pin Views Frontend Requirements", "D-41 Discover searches people by part of their Pin name"]
-related: ["ND-62 A stranger opening the Core Ring", "D-22 The public page only says the Pin exists", "D-55 The default Ring is called the Core Ring"]
+related: ["ND-62 A stranger opening the Core Ring", "D-22 The public page only says the Pin exists", "D-66 The default Ring is called the Core Ring"]
 created: 2026-12-21
 updated: 2026-12-21
 tags: [decision, decision/decided]
@@ -24,7 +24,7 @@ tags: [decision, decision/decided]
 
 **Option 1. This changes rule 3 of [[D-41 Discover searches people by part of their Pin name]].**
 
-- A **signed-in** person who is **not blocked** may open the **Core Ring** (the default Ring, [[D-55 The default Ring is called the Core Ring]]) of someone they are not connected to, from search or Discover. They see it read-only, with **Connect** (and the owner's main button, [[D-56 The main button uses a contact detail on its Ring]]).
+- A **signed-in** person who is **not blocked** may open the **Core Ring** (the default Ring, [[D-66 The default Ring is called the Core Ring]]) of someone they are not connected to, from search or Discover. They see it read-only, with **Connect** (and the owner's main button, [[D-56 The main button uses a contact detail on its Ring]]).
 - Only the Core Ring: no other Ring opens for a stranger.
 - A privacy switch, **"Strangers can see my Core Ring"**, is **on by default**; turned off, a stranger sees name and photo only, as today.
 - Blocked, unknown and switched-off keep the one 404 `E_RING_ACCESS_01`, so nothing tells them apart.

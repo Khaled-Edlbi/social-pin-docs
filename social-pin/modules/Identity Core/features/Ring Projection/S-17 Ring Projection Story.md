@@ -9,7 +9,7 @@ screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s68]
 approvedBy: "Omar Fostok"
 approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-55 The default Ring is called the Core Ring", "D-56 The main button uses a contact detail on its Ring", "S-06 Files Upload Story", "S-14 Profiles & Pin Name Story", "S-19 View As & Pin Views Story", "S-89 Gemma AI Story", "F-38 Linked Accounts (OAuth)"]
+related: ["D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-66 The default Ring is called the Core Ring", "D-56 The main button uses a contact detail on its Ring", "S-06 Files Upload Story", "S-14 Profiles & Pin Name Story", "S-19 View As & Pin Views Story", "S-89 Gemma AI Story", "F-38 Linked Accounts (OAuth)"]
 created: 2026-10-18
 updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
@@ -153,7 +153,7 @@ Acceptance criteria:
 **As a** Ring owner **I want** a clear reminder, on my Core Ring, that it is the card everyone sees **so that** I only put there what I would show a stranger.
 
 Acceptance criteria:
-- [ ] On What it shows (s24) of the **default Ring** (`isDefault: true` on `GET /rings`; called the **Core Ring**, [[D-55 The default Ring is called the Core Ring]]), a notice sits above the switches: **"Only what you'd show a stranger"** · "This Ring is public. Put your phone, email and photos in a Ring you give to people you know." The notice shows on the default Ring only, never on the other Rings.
+- [ ] On What it shows (s24) of the **default Ring** (`isDefault: true` on `GET /rings`; called the **Core Ring**, [[D-66 The default Ring is called the Core Ring]]), a notice sits above the switches: **"Only what you'd show a stranger"** · "This Ring is public. Put your phone, email and photos in a Ring you give to people you know." The notice shows on the default Ring only, never on the other Rings.
 - [ ] The subtitle of the default Ring's editor reads "Seen by everyone who scans you".
 - [ ] **Phone** and **Email** stay off by default on the Core Ring, as on every Ring (`showPhone` / `showEmail` default `false`, [[BD-10 Ring Projection Backend Delivery]]); nothing changes in the API.
 - [ ] Turning **Phone** or **Email** on in the Core Ring shows a one-line warning under the row ("Everyone who scans you will see this") and is still allowed: the switch is saved by its own `PATCH /rings/:ringId/projection` as in S4.

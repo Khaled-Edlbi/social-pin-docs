@@ -21,7 +21,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/identity, l
 
 > ⚠ Affected by [[D-57 Five Rings you made yourself, no paid extra in the MVP]] (2026-12-21): five Rings you made yourself: the count on My Rings ("4 of 5 Rings") and the limit sheet
 
-> ⚠ Affected by [[D-55 The default Ring is called the Core Ring]] (2026-12-21): the default Ring is called the Core Ring: "Public" becomes "Core" in the copy
+> ⚠ Affected by [[D-66 The default Ring is called the Core Ring]] (2026-12-21): the default Ring is called the Core Ring: "Public" becomes "Core" in the copy
 
 > ⚠ Affected by [[S-18 Rings Story]] (2026-11-12): matched to app 778d9b4: S1 s09 is one screen (Your Pin / Own here / Hidden per field, a dates row, More options; no name chips, no 7/30-day expiry); S4 steps are Name and kind · Who's in it · What it shows (photo, bio, Copy from another Ring s28) · Who can join (dates, join policy, approve each one, three member switches, summary), the Ring is created at Create and Copy runs through all four; S6 delete copy; S8 Let it go offers no way back
 
