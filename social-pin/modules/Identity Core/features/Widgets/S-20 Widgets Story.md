@@ -6,8 +6,8 @@ feature: widgets
 status: approved
 scope: feature
 screens: [s14, s31, s36, s37, s44]
-approvedBy: "khaled"
-approvedAt: 2026-10-25
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
 related: ["D-03 Links entered once, switched on or off per Ring", "F-36 Gemma AI", "S-64 Meetings Story", "F-26 Meetings", "S-17 Ring Projection Story", "D-56 The main button uses a contact detail on its Ring"]
 created: 2026-10-18
@@ -17,7 +17,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 # Widgets · User Story
 
-**Feature:** [[F-13 Widgets]] · **Status:** Approved 2026-10-25 by khaled · **Frontend Requirements:** [[FR-13 Widgets Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-13 Widgets]] · **Status:** Approved 2026-12-21 by Omar Fostok (S8 added; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-13 Widgets Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A Ring owner wants a Ring to do more than list facts: show availability for a meeting, a way to pay, what they are playing, a testimonial, a map, a gallery. Widgets are blocks on a Ring's projection, ordered and switchable per Ring, and rendered to viewers through the same perspective as everything else. They are built on the library model ND-03 chose for links ([[D-03 Links entered once, switched on or off per Ring]]): a widget is set up once and each Ring switches it on or off. The table exists; the endpoints and the design's full type list do not.
 
