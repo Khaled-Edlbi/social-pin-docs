@@ -16,6 +16,8 @@ tags: [backend-delivery, backend-delivery/done, module/identity, layer/backend]
 
 # ✅ Ring Projection · Backend Delivery
 
+> ⚠ Affected by [[FR-10 Ring Projection Frontend Requirements]] (2026-12-21): S-17 S12 main button: primaryAction on GET/PATCH /rings/:ringId/projection, on the view responses, copied by POST /rings/:id/copy; set ready for review: take as pending
+
 > ⚠ Affected by [[D-56 The main button uses a contact detail on its Ring]] (2026-12-21): a main-button field on the Ring's projection (Connect, or the id of a link switched on in that Ring), set with PATCH /rings/:ringId/projection, returned to viewers, copied with the Ring, falling back to Connect when the link is off
 
 **Feature:** [[F-10 Ring Projection]] · **Status:** Done · **Integration guide:** [[BI-07 Ring Projection Backend Integration]] · **Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **QA:** [[QB-13 Ring Projection QA Backend]]
