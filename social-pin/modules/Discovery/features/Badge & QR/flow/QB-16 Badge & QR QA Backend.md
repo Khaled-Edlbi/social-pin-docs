@@ -3,22 +3,22 @@ id: QB-16
 type: qa-backend
 module: discovery
 feature: badge-qr
-status: failing
+status: passing
 scope: feature
 screens: [s34, s43, s44, s56]
 depends: ["BD-18 Badge & QR Backend Delivery", "S-37 Badge & QR Story", "BI-15 Badge & QR Backend Integration"]
 affects: []
 related: ["FR-18 Badge & QR Frontend Requirements", "BI-09 View As & Pin Views Backend Integration", "BI-16 Connections Backend Integration", "D-10 Connect sends what the requester already has", "D-11 The badge code stays the same for its day", "D-12 The badge QR is a socialpin.me link", "D-28 Scan someone in is not in the MVP", "D-59 The badge code changes every 60 seconds", "D-60 Auto-accept is a per-Ring switch, off by default", "D-61 Three free static codes on socialpin.me links", "S-87 Error Contract Story", "B-35 Badge and static code switches turn on for any value", "POST /rings/:ringId/qr", "POST /rings/:ringId/qr/reset", "PATCH /rings/:ringId/qr", "GET /rings/:ringId/qr/scans", "GET /views/qr/:token", "GET /qr/static", "POST /qr/static", "PATCH /qr/static/:id", "GET /q/:token", "GET /views/ring/:ringId", "GET /views/pin/:pinName", "GET /connections/relationship", "POST /connections/requests", "POST /blocks", "E_RING_02", "E_RING_03", "E_BADGE_01", "E_BADGE_02", "E_BADGE_03"]
-pending: ["[[B-35 Badge and static code switches turn on for any value]]: N8, a non-boolean autoAccept or isActive is saved (\"false\" as true)"]
+pending: []
 unmet: []
 created: 2026-11-09
 updated: 2026-12-21
-tags: [qa-backend, qa-backend/failing, module/discovery, layer/qa]
+tags: [qa-backend, qa-backend/passing, module/discovery, layer/qa]
 ---
 
 # 🧪 Badge & QR · QA Backend
 
-**Feature:** [[F-18 Badge & QR]] · **Verifies:** [[BD-18 Badge & QR Backend Delivery]] against [[S-37 Badge & QR Story]] and [[FR-18 Badge & QR Frontend Requirements]], with the shapes and errors of [[BI-15 Badge & QR Backend Integration]] · **Verdict:** 🔴 Failing · run 2026-12-21 · `main @ 312cff2 (local) · localhost:3121, Node 22.22.2` · N8 differs, [[B-35 Badge and static code switches turn on for any value|B-35]] filed (earlier: passing 2026-11-10 on `3024dcc`, 2026-11-09 on `ebdca36`)
+**Feature:** [[F-18 Badge & QR]] · **Verifies:** [[BD-18 Badge & QR Backend Delivery]] against [[S-37 Badge & QR Story]] and [[FR-18 Badge & QR Frontend Requirements]], with the shapes and errors of [[BI-15 Badge & QR Backend Integration]] · **Verdict:** ✅ Passing · 2026-12-21 · backend `main @ 5e40fab` (local, not pushed; the same tree as the re-tested build `cac4c83`) · [[B-35 Badge and static code switches turn on for any value|B-35]] fixed and closed, N8 as expected (earlier: failing on `312cff2` the same day; passing 2026-11-10 on `3024dcc`, 2026-11-09 on `ebdca36`)
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.
 
@@ -123,7 +123,7 @@ Every row is one criterion of [[S-37 Badge & QR Story]] or one promise of [[BI-1
 | N5 | V's scan 11 minutes ago (`badge_scans.scanned_at`, set in the database) | relationship by T | the one 404 (308 ms) | ✅ |
 | N6 | V scanned T, inside 10 minutes | the owner resets the badge, V asks relationship by T | the one 404 (319 ms): a reset ends the grace | ✅ |
 | N7 | the owner resolves their own code; a refused resolve | read `badge_scans` | no row for either | ✅ |
-| N8 | a live Ring of mine | `PATCH /rings/:ringId/qr { autoAccept }` | `true` → 200 `{autoAccept: true}`, the next issue shows it; not my Ring and a delegated admin → 404 `E_RING_02`; missing → 400; **not a boolean → 400**. Actual: `"yes"`, `"abc"`, `1`, `2` → 200 `true`, **`"false"` → 200 `true`** (saved), `0` → 200 `false`; only `null` → 400. The static codes' `autoAccept` and `isActive` the same ([[B-35 Badge and static code switches turn on for any value|B-35]]). Re-test on `cac4c83` (the fix branch, not on `main`): as expected | 🔴 on `312cff2` · ✅ on `cac4c83` |
+| N8 | a live Ring of mine | `PATCH /rings/:ringId/qr { autoAccept }` | `true` → 200 `{autoAccept: true}`, the next issue shows it; not my Ring and a delegated admin → 404 `E_RING_02`; missing → 400; **not a boolean → 400**. Actual: `"yes"`, `"abc"`, `1`, `2` → 200 `true`, **`"false"` → 200 `true`** (saved), `0` → 200 `false`; only `null` → 400. The static codes' `autoAccept` and `isActive` the same ([[B-35 Badge and static code switches turn on for any value|B-35]]). Re-test on `cac4c83`: as expected, and `0`, `null`, `{}`, `[]` → 400 too, nothing written. `cac4c83` and backend `main @ 5e40fab` are one tree | 🔴 on `312cff2` · ✅ on `cac4c83` = `5e40fab` |
 | N9 | auto-accept on, stranger V scanned | `POST /connections/requests { qrToken }` | 201 `status: "ACCEPTED"`, no Ring or owner id; V a live member, origin PLACED; the connection exists (source SCAN); the request `grantedRingId` = that Ring; V's Shared with me row `ringName: null` | ✅ |
 | N10 | auto-accept on | Connect by the token when already connected; when the owner has a pending request to V; when V has one to the owner | 409 `E_CONNECTION_01`; 409 `E_CONNECTION_REQUEST_03`, no membership written; 200 ACCEPTED, the same id | ✅ |
 | N11 | auto-accept on | Connect by Pin name | 201 PENDING: by Pin name it is always a request | ✅ |
@@ -160,7 +160,7 @@ A static code (N12–N17) has no window: it is `Live` while it is on and `Refuse
 
 ## Error matrix
 
-What the routes answer on `312cff2`. Since 2026-12-21 every body carries `errorCode` (B23); [[BI-15 Badge & QR Backend Integration]] still says none does (flagged).
+What the routes answer on `5e40fab` (`312cff2` for every row but N8, which the fix changed). Every body carries `errorCode` (B23), as [[BI-15 Badge & QR Backend Integration]] now says.
 
 | Situation | Status | ErrorCode | Body on the wire | Same body as | Row |
 |---|---|---|---|---|---|
@@ -168,7 +168,7 @@ What the routes answer on `312cff2`. Since 2026-12-21 every body carries `errorC
 | relationship, Connect, Block by a lapsed code more than 10 min after the scan, after a reset, or by someone who never scanned it | 404 | `E_RING_ACCESS_01` | the same | the resolve's 404 | N4–N6 ✅ |
 | a fourth static code | 409 | `E_BADGE_02` | "You already have 3 static codes" | — | N13 ✅ |
 | a static code not mine or unknown | 404 | `E_BADGE_03` | — | each other | N14 ✅ |
-| auto-accept, `isActive` not a boolean | 400 | validation | expected; **actual 200, saved as `true`** for any value but `0` and `null` | — | N8 🔴 B-35 |
+| auto-accept, `isActive` not a boolean (`"yes"`, `1`, `0`, `null`, `{}`, `[]`); `null` on any field of `PATCH /qr/static/:id` | 400 | validation | `message` a list, no `errorCode`; nothing written (on `312cff2`: 200, saved as `true`, [[B-35 Badge and static code switches turn on for any value\|B-35]], fixed) | — | N8 ✅ |
 | auto-accept Connect, already connected; the owner's own request pending | 409 | `E_CONNECTION_01`; `E_CONNECTION_REQUEST_03` | — | — | N10 ✅ |
 | a dead token on relationship, Connect, Block | 404 | `E_RING_ACCESS_01` | the same | the resolve's 404 | B33 ✅ |
 | more than 20 a minute by one account | 429 | `E_BADGE_01` | `{statusCode: 429, message: "Too many scans, try again in a minute", …}`, no `Retry-After` | — | B27, B35 ✅ |
@@ -183,11 +183,12 @@ What the routes answer on `312cff2`. Since 2026-12-21 every body carries `errorC
 - A blocked viewer, either way, cannot tell the block from an unknown code: same status, same body, same answer time (B21, B22).
 - No token, Ring id, user id, code row id or profile id reaches a scanner, nor the token's own bytes (B5, B17, B31).
 - The badge is the owner's alone: a delegated Ring admin is a stranger to it (B15).
-- **Standing gap, not a row that fails:** a deleted account's live code still opens its card for the rest of its 24 h, and its Connect and Block 404 come back in about 5 ms, not after 300 ms, and are not counted against the limit (B38). Both are written in [[BD-18 Badge & QR Backend Delivery]] *Gaps* and BI-15 *Not available yet*; nothing is decided yet.
+- A deleted account's live code answers the one 404 at the 300 ms floor on the resolve, Connect and Block (B38, since `312cff2`). **Standing gap, not a row:** a **suspended** account's live code still opens its card ([[BD-18 Badge & QR Backend Delivery]] *Gaps*, not decided); not run live.
 - **Tester traps.** Blocking by Pin name refuses a card that is not shared with the blocker, so a block for a scan test is made from a scanned code (`POST /blocks { qrToken }`), never by Pin name. Emails are stored lower-cased.
 
 ## Verdict
 
+- **Passing on:** 2026-12-21 · **build:** backend `main @ 5e40fab` (local, not pushed; merge `322aea8` of the B-35 fix `badge/F-18/strict-booleans` @ `c1ad4fb`, then the B-36 fix) · **result:** ✅ **passing** · its tree is `cac4c83`'s, byte for byte (`d8def20`), so the re-test below ran on this very code: N8 and N9–N17 there, every other row on `312cff2`, which the fix does not touch (the B-35 merge changes the three switch DTOs and one spec file only; the B-36 merge touches `src/modules/connection` and the e2e suite, nothing in `src/modules/badge`) · none unrun · **story parts unmet:** none · **bugs:** none open; [[B-35 Badge and static code switches turn on for any value|B-35]] closed, `fixed`, on khaled's word. Typecheck clean and unit tests 2256 of 2256 on `5e40fab` (the merge session); no new live run on `5e40fab`.
 - **Re-test of B-35:** 2026-12-21 · build `cac4c83` (a local throwaway branch: `312cff2` plus the B-35 fix `badge/F-18/strict-booleans` @ `c1ad4fb` and the B-36 fix @ `8237574`; not on backend `main`), `localhost:3122`, Node 22.22.2, throwaway database dropped · **N8 as expected**, and the static codes' switches with it; N9–N17 re-run, none differs. Side effect of the fix: `label: null` and `ringId: null` on `PATCH /qr/static/:id` answer 400. Unit 2256 of 2256, e2e 78 of 82 (the four `main` failures). **Stays `failing`** with B-35 in `pending` until the fix is on backend `main` and B-35 is closed.
 - **Run on:** 2026-12-21 · **build:** backend `main @ 312cff2` (local, not pushed: the badge and connections merges plus the rings, access and search merges of the day), `localhost:3121`, Node 22.22.2, `NODE_ENV=development`, throwaway database `social_pin_qa_20261221` (migrated, seeded, dropped) · **result:** 🔴 **failing** · N1–N19 and B1–B38: 56 of 57 as expected, none unrun; **N8 differs** · **story parts unmet:** none · **bugs:** [[B-35 Badge and static code switches turn on for any value|B-35]] (N8, for `/backend`). Typecheck clean; unit tests 2169 of 2169 on the same commit.
 - B1, B4, B11, B12 were read with today's contract (S16, S17) and pass as written above. B23 and B38 pass but show [[BI-15 Badge & QR Backend Integration]] and [[BD-18 Badge & QR Backend Delivery]] out of date: the body carries `errorCode`, and a deleted account's code no longer opens its card. Both are flagged. Refusals took 303–319 ms (one lapsed code 388 ms); the 429 2–3 ms, no `Retry-After`. Outside the rows: assetlinks takes a malformed fingerprint (`11:22`) without a check.
@@ -196,7 +197,7 @@ What the routes answer on `312cff2`. Since 2026-12-21 every body carries `errorC
 - Seen on the re-run, outside the rows, nothing that differs from [[BI-15 Badge & QR Backend Integration]]: a Ring id that is not a UUID answers 400 "Validation failed (uuid is expected)" on the three owner routes, which BI-15's error table does not list; the card's only id is `links[].id`, each link's own id, as on `GET /views/ring/:ringId`.
 - **First run on:** 2026-11-09 · **build:** `main @ ebdca36 (local, not pushed) · localhost:3115, Node 22.22.2`, throwaway database `social_pin_qa_bi15`, dropped · **result:** ✅ **passing** · 38 of 38 rows as expected, none unrun · **story parts unmet:** none · **bugs:** none. Unit tests on the same commit: 1026 of 1026 green, `tsc --noEmit` clean.
 - The first pass showed B21 and B22 differing for the two block cases; the cause was the run's own setup (the blocks were attempted by Pin name, refused, and never existed). Made from scanned codes and checked in `user_blocks`, both cases answered the one 404 at 304–305 ms.
-- **[[S-37 Badge & QR Story]] (S-37) is not ready to fulfil:** B-35 is open on this note, and there is no QA Frontend note yet for S1, S3, S5–S9, S12 and S16–S18.
+- **[[S-37 Badge & QR Story]] (S-37) is not ready to fulfil:** the backend side passes with no bug open, but there is no QA Frontend note yet for S1, S3, S5–S9, S12 and S16–S18.
 
 ## Log
 
@@ -205,5 +206,6 @@ What the routes answer on `312cff2`. Since 2026-12-21 every body carries `errorC
 - 2026-11-10 · `docs/qa/M-04-discovery/F-18-badge-qr/QB-16-rerun-3024dcc` (stacked on `QB-16-passing`) · re-run on backend `main @ 3024dcc`, localhost:3100, Node 22.22.2: B1–B38, 38 of 38 as expected; stays `passing`. Unit tests 1071 of 1071.
 - 2026-12-21 · `docs/qa/M-04-discovery/F-18-badge-qr/QB-16-failing-312cff2` · run on backend `main @ 312cff2` (local), localhost:3121, Node 22.22.2: rows N1–N19 added for S-37 S16–S18 and run with B1–B38, 56 of 57 as expected; N8 differs, [[B-35 Badge and static code switches turn on for any value|B-35]] filed; written `failing`. The BD-18 flag (S16–S18 shipped) and the BD-23 flag (a re-run is worth it) are answered by this run and taken off. [[BI-15 Badge & QR Backend Integration]] and [[BD-18 Badge & QR Backend Delivery]] flagged (B11, B23, B38).
 - 2026-12-21 · `docs/qa/M-04-discovery/F-18-badge-qr/QB-16-retest-cac4c83` · B-35 re-tested on build `cac4c83` (both fix branches on `312cff2`, not on `main`): N8 as expected, N9–N17 unchanged. Stays `failing` until the fix is on `main` and B-35 is closed.
+- 2026-12-21 · `docs/qa/M-04-discovery/F-18-badge-qr/QB-16-passing-5e40fab` · the fix is on backend `main @ 5e40fab`, whose tree equals `cac4c83`'s: B-35 closed (`fixed`, on khaled's word), `pending` cleared, written `passing`. N8, the error matrix and the deleted-account line brought to `5e40fab`; the suspended account's badge noted as BD-18's open gap.
 - 2026-12-21 · flagged [[BI-15 Badge & QR Backend Integration]]: /backend: QB-16 ran on backend local main 312cff2 (2026-12-21), failing on N8 (B-35, filed here). Out of date here: (1) Errors says the body carries no ErrorCode; it carries errorCode and error reads NotFound / Conflict; (2) Not available yet says a deleted account's live code still opens its card and Connect / Block answer in ~5 ms; all three now answer the one 404 at the 300 ms floor; (3) a lapsed code's row is left to expire, not revoked, when the next one is issued (D-59)
 - 2026-12-21 · flagged [[BD-18 Badge & QR Backend Delivery]]: /backend: QB-16 on backend local main 312cff2 (2026-12-21): failing on N8, B-35 (a non-boolean autoAccept / isActive is saved, the string false as true, on PATCH /rings/:ringId/qr and POST / PATCH /qr/static). The Gaps line on a deleted account's live code no longer holds: resolve, Connect and Block all answer the one 404 at the 300 ms floor (B38)
