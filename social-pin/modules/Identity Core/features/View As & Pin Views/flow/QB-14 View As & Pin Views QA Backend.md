@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 
 # 🧪 View As & Pin Views · QA Backend
 
+> ⚠ Affected by [[BD-12 View As & Pin Views Backend Delivery]] (2026-12-21): A stranger's Core Ring on /views/pin and primaryAction on every view shipped on backend local main 312cff2; not run by QA yet
+
 > Blocked by default until [[BD-12 View As & Pin Views Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-12 View As & Pin Views]] · **Verifies:** [[BD-12 View As & Pin Views Backend Delivery]] against [[S-19 View As & Pin Views Story]] and [[FR-12 View As & Pin Views Frontend Requirements]], with the shapes and errors of [[BI-09 View As & Pin Views Backend Integration]] · **Verdict:** 🟢 Passing · 2026-11-09 · `main @ d8267d3 · localhost:3112, Node 22.22.2` · 74 of 74 delivered rows as expected, 1 not delivered yet (B32, BD-12 pending)
