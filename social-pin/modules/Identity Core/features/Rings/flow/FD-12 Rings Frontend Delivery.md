@@ -18,6 +18,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ Rings · Frontend Delivery
 
+> ⚠ Affected by [[BD-11 Rings Backend Delivery]] (2026-12-21): On backend local main 312cff2: the default Ring is named Core (old My Ring defaults renamed), GET /rings answers meta.ringLimit { used, max } (5), POST /rings and copy refuse a sixth with 409 E_RING_12; Shared with me rows carry userId and inMyRings (BI-08)
+
 > ⚠ Affected by [[S-18 Rings Story]] (2026-11-12): S1, S4, S6, S7, S8 and S9 now describe app 778d9b4 (one-screen s09, the four wizard steps with Who can join last and Copy from another Ring in step 3, the delete and Let it go copy, "Anyone with a join code or its QR"); check the delivery rows against them
 
 **Feature:** [[F-11 Rings]] · **Status:** Done · **Built from:** [[BI-08 Rings Backend Integration]] · **Against:** [[S-18 Rings Story]] · **Requirements:** [[FR-11 Rings Frontend Requirements]] · **QA:** [[Rings QA Frontend]]

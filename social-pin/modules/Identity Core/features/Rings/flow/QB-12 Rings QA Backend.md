@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 
 # 🧪 Rings · QA Backend
 
+> ⚠ Affected by [[BD-11 Rings Backend Delivery]] (2026-12-21): S-18 S10 (Core name, migration 20261221150000_core_ring_name) and S11 (5 own Rings, ringLimitFilter, 409 E_RING_12, meta.ringLimit) shipped on backend local main 312cff2; not run by QA yet
+
 > ⚠ Affected by [[BD-17 Ring Invitations & Join Backend Delivery]] (2026-11-09): backend main 14c6916: GET /rings/shared-with-me rows gain myCardRingId and myCardRingName on a named row (null on a placed one); four new routes under /rings/:ringId (my-card, leave, colleagues), see BI-17 (/qa)
 
 > ⚠ Affected by [[BD-17 Ring Invitations & Join Backend Delivery]] (2026-11-09): backend main d8267d3 (D-15): a Shared with me row opens the oldest live membership however it was made, no longer the oldest Ring joined knowingly first; a row whose first Ring is placed names nothing even when a later Ring was joined knowingly (/qa)

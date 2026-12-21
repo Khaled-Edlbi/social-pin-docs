@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-11 Rings Backend Delivery]] (2026-12-21): Contract moved on backend local main 312cff2: meta.ringLimit and E_RING_12 (Rings), userId and inMyRings on Shared with me, primaryAction and E_RING_PROFILE_07 (projection, views), coreRingOpenToStrangers on users/me, canOpenCard for strangers (Frontend API Guide)
+
 > ⚠ Affected by [[BD-18 Badge & QR Backend Delivery]] (2026-12-21): Badge contract moved on backend local main b9cdcfa: 60 s codes, autoAccept, PATCH /rings/:ringId/qr, /qr/static routes, E_BADGE_02, E_BADGE_03, expiresAt nullable on GET /views/qr/:token; accept takes rings[]/ringIds[] and answers memberships[] (Frontend API Guide)
 
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-04): New on backend main 7b1af11 (F-24 S6, BI-27): POST /events/:id/exhibitors/:exhibitorId/views { kind: DECK | VIDEO } answers 201 { counted }; 404 E_RING_ACCESS_01. deckViews and videoViews on the booth analytics now count. The Frontend API Guide's Companies section is updated. For /frontend
