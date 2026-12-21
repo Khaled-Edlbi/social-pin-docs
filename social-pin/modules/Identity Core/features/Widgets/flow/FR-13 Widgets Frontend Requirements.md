@@ -5,9 +5,13 @@ module: identity
 feature: widgets
 status: draft
 scope: feature
-screens: [s36, s37]
+screens: [s14, s24, s36, s37, s44]
+owner: "Omar Fostok"
+depends: ["S-20 Widgets Story"]
+affects: ["BD-13 Widgets Backend Delivery"]
+related: ["D-56 The main button uses a contact detail on its Ring", "S-17 Ring Projection Story", "FR-10 Ring Projection Frontend Requirements", "D-03 Links entered once, switched on or off per Ring", "F-26 Meetings"]
 created: 2026-10-18
-updated: 2026-10-29
+updated: 2026-12-21
 tags: [frontend-requirements, frontend-requirements/draft, module/identity, layer/frontend]
 ---
 
@@ -44,6 +48,13 @@ What the client needs to build the widget picker and the widget rows on a Ring, 
 - Needs: visible widgets in the view, hidden ones excluded.
 - Source today: `widgets[]` on `RingProfileViewEntity`; viewer rendering in `toView` is listed as a gap, so treat the array as present but unreliable until [[S-20 Widgets Story|Widgets · S7]].
 
+### Availability as the Ring's main button ([[Screen Index#s24|s24]], [[Screen Index#s44|s44]]) ([[S-20 Widgets Story|Widgets · S2, S4, S6]], [[S-17 Ring Projection Story|Ring Projection · S12]])
+
+- "Book a meeting" points at the Ring's booking link today ([[FR-10 Ring Projection Frontend Requirements|FR-10]], S12). Once an **Availability** widget exists and is switched on in the Ring, it can be the main button's target instead ([[D-56 The main button uses a contact detail on its Ring|D-56]]).
+- Needs: the `AVAILABILITY` type in `WIDGET_TYPE` (❌, S6); an Availability widget created on the Ring with its `config` (❌, S7; what it carries is not defined yet); the main button able to name it, proposed `primaryAction: { type: "WIDGET", widgetId }` on `PATCH /rings/:ringId/projection`, accepted only for a visible Availability widget of this Ring, falling back to Connect when it is hidden or removed (❌).
+- Viewer: the resolved `primaryAction` on the view responses (FR-10) says `WIDGET` with the widget's id; tapping **Book a meeting** opens the widget, which links into the meeting flow when [[F-26 Meetings]] exists (S4).
+- Not available yet: the whole row; it waits on the Availability `config` S7 defines.
+
 ## Endpoints required
 
 | Need | Endpoint | Available | Task / decision |
@@ -55,7 +66,8 @@ What the client needs to build the widget picker and the widget rows on a Ring, 
 | Edit `config`, `sortOrder`, `isVisible` | — | ❌ | [[S-20 Widgets Story|Widgets · S7]] |
 | Remove a widget | — | ❌ | [[S-20 Widgets Story|Widgets · S7]] |
 | Per-type `config` validation rules | — | ❌ | [[S-20 Widgets Story|Widgets · S7]] |
-| Decide the storage model first | — | ❌ | [[ND-03 Field library vs per-Ring copies]] |
+| Decide the storage model first | — | ✅ decided: [[D-03 Links entered once, switched on or off per Ring]] | [[ND-03 Field library vs per-Ring copies]] |
+| An Availability widget as the main button's target | `PATCH /rings/:ringId/projection` → `primaryAction: { type: "WIDGET", widgetId }` (proposed), resolved on the view responses | ❌ | [[S-17 Ring Projection Story\|Ring Projection · S12]], [[S-20 Widgets Story\|Widgets · S4, S6]] ([[D-56 The main button uses a contact detail on its Ring\|D-56]]) |
 
 ## Behaviour expectations
 
@@ -78,6 +90,6 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 
 ## Blocked by
 
-- [[ND-03 Field library vs per-Ring copies]] — the storage model widgets are built on; Widgets · S7 waits on it.
+- [[S-20 Widgets Story|Widgets · S7]] — the per-type `config` (Availability's first, for the main button) is not defined in the story yet; this list stays `draft` until it is. The storage model is decided ([[D-03 Links entered once, switched on or off per Ring|D-03]]).
 - [[S-20 Widgets Story|Widgets · S6]] — the four design types on s37.
 - [[S-20 Widgets Story|Widgets · S7]] — every write on s37 and s14, and viewer rendering.
