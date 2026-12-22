@@ -3,11 +3,11 @@ id: S-132
 type: story
 module: dashboard
 feature: vouchers
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-24 Exhibitor", "F-51 Event Analytics & Reports", "F-23 Events During"]
@@ -15,12 +15,12 @@ related: ["D-74 Exhibitors publish vouchers, staff scan them", "D-75 Three team 
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Vouchers · User Story
 
-**Feature:** [[F-61 Vouchers]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[Vouchers Frontend Requirements]] · **Backend Integration:** [[Vouchers Backend Integration]] · **Verified by:** [[Vouchers QA Backend]], [[Vouchers QA Frontend]]
+**Feature:** [[F-61 Vouchers]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[Vouchers Frontend Requirements]] · **Backend Integration:** [[Vouchers Backend Integration]] · **Verified by:** [[Vouchers QA Backend]], [[Vouchers QA Frontend]]
 
 An exhibitor offers visitors something at its stand, a discount or a gift, as a **voucher** ([[D-74 Exhibitors publish vouchers, staff scan them]]). The exhibitor **publishes** it from its workspace and it **shows to visitors at once**, with no approval step; the **organizer can hide** any voucher. A visitor finds it when browsing exhibitors and can save it; to use it, **the exhibitor's staff scan the visitor's code**. The exhibitor sets **how many times each person can use it (once by default)** and may set a **total limit**. The **exhibitor pays** for what it gives; no money passes through Social Pin. Exhibitor and organizer see **counts only**, never who used a voucher. Vouchers are a module of the event ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S4]]). The screens are Booth and vouchers and On the day in the exhibitor's workspace, and Organizer · Vouchers, in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: Loop, Orbit Pay, Kite AI, Acme Studio at TechSummit '26). No backend route exists for any of it yet.
 
