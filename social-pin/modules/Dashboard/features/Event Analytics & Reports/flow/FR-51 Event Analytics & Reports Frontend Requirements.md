@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Analytics & Reports · Frontend Requirements
 
-> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): while an event with no end date is open its analytics are live and readable; the final report is made when it closes. For /frontend
-
 > Blocked by default until [[S-125 Event Analytics & Reports Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-51 Event Analytics & Reports]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S4 approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
@@ -44,7 +42,7 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 
 ### [Organizer · Event with no end date](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOpenEvent): live figures and the report on close (S4)
 
-- Needs, while open: the same figures as S1, live, with **in the event now** (joined and not left) and **joined since opening** with how many have left; "as of {time}". The report is not final yet and says so.
+- Needs, while open: the same figures as S1, live, with **in the event now** (joined and not left) and **joined since opening** with how many have left; "as of {time}". The report is not final yet and says so. **Every figure can be read at any time while the event is open**, including the figures by module, the meeting counts and the attendance (S5, S6, S8): each returns the live count so far, never empty waiting for the end; only the final report waits for the close (answered on [[D-68 An event may have no end date]], 2026-12-22).
 - Needs, once closed: the final report as above, made "from everything counted since {opening date}", with whether it is still being prepared or ready. The close itself is [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]]'s (S16).
 - Source today: not yet (S4, [[D-68 An event may have no end date]]). Nothing counts who is still in an event.
 
@@ -110,3 +108,4 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 
 - Approved by: khaled · on: 2026-12-04 (S1–S4 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S4 for an event with no end date (D-68), S5 figures by module, S6 meeting counts, S8 attendance; waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S4 every figure readable at any time while an event with no end date is open, only the final report on close (D-68); the D-68 flag cleared

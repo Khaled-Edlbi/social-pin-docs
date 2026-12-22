@@ -18,8 +18,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Page & Sharing · Frontend Requirements
 
-> ⚠ Affected by [[D-72 The app builds the event page]] (2026-12-22): registration stays in the app only; the web page hands off to the app; web registration comes later. For /frontend
-
 > Blocked by default until [[S-127 Event Page & Sharing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-53 Event Page & Sharing]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-127 Event Page & Sharing Story]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]]
@@ -45,6 +43,7 @@ Written by the **frontend** team, read by the backend: what the organizer's view
 
 - Needs: the event as the page shows it: cover, name, dates, venue and city, and a sample of each part that shows (about; the first sessions; speakers' names; the first exhibitors; the venue map line; the location). The same data the app's event page reads, from the organizer's side and for a draft too.
 - Two views drawn by the client: in the app (phone width, button "Get tickets") and on the web (full width, button "Register in the app").
+- **Registration stays in the app only** ([[D-72 The app builds the event page]]): the web page has no form; its button hands off to the app, opening the event in the app, or the app's store page when it is not installed. Web registration comes later: no row asks for it.
 - Source today: not yet (S4). The app's event page data exists only for published events, and from the attendee's side ([[F-22 Events Before]]).
 
 ## Endpoints required
@@ -54,13 +53,13 @@ Written by the **frontend** team, read by the backend: what the organizer's view
 | The page's parts: shown or not, and the figure of each | — | ❌ | [[S-127 Event Page & Sharing Story\|S-127]] S1, [[D-72 The app builds the event page\|D-72]] |
 | The event's share link and its link to the form in the app | — | ❌ | S2, S3 |
 | The event as its page shows it, for the organizer, a draft included | — | ❌ | S4 |
-| The web page of an event, where "Register in the app" hands over to the app | — | ❌ | S4, open question |
+| The web page of an event, where "Register in the app" hands over to the app (the event in the app, or the store page); no registration on the web | — | ❌ | S4, D-72; who hosts it is an open question |
 
 ## Behaviour expectations
 
 - Read-only screen: nothing is saved here. The summary and the preview are refetched on open and on return to the tab, so a change made on Setup, Agenda, Speakers or Exhibitors shows ("The preview updates as you change…").
 - **Copy** writes the link to the clipboard and confirms; it calls nothing.
-- A speaker added by hand shows what the organizer wrote until they link their Pin ([[D-70 Speakers without a Pin get a private invitation]]); the server returns them as the page shows them. The page and the preview never show who registered.
+- A speaker added by hand shows what the organizer wrote until they link their Pin; once linked, their own Social Pin profile, what they share, replaces it and the talk title stays ([[D-70 Speakers without a Pin get a private invitation]]). The server returns them as the page shows them. The page and the preview never show who registered.
 - Caching keys: `event:{id}:page`, `event:{id}:links`, `event:{id}:page:preview`.
 
 ## Error states the UI must handle
@@ -82,3 +81,4 @@ Written by the **frontend** team, read by the backend: what the organizer's view
 ## Sign-off
 
 - Approved by: — · on: —
+- 2026-12-22 · still 📨 ready: S4 registration stays in the app, the web page hands off (D-72); a linked speaker shows their own profile, the talk title stays (D-70); the D-72 flag cleared

@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Check-in · Frontend Requirements
 
-> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a badge code used by someone else first shows 'Already checked in at {time}'; staff check ID, undo the wrong check-in and check the person in by name. For /frontend
-
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S4 approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
@@ -73,6 +71,7 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 ### Undo a check-in (S11), no screen drawn
 
 - Needs: **Undo** on a row of the latest scans, or on the attendee, takes the person back to not checked in; the counts move back.
+- **A badge code someone else used first** (S2, S10, S11): the scan returns already checked in with the time. Staff check the person's ID, undo the wrong check-in, then **check the person in by name**: a search of the event's attendees by name (name and ticket only) and **Check in** on the attendee, offered **whatever the Entry control** ([[D-73 One downloadable event badge per registration]]). It shows in the latest scans as "{level} · checked in by name".
 - Source today: not yet (S11). Recording it in the event's activity log comes with that log, later ([[S-119 Organizer Account & Team Story|S-119]] S12): no row asks for it.
 
 ## Endpoints required
@@ -89,12 +88,13 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 | Register a walk-in and check them in, with payment on a paid level | — | ❌ | S7 |
 | Headcount: +1, −1, and the total inside, across doors | — | ❌ | S8 |
 | Undo a check-in | — | ❌ | S11 |
+| Check a person in by name: search attendees by name, check in, under any Entry control | — | ❌ | S11, [[D-73 One downloadable event badge per registration\|D-73]] |
 
 ## Behaviour expectations
 
 - Scanning: the camera reads the pass's or the badge's QR in the browser; the client sends the code it read and never decodes, stores or shows anything else of it. One scan in flight; the same code read twice within a second is ignored on the client. Which code it is (pass or badge) is the server's to tell.
 - Result: shown at once and kept until the next scan; a sound or a colour per outcome is the client's choice. Nobody is let in on a failed call.
-- Mode: the screen shows the scan, the tick-off list or the counter from the event's Entry control, read with the event; the server refuses the other actions.
+- Mode: the screen shows the scan, the tick-off list or the counter from the event's Entry control, read with the event; the server refuses the other actions, except undo and check-in by name, which every mode offers (S11).
 - Realtime: the counts, the latest scans and the headcount update as they happen at every door, by push if the backend offers it, otherwise polled every few seconds while the screen is open and paused when the tab is hidden.
 - Headcount: each tap is one request; the client shows the server's total, not its own sum.
 - Caching keys: `event:{id}:checkin:counts`, `event:{id}:checkin:latest`, `event:{id}:checkin:search:{q}`, `event:{id}:headcount`, `me:scanner`.
@@ -129,4 +129,5 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 
 - Approved by: khaled · on: 2026-12-04 (S1–S4 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S10 the downloadable event badge (D-73), S5 tick-off, S7 walk-ins, S8 headcount, S11 undo; waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S11 check-in by name under any Entry control after undoing a badge code someone else used first (D-73); the D-73 flag cleared
 - 2026-12-22 · still 📨 ready: S10's badge downloads as an image, a wallet pass later (D-73); the D-73 flag cleared
