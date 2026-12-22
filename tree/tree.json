@@ -205,6 +205,7 @@
     "D-52 Each stand team member gets their own Event Ring and pass": "decision:D-52",
     "D-53 A freed team seat is reassigned or released and refunded": "decision:D-53",
     "D-54 The organizer refunds in full until the event starts": "decision:D-54",
+    "D-55 One level of events only": "decision:D-55",
     "D-56 The main button uses a contact detail on its Ring": "decision:D-56",
     "D-57 Five Rings you made yourself, no paid extra in the MVP": "decision:D-57",
     "D-58 The photos page says where each photo shows": "decision:D-58",
@@ -699,6 +700,7 @@
     "D-52": "decision:D-52",
     "D-53": "decision:D-53",
     "D-54": "decision:D-54",
+    "D-55": "decision:D-55",
     "D-56": "decision:D-56",
     "D-57": "decision:D-57",
     "D-58": "decision:D-58",
@@ -11079,12 +11081,12 @@
     }
   },
   "counts": {
-    "blocked": 19,
+    "blocked": 18,
     "bugs": 36,
     "byKind": {
       "backend-delivery": 48,
       "backend-integration": 25,
-      "decision": 62,
+      "decision": 63,
       "feature": 57,
       "frontend-delivery": 27,
       "frontend-requirements": 48,
@@ -11098,21 +11100,21 @@
     },
     "byLayer": {
       "backend": 81,
-      "business": 273,
+      "business": 274,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 16152,
+    "edges": 16173,
     "features": 57,
     "layerNotes": 228,
     "modules": 9,
-    "notes": 507,
+    "notes": 508,
     "partial": 27,
     "placeholders": 169,
-    "records": 62
+    "records": 63
   },
   "deadlines": {
     "missed": {
@@ -12793,6 +12795,41 @@
       "from": "decision:D-54",
       "kind": "affects",
       "to": "story:tickets-registration"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
     },
     {
       "from": "decision:D-56",
@@ -14933,11 +14970,6 @@
       "from": "needs-decision:ND-21",
       "kind": "blocks",
       "to": "story:onboarding-imports"
-    },
-    {
-      "from": "needs-decision:ND-55",
-      "kind": "blocks",
-      "to": "feature:event-settings"
     },
     {
       "from": "story:activities",
@@ -48464,6 +48496,11 @@
       "from": "decision:D-54",
       "kind": "related",
       "to": "decision:D-53"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "related",
+      "to": "needs-decision:ND-55"
     },
     {
       "from": "decision:D-56",
@@ -128814,6 +128851,11 @@
       "to": "decision:D-54"
     },
     {
+      "from": "needs-decision:ND-55",
+      "kind": "tree",
+      "to": "decision:D-55"
+    },
+    {
       "from": "needs-decision:ND-56",
       "kind": "tree",
       "to": "decision:D-56"
@@ -130384,6 +130426,66 @@
       "to": "decision:D-45"
     },
     {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:attendees"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:event-analytics"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "decision:D-56",
       "kind": "wikilink",
       "to": "backend-delivery:widgets"
@@ -130807,6 +130909,11 @@
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "decision:D-55"
     },
     {
       "from": "feature:event-settings",
@@ -136913,6 +137020,10 @@
     },
     "social-pin/decisions/D-54 The organizer refunds in full until the event starts.md": {
       "name": "D-54 The organizer refunds in full until the event starts",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-55 One level of events only.md": {
+      "name": "D-55 One level of events only",
       "type": "decision"
     },
     "social-pin/decisions/D-56 The main button uses a contact detail on its Ring.md": {
@@ -154382,6 +154493,67 @@
       "unmet": [],
       "updated": "2026-12-04"
     },
+    "decision:D-55": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "feature:attendees",
+        "feature:event-analytics",
+        "feature:event-ring-auto",
+        "feature:events-before"
+      ],
+      "blockedBy": [],
+      "card": "D-55",
+      "children": [],
+      "code": "D-55",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-55",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-settings"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-55",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-55"
+      ],
+      "path": "social-pin/decisions/D-55 One level of events only.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-55"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": "Omar Fostok chose it on 2026-12-22. The card's recommendation was option 2, so this choice goes against it: the parent level would be the only need that changes the model's structure (the Dynamic…",
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-55 One level of events only",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
     "decision:D-56": {
       "affects": [
         "feature:ring-projection",
@@ -157008,13 +157180,7 @@
         "feature:meeting-settings",
         "feature:feedback-certificates"
       ],
-      "blockedBy": [
-        {
-          "id": "needs-decision:ND-55",
-          "title": "ND-55 Parent and child events",
-          "why": "needs decision ND-55 (open)"
-        }
-      ],
+      "blockedBy": [],
       "card": "F-52",
       "children": [
         "story:event-settings",
@@ -157033,7 +157199,7 @@
         "feature:event-setup"
       ],
       "dir": "social-pin/modules/Dashboard/features/Event Settings & Templates",
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -157075,8 +157241,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
+        "decided": 1,
         "missing": 7,
-        "needs-decision": 1
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -157089,7 +157256,7 @@
       "task": null,
       "title": "F-52 Event Settings & Templates",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:event-setup": {
       "affects": [
@@ -171817,16 +171984,14 @@
       "resolution": null,
       "rollup": {
         "approved": 11,
-        "blocked": 1,
         "current": 1,
-        "decided": 7,
+        "decided": 8,
         "draft": 7,
-        "in-progress": 17,
+        "in-progress": 18,
         "missing": 98,
-        "needs-decision": 1,
         "partial": 1,
         "todo": 8,
-        "verified": 7
+        "verified": 8
       },
       "scope": null,
       "screens": [],
@@ -175988,13 +176153,15 @@
         "feature:event-settings"
       ],
       "card": "ND-55",
-      "children": [],
+      "children": [
+        "decision:D-55"
+      ],
       "code": "ND-55",
       "created": "2026-12-09",
       "deadline": null,
       "decider": "Omar Fostok",
       "depends": [],
-      "effectiveStatus": "needs-decision",
+      "effectiveStatus": "verified",
       "effort": null,
       "feature": null,
       "features": [
@@ -176002,6 +176169,7 @@
       ],
       "foundOn": null,
       "frontendOnly": false,
+      "fulfilledBy": "decision:D-55",
       "id": "needs-decision:ND-55",
       "inherits": {},
       "kind": "needs-decision",
@@ -176019,7 +176187,8 @@
       "priority": null,
       "related": [
         "feature:event-ring-auto",
-        "feature:events-before"
+        "feature:events-before",
+        "decision:D-55"
       ],
       "release": null,
       "resolution": null,
@@ -176034,7 +176203,7 @@
       "task": null,
       "title": "ND-55 Parent and child events",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "needs-decision:ND-56": {
       "affects": [],
@@ -188829,21 +188998,21 @@
       ],
       "rollup": {
         "approved": 59,
-        "blocked": 19,
+        "blocked": 18,
         "current": 13,
-        "decided": 62,
+        "decided": 63,
         "delivered": 24,
         "done": 63,
         "draft": 23,
         "failing": 2,
-        "in-progress": 64,
+        "in-progress": 65,
         "missing": 169,
-        "needs-decision": 2,
+        "needs-decision": 1,
         "partial": 27,
         "passing": 24,
         "reference": 32,
         "todo": 10,
-        "verified": 64
+        "verified": 65
       },
       "scope": null,
       "screens": [],
