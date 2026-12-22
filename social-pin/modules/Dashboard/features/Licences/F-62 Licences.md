@@ -18,7 +18,7 @@ tags: [feature, module/dashboard, priority/high, release/mvp]
 
 **Backend:** not started · **Priority:** High · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]]
 
-**Layers:** [[Licences Story|Story]] · [[Licences Frontend Requirements|Frontend Requirements]] · [[Licences Backend Delivery|Backend Delivery]] · [[Licences Backend Integration|Backend Integration]] · [[Licences Frontend Delivery|Frontend Delivery]] · [[Licences QA Backend|QA Backend]] · [[Licences QA Frontend|QA Frontend]]
+**Layers:** [[S-129 Licences Story|Story]] · [[Licences Frontend Requirements|Frontend Requirements]] · [[Licences Backend Delivery|Backend Delivery]] · [[Licences Backend Integration|Backend Integration]] · [[Licences Frontend Delivery|Frontend Delivery]] · [[Licences QA Backend|QA Backend]] · [[Licences QA Frontend|QA Frontend]]
 
 A company runs events on Social Pin with an **Events manager licence** ([[D-78 Licences in the first release]]). The licence is the company's, yearly, and sets how many events, attendees and exhibitors it may have. It **replaces "ask to organize"**: a company asks for a licence with a plan and its business details instead of asking to be approved ([[D-42 An organizer is an approved company]]). It can start drafts at once; publishing and payouts wait until Social Pin staff have verified the business and granted the licence.
 

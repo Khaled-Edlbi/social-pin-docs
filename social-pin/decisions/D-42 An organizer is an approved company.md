@@ -8,15 +8,13 @@ decidedBy: "Omar Fostok"
 decidedAt: 2026-11-30
 owner: "Omar Fostok"
 affects: ["F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "F-15 Companies", "F-24 Exhibitor", "S-29 Companies Story"]
-related: ["ND-42 Who may organize events", "D-39 The company domain and the title switch show in the MVP"]
+related: ["ND-42 Who may organize events", "D-39 The company domain and the title switch show in the MVP", "D-78 Licences in the first release", "F-62 Licences"]
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-22
 tags: [decision, decision/decided]
 ---
 
 # ✅ D-42 · An organizer is an approved company
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): the licence replaces the approval of a company: a company asks for a licence with a plan and business details, makes drafts at once, and publishes and takes payouts once staff verify the business and grant it (F-62)
 
 **Answers:** [[ND-42 Who may organize events]] · **Decided by:** Omar Fostok · **On:** 2026-11-30 · **Feature:** [[F-45 Organizer Account & Team]], [[F-44 Organizers & Events Oversight]]
 
@@ -26,10 +24,14 @@ tags: [decision, decision/decided]
 
 **Option 1: an organizer is a company ([[F-15 Companies]]) that a super admin has approved.**
 
-- The company's owner asks to organize events; a super admin approves it in the Admin Console.
-- A super admin can also make a company an organizer directly, without a request.
 - It is not a new kind of account.
 - Exhibitors are companies too, so one company may organize one event and exhibit at another.
+- **Since 2026-12-22, the approval is a licence** ([[D-78 Licences in the first release]], [[F-62 Licences]]):
+  - The company's owner **asks for an Events manager licence** with a plan (Starter, Standard, or limits made by staff) and the business details (legal name, registration number, country, website). This replaces asking to organize events.
+  - The company **makes drafts at once**; **publishing and payouts wait** until staff verify the business.
+  - A super admin **verifies the business and grants the licence by hand**, with a reason kept in the audit trail, or asks for more details; payment happens outside the app in the first release.
+  - A super admin can also grant a licence directly, without a request; this replaces making a company an organizer.
+- *Before 2026-12-22:* the owner asked to organize events and a super admin approved the request, or made a company an organizer directly.
 
 ## Why
 
@@ -44,11 +46,13 @@ tags: [decision, decision/decided]
 - [[F-15 Companies]]: a company may become an organizer (`/pm`, its *Decisions* list).
 - [[F-24 Exhibitor]]: an exhibitor is a company that may also organize other events (`/pm`, its *Decisions* list).
 - [[S-29 Companies Story]]: a company's owner can ask to organize events, when a part covers it (`/pm`).
+- Since [[D-78 Licences in the first release]]: [[S-118 Organizers & Events Oversight Story|S-118 S1–S2]] (staff verify and grant in place of approving) and [[S-119 Organizer Account & Team Story|S-119 S5]] (the owner asks for a licence) follow the licence model (`/pm`, done 2026-12-22); the licence screens are [[S-129 Licences Story]].
 
 ## Still open
 
-- What the request asks for, and any proof beyond the website domain ([[D-39 The company domain and the title switch show in the MVP]]).
+- ~~What the request asks for, and any proof beyond the website domain~~: answered by [[D-78 Licences in the first release]]: a plan and the legal name, registration number, country and website, checked once by staff.
 
 ## Log
 
 - 2026-11-30 · decided by Omar Fostok; flagged [[F-15 Companies]], [[F-24 Exhibitor]], [[S-29 Companies Story]]
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-written` · updated to the licence model of [[D-78 Licences in the first release]] on Omar Fostok's word: a company asks for a licence and staff verify and grant it, in place of approving a request; what the request asks for is answered; the D-78 flag cleared · `/pm`
