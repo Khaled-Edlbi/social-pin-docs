@@ -20,6 +20,8 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Attendees · User Story
 
+> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
+
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
 
 **Feature:** [[F-48 Attendees]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S13 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]

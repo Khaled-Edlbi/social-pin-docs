@@ -9,7 +9,7 @@ depends: ["F-45 Organizer Account & Team"]
 affects: ["F-47 Tickets & Registration", "F-49 Exhibitors & Booths"]
 related: ["F-22 Events Before", "F-21 Event Ring Auto-creation"]
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-22
 tags: [feature, module/dashboard]
 ---
 
@@ -33,6 +33,9 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-45 Who owns the Event Ring]] → [[D-45 Each attendee owns their own Event Ring]] (decided 2026-11-30): an event is tied to its attendees by their registrations; each attendee owns their own Event Ring, and the organizer never reads it.
+- [[ND-67 One standard event or templates]] → [[D-67 One standard event, templates later]] (decided 2026-12-22): *Create an event* opens one standard event; no template to pick.
+- [[ND-68 Events with no end date]] → [[D-68 An event may have no end date]] (decided 2026-12-22): the end date is optional; an event with none is open until the organizer closes it.
+- [[ND-70 Speakers without a Pin]] → [[D-70 Speakers without a Pin get a private invitation]] (decided 2026-12-22): a speaker can be added by hand, with a private one-use invitation, linked on the same verified email or with the organizer's approval.
 
 ## Related
 

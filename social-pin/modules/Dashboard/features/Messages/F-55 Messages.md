@@ -9,7 +9,7 @@ depends: ["F-48 Attendees", "F-39 Notifications"]
 affects: []
 related: ["F-52 Event Settings & Templates", "F-59 Feedback & Certificates", "F-45 Organizer Account & Team"]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [feature, module/dashboard]
 ---
 
@@ -33,7 +33,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet. Open in the research: which channels Messages may use (push, email, text), with what limits and opt-outs.
+- [[ND-71 Message channels and limits]] → [[D-71 Event messages go by email only]] (decided 2026-12-22): email only; confirmation and reminders a day and an hour before by default; unsubscribe on reminders, the thank-you and organizer emails; organizer emails limited to one a day before, three a day during, one a day with no end date.
+- [[ND-68 Events with no end date]] → [[D-68 An event may have no end date]] (decided 2026-12-22): reminders only before the opening.
 
 ## Related
 

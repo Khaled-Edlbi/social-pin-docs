@@ -20,6 +20,12 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Event Setup & Publishing · User Story
 
+> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): speakers without a Pin: added by hand and listed at once; private one-use invitation (link and code); linked on the same verified email, otherwise the organizer approves; cancel and resend; never matched by name
+
+> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
+
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
+
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55 wording: an event is always one event; sub-events (s50, lounges, MiniEvent) cover the parts inside it, never child events with their own page, list and reports
 
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda

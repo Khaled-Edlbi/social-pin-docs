@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ⚖️ D-55 · One level of events only
 
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
+
 **Answers:** [[ND-55 Parent and child events]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-52 Event Settings & Templates]]
 
 > This card is the answer to [[ND-55 Parent and child events]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-55 Parent and child events]] shows Fulfilled by itself and the cards it blocked continue.
