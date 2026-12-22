@@ -218,6 +218,14 @@
     "D-65 Add back places them straight into your Ring": "decision:D-65",
     "D-66 The default Ring is called the Core Ring": "decision:D-66",
     "D-67 One standard event, templates later": "decision:D-67",
+    "D-68 An event may have no end date": "decision:D-68",
+    "D-69 One registration form for every event": "decision:D-69",
+    "D-70 Speakers without a Pin get a private invitation": "decision:D-70",
+    "D-71 Event messages go by email only": "decision:D-71",
+    "D-72 The app builds the event page": "decision:D-72",
+    "D-73 One downloadable event badge per registration": "decision:D-73",
+    "D-74 Exhibitors publish vouchers, staff scan them": "decision:D-74",
+    "D-75 Three team roles across all company events": "decision:D-75",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -437,6 +445,14 @@
     "ND-65 Adding back someone who added you": "needs-decision:ND-65",
     "ND-66 The default Ring is called Core": "needs-decision:ND-66",
     "ND-67 One standard event or templates": "needs-decision:ND-67",
+    "ND-68 Events with no end date": "needs-decision:ND-68",
+    "ND-69 The registration form": "needs-decision:ND-69",
+    "ND-70 Speakers without a Pin": "needs-decision:ND-70",
+    "ND-71 Message channels and limits": "needs-decision:ND-71",
+    "ND-72 Who builds the event page": "needs-decision:ND-72",
+    "ND-73 The event badge": "needs-decision:ND-73",
+    "ND-74 Exhibitor vouchers": "needs-decision:ND-74",
+    "ND-75 Roles on the events team": "needs-decision:ND-75",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -715,6 +731,14 @@
     "D-65": "decision:D-65",
     "D-66": "decision:D-66",
     "D-67": "decision:D-67",
+    "D-68": "decision:D-68",
+    "D-69": "decision:D-69",
+    "D-70": "decision:D-70",
+    "D-71": "decision:D-71",
+    "D-72": "decision:D-72",
+    "D-73": "decision:D-73",
+    "D-74": "decision:D-74",
+    "D-75": "decision:D-75",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -921,6 +945,14 @@
     "ND-65": "needs-decision:ND-65",
     "ND-66": "needs-decision:ND-66",
     "ND-67": "needs-decision:ND-67",
+    "ND-68": "needs-decision:ND-68",
+    "ND-69": "needs-decision:ND-69",
+    "ND-70": "needs-decision:ND-70",
+    "ND-71": "needs-decision:ND-71",
+    "ND-72": "needs-decision:ND-72",
+    "ND-73": "needs-decision:ND-73",
+    "ND-74": "needs-decision:ND-74",
+    "ND-75": "needs-decision:ND-75",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -11090,12 +11122,12 @@
     "byKind": {
       "backend-delivery": 48,
       "backend-integration": 25,
-      "decision": 64,
+      "decision": 72,
       "feature": 57,
       "frontend-delivery": 27,
       "frontend-requirements": 48,
       "module": 9,
-      "needs-decision": 65,
+      "needs-decision": 73,
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
@@ -11104,21 +11136,21 @@
     },
     "byLayer": {
       "backend": 81,
-      "business": 276,
+      "business": 292,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
-    "decisions": 65,
-    "edges": 16197,
+    "decisions": 73,
+    "edges": 16375,
     "features": 57,
     "layerNotes": 228,
     "modules": 9,
-    "notes": 510,
+    "notes": 526,
     "partial": 27,
     "placeholders": 169,
-    "records": 64
+    "records": 72
   },
   "deadlines": {
     "missed": {
@@ -13221,6 +13253,191 @@
       "to": "story:event-setup"
     },
     {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "story:event-analytics"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "affects",
+      "to": "story:events-during"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "affects",
+      "to": "feature:gemma"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "affects",
+      "to": "story:attendees"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "affects",
+      "to": "story:tickets-registration"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "affects",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "affects",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-71",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "decision:D-71",
+      "kind": "affects",
+      "to": "feature:notifications"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "affects",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "affects",
+      "to": "story:check-in"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "affects",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "affects",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
+      "to": "story:organizer-account"
+    },
+    {
       "from": "feature:activities",
       "kind": "affects",
       "to": "feature:event-analytics"
@@ -13639,6 +13856,106 @@
       "from": "needs-decision:ND-67",
       "kind": "affects",
       "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "affects",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "affects",
+      "to": "story:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-70",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-70",
+      "kind": "affects",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-71",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "needs-decision:ND-72",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "affects",
+      "to": "story:check-in"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "affects",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "affects",
+      "to": "story:organizer-account"
     },
     {
       "from": "project:agent-protocol",
@@ -15824,6 +16141,106 @@
       "from": "needs-decision:ND-67",
       "kind": "decision",
       "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:messages"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "decision",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "decision",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "decision",
+      "to": "story:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-70",
+      "kind": "decision",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-70",
+      "kind": "decision",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-71",
+      "kind": "decision",
+      "to": "feature:messages"
+    },
+    {
+      "from": "needs-decision:ND-72",
+      "kind": "decision",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "decision",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "decision",
+      "to": "story:check-in"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "decision",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "decision",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "decision",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "decision",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "decision",
+      "to": "story:organizer-account"
     },
     {
       "from": "backend-delivery:attendees",
@@ -48657,6 +49074,56 @@
       "to": "feature:organizer-account"
     },
     {
+      "from": "decision:D-68",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "related",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "decision:D-71",
+      "kind": "related",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "decision:D-71",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "related",
+      "to": "decision:D-59"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "related",
+      "to": "feature:badge-qr"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "related",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -71665,6 +72132,71 @@
       "from": "needs-decision:ND-67",
       "kind": "related",
       "to": "decision:D-67"
+    },
+    {
+      "from": "needs-decision:ND-68",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "related",
+      "to": "decision:D-43"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "related",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "related",
+      "to": "feature:gemma"
+    },
+    {
+      "from": "needs-decision:ND-70",
+      "kind": "related",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "needs-decision:ND-71",
+      "kind": "related",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "needs-decision:ND-71",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-72",
+      "kind": "related",
+      "to": "decision:D-72"
+    },
+    {
+      "from": "needs-decision:ND-72",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "related",
+      "to": "decision:D-59"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "related",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "related",
+      "to": "decision:D-75"
     },
     {
       "from": "project:admin-agent",
@@ -126702,6 +127234,11 @@
     {
       "from": "feature:event-analytics",
       "kind": "tree",
+      "to": "needs-decision:ND-68"
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "tree",
       "to": "qa-backend:event-analytics"
     },
     {
@@ -126733,6 +127270,11 @@
       "from": "feature:event-page",
       "kind": "tree",
       "to": "frontend-requirements:event-page"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
+      "to": "needs-decision:ND-72"
     },
     {
       "from": "feature:event-page",
@@ -126782,6 +127324,11 @@
     {
       "from": "feature:event-ring-auto",
       "kind": "tree",
+      "to": "needs-decision:ND-68"
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "tree",
       "to": "qa-backend:event-ring-auto"
     },
     {
@@ -126827,6 +127374,11 @@
     {
       "from": "feature:event-settings",
       "kind": "tree",
+      "to": "needs-decision:ND-68"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
       "to": "qa-backend:event-settings"
     },
     {
@@ -126868,6 +127420,11 @@
       "from": "feature:event-setup",
       "kind": "tree",
       "to": "needs-decision:ND-67"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-68"
     },
     {
       "from": "feature:event-setup",
@@ -126952,6 +127509,11 @@
     {
       "from": "feature:events-during",
       "kind": "tree",
+      "to": "needs-decision:ND-68"
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "tree",
       "to": "qa-backend:events-during"
     },
     {
@@ -126997,6 +127559,11 @@
     {
       "from": "feature:exhibitor",
       "kind": "tree",
+      "to": "needs-decision:ND-74"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "tree",
       "to": "qa-backend:exhibitor"
     },
     {
@@ -127032,6 +127599,11 @@
     {
       "from": "feature:exhibitor-workspace",
       "kind": "tree",
+      "to": "needs-decision:ND-74"
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "tree",
       "to": "qa-backend:exhibitor-workspace"
     },
     {
@@ -127063,6 +127635,11 @@
       "from": "feature:exhibitors-booths",
       "kind": "tree",
       "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "tree",
+      "to": "needs-decision:ND-74"
     },
     {
       "from": "feature:exhibitors-booths",
@@ -127353,6 +127930,16 @@
       "from": "feature:messages",
       "kind": "tree",
       "to": "frontend-requirements:messages"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "needs-decision:ND-68"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "tree",
+      "to": "needs-decision:ND-71"
     },
     {
       "from": "feature:messages",
@@ -127708,6 +128295,11 @@
       "from": "feature:post-event",
       "kind": "tree",
       "to": "needs-decision:ND-45"
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "tree",
+      "to": "needs-decision:ND-68"
     },
     {
       "from": "feature:post-event",
@@ -129000,6 +129592,46 @@
       "to": "decision:D-67"
     },
     {
+      "from": "needs-decision:ND-68",
+      "kind": "tree",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "tree",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "needs-decision:ND-70",
+      "kind": "tree",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "needs-decision:ND-71",
+      "kind": "tree",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "needs-decision:ND-72",
+      "kind": "tree",
+      "to": "decision:D-72"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "tree",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "needs-decision:ND-74",
+      "kind": "tree",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "tree",
+      "to": "decision:D-75"
+    },
+    {
       "from": "root",
       "kind": "tree",
       "to": "group:backend"
@@ -129108,6 +129740,11 @@
       "from": "story:badge-qr",
       "kind": "tree",
       "to": "needs-decision:ND-61"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "tree",
+      "to": "needs-decision:ND-73"
     },
     {
       "from": "story:companies",
@@ -129220,6 +129857,11 @@
       "to": "needs-decision:ND-19"
     },
     {
+      "from": "story:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-70"
+    },
+    {
       "from": "story:events-before",
       "kind": "tree",
       "to": "needs-decision:ND-07"
@@ -129233,6 +129875,11 @@
       "from": "story:onboarding-imports",
       "kind": "tree",
       "to": "needs-decision:ND-21"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "tree",
+      "to": "needs-decision:ND-75"
     },
     {
       "from": "story:payments",
@@ -129318,6 +129965,11 @@
       "from": "story:subscription",
       "kind": "tree",
       "to": "needs-decision:ND-61"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "tree",
+      "to": "needs-decision:ND-69"
     },
     {
       "from": "task:B-01",
@@ -130517,6 +131169,11 @@
     {
       "from": "decision:D-55",
       "kind": "wikilink",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
       "to": "feature:attendees"
     },
     {
@@ -130662,27 +131319,227 @@
     {
       "from": "decision:D-67",
       "kind": "wikilink",
-      "to": "decision:D-55"
-    },
-    {
-      "from": "decision:D-67",
-      "kind": "wikilink",
-      "to": "feature:event-settings"
-    },
-    {
-      "from": "decision:D-67",
-      "kind": "wikilink",
-      "to": "feature:event-setup"
-    },
-    {
-      "from": "decision:D-67",
-      "kind": "wikilink",
       "to": "frontend-requirements:event-setup"
     },
     {
       "from": "decision:D-67",
       "kind": "wikilink",
       "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "feature:post-event"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-analytics"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "story:event-analytics"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "story:event-ring-auto"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "story:events-during"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "feature:gemma"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "frontend-requirements:attendees"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "story:attendees"
+    },
+    {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "decision:D-70",
+      "kind": "wikilink",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-71",
+      "kind": "wikilink",
+      "to": "feature:notifications"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "wikilink",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "decision:D-72",
+      "kind": "wikilink",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "wikilink",
+      "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "wikilink",
+      "to": "story:check-in"
+    },
+    {
+      "from": "decision:D-73",
+      "kind": "wikilink",
+      "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "story:exhibitor"
+    },
+    {
+      "from": "decision:D-74",
+      "kind": "wikilink",
+      "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "feature:messages"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "story:check-in"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "story:organizer-account"
     },
     {
       "from": "feature:account",
@@ -131005,6 +131862,11 @@
       "to": "decision:D-51"
     },
     {
+      "from": "feature:event-page",
+      "kind": "wikilink",
+      "to": "decision:D-72"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -131042,12 +131904,42 @@
     {
       "from": "feature:event-settings",
       "kind": "wikilink",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
       "to": "feature:exhibitor-workspace"
     },
     {
       "from": "feature:event-setup",
       "kind": "wikilink",
       "to": "decision:D-45"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "wikilink",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "wikilink",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "wikilink",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-70"
     },
     {
       "from": "feature:events-before",
@@ -131163,6 +132055,16 @@
       "from": "feature:meetings",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "wikilink",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "wikilink",
+      "to": "decision:D-71"
     },
     {
       "from": "feature:notifications",
@@ -134043,6 +134945,26 @@
       "from": "needs-decision:ND-62",
       "kind": "wikilink",
       "to": "decision:D-66"
+    },
+    {
+      "from": "needs-decision:ND-69",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-72",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-73",
+      "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "needs-decision:ND-75",
+      "kind": "wikilink",
+      "to": "feature:organizer-account"
     },
     {
       "from": "project:admin-agent",
@@ -137198,6 +138120,38 @@
       "name": "D-67 One standard event, templates later",
       "type": "decision"
     },
+    "social-pin/decisions/D-68 An event may have no end date.md": {
+      "name": "D-68 An event may have no end date",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-69 One registration form for every event.md": {
+      "name": "D-69 One registration form for every event",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-70 Speakers without a Pin get a private invitation.md": {
+      "name": "D-70 Speakers without a Pin get a private invitation",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-71 Event messages go by email only.md": {
+      "name": "D-71 Event messages go by email only",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-72 The app builds the event page.md": {
+      "name": "D-72 The app builds the event page",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-73 One downloadable event badge per registration.md": {
+      "name": "D-73 One downloadable event badge per registration",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-74 Exhibitors publish vouchers, staff scan them.md": {
+      "name": "D-74 Exhibitors publish vouchers, staff scan them",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-75 Three team roles across all company events.md": {
+      "name": "D-75 Three team roles across all company events",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -138672,6 +139626,38 @@
     },
     "social-pin/needs-decisions/ND-67 One standard event or templates.md": {
       "name": "ND-67 One standard event or templates",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-68 Events with no end date.md": {
+      "name": "ND-68 Events with no end date",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-69 The registration form.md": {
+      "name": "ND-69 The registration form",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-70 Speakers without a Pin.md": {
+      "name": "ND-70 Speakers without a Pin",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-71 Message channels and limits.md": {
+      "name": "ND-71 Message channels and limits",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-72 Who builds the event page.md": {
+      "name": "ND-72 Who builds the event page",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-73 The event badge.md": {
+      "name": "ND-73 The event badge",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-74 Exhibitor vouchers.md": {
+      "name": "ND-74 Exhibitor vouchers",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-75 Roles on the events team.md": {
+      "name": "ND-75 Roles on the events team",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -153702,9 +154688,11 @@
       "related": [
         "needs-decision:ND-45",
         "needs-decision:ND-51",
+        "needs-decision:ND-69",
         "needs-decision:ND-43",
         "decision:D-45",
         "decision:D-51",
+        "decision:D-69",
         "backend-delivery:attendees",
         "frontend-requirements:attendees",
         "story:attendees",
@@ -153902,6 +154890,7 @@
         "feature:exhibitor",
         "decision:D-52",
         "decision:D-57",
+        "decision:D-68",
         "frontend-requirements:payments",
         "story:payments",
         "frontend-requirements:attendees",
@@ -154954,8 +155943,10 @@
       "priority": null,
       "related": [
         "needs-decision:ND-59",
+        "needs-decision:ND-73",
         "decision:D-11",
         "decision:D-61",
+        "decision:D-73",
         "story:subscription",
         "backend-delivery:connections",
         "backend-integration:connections",
@@ -155562,6 +156553,496 @@
       "unmet": [],
       "updated": "2026-12-22"
     },
+    "decision:D-68": {
+      "affects": [
+        "feature:event-setup",
+        "story:event-setup",
+        "feature:event-settings",
+        "feature:event-analytics",
+        "story:event-analytics",
+        "feature:messages",
+        "feature:event-ring-auto",
+        "story:event-ring-auto",
+        "feature:events-during",
+        "story:events-during",
+        "feature:post-event"
+      ],
+      "blockedBy": [],
+      "card": "D-68",
+      "children": [],
+      "code": "D-68",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-68",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-analytics",
+        "event-ring-auto",
+        "event-settings",
+        "event-setup",
+        "events-during",
+        "messages",
+        "post-event"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-68",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-68"
+      ],
+      "path": "social-pin/decisions/D-68 An event may have no end date.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-68",
+        "decision:D-45",
+        "decision:D-71"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-68 An event may have no end date",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-69": {
+      "affects": [
+        "story:tickets-registration",
+        "feature:tickets-registration",
+        "story:attendees",
+        "feature:gemma"
+      ],
+      "blockedBy": [],
+      "card": "D-69",
+      "children": [],
+      "code": "D-69",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-69",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "tickets-registration"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-69",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-69"
+      ],
+      "path": "social-pin/decisions/D-69 One registration form for every event.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-69",
+        "decision:D-43",
+        "feature:payments"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-69 One registration form for every event",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-70": {
+      "affects": [
+        "story:event-setup",
+        "feature:event-setup",
+        "feature:events-before",
+        "decision:D-71"
+      ],
+      "blockedBy": [],
+      "card": "D-70",
+      "children": [],
+      "code": "D-70",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-70",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-setup"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-70",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-70"
+      ],
+      "path": "social-pin/decisions/D-70 Speakers without a Pin get a private invitation.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-70",
+        "decision:D-71"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-70 Speakers without a Pin get a private invitation",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-71": {
+      "affects": [
+        "feature:messages",
+        "feature:notifications"
+      ],
+      "blockedBy": [],
+      "card": "D-71",
+      "children": [],
+      "code": "D-71",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-71",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "messages"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-71",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-71"
+      ],
+      "path": "social-pin/decisions/D-71 Event messages go by email only.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-71",
+        "decision:D-68",
+        "decision:D-70",
+        "feature:organizer-account"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-71 Event messages go by email only",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-72": {
+      "affects": [
+        "feature:event-page",
+        "feature:event-setup",
+        "feature:events-before",
+        "feature:promotion"
+      ],
+      "blockedBy": [],
+      "card": "D-72",
+      "children": [],
+      "code": "D-72",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-72",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-page"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-72",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-72"
+      ],
+      "path": "social-pin/decisions/D-72 The app builds the event page.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-72"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-72 The app builds the event page",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-73": {
+      "affects": [
+        "story:check-in",
+        "feature:check-in",
+        "feature:events-before",
+        "feature:tickets-registration"
+      ],
+      "blockedBy": [],
+      "card": "D-73",
+      "children": [],
+      "code": "D-73",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-73",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "check-in"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-73",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-73"
+      ],
+      "path": "social-pin/decisions/D-73 One downloadable event badge per registration.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-73",
+        "decision:D-59",
+        "feature:badge-qr",
+        "decision:D-74"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-73 One downloadable event badge per registration",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-74": {
+      "affects": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor-workspace",
+        "feature:exhibitor",
+        "feature:events-during"
+      ],
+      "blockedBy": [],
+      "card": "D-74",
+      "children": [],
+      "code": "D-74",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-74",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "exhibitor",
+        "exhibitor-workspace",
+        "exhibitors-booths"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-74",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-74"
+      ],
+      "path": "social-pin/decisions/D-74 Exhibitors publish vouchers, staff scan them.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-74",
+        "decision:D-73"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-74 Exhibitors publish vouchers, staff scan them",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-75": {
+      "affects": [
+        "story:organizer-account",
+        "feature:organizer-account",
+        "feature:check-in",
+        "feature:messages"
+      ],
+      "blockedBy": [],
+      "card": "D-75",
+      "children": [],
+      "code": "D-75",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-75",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "organizer-account"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-75",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-75"
+      ],
+      "path": "social-pin/decisions/D-75 Three team roles across all company events.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-75",
+        "story:event-setup"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-75 Three team roles across all company events",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
     "feature:account": {
       "affects": [],
       "blockedBy": [],
@@ -156128,6 +157609,7 @@
         "decision:D-11",
         "decision:D-12",
         "decision:D-22",
+        "decision:D-73",
         "frontend-requirements:profiles",
         "story:profiles"
       ],
@@ -156226,11 +157708,11 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 1,
+        "decided": 2,
         "draft": 1,
         "in-progress": 1,
         "missing": 4,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -157119,7 +158601,8 @@
         "frontend-delivery:event-analytics",
         "qa-frontend:event-analytics",
         "needs-decision:ND-43",
-        "needs-decision:ND-51"
+        "needs-decision:ND-51",
+        "needs-decision:ND-68"
       ],
       "code": "event-analytics",
       "created": "2026-11-30",
@@ -157174,11 +158657,11 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 2,
+        "decided": 3,
         "draft": 1,
         "in-progress": 1,
         "missing": 4,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -157206,7 +158689,8 @@
         "backend-integration:event-page",
         "qa-backend:event-page",
         "frontend-delivery:event-page",
-        "qa-frontend:event-page"
+        "qa-frontend:event-page",
+        "needs-decision:ND-72"
       ],
       "code": "event-page",
       "created": "2026-12-09",
@@ -157216,7 +158700,7 @@
         "feature:events-before"
       ],
       "dir": "social-pin/modules/Dashboard/features/Event Page & Sharing",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-page",
       "foundOn": null,
@@ -157252,7 +158736,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -157265,7 +158751,7 @@
       "task": null,
       "title": "F-53 Event Page & Sharing",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:event-ring-auto": {
       "affects": [],
@@ -157280,7 +158766,8 @@
         "frontend-delivery:event-ring-auto",
         "qa-frontend:event-ring-auto",
         "needs-decision:ND-45",
-        "needs-decision:ND-52"
+        "needs-decision:ND-52",
+        "needs-decision:ND-68"
       ],
       "code": "event-ring-auto",
       "created": "2026-10-15",
@@ -157339,11 +158826,11 @@
       "rollup": {
         "approved": 2,
         "current": 1,
-        "decided": 2,
+        "decided": 3,
         "missing": 1,
         "partial": 2,
         "passing": 1,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [
@@ -157387,7 +158874,8 @@
         "frontend-delivery:event-settings",
         "qa-frontend:event-settings",
         "needs-decision:ND-55",
-        "needs-decision:ND-67"
+        "needs-decision:ND-67",
+        "needs-decision:ND-68"
       ],
       "code": "event-settings",
       "created": "2026-12-09",
@@ -157438,9 +158926,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 2,
+        "decided": 3,
         "missing": 7,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -157471,7 +158959,8 @@
         "frontend-delivery:event-setup",
         "qa-frontend:event-setup",
         "needs-decision:ND-45",
-        "needs-decision:ND-67"
+        "needs-decision:ND-67",
+        "needs-decision:ND-68"
       ],
       "code": "event-setup",
       "created": "2026-11-30",
@@ -157528,11 +159017,11 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 2,
+        "decided": 4,
         "draft": 1,
         "in-progress": 1,
         "missing": 4,
-        "verified": 2
+        "verified": 4
       },
       "scope": null,
       "screens": [],
@@ -157545,7 +159034,7 @@
       "task": null,
       "title": "F-46 Event Setup & Publishing",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:events-before": {
       "affects": [],
@@ -157605,6 +159094,7 @@
         "project:spec-map",
         "needs-decision:ND-44",
         "needs-decision:ND-55",
+        "needs-decision:ND-72",
         "story:payments",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
@@ -157653,7 +159143,8 @@
         "backend-integration:events-during",
         "qa-backend:events-during",
         "frontend-delivery:events-during",
-        "qa-frontend:events-during"
+        "qa-frontend:events-during",
+        "needs-decision:ND-68"
       ],
       "code": "events-during",
       "created": "2026-10-15",
@@ -157715,9 +159206,11 @@
       "rollup": {
         "approved": 2,
         "current": 1,
+        "decided": 1,
         "missing": 1,
         "partial": 2,
-        "passing": 1
+        "passing": 1,
+        "verified": 1
       },
       "scope": null,
       "screens": [
@@ -157752,7 +159245,8 @@
         "frontend-delivery:exhibitor",
         "qa-frontend:exhibitor",
         "needs-decision:ND-51",
-        "needs-decision:ND-52"
+        "needs-decision:ND-52",
+        "needs-decision:ND-74"
       ],
       "code": "exhibitor",
       "created": "2026-10-15",
@@ -157810,11 +159304,11 @@
       "rollup": {
         "approved": 2,
         "current": 1,
-        "decided": 2,
+        "decided": 3,
         "done": 1,
         "failing": 2,
         "partial": 2,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [
@@ -157846,7 +159340,8 @@
         "backend-integration:exhibitor-workspace",
         "qa-backend:exhibitor-workspace",
         "frontend-delivery:exhibitor-workspace",
-        "qa-frontend:exhibitor-workspace"
+        "qa-frontend:exhibitor-workspace",
+        "needs-decision:ND-74"
       ],
       "code": "exhibitor-workspace",
       "created": "2026-12-09",
@@ -157858,7 +159353,7 @@
         "feature:organizer-account"
       ],
       "dir": "social-pin/modules/Dashboard/features/Exhibitor Workspace",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
@@ -157895,7 +159390,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -157923,7 +159420,8 @@
         "backend-integration:exhibitors-booths",
         "qa-backend:exhibitors-booths",
         "frontend-delivery:exhibitors-booths",
-        "qa-frontend:exhibitors-booths"
+        "qa-frontend:exhibitors-booths",
+        "needs-decision:ND-74"
       ],
       "code": "exhibitors-booths",
       "created": "2026-11-30",
@@ -157982,9 +159480,11 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
+        "decided": 1,
         "draft": 1,
         "in-progress": 1,
-        "missing": 4
+        "missing": 4,
+        "verified": 1
       },
       "scope": null,
       "screens": [],
@@ -158216,6 +159716,7 @@
         "project:api-conventions",
         "project:spec-map",
         "needs-decision:ND-37",
+        "needs-decision:ND-69",
         "decision:D-37",
         "story:discover-hub",
         "frontend-delivery:widgets",
@@ -158574,7 +160075,9 @@
         "backend-integration:messages",
         "qa-backend:messages",
         "frontend-delivery:messages",
-        "qa-frontend:messages"
+        "qa-frontend:messages",
+        "needs-decision:ND-68",
+        "needs-decision:ND-71"
       ],
       "code": "messages",
       "created": "2026-12-09",
@@ -158584,7 +160087,7 @@
         "feature:notifications"
       ],
       "dir": "social-pin/modules/Dashboard/features/Messages",
-      "effectiveStatus": "todo",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "messages",
       "foundOn": null,
@@ -158619,7 +160122,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "decided": 2,
+        "missing": 7,
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -158632,7 +160137,7 @@
       "task": null,
       "title": "F-55 Messages",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:notifications": {
       "affects": [],
@@ -158932,7 +160437,9 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "needs-decision:ND-71",
         "decision:D-67",
+        "decision:D-71",
         "story:operator-panel",
         "backend-delivery:companies",
         "story:companies",
@@ -158943,11 +160450,11 @@
       "rollup": {
         "approved": 1,
         "current": 1,
-        "decided": 1,
+        "decided": 2,
         "draft": 1,
         "missing": 3,
         "partial": 1,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -159102,6 +160609,7 @@
         "needs-decision:ND-07",
         "needs-decision:ND-44",
         "decision:D-55",
+        "decision:D-69",
         "story:attendees",
         "story:organizers-oversight",
         "frontend-requirements:tickets-registration",
@@ -159317,7 +160825,8 @@
         "qa-backend:post-event",
         "frontend-delivery:post-event",
         "qa-frontend:post-event",
-        "needs-decision:ND-45"
+        "needs-decision:ND-45",
+        "needs-decision:ND-68"
       ],
       "code": "post-event",
       "created": "2026-10-15",
@@ -159368,12 +160877,12 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 1,
+        "decided": 2,
         "delivered": 2,
         "done": 3,
         "missing": 1,
         "passing": 1,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -160281,11 +161790,11 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 2,
+        "decided": 3,
         "draft": 1,
         "in-progress": 1,
         "missing": 4,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -172185,13 +173694,13 @@
       "rollup": {
         "approved": 11,
         "current": 1,
-        "decided": 9,
+        "decided": 17,
         "draft": 7,
-        "in-progress": 18,
+        "in-progress": 21,
         "missing": 98,
         "partial": 1,
-        "todo": 8,
-        "verified": 9
+        "todo": 5,
+        "verified": 17
       },
       "scope": null,
       "screens": [],
@@ -172313,7 +173822,7 @@
       "rollup": {
         "approved": 9,
         "current": 4,
-        "decided": 6,
+        "decided": 8,
         "delivered": 2,
         "done": 4,
         "failing": 2,
@@ -172321,7 +173830,7 @@
         "missing": 4,
         "partial": 8,
         "passing": 4,
-        "verified": 6
+        "verified": 8
       },
       "scope": null,
       "screens": [],
@@ -177284,6 +178793,511 @@
       ],
       "task": null,
       "title": "ND-67 One standard event or templates",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-68": {
+      "affects": [
+        "feature:event-setup",
+        "feature:event-settings",
+        "feature:event-analytics",
+        "feature:messages",
+        "feature:event-ring-auto",
+        "feature:events-during",
+        "feature:post-event"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:event-setup"
+      ],
+      "card": "ND-68",
+      "children": [
+        "decision:D-68"
+      ],
+      "code": "ND-68",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-analytics",
+        "event-ring-auto",
+        "event-settings",
+        "event-setup",
+        "events-during",
+        "messages",
+        "post-event"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-68",
+      "id": "needs-decision:ND-68",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-setup",
+        "feature:event-settings",
+        "feature:event-analytics",
+        "feature:messages",
+        "feature:event-ring-auto",
+        "feature:events-during",
+        "feature:post-event"
+      ],
+      "path": "social-pin/needs-decisions/ND-68 Events with no end date.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-68"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Whether an event may be published with no end date (an open community space, a running exhibition), and if so what happens to everything that today hangs on the end: when the event ends, how long…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-68 Events with no end date",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-69": {
+      "affects": [
+        "story:tickets-registration",
+        "feature:tickets-registration"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "story:tickets-registration"
+      ],
+      "card": "ND-69",
+      "children": [
+        "decision:D-69"
+      ],
+      "code": "ND-69",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "tickets-registration"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-69",
+      "id": "needs-decision:ND-69",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "story:tickets-registration"
+      ],
+      "path": "social-pin/needs-decisions/ND-69 The registration form.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-69",
+        "decision:D-43",
+        "feature:gemma"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "What an attendee fills in to register, in the first release: a fixed form the same for every event, or questions each organizer writes. And whether any of the answers feed Smart Match.",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-69 The registration form",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-70": {
+      "affects": [
+        "story:event-setup",
+        "feature:event-setup"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "story:event-setup"
+      ],
+      "card": "ND-70",
+      "children": [
+        "decision:D-70"
+      ],
+      "code": "ND-70",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-setup"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-70",
+      "id": "needs-decision:ND-70",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "story:event-setup"
+      ],
+      "path": "social-pin/needs-decisions/ND-70 Speakers without a Pin.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-70"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "How an organizer adds a speaker who has no Social Pin account yet, and how that speaker is later tied to their Pin without the wrong person claiming the slot.",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-70 Speakers without a Pin",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-71": {
+      "affects": [
+        "feature:messages"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:messages"
+      ],
+      "card": "ND-71",
+      "children": [
+        "decision:D-71"
+      ],
+      "code": "ND-71",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "messages"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-71",
+      "id": "needs-decision:ND-71",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:messages"
+      ],
+      "path": "social-pin/needs-decisions/ND-71 Message channels and limits.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-71",
+        "feature:organizer-account"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Which channels an event's messages use (push, email, text), which messages go by default, how people opt out, and how often an organizer may write to everyone.",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-71 Message channels and limits",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-72": {
+      "affects": [
+        "feature:event-page"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:event-page"
+      ],
+      "card": "ND-72",
+      "children": [
+        "decision:D-72"
+      ],
+      "code": "ND-72",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-page"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-72",
+      "id": "needs-decision:ND-72",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-page"
+      ],
+      "path": "social-pin/needs-decisions/ND-72 Who builds the event page.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-72",
+        "feature:events-before"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Whether the organizer designs the event's page (sections, order, cover, colours, font, a share kit), or the app builds the page from the event's details.",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-72 Who builds the event page",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-73": {
+      "affects": [
+        "story:check-in",
+        "feature:check-in"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "story:check-in"
+      ],
+      "card": "ND-73",
+      "children": [
+        "decision:D-73"
+      ],
+      "code": "ND-73",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "check-in"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-73",
+      "id": "needs-decision:ND-73",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "story:check-in"
+      ],
+      "path": "social-pin/needs-decisions/ND-73 The event badge.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-73",
+        "decision:D-59"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "What an attendee's event badge is: a printed name badge the organizer designs, or a ticket the attendee downloads and shows at the door; what its code is; and how it differs from the Pin badge.",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-73 The event badge",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-74": {
+      "affects": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor-workspace",
+        "feature:exhibitor"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:exhibitors-booths"
+      ],
+      "card": "ND-74",
+      "children": [
+        "decision:D-74"
+      ],
+      "code": "ND-74",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "exhibitor",
+        "exhibitor-workspace",
+        "exhibitors-booths"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-74",
+      "id": "needs-decision:ND-74",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor-workspace",
+        "feature:exhibitor"
+      ],
+      "path": "social-pin/needs-decisions/ND-74 Exhibitor vouchers.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-74"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Whether exhibitors can offer visitors vouchers (a discount or a gift at the stand), and if so who publishes and approves them, how one is redeemed, how often a person may use it, who pays for it…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-74 Exhibitor vouchers",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-75": {
+      "affects": [
+        "story:organizer-account",
+        "feature:organizer-account"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "story:organizer-account"
+      ],
+      "card": "ND-75",
+      "children": [
+        "decision:D-75"
+      ],
+      "code": "ND-75",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "organizer-account"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-75",
+      "id": "needs-decision:ND-75",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "story:organizer-account"
+      ],
+      "path": "social-pin/needs-decisions/ND-75 Roles on the events team.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-75"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Which roles a company's events team has in the first release: the three roles of S6, or roles built from modules with per-event reach, sensitive actions, module owners and an activity log (S8–S12).",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-75 Roles on the events team",
       "unmet": [],
       "updated": "2026-12-22"
     },
@@ -189264,19 +191278,19 @@
         "approved": 59,
         "blocked": 18,
         "current": 13,
-        "decided": 64,
+        "decided": 72,
         "delivered": 24,
         "done": 63,
         "draft": 23,
         "failing": 2,
-        "in-progress": 65,
+        "in-progress": 68,
         "missing": 169,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
         "reference": 32,
-        "todo": 10,
-        "verified": 66
+        "todo": 7,
+        "verified": 74
       },
       "scope": null,
       "screens": [],
@@ -189906,7 +191920,9 @@
       ],
       "blockedBy": [],
       "card": "S-124",
-      "children": [],
+      "children": [
+        "needs-decision:ND-73"
+      ],
       "code": "check-in",
       "created": "2026-12-04",
       "deadline": null,
@@ -191319,7 +193335,9 @@
       ],
       "blockedBy": [],
       "card": "S-120",
-      "children": [],
+      "children": [
+        "needs-decision:ND-70"
+      ],
       "code": "event-setup",
       "created": "2026-12-04",
       "deadline": null,
@@ -191345,6 +193363,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "decision:D-75",
         "story:event-analytics",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
@@ -192457,7 +194476,9 @@
       ],
       "blockedBy": [],
       "card": "S-119",
-      "children": [],
+      "children": [
+        "needs-decision:ND-75"
+      ],
       "code": "organizer-account",
       "created": "2026-12-04",
       "deadline": null,
@@ -193932,7 +195953,9 @@
       ],
       "blockedBy": [],
       "card": "S-121",
-      "children": [],
+      "children": [
+        "needs-decision:ND-69"
+      ],
       "code": "tickets-registration",
       "created": "2026-12-04",
       "deadline": null,
