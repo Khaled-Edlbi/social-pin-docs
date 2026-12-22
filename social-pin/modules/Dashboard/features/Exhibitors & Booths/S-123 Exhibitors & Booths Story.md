@@ -20,6 +20,12 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Exhibitors & Booths · User Story
 
+> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): S14: a product enquiry is not a lead, and enquiries come later; S4: products live at company level and are reused. For /pm
+
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S5: the organizer's Owner and Staff add and change lounges. For /pm
+
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): An exhibitor invitation can't be accepted at the exhibitor limit; the organizer is told. For /pm
+
 > ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): exhibitor invitations stop at the licence's exhibitor limit, with a warning to the owner at 80% (F-62). For /pm
 
 > ⚠ Affected by [[D-74 Exhibitors publish vouchers, staff scan them]] (2026-12-22): exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only

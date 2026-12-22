@@ -43,6 +43,11 @@ tags: [decision, decision/decided]
 
 - **The standard event's modules:** a new event starts with **Details, Event page, Analytics, Registration form, Tickets and Messages** switched on; the organizer switches on the rest ([[F-52 Event Settings & Templates]], [[S-126 Event Settings & Templates Story]] S4).
 - **The standard event's five settings:** a new event starts as **Free RSVP** (Access), **In person** (Format), **Public in the app** (Visibility), **One day** (Schedule) and **QR scan** (Entry control); the organizer changes any of them ([[S-126 Event Settings & Templates Story]] S1).
+- **Hidden in the first release:** the **Online** and **Hybrid** formats and **Self check-in** (the parts they rely on come later).
+- **Switching access to Free RSVP confirms the people waiting** (waitlist or approval) **and emails them**.
+- **No password for a private event:** **Private means by link only**.
+- **Unpublish only while nobody is registered**; otherwise the organizer uses **Cancel event**, which emails everyone registered ([[S-120 Event Setup & Publishing Story]] S6).
+- **A paused event** (paused by staff) **can be edited**, but **not published or unpublished** by its organizer while paused (S7).
 
 ## Still open
 
@@ -57,3 +62,7 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest. For /frontend
 - 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: S1: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the organizer changes any of them (the open question is answered). For /pm
 - 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the server sets them on create. For /frontend
+- 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: S6: Unpublish only while nobody is registered, otherwise Cancel event with an email to everyone; S7: a paused event can be edited, not published or unpublished. For /pm
+- 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: Online, Hybrid and Self check-in are hidden in the first release; switching to Free RSVP confirms the people waiting and emails them; no password: Private means by link only. For /pm
+- 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: Unpublish only with no registrations, otherwise Cancel event (emails everyone); a paused event can be edited, not published or unpublished. For /frontend
+- 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: Online, Hybrid and Self check-in hidden; Free RSVP confirms and emails the people waiting; no private password. For /frontend

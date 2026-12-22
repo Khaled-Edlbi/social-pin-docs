@@ -46,6 +46,9 @@ tags: [decision, decision/decided]
 
 - **Unsubscribing covers that event only**, never the organizer's other events.
 - **Every organizer email counts once toward the daily limit, whoever it goes to**: an email to one group counts the same as one to everyone.
+- **The email service is the backend's choice**; emails go **from a no-reply address with the organizer's name** as sender name.
+- **Language:** the person's **app language**, **English** when there is none.
+- **"Send me a test" goes to the signed-in team member's email** ([[S-128 Messages Story]] S2).
 
 ## Still open
 
@@ -57,3 +60,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-128 Messages Story]]: unsubscribing covers that event only; every organizer email counts once toward the daily limit, whoever it goes to (S4, S6). For /pm
 - 2026-12-22 · flagged [[FR-54 Messages Frontend Requirements]]: unsubscribing covers that event only; every organizer email counts once toward the daily limit, whoever it goes to. For /frontend
 - 2026-12-22 · flagged [[F-39 Notifications]]: event messages go by email only: they never use the app's push notifications
+- 2026-12-22 · flagged [[S-128 Messages Story]]: The email service is the backend's choice, from a no-reply address with the organizer's name; the person's app language, English as fallback; Send me a test goes to the signed-in team member. For /pm
+- 2026-12-22 · flagged [[FR-54 Messages Frontend Requirements]]: No-reply sender with the organizer's name; app language with English fallback; the test goes to the signed-in team member. For /frontend

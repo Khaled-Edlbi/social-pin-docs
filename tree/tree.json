@@ -11232,7 +11232,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17235,
+    "edges": 17249,
     "features": 60,
     "layerNotes": 242,
     "modules": 9,
@@ -12669,6 +12669,11 @@
     {
       "from": "decision:D-45",
       "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "affects",
       "to": "feature:event-ring-auto"
     },
     {
@@ -12780,6 +12785,11 @@
       "from": "decision:D-51",
       "kind": "affects",
       "to": "feature:exhibitor"
+    },
+    {
+      "from": "decision:D-51",
+      "kind": "affects",
+      "to": "feature:exhibitor-workspace"
     },
     {
       "from": "decision:D-51",
@@ -13519,7 +13529,22 @@
     {
       "from": "decision:D-75",
       "kind": "affects",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
       "to": "feature:messages"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "affects",
+      "to": "feature:operator-panel"
     },
     {
       "from": "decision:D-75",
@@ -136154,6 +136179,11 @@
     {
       "from": "decision:D-45",
       "kind": "wikilink",
+      "to": "decision:D-54"
+    },
+    {
+      "from": "decision:D-45",
+      "kind": "wikilink",
       "to": "project:ring-access-model"
     },
     {
@@ -136215,11 +136245,6 @@
       "from": "decision:D-54",
       "kind": "wikilink",
       "to": "backend-delivery:payments"
-    },
-    {
-      "from": "decision:D-54",
-      "kind": "wikilink",
-      "to": "decision:D-45"
     },
     {
       "from": "decision:D-55",
@@ -136407,6 +136432,11 @@
       "to": "story:events-during"
     },
     {
+      "from": "decision:D-68",
+      "kind": "wikilink",
+      "to": "story:sub-events"
+    },
+    {
       "from": "decision:D-69",
       "kind": "wikilink",
       "to": "feature:tickets-registration"
@@ -136512,6 +136542,26 @@
       "to": "feature:organizer-account"
     },
     {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "frontend-requirements:operator-panel"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-75",
+      "kind": "wikilink",
+      "to": "story:operator-panel"
+    },
+    {
       "from": "decision:D-76",
       "kind": "wikilink",
       "to": "feature:event-setup"
@@ -136539,6 +136589,11 @@
     {
       "from": "decision:D-78",
       "kind": "wikilink",
+      "to": "story:companies"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
       "to": "story:event-setup"
     },
     {
@@ -136550,6 +136605,11 @@
       "from": "decision:D-78",
       "kind": "wikilink",
       "to": "story:tickets-registration"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "decision:D-68"
     },
     {
       "from": "decision:D-79",
@@ -136735,6 +136795,11 @@
       "from": "feature:companies",
       "kind": "wikilink",
       "to": "decision:D-42"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "wikilink",
+      "to": "decision:D-78"
     },
     {
       "from": "feature:companies",
@@ -137080,6 +137145,11 @@
       "from": "feature:exhibitor",
       "kind": "wikilink",
       "to": "decision:D-52"
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "wikilink",
+      "to": "decision:D-78"
     },
     {
       "from": "feature:exhibitor",
@@ -160775,6 +160845,7 @@
     "decision:D-45": {
       "affects": [
         "feature:event-ring-auto",
+        "feature:attendees",
         "story:event-ring-auto",
         "feature:post-event",
         "story:post-event",
@@ -160875,7 +160946,7 @@
       "task": null,
       "title": "D-45 Each attendee owns their own Event Ring",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "decision:D-46": {
       "affects": [
@@ -161247,6 +161318,7 @@
     "decision:D-51": {
       "affects": [
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "story:exhibitor",
         "feature:event-analytics",
         "feature:exhibitors-booths",
@@ -161325,7 +161397,7 @@
       "task": null,
       "title": "D-51 A lead is someone who connected or met",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "decision:D-52": {
       "affects": [
@@ -161556,7 +161628,7 @@
       "task": null,
       "title": "D-54 The organizer refunds in full until the event starts",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "decision:D-55": {
       "affects": [
@@ -162988,6 +163060,9 @@
     "decision:D-75": {
       "affects": [
         "story:organizer-account",
+        "feature:operator-panel",
+        "feature:exhibitors-booths",
+        "feature:exhibitor-workspace",
         "feature:organizer-account",
         "feature:check-in",
         "feature:messages"

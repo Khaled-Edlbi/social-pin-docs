@@ -20,6 +20,10 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Organizer Account & Team · User Story
 
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): The door scanner is its own team role, not EVENT_SCANNER; it stays when entry control is off. For /pm
+
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3–S5: the chooser shows Get a licence to a company owner whose company has none. For /pm
+
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): the S3-S6 backend is built on the backend branch dashboard/F-45/organizer-workspaces (0249306), not on main yet. Two choices the code made for the story to confirm: adding someone to the events team is refused until the company is an approved organizer (reading and removing are not); only the note is kept on the organize request. The door scanner role is not modelled until S-124 answers team role or EVENT_SCANNER grant. For /pm
 
 **Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S5's licence request 2026-12-22; S8–S12 later) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]

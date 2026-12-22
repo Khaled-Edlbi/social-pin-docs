@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Organizer Account & Team · Frontend Requirements
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The chooser shows Get a licence to an owner whose company has none. For /frontend
+
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added; S5's licence request under D-78 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]

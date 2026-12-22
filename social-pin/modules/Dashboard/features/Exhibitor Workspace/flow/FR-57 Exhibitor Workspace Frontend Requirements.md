@@ -20,6 +20,10 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Exhibitor Workspace · Frontend Requirements
 
+> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): The leads CSV is in the first release (default-Ring fields only); the average shows from 5 exhibitors; products at company level. For /frontend
+
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3: an accept at the organizer's exhibitor limit is refused; the organizer is told. For /frontend
+
 > Blocked by default until [[S-131 Exhibitor Workspace Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]

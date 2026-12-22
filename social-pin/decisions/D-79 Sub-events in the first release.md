@@ -41,10 +41,15 @@ The owner's word, 2026-12-22: events like the Damascus City Programme hold panel
 - [[F-47 Tickets & Registration]] and [[FR-47 Tickets & Registration Frontend Requirements]]: a ticket level never sells a sub-event; its sign-up is free and within the main ticket (`/frontend`).
 - [[F-46 Event Setup & Publishing]]: a sub-event's speakers are the event's speakers.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **No waiting list:** a full sub-event shows **Full** and takes no more sign-ups.
+- **No check-in of its own:** only the main event's check-in; the **Attended column is dropped** ([[S-130 Sub-events Story]]).
+- **For an event with no end date, a sub-event may fall on any day the event is open** ([[D-68 An event may have no end date]]).
+
 ## Still open
 
-- Whether a sub-event's sign-up has its own waitlist when it is full.
-- Whether a sub-event has its own check-in at its door, or only the main event's.
+- Nothing on this card.
 
 ## Log
 
@@ -54,3 +59,5 @@ The owner's word, 2026-12-22: events like the Damascus City Programme hold panel
 - 2026-12-22 · flagged [[S-127 Event Page & Sharing Story]]: the page shows the event's sub-events with the agenda (F-63). For /pm
 - 2026-12-22 · flagged [[FR-47 Tickets & Registration Frontend Requirements]]: a ticket level never sells a sub-event; a sub-event's sign-up is free and within the main ticket (F-63). For /frontend
 - 2026-12-22 · flagged [[D-55 One level of events only]]: sub-events are in the first release again (F-63): a panel, show or forum inside the event; never its own Ring, ticket or payment
+- 2026-12-22 · flagged [[S-130 Sub-events Story]]: No waiting list: a full sub-event shows Full; no own check-in, the Attended column is dropped; for an open-ended event, any day it is open. For /pm
+- 2026-12-22 · flagged [[FR-56 Sub-events Frontend Requirements]]: Full instead of a waiting list; drop the Attended column; any day of an open-ended event. For /frontend

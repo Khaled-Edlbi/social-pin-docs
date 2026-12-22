@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Page & Sharing · User Story
 
+> ⚠ Affected by [[D-72 The app builds the event page]] (2026-12-22): The backend serves a read-only web page with Open in app; the organizer may add an optional link to their own page. For /pm
+
 > ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): the page shows the event's sub-events with the agenda (F-63). For /pm
 
 **Feature:** [[F-53 Event Page & Sharing]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-53 Event Page & Sharing Frontend Requirements]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]] · **Verified by:** [[Event Page & Sharing QA Backend]], [[Event Page & Sharing QA Frontend]]

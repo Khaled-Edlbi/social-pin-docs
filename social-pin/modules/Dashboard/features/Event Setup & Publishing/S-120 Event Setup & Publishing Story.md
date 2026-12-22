@@ -20,6 +20,10 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Setup & Publishing · User Story
 
+> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): S16: a closed event can't be reopened. For /pm
+
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): S6: Unpublish only while nobody is registered, otherwise Cancel event with an email to everyone; S7: a paused event can be edited, not published or unpublished. For /pm
+
 > ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): publishing waits for a granted licence, stops at the plan's event limit and after the licence ends; drafts are always allowed (F-62). For /pm
 
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): F-45 added a nullable events.business_id (on the backend branch, not on main) so an organizer company can count its events; events belong to a person today (organizer_id). Event Setup should confirm that an event belongs to its organizer company this way and set it on create. For /pm

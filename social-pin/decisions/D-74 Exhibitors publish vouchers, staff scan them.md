@@ -49,6 +49,10 @@ tags: [decision, decision/decided]
 
 - **The exhibitor sets the uses per person** (**once** by default) and **may set a total limit** for the voucher.
 - **Vouchers belong to the Dashboard module**: [[F-61 Vouchers]].
+- **A voucher ends no later than the event** ([[S-132 Vouchers Story]] S1).
+- **A live voucher can't be edited**: the exhibitor ends it and publishes a new one.
+- **Only people registered for the event see its vouchers**; never on the public event page.
+- **Turning the Vouchers module off hides every voucher**; their **counts stay in the reports**.
 
 ## Still open
 
@@ -59,3 +63,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-123 Exhibitors & Booths Story]]: exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only
 - 2026-12-22 · flagged [[S-59 Exhibitor Story]]: exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only
 - 2026-12-22 · flagged [[FR-49 Exhibitors & Booths Frontend Requirements]]: exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only
+- 2026-12-22 · flagged [[S-132 Vouchers Story]]: A voucher ends no later than the event; a live voucher can't be edited, only ended and replaced; seen by registered people only; turning the module off hides them, counts stay in reports. For /pm
+- 2026-12-22 · flagged [[FR-58 Vouchers Frontend Requirements]]: Ends no later than the event; no editing of a live voucher; registered people only, never the public page; module off hides them, counts stay in reports. For /frontend

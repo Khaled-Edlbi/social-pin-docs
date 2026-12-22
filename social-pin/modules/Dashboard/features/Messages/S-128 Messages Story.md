@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Messages · User Story
 
+> ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): The email service is the backend's choice, from a no-reply address with the organizer's name; the person's app language, English as fallback; Send me a test goes to the signed-in team member. For /pm
+
 **Feature:** [[F-55 Messages]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-54 Messages Frontend Requirements]] · **Backend Integration:** [[Messages Backend Integration]] · **Verified by:** [[Messages QA Backend]], [[Messages QA Frontend]]
 
 Everything an event sends to people goes **by email only**: no push, no text message ([[D-71 Event messages go by email only]]). The event sends its own **automatic emails** (the confirmation, a change notice and the ones its access needs). It also sends **reminders** one day and one hour before it starts, which the organizer can change. The organizer can write to everyone or to one group, within a daily limit, and turn on a thank-you after the event. Reminders, the thank-you and the organizer's emails carry an unsubscribe line that cannot be removed. The organizer sees delivered counts, never who opened an email or who unsubscribed. The screen is Organizer · Messages on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, 1,248 registered). No route sends an event email yet, and the backend has no email sending for events.

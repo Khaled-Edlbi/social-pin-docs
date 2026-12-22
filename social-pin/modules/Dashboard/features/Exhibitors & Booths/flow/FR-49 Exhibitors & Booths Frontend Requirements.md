@@ -20,6 +20,10 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Exhibitors & Booths · Frontend Requirements
 
+> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): A product enquiry is not a lead; enquiries come later; products at company level. For /frontend
+
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): Lounges: the organizer's Owner and Staff add and change them. For /frontend
+
 > ⚠ Affected by [[D-74 Exhibitors publish vouchers, staff scan them]] (2026-12-22): exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only
 
 > ⚠ Affected by [[S-123 Exhibitors & Booths Story]] (2026-12-09): S7-S17 added (applications, booth packages, task list, staff passes, pavilions, zones, sectors, product browsing and enquiries, featured products and banners, profile completeness, downloadable floor plan); the story is back to draft. For /frontend

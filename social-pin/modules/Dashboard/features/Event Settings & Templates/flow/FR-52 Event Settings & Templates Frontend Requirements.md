@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Settings & Templates · Frontend Requirements
 
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): Online, Hybrid and Self check-in hidden; Free RSVP confirms and emails the people waiting; no private password. For /frontend
+
 > ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): sub-events are in the first release: the Sub-events module is an MVP switch again. For /frontend
 
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

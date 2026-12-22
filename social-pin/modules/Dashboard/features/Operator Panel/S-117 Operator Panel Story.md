@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Operator Panel · User Story
 
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S9: the door scanner of an organizer's team is a team role, not the EVENT_SCANNER scoped grant. For /pm
+
 > ⚠ Affected by [[BD-43 Operator Panel Backend Delivery]] (2026-12-04): the open question on GET /admin/stats is answered: it returns activeLast30Days and the Pro count; per-status counts on GET /admin/users and a readable scope name in the grants are gaps on BD-43. For /pm
 
 **Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
