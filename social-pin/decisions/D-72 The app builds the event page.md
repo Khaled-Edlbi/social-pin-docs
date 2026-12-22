@@ -45,6 +45,8 @@ tags: [decision, decision/decided]
 ## Answered since (2026-12-22, Omar Fostok)
 
 - **Registration stays in the app only.** The web page **hands off to the app** to register; **web registration comes later** ([[F-53 Event Page & Sharing]]).
+- **The backend serves the web page**: a **read-only** page of the event with **"Open in app"** ([[S-127 Event Page & Sharing Story]]).
+- **The organizer may add an optional link to their own page**, shown on the event page.
 
 ## Still open
 
@@ -56,3 +58,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-127 Event Page & Sharing Story]]: registration stays in the app only; the web page hands off to the app; web registration comes later. For /pm
 - 2026-12-22 · flagged [[FR-53 Event Page & Sharing Frontend Requirements]]: registration stays in the app only; the web page hands off to the app; web registration comes later. For /frontend
 - 2026-12-22 · flagged [[S-49 Events Before Story]]: the event's web page hands off to the app to register; web registration comes later. For /pm
+- 2026-12-22 · flagged [[S-127 Event Page & Sharing Story]]: The backend serves a read-only web page with Open in app; the organizer may add an optional link to their own page. For /pm
+- 2026-12-22 · flagged [[FR-53 Event Page & Sharing Frontend Requirements]]: The web page is served by the backend, read-only, with Open in app; an optional organizer link field. For /frontend

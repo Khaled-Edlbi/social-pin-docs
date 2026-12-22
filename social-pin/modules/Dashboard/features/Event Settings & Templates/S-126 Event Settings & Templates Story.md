@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Settings & Templates · User Story
 
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): Online, Hybrid and Self check-in are hidden in the first release; switching to Free RSVP confirms the people waiting and emails them; no password: Private means by link only. For /pm
+
 > ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): sub-events are in the first release: the Sub-events module is an MVP switch again (S4); F-63 holds the feature. For /pm
 
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]

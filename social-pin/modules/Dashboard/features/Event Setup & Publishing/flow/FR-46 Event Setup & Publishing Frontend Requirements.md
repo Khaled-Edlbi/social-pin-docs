@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Setup & Publishing · Frontend Requirements
 
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): Unpublish only with no registrations, otherwise Cancel event (emails everyone); a paused event can be edited, not published or unpublished. For /frontend
+
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S8 first approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]

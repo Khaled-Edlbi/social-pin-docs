@@ -46,10 +46,19 @@ The owner's word, 2026-12-22: staff need a way to set what each company may run,
 - [[F-47 Tickets & Registration]]: new sign-ups stop at the attendee limit.
 - [[F-49 Exhibitors & Booths]]: exhibitor invitations stop at the exhibitor limit.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **Staff can suspend a licence.** Suspending replaces **Stop organizing**, and the **Licences list replaces the Organizers tab** in the Admin Console ([[S-129 Licences Story]] S11, [[S-118 Organizers & Events Oversight Story]] S3).
+- **Suspending or stopping works like expiry:** drafts stay, live events run to their end, nothing new is published.
+- **No third plan:** only **Starter**, **Standard** and **limits made by staff**; the design's "Upgrade to higher limits" card is dropped.
+- **Price:** stays **[PRICE]** until set. Staff **record an outside payment on the grant**, with its **amount** and a **reference**.
+- **The attendee limit counts registrations across the licence year on all the company's events**; a **cancellation frees the place**.
+- **An exhibitor invitation can't be accepted once the exhibitor limit is reached**; the organizer is told ([[S-131 Exhibitor Workspace Story]] S3).
+- **The workspace chooser shows "Get a licence"** to a company owner whose company has none ([[S-119 Organizer Account & Team Story]] S3–S5).
+
 ## Still open
 
-- What a licence costs per plan, and how payment outside the app is recorded.
-- Whether an attendee limit counts registrations across all the company's events in the year, or per event.
+- The amount of each plan's price (shown as [PRICE] until the owner sets it).
 
 ## Log
 
@@ -60,3 +69,16 @@ The owner's word, 2026-12-22: staff need a way to set what each company may run,
 - 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: publishing waits for a granted licence, stops at the plan's event limit and after the licence ends; drafts are always allowed (F-62). For /pm
 - 2026-12-22 · flagged [[S-121 Tickets & Registration Story]]: new sign-ups stop at the licence's attendee limit, with a warning to the owner at 80% (F-62). For /pm
 - 2026-12-22 · flagged [[S-123 Exhibitors & Booths Story]]: exhibitor invitations stop at the licence's exhibitor limit, with a warning to the owner at 80% (F-62). For /pm
+- 2026-12-22 · flagged [[S-129 Licences Story]]: S11: staff can suspend a licence (first release); no third plan (Starter, Standard, limits made by staff); price stays [PRICE], staff record an outside payment with amount and reference on the grant; the attendee limit counts registrations across the licence year on all the company's events, a cancellation frees the place; suspending works like expiry. For /pm
+- 2026-12-22 · flagged [[S-118 Organizers & Events Oversight Story]]: S3: the Licences list replaces the Organizers tab; Stop organizing becomes suspending the licence, which works like expiry: drafts stay, live events run to their end, nothing new is published. For /pm
+- 2026-12-22 · flagged [[S-119 Organizer Account & Team Story]]: S3–S5: the chooser shows Get a licence to a company owner whose company has none. For /pm
+- 2026-12-22 · flagged [[S-131 Exhibitor Workspace Story]]: S3: an invitation can't be accepted once the organizer's exhibitor limit is reached; the organizer is told. For /pm
+- 2026-12-22 · flagged [[S-121 Tickets & Registration Story]]: The attendee limit counts registrations across the licence year on all the company's events; a cancellation frees the place. For /pm
+- 2026-12-22 · flagged [[S-123 Exhibitors & Booths Story]]: An exhibitor invitation can't be accepted at the exhibitor limit; the organizer is told. For /pm
+- 2026-12-22 · flagged [[S-29 Companies Story]]: The app's Organize events request becomes the licence request of D-78 (plan and business details, granted by staff); the old organizer request is replaced. For /pm
+- 2026-12-22 · flagged [[F-15 Companies]]: The app's Organize events becomes the licence request of D-78; a company organizes events only with a granted licence (F-62)
+- 2026-12-22 · flagged [[F-24 Exhibitor]]: An exhibitor invitation counts on the organizer's licence and can't be accepted once its exhibitor limit is reached; the app's Organize events becomes the licence request of D-78
+- 2026-12-22 · flagged [[FR-55 Licences Frontend Requirements]]: Suspend is in the first release; no third plan; staff record an outside payment (amount, reference) on the grant; the attendee limit is per licence year across all events, a cancellation frees the place; suspended or ended licence: drafts stay, live events run, nothing new is published. For /frontend
+- 2026-12-22 · flagged [[FR-44 Organizers & Events Oversight Frontend Requirements]]: The Licences list replaces the Organizers tab; Stop organizing becomes suspending the licence. For /frontend
+- 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: The chooser shows Get a licence to an owner whose company has none. For /frontend
+- 2026-12-22 · flagged [[FR-57 Exhibitor Workspace Frontend Requirements]]: S3: an accept at the organizer's exhibitor limit is refused; the organizer is told. For /frontend

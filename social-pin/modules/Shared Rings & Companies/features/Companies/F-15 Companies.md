@@ -15,6 +15,8 @@ tags: [feature, module/shared-rings, priority/critical, release/mvp]
 
 # Companies
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The app's Organize events becomes the licence request of D-78; a company organizes events only with a granted licence (F-62)
+
 > ⚠ Affected by [[D-42 An organizer is an approved company]] (2026-11-30): an organizer is a company a super admin approved (on its owner's request, or directly), not a new kind of account; a company may organize one event and exhibit at another. For /pm: the Decisions list
 
 **Backend:** Partial (the four `/businesses` routes on backend `main` `5260b55`; nothing creates a business until [[F-24 Exhibitor]]'s setup; the owner's unfinished business on the list's `meta` since `20c596c`, S-29 P13; four entries pending on [[BD-15 Companies Backend Delivery]], among them P14's refusal of a second business, which comes with the setup) · **Priority:** Critical · **Release:** MVP · **Module:** [[M-03 Shared Rings & Companies Module|Shared Rings & Companies]]

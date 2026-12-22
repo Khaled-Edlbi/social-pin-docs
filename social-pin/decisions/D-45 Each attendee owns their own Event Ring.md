@@ -7,10 +7,10 @@ decision: ND-45
 decidedBy: "Omar Fostok"
 decidedAt: 2026-11-30
 owner: "Omar Fostok"
-affects: ["F-21 Event Ring Auto-creation", "S-47 Event Ring Auto-creation Story", "F-25 Post-Event", "S-62 Post-Event Story", "F-46 Event Setup & Publishing", "BD-21 Event Ring Auto-creation Backend Delivery", "Ring Access Model"]
+affects: ["F-21 Event Ring Auto-creation", "F-48 Attendees", "S-47 Event Ring Auto-creation Story", "F-25 Post-Event", "S-62 Post-Event Story", "F-46 Event Setup & Publishing", "BD-21 Event Ring Auto-creation Backend Delivery", "Ring Access Model"]
 related: ["ND-45 Who owns the Event Ring", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-24 Exhibitor"]
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-22
 tags: [decision, decision/decided]
 ---
 
@@ -44,10 +44,17 @@ tags: [decision, decision/decided]
 - [[BD-21 Event Ring Auto-creation Backend Delivery]]: the Ring's owner is the attendee; the organizer is never a member (`/backend`).
 - [[Ring Access Model]]: an event's organizer reads nothing of an attendee's Event Ring (`/backend`).
 
+## Answered since
+
+- 2026-11-30: exhibitors' stand teams get their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]).
+- 2026-12-22, Omar Fostok: **for an open event with no registration, the Event Ring is given at check-in** ([[S-122 Attendees Story]] S13).
+- 2026-12-22, Omar Fostok: **a refund removes the person from the Event Ring** ([[D-54 The organizer refunds in full until the event starts]]).
+
 ## Still open
 
-- What exhibitors' stand teams get: with the Exhibitor story ([[F-24 Exhibitor]]).
+- Nothing on this card.
 
 ## Log
 
 - 2026-11-30 · decided by Omar Fostok; flagged [[F-21 Event Ring Auto-creation]], [[S-47 Event Ring Auto-creation Story]], [[F-25 Post-Event]], [[S-62 Post-Event Story]], [[BD-21 Event Ring Auto-creation Backend Delivery]], [[Ring Access Model]]
+- 2026-12-22 · flagged [[S-122 Attendees Story]]: S13: for an open event with no registration, the Event Ring is given at check-in. For /pm

@@ -48,6 +48,8 @@ tags: [decision, decision/decided]
 ## Answered since (2026-12-22, Omar Fostok)
 
 - **While an event with no end date is open, its analytics are live and can be read**; the **final report is made when it closes** ([[F-51 Event Analytics & Reports]], [[S-125 Event Analytics & Reports Story]] S4).
+- **A closed event can't be reopened** ([[S-120 Event Setup & Publishing Story]] S16).
+- **A sub-event of an open-ended event may fall on any day the event is open** ([[S-130 Sub-events Story]]).
 
 ## Still open
 
@@ -65,3 +67,4 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-118 Organizers & Events Oversight Story]]: events with no end date: the admin's events list shows them open, with no end, until the organizer closes them. For /pm
 - 2026-12-22 · flagged [[S-125 Event Analytics & Reports Story]]: S4: while an event with no end date is open its analytics are live and readable; the final report is made when it closes. For /pm
 - 2026-12-22 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: while an event with no end date is open its analytics are live and readable; the final report is made when it closes. For /frontend
+- 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: S16: a closed event can't be reopened. For /pm

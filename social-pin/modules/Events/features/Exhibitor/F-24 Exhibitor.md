@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Exhibitor
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): An exhibitor invitation counts on the organizer's licence and can't be accepted once its exhibitor limit is reached; the app's Organize events becomes the licence request of D-78
+
 **Backend:** S1 the business setup and S2 the team on the stand shipped (backend `main` `490c16c`, `5ba81b1`, 2026-12-03); S3, S5, S6 to build ([[BD-24 Exhibitor Backend Delivery|BD-24]]) · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-59 Exhibitor Story|Story]] · [[FR-24 Exhibitor Frontend Requirements|Frontend Requirements]] · [[BD-24 Exhibitor Backend Delivery|Backend Delivery]] · [[BI-27 Exhibitor Backend Integration|Backend Integration]] · [[FD-28 Exhibitor Frontend Delivery|Frontend Delivery]] · [[QB-24 Exhibitor QA Backend|QA Backend]] · [[QF-12 Exhibitor QA Frontend|QA Frontend]]

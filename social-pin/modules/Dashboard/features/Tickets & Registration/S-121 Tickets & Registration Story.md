@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Tickets & Registration · User Story
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The attendee limit counts registrations across the licence year on all the company's events; a cancellation frees the place. For /pm
+
 > ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): new sign-ups stop at the licence's attendee limit, with a warning to the owner at 80% (F-62). For /pm
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S6 first approved 2026-12-04 by khaled; S3 the fixed form, S10, S12 and S16 in; S7–S9, S11, S13–S15, S17, S18 later) · **Frontend Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]

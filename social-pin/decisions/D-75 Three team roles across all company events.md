@@ -7,7 +7,7 @@ decision: ND-75
 decidedBy: "Omar Fostok"
 decidedAt: 2026-12-22
 owner: "Omar Fostok"
-affects: ["S-119 Organizer Account & Team Story", "F-45 Organizer Account & Team", "F-50 Check-in", "F-55 Messages"]
+affects: ["S-119 Organizer Account & Team Story", "F-42 Operator Panel", "F-49 Exhibitors & Booths", "F-60 Exhibitor Workspace", "F-45 Organizer Account & Team", "F-50 Check-in", "F-55 Messages"]
 related: ["ND-75 Roles on the events team", "S-120 Event Setup & Publishing Story"]
 created: 2026-12-22
 updated: 2026-12-22
@@ -43,6 +43,11 @@ tags: [decision, decision/decided]
 ## Answered since (2026-12-22, Omar Fostok)
 
 - **S10 (sensitive actions) and S11 (an owner per module) come later, with S8** ([[S-119 Organizer Account & Team Story]]). Until then the three roles of S6 decide who does what.
+- **The door scanner is its own team role**, not the platform's `EVENT_SCANNER` scoped grant ([[S-117 Operator Panel Story]] S9).
+- **The scanner types the door name on the scan screen** ("Door 1"); nothing else sets it ([[S-124 Check-in Story]]).
+- **The role stays when entry control is off** (None or tick-off); the person simply has nothing to scan.
+- **An exhibiting company's stand roles map onto Owner and Staff:** the design's Stand owner is the company's **Owner**; Catalogue editor and Stand staff are **Staff** ([[S-131 Exhibitor Workspace Story]] S7, S11).
+- **The organizer's Owner and Staff add and change lounges** ([[S-123 Exhibitors & Booths Story]] S5).
 
 ## Still open
 
@@ -54,3 +59,11 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
 - 2026-12-22 · flagged [[S-124 Check-in Story]]: three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
 - 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: S10 sensitive actions and S11 an owner per module come later, with S8 (the open point is answered). For /frontend
+- 2026-12-22 · flagged [[S-119 Organizer Account & Team Story]]: The door scanner is its own team role, not EVENT_SCANNER; it stays when entry control is off. For /pm
+- 2026-12-22 · flagged [[S-117 Operator Panel Story]]: S9: the door scanner of an organizer's team is a team role, not the EVENT_SCANNER scoped grant. For /pm
+- 2026-12-22 · flagged [[S-124 Check-in Story]]: The scanner types the door name on the scan screen; the door scanner role stays when entry control is None or tick-off. For /pm
+- 2026-12-22 · flagged [[S-123 Exhibitors & Booths Story]]: S5: the organizer's Owner and Staff add and change lounges. For /pm
+- 2026-12-22 · flagged [[S-131 Exhibitor Workspace Story]]: S7, S11: stand roles map onto Owner (Stand owner) and Staff (Catalogue editor, Stand staff); no per-booth roles. For /pm
+- 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: The door name is typed on the scan screen; the door scanner role stays when entry control is off. For /frontend
+- 2026-12-22 · flagged [[FR-43 Operator Panel Frontend Requirements]]: The door scanner is a team role of the organizer, not the EVENT_SCANNER scoped grant. For /frontend
+- 2026-12-22 · flagged [[FR-49 Exhibitors & Booths Frontend Requirements]]: Lounges: the organizer's Owner and Staff add and change them. For /frontend

@@ -7,10 +7,10 @@ decision: ND-51
 decidedBy: "Omar Fostok"
 decidedAt: 2026-11-30
 owner: "Omar Fostok"
-affects: ["F-24 Exhibitor", "S-59 Exhibitor Story", "F-51 Event Analytics & Reports", "F-49 Exhibitors & Booths", "D-43 An organizer sees only what the attendee gave at registration", "S-53 Events During Story", "Ring Access Model"]
+affects: ["F-24 Exhibitor", "F-60 Exhibitor Workspace", "S-59 Exhibitor Story", "F-51 Event Analytics & Reports", "F-49 Exhibitors & Booths", "D-43 An organizer sees only what the attendee gave at registration", "S-53 Events During Story", "Ring Access Model"]
 related: ["ND-51 What an exhibitor sees of the people at their booth", "D-43 An organizer sees only what the attendee gave at registration"]
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-22
 tags: [decision, decision/decided]
 ---
 
@@ -42,6 +42,14 @@ tags: [decision, decision/decided]
 - [[S-53 Events During Story]]: what an exhibitor learns about who opened their stand is settled: a count, never a name (`/pm`).
 - [[Ring Access Model]]: opening an exhibitor's Ring records a count, never who (`/backend`).
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **A product enquiry is not a lead**; it stays a count for the organizer and a conversation for the exhibitor ([[S-123 Exhibitors & Booths Story]] S14).
+- **The leads CSV is in the first release**, with **only what each person shows on their default Ring** ([[S-131 Exhibitor Workspace Story]] S11).
+- **Product enquiries come later** ([[S-131 Exhibitor Workspace Story]] S13, [[S-123 Exhibitors & Booths Story]] S14).
+- **An exhibitor's products live at company level** and are reused across its events ([[S-131 Exhibitor Workspace Story]] S6, S9; [[S-123 Exhibitors & Booths Story]] S4).
+- **The booth report's average across exhibitors shows only from 5 exhibitors at the event**, so no single company's figures can be read from it ([[S-131 Exhibitor Workspace Story]] S11).
+
 ## Still open
 
 - Nothing on this question.
@@ -49,3 +57,7 @@ tags: [decision, decision/decided]
 ## Log
 
 - 2026-11-30 · decided by Omar Fostok; flagged [[F-24 Exhibitor]], [[S-59 Exhibitor Story]], [[S-53 Events During Story]], [[Ring Access Model]]
+- 2026-12-22 · flagged [[S-123 Exhibitors & Booths Story]]: S14: a product enquiry is not a lead, and enquiries come later; S4: products live at company level and are reused. For /pm
+- 2026-12-22 · flagged [[S-131 Exhibitor Workspace Story]]: S11: the leads CSV is in the first release, with only what each person shows on the default Ring; S13 enquiries later; S6, S9 products at company level; the booth report's average shows from 5 exhibitors. For /pm
+- 2026-12-22 · flagged [[FR-57 Exhibitor Workspace Frontend Requirements]]: The leads CSV is in the first release (default-Ring fields only); the average shows from 5 exhibitors; products at company level. For /frontend
+- 2026-12-22 · flagged [[FR-49 Exhibitors & Booths Frontend Requirements]]: A product enquiry is not a lead; enquiries come later; products at company level. For /frontend

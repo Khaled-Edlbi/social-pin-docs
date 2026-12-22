@@ -10,7 +10,7 @@ owner: "khaled"
 affects: ["F-48 Attendees", "S-122 Attendees Story", "F-44 Organizers & Events Oversight", "S-118 Organizers & Events Oversight Story", "F-27 Payments & Orders", "S-69 Payments & Orders Story", "F-47 Tickets & Registration", "S-121 Tickets & Registration Story", "FR-27 Payments & Orders Frontend Requirements", "BD-27 Payments & Orders Backend Delivery"]
 related: ["ND-54 Refund rules for paid tickets", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded"]
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 tags: [decision, decision/decided]
 ---
 
@@ -51,7 +51,7 @@ tags: [decision, decision/decided]
 ## Still open
 
 - Social Pin's fee on paid tickets ([[D-44 Paid tickets use a simulated checkout until Stripe is connected|D-44]], *Still open*): when it is decided, it also says whether a refund returns the fee.
-- What a refund does to the person's registration, pass and own Event Ring ([[D-45 Each attendee owns their own Event Ring]]), and whether they are told in the app and with what copy: for the Attendees and Payments stories, on its own card if it needs one.
+- ~~What a refund does to the person's registration, pass and own Event Ring~~: answered 2026-12-22 by Omar Fostok: **a refund cancels the registration and the pass, removes the person from the Event Ring, and tells them by email and in the app** ([[S-122 Attendees Story]] S6, [[D-45 Each attendee owns their own Event Ring]]).
 
 ## Log
 
@@ -62,3 +62,5 @@ tags: [decision, decision/decided]
 - 2026-12-04 · flagged [[F-27 Payments & Orders]]: the general refund rules are decided (option 1 of ND-54): full refund until the event starts, automatic on a take-down, simulated until Stripe. For /pm: the Decisions list
 - 2026-12-04 · flagged [[F-44 Organizers & Events Oversight]]: a take-down refunds every paid order in full, automatically (simulated until Stripe). For /pm: the Decisions list
 - 2026-12-04 · flagged [[F-47 Tickets & Registration]]: a refunded order's seats go back to the level's capacity; Orders shows Refunded. For /pm: the Decisions list
+- 2026-12-22 · flagged [[S-122 Attendees Story]]: S6: a refund cancels the registration and pass, removes the person from the Event Ring, and tells them by email and in the app. For /pm
+- 2026-12-22 · flagged [[FR-48 Attendees Frontend Requirements]]: A refund cancels the registration and pass, removes the person from the Event Ring, and tells them by email and in the app. For /frontend

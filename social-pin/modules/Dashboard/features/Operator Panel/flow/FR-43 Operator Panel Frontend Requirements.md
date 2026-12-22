@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Operator Panel · Frontend Requirements
 
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): The door scanner is a team role of the organizer, not the EVENT_SCANNER scoped grant. For /frontend
+
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; the licence model of D-78 added) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]

@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Sub-events · User Story
 
+> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): No waiting list: a full sub-event shows Full; no own check-in, the Attended column is dropped; for an open-ended event, any day it is open. For /pm
+
 **Feature:** [[F-63 Sub-events]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-56 Sub-events Frontend Requirements]] · **Backend Integration:** [[Sub-events Backend Integration]] · **Verified by:** [[Sub-events QA Backend]], [[Sub-events QA Frontend]]
 
 A **sub-event** is a smaller event inside an event: a **panel**, a **show** or a **forum**, with its own name, time, place and speakers ([[D-79 Sub-events in the first release]]). It can have **its own sign-up with a capacity**, for a part people must reserve. It stays part of the one event: **the ticket, the check-in and the Event Ring are the main event's**, and a sub-event never has its own Ring, ticket or payment ([[D-55 One level of events only]]). It is a module the organizer switches on ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S4]]). The screen is Organizer · Sub-events on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgSubEvents) (sample data: TechSummit '26, Founders Forum, Women in Tech panel, Startup pitch night, Student day). No backend route exists for any of it yet.
