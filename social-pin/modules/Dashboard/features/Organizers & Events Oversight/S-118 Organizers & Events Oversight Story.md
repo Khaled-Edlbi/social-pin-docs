@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Organizers & Events Oversight · User Story
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S1-S2: the licence replaces the approval of a company; staff verify the business and grant a licence (plan, reason in the audit trail) in place of approving a request or making a company an organizer (F-62). For /pm
+
 **Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; S4's event with no end date 2026-12-22) · **Frontend Requirements:** [[FR-44 Organizers & Events Oversight Frontend Requirements]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]] · **Verified by:** [[Organizers & Events Oversight QA Backend]], [[Organizers & Events Oversight QA Frontend]]
 
 Social Pin staff decide which companies may organize events and keep watch over the events that run. A company asks to organize from the Dashboard or the app; a super admin approves or declines the request, or makes a company an organizer without one. Staff can pause any published event or take it down for good, with a reason the organizer receives. Nothing in the Organizer Workspace starts before the approval ([[D-42 An organizer is an approved company]]). The screens are Admin · Organizers and Admin · Events on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout). No backend route exists for any of it yet.

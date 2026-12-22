@@ -20,6 +20,8 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Exhibitors & Booths · User Story
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): exhibitor invitations stop at the licence's exhibitor limit, with a warning to the owner at 80% (F-62). For /pm
+
 > ⚠ Affected by [[D-74 Exhibitors publish vouchers, staff scan them]] (2026-12-22): exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only
 
 **Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled; S7–S17 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]

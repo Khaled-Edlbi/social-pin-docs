@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Tickets & Registration · Frontend Requirements
 
+> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): a ticket level never sells a sub-event; a sub-event's sign-up is free and within the main ticket (F-63). For /frontend
+
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S6 approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]

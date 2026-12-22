@@ -36,7 +36,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-42 Who may organize events]] → [[D-42 An organizer is an approved company]] (decided 2026-11-30): an organizer is a company a super admin approved, on its request or directly.
-- [[ND-76 Licences in the first release]] → [[D-76 Licences come later]] (decided 2026-12-22): approval is the only gate in the first release; staff have no licence to grant or change yet.
+- [[ND-76 Licences in the first release]] → [[D-76 Licences come later]] (decided 2026-12-22): replaced the same day by D-78.
+- [[ND-78 Revisit licences in the first release]] → [[D-78 Licences in the first release]] (decided 2026-12-22): the licence replaces the approval of a company; the super admin verifies the business and grants the licence by hand, with a reason kept in the audit trail ([[F-62 Licences]]).
 
 ## Related
 

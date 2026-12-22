@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ✅ D-42 · An organizer is an approved company
 
+> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): the licence replaces the approval of a company: a company asks for a licence with a plan and business details, makes drafts at once, and publishes and takes payouts once staff verify the business and grant it (F-62)
+
 **Answers:** [[ND-42 Who may organize events]] · **Decided by:** Omar Fostok · **On:** 2026-11-30 · **Feature:** [[F-45 Organizer Account & Team]], [[F-44 Organizers & Events Oversight]]
 
 > This card is the answer to [[ND-42 Who may organize events]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-42 Who may organize events]] shows Fulfilled by itself and the cards it blocked continue.

@@ -8,7 +8,7 @@ decidedBy: "Omar Fostok"
 decidedAt: 2026-12-22
 owner: "Omar Fostok"
 affects: ["F-52 Event Settings & Templates", "F-46 Event Setup & Publishing", "F-53 Event Page & Sharing", "S-126 Event Settings & Templates Story", "FR-52 Event Settings & Templates Frontend Requirements", "D-55 One level of events only"]
-related: ["ND-77 Sub-events in the first release", "D-67 One standard event, templates later"]
+related: ["ND-77 Sub-events in the first release", "D-67 One standard event, templates later", "D-79 Sub-events in the first release"]
 created: 2026-12-22
 updated: 2026-12-22
 tags: [decision, decision/decided]
@@ -16,7 +16,9 @@ tags: [decision, decision/decided]
 
 # ✅ D-77 · Sub-events come later
 
-**Answers:** [[ND-77 Sub-events in the first release]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-52 Event Settings & Templates]]
+**Answers:** [[ND-77 Sub-events in the first release]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-52 Event Settings & Templates]] · **Replaced by:** [[D-79 Sub-events in the first release]]
+
+> **Replaced** on 2026-12-22, on Omar Fostok's word, by [[D-79 Sub-events in the first release]] ([[ND-79 Revisit sub-events in the first release]]): sub-events are in the first release. What follows is kept as it was decided and no longer holds.
 
 > This card is the answer to [[ND-77 Sub-events in the first release]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-77 Sub-events in the first release]] shows Fulfilled by itself and the cards it blocked continue.
 
@@ -51,3 +53,4 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: sub-events come later: the Sub-events module is not offered in the first release; S4 lists it among the MVP switches. For /pm
 - 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: sub-events come later: the Sub-events module is not offered in the first release; S4 lists it among the MVP switches. For /frontend
 - 2026-12-22 · flagged [[D-55 One level of events only]]: sub-events come later: until they come, the parts inside an event are agenda sessions
+- 2026-12-22 · replaced by [[D-79 Sub-events in the first release]] on Omar Fostok's word · `/owner`

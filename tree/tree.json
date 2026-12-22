@@ -228,6 +228,8 @@
     "D-75 Three team roles across all company events": "decision:D-75",
     "D-76 Licences come later": "decision:D-76",
     "D-77 Sub-events come later": "decision:D-77",
+    "D-78 Licences in the first release": "decision:D-78",
+    "D-79 Sub-events in the first release": "decision:D-79",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -290,6 +292,8 @@
     "F-59 Feedback & Certificates": "feature:feedback-certificates",
     "F-60 Exhibitor Workspace": "feature:exhibitor-workspace",
     "F-61 Vouchers": "feature:vouchers",
+    "F-62 Licences": "feature:licences",
+    "F-63 Sub-events": "feature:sub-events",
     "FD-04 Account Frontend Delivery": "frontend-delivery:account",
     "FD-05 Auth & Sign-up Frontend Delivery": "frontend-delivery:auth",
     "FD-06 Counts Frontend Delivery": "frontend-delivery:counts",
@@ -461,6 +465,8 @@
     "ND-75 Roles on the events team": "needs-decision:ND-75",
     "ND-76 Licences in the first release": "needs-decision:ND-76",
     "ND-77 Sub-events in the first release": "needs-decision:ND-77",
+    "ND-78 Revisit licences in the first release": "needs-decision:ND-78",
+    "ND-79 Revisit sub-events in the first release": "needs-decision:ND-79",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -752,6 +758,8 @@
     "D-75": "decision:D-75",
     "D-76": "decision:D-76",
     "D-77": "decision:D-77",
+    "D-78": "decision:D-78",
+    "D-79": "decision:D-79",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -810,6 +818,8 @@
     "F-59": "feature:feedback-certificates",
     "F-60": "feature:exhibitor-workspace",
     "F-61": "feature:vouchers",
+    "F-62": "feature:licences",
+    "F-63": "feature:sub-events",
     "FD-04": "frontend-delivery:account",
     "FD-05": "frontend-delivery:auth",
     "FD-06": "frontend-delivery:counts",
@@ -972,6 +982,8 @@
     "ND-75": "needs-decision:ND-75",
     "ND-76": "needs-decision:ND-76",
     "ND-77": "needs-decision:ND-77",
+    "ND-78": "needs-decision:ND-78",
+    "ND-79": "needs-decision:ND-79",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -11150,12 +11162,12 @@
     "byKind": {
       "backend-delivery": 48,
       "backend-integration": 25,
-      "decision": 74,
-      "feature": 58,
+      "decision": 76,
+      "feature": 60,
       "frontend-delivery": 27,
       "frontend-requirements": 51,
       "module": 9,
-      "needs-decision": 75,
+      "needs-decision": 77,
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
@@ -11164,21 +11176,21 @@
     },
     "byLayer": {
       "backend": 81,
-      "business": 300,
+      "business": 306,
       "frontend": 82,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
-    "decisions": 75,
-    "edges": 16735,
-    "features": 58,
+    "decisions": 77,
+    "edges": 16890,
+    "features": 60,
     "layerNotes": 234,
     "modules": 9,
-    "notes": 537,
+    "notes": 543,
     "partial": 27,
-    "placeholders": 170,
-    "records": 74
+    "placeholders": 184,
+    "records": 76
   },
   "deadlines": {
     "missed": {
@@ -13516,6 +13528,111 @@
       "to": "story:event-settings"
     },
     {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "decision:D-76"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "feature:licences"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "affects",
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "decision:D-77"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "feature:sub-events"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "story:event-page"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "affects",
+      "to": "story:event-settings"
+    },
+    {
       "from": "feature:activities",
       "kind": "affects",
       "to": "feature:event-analytics"
@@ -13631,6 +13748,31 @@
       "to": "feature:event-analytics"
     },
     {
+      "from": "feature:licences",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
       "from": "feature:meeting-settings",
       "kind": "affects",
       "to": "feature:event-analytics"
@@ -13664,6 +13806,31 @@
       "from": "feature:sponsors",
       "kind": "affects",
       "to": "feature:event-page"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
     },
     {
       "from": "feature:tickets-registration",
@@ -14089,6 +14256,46 @@
       "from": "needs-decision:ND-77",
       "kind": "affects",
       "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "affects",
+      "to": "feature:licences"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "affects",
+      "to": "feature:sub-events"
     },
     {
       "from": "project:agent-protocol",
@@ -14936,6 +15143,16 @@
       "to": "qa-backend:interests"
     },
     {
+      "from": "backend-delivery:licences",
+      "kind": "blocks",
+      "to": "backend-integration:licences"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "blocks",
+      "to": "qa-backend:licences"
+    },
+    {
       "from": "backend-delivery:linked-accounts",
       "kind": "blocks",
       "to": "backend-integration:linked-accounts"
@@ -15044,6 +15261,16 @@
       "from": "backend-delivery:sponsors",
       "kind": "blocks",
       "to": "qa-backend:sponsors"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "blocks",
+      "to": "backend-integration:sub-events"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "blocks",
+      "to": "qa-backend:sub-events"
     },
     {
       "from": "backend-delivery:subscription",
@@ -15171,6 +15398,11 @@
       "to": "frontend-delivery:interests"
     },
     {
+      "from": "backend-integration:licences",
+      "kind": "blocks",
+      "to": "frontend-delivery:licences"
+    },
+    {
       "from": "backend-integration:linked-accounts",
       "kind": "blocks",
       "to": "frontend-delivery:linked-accounts"
@@ -15224,6 +15456,11 @@
       "from": "backend-integration:sponsors",
       "kind": "blocks",
       "to": "frontend-delivery:sponsors"
+    },
+    {
+      "from": "backend-integration:sub-events",
+      "kind": "blocks",
+      "to": "frontend-delivery:sub-events"
     },
     {
       "from": "backend-integration:subscription",
@@ -15336,6 +15573,11 @@
       "to": "qa-frontend:interests"
     },
     {
+      "from": "frontend-delivery:licences",
+      "kind": "blocks",
+      "to": "qa-frontend:licences"
+    },
+    {
       "from": "frontend-delivery:linked-accounts",
       "kind": "blocks",
       "to": "qa-frontend:linked-accounts"
@@ -15394,6 +15636,11 @@
       "from": "frontend-delivery:sponsors",
       "kind": "blocks",
       "to": "qa-frontend:sponsors"
+    },
+    {
+      "from": "frontend-delivery:sub-events",
+      "kind": "blocks",
+      "to": "qa-frontend:sub-events"
     },
     {
       "from": "frontend-delivery:subscription",
@@ -15496,6 +15743,11 @@
       "to": "backend-delivery:interests"
     },
     {
+      "from": "frontend-requirements:licences",
+      "kind": "blocks",
+      "to": "backend-delivery:licences"
+    },
+    {
       "from": "frontend-requirements:linked-accounts",
       "kind": "blocks",
       "to": "backend-delivery:linked-accounts"
@@ -15539,6 +15791,11 @@
       "from": "frontend-requirements:sponsors",
       "kind": "blocks",
       "to": "backend-delivery:sponsors"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "blocks",
+      "to": "backend-delivery:sub-events"
     },
     {
       "from": "frontend-requirements:subscription",
@@ -15586,6 +15843,11 @@
       "to": "frontend-requirements:gemma"
     },
     {
+      "from": "story:licences",
+      "kind": "blocks",
+      "to": "frontend-requirements:licences"
+    },
+    {
       "from": "story:meeting-settings",
       "kind": "blocks",
       "to": "frontend-requirements:meeting-settings"
@@ -15599,6 +15861,11 @@
       "from": "story:sponsors",
       "kind": "blocks",
       "to": "frontend-requirements:sponsors"
+    },
+    {
+      "from": "story:sub-events",
+      "kind": "blocks",
+      "to": "frontend-requirements:sub-events"
     },
     {
       "from": "story:vouchers",
@@ -16496,6 +16763,41 @@
       "to": "feature:event-setup"
     },
     {
+      "from": "needs-decision:ND-78",
+      "kind": "decision",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "decision",
+      "to": "feature:licences"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "decision",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "decision",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "decision",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "decision",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "decision",
+      "to": "feature:sub-events"
+    },
+    {
       "from": "backend-delivery:attendees",
       "kind": "depends",
       "to": "frontend-requirements:attendees"
@@ -17021,6 +17323,16 @@
       "to": "feature:post-event"
     },
     {
+      "from": "feature:licences",
+      "kind": "depends",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "depends",
+      "to": "feature:organizers-oversight"
+    },
+    {
       "from": "feature:meeting-settings",
       "kind": "depends",
       "to": "feature:event-setup"
@@ -17072,6 +17384,16 @@
     },
     {
       "from": "feature:sponsors",
+      "kind": "depends",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "depends",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:sub-events",
       "kind": "depends",
       "to": "feature:event-setup"
     },
@@ -49491,6 +49813,11 @@
     {
       "from": "decision:D-76",
       "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "decision:D-76",
+      "kind": "related",
       "to": "needs-decision:ND-76"
     },
     {
@@ -49501,7 +49828,42 @@
     {
       "from": "decision:D-77",
       "kind": "related",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "related",
       "to": "needs-decision:ND-77"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "related",
+      "to": "needs-decision:ND-76"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "related",
+      "to": "needs-decision:ND-78"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "related",
+      "to": "needs-decision:ND-77"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "related",
+      "to": "needs-decision:ND-79"
     },
     {
       "from": "feature:account",
@@ -50744,6 +51106,71 @@
       "to": "project:spec-map"
     },
     {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "decision:D-76"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
       "from": "feature:linked-accounts",
       "kind": "related",
       "to": "project:api-conventions"
@@ -51520,6 +51947,76 @@
     },
     {
       "from": "feature:sponsors",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "decision:D-77"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:sub-events",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -72975,6 +73472,36 @@
       "from": "needs-decision:ND-77",
       "kind": "related",
       "to": "decision:D-67"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "related",
+      "to": "decision:D-76"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "related",
+      "to": "needs-decision:ND-76"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "related",
+      "to": "decision:D-77"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "related",
+      "to": "needs-decision:ND-77"
     },
     {
       "from": "project:admin-agent",
@@ -129217,6 +129744,11 @@
     {
       "from": "feature:event-page",
       "kind": "tree",
+      "to": "needs-decision:ND-79"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "tree",
       "to": "qa-backend:event-page"
     },
     {
@@ -129322,6 +129854,11 @@
     {
       "from": "feature:event-settings",
       "kind": "tree",
+      "to": "needs-decision:ND-79"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
       "to": "qa-backend:event-settings"
     },
     {
@@ -129378,6 +129915,11 @@
       "from": "feature:event-setup",
       "kind": "tree",
       "to": "needs-decision:ND-77"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-78"
     },
     {
       "from": "feature:event-setup",
@@ -129755,6 +130297,46 @@
       "to": "story:interests"
     },
     {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "backend-delivery:licences"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "backend-integration:licences"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "frontend-delivery:licences"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "frontend-requirements:licences"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "needs-decision:ND-78"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "qa-backend:licences"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "qa-frontend:licences"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "tree",
+      "to": "story:licences"
+    },
+    {
       "from": "feature:linked-accounts",
       "kind": "tree",
       "to": "backend-delivery:linked-accounts"
@@ -130052,6 +130634,11 @@
     {
       "from": "feature:organizer-account",
       "kind": "tree",
+      "to": "needs-decision:ND-78"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
       "to": "qa-backend:organizer-account"
     },
     {
@@ -130093,6 +130680,11 @@
       "from": "feature:organizers-oversight",
       "kind": "tree",
       "to": "needs-decision:ND-76"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "needs-decision:ND-78"
     },
     {
       "from": "feature:organizers-oversight",
@@ -130605,6 +131197,46 @@
       "to": "story:sponsors"
     },
     {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "backend-delivery:sub-events"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "backend-integration:sub-events"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "frontend-delivery:sub-events"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "frontend-requirements:sub-events"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "needs-decision:ND-79"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "qa-backend:sub-events"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "qa-frontend:sub-events"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "tree",
+      "to": "story:sub-events"
+    },
+    {
       "from": "feature:subscription",
       "kind": "tree",
       "to": "backend-delivery:subscription"
@@ -131052,6 +131684,11 @@
     {
       "from": "module:dashboard",
       "kind": "tree",
+      "to": "feature:licences"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
       "to": "feature:meeting-settings"
     },
     {
@@ -131083,6 +131720,11 @@
       "from": "module:dashboard",
       "kind": "tree",
       "to": "feature:sponsors"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:sub-events"
     },
     {
       "from": "module:dashboard",
@@ -131643,6 +132285,16 @@
       "from": "needs-decision:ND-77",
       "kind": "tree",
       "to": "decision:D-77"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "tree",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "needs-decision:ND-79",
+      "kind": "tree",
+      "to": "decision:D-79"
     },
     {
       "from": "root",
@@ -133100,6 +133752,11 @@
       "to": "feature:discover-hub"
     },
     {
+      "from": "decision:D-42",
+      "kind": "wikilink",
+      "to": "decision:D-78"
+    },
+    {
       "from": "decision:D-43",
       "kind": "wikilink",
       "to": "project:ring-access-model"
@@ -133188,6 +133845,11 @@
       "from": "decision:D-55",
       "kind": "wikilink",
       "to": "decision:D-77"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "decision:D-79"
     },
     {
       "from": "decision:D-55",
@@ -133473,6 +134135,81 @@
       "from": "decision:D-77",
       "kind": "wikilink",
       "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "story:organizers-oversight"
+    },
+    {
+      "from": "decision:D-78",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "story:event-page"
+    },
+    {
+      "from": "decision:D-79",
+      "kind": "wikilink",
+      "to": "story:event-settings"
     },
     {
       "from": "feature:account",
@@ -133812,6 +134549,11 @@
     {
       "from": "feature:event-page",
       "kind": "wikilink",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "wikilink",
       "to": "needs-decision:ND-77"
     },
     {
@@ -133863,6 +134605,11 @@
       "from": "feature:event-settings",
       "kind": "wikilink",
       "to": "decision:D-77"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "decision:D-79"
     },
     {
       "from": "feature:event-settings",
@@ -134020,6 +134767,16 @@
       "to": "project:status-report-2026-10-15"
     },
     {
+      "from": "feature:licences",
+      "kind": "wikilink",
+      "to": "feature:operator-panel"
+    },
+    {
+      "from": "feature:licences",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-76"
+    },
+    {
       "from": "feature:linked-accounts",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
@@ -134080,6 +134837,11 @@
       "to": "decision:D-76"
     },
     {
+      "from": "feature:organizer-account",
+      "kind": "wikilink",
+      "to": "decision:D-78"
+    },
+    {
       "from": "feature:organizers-oversight",
       "kind": "wikilink",
       "to": "decision:D-42"
@@ -134093,6 +134855,11 @@
       "from": "feature:organizers-oversight",
       "kind": "wikilink",
       "to": "decision:D-76"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "wikilink",
+      "to": "decision:D-78"
     },
     {
       "from": "feature:payments",
@@ -134363,6 +135130,11 @@
       "from": "feature:sponsors",
       "kind": "wikilink",
       "to": "decision:D-44"
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-77"
     },
     {
       "from": "feature:subscription",
@@ -135548,6 +136320,16 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "decision:D-74"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "decision:D-79"
     },
     {
       "from": "module:dashboard",
@@ -137058,6 +137840,11 @@
       "from": "needs-decision:ND-77",
       "kind": "wikilink",
       "to": "story:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-78",
+      "kind": "wikilink",
+      "to": "decision:D-44"
     },
     {
       "from": "project:admin-agent",
@@ -140393,6 +141180,14 @@
       "name": "D-77 Sub-events come later",
       "type": "decision"
     },
+    "social-pin/decisions/D-78 Licences in the first release.md": {
+      "name": "D-78 Licences in the first release",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-79 Sub-events in the first release.md": {
+      "name": "D-79 Sub-events in the first release",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -140621,6 +141416,10 @@
       "name": "F-59 Feedback & Certificates",
       "type": "feature"
     },
+    "social-pin/modules/Dashboard/features/Licences/F-62 Licences.md": {
+      "name": "F-62 Licences",
+      "type": "feature"
+    },
     "social-pin/modules/Dashboard/features/Meeting Settings/F-58 Meeting Settings.md": {
       "name": "F-58 Meeting Settings",
       "type": "feature"
@@ -140695,6 +141494,10 @@
     },
     "social-pin/modules/Dashboard/features/Sponsors/F-57 Sponsors.md": {
       "name": "F-57 Sponsors",
+      "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Sub-events/F-63 Sub-events.md": {
+      "name": "F-63 Sub-events",
       "type": "feature"
     },
     "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md": {
@@ -141935,6 +142738,14 @@
     },
     "social-pin/needs-decisions/ND-77 Sub-events in the first release.md": {
       "name": "ND-77 Sub-events in the first release",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-78 Revisit licences in the first release.md": {
+      "name": "ND-78 Revisit licences in the first release",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-79 Revisit sub-events in the first release.md": {
+      "name": "ND-79 Revisit sub-events in the first release",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -145693,6 +146504,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "backend-delivery:licences": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:licences",
+          "title": "Licences Frontend Requirements",
+          "why": "Licences Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:licences",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Licences Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:linked-accounts": {
       "affects": [],
       "blockedBy": [
@@ -147916,6 +148775,54 @@
       "task": null,
       "template": "templates/Backend Delivery Template.md",
       "title": "Sponsors Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-delivery:sub-events": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:sub-events",
+          "title": "Sub-events Frontend Requirements",
+          "why": "Sub-events Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:sub-events",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Sub-events Backend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -151499,6 +152406,54 @@
       "unmet": [],
       "updated": null
     },
+    "backend-integration:licences": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:licences",
+          "title": "Licences Backend Delivery",
+          "why": "Licences Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:licences",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Licences Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:linked-accounts": {
       "affects": [],
       "blockedBy": [
@@ -153558,6 +154513,54 @@
       "task": null,
       "template": "templates/Backend Integration Template.md",
       "title": "Sponsors Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
+    "backend-integration:sub-events": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:sub-events",
+          "title": "Sub-events Backend Delivery",
+          "why": "Sub-events Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:sub-events",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Sub-events Backend Integration",
       "unmet": [],
       "updated": null
     },
@@ -157047,7 +158050,9 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:licences",
         "needs-decision:ND-76",
+        "needs-decision:ND-78",
         "needs-decision:ND-42",
         "decision:D-39",
         "decision:D-76",
@@ -157219,6 +158224,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:licences",
         "needs-decision:ND-45",
         "needs-decision:ND-53",
         "needs-decision:ND-54",
@@ -157227,6 +158233,7 @@
         "decision:D-45",
         "decision:D-53",
         "decision:D-54",
+        "decision:D-78",
         "frontend-requirements:payments",
         "story:payments",
         "frontend-requirements:attendees",
@@ -157324,6 +158331,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:sub-events",
         "needs-decision:ND-52",
         "needs-decision:ND-57",
         "needs-decision:ND-45",
@@ -157333,6 +158341,7 @@
         "decision:D-52",
         "decision:D-57",
         "decision:D-68",
+        "decision:D-79",
         "frontend-requirements:payments",
         "story:payments",
         "frontend-requirements:attendees",
@@ -158101,8 +159110,10 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:sub-events",
         "needs-decision:ND-67",
         "needs-decision:ND-77",
+        "needs-decision:ND-79",
         "needs-decision:ND-55",
         "feature:payments",
         "project:spec-map",
@@ -159583,8 +160594,11 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:licences",
+        "needs-decision:ND-78",
         "needs-decision:ND-76",
-        "decision:D-42"
+        "decision:D-42",
+        "decision:D-78"
       ],
       "release": null,
       "resolution": null,
@@ -159645,8 +160659,11 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:sub-events",
+        "needs-decision:ND-79",
         "needs-decision:ND-77",
         "decision:D-67",
+        "decision:D-79",
         "frontend-requirements:event-settings",
         "story:event-settings"
       ],
@@ -159662,6 +160679,148 @@
       ],
       "task": null,
       "title": "D-77 Sub-events come later",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-78": {
+      "affects": [
+        "feature:licences",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "feature:exhibitors-booths",
+        "decision:D-42",
+        "decision:D-76",
+        "story:organizers-oversight",
+        "story:organizer-account"
+      ],
+      "blockedBy": [],
+      "card": "D-78",
+      "children": [],
+      "code": "D-78",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-78",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-setup",
+        "licences",
+        "organizer-account",
+        "organizers-oversight"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-78",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-78"
+      ],
+      "path": "social-pin/decisions/D-78 Licences in the first release.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:licences",
+        "decision:D-76",
+        "needs-decision:ND-78",
+        "needs-decision:ND-76",
+        "decision:D-44"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": "Option 1: licences are in the first release, in a new Dashboard feature, F-62 Licences (release MVP). This replaces D-76 Licences come later.",
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-78 Licences in the first release",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-79": {
+      "affects": [
+        "feature:sub-events",
+        "feature:event-settings",
+        "feature:event-page",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "decision:D-77",
+        "decision:D-55",
+        "story:event-settings",
+        "frontend-requirements:event-settings",
+        "story:event-page",
+        "frontend-requirements:tickets-registration"
+      ],
+      "blockedBy": [],
+      "card": "D-79",
+      "children": [],
+      "code": "D-79",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-79",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-page",
+        "event-settings",
+        "sub-events"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-79",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-79"
+      ],
+      "path": "social-pin/decisions/D-79 Sub-events in the first release.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "feature:sub-events",
+        "decision:D-77",
+        "needs-decision:ND-79",
+        "needs-decision:ND-77",
+        "decision:D-45"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": "Option 1: sub-events are in the first release, in a new Dashboard feature, F-63 Sub-events (release MVP). This replaces D-77 Sub-events come later.",
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-79 Sub-events in the first release",
       "unmet": [],
       "updated": "2026-12-22"
     },
@@ -159971,6 +161130,7 @@
         "project:spec-map",
         "feature:event-settings",
         "feature:messages",
+        "feature:sub-events",
         "story:payments"
       ],
       "release": "mvp",
@@ -160326,7 +161486,8 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:event-settings",
-        "feature:feedback-certificates"
+        "feature:feedback-certificates",
+        "feature:sub-events"
       ],
       "release": "mvp",
       "resolution": null,
@@ -161318,7 +162479,8 @@
         "qa-backend:event-page",
         "frontend-delivery:event-page",
         "qa-frontend:event-page",
-        "needs-decision:ND-72"
+        "needs-decision:ND-72",
+        "needs-decision:ND-79"
       ],
       "code": "event-page",
       "created": "2026-12-09",
@@ -161359,21 +162521,22 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "feature:feedback-certificates"
+        "feature:feedback-certificates",
+        "feature:sub-events"
       ],
       "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 1,
+        "decided": 2,
         "missing": 5,
         "ready": 1,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "Every event has a page, and the app builds it from what the organizer has set up: the event's details, dates and venue, its agenda (sub-events later, D-77 Sub-events come later), and its speakers…",
+      "summary": "Every event has a page, and the app builds it from what the organizer has set up: the event's details, dates and venue, its agenda and sub-events (D-79 Sub-events in the first release), and its…",
       "tags": [
         "feature",
         "module/dashboard",
@@ -161507,7 +162670,8 @@
         "needs-decision:ND-55",
         "needs-decision:ND-67",
         "needs-decision:ND-68",
-        "needs-decision:ND-77"
+        "needs-decision:ND-77",
+        "needs-decision:ND-79"
       ],
       "code": "event-settings",
       "created": "2026-12-09",
@@ -161554,16 +162718,17 @@
         "project:spec-map",
         "feature:meeting-settings",
         "feature:messages",
+        "feature:sub-events",
         "feature:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 4,
+        "decided": 5,
         "missing": 5,
         "ready": 1,
-        "verified": 4
+        "verified": 5
       },
       "scope": null,
       "screens": [],
@@ -161598,7 +162763,8 @@
         "needs-decision:ND-67",
         "needs-decision:ND-68",
         "needs-decision:ND-76",
-        "needs-decision:ND-77"
+        "needs-decision:ND-77",
+        "needs-decision:ND-78"
       ],
       "code": "event-setup",
       "created": "2026-11-30",
@@ -161642,7 +162808,9 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:feedback-certificates",
+        "feature:licences",
         "feature:organizers-oversight",
+        "feature:sub-events",
         "story:event-ring-auto",
         "backend-delivery:events-before",
         "frontend-requirements:events-before",
@@ -161656,10 +162824,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
-        "decided": 6,
+        "decided": 7,
         "missing": 4,
         "ready": 1,
-        "verified": 6
+        "verified": 7
       },
       "scope": null,
       "screens": [],
@@ -161721,6 +162889,7 @@
         "feature:event-page",
         "feature:event-settings",
         "feature:event-setup",
+        "feature:sub-events",
         "feature:tickets-registration",
         "feature:event-ring-auto",
         "feature:rings",
@@ -162110,6 +163279,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:licences",
         "feature:meeting-settings",
         "feature:sponsors",
         "feature:vouchers",
@@ -162477,6 +163647,92 @@
       "title": "F-37 Interests",
       "unmet": [],
       "updated": "2026-11-01"
+    },
+    "feature:licences": {
+      "affects": [
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "feature:exhibitors-booths"
+      ],
+      "blockedBy": [],
+      "card": "F-62",
+      "children": [
+        "story:licences",
+        "frontend-requirements:licences",
+        "backend-delivery:licences",
+        "backend-integration:licences",
+        "qa-backend:licences",
+        "frontend-delivery:licences",
+        "qa-frontend:licences",
+        "needs-decision:ND-78"
+      ],
+      "code": "licences",
+      "created": "2026-12-22",
+      "deadline": null,
+      "depends": [
+        "feature:organizer-account",
+        "feature:organizers-oversight"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Licences",
+      "effectiveStatus": "in-progress",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:licences",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Licences",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Licences/F-62 Licences.md",
+      "pending": [],
+      "priority": "high",
+      "related": [
+        "decision:D-78",
+        "decision:D-76",
+        "decision:D-42",
+        "decision:D-44",
+        "feature:payments",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "feature:exhibitors-booths",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": "mvp",
+      "resolution": null,
+      "rollup": {
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "A company runs events on Social Pin with an Events manager licence (D-78 Licences in the first release). The licence is the company's, yearly, and sets how many events, attendees and exhibitors it…",
+      "tags": [
+        "feature",
+        "module/dashboard",
+        "priority/high",
+        "release/mvp"
+      ],
+      "task": null,
+      "title": "F-62 Licences",
+      "unmet": [],
+      "updated": "2026-12-22"
     },
     "feature:linked-accounts": {
       "affects": [],
@@ -163061,7 +164317,8 @@
         "frontend-delivery:organizer-account",
         "qa-frontend:organizer-account",
         "needs-decision:ND-42",
-        "needs-decision:ND-76"
+        "needs-decision:ND-76",
+        "needs-decision:ND-78"
       ],
       "code": "organizer-account",
       "created": "2026-11-30",
@@ -163097,6 +164354,7 @@
         "feature:event-settings",
         "feature:event-setup",
         "feature:exhibitor-workspace",
+        "feature:licences",
         "feature:messages",
         "feature:companies",
         "feature:organizers-oversight",
@@ -163117,11 +164375,11 @@
       "rollup": {
         "approved": 1,
         "current": 1,
-        "decided": 3,
+        "decided": 4,
         "missing": 3,
         "partial": 1,
         "ready": 1,
-        "verified": 3
+        "verified": 4
       },
       "scope": null,
       "screens": [],
@@ -163152,7 +164410,8 @@
         "frontend-delivery:organizers-oversight",
         "qa-frontend:organizers-oversight",
         "needs-decision:ND-42",
-        "needs-decision:ND-76"
+        "needs-decision:ND-76",
+        "needs-decision:ND-78"
       ],
       "code": "organizers-oversight",
       "created": "2026-11-30",
@@ -163185,6 +164444,7 @@
       "priority": null,
       "related": [
         "feature:event-settings",
+        "feature:licences",
         "feature:organizer-account",
         "feature:event-setup",
         "feature:operator-panel",
@@ -163205,10 +164465,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
-        "decided": 2,
+        "decided": 3,
         "missing": 4,
         "ready": 1,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -163275,6 +164535,7 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:attendees",
+        "feature:licences",
         "feature:promotion",
         "feature:tickets-registration",
         "needs-decision:ND-07",
@@ -164312,6 +165573,93 @@
       "unmet": [],
       "updated": "2026-12-22"
     },
+    "feature:sub-events": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-page",
+        "feature:tickets-registration",
+        "feature:check-in",
+        "feature:events-before"
+      ],
+      "blockedBy": [],
+      "card": "F-63",
+      "children": [
+        "story:sub-events",
+        "frontend-requirements:sub-events",
+        "backend-delivery:sub-events",
+        "backend-integration:sub-events",
+        "qa-backend:sub-events",
+        "frontend-delivery:sub-events",
+        "qa-frontend:sub-events",
+        "needs-decision:ND-79"
+      ],
+      "code": "sub-events",
+      "created": "2026-12-22",
+      "deadline": null,
+      "depends": [
+        "feature:event-setup",
+        "feature:attendees"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Sub-events",
+      "effectiveStatus": "in-progress",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:sub-events",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Sub-events",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Sub-events/F-63 Sub-events.md",
+      "pending": [],
+      "priority": "high",
+      "related": [
+        "decision:D-79",
+        "decision:D-77",
+        "decision:D-55",
+        "decision:D-45",
+        "feature:event-setup",
+        "feature:attendees",
+        "feature:event-settings",
+        "feature:event-page",
+        "feature:tickets-registration",
+        "feature:check-in",
+        "feature:events-before",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": "mvp",
+      "resolution": null,
+      "rollup": {
+        "decided": 1,
+        "missing": 7,
+        "verified": 1
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "A sub-event is a panel, a show or a forum inside an event, with its own name, time, place and speakers (D-79 Sub-events in the first release). It can have its own sign-up with a capacity, for a…",
+      "tags": [
+        "feature",
+        "module/dashboard",
+        "priority/high",
+        "release/mvp"
+      ],
+      "task": null,
+      "title": "F-63 Sub-events",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
     "feature:subscription": {
       "affects": [],
       "blockedBy": [],
@@ -164447,8 +165795,10 @@
         "feature:attendees",
         "feature:event-settings",
         "feature:event-setup",
+        "feature:licences",
         "feature:meeting-settings",
         "feature:promotion",
+        "feature:sub-events",
         "feature:events-before",
         "feature:payments",
         "project:ring-access-model",
@@ -167479,6 +168829,54 @@
       "unmet": [],
       "updated": "2026-11-24"
     },
+    "frontend-delivery:licences": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:licences",
+          "title": "Licences Backend Integration",
+          "why": "Licences Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:licences",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Licences Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-delivery:linked-accounts": {
       "affects": [],
       "blockedBy": [
@@ -169231,6 +170629,54 @@
       "task": null,
       "template": "templates/Frontend Delivery Template.md",
       "title": "Sponsors Frontend Delivery",
+      "unmet": [],
+      "updated": null
+    },
+    "frontend-delivery:sub-events": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:sub-events",
+          "title": "Sub-events Backend Integration",
+          "why": "Sub-events Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:sub-events",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Sub-events Frontend Delivery",
       "unmet": [],
       "updated": null
     },
@@ -173179,6 +174625,54 @@
       "unmet": [],
       "updated": "2026-10-29"
     },
+    "frontend-requirements:licences": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:licences",
+          "title": "Licences Story",
+          "why": "Licences Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:licences",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Licences Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:linked-accounts": {
       "affects": [],
       "blockedBy": [],
@@ -175744,6 +177238,54 @@
       "unmet": [],
       "updated": null
     },
+    "frontend-requirements:sub-events": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:sub-events",
+          "title": "Sub-events Story",
+          "why": "Sub-events Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:sub-events",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Sub-events Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:subscription": {
       "affects": [],
       "blockedBy": [],
@@ -176634,6 +178176,7 @@
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:feedback-certificates",
+        "feature:licences",
         "feature:meeting-settings",
         "feature:messages",
         "feature:operator-panel",
@@ -176641,6 +178184,7 @@
         "feature:organizers-oversight",
         "feature:promotion",
         "feature:sponsors",
+        "feature:sub-events",
         "feature:tickets-registration",
         "feature:vouchers"
       ],
@@ -176676,14 +178220,14 @@
         "approved": 13,
         "blocked": 6,
         "current": 1,
-        "decided": 19,
+        "decided": 21,
         "draft": 1,
-        "in-progress": 15,
-        "missing": 99,
+        "in-progress": 17,
+        "missing": 113,
         "partial": 1,
         "ready": 10,
         "todo": 6,
-        "verified": 19
+        "verified": 21
       },
       "scope": null,
       "screens": [],
@@ -182333,7 +183877,9 @@
       "priority": null,
       "related": [
         "decision:D-42",
-        "decision:D-76"
+        "needs-decision:ND-78",
+        "decision:D-76",
+        "decision:D-78"
       ],
       "release": null,
       "resolution": null,
@@ -182398,7 +183944,9 @@
       "related": [
         "decision:D-55",
         "decision:D-67",
-        "decision:D-77"
+        "needs-decision:ND-79",
+        "decision:D-77",
+        "decision:D-79"
       ],
       "release": null,
       "resolution": null,
@@ -182412,6 +183960,146 @@
       ],
       "task": null,
       "title": "ND-77 Sub-events in the first release",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-78": {
+      "affects": [
+        "feature:licences",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:licences"
+      ],
+      "card": "ND-78",
+      "children": [
+        "decision:D-78"
+      ],
+      "code": "ND-78",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-setup",
+        "licences",
+        "organizer-account",
+        "organizers-oversight"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-78",
+      "id": "needs-decision:ND-78",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences",
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup"
+      ],
+      "path": "social-pin/needs-decisions/ND-78 Revisit licences in the first release.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-76",
+        "decision:D-76",
+        "decision:D-42",
+        "decision:D-78"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "ND-76 Licences in the first release was answered \"later\" the same day (D-76 Licences come later). The owner reopens it: whether licences are in the first release after all, and if so what a…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-78 Revisit licences in the first release",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-79": {
+      "affects": [
+        "feature:sub-events",
+        "feature:event-settings",
+        "feature:event-page",
+        "feature:event-setup"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:sub-events"
+      ],
+      "card": "ND-79",
+      "children": [
+        "decision:D-79"
+      ],
+      "code": "ND-79",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-page",
+        "event-settings",
+        "sub-events"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-79",
+      "id": "needs-decision:ND-79",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events",
+        "feature:event-settings",
+        "feature:event-page"
+      ],
+      "path": "social-pin/needs-decisions/ND-79 Revisit sub-events in the first release.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-77",
+        "decision:D-77",
+        "decision:D-55",
+        "decision:D-79"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "ND-77 Sub-events in the first release was answered \"later\" the same day (D-77 Sub-events come later). The owner reopens it: whether sub-events are in the first release after all, and if so what a…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-79 Revisit sub-events in the first release",
       "unmet": [],
       "updated": "2026-12-22"
     },
@@ -182678,6 +184366,7 @@
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:feedback-certificates",
+        "feature:licences",
         "feature:meeting-settings",
         "feature:messages",
         "feature:operator-panel",
@@ -182685,6 +184374,7 @@
         "feature:organizers-oversight",
         "feature:promotion",
         "feature:sponsors",
+        "feature:sub-events",
         "feature:tickets-registration",
         "feature:vouchers",
         "feature:badge-qr",
@@ -182828,6 +184518,7 @@
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:feedback-certificates",
+        "feature:licences",
         "feature:meeting-settings",
         "feature:messages",
         "feature:operator-panel",
@@ -182835,6 +184526,7 @@
         "feature:organizers-oversight",
         "feature:promotion",
         "feature:sponsors",
+        "feature:sub-events",
         "feature:tickets-registration",
         "feature:vouchers",
         "feature:badge-qr",
@@ -184494,6 +186186,7 @@
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:feedback-certificates",
+        "feature:licences",
         "feature:meeting-settings",
         "feature:messages",
         "feature:operator-panel",
@@ -184501,6 +186194,7 @@
         "feature:organizers-oversight",
         "feature:promotion",
         "feature:sponsors",
+        "feature:sub-events",
         "feature:tickets-registration",
         "feature:vouchers",
         "feature:badge-qr",
@@ -188026,6 +189720,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-backend:licences": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:licences",
+          "title": "Licences Backend Delivery",
+          "why": "Licences Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:licences",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Licences QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:linked-accounts": {
       "affects": [],
       "blockedBy": [
@@ -190398,6 +192140,54 @@
       "task": null,
       "template": "templates/QA Backend Template.md",
       "title": "Sponsors QA Backend",
+      "unmet": [],
+      "updated": null
+    },
+    "qa-backend:sub-events": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:sub-events",
+          "title": "Sub-events Backend Delivery",
+          "why": "Sub-events Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:sub-events",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Sub-events QA Backend",
       "unmet": [],
       "updated": null
     },
@@ -193035,6 +194825,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:licences": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:licences",
+          "title": "Licences Frontend Delivery",
+          "why": "Licences Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:licences",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Licences QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:linked-accounts": {
       "affects": [],
       "blockedBy": [
@@ -194196,6 +196034,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:sub-events": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:sub-events",
+          "title": "Sub-events Frontend Delivery",
+          "why": "Sub-events Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:sub-events",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Sub-events QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:subscription": {
       "affects": [],
       "blockedBy": [
@@ -194479,7 +196365,7 @@
           "done": 2,
           "id": "mvp",
           "partial": 0,
-          "total": 42
+          "total": 44
         },
         {
           "done": 0,
@@ -194504,20 +196390,20 @@
         "approved": 61,
         "blocked": 24,
         "current": 13,
-        "decided": 74,
+        "decided": 76,
         "delivered": 24,
         "done": 63,
         "draft": 17,
         "failing": 2,
-        "in-progress": 62,
-        "missing": 170,
+        "in-progress": 64,
+        "missing": 184,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
         "ready": 10,
         "reference": 32,
         "todo": 8,
-        "verified": 76
+        "verified": 78
       },
       "scope": null,
       "screens": [],
@@ -197332,6 +199218,48 @@
       "unmet": [],
       "updated": "2026-12-21"
     },
+    "story:licences": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "licences",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "licences",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:licences",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:licences"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story licences",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Licences Story",
+      "unmet": [],
+      "updated": null
+    },
     "story:linked-accounts": {
       "affects": [],
       "blockedBy": [],
@@ -199203,6 +201131,48 @@
       "task": null,
       "template": "templates/Story Template.md",
       "title": "Sponsors Story",
+      "unmet": [],
+      "updated": null
+    },
+    "story:sub-events": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "sub-events",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "sub-events",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:sub-events",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:sub-events"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story sub-events",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Sub-events Story",
       "unmet": [],
       "updated": null
     },

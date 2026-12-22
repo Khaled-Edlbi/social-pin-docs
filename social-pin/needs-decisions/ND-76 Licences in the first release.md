@@ -14,7 +14,7 @@ updated: 2026-12-22
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ❓ ND-76 · Licences in the first release
+# ✅ ND-76 · Licences in the first release
 
 **Status:** open · **Decider:** owner · **Raised:** 2026-12-22 · **Needed by:** [[F-45 Organizer Account & Team]] · **Feature:** [[F-45 Organizer Account & Team]]
 

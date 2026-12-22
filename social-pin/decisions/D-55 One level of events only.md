@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ⚖️ D-55 · One level of events only
 
+> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): sub-events are in the first release again (F-63): a panel, show or forum inside the event; never its own Ring, ticket or payment
+
 > ⚠ Affected by [[D-77 Sub-events come later]] (2026-12-22): sub-events come later: until they come, the parts inside an event are agenda sessions
 
 > ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later

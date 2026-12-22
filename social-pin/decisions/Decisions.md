@@ -65,8 +65,10 @@ Where the design and the backend disagree, and every other decision a card needs
 | [[ND-73 The event badge]] | fulfilled (1, downloadable badge, an image) | [[D-73 One downloadable event badge per registration]] | [[F-50 Check-in]], [[F-22 Events Before]] | — |
 | [[ND-74 Exhibitor vouchers]] | fulfilled (1, exhibitors publish, staff scan) | [[D-74 Exhibitors publish vouchers, staff scan them]] | [[F-61 Vouchers]], [[F-24 Exhibitor]] | — |
 | [[ND-75 Roles on the events team]] | fulfilled (1, three roles across all events) | [[D-75 Three team roles across all company events]] | [[F-45 Organizer Account & Team]], [[F-50 Check-in]] | — |
-| [[ND-76 Licences in the first release]] | fulfilled (1, later; no limit) | [[D-76 Licences come later]] | [[F-45 Organizer Account & Team]], [[F-44 Organizers & Events Oversight]] | — |
-| [[ND-77 Sub-events in the first release]] | fulfilled (1, later; agenda only) | [[D-77 Sub-events come later]] | [[F-52 Event Settings & Templates]], [[F-53 Event Page & Sharing]] | — |
+| [[ND-76 Licences in the first release]] | fulfilled (1, later); **replaced by D-78** | [[D-76 Licences come later]] | [[F-45 Organizer Account & Team]], [[F-44 Organizers & Events Oversight]] | — |
+| [[ND-77 Sub-events in the first release]] | fulfilled (1, later); **replaced by D-79** | [[D-77 Sub-events come later]] | [[F-52 Event Settings & Templates]], [[F-53 Event Page & Sharing]] | — |
+| [[ND-78 Revisit licences in the first release]] | fulfilled (1, licences in the first release) | [[D-78 Licences in the first release]] | [[F-62 Licences]], [[F-45 Organizer Account & Team]], [[F-44 Organizers & Events Oversight]], [[F-46 Event Setup & Publishing]] | — |
+| [[ND-79 Revisit sub-events in the first release]] | fulfilled (1, sub-events in the first release) | [[D-79 Sub-events in the first release]] | [[F-63 Sub-events]], [[F-52 Event Settings & Templates]], [[F-53 Event Page & Sharing]] | — |
 
 ```dataview
 TABLE status, features FROM #needs-decision
