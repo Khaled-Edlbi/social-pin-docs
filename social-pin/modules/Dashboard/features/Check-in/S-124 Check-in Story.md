@@ -20,6 +20,10 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Check-in · User Story
 
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
+
+> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
+
 **Feature:** [[F-50 Check-in]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S12 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.

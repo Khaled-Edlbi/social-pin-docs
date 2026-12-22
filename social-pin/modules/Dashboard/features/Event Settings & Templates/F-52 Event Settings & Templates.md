@@ -38,6 +38,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-55 Parent and child events]]: decided 2026-12-22 by Omar Fostok, [[D-55 One level of events only]]: no parent or child events; repetition is a recurring series; an event is always one event, and sub-events cover the parts inside it. No longer blocks this feature.
+- [[ND-67 One standard event or templates]] → [[D-67 One standard event, templates later]] (decided 2026-12-22): the first release is one standard event whose modules and settings the organizer switches; templates, the recurring series and duplicating come later.
+- [[ND-68 Events with no end date]] → [[D-68 An event may have no end date]] (decided 2026-12-22): "no end date" is a setting; such an event stays open until the organizer closes it.
 
 ## Related
 

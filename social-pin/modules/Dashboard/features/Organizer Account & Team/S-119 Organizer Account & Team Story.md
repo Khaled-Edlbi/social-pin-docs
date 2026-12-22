@@ -20,6 +20,8 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Organizer Account & Team · User Story
 
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
+
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): the S3-S6 backend is built on the backend branch dashboard/F-45/organizer-workspaces (0249306), not on main yet. Two choices the code made for the story to confirm: adding someone to the events team is refused until the company is an approved organizer (reading and removing are not); only the note is kept on the organize request. The door scanner role is not modelled until S-124 answers team role or EVENT_SCANNER grant. For /pm
 
 **Feature:** [[F-45 Organizer Account & Team]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S12 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]

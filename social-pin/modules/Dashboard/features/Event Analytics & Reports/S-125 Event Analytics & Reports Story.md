@@ -20,6 +20,8 @@ tags: [story, story/draft, module/dashboard, layer/business]
 
 # Event Analytics & Reports · User Story
 
+> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
+
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
 
 **Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S9 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-51 Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]

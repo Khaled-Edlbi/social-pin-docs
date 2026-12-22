@@ -18,6 +18,10 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events Before · User Story
 
+> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
+
+> ⚠ Affected by [[D-72 The app builds the event page]] (2026-12-22): the app builds the event page: no page builder, themes or share kit; share link and preview stay; the organizer may link their own landing page
+
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55 wording: an event is always one event; sub-events (s50, lounges, MiniEvent) cover the parts inside it, never child events with their own page, list and reports
 
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda

@@ -9,7 +9,7 @@ depends: ["F-46 Event Setup & Publishing", "F-22 Events Before"]
 affects: ["F-22 Events Before"]
 related: ["F-52 Event Settings & Templates", "F-57 Sponsors", "F-54 Promotion"]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [feature, module/dashboard]
 ---
 
@@ -33,7 +33,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet. Open in the research: whether someone without the app can register from the web page, or the page always hands off to the app; whether the page builder is section-based with presets or free-form.
+- [[ND-72 Who builds the event page]] → [[D-72 The app builds the event page]] (decided 2026-12-22): no page builder, themes or share kit; the share link and the preview stay; the organizer may link their own landing page.
+- Still open in the research: whether someone without the app can register from the web page, or the page always hands off to the app.
 
 ## Related
 

@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Event Ring Auto-creation · User Story
 
+> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
+
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
 
 > ⚠ Affected by [[BD-21 Event Ring Auto-creation Backend Delivery]] (2026-12-01): S1 shipped for a free RSVP on backend main 01de38d (local, not pushed): the attendee's own temporary EVENT Ring, the event's dates, named "{event} Event Ring" (" (2)", " (3)" on a name the owner already uses, kept on the user's word 2026-12-01), the organizer never a member and not read; one registration, one Ring. After a succeeded payment: not built (BD-27). Registrations made before it have no Ring (no backfill). For /pm
