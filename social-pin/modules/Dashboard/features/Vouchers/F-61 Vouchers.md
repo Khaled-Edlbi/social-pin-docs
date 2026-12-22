@@ -18,13 +18,13 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace, exhibiting)
 
-**Layers:** [[Vouchers Story|Story]] · [[Vouchers Frontend Requirements|Frontend Requirements]] · [[Vouchers Backend Delivery|Backend Delivery]] · [[Vouchers Backend Integration|Backend Integration]] · [[Vouchers Frontend Delivery|Frontend Delivery]] · [[Vouchers QA Backend|QA Backend]] · [[Vouchers QA Frontend|QA Frontend]]
+**Layers:** [[S-132 Vouchers Story|Story]] · [[Vouchers Frontend Requirements|Frontend Requirements]] · [[Vouchers Backend Delivery|Backend Delivery]] · [[Vouchers Backend Integration|Backend Integration]] · [[Vouchers Frontend Delivery|Frontend Delivery]] · [[Vouchers QA Backend|QA Backend]] · [[Vouchers QA Frontend|QA Frontend]]
 
 An exhibitor offers visitors something at their stand, a discount or a gift, as a **voucher** ([[D-74 Exhibitors publish vouchers, staff scan them]]). The exhibitor **publishes** it from their workspace ([[F-60 Exhibitor Workspace]]) and it **shows to visitors at once** with the exhibitor in the app ([[F-24 Exhibitor]]); the **organizer can hide** any voucher ([[F-49 Exhibitors & Booths]]). A visitor redeems it at the stand: the **exhibitor's staff scan the visitor's code** ([[F-23 Events During]]), and by default each person can use a voucher **once**. The **exhibitor pays** for what it gives; Social Pin handles no money for it. Afterwards the exhibitor sees **how many** redeemed it, never who. Nothing of this exists yet.
 
 ## Design reference
 
-No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30); the screens are still to be designed: the exhibitor's voucher list and editor, the organizer's hide action, the visitor's view of a voucher in the app and the stand staff's scan.
+The [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6): Booth and vouchers and On the day in the exhibitor's workspace, Organizer · Vouchers; the story is [[S-132 Vouchers Story]] (2026-12-22). The visitor's view in the app is still to be designed.
 
 ## Product rules
 
