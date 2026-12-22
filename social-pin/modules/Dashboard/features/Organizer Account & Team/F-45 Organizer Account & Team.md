@@ -35,7 +35,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-42 Who may organize events]] → [[D-42 An organizer is an approved company]] (decided 2026-11-30): "Organize events" is turned on for an existing company; no separate organizer account.
-- [[ND-76 Licences in the first release]] → [[D-76 Licences come later]] (decided 2026-12-22): no licence in the first release; an approved company creates events with no limit, and the design's Licence screen is not built yet.
+- [[ND-76 Licences in the first release]] → [[D-76 Licences come later]] (decided 2026-12-22): replaced the same day by D-78.
+- [[ND-78 Revisit licences in the first release]] → [[D-78 Licences in the first release]] (decided 2026-12-22): licences in the first release ([[F-62 Licences]]); asking to organize becomes asking for a licence with a plan and business details; drafts at once, publishing and payouts after staff verify the business.
 
 ## Related
 

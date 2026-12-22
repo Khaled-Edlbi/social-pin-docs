@@ -36,7 +36,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 - Switching off a module that holds data asks first and archives it, never deletes it.
 - After people have registered, access and entry control can loosen freely; tightening them sends registered people a notice.
 - An event with no end date stays open until the organizer closes it; closing it ends it and makes its final report ([[D-68 An event may have no end date]]).
-- An event never belongs to another event; its parts are sub-events ([[D-55 One level of events only]]). Sub-events come later ([[D-77 Sub-events come later]]): in the first release an event is split only with its agenda, and the Sub-events module is not offered.
+- An event never belongs to another event; its parts are sub-events ([[D-55 One level of events only]]). Sub-events are in the first release ([[D-79 Sub-events in the first release]], [[F-63 Sub-events]]): the Sub-events module is an MVP switch; a sub-event never has its own Ring, ticket or payment.
 - Later, with templates: a template is only a preset, nothing in it locked; a recurring series gives each date its own capacity and attendee list and shares the page, form and messages; duplicating copies the page, form, tickets and messages, never the attendees.
 
 ## Decisions
@@ -44,7 +44,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 - [[ND-55 Parent and child events]]: decided 2026-12-22 by Omar Fostok, [[D-55 One level of events only]]: no parent or child events; repetition is a recurring series; an event is always one event, and sub-events cover the parts inside it. No longer blocks this feature.
 - [[ND-67 One standard event or templates]] → [[D-67 One standard event, templates later]] (decided 2026-12-22): the first release is one standard event whose modules and settings the organizer switches; templates, the recurring series and duplicating come later.
 - [[ND-68 Events with no end date]] → [[D-68 An event may have no end date]] (decided 2026-12-22): "no end date" is a setting; such an event stays open until the organizer closes it.
-- [[ND-77 Sub-events in the first release]] → [[D-77 Sub-events come later]] (decided 2026-12-22): the Sub-events module is not offered in the first release; an event is split only with its agenda.
+- [[ND-77 Sub-events in the first release]] → [[D-77 Sub-events come later]] (decided 2026-12-22): replaced the same day by D-79.
+- [[ND-79 Revisit sub-events in the first release]] → [[D-79 Sub-events in the first release]] (decided 2026-12-22): the Sub-events module is offered in the first release ([[F-63 Sub-events]]).
 
 ## Related
 

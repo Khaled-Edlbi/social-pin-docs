@@ -8,7 +8,7 @@ decidedBy: "Omar Fostok"
 decidedAt: 2026-12-22
 owner: "Omar Fostok"
 affects: ["F-45 Organizer Account & Team", "F-44 Organizers & Events Oversight", "F-46 Event Setup & Publishing"]
-related: ["ND-76 Licences in the first release", "D-42 An organizer is an approved company"]
+related: ["ND-76 Licences in the first release", "D-42 An organizer is an approved company", "D-78 Licences in the first release"]
 created: 2026-12-22
 updated: 2026-12-22
 tags: [decision, decision/decided]
@@ -16,7 +16,9 @@ tags: [decision, decision/decided]
 
 # ✅ D-76 · Licences come later
 
-**Answers:** [[ND-76 Licences in the first release]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-45 Organizer Account & Team]]
+**Answers:** [[ND-76 Licences in the first release]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-45 Organizer Account & Team]] · **Replaced by:** [[D-78 Licences in the first release]]
+
+> **Replaced** on 2026-12-22, on Omar Fostok's word, by [[D-78 Licences in the first release]] ([[ND-78 Revisit licences in the first release]]): licences are in the first release. What follows is kept as it was decided and no longer holds.
 
 > This card is the answer to [[ND-76 Licences in the first release]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-76 Licences in the first release]] shows Fulfilled by itself and the cards it blocked continue.
 
@@ -46,3 +48,4 @@ tags: [decision, decision/decided]
 ## Log
 
 - 2026-12-22 · raised and decided in one step on Omar Fostok's word · `/owner`
+- 2026-12-22 · replaced by [[D-78 Licences in the first release]] on Omar Fostok's word · `/owner`

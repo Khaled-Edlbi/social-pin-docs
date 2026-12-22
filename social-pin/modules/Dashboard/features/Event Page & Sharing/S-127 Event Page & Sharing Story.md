@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Page & Sharing · User Story
 
+> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): the page shows the event's sub-events with the agenda (F-63). For /pm
+
 **Feature:** [[F-53 Event Page & Sharing]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-53 Event Page & Sharing Frontend Requirements]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]] · **Verified by:** [[Event Page & Sharing QA Backend]], [[Event Page & Sharing QA Frontend]]
 
 Every event has a page, and **the app builds it** from what the organizer has already filled in: the details, the agenda, the speakers and the exhibitors ([[D-72 The app builds the event page]]). There is nothing to lay out: no page builder, no themes, no share kit. The organizer sees what the page shows and where each part comes from, copies its links, and previews it as people will see it in the app and on the web. Registration always happens in the Social Pin app. An organizer who wants their own design builds their page elsewhere and puts one of these links on its button. The screen is Organizer · Event page on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26). The app's event page itself is [[F-22 Events Before]]'s (s48, s49). No route returns an event page for the organizer yet, and there is no web page for an event.

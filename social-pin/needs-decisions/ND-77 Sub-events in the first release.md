@@ -14,7 +14,7 @@ updated: 2026-12-22
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ❓ ND-77 · Sub-events in the first release
+# ✅ ND-77 · Sub-events in the first release
 
 **Status:** open · **Decider:** owner · **Raised:** 2026-12-22 · **Needed by:** [[F-52 Event Settings & Templates]] · **Feature:** [[F-52 Event Settings & Templates]]
 

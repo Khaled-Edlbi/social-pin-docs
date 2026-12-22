@@ -22,7 +22,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Layers:** [[S-127 Event Page & Sharing Story|Story]] · [[FR-53 Event Page & Sharing Frontend Requirements|Frontend Requirements]] · [[Event Page & Sharing Backend Delivery|Backend Delivery]] · [[Event Page & Sharing Backend Integration|Backend Integration]] · [[Event Page & Sharing Frontend Delivery|Frontend Delivery]] · [[Event Page & Sharing QA Backend|QA Backend]] · [[Event Page & Sharing QA Frontend|QA Frontend]]
 
-Every event has a page, and **the app builds it** from what the organizer has set up: the event's details, dates and venue, its agenda (sub-events later, [[D-77 Sub-events come later]]), and its speakers ([[D-72 The app builds the event page]]). The app already shows that page ([[F-22 Events Before]]) and the organizer previews it ([[F-46 Event Setup & Publishing]]). What this feature adds is the **share link** that opens the event, and a field where the organizer may put **their own landing page**, which the event page then links to. There is **no page builder, no themes and no share kit**: the organizer does not choose sections, order, cover, colours or font, and gets no flyer or social card. An open event with no tickets still needs this page to send people to.
+Every event has a page, and **the app builds it** from what the organizer has set up: the event's details, dates and venue, its agenda and sub-events ([[D-79 Sub-events in the first release]]), and its speakers ([[D-72 The app builds the event page]]). The app already shows that page ([[F-22 Events Before]]) and the organizer previews it ([[F-46 Event Setup & Publishing]]). What this feature adds is the **share link** that opens the event, and a field where the organizer may put **their own landing page**, which the event page then links to. There is **no page builder, no themes and no share kit**: the organizer does not choose sections, order, cover, colours or font, and gets no flyer or social card. An open event with no tickets still needs this page to send people to.
 
 ## Design reference
 
@@ -40,7 +40,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 - [[ND-72 Who builds the event page]] → [[D-72 The app builds the event page]] (decided 2026-12-22): no page builder, themes or share kit; the share link and the preview stay; the organizer may link their own landing page.
 - Registration stays in the app only: the web page hands off to the app to register; web registration comes later ([[D-72 The app builds the event page]], answered 2026-12-22).
-- [[ND-77 Sub-events in the first release]] → [[D-77 Sub-events come later]] (decided 2026-12-22): the page shows the agenda; sub-events on the page come later.
+- [[ND-77 Sub-events in the first release]] → [[D-77 Sub-events come later]] (decided 2026-12-22): replaced the same day by D-79.
+- [[ND-79 Revisit sub-events in the first release]] → [[D-79 Sub-events in the first release]] (decided 2026-12-22): the page shows the sub-events with the agenda ([[F-63 Sub-events]]).
 
 ## Related
 
