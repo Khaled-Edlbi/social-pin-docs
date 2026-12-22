@@ -20,9 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Messages · User Story
 
-> ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): unsubscribing covers that event only; every organizer email counts once toward the daily limit, whoever it goes to (S4, S6). For /pm
-
-**Feature:** [[F-55 Messages]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[FR-54 Messages Frontend Requirements]] · **Backend Integration:** [[Messages Backend Integration]] · **Verified by:** [[Messages QA Backend]], [[Messages QA Frontend]]
+**Feature:** [[F-55 Messages]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-54 Messages Frontend Requirements]] · **Backend Integration:** [[Messages Backend Integration]] · **Verified by:** [[Messages QA Backend]], [[Messages QA Frontend]]
 
 Everything an event sends to people goes **by email only**: no push, no text message ([[D-71 Event messages go by email only]]). The event sends its own **automatic emails** (the confirmation, a change notice and the ones its access needs). It also sends **reminders** one day and one hour before it starts, which the organizer can change. The organizer can write to everyone or to one group, within a daily limit, and turn on a thank-you after the event. Reminders, the thank-you and the organizer's emails carry an unsubscribe line that cannot be removed. The organizer sees delivered counts, never who opened an email or who unsubscribed. The screen is Organizer · Messages on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, 1,248 registered). No route sends an event email yet, and the backend has no email sending for events.
 
@@ -81,6 +79,7 @@ Acceptance criteria:
 - [ ] **Subject**, **Message**, **When**: **Now** or **Pick a time** (**Send at**).
 - [ ] The button reads "Send to {n} people" or "Schedule for {n} people"; beside it how much of the day's limit is used ("1 of 3 sent today"). When it is used up: "All 3 sent today. Pick a time tomorrow." and the button is disabled.
 - [ ] The limit: one a day before the event, three a day while it is on, one a day for an event with no end date ([[D-71 Event messages go by email only]]).
+- [ ] **Every email the organizer writes counts once toward the day's limit, whoever it goes to**: an email to one group (a ticket level, Checked in, Not checked in) counts the same as one to Everyone. A scheduled email counts on the day it goes out.
 - [ ] "Goes out by email, without the people who unsubscribed. You see how many were delivered, never who opened it."
 - [ ] **Sent**: one row per email, with its text, who it went to, **When**, **Delivered** (or "Scheduled").
 - [ ] For an event with open access, the email reaches the people who tapped "I'm interested".
@@ -102,7 +101,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] **Unsubscribe** · "This line is added at the bottom of reminders, the thank-you and the emails you write. It cannot be removed." The line: "You get this email because you registered for {event}. Unsubscribe from this event's emails".
 - [ ] **Unsubscribed** {n} · "They stay registered and keep their ticket. You see the number, never who. Confirmations and change notices still reach them."
-- [ ] Unsubscribing covers this event's emails only.
+- [ ] **Unsubscribing covers this event only**: the person still gets the emails of the organizer's other events they registered for ([[D-71 Event messages go by email only]]).
 - [ ] Not available yet.
 
 ## States and motion the design asks for
@@ -126,3 +125,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-55-messages/S-128-written` · written on Omar Fostok's word from Organizer · Messages of the Social Pin Dashboard design, to D-71 and D-68: S1 automatic emails, S2 edit their wording, S3 reminders, S4 send an email, S5 follow-up, S6 unsubscribe · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-55-messages/S-128-dec-22-answers` · S4: every organizer email counts once toward the daily limit, whoever it goes to; S6: unsubscribing covers that event only, from D-71's answers; the D-71 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`

@@ -20,7 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Attendees · User Story
 
-**Feature:** [[F-48 Attendees]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S13 added 2026-12-09, waiting for approval; S11 and S12 later since 2026-12-22) · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
+**Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S8–S10 and S13 added; S11 and S12 later) · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
 
 The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]). From here the team gives free tickets, invites people by Pin name, exports the list and refunds a paid ticket in full until the event starts ([[D-54 The organizer refunds in full until the event starts]]). The screens are Organizer · Attendees and the People dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
@@ -197,3 +197,4 @@ None yet: no backend work exists for this feature. The rules it must enforce: [[
 - 2026-12-09 · flagged [[FR-48 Attendees Frontend Requirements]]: S8-S13 added (approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count); the story is back to draft. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-48-attendees/S-122-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word: S8–S10 and S13 kept in the MVP; S11 and S12 marked later; the answers shown are the fixed form's (D-69); the D-55 and D-69 flags handled and cleared · `/pm`
 - 2026-12-22 · flagged [[FR-48 Attendees Frontend Requirements]]: 22 Dec decisions: S11 and S12 later; the answers shown are the fixed form's (D-69). For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-48-attendees/S-122-dec-22-answers` · the status line reads approved (approved 2026-12-22 by Omar Fostok) · `/pm`

@@ -20,7 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Page & Sharing · User Story
 
-**Feature:** [[F-53 Event Page & Sharing]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[FR-53 Event Page & Sharing Frontend Requirements]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]] · **Verified by:** [[Event Page & Sharing QA Backend]], [[Event Page & Sharing QA Frontend]]
+**Feature:** [[F-53 Event Page & Sharing]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-53 Event Page & Sharing Frontend Requirements]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]] · **Verified by:** [[Event Page & Sharing QA Backend]], [[Event Page & Sharing QA Frontend]]
 
 Every event has a page, and **the app builds it** from what the organizer has already filled in: the details, the agenda, the speakers and the exhibitors ([[D-72 The app builds the event page]]). There is nothing to lay out: no page builder, no themes, no share kit. The organizer sees what the page shows and where each part comes from, copies its links, and previews it as people will see it in the app and on the web. Registration always happens in the Social Pin app. An organizer who wants their own design builds their page elsewhere and puts one of these links on its button. The screen is Organizer · Event page on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26). The app's event page itself is [[F-22 Events Before]]'s (s48, s49). No route returns an event page for the organizer yet, and there is no web page for an event.
 
@@ -107,3 +107,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-53-event-page/S-127-written` · written on Omar Fostok's word from Organizer · Event page of the Social Pin Dashboard design, to D-72: S1 what the page shows, S2 share link and link to the form, S3 your own landing page, S4 preview · `/pm`
 - 2026-12-22 · flagged [[F-53 Event Page & Sharing]]: the design has no field for the organizer's own landing page: the organizer puts our share link or form link on their own page (S-127 S3); 'the organizer may link their own landing page' and the Design reference line (screens now exist) are for /owner to align
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-53-event-page/S-127-dec-22-answers` · the status line reads approved (approved 2026-12-22 by Omar Fostok) · `/pm`
