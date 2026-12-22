@@ -3,7 +3,7 @@ id: FR-44
 type: frontend-requirements
 module: dashboard
 feature: organizers-oversight
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -11,20 +11,18 @@ approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-118 Organizers & Events Oversight Story", "FR-43 Operator Panel Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "D-42 An organizer is an approved company", "D-54 The organizer refunds in full until the event starts", "Frontend Contract"]
+related: ["S-118 Organizers & Events Oversight Story", "FR-43 Operator Panel Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-27 Payments & Orders Frontend Requirements", "D-42 An organizer is an approved company", "D-54 The organizer refunds in full until the event starts", "D-68 An event may have no end date", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+updated: 2026-12-22
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Organizers & Events Oversight · Frontend Requirements
 
-> ⚠ Affected by [[S-118 Organizers & Events Oversight Story]] (2026-12-22): S4: an event with no end date shows 'Since {date} · no end date' in Dates and stays open in the list until its organizer closes it (D-68). For /frontend
-
 > Blocked by default until [[S-118 Organizers & Events Oversight Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
+**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** 📨 Ready 2026-12-22 for the backend to approve (approved 2026-12-04 by khaled; S4's event with no end date added 2026-12-22) · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Admin Console's Organizers and Events screens need, and whether each need is met today. The screens are on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The console frame, the roles and the audit trail are [[FR-43 Operator Panel Frontend Requirements|FR-43]]. Nothing here exists yet.
 
@@ -52,7 +50,7 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 
 ### [Admin · Events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminEvents) (S4)
 
-- Needs: every non-draft event: name, place, organizer, dates, registrations count, state (published, paused by staff, taken down), and since when; the tiles Published, Paused, Taken down, Ended this year. Actions for staff: pause, resume, take down, each with a reason sent to the organizer and kept in the audit trail. A take-down refunds every paid order in full, automatically, simulated until Stripe ([[D-54 The organizer refunds in full until the event starts]]): the response says how many orders were refunded, so the dialog can confirm it.
+- Needs: every non-draft event: name, place, organizer, dates (the start, and the end or none: an event with no end date reads "Since {date} · no end date" and stays listed as open until its organizer closes it; once closed, its start and the day it closed, [[D-68 An event may have no end date]]), registrations count, state (published, paused by staff, taken down), and since when; the tiles Published, Paused, Taken down, Ended this year. Actions for staff: pause, resume, take down, each with a reason sent to the organizer and kept in the audit trail. A take-down refunds every paid order in full, automatically, simulated until Stripe ([[D-54 The organizer refunds in full until the event starts]]): the response says how many orders were refunded, so the dialog can confirm it.
 - Source today: not yet (S4); the refund itself is [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s.
 
 ### Overview counts (S5) and Waiting on staff (S1, S4)
@@ -71,7 +69,7 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 | Search companies staff-wide by name or website, with "already an organizer" | — | ❌ | S2 |
 | Make a company an organizer without a request (super admin) | — | ❌ | S2 |
 | Stop organizing | — | ❌ | S3, open question |
-| Every non-draft event with organizer, dates, registrations, staff state | — | ❌ | S4 |
+| Every non-draft event with organizer, dates (an end date that may be empty, and the day an open event closed), registrations, staff state | — | ❌ | S4, [[D-68 An event may have no end date]] |
 | Pause, resume, take down with a reason; take-down refunds every paid order | — | ❌ | S4, [[D-54 The organizer refunds in full until the event starts]] |
 | Organizers and published events counts in the totals | `GET /admin/stats` | ❌ (not counted today) | S5 |
 | `organizer.*` and `event.*` actions written to the audit trail | — | ❌ | S1, S4 |
@@ -105,4 +103,5 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 
 ## Sign-off
 
-- Approved by: khaled · on: 2026-12-04
+- Approved by: khaled · on: 2026-12-04 (as written then)
+- 2026-12-22 · set 📨 ready again by the frontend: S4's event with no end date ("Since {date} · no end date", open until closed, D-68) in the events list; waiting on the backend's review

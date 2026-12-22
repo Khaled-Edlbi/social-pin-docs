@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Tickets & Registration · Frontend Requirements
 
-> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): industry is one choice from a fixed app-wide list of ten (on D-69); goal several of five choices; only Smart Match uses them. For /frontend
-
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S6 approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
@@ -40,12 +38,13 @@ Written by the **frontend** team, read by the backend: what the organizer's tick
 ### [Organizer · Ticket dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTicketDialogs): Add a level (S2)
 
 - Needs: the event's parts to tick for "What it includes" (talks per day, exhibitor floor, workshops, lounges, dinner…); create a level (name, paid or free, price incl. tax, capacity, early-bird price and end, includes, label).
-- Source today: not yet (S2). Where the event's parts come from (a fixed list, or the agenda and sub-events of the event) is for the backend to say.
+- Source today: not yet (S2). Where the event's parts come from (a fixed list, or the event's agenda) is for the backend to say; sub-events come later ([[D-77 Sub-events come later]]), so in the first release a part is never a sub-event.
 
 ### [Organizer · Registration form](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgForm): the form (S3)
 
 - Needs: nothing to load for the form itself. It is fixed, so the client draws the five questions and the preview from its own copy: full name and email (always asked), company and role, industry, and "What do you want to get out of this event?" (optional).
-- Needs from the server: **the industry list** (one choice) and **the goal choices** (meet people, find suppliers, learn, hire, invest), with their ids and labels. They must be the same lists the app's form and Smart Match use ([[F-36 Gemma AI]]).
+- Needs from the server: **the industry list**, one choice, fixed and the same for the whole app: Technology, Finance, Health, Education, Retail, Food and hospitality, Manufacturing, Media and marketing, Government and nonprofit, Other; and **the goal choices**, several may be picked: meet people, find suppliers, learn, hire, invest. Each with a stable id and its label. They must be the same lists the app's form and Smart Match use ([[F-36 Gemma AI]], [[D-69 One registration form for every event]]).
+- Only Smart Match reads industry and goal; nothing on the attendee side of the app shows them to other attendees. On the Dashboard the organizer sees them as answers on Attendees ([[FR-48 Attendees Frontend Requirements|FR-48]]).
 - The app's side (filling the form in, with name, email, company and role prefilled from the account, and saving the answers per registration) is [[F-22 Events Before]]'s. The answers are what Attendees shows ([[FR-48 Attendees Frontend Requirements|FR-48]]).
 - Source today: not yet (S3, [[D-69 One registration form for every event]]). The registration has no industry or goal field.
 
@@ -73,7 +72,7 @@ Written by the **frontend** team, read by the backend: what the organizer's tick
 | The event's parts to include in a level | — | ❌ | S2 |
 | Create a level | — | ❌ | S2 |
 | Environment and whether Stripe is connected (for the S4 notice and the "In the app" column) | — | ❌ | S4, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] |
-| The industry list and the goal choices of the fixed form (shared with the app and Smart Match) | — | ❌ | S3, [[D-69 One registration form for every event\|D-69]] |
+| The industry list (ten, one choice) and the goal choices (five, several) of the fixed form, shared with the app and Smart Match | — | ❌ | S3, [[D-69 One registration form for every event\|D-69]] |
 | The registration window, total capacity and limit per person: read, save | — | ❌ | S10 |
 | Attendees may edit their own answers, and the cut-off: read, save | — | ❌ | S12 |
 | Cancel the event: refund every paid order, email everyone, make it Cancelled; the counts for the confirm | — | ❌ | S16, [[D-54 The organizer refunds in full until the event starts]] |
@@ -118,3 +117,4 @@ The old "Registration questions: list, add" row is gone: there are no organizer 
 
 - Approved by: khaled · on: 2026-12-04 (S1–S6 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S3 is the one fixed form (D-69); S10, S12 and S16 added; waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S3's fixed industry list of ten and the five goal choices, used only by Smart Match (D-69); S2's parts never a sub-event (D-77); the D-69 flag cleared

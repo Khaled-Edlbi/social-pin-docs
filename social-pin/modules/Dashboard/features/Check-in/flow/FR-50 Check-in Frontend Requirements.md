@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Check-in · Frontend Requirements
 
-> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): the event badge downloads as an image in the first release; a wallet pass comes later. For /frontend
-
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S4 approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
@@ -42,7 +40,7 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 ### The downloadable event badge (S10)
 
 - Needs, for the door: one fixed ticket code per registration that the check-in call accepts alongside the 60-second pass code, each letting a person in once ([[D-73 One downloadable event badge per registration]]). It is never the Pin badge's code, which changes every 60 seconds and is for connecting ([[D-59 The badge code changes every 60 seconds]]). A cancelled registration's ticket code stops working.
-- Needs, for the attendee (the app's side, [[F-22 Events Before]]): the badge to download with the pass, carrying the ticket code and only what the attendee gave at registration. The download format is open on D-73.
+- Needs, for the attendee (the app's side, [[F-22 Events Before]]): the badge to download with the pass, carrying the ticket code and only what the attendee gave at registration. It downloads **as an image** in the first release, so the ticket code's QR must read from a phone screen or a printout; a wallet pass comes later (answered on D-73, 2026-12-22).
 - Source today: not yet (S10). No ticket code is issued.
 
 ### [Door scanner · phone](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgScanner) (S3)
@@ -122,10 +120,11 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 ## Blocked by
 
 - No decision card. Open questions on [[S-124 Check-in Story|S-124]]: where a scanner's door number is set; whether the door scanner role goes when entry control is None or tick-off. The door scanner is a team role ([[D-75 Three team roles across all company events]], [[FR-45 Organizer Account & Team Frontend Requirements|FR-45]]).
-- Open on [[D-73 One downloadable event badge per registration|D-73]]: the badge's download format; what happens when a shared code gets someone else in first.
+- Open on [[D-73 One downloadable event badge per registration|D-73]]: what happens when a shared code gets someone else in first. The download format is answered: an image.
 - The scan waits on the pass and its rotating code in [[F-23 Events During]]; the badge on its download in the app ([[F-22 Events Before]]).
 
 ## Sign-off
 
 - Approved by: khaled · on: 2026-12-04 (S1–S4 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S10 the downloadable event badge (D-73), S5 tick-off, S7 walk-ins, S8 headcount, S11 undo; waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S10's badge downloads as an image, a wallet pass later (D-73); the D-73 flag cleared
