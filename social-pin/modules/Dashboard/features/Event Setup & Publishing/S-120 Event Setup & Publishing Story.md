@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Setup & Publishing · User Story
 
+> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): S5: once a speaker links their account, their own profile (what they share) replaces what the organizer typed; the talk title stays. For /pm
+
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): F-45 added a nullable events.business_id (on the backend branch, not on main) so an organizer company can count its events; events belong to a person today (organizer_id). Event Setup should confirm that an event belongs to its organizer company this way and set it on create. For /pm
 
 **Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S8 first approved 2026-12-04 by khaled; S2, S3, S5, S6, S8 and S16 for the 22 Dec decisions; S9–S15 later) · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]

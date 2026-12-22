@@ -33,13 +33,13 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 - On in every event: every event has a page, built by the app, the same layout for every event.
 - The organizer controls what is on it only through the event's details, agenda and speakers; there is no page builder, theme or share kit.
 - The share link and the preview are always there; the organizer's own landing page is an optional link.
-- The page shows only what the organizer and the speakers chose to share; never who registered. A speaker added by hand shows what the organizer entered until they link their Pin ([[D-70 Speakers without a Pin get a private invitation]]).
+- The page shows only what the organizer and the speakers chose to share; never who registered. A speaker added by hand shows what the organizer entered until they link their Pin; then their own profile, what they share, replaces it, and the talk title stays ([[D-70 Speakers without a Pin get a private invitation]]).
 - A private event's page opens only for invited people, with an optional password; an unlisted one is not on the Events tab.
 
 ## Decisions
 
 - [[ND-72 Who builds the event page]] → [[D-72 The app builds the event page]] (decided 2026-12-22): no page builder, themes or share kit; the share link and the preview stay; the organizer may link their own landing page.
-- Still open in the research: whether someone without the app can register from the web page, or the page always hands off to the app.
+- Registration stays in the app only: the web page hands off to the app to register; web registration comes later ([[D-72 The app builds the event page]], answered 2026-12-22).
 - [[ND-77 Sub-events in the first release]] → [[D-77 Sub-events come later]] (decided 2026-12-22): the page shows the agenda; sub-events on the page come later.
 
 ## Related
@@ -56,3 +56,4 @@ Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]
 
 - 2026-12-09 · created on khaled's word, from the Dynamic Event Model research
 - 2026-12-22 · business side rewritten to match D-72 on Omar Fostok's word: the app builds the page; no page builder, themes or share kit; the share link, the preview and an optional link to the organizer's landing page
+- 2026-12-22 · on Omar Fostok's word: registration stays in the app, web registration later (D-72); a linked speaker shows their own profile, the talk title stays (D-70) · `/owner`

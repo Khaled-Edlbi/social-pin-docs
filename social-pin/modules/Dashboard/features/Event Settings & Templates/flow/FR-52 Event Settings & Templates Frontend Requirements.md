@@ -18,6 +18,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Settings & Templates · Frontend Requirements
 
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the server sets them on create. For /frontend
+
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]

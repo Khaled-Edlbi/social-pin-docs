@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Setup & Publishing · Frontend Requirements
 
+> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): once a speaker links their account, their own profile (what they share) replaces what the organizer typed; the talk title stays. For /frontend
+
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-46 Event Setup & Publishing]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S8 approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]

@@ -42,11 +42,11 @@ tags: [decision, decision/decided]
 ## Answered since (2026-12-22, Omar Fostok)
 
 - **The standard event's modules:** a new event starts with **Details, Event page, Analytics, Registration form, Tickets and Messages** switched on; the organizer switches on the rest ([[F-52 Event Settings & Templates]], [[S-126 Event Settings & Templates Story]] S4).
+- **The standard event's five settings:** a new event starts as **Free RSVP** (Access), **In person** (Format), **Public in the app** (Visibility), **One day** (Schedule) and **QR scan** (Entry control); the organizer changes any of them ([[S-126 Event Settings & Templates Story]] S1).
 
 ## Still open
 
 - When templates, the series and duplicating come: a release for the owner to set on F-52 later.
-- Which answers the standard event's five settings start with (open on [[S-126 Event Settings & Templates Story]]).
 
 ## Log
 
@@ -55,3 +55,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[D-55 One level of events only]]: one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
 - 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest (S4). For /pm
 - 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest. For /frontend
+- 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: S1: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the organizer changes any of them (the open question is answered). For /pm
+- 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the server sets them on create. For /frontend
