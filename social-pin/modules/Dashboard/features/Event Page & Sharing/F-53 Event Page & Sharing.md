@@ -16,9 +16,11 @@ tags: [feature, module/dashboard, release/mvp]
 
 # Event Page & Sharing
 
+> ⚠ Affected by [[S-127 Event Page & Sharing Story]] (2026-12-22): the design has no field for the organizer's own landing page: the organizer puts our share link or form link on their own page (S-127 S3); 'the organizer may link their own landing page' and the Design reference line (screens now exist) are for /owner to align
+
 **Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[Event Page & Sharing Story|Story]] · [[Event Page & Sharing Frontend Requirements|Frontend Requirements]] · [[Event Page & Sharing Backend Delivery|Backend Delivery]] · [[Event Page & Sharing Backend Integration|Backend Integration]] · [[Event Page & Sharing Frontend Delivery|Frontend Delivery]] · [[Event Page & Sharing QA Backend|QA Backend]] · [[Event Page & Sharing QA Frontend|QA Frontend]]
+**Layers:** [[S-127 Event Page & Sharing Story|Story]] · [[Event Page & Sharing Frontend Requirements|Frontend Requirements]] · [[Event Page & Sharing Backend Delivery|Backend Delivery]] · [[Event Page & Sharing Backend Integration|Backend Integration]] · [[Event Page & Sharing Frontend Delivery|Frontend Delivery]] · [[Event Page & Sharing QA Backend|QA Backend]] · [[Event Page & Sharing QA Frontend|QA Frontend]]
 
 Every event has a page, and **the app builds it** from what the organizer has set up: the event's details, dates and venue, its agenda and sub-events, and its speakers ([[D-72 The app builds the event page]]). The app already shows that page ([[F-22 Events Before]]) and the organizer previews it ([[F-46 Event Setup & Publishing]]). What this feature adds is the **share link** that opens the event, and a field where the organizer may put **their own landing page**, which the event page then links to. There is **no page builder, no themes and no share kit**: the organizer does not choose sections, order, cover, colours or font, and gets no flyer or social card. An open event with no tickets still needs this page to send people to.
 

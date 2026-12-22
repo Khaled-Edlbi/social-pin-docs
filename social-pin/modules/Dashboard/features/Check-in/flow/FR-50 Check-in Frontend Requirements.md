@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Check-in · Frontend Requirements
 
+> ⚠ Affected by [[S-124 Check-in Story]] (2026-12-22): 22 Dec decisions: S10 is now the downloadable event badge (fixed ticket code, door only, Already checked in on a second scan, Ticket no longer valid when cancelled); S6, S9, S12 later. For /frontend
+
 > ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
 
 > ⚠ Affected by [[S-124 Check-in Story]] (2026-12-09): S5-S12 added (guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking); the story is back to draft. For /frontend

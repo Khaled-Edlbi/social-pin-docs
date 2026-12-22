@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Analytics & Reports · Frontend Requirements
 
+> ⚠ Affected by [[S-125 Event Analytics & Reports Story]] (2026-12-22): 22 Dec decisions: S4 adds the event with no end date (live figures, final report on close); S7 and S9 later. For /frontend
+
 > ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
 
 > ⚠ Affected by [[S-125 Event Analytics & Reports Story]] (2026-12-09): S5-S9 added (figures by module, meeting counts, activity counts, attendance report, compare events); the story is back to draft. For /frontend

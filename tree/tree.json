@@ -506,6 +506,9 @@
     "S-123 Exhibitors & Booths Story": "story:exhibitors-booths",
     "S-124 Check-in Story": "story:check-in",
     "S-125 Event Analytics & Reports Story": "story:event-analytics",
+    "S-126 Event Settings & Templates Story": "story:event-settings",
+    "S-127 Event Page & Sharing Story": "story:event-page",
+    "S-128 Messages Story": "story:messages",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -1030,6 +1033,9 @@
     "S-123": "story:exhibitors-booths",
     "S-124": "story:check-in",
     "S-125": "story:event-analytics",
+    "S-126": "story:event-settings",
+    "S-127": "story:event-page",
+    "S-128": "story:messages",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -11133,25 +11139,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
-      "story": 48,
+      "story": 51,
       "task": 36
     },
     "byLayer": {
       "backend": 81,
-      "business": 293,
+      "business": 296,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
     "decisions": 73,
-    "edges": 16412,
+    "edges": 16482,
     "features": 58,
-    "layerNotes": 228,
+    "layerNotes": 231,
     "modules": 9,
-    "notes": 527,
+    "notes": 530,
     "partial": 27,
-    "placeholders": 176,
+    "placeholders": 173,
     "records": 72
   },
   "deadlines": {
@@ -14295,6 +14301,51 @@
       "to": "story:rings"
     },
     {
+      "from": "story:event-page",
+      "kind": "affects",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:messages"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "affects",
+      "to": "feature:vouchers"
+    },
+    {
       "from": "story:event-setup",
       "kind": "affects",
       "to": "feature:events-before"
@@ -14318,6 +14369,11 @@
       "from": "story:exhibitors-booths",
       "kind": "affects",
       "to": "feature:events-during"
+    },
+    {
+      "from": "story:messages",
+      "kind": "affects",
+      "to": "feature:attendees"
     },
     {
       "from": "story:operator-panel",
@@ -95502,6 +95558,11 @@
     {
       "from": "story:attendees",
       "kind": "related",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
       "to": "feature:payments"
     },
     {
@@ -95685,6 +95746,21 @@
       "from": "story:check-in",
       "kind": "related",
       "to": "decision:D-52"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "decision:D-59"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
+      "to": "decision:D-75"
     },
     {
       "from": "story:check-in",
@@ -96653,6 +96729,16 @@
     {
       "from": "story:event-analytics",
       "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "story:event-analytics",
+      "kind": "related",
       "to": "feature:exhibitor"
     },
     {
@@ -96686,6 +96772,41 @@
       "to": "story:exhibitors-booths"
     },
     {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "decision:D-72"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "feature:sponsors"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "story:event-settings"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
       "from": "story:event-ring-auto",
       "kind": "related",
       "to": "decision:D-43"
@@ -96716,9 +96837,69 @@
       "to": "story:post-event"
     },
     {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "story:organizer-account"
+    },
+    {
       "from": "story:event-setup",
       "kind": "related",
       "to": "decision:D-45"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "decision:D-70"
     },
     {
       "from": "story:event-setup",
@@ -96729,6 +96910,11 @@
       "from": "story:event-setup",
       "kind": "related",
       "to": "feature:event-ring-auto"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "feature:messages"
     },
     {
       "from": "story:event-setup",
@@ -96976,6 +97162,51 @@
       "to": "feature:widgets"
     },
     {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "feature:feedback-certificates"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "feature:notifications"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "story:event-settings"
+    },
+    {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "story:event-setup"
+    },
+    {
       "from": "story:onboarding-imports",
       "kind": "related",
       "to": "decision:D-02"
@@ -97029,6 +97260,11 @@
       "from": "story:organizer-account",
       "kind": "related",
       "to": "decision:D-42"
+    },
+    {
+      "from": "story:organizer-account",
+      "kind": "related",
+      "to": "decision:D-75"
     },
     {
       "from": "story:organizer-account",
@@ -98218,6 +98454,16 @@
       "from": "story:tickets-registration",
       "kind": "related",
       "to": "decision:D-54"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "feature:gemma"
     },
     {
       "from": "story:tickets-registration",
@@ -131479,11 +131725,6 @@
       "to": "frontend-requirements:event-setup"
     },
     {
-      "from": "decision:D-67",
-      "kind": "wikilink",
-      "to": "story:event-setup"
-    },
-    {
       "from": "decision:D-68",
       "kind": "wikilink",
       "to": "feature:event-analytics"
@@ -131516,17 +131757,7 @@
     {
       "from": "decision:D-68",
       "kind": "wikilink",
-      "to": "story:event-analytics"
-    },
-    {
-      "from": "decision:D-68",
-      "kind": "wikilink",
       "to": "story:event-ring-auto"
-    },
-    {
-      "from": "decision:D-68",
-      "kind": "wikilink",
-      "to": "story:event-setup"
     },
     {
       "from": "decision:D-68",
@@ -131554,16 +131785,6 @@
       "to": "frontend-requirements:tickets-registration"
     },
     {
-      "from": "decision:D-69",
-      "kind": "wikilink",
-      "to": "story:attendees"
-    },
-    {
-      "from": "decision:D-69",
-      "kind": "wikilink",
-      "to": "story:tickets-registration"
-    },
-    {
       "from": "decision:D-70",
       "kind": "wikilink",
       "to": "feature:events-before"
@@ -131572,11 +131793,6 @@
       "from": "decision:D-70",
       "kind": "wikilink",
       "to": "frontend-requirements:event-setup"
-    },
-    {
-      "from": "decision:D-70",
-      "kind": "wikilink",
-      "to": "story:event-setup"
     },
     {
       "from": "decision:D-71",
@@ -131622,11 +131838,6 @@
       "from": "decision:D-73",
       "kind": "wikilink",
       "to": "frontend-requirements:check-in"
-    },
-    {
-      "from": "decision:D-73",
-      "kind": "wikilink",
-      "to": "story:check-in"
     },
     {
       "from": "decision:D-73",
@@ -131682,16 +131893,6 @@
       "from": "decision:D-75",
       "kind": "wikilink",
       "to": "frontend-requirements:organizer-account"
-    },
-    {
-      "from": "decision:D-75",
-      "kind": "wikilink",
-      "to": "story:check-in"
-    },
-    {
-      "from": "decision:D-75",
-      "kind": "wikilink",
-      "to": "story:organizer-account"
     },
     {
       "from": "feature:account",
@@ -133771,12 +133972,27 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "story:event-page"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "story:event-settings"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "story:event-setup"
     },
     {
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "story:messages"
     },
     {
       "from": "module:dashboard",
@@ -136986,6 +137202,11 @@
     {
       "from": "story:attendees",
       "kind": "wikilink",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "wikilink",
       "to": "story:event-setup"
     },
     {
@@ -137041,7 +137262,22 @@
     {
       "from": "story:check-in",
       "kind": "wikilink",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
       "to": "feature:event-setup"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "wikilink",
+      "to": "feature:messages"
     },
     {
       "from": "story:check-in",
@@ -137194,6 +137430,21 @@
       "to": "story:code-delivery"
     },
     {
+      "from": "story:event-analytics",
+      "kind": "wikilink",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -137204,6 +137455,91 @@
       "to": "feature:rings"
     },
     {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:feedback-certificates"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:meeting-settings"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:messages"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:sponsors"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:tickets-registration"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "feature:vouchers"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "story:attendees"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "story:check-in"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "wikilink",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:event-setup",
       "kind": "wikilink",
       "to": "backend-delivery:organizer-account"
@@ -137211,7 +137547,27 @@
     {
       "from": "story:event-setup",
       "kind": "wikilink",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "wikilink",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "wikilink",
       "to": "feature:attendees"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "wikilink",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "wikilink",
+      "to": "feature:event-settings"
     },
     {
       "from": "story:event-setup",
@@ -138507,9 +138863,17 @@
       "name": "F-53 Event Page & Sharing",
       "type": "feature"
     },
+    "social-pin/modules/Dashboard/features/Event Page & Sharing/S-127 Event Page & Sharing Story.md": {
+      "name": "S-127 Event Page & Sharing Story",
+      "type": "story"
+    },
     "social-pin/modules/Dashboard/features/Event Settings & Templates/F-52 Event Settings & Templates.md": {
       "name": "F-52 Event Settings & Templates",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Event Settings & Templates/S-126 Event Settings & Templates Story.md": {
+      "name": "S-126 Event Settings & Templates Story",
+      "type": "story"
     },
     "social-pin/modules/Dashboard/features/Event Setup & Publishing/F-46 Event Setup & Publishing.md": {
       "name": "F-46 Event Setup & Publishing",
@@ -138558,6 +138922,10 @@
     "social-pin/modules/Dashboard/features/Messages/F-55 Messages.md": {
       "name": "F-55 Messages",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Messages/S-128 Messages Story.md": {
+      "name": "S-128 Messages Story",
+      "type": "story"
     },
     "social-pin/modules/Dashboard/features/Operator Panel/F-42 Operator Panel.md": {
       "name": "F-42 Operator Panel",
@@ -155965,7 +156333,8 @@
         "needs-decision:ND-67",
         "needs-decision:ND-55",
         "feature:payments",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-settings"
       ],
       "release": null,
       "resolution": null,
@@ -156254,6 +156623,7 @@
         "backend-delivery:connections",
         "backend-integration:connections",
         "qa-backend:connections",
+        "story:check-in",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
@@ -156839,7 +157209,10 @@
       "priority": null,
       "related": [
         "needs-decision:ND-67",
-        "feature:organizer-account"
+        "feature:organizer-account",
+        "story:event-analytics",
+        "story:event-settings",
+        "story:event-setup"
       ],
       "release": null,
       "resolution": null,
@@ -156912,7 +157285,11 @@
       "related": [
         "needs-decision:ND-68",
         "decision:D-45",
-        "decision:D-71"
+        "decision:D-71",
+        "story:event-analytics",
+        "story:event-settings",
+        "story:event-setup",
+        "story:messages"
       ],
       "release": null,
       "resolution": null,
@@ -156972,7 +157349,11 @@
       "related": [
         "needs-decision:ND-69",
         "decision:D-43",
-        "feature:payments"
+        "feature:payments",
+        "story:attendees",
+        "story:event-page",
+        "story:event-settings",
+        "story:tickets-registration"
       ],
       "release": null,
       "resolution": null,
@@ -157031,7 +157412,9 @@
       "priority": null,
       "related": [
         "needs-decision:ND-70",
-        "decision:D-71"
+        "decision:D-71",
+        "story:event-page",
+        "story:event-setup"
       ],
       "release": null,
       "resolution": null,
@@ -157090,7 +157473,8 @@
         "needs-decision:ND-71",
         "decision:D-68",
         "decision:D-70",
-        "feature:organizer-account"
+        "feature:organizer-account",
+        "story:messages"
       ],
       "release": null,
       "resolution": null,
@@ -157148,7 +157532,8 @@
       "pending": [],
       "priority": null,
       "related": [
-        "needs-decision:ND-72"
+        "needs-decision:ND-72",
+        "story:event-page"
       ],
       "release": null,
       "resolution": null,
@@ -157209,7 +157594,10 @@
         "needs-decision:ND-73",
         "decision:D-59",
         "feature:badge-qr",
-        "decision:D-74"
+        "decision:D-74",
+        "story:check-in",
+        "story:event-settings",
+        "story:messages"
       ],
       "release": null,
       "resolution": null,
@@ -157331,7 +157719,11 @@
       "priority": null,
       "related": [
         "needs-decision:ND-75",
-        "story:event-setup"
+        "story:event-setup",
+        "story:check-in",
+        "story:event-settings",
+        "story:messages",
+        "story:organizer-account"
       ],
       "release": null,
       "resolution": null,
@@ -159047,7 +159439,8 @@
       "resolution": null,
       "rollup": {
         "decided": 1,
-        "missing": 7,
+        "draft": 1,
+        "missing": 6,
         "verified": 1
       },
       "scope": null,
@@ -159239,7 +159632,8 @@
       "resolution": null,
       "rollup": {
         "decided": 3,
-        "missing": 7,
+        "draft": 1,
+        "missing": 6,
         "verified": 3
       },
       "scope": null,
@@ -159410,6 +159804,7 @@
         "needs-decision:ND-55",
         "needs-decision:ND-72",
         "story:payments",
+        "story:event-settings",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
         "frontend-requirements:tickets-registration",
@@ -159785,6 +160180,7 @@
         "feature:meeting-settings",
         "feature:sponsors",
         "feature:vouchers",
+        "story:event-page",
         "frontend-delivery:events-before",
         "backend-delivery:events-during",
         "frontend-delivery:events-during",
@@ -159873,7 +160269,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:messages"
       ],
       "release": "later",
       "resolution": null,
@@ -160039,6 +160436,7 @@
         "needs-decision:ND-37",
         "needs-decision:ND-69",
         "decision:D-37",
+        "story:tickets-registration",
         "story:discover-hub",
         "frontend-delivery:widgets",
         "story:widgets",
@@ -160439,13 +160837,15 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-setup"
       ],
       "release": "mvp",
       "resolution": null,
       "rollup": {
         "decided": 2,
-        "missing": 7,
+        "draft": 1,
+        "missing": 6,
         "verified": 2
       },
       "scope": null,
@@ -160517,6 +160917,7 @@
         "needs-decision:ND-40",
         "decision:D-40",
         "story:connections",
+        "story:messages",
         "story:badge-qr",
         "backend-delivery:pincast",
         "frontend-delivery:app-shell"
@@ -161943,7 +162344,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-page"
       ],
       "release": "later",
       "resolution": null,
@@ -169592,8 +169994,8 @@
       "blockedBy": [
         {
           "id": "story:event-page",
-          "title": "Event Page & Sharing Story",
-          "why": "Event Page & Sharing Story is not written yet"
+          "title": "S-127 Event Page & Sharing Story",
+          "why": "S-127 Event Page & Sharing Story is draft"
         }
       ],
       "card": null,
@@ -169775,8 +170177,8 @@
       "blockedBy": [
         {
           "id": "story:event-settings",
-          "title": "Event Settings & Templates Story",
-          "why": "Event Settings & Templates Story is not written yet"
+          "title": "S-126 Event Settings & Templates Story",
+          "why": "S-126 Event Settings & Templates Story is draft"
         }
       ],
       "card": null,
@@ -170995,8 +171397,8 @@
       "blockedBy": [
         {
           "id": "story:messages",
-          "title": "Messages Story",
-          "why": "Messages Story is not written yet"
+          "title": "S-128 Messages Story",
+          "why": "S-128 Messages Story is draft"
         }
       ],
       "card": null,
@@ -174211,9 +174613,9 @@
         "approved": 11,
         "current": 1,
         "decided": 17,
-        "draft": 7,
+        "draft": 10,
         "in-progress": 21,
-        "missing": 105,
+        "missing": 102,
         "partial": 1,
         "todo": 6,
         "verified": 17
@@ -191897,10 +192299,10 @@
         "decided": 72,
         "delivered": 24,
         "done": 63,
-        "draft": 23,
+        "draft": 26,
         "failing": 2,
         "in-progress": 68,
-        "missing": 176,
+        "missing": 173,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
@@ -192166,6 +192568,7 @@
       "related": [
         "backend-delivery:attendees",
         "frontend-requirements:attendees",
+        "decision:D-69",
         "decision:D-43",
         "decision:D-44",
         "decision:D-52",
@@ -192175,7 +192578,8 @@
         "story:tickets-registration",
         "decision:D-54",
         "story:check-in",
-        "story:event-analytics"
+        "story:event-analytics",
+        "story:messages"
       ],
       "release": "mvp",
       "resolution": null,
@@ -192192,7 +192596,7 @@
       "task": null,
       "title": "S-122 Attendees Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:audit-log": {
       "affects": [],
@@ -192570,6 +192974,9 @@
       "related": [
         "backend-delivery:check-in",
         "frontend-requirements:check-in",
+        "decision:D-73",
+        "decision:D-75",
+        "decision:D-59",
         "decision:D-43",
         "decision:D-52",
         "story:operator-panel",
@@ -192593,7 +193000,7 @@
       "task": null,
       "title": "S-124 Check-in Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:cleanup-jobs": {
       "affects": [],
@@ -193737,6 +194144,8 @@
       "related": [
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
+        "decision:D-68",
+        "decision:D-67",
         "decision:D-51",
         "decision:D-43",
         "decision:D-44",
@@ -193764,24 +194173,28 @@
       "task": null,
       "title": "S-125 Event Analytics & Reports Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:event-page": {
-      "affects": [],
+      "affects": [
+        "feature:events-before"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "S-127",
       "children": [],
       "code": "event-page",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-page",
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:event-page",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-page"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -193792,21 +194205,34 @@
       "parents": [
         "feature:event-page"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Event Page & Sharing/S-127 Event Page & Sharing Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "decision:D-72",
+        "decision:D-70",
+        "decision:D-69",
+        "story:event-setup",
+        "story:event-settings",
+        "feature:exhibitors-booths",
+        "feature:sponsors"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story event-page",
-      "tags": [],
+      "status": "draft",
+      "summary": "Every event has a page, and the app builds it from what the organizer has already filled in: the details, the agenda, the speakers and the exhibitors (D-72 The app builds the event page). There is…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Event Page & Sharing Story",
+      "title": "S-127 Event Page & Sharing Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "story:event-ring-auto": {
       "affects": [],
@@ -193908,21 +194334,32 @@
       "updated": "2026-11-30"
     },
     "story:event-settings": {
-      "affects": [],
+      "affects": [
+        "feature:event-setup",
+        "feature:tickets-registration",
+        "feature:attendees",
+        "feature:check-in",
+        "feature:event-analytics",
+        "feature:event-page",
+        "feature:messages",
+        "feature:vouchers"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "S-126",
       "children": [],
       "code": "event-settings",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:event-settings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-settings"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -193933,21 +194370,38 @@
       "parents": [
         "feature:event-settings"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Event Settings & Templates/S-126 Event Settings & Templates Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:event-page",
+        "decision:D-67",
+        "decision:D-68",
+        "decision:D-55",
+        "decision:D-69",
+        "decision:D-73",
+        "decision:D-75",
+        "story:event-setup",
+        "story:organizer-account",
+        "feature:events-before",
+        "story:messages"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story event-settings",
-      "tags": [],
+      "status": "draft",
+      "summary": "Every event starts as the same standard event (D-67 One standard event, templates later). The organizer makes it the kind of event they need by answering five settings, each with one answer…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Event Settings & Templates Story",
+      "title": "S-126 Event Settings & Templates Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "story:event-setup": {
       "affects": [
@@ -193989,14 +194443,21 @@
       "related": [
         "decision:D-75",
         "story:event-analytics",
+        "story:event-page",
+        "story:event-settings",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
         "decision:D-45",
+        "decision:D-67",
+        "decision:D-68",
+        "decision:D-70",
         "story:organizers-oversight",
         "feature:event-ring-auto",
         "feature:event-analytics",
         "story:organizer-account",
+        "feature:messages",
         "story:exhibitors-booths",
+        "story:messages",
         "story:tickets-registration"
       ],
       "release": "mvp",
@@ -194004,7 +194465,7 @@
       "scope": "feature",
       "screens": [],
       "status": "draft",
-      "summary": "An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. An event is a draft only the team sees, published on the app's Events…",
+      "summary": "An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. Every event starts as the same standard event (D-67 One standard…",
       "tags": [
         "story",
         "story/draft",
@@ -194014,7 +194475,7 @@
       "task": null,
       "title": "S-120 Event Setup & Publishing Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:events-before": {
       "affects": [],
@@ -194848,21 +195309,25 @@
       "updated": "2026-12-21"
     },
     "story:messages": {
-      "affects": [],
+      "affects": [
+        "feature:attendees"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "S-128",
       "children": [],
       "code": "messages",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "messages",
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:messages",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:messages"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -194873,21 +195338,36 @@
       "parents": [
         "feature:messages"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Messages/S-128 Messages Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "decision:D-71",
+        "decision:D-68",
+        "decision:D-75",
+        "decision:D-73",
+        "story:event-setup",
+        "story:event-settings",
+        "story:attendees",
+        "feature:notifications",
+        "feature:feedback-certificates"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story messages",
-      "tags": [],
+      "status": "draft",
+      "summary": "Everything an event sends to people goes by email only: no push, no text message (D-71 Event messages go by email only). The event sends its own automatic emails (the confirmation, a change notice…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Messages Story",
+      "title": "S-128 Messages Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "story:notifications": {
       "affects": [],
@@ -195138,10 +195618,12 @@
         "needs-decision:ND-30",
         "decision:D-30",
         "story:check-in",
+        "story:event-settings",
         "story:event-setup",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
+        "decision:D-75",
         "decision:D-42",
         "decision:D-01",
         "story:auth",
@@ -195178,7 +195660,7 @@
       "task": null,
       "title": "S-119 Organizer Account & Team Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:organizers-oversight": {
       "affects": [
@@ -196616,6 +197098,8 @@
         "story:exhibitors-booths",
         "backend-delivery:tickets-registration",
         "frontend-requirements:tickets-registration",
+        "decision:D-69",
+        "feature:gemma",
         "decision:D-44",
         "decision:D-53",
         "decision:D-43",
@@ -196640,7 +197124,7 @@
       "task": null,
       "title": "S-121 Tickets & Registration Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:view-as": {
       "affects": [],

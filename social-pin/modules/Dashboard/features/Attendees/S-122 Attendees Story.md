@@ -8,25 +8,23 @@ scope: feature
 screens: []
 approvedBy: "khaled"
 approvedAt: 2026-12-04
-owner: "khaled"
+owner: "Omar Fostok"
 depends: []
 affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
-related: ["D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets", "S-121 Tickets & Registration Story", "D-54 The organizer refunds in full until the event starts"]
+related: ["D-69 One registration form for every event", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-52 Each stand team member gets their own Event Ring and pass", "D-45 Each attendee owns their own Event Ring", "F-27 Payments & Orders", "ND-54 Refund rules for paid tickets", "S-121 Tickets & Registration Story", "D-54 The organizer refunds in full until the event starts"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Attendees · User Story
 
-> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
-
-> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
-
-**Feature:** [[F-48 Attendees]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S13 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
+**Feature:** [[F-48 Attendees]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S13 added 2026-12-09, waiting for approval; S11 and S12 later since 2026-12-22) · **Frontend Requirements:** [[FR-48 Attendees Frontend Requirements]] · **Backend Integration:** [[Attendees Backend Integration]] · **Verified by:** [[Attendees QA Backend]], [[Attendees QA Frontend]]
 
 The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]). From here the team gives free tickets, invites people by Pin name, exports the list and refunds a paid ticket in full until the event starts ([[D-54 The organizer refunds in full until the event starts]]). The screens are Organizer · Attendees and the People dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
+
+**In the MVP:** S1 to S10 and S13. The answers on the list, the panel and the CSV are the ones of the one fixed form: full name, email, company and role, industry and goal ([[D-69 One registration form for every event]]). An event is always one event, with one list ([[D-55 One level of events only]]). **Later** (Omar Fostok, 2026-12-22): S11 unlock codes and S12 cancel or transfer.
 
 ## Persona
 
@@ -104,7 +102,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] "Nobody has registered yet" · "People show here as they register in the app. A draft can't take registrations: publish it first." · **Go to setup** ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S6]]).
 
-S8 to S13 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#five-settings) research (2026-12-07): the list becomes a guest list with more states than registered, following the event's access setting (open, free RSVP, paid, approval required, invite-only), which the owner's Event Settings & Templates feature, not created yet, will hold. The organizer still sees only what each person gave at registration ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
+S8 to S13 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#five-settings) research (2026-12-07): the list becomes a guest list with more states than registered, following the event's access setting (open, free RSVP, paid, approval required, invite-only), which [[F-52 Event Settings & Templates]] holds. The organizer still sees only what each person gave at registration ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
 
 ### S8 · Approval queue
 
@@ -139,7 +137,9 @@ Acceptance criteria:
 - [ ] The list shows each guest as Invited, Registered or Declined, with their plus-ones.
 - [ ] Not available yet.
 
-### S11 · Unlock codes
+### S11 · Unlock codes · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to hide a ticket level behind a code **so that** members, press or partners get a level the public does not see.
 
@@ -149,7 +149,9 @@ Acceptance criteria:
 - [ ] An option, off unless the organizer turns it on.
 - [ ] Not available yet.
 
-### S12 · Cancel or transfer
+### S12 · Cancel or transfer · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** attendee **I want** to give up my place or pass my ticket to a colleague **so that** the seat is not wasted.
 
@@ -193,3 +195,5 @@ None yet: no backend work exists for this feature. The rules it must enforce: [[
 - 2026-12-04 · S6 written from [[D-54 The organizer refunds in full until the event starts]]: full refund until the event starts, simulated until Stripe; no longer blocked · `/pm`
 - 2026-12-09 · S8 to S13 added from the Dynamic Event Model research: approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count; new scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-48 Attendees Frontend Requirements]]: S8-S13 added (approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-48-attendees/S-122-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word: S8–S10 and S13 kept in the MVP; S11 and S12 marked later; the answers shown are the fixed form's (D-69); the D-55 and D-69 flags handled and cleared · `/pm`
+- 2026-12-22 · flagged [[FR-48 Attendees Frontend Requirements]]: 22 Dec decisions: S11 and S12 later; the answers shown are the fixed form's (D-69). For /frontend

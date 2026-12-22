@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Attendees · Frontend Requirements
 
+> ⚠ Affected by [[S-122 Attendees Story]] (2026-12-22): 22 Dec decisions: S11 and S12 later; the answers shown are the fixed form's (D-69). For /frontend
+
 > ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
 
 > ⚠ Affected by [[S-122 Attendees Story]] (2026-12-09): S8-S13 added (approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count); the story is back to draft. For /frontend

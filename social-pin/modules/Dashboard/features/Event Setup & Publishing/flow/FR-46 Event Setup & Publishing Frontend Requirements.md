@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Setup & Publishing · Frontend Requirements
 
+> ⚠ Affected by [[S-120 Event Setup & Publishing Story]] (2026-12-22): 22 Dec decisions: S2, S3 No end date switch; S5 speaker by hand with a private invitation; S6 checklist adds Registration form and Messages; S8 no-end-date event ends on close; new S16 Close an event with no end date; S9-S15 later. For /frontend
+
 > ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): speakers without a Pin: added by hand and listed at once; private one-use invitation (link and code); linked on the same verified email, otherwise the organizer approves; cancel and resend; never matched by name
 
 > ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close

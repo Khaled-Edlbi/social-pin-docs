@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Organizer Account & Team · Frontend Requirements
 
+> ⚠ Affected by [[S-119 Organizer Account & Team Story]] (2026-12-22): 22 Dec decisions: S8-S12 later; the MVP keeps the three roles of S6 (D-75). For /frontend
+
 > ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
 
 > ⚠ Affected by [[S-119 Organizer Account & Team Story]] (2026-12-09): S8-S12 added (roles built from modules, per-event roles, sensitive actions, an owner per module, the event's activity log); the story is back to draft. For /frontend
