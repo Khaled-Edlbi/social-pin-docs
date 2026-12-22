@@ -7,7 +7,7 @@ status: approved
 scope: feature
 screens: [s14, s15, s26, s38, s63, s68, s72, s73, s74]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-11-30
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["S-33 Ring Invitations & Join Story", "S-59 Exhibitor Story", "S-31 Delegated Admins Story", "S-16 Ring Members Story", "S-18 Rings Story", "S-03 Counts Story"]
@@ -20,7 +20,7 @@ tags: [story, story/approved, module/shared-rings, layer/business]
 
 # Companies · User Story
 
-**Feature:** [[F-15 Companies]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-05 by Omar Fostok; S15 brought to the licence model of D-78 2026-12-22) · **Frontend Requirements:** [[FR-15 Companies Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[QB-20 Companies QA Backend]], [[QF-10 Companies QA Frontend]]
+**Feature:** [[F-15 Companies]] · **Status:** Approved 2026-12-22 by Omar Fostok (S15 brought to the licence model of D-78 that day; earlier approved 2026-11-30 with his decisions of that day, and 2026-11-05) · **Frontend Requirements:** [[FR-15 Companies Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[QB-20 Companies QA Backend]], [[QF-10 Companies QA Frontend]]
 
 > **Rewritten 2026-11-05.** The earlier draft (S1–S6) was written before the design was checked, and still carried the merged task T-029 as S6. This version is one set of parts, ordered as the member's journey happens, checked against the design (s72, s73, s74 in the prototype; Wireframe Brief §9.1, §9.3), the backend as it is today ([[BD-15 Companies Backend Delivery]]: tables, no routes), the decisions D-04, D-14, D-16 and D-18, and the stories next to it (S-33 Invitations & Join, S-59 Exhibitor, S-31 Delegated Admins). Eight product questions had no answer; Omar Fostok decided them on 2026-11-05, and they are recorded **in this story** under *Decided in this story* (P1–P8), on purpose without decision cards. The old S6 (list, detail, leave, the business ↔ Ring link) is now S2, S5, S9 and P2.
 

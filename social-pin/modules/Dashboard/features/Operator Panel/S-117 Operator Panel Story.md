@@ -6,8 +6,8 @@ feature: operator-panel
 status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "khaled"
 depends: []
 affects: ["F-44 Organizers & Events Oversight"]
@@ -20,7 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Operator Panel · User Story
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled (S1, S8–S10 brought 2026-12-22 to the licence model and the owner's answers) · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; S1, S8–S10 brought 2026-12-22 to the licence model and the owner's answers) · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
 
 Social Pin staff run the platform from the Admin Console, a web workspace in the Dashboard. They find an account and see its state, suspend or reactivate it, set its platform role, grant and revoke scoped roles, read what each role allows, read the audit trail, and watch the platform's totals. They see counts and account state only, never a profile, a Ring or a membership. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout); the Events screen of the same page is [[F-44 Organizers & Events Oversight]], and the Licences screen, which takes the place of the Organizers tab ([[D-78 Licences in the first release]]), is [[F-62 Licences]]. S3 to S7 record the API the backend has already built for these screens.
 
