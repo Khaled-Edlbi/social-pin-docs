@@ -372,6 +372,8 @@
     "FR-52 Event Settings & Templates Frontend Requirements": "frontend-requirements:event-settings",
     "FR-53 Event Page & Sharing Frontend Requirements": "frontend-requirements:event-page",
     "FR-54 Messages Frontend Requirements": "frontend-requirements:messages",
+    "FR-55 Licences Frontend Requirements": "frontend-requirements:licences",
+    "FR-56 Sub-events Frontend Requirements": "frontend-requirements:sub-events",
     "Feature Graph": "project:feature-graph",
     "Feature Tree": "project:feature-tree",
     "Frontend API Guide": "project:frontend-api-guide",
@@ -900,6 +902,8 @@
     "FR-52": "frontend-requirements:event-settings",
     "FR-53": "frontend-requirements:event-page",
     "FR-54": "frontend-requirements:messages",
+    "FR-55": "frontend-requirements:licences",
+    "FR-56": "frontend-requirements:sub-events",
     "M-01": "module:identity",
     "M-02": "module:connections",
     "M-03": "module:shared-rings",
@@ -1688,6 +1692,7 @@
         "feature:exhibitor",
         "feature:exhibitors-booths",
         "feature:interests",
+        "feature:licences",
         "feature:linked-accounts",
         "feature:messages",
         "feature:notifications",
@@ -1698,6 +1703,7 @@
         "feature:pincast",
         "feature:post-event",
         "feature:ring-invitations",
+        "feature:sub-events",
         "feature:subscription",
         "feature:tickets-registration",
         "feature:view-as",
@@ -1741,6 +1747,7 @@
         "frontend-requirements:exhibitor",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:interests",
+        "frontend-requirements:licences",
         "frontend-requirements:linked-accounts",
         "frontend-requirements:messages",
         "frontend-requirements:notifications",
@@ -1751,6 +1758,7 @@
         "frontend-requirements:pincast",
         "frontend-requirements:post-event",
         "frontend-requirements:ring-invitations",
+        "frontend-requirements:sub-events",
         "frontend-requirements:subscription",
         "frontend-requirements:tickets-registration",
         "frontend-requirements:view-as",
@@ -7753,6 +7761,7 @@
     "POST /businesses/:id/organizer-request": {
       "containers": [
         "feature:companies",
+        "feature:licences",
         "feature:organizer-account",
         "feature:organizers-oversight"
       ],
@@ -7766,7 +7775,7 @@
         "feature:companies",
         "frontend-delivery:companies",
         "frontend-requirements:companies",
-        "frontend-requirements:organizer-account",
+        "frontend-requirements:licences",
         "qa-backend:companies",
         "story:companies"
       ],
@@ -11161,7 +11170,7 @@
     }
   },
   "counts": {
-    "blocked": 24,
+    "blocked": 25,
     "bugs": 36,
     "byKind": {
       "backend-delivery": 48,
@@ -11169,7 +11178,7 @@
       "decision": 76,
       "feature": 60,
       "frontend-delivery": 27,
-      "frontend-requirements": 51,
+      "frontend-requirements": 53,
       "module": 9,
       "needs-decision": 77,
       "project": 28,
@@ -11181,19 +11190,19 @@
     "byLayer": {
       "backend": 81,
       "business": 308,
-      "frontend": 82,
+      "frontend": 84,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 16922,
+    "edges": 17055,
     "features": 60,
-    "layerNotes": 236,
+    "layerNotes": 238,
     "modules": 9,
-    "notes": 545,
+    "notes": 547,
     "partial": 27,
-    "placeholders": 182,
+    "placeholders": 180,
     "records": 76
   },
   "deadlines": {
@@ -13952,6 +13961,11 @@
       "to": "story:interests"
     },
     {
+      "from": "frontend-requirements:licences",
+      "kind": "affects",
+      "to": "backend-delivery:licences"
+    },
+    {
       "from": "frontend-requirements:messages",
       "kind": "affects",
       "to": "backend-delivery:messages"
@@ -14030,6 +14044,11 @@
       "from": "frontend-requirements:rings",
       "kind": "affects",
       "to": "backend-delivery:rings"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "affects",
+      "to": "backend-delivery:sub-events"
     },
     {
       "from": "frontend-requirements:tickets-registration",
@@ -15825,6 +15844,11 @@
       "from": "frontend-requirements:onboarding-imports",
       "kind": "blocks",
       "to": "backend-delivery:onboarding-imports"
+    },
+    {
+      "from": "frontend-requirements:operator-panel",
+      "kind": "blocks",
+      "to": "backend-delivery:operator-panel"
     },
     {
       "from": "frontend-requirements:organizers-oversight",
@@ -19042,6 +19066,11 @@
       "to": "frontend-requirements:interests"
     },
     {
+      "from": "story:licences",
+      "kind": "flow",
+      "to": "frontend-requirements:licences"
+    },
+    {
       "from": "story:linked-accounts",
       "kind": "flow",
       "to": "frontend-requirements:linked-accounts"
@@ -19130,6 +19159,11 @@
       "from": "story:rings",
       "kind": "flow",
       "to": "frontend-requirements:rings"
+    },
+    {
+      "from": "story:sub-events",
+      "kind": "flow",
+      "to": "frontend-requirements:sub-events"
     },
     {
       "from": "story:subscription",
@@ -21514,7 +21548,7 @@
     {
       "from": "backend-delivery:companies",
       "kind": "related",
-      "to": "frontend-requirements:organizer-account",
+      "to": "frontend-requirements:licences",
       "via": [
         "POST /businesses/:id/organizer-request"
       ]
@@ -35472,17 +35506,17 @@
     {
       "from": "backend-integration:companies",
       "kind": "related",
-      "to": "frontend-requirements:meetings",
+      "to": "frontend-requirements:licences",
       "via": [
-        "GET /views/ring/:ringId"
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
       "from": "backend-integration:companies",
       "kind": "related",
-      "to": "frontend-requirements:organizer-account",
+      "to": "frontend-requirements:meetings",
       "via": [
-        "POST /businesses/:id/organizer-request"
+        "GET /views/ring/:ringId"
       ]
     },
     {
@@ -39848,6 +39882,14 @@
     {
       "from": "backend-integration:error-contract",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -39925,6 +39967,14 @@
       "from": "backend-integration:error-contract",
       "kind": "related",
       "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -41563,6 +41613,14 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -41629,6 +41687,14 @@
       "from": "backend-integration:events-before",
       "kind": "related",
       "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -42265,6 +42331,14 @@
     {
       "from": "backend-integration:events-during",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -42384,6 +42458,14 @@
       "to": "frontend-requirements:rings",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -63447,6 +63529,14 @@
     {
       "from": "frontend-requirements:error-contract",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:error-contract",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -63524,6 +63614,14 @@
       "from": "frontend-requirements:error-contract",
       "kind": "related",
       "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -64957,6 +65055,66 @@
       "to": "story:gemma"
     },
     {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "frontend-requirements:operator-panel"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "frontend-requirements:organizers-oversight"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "frontend-requirements:licences",
+      "kind": "related",
+      "to": "story:licences"
+    },
+    {
       "from": "frontend-requirements:messages",
       "kind": "related",
       "to": "decision:D-68"
@@ -65049,6 +65207,11 @@
     {
       "from": "frontend-requirements:operator-panel",
       "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "frontend-requirements:operator-panel",
+      "kind": "related",
       "to": "feature:organizers-oversight"
     },
     {
@@ -65074,6 +65237,11 @@
     {
       "from": "frontend-requirements:operator-panel",
       "kind": "related",
+      "to": "story:licences"
+    },
+    {
+      "from": "frontend-requirements:operator-panel",
+      "kind": "related",
       "to": "story:operator-panel"
     },
     {
@@ -65090,6 +65258,11 @@
       "from": "frontend-requirements:organizer-account",
       "kind": "related",
       "to": "decision:D-75"
+    },
+    {
+      "from": "frontend-requirements:organizer-account",
+      "kind": "related",
+      "to": "decision:D-78"
     },
     {
       "from": "frontend-requirements:organizer-account",
@@ -65135,6 +65308,11 @@
       "from": "frontend-requirements:organizers-oversight",
       "kind": "related",
       "to": "decision:D-68"
+    },
+    {
+      "from": "frontend-requirements:organizers-oversight",
+      "kind": "related",
+      "to": "decision:D-78"
     },
     {
       "from": "frontend-requirements:organizers-oversight",
@@ -70883,6 +71061,61 @@
       ]
     },
     {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "frontend-requirements:attendees"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "frontend-requirements:check-in"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "frontend-requirements:event-page"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "related",
+      "to": "story:sub-events"
+    },
+    {
       "from": "frontend-requirements:tickets-registration",
       "kind": "related",
       "to": "decision:D-43"
@@ -71424,6 +71657,14 @@
     {
       "from": "frontend-requirements:view-as",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -71514,6 +71755,14 @@
       "via": [
         "GET /rings",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -74351,6 +74600,14 @@
     {
       "from": "qa-backend:auth",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -74455,6 +74712,14 @@
       "to": "frontend-requirements:rings",
       "via": [
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -76111,7 +76376,7 @@
     {
       "from": "qa-backend:companies",
       "kind": "related",
-      "to": "frontend-requirements:organizer-account",
+      "to": "frontend-requirements:licences",
       "via": [
         "POST /businesses/:id/organizer-request"
       ]
@@ -91884,6 +92149,14 @@
     {
       "from": "qa-frontend:account",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -92005,6 +92278,14 @@
       "via": [
         "GET /profiles",
         "GET /users/me"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -92922,6 +93203,14 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -93062,6 +93351,14 @@
       "via": [
         "GET /rings",
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -93644,7 +93941,7 @@
     {
       "from": "qa-frontend:companies",
       "kind": "related",
-      "to": "frontend-requirements:organizer-account",
+      "to": "frontend-requirements:licences",
       "via": [
         "POST /businesses/:id/organizer-request"
       ]
@@ -100285,6 +100582,14 @@
     {
       "from": "task:B-03",
       "kind": "related",
+      "to": "frontend-requirements:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "task:B-03",
+      "kind": "related",
       "to": "frontend-requirements:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -100358,6 +100663,14 @@
       "from": "task:B-03",
       "kind": "related",
       "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "task:B-03",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -110636,6 +110949,14 @@
     {
       "from": "feature:account",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -110797,6 +111118,14 @@
         "GET /rings",
         "GET /rings/:ringId/projection",
         "POST /auth/login"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -111284,6 +111613,14 @@
     {
       "from": "feature:app-shell",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:app-shell",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -111410,6 +111747,14 @@
       "to": "feature:rings",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "feature:app-shell",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -111661,6 +112006,14 @@
     {
       "from": "feature:attendees",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -111734,6 +112087,14 @@
       "from": "feature:attendees",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -112129,6 +112490,14 @@
     {
       "from": "feature:auth",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -112307,6 +112676,14 @@
         "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -112860,6 +113237,14 @@
     {
       "from": "feature:badge-qr",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -113032,6 +113417,14 @@
         "GET /rings",
         "GET /views/ring/:ringId",
         "POST /rings/join-codes/resolve"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -113514,6 +113907,14 @@
     {
       "from": "feature:check-in",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -113587,6 +113988,14 @@
       "from": "feature:check-in",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -114316,6 +114725,15 @@
     {
       "from": "feature:companies",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04",
+        "POST /businesses/:id/organizer-request"
+      ]
+    },
+    {
+      "from": "feature:companies",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -114522,6 +114940,14 @@
         "PATCH /rings/:id",
         "POST /rings",
         "POST /rings/join-codes/resolve"
+      ]
+    },
+    {
+      "from": "feature:companies",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -114993,6 +115419,14 @@
     {
       "from": "feature:connections",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:connections",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -115209,6 +115643,14 @@
         "GET /views/ring/:ringId",
         "POST /rings",
         "POST /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "feature:connections",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -116215,6 +116657,14 @@
     {
       "from": "feature:delegated-admins",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -116435,6 +116885,14 @@
         "POST /rings/:id/default",
         "POST /rings/:id/disposition",
         "POST /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -116883,6 +117341,14 @@
     {
       "from": "feature:devices",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:devices",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -116958,6 +117424,14 @@
       "from": "feature:devices",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:devices",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -117199,6 +117673,14 @@
     {
       "from": "feature:discover-hub",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -117353,6 +117835,14 @@
         "GET /views/pin/:pinName",
         "PATCH /profiles/:id",
         "POST /files"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -117912,6 +118402,14 @@
     {
       "from": "feature:error-contract",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04",
@@ -118073,6 +118571,14 @@
         "E_RING_04",
         "POST /auth/complete-registration",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -118448,6 +118954,14 @@
     {
       "from": "feature:event-analytics",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -118522,6 +119036,14 @@
       "from": "feature:event-analytics",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -118641,6 +119163,14 @@
     {
       "from": "feature:event-page",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -118714,6 +119244,14 @@
       "from": "feature:event-page",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -119213,6 +119751,14 @@
     {
       "from": "feature:event-settings",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -119286,6 +119832,14 @@
       "from": "feature:event-settings",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -119393,6 +119947,14 @@
     {
       "from": "feature:event-setup",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -119467,6 +120029,14 @@
       "from": "feature:event-setup",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -119580,6 +120150,14 @@
       "from": "feature:events-before",
       "kind": "shares",
       "to": "feature:interests",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "shares",
+      "to": "feature:licences",
       "via": [
         "E_AUTH_04"
       ]
@@ -119750,6 +120328,14 @@
         "GET /rings",
         "GET /rings/:id",
         "GET /views/ring/:id"
+      ]
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -120001,6 +120587,14 @@
     {
       "from": "feature:events-during",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -120155,6 +120749,14 @@
         "E_RING_02",
         "GET /rings",
         "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -120423,6 +121025,14 @@
     {
       "from": "feature:exhibitor",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -120586,6 +121196,14 @@
         "GET /rings",
         "POST /rings",
         "POST /rings/invitations/:id/accept"
+      ]
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -120834,6 +121452,14 @@
     {
       "from": "feature:exhibitors-booths",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -120907,6 +121533,14 @@
       "from": "feature:exhibitors-booths",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -121466,6 +122100,14 @@
     {
       "from": "feature:interests",
       "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:interests",
+      "kind": "shares",
       "to": "feature:linked-accounts",
       "via": [
         "E_AUTH_04"
@@ -121546,6 +122188,14 @@
     {
       "from": "feature:interests",
       "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:interests",
+      "kind": "shares",
       "to": "feature:subscription",
       "via": [
         "E_AUTH_04"
@@ -121593,6 +122243,152 @@
     },
     {
       "from": "feature:interests",
+      "kind": "shares",
+      "to": "task:B-03",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:linked-accounts",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:messages",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:notifications",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:operator-panel",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_04",
+        "POST /businesses/:id/organizer-request"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:organizers-oversight",
+      "via": [
+        "E_AUTH_04",
+        "POST /businesses/:id/organizer-request"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:payments",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:pincast",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:post-event",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:subscription",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
       "kind": "shares",
       "to": "task:B-03",
       "via": [
@@ -121695,6 +122491,14 @@
       "to": "feature:rings",
       "via": [
         "POST /auth/login"
+      ]
+    },
+    {
+      "from": "feature:linked-accounts",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -122228,6 +123032,14 @@
     {
       "from": "feature:messages",
       "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:messages",
+      "kind": "shares",
       "to": "feature:subscription",
       "via": [
         "E_AUTH_04"
@@ -122333,6 +123145,14 @@
       "from": "feature:notifications",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:notifications",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -122572,6 +123392,14 @@
     {
       "from": "feature:operator-panel",
       "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:operator-panel",
+      "kind": "shares",
       "to": "feature:subscription",
       "via": [
         "E_AUTH_04"
@@ -122745,6 +123573,14 @@
       "to": "feature:rings",
       "via": [
         "POST /auth/login"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -122944,6 +123780,14 @@
     {
       "from": "feature:organizers-oversight",
       "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "shares",
       "to": "feature:subscription",
       "via": [
         "E_AUTH_04"
@@ -123025,6 +123869,14 @@
       "from": "feature:payments",
       "kind": "shares",
       "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:payments",
+      "kind": "shares",
+      "to": "feature:sub-events",
       "via": [
         "E_AUTH_04"
       ]
@@ -123481,6 +124333,14 @@
     {
       "from": "feature:pincast",
       "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:pincast",
+      "kind": "shares",
       "to": "feature:subscription",
       "via": [
         "E_AUTH_04"
@@ -123852,6 +124712,14 @@
         "GET /rings/:id",
         "GET /views/ring/:ringId",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -124906,6 +125774,14 @@
         "POST /rings/join-codes/join",
         "POST /rings/join-codes/resolve",
         "PUT /rings/:ringId/my-card"
+      ]
+    },
+    {
+      "from": "feature:ring-invitations",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -126187,6 +127063,62 @@
         "GET /rings/:ringId/projection",
         "GET /views/ring/:ringId",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "feature:subscription",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "feature:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
+      "to": "task:B-03",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -135911,6 +136843,11 @@
       "to": "story:interests"
     },
     {
+      "from": "frontend-requirements:licences",
+      "kind": "wikilink",
+      "to": "story:error-contract"
+    },
+    {
       "from": "frontend-requirements:linked-accounts",
       "kind": "wikilink",
       "to": "feature:account"
@@ -136034,6 +136971,11 @@
       "from": "frontend-requirements:organizers-oversight",
       "kind": "wikilink",
       "to": "story:error-contract"
+    },
+    {
+      "from": "frontend-requirements:organizers-oversight",
+      "kind": "wikilink",
+      "to": "story:licences"
     },
     {
       "from": "frontend-requirements:payments",
@@ -136184,6 +137126,16 @@
       "from": "frontend-requirements:rings",
       "kind": "wikilink",
       "to": "story:ring-projection"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "wikilink",
+      "to": "feature:events-before"
+    },
+    {
+      "from": "frontend-requirements:sub-events",
+      "kind": "wikilink",
+      "to": "story:error-contract"
     },
     {
       "from": "frontend-requirements:subscription",
@@ -136493,6 +137445,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "frontend-requirements:licences"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "frontend-requirements:messages"
     },
     {
@@ -136509,6 +137466,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "frontend-requirements:organizers-oversight"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "frontend-requirements:sub-events"
     },
     {
       "from": "module:dashboard",
@@ -141588,6 +142550,10 @@
       "name": "S-129 Licences Story",
       "type": "story"
     },
+    "social-pin/modules/Dashboard/features/Licences/flow/FR-55 Licences Frontend Requirements.md": {
+      "name": "FR-55 Licences Frontend Requirements",
+      "type": "frontend-requirements"
+    },
     "social-pin/modules/Dashboard/features/Meeting Settings/F-58 Meeting Settings.md": {
       "name": "F-58 Meeting Settings",
       "type": "feature"
@@ -141671,6 +142637,10 @@
     "social-pin/modules/Dashboard/features/Sub-events/S-130 Sub-events Story.md": {
       "name": "S-130 Sub-events Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Sub-events/flow/FR-56 Sub-events Frontend Requirements.md": {
+      "name": "FR-56 Sub-events Frontend Requirements",
+      "type": "frontend-requirements"
     },
     "social-pin/modules/Dashboard/features/Tickets & Registration/F-47 Tickets & Registration.md": {
       "name": "F-47 Tickets & Registration",
@@ -144238,8 +145208,8 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:licences",
         "backend-integration:organizer-account",
-        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "story:exhibitor",
         "qa-frontend:companies",
@@ -146681,8 +147651,8 @@
       "blockedBy": [
         {
           "id": "frontend-requirements:licences",
-          "title": "Licences Frontend Requirements",
-          "why": "Licences Frontend Requirements is not written yet"
+          "title": "FR-55 Licences Frontend Requirements",
+          "why": "FR-55 Licences Frontend Requirements is ready"
         }
       ],
       "card": null,
@@ -147072,7 +148042,13 @@
       "affects": [
         "backend-integration:operator-panel"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:operator-panel",
+          "title": "FR-43 Operator Panel Frontend Requirements",
+          "why": "FR-43 Operator Panel Frontend Requirements is ready"
+        }
+      ],
       "card": "BD-43",
       "children": [],
       "code": "operator-panel",
@@ -147082,7 +148058,7 @@
         "frontend-requirements:operator-panel"
       ],
       "deployedTo": [],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -148955,8 +149931,8 @@
       "blockedBy": [
         {
           "id": "frontend-requirements:sub-events",
-          "title": "Sub-events Frontend Requirements",
-          "why": "Sub-events Frontend Requirements is not written yet"
+          "title": "FR-56 Sub-events Frontend Requirements",
+          "why": "FR-56 Sub-events Frontend Requirements is ready"
         }
       ],
       "card": null,
@@ -150217,8 +151193,8 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:licences",
         "backend-integration:organizer-account",
-        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "task:B-11",
         "needs-decision:ND-10",
@@ -151281,8 +152257,10 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
@@ -151812,11 +152790,13 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:operator-panel",
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
@@ -152019,11 +152999,13 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:operator-panel",
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-integration:discover-hub",
         "frontend-requirements:discover-hub",
@@ -152920,7 +153902,7 @@
         {
           "id": "backend-delivery:operator-panel",
           "title": "BD-43 Operator Panel Backend Delivery",
-          "why": "BD-43 Operator Panel Backend Delivery is in progress"
+          "why": "BD-43 Operator Panel Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -158229,6 +159211,7 @@
         "decision:D-39",
         "decision:D-78",
         "decision:D-76",
+        "frontend-requirements:licences",
         "story:licences",
         "story:operator-panel",
         "backend-delivery:organizer-account",
@@ -158419,6 +159402,7 @@
         "backend-delivery:exhibitors-booths",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
+        "frontend-requirements:licences",
         "story:licences",
         "backend-delivery:tickets-registration",
         "frontend-requirements:tickets-registration",
@@ -158525,6 +159509,7 @@
         "story:event-analytics",
         "frontend-requirements:event-setup",
         "story:event-setup",
+        "frontend-requirements:sub-events",
         "story:sub-events",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
@@ -159295,6 +160280,7 @@
         "project:spec-map",
         "frontend-requirements:event-settings",
         "story:event-settings",
+        "frontend-requirements:sub-events",
         "story:sub-events"
       ],
       "release": null,
@@ -160710,11 +161696,13 @@
         "frontend-requirements:check-in",
         "story:check-in",
         "story:event-settings",
+        "frontend-requirements:licences",
         "story:licences",
         "frontend-requirements:messages",
         "story:messages",
         "frontend-requirements:organizer-account",
-        "story:organizer-account"
+        "story:organizer-account",
+        "frontend-requirements:sub-events"
       ],
       "release": null,
       "resolution": null,
@@ -160917,8 +161905,12 @@
         "needs-decision:ND-78",
         "needs-decision:ND-76",
         "decision:D-44",
+        "frontend-requirements:licences",
         "story:licences",
+        "frontend-requirements:operator-panel",
+        "frontend-requirements:organizer-account",
         "story:organizer-account",
+        "frontend-requirements:organizers-oversight",
         "story:organizers-oversight"
       ],
       "release": null,
@@ -160991,6 +161983,7 @@
         "needs-decision:ND-79",
         "needs-decision:ND-77",
         "decision:D-45",
+        "frontend-requirements:sub-events",
         "story:sub-events"
       ],
       "release": null,
@@ -163903,7 +164896,8 @@
       "rollup": {
         "approved": 1,
         "decided": 1,
-        "missing": 6,
+        "missing": 5,
+        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -164470,9 +165464,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
-        "in-progress": 1,
-        "missing": 4
+        "approved": 1,
+        "blocked": 1,
+        "missing": 4,
+        "ready": 1
       },
       "scope": null,
       "screens": [],
@@ -165830,7 +166825,8 @@
       "rollup": {
         "approved": 1,
         "decided": 1,
-        "missing": 6,
+        "missing": 5,
+        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -171589,6 +172585,7 @@
         "frontend-requirements:messages",
         "project:frontend-contract",
         "frontend-requirements:event-analytics",
+        "frontend-requirements:sub-events",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -171999,6 +172996,7 @@
         "frontend-requirements:operator-panel",
         "frontend-requirements:event-settings",
         "project:frontend-contract",
+        "frontend-requirements:sub-events",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -173460,8 +174458,10 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "frontend-requirements:badge-qr",
         "backend-integration:discover-hub",
@@ -173631,6 +174631,7 @@
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:event-settings",
         "project:frontend-contract",
+        "frontend-requirements:sub-events",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -173844,6 +174845,7 @@
         "frontend-requirements:tickets-registration",
         "frontend-requirements:messages",
         "project:frontend-contract",
+        "frontend-requirements:sub-events",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -173923,6 +174925,8 @@
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:messages",
         "project:frontend-contract",
+        "frontend-requirements:licences",
+        "frontend-requirements:sub-events",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -174442,6 +175446,7 @@
         "frontend-requirements:tickets-registration",
         "frontend-requirements:payments",
         "project:frontend-contract",
+        "frontend-requirements:licences",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -174814,21 +175819,26 @@
       "updated": "2026-10-29"
     },
     "frontend-requirements:licences": {
-      "affects": [],
+      "affects": [
+        "backend-delivery:licences"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "FR-55",
       "children": [],
       "code": "licences",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "licences",
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:licences",
-      "inherits": {},
+      "inherits": {
+        "priority": "feature:licences",
+        "release": "feature:licences"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -174839,21 +175849,52 @@
       "parents": [
         "feature:licences"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Licences/flow/FR-55 Licences Frontend Requirements.md",
       "pending": [],
-      "priority": null,
-      "related": [],
-      "release": null,
+      "priority": "high",
+      "related": [
+        "task:B-03",
+        "story:licences",
+        "decision:D-78",
+        "decision:D-42",
+        "decision:D-44",
+        "decision:D-75",
+        "frontend-requirements:operator-panel",
+        "frontend-requirements:organizers-oversight",
+        "frontend-requirements:organizer-account",
+        "frontend-requirements:event-setup",
+        "frontend-requirements:tickets-registration",
+        "frontend-requirements:exhibitors-booths",
+        "project:frontend-contract",
+        "backend-integration:events-before",
+        "backend-integration:events-during",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "frontend-requirements:view-as",
+        "backend-integration:error-contract",
+        "frontend-requirements:error-contract",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "qa-backend:companies",
+        "qa-frontend:companies"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements licences",
-      "tags": [],
+      "status": "ready",
+      "summary": "Written by the frontend team, read by the backend: what the Events manager licence needs on the company's side (asking for one, the licence and its usage, limits, renew or upgrade, business…",
+      "tags": [
+        "frontend-requirements",
+        "frontend-requirements/ready",
+        "module/dashboard",
+        "layer/frontend"
+      ],
       "task": null,
-      "template": "templates/Frontend Requirements Template.md",
-      "title": "Licences Frontend Requirements",
+      "title": "FR-55 Licences Frontend Requirements",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "frontend-requirements:linked-accounts": {
       "affects": [],
@@ -175333,7 +176374,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -175360,12 +176401,15 @@
         "task:B-18",
         "task:B-24",
         "frontend-requirements:check-in",
+        "frontend-requirements:licences",
         "backend-delivery:operator-panel",
         "story:operator-panel",
         "feature:organizers-oversight",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:organizer-account",
         "story:audit-log",
+        "decision:D-78",
+        "story:licences",
         "project:frontend-contract",
         "qa-backend:discover-hub",
         "backend-integration:events-before",
@@ -175385,18 +176429,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "ready",
       "summary": "Written by the frontend team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-43 Operator Panel Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "frontend-requirements:organizer-account": {
       "affects": [
@@ -175441,6 +176485,7 @@
         "decision:D-30",
         "frontend-requirements:check-in",
         "frontend-requirements:event-setup",
+        "frontend-requirements:licences",
         "frontend-requirements:operator-panel",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
@@ -175452,6 +176497,7 @@
         "decision:D-42",
         "feature:companies",
         "frontend-requirements:organizers-oversight",
+        "decision:D-78",
         "project:frontend-contract",
         "qa-backend:discover-hub",
         "backend-integration:events-before",
@@ -175465,10 +176511,6 @@
         "qa-backend:view-as",
         "backend-integration:error-contract",
         "frontend-requirements:error-contract",
-        "backend-delivery:companies",
-        "backend-integration:companies",
-        "qa-backend:companies",
-        "qa-frontend:companies",
         "project:auth-model"
       ],
       "release": "mvp",
@@ -175476,7 +176518,7 @@
       "scope": "feature",
       "screens": [],
       "status": "ready",
-      "summary": "Written by the frontend team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the organize request) and the organizer's events team need, and whether each need is met…",
+      "summary": "Written by the frontend team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the licence request) and the organizer's events team need, and whether each need is met…",
       "tags": [
         "frontend-requirements",
         "frontend-requirements/ready",
@@ -175525,6 +176567,7 @@
         "task:B-03",
         "frontend-requirements:payments",
         "frontend-requirements:event-setup",
+        "frontend-requirements:licences",
         "frontend-requirements:operator-panel",
         "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
@@ -175532,6 +176575,7 @@
         "decision:D-42",
         "decision:D-54",
         "decision:D-68",
+        "decision:D-78",
         "project:frontend-contract",
         "backend-integration:events-before",
         "backend-integration:events-during",
@@ -177421,21 +178465,26 @@
       "updated": null
     },
     "frontend-requirements:sub-events": {
-      "affects": [],
+      "affects": [
+        "backend-delivery:sub-events"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "FR-56",
       "children": [],
       "code": "sub-events",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "sub-events",
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:sub-events",
-      "inherits": {},
+      "inherits": {
+        "priority": "feature:sub-events",
+        "release": "feature:sub-events"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -177446,21 +178495,47 @@
       "parents": [
         "feature:sub-events"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Sub-events/flow/FR-56 Sub-events Frontend Requirements.md",
       "pending": [],
-      "priority": null,
-      "related": [],
-      "release": null,
+      "priority": "high",
+      "related": [
+        "task:B-03",
+        "story:sub-events",
+        "decision:D-79",
+        "decision:D-55",
+        "decision:D-45",
+        "decision:D-75",
+        "frontend-requirements:event-setup",
+        "frontend-requirements:attendees",
+        "frontend-requirements:check-in",
+        "frontend-requirements:event-settings",
+        "frontend-requirements:event-page",
+        "project:frontend-contract",
+        "backend-integration:events-before",
+        "backend-integration:events-during",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "frontend-requirements:view-as",
+        "backend-integration:error-contract",
+        "frontend-requirements:error-contract"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements sub-events",
-      "tags": [],
+      "status": "ready",
+      "summary": "Written by the frontend team, read by the backend: what an event's sub-events need (the list with sign-ups, add or edit one with its speakers, its own sign-up with a capacity, what stays the main…",
+      "tags": [
+        "frontend-requirements",
+        "frontend-requirements/ready",
+        "module/dashboard",
+        "layer/frontend"
+      ],
       "task": null,
-      "template": "templates/Frontend Requirements Template.md",
-      "title": "Sub-events Frontend Requirements",
+      "title": "FR-56 Sub-events Frontend Requirements",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "frontend-requirements:subscription": {
       "affects": [],
@@ -177566,6 +178641,7 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "backend-delivery:tickets-registration",
         "story:tickets-registration",
@@ -177812,8 +178888,10 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
@@ -178393,15 +179471,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 15,
-        "blocked": 6,
+        "approved": 14,
+        "blocked": 7,
         "current": 1,
         "decided": 21,
         "draft": 1,
-        "in-progress": 17,
-        "missing": 111,
+        "in-progress": 16,
+        "missing": 109,
         "partial": 1,
-        "ready": 10,
+        "ready": 13,
         "todo": 6,
         "verified": 21
       },
@@ -185627,11 +186705,13 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:operator-panel",
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
@@ -187109,8 +188189,10 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
@@ -187617,8 +188699,8 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:licences",
         "backend-integration:organizer-account",
-        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "backend-delivery:ring-invitations",
         "frontend-delivery:ring-invitations",
@@ -190238,7 +191320,7 @@
         {
           "id": "backend-delivery:operator-panel",
           "title": "BD-43 Operator Panel Backend Delivery",
-          "why": "BD-43 Operator Panel Backend Delivery is in progress"
+          "why": "BD-43 Operator Panel Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -192899,8 +193981,10 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-integration:badge-qr",
         "qa-backend:badge-qr",
@@ -193309,8 +194393,10 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "qa-backend:badge-qr",
         "frontend-requirements:events-during",
@@ -193585,8 +194671,8 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "frontend-requirements:licences",
         "backend-integration:organizer-account",
-        "frontend-requirements:organizer-account",
         "backend-delivery:organizers-oversight",
         "story:exhibitor",
         "project:frontend-contract"
@@ -196563,20 +197649,20 @@
         }
       ],
       "rollup": {
-        "approved": 63,
-        "blocked": 24,
+        "approved": 62,
+        "blocked": 25,
         "current": 13,
         "decided": 76,
         "delivered": 24,
         "done": 63,
         "draft": 17,
         "failing": 2,
-        "in-progress": 64,
-        "missing": 182,
+        "in-progress": 63,
+        "missing": 180,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
-        "ready": 10,
+        "ready": 13,
         "reference": 32,
         "todo": 8,
         "verified": 78
@@ -199437,13 +200523,15 @@
       "pending": [],
       "priority": "high",
       "related": [
+        "frontend-requirements:licences",
         "decision:D-78",
         "decision:D-42",
         "decision:D-44",
         "decision:D-75",
         "story:organizers-oversight",
         "story:organizer-account",
-        "story:operator-panel"
+        "story:operator-panel",
+        "frontend-requirements:operator-panel"
       ],
       "release": "mvp",
       "resolution": null,
@@ -201381,6 +202469,7 @@
       "pending": [],
       "priority": "high",
       "related": [
+        "frontend-requirements:sub-events",
         "decision:D-79",
         "decision:D-55",
         "decision:D-45",
@@ -202057,11 +203146,13 @@
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:operator-panel",
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "frontend-requirements:organizers-oversight",
+        "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",

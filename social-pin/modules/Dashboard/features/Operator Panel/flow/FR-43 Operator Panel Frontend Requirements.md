@@ -3,7 +3,7 @@ id: FR-43
 type: frontend-requirements
 module: dashboard
 feature: operator-panel
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -11,18 +11,18 @@ approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "S-74 Audit Log Story", "Frontend Contract"]
+related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "S-74 Audit Log Story", "D-78 Licences in the first release", "FR-55 Licences Frontend Requirements", "S-129 Licences Story", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+updated: 2026-12-22
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Operator Panel · Frontend Requirements
 
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (approved 2026-12-04 by khaled; the licence model of D-78 added) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The admin routes below are the ones [[S-117 Operator Panel Story|S-117]] S3–S7 records as built; **no Backend Integration note documents them yet**, so they are marked ✅ on the story's word and the backend confirms each one (shape, filters, role) in [[Operator Panel Backend Integration]].
 
@@ -30,13 +30,14 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 
 ### [Admin · Overview](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminOverview) (S1)
 
-- Needs: the platform totals with `generatedAt` (accounts not deleted, signed in in the last 30 days, Pro accounts, live Rings, profiles, organizers, published events, audit events in 24 h); the accounts by status (active, pending verification, suspended, deleted); the items waiting on staff (organizer requests, events paused by staff: owner, date, kind); the newest audit entries (when, who, action, on what). **Refresh** reads the totals again.
-- Source today: `GET /admin/stats` for the totals, the lifecycle counts and the 24 h audit count; `GET /admin/audit-logs` (newest first, small limit) for the latest actions. Not yet: organizers and published events ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]); "signed in, last 30 days" and "Pro accounts" until the backend confirms `GET /admin/stats` returns them; the waiting-on-staff list ([[S-118 Organizers & Events Oversight Story|S-118]] S1, S4).
+- Needs: the platform totals with `generatedAt` (accounts not deleted, signed in in the last 30 days, Pro accounts, live Rings, profiles, organizers, published events, audit events in 24 h); the accounts by status (active, pending verification, suspended, deleted); the items waiting on staff (licence requests waiting to be granted or verified, events paused by staff: owner, date, kind); the newest audit entries (when, who, action, on what). **Refresh** reads the totals again.
+- Source today: `GET /admin/stats` for the totals, the lifecycle counts and the 24 h audit count; `GET /admin/audit-logs` (newest first, small limit) for the latest actions. Not yet: organizers (companies holding a licence) and published events ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]); "signed in, last 30 days" and "Pro accounts" until the backend confirms `GET /admin/stats` returns them; the waiting-on-staff list ([[S-118 Organizers & Events Oversight Story|S-118]] S1, S4; the licence requests are [[FR-55 Licences Frontend Requirements|FR-55]]'s).
 
 ### The Admin Console frame (every screen, S1)
 
 - Needs: who is signed in (name, contact) and their platform role (`SUPER_ADMIN` or `ADMIN`), to show the foot of the sidebar, to hide what an operator may not do (S8) and to refuse the console to anyone else.
 - Source today: the session's user and role, as the app reads them ([[Frontend Contract]]); the chooser and "Switch workspace" are [[FR-45 Organizer Account & Team Frontend Requirements|FR-45]].
+- The sidebar carries **Licences** between Organizers and Events ([[D-78 Licences in the first release]]); its screen is [[FR-55 Licences Frontend Requirements|FR-55]] S7–S10. No new need here: the entry shows to staff as the others do.
 
 ### [Admin · Accounts](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminAccounts) (S2)
 
@@ -65,8 +66,8 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 
 ### [Admin · Audit trail](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminAudit) (S10)
 
-- Needs: entries filtered by who, action, resource kind (accounts, role grants, organizers, events) and time window (24 h, 7 days, 30 days, a range); per row when, who, action and what it was on. One entry: id, action, who, on what, when, IP, device, and `metadata` ("What changed") for a super admin only.
-- Source today: `GET /admin/audit-logs`, `GET /admin/audit-logs/:id` (S6; the detail is super-admin-only). Not yet: the `organizer.*` and `event.*` actions ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]).
+- Needs: entries filtered by who, action, resource kind (accounts, role grants, licences, events) and time window (24 h, 7 days, 30 days, a range); per row when, who, action and what it was on. One entry: id, action, who, on what, when, IP, device, and `metadata` ("What changed") for a super admin only.
+- Source today: `GET /admin/audit-logs`, `GET /admin/audit-logs/:id` (S6; the detail is super-admin-only). Not yet: the `licence.*` actions (grant, verify, ask for more details, decline, change limits; [[FR-55 Licences Frontend Requirements|FR-55]]) and the `event.*` actions ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]).
 
 ## Endpoints required
 
@@ -75,7 +76,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 | Platform totals, lifecycle counts, audit events in 24 h, `generatedAt` | `GET /admin/stats` | ✅ (per S-117; no Backend Integration note yet) | [[S-117 Operator Panel Story\|S-117]] S7 |
 | "Signed in, last 30 days" and "Pro accounts" in the totals | `GET /admin/stats` | ✅ `activeLast30Days` and the Pro count are returned ([[BD-43 Operator Panel Backend Delivery\|BD-43]], 2026-12-04) | [[S-117 Operator Panel Story\|S-117]] S1 |
 | Organizers and published events counts | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S5 |
-| Waiting on staff: open organizer requests, events paused by staff | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S1, S4 |
+| Waiting on staff: licence requests to grant or verify, events paused by staff | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S1, S4, [[S-129 Licences Story\|S-129]] S8 |
 | Accounts, searched and filtered, with per-status counts | `GET /admin/users` | ✅ (per S-117; the plan filter and the per-status counts to confirm) | [[S-117 Operator Panel Story\|S-117]] S3 |
 | One account, counts only, with its grants | `GET /admin/users/:id` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S3 |
 | Set the platform role, with a reason | `PATCH /admin/users/:id/role` | ✅ (per S-117; the reason field to confirm) | [[S-117 Operator Panel Story\|S-117]] S3 |
@@ -85,7 +86,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 | The whole permission catalogue, unpaged | `GET /admin/roles/permissions` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S5 |
 | Audit entries, filtered by who, action, resource, window | `GET /admin/audit-logs` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S6 |
 | One audit entry with `metadata`, super admin only | `GET /admin/audit-logs/:id` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S6 |
-| `organizer.*` and `event.*` audit actions | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S1, S4 |
+| `licence.*` and `event.*` audit actions | — | ❌ | [[S-129 Licences Story\|S-129]] S8–S10, [[S-118 Organizers & Events Oversight Story\|S-118]] S4 |
 
 ## Behaviour expectations
 
@@ -112,10 +113,11 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 
 ## Blocked by
 
-- No decision card. Rows waiting on other work: the organizers and events counts, the waiting-on-staff list and the `organizer.*` / `event.*` audit actions on [[S-118 Organizers & Events Oversight Story|S-118]] ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]).
+- No decision card. Rows waiting on other work: the organizers and events counts, the waiting-on-staff list and the `licence.*` ([[FR-55 Licences Frontend Requirements|FR-55]]) / `event.*` audit actions on [[S-118 Organizers & Events Oversight Story|S-118]] ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]).
 - Open question on [[S-117 Operator Panel Story|S-117]]: whether `GET /admin/stats` already returns "signed in, last 30 days" and "Pro accounts".
 - Every ✅ row waits on the backend confirming it in [[Operator Panel Backend Integration]].
 
 ## Sign-off
 
-- Approved by: khaled · on: 2026-12-04
+- Approved by: khaled · on: 2026-12-04 (as written then)
+- 2026-12-22 · set 📨 ready again by the frontend: the licence model of D-78: Waiting on staff lists licence requests to grant or verify, the audit trail's `licence.*` actions and the Licences resource kind, the Licences sidebar entry (FR-55); waiting on the backend's review
