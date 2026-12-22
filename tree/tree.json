@@ -374,6 +374,8 @@
     "FR-54 Messages Frontend Requirements": "frontend-requirements:messages",
     "FR-55 Licences Frontend Requirements": "frontend-requirements:licences",
     "FR-56 Sub-events Frontend Requirements": "frontend-requirements:sub-events",
+    "FR-57 Exhibitor Workspace Frontend Requirements": "frontend-requirements:exhibitor-workspace",
+    "FR-58 Vouchers Frontend Requirements": "frontend-requirements:vouchers",
     "Feature Graph": "project:feature-graph",
     "Feature Tree": "project:feature-tree",
     "Frontend API Guide": "project:frontend-api-guide",
@@ -906,6 +908,8 @@
     "FR-54": "frontend-requirements:messages",
     "FR-55": "frontend-requirements:licences",
     "FR-56": "frontend-requirements:sub-events",
+    "FR-57": "frontend-requirements:exhibitor-workspace",
+    "FR-58": "frontend-requirements:vouchers",
     "M-01": "module:identity",
     "M-02": "module:connections",
     "M-03": "module:shared-rings",
@@ -1694,6 +1698,7 @@
         "feature:events-before",
         "feature:events-during",
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
         "feature:interests",
         "feature:licences",
@@ -1711,6 +1716,7 @@
         "feature:subscription",
         "feature:tickets-registration",
         "feature:view-as",
+        "feature:vouchers",
         "project:frontend-api-guide",
         "project:frontend-contract",
         "project:frontend-passwordless-migration",
@@ -1749,6 +1755,7 @@
         "frontend-requirements:events-before",
         "frontend-requirements:events-during",
         "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:interests",
         "frontend-requirements:licences",
@@ -1766,6 +1773,7 @@
         "frontend-requirements:subscription",
         "frontend-requirements:tickets-registration",
         "frontend-requirements:view-as",
+        "frontend-requirements:vouchers",
         "project:frontend-api-guide",
         "project:frontend-contract",
         "project:frontend-passwordless-migration",
@@ -2304,6 +2312,7 @@
         "feature:events-before",
         "feature:events-during",
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "project:frontend-api-guide",
         "project:frontend-contract"
       ],
@@ -2319,6 +2328,7 @@
         "frontend-requirements:events-before",
         "frontend-requirements:events-during",
         "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "project:frontend-api-guide",
         "project:frontend-contract",
         "qa-backend:exhibitor",
@@ -3468,6 +3478,7 @@
     "GET /businesses/:id/event-invitations": {
       "containers": [
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "feature:exhibitors-booths"
       ],
       "kind": "endpoint",
@@ -3476,7 +3487,8 @@
         "backend-delivery:exhibitors-booths",
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace"
       ],
       "owner": "feature:exhibitor"
     },
@@ -3518,11 +3530,13 @@
     "GET /businesses/:id/events/:eventId/analytics": {
       "containers": [
         "feature:event-analytics",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "feature:exhibitor-workspace"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:event-analytics",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:exhibitor"
       ],
       "owner": "feature:event-analytics"
@@ -3551,11 +3565,13 @@
     },
     "GET /businesses/:id/events/:eventId/leads": {
       "containers": [
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "feature:exhibitor-workspace"
       ],
       "kind": "endpoint",
       "notes": [
-        "backend-integration:exhibitor"
+        "backend-integration:exhibitor",
+        "frontend-requirements:exhibitor-workspace"
       ],
       "owner": null
     },
@@ -3623,6 +3639,7 @@
       "containers": [
         "feature:companies",
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "feature:organizer-account",
         "project:frontend-api-guide"
       ],
@@ -3638,6 +3655,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:companies",
         "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "project:frontend-api-guide",
         "qa-backend:companies",
         "qa-backend:exhibitor",
@@ -4335,13 +4353,15 @@
     },
     "GET /events/:id/floor-map": {
       "containers": [
-        "feature:events-during"
+        "feature:events-during",
+        "feature:exhibitor-workspace"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:events-during",
         "backend-integration:events-during",
-        "frontend-requirements:events-during"
+        "frontend-requirements:events-during",
+        "frontend-requirements:exhibitor-workspace"
       ],
       "owner": "feature:events-during"
     },
@@ -4848,12 +4868,14 @@
     },
     "GET /organizer/workspaces": {
       "containers": [
+        "feature:exhibitor-workspace",
         "feature:organizer-account"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:organizer-account"
       ],
       "owner": "feature:organizer-account"
@@ -6932,6 +6954,7 @@
     "PATCH /businesses/:id": {
       "containers": [
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "project:frontend-api-guide"
       ],
       "kind": "endpoint",
@@ -6940,6 +6963,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "project:frontend-api-guide",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor"
@@ -7689,13 +7713,15 @@
     },
     "POST /businesses/:id/event-invitations/:eventId/accept": {
       "containers": [
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "feature:exhibitor-workspace"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
-        "frontend-requirements:exhibitor"
+        "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace"
       ],
       "owner": "feature:exhibitor"
     },
@@ -8017,6 +8043,7 @@
         "feature:delegated-admins",
         "feature:discover-hub",
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "feature:files",
         "feature:onboarding-imports",
         "feature:photo-library",
@@ -8046,6 +8073,7 @@
         "frontend-delivery:photo-library",
         "frontend-delivery:profiles",
         "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:files",
         "frontend-requirements:onboarding-imports",
         "frontend-requirements:photo-library",
@@ -8771,17 +8799,20 @@
     },
     "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId": {
       "containers": [
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "feature:exhibitor-workspace"
       ],
       "kind": "endpoint",
       "notes": [
-        "backend-delivery:exhibitor"
+        "backend-delivery:exhibitor",
+        "frontend-requirements:exhibitor-workspace"
       ],
       "owner": "feature:exhibitor"
     },
     "PUT /businesses/:id/events/:eventId/team": {
       "containers": [
         "feature:exhibitor",
+        "feature:exhibitor-workspace",
         "project:frontend-api-guide"
       ],
       "kind": "endpoint",
@@ -8790,6 +8821,7 @@
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "project:frontend-api-guide"
       ],
       "owner": "feature:exhibitor"
@@ -11182,7 +11214,7 @@
       "decision": 76,
       "feature": 60,
       "frontend-delivery": 27,
-      "frontend-requirements": 53,
+      "frontend-requirements": 55,
       "module": 9,
       "needs-decision": 77,
       "project": 28,
@@ -11194,19 +11226,19 @@
     "byLayer": {
       "backend": 81,
       "business": 310,
-      "frontend": 84,
+      "frontend": 86,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17073,
+    "edges": 17237,
     "features": 60,
-    "layerNotes": 240,
+    "layerNotes": 242,
     "modules": 9,
-    "notes": 549,
+    "notes": 551,
     "partial": 27,
-    "placeholders": 178,
+    "placeholders": 176,
     "records": 76
   },
   "deadlines": {
@@ -13950,6 +13982,11 @@
       "to": "backend-delivery:exhibitor"
     },
     {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "affects",
+      "to": "backend-delivery:exhibitor-workspace"
+    },
+    {
       "from": "frontend-requirements:exhibitors-booths",
       "kind": "affects",
       "to": "backend-delivery:exhibitors-booths"
@@ -14063,6 +14100,11 @@
       "from": "frontend-requirements:view-as",
       "kind": "affects",
       "to": "backend-delivery:view-as"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "affects",
+      "to": "backend-delivery:vouchers"
     },
     {
       "from": "frontend-requirements:widgets",
@@ -19010,6 +19052,11 @@
       "to": "frontend-requirements:exhibitor"
     },
     {
+      "from": "story:exhibitor-workspace",
+      "kind": "flow",
+      "to": "frontend-requirements:exhibitor-workspace"
+    },
+    {
       "from": "story:exhibitors-booths",
       "kind": "flow",
       "to": "frontend-requirements:exhibitors-booths"
@@ -19143,6 +19190,11 @@
       "from": "story:view-as",
       "kind": "flow",
       "to": "frontend-requirements:view-as"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "flow",
+      "to": "frontend-requirements:vouchers"
     },
     {
       "from": "story:widgets",
@@ -21507,6 +21559,14 @@
         "GET /businesses/:id",
         "GET /rings",
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "GET /businesses/mine"
       ]
     },
     {
@@ -27556,6 +27616,21 @@
     {
       "from": "backend-delivery:exhibitor",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_EVENT_04",
+        "GET /businesses/:id/event-invitations",
+        "GET /businesses/:id/events/:eventId/analytics",
+        "GET /businesses/:id/events/:eventId/leads",
+        "PATCH /businesses/:id",
+        "POST /businesses/:id/event-invitations/:eventId/accept",
+        "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor",
+      "kind": "related",
       "to": "frontend-requirements:files",
       "via": [
         "E_FILE_04",
@@ -28030,6 +28105,14 @@
       "from": "backend-delivery:files",
       "kind": "related",
       "to": "frontend-requirements:exhibitor",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-delivery:files",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
       "via": [
         "POST /files"
       ]
@@ -30235,6 +30318,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-delivery:profiles",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -35470,6 +35561,14 @@
     {
       "from": "backend-integration:companies",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "GET /businesses/mine"
+      ]
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
       "to": "frontend-requirements:licences",
       "via": [
         "POST /businesses/:id/organizer-request"
@@ -39830,6 +39929,14 @@
     {
       "from": "backend-integration:error-contract",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -39955,6 +40062,14 @@
       "from": "backend-integration:error-contract",
       "kind": "related",
       "to": "frontend-requirements:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -41561,6 +41676,14 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -41686,6 +41809,14 @@
       "via": [
         "E_AUTH_04",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -42279,6 +42410,14 @@
     {
       "from": "backend-integration:events-during",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -42455,6 +42594,14 @@
       "via": [
         "E_AUTH_04",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -43464,6 +43611,14 @@
     {
       "from": "backend-integration:files",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-integration:files",
+      "kind": "related",
       "to": "frontend-requirements:files",
       "via": [
         "DELETE /files/:id",
@@ -43948,6 +44103,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-integration:photo-library",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -46541,6 +46704,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-integration:profiles",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -63477,6 +63648,14 @@
     {
       "from": "frontend-requirements:error-contract",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:error-contract",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -63602,6 +63781,14 @@
       "from": "frontend-requirements:error-contract",
       "kind": "related",
       "to": "frontend-requirements:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -64227,6 +64414,91 @@
       "to": "story:meetings"
     },
     {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "backend-integration:exhibitor",
+      "via": [
+        "E_EVENT_04",
+        "GET /businesses/:id/event-invitations",
+        "GET /businesses/:id/events/:eventId/analytics",
+        "GET /businesses/:id/events/:eventId/leads",
+        "PATCH /businesses/:id",
+        "POST /businesses/:id/event-invitations/:eventId/accept",
+        "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:licences"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "related",
+      "to": "story:exhibitor-workspace"
+    },
+    {
       "from": "frontend-requirements:exhibitors-booths",
       "kind": "related",
       "to": "decision:D-44"
@@ -64577,6 +64849,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -65791,6 +66071,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -67304,6 +67592,14 @@
       "from": "frontend-requirements:profiles",
       "kind": "related",
       "to": "frontend-requirements:exhibitor",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:profiles",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
       "via": [
         "POST /files"
       ]
@@ -71605,6 +71901,14 @@
     {
       "from": "frontend-requirements:view-as",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -71741,6 +72045,14 @@
       "from": "frontend-requirements:view-as",
       "kind": "related",
       "to": "frontend-requirements:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -72117,6 +72429,51 @@
       "via": [
         "GET /views/ring/:ringId"
       ]
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "frontend-requirements:event-analytics"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "frontend-requirements:events-during"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "related",
+      "to": "story:vouchers"
     },
     {
       "from": "frontend-requirements:widgets",
@@ -74540,6 +74897,14 @@
     {
       "from": "qa-backend:auth",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -74711,6 +75076,14 @@
         "E_AUTH_04",
         "E_USER_01",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -76334,6 +76707,14 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "GET /businesses/:id",
+        "GET /businesses/mine"
+      ]
+    },
+    {
+      "from": "qa-backend:companies",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "GET /businesses/mine"
       ]
     },
@@ -82219,6 +82600,14 @@
     {
       "from": "qa-backend:events-during",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "related",
       "to": "frontend-requirements:meetings",
       "via": [
         "E_RING_02"
@@ -82792,6 +83181,19 @@
         "POST /businesses",
         "POST /businesses/:id/event-invitations/:eventId/accept",
         "POST /businesses/:id/finish",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_EVENT_04",
+        "GET /businesses/:id/event-invitations",
+        "GET /businesses/:id/events/:eventId/analytics",
+        "PATCH /businesses/:id",
+        "POST /businesses/:id/event-invitations/:eventId/accept",
         "PUT /businesses/:id/events/:eventId/team"
       ]
     },
@@ -83382,6 +83784,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -84404,6 +84814,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -86525,6 +86943,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:profiles",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -89587,6 +90013,14 @@
     {
       "from": "qa-backend:ring-projection",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
       "to": "frontend-requirements:meetings",
       "via": [
         "E_RING_02",
@@ -92097,6 +92531,14 @@
     {
       "from": "qa-frontend:account",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -92276,6 +92718,14 @@
         "E_AUTH_03",
         "E_AUTH_04",
         "E_USER_01"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -93143,6 +93593,14 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -93350,6 +93808,14 @@
         "E_AUTH_04",
         "E_USER_01",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -93899,6 +94365,14 @@
         "E_BUSINESS_01",
         "E_BUSINESS_05",
         "GET /businesses/:id",
+        "GET /businesses/mine"
+      ]
+    },
+    {
+      "from": "qa-frontend:companies",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "GET /businesses/mine"
       ]
     },
@@ -95879,6 +96353,17 @@
     {
       "from": "qa-frontend:exhibitor",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_EVENT_04",
+        "GET /businesses/:id/event-invitations",
+        "PATCH /businesses/:id",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
       "to": "frontend-requirements:files",
       "via": [
         "E_FILE_04",
@@ -96342,6 +96827,14 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_FILE_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:photo-library",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
         "POST /files"
       ]
     },
@@ -100630,6 +101123,14 @@
     {
       "from": "task:B-03",
       "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "task:B-03",
+      "kind": "related",
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -100759,6 +101260,14 @@
       "from": "task:B-03",
       "kind": "related",
       "to": "frontend-requirements:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "task:B-03",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -101335,6 +101844,14 @@
       "from": "task:B-07",
       "kind": "related",
       "to": "frontend-requirements:exhibitor",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "task:B-07",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace",
       "via": [
         "POST /files"
       ]
@@ -110988,6 +111505,14 @@
     {
       "from": "feature:account",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -111220,6 +111745,14 @@
         "GET /rings/:ringId/projection",
         "GET /views/qr/:token",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -111661,6 +112194,14 @@
     {
       "from": "feature:app-shell",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:app-shell",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -111844,6 +112385,14 @@
       "via": [
         "E_AUTH_04",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "feature:app-shell",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -112054,6 +112603,14 @@
     {
       "from": "feature:attendees",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -112183,6 +112740,14 @@
       "from": "feature:attendees",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:attendees",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -112520,6 +113085,15 @@
     {
       "from": "feature:auth",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -112777,6 +113351,14 @@
         "GET /rings",
         "PATCH /profiles/:id",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -113275,6 +113857,14 @@
     {
       "from": "feature:badge-qr",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -113520,6 +114110,14 @@
         "GET /views/qr/:token",
         "GET /views/ring/:ringId",
         "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "feature:badge-qr",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -113955,6 +114553,14 @@
     {
       "from": "feature:check-in",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -114084,6 +114690,14 @@
       "from": "feature:check-in",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:check-in",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -114761,6 +115375,15 @@
     {
       "from": "feature:companies",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "GET /businesses/mine"
+      ]
+    },
+    {
+      "from": "feature:companies",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -115041,6 +115664,14 @@
         "GET /views/ring/:ringId",
         "PATCH /profiles/:id",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:companies",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -115454,6 +116085,14 @@
     {
       "from": "feature:connections",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:connections",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -115751,6 +116390,14 @@
         "GET /views/user/:userId/perspectives",
         "POST /rings",
         "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "feature:connections",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -116692,6 +117339,15 @@
     {
       "from": "feature:delegated-admins",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -116985,6 +117641,14 @@
         "GET /rings",
         "GET /rings/:ringId/projection",
         "POST /rings/:id/default"
+      ]
+    },
+    {
+      "from": "feature:delegated-admins",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -117389,6 +118053,14 @@
     {
       "from": "feature:devices",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:devices",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -117522,6 +118194,14 @@
       "to": "feature:view-as",
       "via": [
         "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:devices",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
         "E_AUTH_04"
       ]
     },
@@ -117694,6 +118374,15 @@
       "from": "feature:discover-hub",
       "kind": "shares",
       "to": "feature:exhibitor",
+      "via": [
+        "E_AUTH_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
+      "to": "feature:exhibitor-workspace",
       "via": [
         "E_AUTH_04",
         "POST /files"
@@ -117939,6 +118628,14 @@
         "GET /views/pin/SaraAz",
         "GET /views/pin/saraaz",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "feature:discover-hub",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -118441,6 +119138,14 @@
     {
       "from": "feature:error-contract",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -118671,6 +119376,14 @@
         "E_AUTH_04",
         "E_USER_01",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -119002,6 +119715,15 @@
     {
       "from": "feature:event-analytics",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "GET /businesses/:id/events/:eventId/analytics"
+      ]
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -119139,6 +119861,14 @@
     {
       "from": "feature:event-analytics",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-analytics",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -119204,6 +119934,14 @@
       "from": "feature:event-page",
       "kind": "shares",
       "to": "feature:exhibitor",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "shares",
+      "to": "feature:exhibitor-workspace",
       "via": [
         "E_AUTH_04"
       ]
@@ -119340,6 +120078,14 @@
       "from": "feature:event-page",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -119799,6 +120545,14 @@
     {
       "from": "feature:event-settings",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -119928,6 +120682,14 @@
       "from": "feature:event-settings",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -119995,6 +120757,14 @@
     {
       "from": "feature:event-setup",
       "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "shares",
       "to": "feature:exhibitors-booths",
       "via": [
         "E_AUTH_04"
@@ -120132,6 +120902,14 @@
     {
       "from": "feature:event-setup",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04",
@@ -120192,6 +120970,15 @@
         "GET /events/:id",
         "GET /events/:id/levels",
         "GET /rings"
+      ]
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "E_EVENT_04"
       ]
     },
     {
@@ -120432,6 +121219,14 @@
     {
       "from": "feature:events-before",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-before",
+      "kind": "shares",
       "to": "feature:widgets",
       "via": [
         "E_RING_02"
@@ -120621,6 +121416,16 @@
         "POST /events/:id/exhibitors/:exhibitorId/views",
         "POST /rings/:eventRingId/pass",
         "POST /rings/:ringId/qr"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "E_EVENT_04",
+        "GET /events/:id/floor-map"
       ]
     },
     {
@@ -120853,6 +121658,14 @@
     {
       "from": "feature:events-during",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:events-during",
+      "kind": "shares",
       "to": "feature:widgets",
       "via": [
         "E_RING_02"
@@ -121056,6 +121869,24 @@
       "to": "task:B-33",
       "via": [
         "POST /connections/requests"
+      ]
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "shares",
+      "to": "feature:exhibitor-workspace",
+      "via": [
+        "E_AUTH_04",
+        "E_EVENT_04",
+        "GET /businesses/:id/event-invitations",
+        "GET /businesses/:id/events/:eventId/analytics",
+        "GET /businesses/:id/events/:eventId/leads",
+        "GET /businesses/mine",
+        "PATCH /businesses/:id",
+        "POST /businesses/:id/event-invitations/:eventId/accept",
+        "POST /files",
+        "PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -121301,6 +122132,14 @@
     {
       "from": "feature:exhibitor",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor",
+      "kind": "shares",
       "to": "needs-decision:ND-05",
       "via": [
         "POST /rings"
@@ -121506,6 +122345,264 @@
       ]
     },
     {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:exhibitors-booths",
+      "via": [
+        "E_AUTH_04",
+        "GET /businesses/:id/event-invitations"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:files",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:interests",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:licences",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:linked-accounts",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:messages",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:notifications",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:onboarding-imports",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:operator-panel",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:organizer-account",
+      "via": [
+        "E_AUTH_04",
+        "GET /businesses/mine",
+        "GET /organizer/workspaces"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:organizers-oversight",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:payments",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:photo-library",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:pincast",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:post-event",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:profiles",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:ring-projection",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:sub-events",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:subscription",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "needs-decision:ND-21",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "needs-decision:ND-58",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_AUTH_04",
+        "E_EVENT_04",
+        "GET /businesses/mine",
+        "PATCH /businesses/:id",
+        "POST /files",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_AUTH_04",
+        "E_EVENT_04",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "project:status-report-2026-10-15",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "task:B-03",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitor-workspace",
+      "kind": "shares",
+      "to": "task:B-07",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
       "from": "feature:exhibitors-booths",
       "kind": "shares",
       "to": "feature:interests",
@@ -121629,6 +122726,14 @@
       "from": "feature:exhibitors-booths",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:exhibitors-booths",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -122284,6 +123389,14 @@
     {
       "from": "feature:interests",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:interests",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -122423,6 +123536,14 @@
       "from": "feature:licences",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:licences",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -122585,6 +123706,14 @@
       "from": "feature:linked-accounts",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:linked-accounts",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -123128,6 +124257,14 @@
     {
       "from": "feature:messages",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:messages",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -123241,6 +124378,14 @@
       "from": "feature:notifications",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:notifications",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -123489,6 +124634,14 @@
     {
       "from": "feature:operator-panel",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:operator-panel",
+      "kind": "shares",
       "to": "needs-decision:ND-20",
       "via": [
         "E_AUTH_03"
@@ -123669,6 +124822,14 @@
       "to": "feature:view-as",
       "via": [
         "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
         "E_AUTH_04"
       ]
     },
@@ -123876,6 +125037,14 @@
     {
       "from": "feature:organizers-oversight",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -123965,6 +125134,14 @@
       "from": "feature:payments",
       "kind": "shares",
       "to": "feature:view-as",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:payments",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -124433,6 +125610,14 @@
     {
       "from": "feature:pincast",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:pincast",
+      "kind": "shares",
       "to": "feature:widgets",
       "via": [
         "E_RING_02",
@@ -124811,6 +125996,14 @@
         "GET /connections",
         "GET /rings",
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -125874,6 +127067,14 @@
         "GET /views/pin",
         "GET /views/ring/:ringId",
         "GET /views/user/:userId/perspectives"
+      ]
+    },
+    {
+      "from": "feature:ring-invitations",
+      "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -127156,6 +128357,14 @@
     {
       "from": "feature:sub-events",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:sub-events",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -127204,6 +128413,14 @@
     {
       "from": "feature:subscription",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:subscription",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -127244,6 +128461,14 @@
     {
       "from": "feature:tickets-registration",
       "kind": "shares",
+      "to": "feature:vouchers",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:tickets-registration",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
         "E_AUTH_04"
@@ -127269,6 +128494,14 @@
       "from": "feature:tickets-registration",
       "kind": "shares",
       "to": "task:B-03",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:view-as",
+      "kind": "shares",
+      "to": "feature:vouchers",
       "via": [
         "E_AUTH_04"
       ]
@@ -127603,6 +128836,38 @@
       "to": "task:B-36",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "shares",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "shares",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "shares",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "shares",
+      "to": "task:B-03",
+      "via": [
+        "E_AUTH_04"
       ]
     },
     {
@@ -136827,6 +138092,21 @@
       "to": "story:exhibitor"
     },
     {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "feature:companies"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "story:error-contract"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "story:exhibitors-booths"
+    },
+    {
       "from": "frontend-requirements:exhibitors-booths",
       "kind": "wikilink",
       "to": "feature:files"
@@ -137272,6 +138552,11 @@
       "to": "feature:rings"
     },
     {
+      "from": "frontend-requirements:vouchers",
+      "kind": "wikilink",
+      "to": "story:error-contract"
+    },
+    {
       "from": "frontend-requirements:widgets",
       "kind": "wikilink",
       "to": "feature:ring-projection"
@@ -137504,6 +138789,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "frontend-requirements:exhibitor-workspace"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "frontend-requirements:exhibitors-booths"
     },
     {
@@ -137540,6 +138830,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "frontend-requirements:vouchers"
     },
     {
       "from": "module:dashboard",
@@ -142620,6 +143915,10 @@
       "name": "S-131 Exhibitor Workspace Story",
       "type": "story"
     },
+    "social-pin/modules/Dashboard/features/Exhibitor Workspace/flow/FR-57 Exhibitor Workspace Frontend Requirements.md": {
+      "name": "FR-57 Exhibitor Workspace Frontend Requirements",
+      "type": "frontend-requirements"
+    },
     "social-pin/modules/Dashboard/features/Exhibitors & Booths/F-49 Exhibitors & Booths.md": {
       "name": "F-49 Exhibitors & Booths",
       "type": "feature"
@@ -142763,6 +144062,10 @@
     "social-pin/modules/Dashboard/features/Vouchers/S-132 Vouchers Story.md": {
       "name": "S-132 Vouchers Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Vouchers/flow/FR-58 Vouchers Frontend Requirements.md": {
+      "name": "FR-58 Vouchers Frontend Requirements",
+      "type": "frontend-requirements"
     },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
@@ -145286,6 +146589,7 @@
         "feature:organizer-account",
         "project:ring-access-model",
         "feature:companies",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:organizer-account",
         "frontend-delivery:exhibitor",
         "backend-integration:companies",
@@ -147241,6 +148545,7 @@
         "qa-frontend:exhibitor",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-delivery:companies",
@@ -147327,8 +148632,8 @@
       "blockedBy": [
         {
           "id": "frontend-requirements:exhibitor-workspace",
-          "title": "Exhibitor Workspace Frontend Requirements",
-          "why": "Exhibitor Workspace Frontend Requirements is not written yet"
+          "title": "FR-57 Exhibitor Workspace Frontend Requirements",
+          "why": "FR-57 Exhibitor Workspace Frontend Requirements is ready"
         }
       ],
       "card": null,
@@ -147544,6 +148849,7 @@
         "qa-backend:ring-projection",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
@@ -148946,6 +150252,7 @@
         "frontend-requirements:delegated-admins",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-delivery:files",
@@ -150269,8 +151576,8 @@
       "blockedBy": [
         {
           "id": "frontend-requirements:vouchers",
-          "title": "Vouchers Frontend Requirements",
-          "why": "Vouchers Frontend Requirements is not written yet"
+          "title": "FR-58 Vouchers Frontend Requirements",
+          "why": "FR-58 Vouchers Frontend Requirements is ready"
         }
       ],
       "card": null,
@@ -151213,6 +152520,7 @@
         "decision:D-50",
         "backend-integration:delegated-admins",
         "feature:companies",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:organizer-account",
         "frontend-requirements:exhibitor",
         "frontend-delivery:companies",
@@ -152286,12 +153594,14 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
@@ -152819,6 +154129,7 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
@@ -152828,6 +154139,7 @@
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
@@ -153028,6 +154340,7 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
@@ -153037,6 +154350,7 @@
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-integration:discover-hub",
         "frontend-requirements:discover-hub",
         "backend-integration:account",
@@ -153135,6 +154449,7 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "frontend-requirements:exhibitor-workspace",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
@@ -153444,6 +154759,7 @@
         "qa-backend:ring-projection",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -154217,6 +155533,7 @@
         "project:spec-map",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -154827,6 +156144,7 @@
         "frontend-requirements:delegated-admins",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-delivery:files",
@@ -159429,6 +160747,7 @@
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "frontend-requirements:exhibitors-booths",
@@ -159997,6 +161316,7 @@
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
@@ -160081,6 +161401,7 @@
         "backend-delivery:check-in",
         "frontend-requirements:check-in",
         "story:check-in",
+        "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
@@ -161668,6 +162989,7 @@
         "decision:D-73",
         "frontend-requirements:event-settings",
         "story:exhibitor-workspace",
+        "frontend-requirements:vouchers",
         "story:vouchers"
       ],
       "release": null,
@@ -161731,6 +163053,7 @@
         "frontend-requirements:check-in",
         "story:check-in",
         "story:event-settings",
+        "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:licences",
         "story:licences",
@@ -161739,6 +163062,7 @@
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:sub-events",
+        "frontend-requirements:vouchers",
         "story:vouchers"
       ],
       "release": null,
@@ -161942,6 +163266,7 @@
         "needs-decision:ND-78",
         "needs-decision:ND-76",
         "decision:D-44",
+        "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:licences",
         "story:licences",
@@ -163652,6 +164977,7 @@
         "feature:promotion",
         "feature:vouchers",
         "story:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:exhibitor",
         "story:exhibitor"
       ],
@@ -164318,6 +165644,7 @@
         "decision:D-45",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
@@ -164419,7 +165746,8 @@
       "rollup": {
         "approved": 1,
         "decided": 1,
-        "missing": 6,
+        "missing": 5,
+        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -167212,7 +168540,8 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "missing": 6
+        "missing": 5,
+        "ready": 1
       },
       "scope": null,
       "screens": [],
@@ -174489,12 +175818,14 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "frontend-requirements:badge-qr",
         "backend-integration:discover-hub",
         "frontend-requirements:discover-hub",
@@ -174591,6 +175922,7 @@
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:event-settings",
         "project:frontend-contract",
+        "frontend-requirements:vouchers",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -174878,6 +176210,7 @@
         "frontend-requirements:messages",
         "project:frontend-contract",
         "frontend-requirements:sub-events",
+        "frontend-requirements:vouchers",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -175156,6 +176489,7 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "frontend-requirements:vouchers",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
@@ -175289,6 +176623,8 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "frontend-requirements:exhibitor-workspace",
+        "frontend-requirements:vouchers",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
@@ -175382,21 +176718,25 @@
       "updated": "2026-12-09"
     },
     "frontend-requirements:exhibitor-workspace": {
-      "affects": [],
+      "affects": [
+        "backend-delivery:exhibitor-workspace"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "FR-57",
       "children": [],
       "code": "exhibitor-workspace",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:exhibitor-workspace",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:exhibitor-workspace"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -175407,21 +176747,73 @@
       "parents": [
         "feature:exhibitor-workspace"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Exhibitor Workspace/flow/FR-57 Exhibitor Workspace Frontend Requirements.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "task:B-03",
+        "task:B-07",
+        "story:exhibitor-workspace",
+        "decision:D-75",
+        "decision:D-78",
+        "decision:D-51",
+        "decision:D-52",
+        "decision:D-44",
+        "backend-integration:exhibitor",
+        "frontend-requirements:exhibitor",
+        "frontend-requirements:organizer-account",
+        "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:licences",
+        "frontend-requirements:vouchers",
+        "feature:event-analytics",
+        "feature:exhibitor",
+        "project:frontend-contract",
+        "backend-integration:events-before",
+        "backend-integration:events-during",
+        "qa-backend:events-during",
+        "backend-delivery:exhibitor",
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "backend-delivery:files",
+        "backend-integration:files",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "backend-integration:photo-library",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
+        "backend-delivery:profiles",
+        "backend-integration:profiles",
+        "frontend-requirements:profiles",
+        "qa-backend:profiles",
+        "qa-backend:ring-projection",
+        "frontend-requirements:view-as",
+        "backend-integration:error-contract",
+        "frontend-requirements:error-contract",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "qa-backend:companies",
+        "qa-frontend:companies"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements exhibitor-workspace",
-      "tags": [],
+      "status": "ready",
+      "summary": "Written by the frontend team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup,…",
+      "tags": [
+        "frontend-requirements",
+        "frontend-requirements/ready",
+        "module/dashboard",
+        "layer/frontend"
+      ],
       "task": null,
-      "template": "templates/Frontend Requirements Template.md",
-      "title": "Exhibitor Workspace Frontend Requirements",
+      "title": "FR-57 Exhibitor Workspace Frontend Requirements",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "frontend-requirements:exhibitors-booths": {
       "affects": [
@@ -175461,6 +176853,7 @@
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-page",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "story:exhibitors-booths",
         "feature:exhibitor",
@@ -175473,6 +176866,7 @@
         "frontend-requirements:payments",
         "project:frontend-contract",
         "frontend-requirements:licences",
+        "frontend-requirements:vouchers",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "qa-frontend:account",
@@ -175617,6 +177011,7 @@
         "decision:D-03",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -175880,6 +177275,7 @@
       "priority": "high",
       "related": [
         "task:B-03",
+        "frontend-requirements:exhibitor-workspace",
         "story:licences",
         "decision:D-78",
         "decision:D-42",
@@ -176511,6 +177907,7 @@
         "decision:D-30",
         "frontend-requirements:check-in",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:licences",
         "frontend-requirements:operator-panel",
         "backend-delivery:organizer-account",
@@ -176806,6 +178203,7 @@
         "decision:D-05",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "story:auth",
@@ -177355,6 +178753,7 @@
         "frontend-requirements:error-contract",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
@@ -178913,12 +180312,14 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
         "frontend-requirements:interests",
@@ -178949,21 +180350,25 @@
       "updated": "2026-12-21"
     },
     "frontend-requirements:vouchers": {
-      "affects": [],
+      "affects": [
+        "backend-delivery:vouchers"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "FR-58",
       "children": [],
       "code": "vouchers",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "vouchers",
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:vouchers",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:vouchers"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -178974,21 +180379,46 @@
       "parents": [
         "feature:vouchers"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Vouchers/flow/FR-58 Vouchers Frontend Requirements.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "task:B-03",
+        "frontend-requirements:exhibitor-workspace",
+        "story:vouchers",
+        "decision:D-74",
+        "decision:D-75",
+        "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:event-analytics",
+        "frontend-requirements:event-settings",
+        "frontend-requirements:exhibitor",
+        "frontend-requirements:events-during",
+        "project:frontend-contract",
+        "backend-integration:events-before",
+        "backend-integration:events-during",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "frontend-requirements:view-as",
+        "backend-integration:error-contract",
+        "frontend-requirements:error-contract"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements vouchers",
-      "tags": [],
+      "status": "ready",
+      "summary": "Written by the frontend team, read by the backend: what exhibitor vouchers need (publish, the exhibitor's list, using one at the stand, the organizer's hide, visitors finding and saving one) and…",
+      "tags": [
+        "frontend-requirements",
+        "frontend-requirements/ready",
+        "module/dashboard",
+        "layer/frontend"
+      ],
       "task": null,
-      "template": "templates/Frontend Requirements Template.md",
-      "title": "Vouchers Frontend Requirements",
+      "title": "FR-58 Vouchers Frontend Requirements",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "frontend-requirements:widgets": {
       "affects": [
@@ -179496,8 +180926,9 @@
         "decided": 21,
         "draft": 1,
         "in-progress": 24,
-        "missing": 107,
+        "missing": 105,
         "partial": 1,
+        "ready": 2,
         "todo": 5,
         "verified": 21
       },
@@ -186722,6 +188153,7 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
@@ -186731,6 +188163,7 @@
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
         "frontend-delivery:badge-qr",
@@ -188206,12 +189639,14 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
@@ -188707,6 +190142,7 @@
         "backend-delivery:delegated-admins",
         "project:ring-access-model",
         "feature:companies",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:organizer-account",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -190347,6 +191783,7 @@
         "qa-backend:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-delivery:exhibitor",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:events-before",
         "story:events-before",
         "backend-delivery:post-event",
@@ -190491,6 +191928,7 @@
         "qa-frontend:exhibitor",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
+        "frontend-requirements:exhibitor-workspace",
         "feature:companies",
         "backend-delivery:companies",
         "frontend-delivery:companies",
@@ -190792,6 +192230,7 @@
         "task:B-06",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "story:auth",
@@ -191595,6 +193034,7 @@
         "backend-integration:view-as",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -192180,6 +193620,7 @@
         "frontend-requirements:delegated-admins",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-delivery:files",
@@ -193080,6 +194521,7 @@
         "task:B-07",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
         "story:auth",
@@ -193998,12 +195440,14 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-integration:badge-qr",
         "qa-backend:badge-qr",
         "backend-integration:pincast",
@@ -194410,12 +195854,14 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "qa-backend:badge-qr",
         "frontend-requirements:events-during",
         "frontend-requirements:interests",
@@ -194680,6 +196126,7 @@
         "frontend-delivery:ring-invitations",
         "frontend-requirements:exhibitor",
         "feature:companies",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:organizer-account",
         "frontend-delivery:exhibitor",
         "frontend-delivery:companies",
@@ -195757,6 +197204,7 @@
         "frontend-delivery:exhibitor",
         "frontend-requirements:companies",
         "project:frontend-api-guide",
+        "frontend-requirements:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
@@ -196723,6 +198171,7 @@
         "frontend-delivery:photo-library",
         "story:photo-library",
         "needs-decision:ND-21",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -197676,10 +199125,11 @@
         "draft": 17,
         "failing": 2,
         "in-progress": 71,
-        "missing": 178,
+        "missing": 176,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
+        "ready": 2,
         "reference": 32,
         "todo": 7,
         "verified": 78
@@ -200162,6 +201612,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "frontend-requirements:exhibitor-workspace",
         "decision:D-75",
         "decision:D-78",
         "decision:D-51",
@@ -202828,6 +204279,7 @@
       "priority": null,
       "related": [
         "story:exhibitor-workspace",
+        "frontend-requirements:vouchers",
         "decision:D-74",
         "decision:D-75",
         "story:exhibitors-booths",
@@ -203213,6 +204665,7 @@
         "frontend-requirements:event-page",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "frontend-requirements:licences",
         "frontend-requirements:messages",
@@ -203222,6 +204675,7 @@
         "frontend-requirements:organizers-oversight",
         "frontend-requirements:sub-events",
         "frontend-requirements:tickets-registration",
+        "frontend-requirements:vouchers",
         "backend-integration:badge-qr",
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
@@ -203548,6 +205002,7 @@
         "story:files",
         "needs-decision:ND-21",
         "needs-decision:ND-58",
+        "frontend-requirements:exhibitor-workspace",
         "qa-backend:discover-hub",
         "backend-delivery:exhibitor",
         "backend-integration:exhibitor",
