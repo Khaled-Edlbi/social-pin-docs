@@ -11145,7 +11145,7 @@
     },
     "concepts": 524,
     "decisions": 73,
-    "edges": 16411,
+    "edges": 16412,
     "features": 58,
     "layerNotes": 228,
     "modules": 9,
@@ -132021,6 +132021,11 @@
     {
       "from": "feature:event-page",
       "kind": "wikilink",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "wikilink",
       "to": "decision:D-72"
     },
     {
@@ -159048,7 +159053,7 @@
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "The organizer shapes the page people see for the event and gets a link to share it. The app already shows an event page, with its agenda and speakers (F-22 Events Before), and the organizer can…",
+      "summary": "Every event has a page, and the app builds it from what the organizer has set up: the event's details, dates and venue, its agenda and sub-events, and its speakers (D-72 The app builds the event…",
       "tags": [
         "feature",
         "module/dashboard",

@@ -20,7 +20,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Layers:** [[Event Page & Sharing Story|Story]] · [[Event Page & Sharing Frontend Requirements|Frontend Requirements]] · [[Event Page & Sharing Backend Delivery|Backend Delivery]] · [[Event Page & Sharing Backend Integration|Backend Integration]] · [[Event Page & Sharing Frontend Delivery|Frontend Delivery]] · [[Event Page & Sharing QA Backend|QA Backend]] · [[Event Page & Sharing QA Frontend|QA Frontend]]
 
-The organizer shapes the page people see for the event and gets a link to share it. The app already shows an event page, with its agenda and speakers ([[F-22 Events Before]]), and the organizer can only preview it today ([[F-46 Event Setup & Publishing]]). Here the organizer chooses which sections show and in what order (about, agenda, speakers, sponsors, venue map, FAQ), sets a cover, logo, colours and font from a few presets, and gets a share link that opens the event in the app, or a web version for someone who does not have the app yet. A share kit gives a flyer and a social card that carry the link. An open event with no tickets still needs this page to send people to.
+Every event has a page, and **the app builds it** from what the organizer has set up: the event's details, dates and venue, its agenda and sub-events, and its speakers ([[D-72 The app builds the event page]]). The app already shows that page ([[F-22 Events Before]]) and the organizer previews it ([[F-46 Event Setup & Publishing]]). What this feature adds is the **share link** that opens the event, and a field where the organizer may put **their own landing page**, which the event page then links to. There is **no page builder, no themes and no share kit**: the organizer does not choose sections, order, cover, colours or font, and gets no flyer or social card. An open event with no tickets still needs this page to send people to.
 
 ## Design reference
 
@@ -28,8 +28,10 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Product rules
 
-- On in every event: every event has a page.
-- The page shows only what the organizer and the speakers chose to share; never who registered.
+- On in every event: every event has a page, built by the app, the same layout for every event.
+- The organizer controls what is on it only through the event's details, agenda and speakers; there is no page builder, theme or share kit.
+- The share link and the preview are always there; the organizer's own landing page is an optional link.
+- The page shows only what the organizer and the speakers chose to share; never who registered. A speaker added by hand shows what the organizer entered until they link their Pin ([[D-70 Speakers without a Pin get a private invitation]]).
 - A private event's page opens only for invited people, with an optional password; an unlisted one is not on the Events tab.
 
 ## Decisions
@@ -42,11 +44,12 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 - [[F-22 Events Before]] — the app's event page that this shapes.
 - [[F-46 Event Setup & Publishing]] — the event's details and its preview.
 - [[F-52 Event Settings & Templates]] — visibility decides who can open the page.
-- [[F-57 Sponsors]] — the sponsors section.
-- [[F-54 Promotion]] — tracking links point to this page.
+- [[F-57 Sponsors]] — later: sponsors shown on the page.
+- [[F-54 Promotion]] — later: tracking links point to this page.
 
 Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]] · [[Spec Map]]
 
 ## Log
 
 - 2026-12-09 · created on khaled's word, from the Dynamic Event Model research
+- 2026-12-22 · business side rewritten to match D-72 on Omar Fostok's word: the app builds the page; no page builder, themes or share kit; the share link, the preview and an optional link to the organizer's landing page
