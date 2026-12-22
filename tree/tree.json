@@ -11187,7 +11187,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 16924,
+    "edges": 16922,
     "features": 60,
     "layerNotes": 236,
     "modules": 9,
@@ -15892,11 +15892,6 @@
       "to": "frontend-requirements:gemma"
     },
     {
-      "from": "story:licences",
-      "kind": "blocks",
-      "to": "frontend-requirements:licences"
-    },
-    {
       "from": "story:meeting-settings",
       "kind": "blocks",
       "to": "frontend-requirements:meeting-settings"
@@ -15910,11 +15905,6 @@
       "from": "story:sponsors",
       "kind": "blocks",
       "to": "frontend-requirements:sponsors"
-    },
-    {
-      "from": "story:sub-events",
-      "kind": "blocks",
-      "to": "frontend-requirements:sub-events"
     },
     {
       "from": "story:vouchers",
@@ -163911,8 +163901,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -165838,8 +165828,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -174825,13 +174815,7 @@
     },
     "frontend-requirements:licences": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:licences",
-          "title": "S-129 Licences Story",
-          "why": "S-129 Licences Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "licences",
@@ -177438,13 +177422,7 @@
     },
     "frontend-requirements:sub-events": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:sub-events",
-          "title": "S-130 Sub-events Story",
-          "why": "S-130 Sub-events Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "sub-events",
@@ -178415,11 +178393,11 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 13,
+        "approved": 15,
         "blocked": 6,
         "current": 1,
         "decided": 21,
-        "draft": 3,
+        "draft": 1,
         "in-progress": 17,
         "missing": 111,
         "partial": 1,
@@ -196585,13 +196563,13 @@
         }
       ],
       "rollup": {
-        "approved": 61,
+        "approved": 63,
         "blocked": 24,
         "current": 13,
         "decided": 76,
         "delivered": 24,
         "done": 63,
-        "draft": 19,
+        "draft": 17,
         "failing": 2,
         "in-progress": 64,
         "missing": 182,
@@ -199435,7 +199413,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "licences",
       "foundOn": null,
@@ -199471,11 +199449,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "A company runs events under one Events manager licence (D-78 Licences in the first release). The licence is the company's, runs for a year, and sets how many events, attendees and exhibitors it…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -201379,7 +201357,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "sub-events",
       "foundOn": null,
@@ -201416,11 +201394,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "A sub-event is a smaller event inside an event: a panel, a show or a forum, with its own name, time, place and speakers (D-79 Sub-events in the first release). It can have its own sign-up with a…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
