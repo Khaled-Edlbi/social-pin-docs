@@ -37,7 +37,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- [[ND-55 Parent and child events]]: decided 2026-12-22 by Omar Fostok, [[D-55 One level of events only]]: no parent or child events; repetition is a recurring series, a festival is one event with an agenda. No longer blocks this feature.
+- [[ND-55 Parent and child events]]: decided 2026-12-22 by Omar Fostok, [[D-55 One level of events only]]: no parent or child events; repetition is a recurring series; an event is always one event, and sub-events cover the parts inside it. No longer blocks this feature.
 
 ## Related
 
