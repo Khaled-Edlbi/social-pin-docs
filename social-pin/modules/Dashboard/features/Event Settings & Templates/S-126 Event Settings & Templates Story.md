@@ -20,8 +20,6 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Settings & Templates · User Story
 
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): S1: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the organizer changes any of them (the open question is answered). For /pm
-
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
 
 Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event ([[D-55 One level of events only]]); sub-events come later, so in the first release an event is split only with its agenda ([[D-77 Sub-events come later]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
@@ -63,7 +61,7 @@ Acceptance criteria:
   - **Guest-list tick-off**: "Staff search a name and mark it arrived. No pass, no camera. Up to a few hundred people."
   - **QR scan**: "Each attendee has a pass in the app and staff scan it. Right for paid and large events." (The pass or the downloadable badge, [[D-73 One downloadable event badge per registration]].)
   - **Self check-in**: "One QR code at the door. Attendees scan it with the app. No staff needed."
-- [ ] The standard event's answers are set for a new event. The organizer only changes the ones that differ.
+- [ ] **A new event starts as the standard event: Free RSVP, In person, Public in the app, One day, QR scan** ([[D-67 One standard event, templates later]]). The organizer changes any of them and only the ones that differ.
 - [ ] Not available yet: no route stores an event's settings.
 
 ### S2 · See what a change does before saving it ([Organizer · Event settings](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSettings))
@@ -181,7 +179,6 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 ## Open questions
 
 - Whether Online, Hybrid and Self check-in are offered in the MVP, since the parts they rely on are later: join links and recordings ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S14–S15]]), online join tracking ([[S-124 Check-in Story|Check-in · S12]]) and self check-in ([[S-124 Check-in Story|Check-in · S6]]).
-- Which answers the standard event starts with. The design shows TechSummit '26 with Paid tickets, In person, Public in the app, Several days and QR scan, which is that event's own setup. The Damascus City Programme uses Free RSVP, In person, Public in the app, Open with no end date, and None.
 - Whether loosening access (for example from Approval required to Free RSVP) also tells the people waiting.
 - Whether a Private event's password (Visibility · Private) is in the MVP.
 
@@ -189,3 +186,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-written` · written on Omar Fostok's word from Organizer · Event settings and Organizer · Modules of the Social Pin Dashboard design, to D-67, D-68, D-55 and D-69: S1 the five settings, S2 what a change does, S3 changes on a published event, S4 modules, S5 switching off and archiving, S6 a module's panel; S7 templates and S8 copy, repeat and reuse marked later · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-dec-22-answers` · S4: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages on (D-67's answer); Sub-events not offered, later (D-77); the intro no longer calls an event's parts sub-events; the D-67 and D-77 flags cleared; the status line reads approved. The story stays approved: the change records the owner's decisions · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-open-answers` · S1: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan, from D-67's answer; that open question removed; the D-67 flag cleared. The story stays approved: the change records the owner's decision · `/pm`

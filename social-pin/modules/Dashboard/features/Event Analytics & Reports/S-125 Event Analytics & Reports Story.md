@@ -20,8 +20,6 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Analytics & Reports · User Story
 
-> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): S4: while an event with no end date is open its analytics are live and readable; the final report is made when it closes. For /pm
-
 **Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added; S7 and S9 later) · **Frontend Requirements:** [[FR-51 Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
 
 How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a count; the organizer never sees what one person did, or who connected with whom ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). The screens are Organizer · Analytics & report and Report of an ended event on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
@@ -78,6 +76,7 @@ Acceptance criteria:
 - [ ] **Leads per exhibitor** as S2.
 - [ ] The report stays after the event ends, after it is taken down by staff, and is never edited.
 - [ ] **An event with no end date** ([[D-68 An event may have no end date]], [Organizer · Event with no end date](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOpenEvent)): while it is open its figures are live ("Live for as long as it is open. The final report is prepared when you close it."), with **In the event now** ("Joined and not left") and **Joined since opening** ("{n} have left"); the final report is prepared when the organizer closes it, "from everything counted since {opening date}" ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S16]]), and then reads as above.
+- [ ] While an event with no end date is open, **its analytics can be read at any time**: every figure on this screen shows the live count so far, never a blank waiting for the end; only the **final report** waits until the organizer closes it (answered on [[D-68 An event may have no end date]], 2026-12-22).
 - [ ] Not available yet.
 
 S5 to S9 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#modules) research (2026-12-07): an event switches modules on and off, so its figures follow the modules it uses, and new modules bring new counts. Everything stays a count ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
@@ -157,3 +156,4 @@ None yet: no backend work exists for this feature. The rules it must enforce: ac
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-51-event-analytics/S-125-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word: S4 gains the event with no end date, live figures while open and the final report on close (D-68, from Organizer · Event with no end date); S7 and S9 marked later; S5 points to F-52; the D-55 and D-68 flags handled and cleared · `/pm`
 - 2026-12-22 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: 22 Dec decisions: S4 adds the event with no end date (live figures, final report on close); S7 and S9 later. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-51-event-analytics/S-125-dec-22-answers` · the status line reads approved (approved 2026-12-22 by Omar Fostok) · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-51-event-analytics/S-125-open-answers` · S4: while an event with no end date is open its analytics can be read at any time, live; only the final report waits for the close, from D-68's answer; the D-68 flag cleared. The story stays approved: the change records the owner's decision · `/pm`

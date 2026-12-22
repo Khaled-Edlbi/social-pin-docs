@@ -20,8 +20,6 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Check-in · User Story
 
-> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): S10: a badge code used by someone else first shows 'Already checked in at {time}'; staff check ID, undo the wrong check-in (S11) and check the person in by name (S5). For /pm
-
 **Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 as the downloadable event badge, and S11 in; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
@@ -54,7 +52,7 @@ Acceptance criteria:
 - [ ] Before a scan: **Ready to scan** · "The result shows here: their name, ticket and level, nothing else."
 - [ ] A valid pass: **Let in · {name}**, with the level and what it includes ("VIP · both days, VIP lounge, workshops"). The attendee is checked in, and Attendees shows when ([[S-122 Attendees Story|Attendees · S1]]).
 - [ ] An old code: **Code expired** · "This pass code is more than 60 seconds old. Ask them to open their pass in the app." Nobody is checked in.
-- [ ] A second scan: **Already checked in** · "{name} came in at {time} through door {n}."
+- [ ] A second scan: **Already checked in** · "{name} came in at {time} through door {n}." The same result shows when a badge code was **used by someone else first**: the person at the door is told "Already checked in at {time}", and staff follow S11 ([[D-73 One downloadable event badge per registration]]).
 - [ ] A pass of another event, or no pass: **Not for this event** · "This pass is for another event. Nothing about the person is shown."
 - [ ] A stand team member's pass reads "Exhibitor · {company}" like a ticket level ([[D-52 Each stand team member gets their own Event Ring and pass]]).
 - [ ] Nothing of the person's profile, Rings or connections is ever shown ([[D-43 An organizer sees only what the attendee gave at registration]]).
@@ -155,6 +153,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] **Undo** on a row of Latest at the door (S1), or on the attendee, takes the person back to Not yet.
+- [ ] **A badge code someone else used first** (S2, S10): staff **check the person's ID**, **undo the wrong check-in**, and **check the person in by name**: a search by name on Check-in, then **Check in** on the attendee, whatever the entry control ([[D-73 One downloadable event badge per registration]], answered 2026-12-22). The check-in by name shows on Latest at the door as "{level} · checked in by name".
 - [ ] Each undo is recorded in the event's activity log once that log exists; it is later ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S12]]).
 - [ ] Not available yet.
 
@@ -194,3 +193,4 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word, from Organizer · Check-in: **S10 rewritten as the downloadable event badge** (D-73: fixed ticket code, one per registration, door only, "Already checked in" on a second scan, separate from the Pin badge); S6, S9, S12 marked later; S11's activity log noted as later; the D-73 and D-75 flags handled and cleared. New scope, waiting for approval · `/pm`
 - 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: 22 Dec decisions: S10 is now the downloadable event badge (fixed ticket code, door only, Already checked in on a second scan, Ticket no longer valid when cancelled); S6, S9, S12 later. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-dec-22-answers` · S10: the badge downloads as an image, a wallet pass later, from D-73's answer; the D-73 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-open-answers` · S2 and S11: a badge code someone else used first shows Already checked in; staff check ID, undo the wrong check-in and check the person in by name, whatever the entry control, from D-73's answer; the D-73 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
