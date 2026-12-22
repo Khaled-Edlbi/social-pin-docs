@@ -3,9 +3,11 @@ id: FR-57
 type: frontend-requirements
 module: dashboard
 feature: exhibitor-workspace
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-131 Exhibitor Workspace Story", "D-75 Three team roles across all c
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Exhibitor Workspace · Frontend Requirements
 
 > Blocked by default until [[S-131 Exhibitor Workspace Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
+**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup, requested files, products for the event, stand team, guest passes, profile and catalogue, picking a booth, scanning visitors, leads and the booth report) and whether each need is met today. The screens are in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **Part of it exists for the app** ([[BI-27 Exhibitor Backend Integration|BI-27]], `/businesses/:id/...`): the invitations with accept and decline, the file requests, the stand team, the leads and the analytics. The web uses the same routes where they fit; the rows say which. Everything else is new.
 
