@@ -18,7 +18,7 @@ tags: [feature, module/dashboard, priority/high, release/mvp]
 
 **Backend:** not started · **Priority:** High · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]]
 
-**Layers:** [[S-130 Sub-events Story|Story]] · [[Sub-events Frontend Requirements|Frontend Requirements]] · [[Sub-events Backend Delivery|Backend Delivery]] · [[Sub-events Backend Integration|Backend Integration]] · [[Sub-events Frontend Delivery|Frontend Delivery]] · [[Sub-events QA Backend|QA Backend]] · [[Sub-events QA Frontend|QA Frontend]]
+**Layers:** [[S-130 Sub-events Story|Story]] · [[FR-56 Sub-events Frontend Requirements|Frontend Requirements]] · [[Sub-events Backend Delivery|Backend Delivery]] · [[Sub-events Backend Integration|Backend Integration]] · [[Sub-events Frontend Delivery|Frontend Delivery]] · [[Sub-events QA Backend|QA Backend]] · [[Sub-events QA Frontend|QA Frontend]]
 
 A **sub-event** is a panel, a show or a forum **inside an event**, with its own name, time, place and speakers ([[D-79 Sub-events in the first release]]). It can have **its own sign-up with a capacity**, for a part people must reserve. It is still part of the one event: the **ticket, the check-in and the Event Ring stay the main event's** ([[D-55 One level of events only]]). It is a module of the event the organizer switches on ([[F-52 Event Settings & Templates]]).
 
