@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-24 Exhibitor", "F-51 Event Analytics & Reports", "F-23 Events During"]
-related: ["D-74 Exhibitors publish vouchers, staff scan them", "D-75 Three team roles across all company events", "S-131 Exhibitor Workspace Story", "S-123 Exhibitors & Booths Story", "S-126 Event Settings & Templates Story", "S-125 Event Analytics & Reports Story", "F-60 Exhibitor Workspace", "F-49 Exhibitors & Booths", "F-52 Event Settings & Templates"]
+related: ["D-74 Exhibitors publish vouchers, staff scan them", "D-75 Three team roles across all company events", "S-131 Exhibitor Workspace Story", "S-123 Exhibitors & Booths Story", "S-126 Event Settings & Templates Story", "S-125 Event Analytics & Reports Story", "F-60 Exhibitor Workspace", "F-49 Exhibitors & Booths", "F-52 Event Settings & Templates", "S-127 Event Page & Sharing Story"]
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
@@ -20,9 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Vouchers · User Story
 
-> ⚠ Affected by [[D-74 Exhibitors publish vouchers, staff scan them]] (2026-12-22): A voucher ends no later than the event; a live voucher can't be edited, only ended and replaced; seen by registered people only; turning the module off hides them, counts stay in reports. For /pm
-
-**Feature:** [[F-61 Vouchers]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-58 Vouchers Frontend Requirements]] · **Backend Integration:** [[Vouchers Backend Integration]] · **Verified by:** [[Vouchers QA Backend]], [[Vouchers QA Frontend]]
+**Feature:** [[F-61 Vouchers]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S1, S2, S4 and S5 brought to the owner's answers 2026-12-22) · **Frontend Requirements:** [[FR-58 Vouchers Frontend Requirements]] · **Backend Integration:** [[Vouchers Backend Integration]] · **Verified by:** [[Vouchers QA Backend]], [[Vouchers QA Frontend]]
 
 An exhibitor offers visitors something at its stand, a discount or a gift, as a **voucher** ([[D-74 Exhibitors publish vouchers, staff scan them]]). The exhibitor **publishes** it from its workspace and it **shows to visitors at once**, with no approval step; the **organizer can hide** any voucher. A visitor finds it when browsing exhibitors and can save it; to use it, **the exhibitor's staff scan the visitor's code**. The exhibitor sets **how many times each person can use it (once by default)** and may set a **total limit**. The **exhibitor pays** for what it gives; no money passes through Social Pin. Exhibitor and organizer see **counts only**, never who used a voucher. Vouchers are a module of the event ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S4]]). The screens are Booth and vouchers and On the day in the exhibitor's workspace, and Organizer · Vouchers, in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: Loop, Orbit Pay, Kite AI, Acme Studio at TechSummit '26). No backend route exists for any of it yet.
 
@@ -43,9 +41,11 @@ An exhibitor offers visitors something at its stand, a discount or a gift, as a 
 Acceptance criteria:
 - [ ] **Publish a voucher** · "An offer for this event. It appears as soon as you publish it, and visitors find it when they browse exhibitors. {company} pays for the discount; no money goes through Social Pin."
 - [ ] **Offer** (required), **Terms**, **Ends**, **Limit** (a total number of uses, optional: empty means no total), **Each person can use it**: **Once** (the default), **Up to {n} times**, **As often as they like**.
+- [ ] **Ends** is a date **no later than the event's last day**; a later date is refused ("A voucher ends no later than {event}."). The design's sample "Ends 31 Jan 2027" for a December event is not allowed ([[D-74 Exhibitors publish vouchers, staff scan them]]).
 - [ ] **Publish the voucher**: it is live at once, with no approval step ([[D-74 Exhibitors publish vouchers, staff scan them]]).
+- [ ] **A live voucher can't be edited**: to change the offer or terms, the owner ends it (S2) and publishes a new one.
 - [ ] "Your stand team scans the visitor's code and the voucher is marked as used. The organizer sees counts and can hide a voucher; it then shows here as hidden."
-- [ ] Only the company's owner publishes, edits or ends a voucher ([[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S11]]).
+- [ ] Only the company's owner publishes or ends a voucher ([[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S11]]).
 - [ ] Not available yet.
 
 ### S2 · The exhibitor's vouchers ([Booth and vouchers](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-ExhBooth))
@@ -54,7 +54,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] **Your vouchers**: each with its offer, "Ends {date} · {once per person | up to {n} times | as often as they like} · {n} saved · {n} used" and its state: **Live**, **Hidden by the organizer**, **Ended**, **Used up** (the total reached).
-- [ ] **End now** stops a live voucher; it can no longer be used. A voucher is not deleted once it has been used: its counts stay.
+- [ ] **End now** stops a live voucher; it can no longer be used. A voucher is not deleted once it has been used: its counts stay. There is no Edit: a voucher is changed by ending it and publishing a new one (S1).
 - [ ] Counts only: never who saved or used it.
 - [ ] Not available yet.
 
@@ -80,6 +80,7 @@ Acceptance criteria:
 - [ ] Tiles: **Vouchers showing** ("{n} hidden by you" or "None hidden"), **Used** ("Of {n} saved"), **Exhibitors with a voucher** ("Of {n}").
 - [ ] **All vouchers**: voucher and its uses per person, exhibitor and booth, ends, saved, used, **Showing · hide** / **Hidden · show**. "Hide one if it is wrong or misleading. The exhibitor sees that you hid it." "You see counts, never who used what."
 - [ ] A hidden voucher leaves the app at once and cannot be used; showing it again puts it back.
+- [ ] **Turning the Vouchers module off** hides every voucher of the event, in the app and at the stands, and none can be used; their saved and used counts **stay in the reports** ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S5]], [[D-74 Exhibitors publish vouchers, staff scan them]]).
 - [ ] **How it works** and **Who pays, and how often**, as the design says.
 - [ ] The owner and staff of the events team hide and show ([[D-75 Three team roles across all company events]]).
 - [ ] The design's **Visits to exhibitors** tile (scans at the booths) is the exhibitor scans of [[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S11]], counted for the event ([[S-125 Event Analytics & Reports Story|Event Analytics & Reports]]).
@@ -91,6 +92,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] In the app, an exhibitor's page and the exhibitors list show its live vouchers: offer, terms, ends, and how many times each person can use it ([[F-24 Exhibitor]], [[F-23 Events During]]).
+- [ ] **Only people registered for the event see its vouchers**; they never show on the public event page or its web version ([[S-127 Event Page & Sharing Story|Event Page & Sharing · S1]], [[D-74 Exhibitors publish vouchers, staff scan them]]).
 - [ ] **Save** keeps a voucher in the visitor's event; saved counts are counts only.
 - [ ] Using it is only by the stand team's scan (S3): a visitor cannot mark a voucher used themselves.
 - [ ] Not available yet.
@@ -109,11 +111,10 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- Whether a voucher's end date may fall after the event (the design shows "Ends 31 Jan 2027" for a December event), and how it is used then, with no stand to scan at.
-- Whether the exhibitor may edit a live voucher's offer or terms once people have saved it, or only end it.
-- Whether a visitor who has not registered for the event can see an exhibitor's vouchers on the public event page.
-- Whether an organizer can turn the Vouchers module off once vouchers have been used (and what happens to them).
+- Answered 2026-12-22 by Omar Fostok on [[D-74 Exhibitors publish vouchers, staff scan them]]: a voucher ends no later than the event (S1); a live voucher can't be edited, only ended and replaced (S1, S2); only registered people see vouchers (S5); turning the module off hides them and the counts stay in the reports (S4).
 
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-60-exhibitor-workspace/S-131-written` · written on Omar Fostok's word from Booth and vouchers and On the day of the exhibitor's workspace and Organizer · Vouchers of the Social Pin Dashboard design, to D-74: S1 publish, S2 the exhibitor's vouchers, S3 use at the stand (no name on the scan), S4 the organizer hides, S5 visitors find and save · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers on D-74 folded in: S1 a voucher ends no later than the event, and a live voucher can't be edited, only ended and replaced (S2); S5 only registered people see vouchers, never the public page; S4 turning the module off hides them, the counts stay in reports; the D-74 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-58 Vouchers Frontend Requirements]]: S1 Ends no later than the event, no Edit; S4 the module off hides vouchers, counts stay; S5 registered people only. For /frontend

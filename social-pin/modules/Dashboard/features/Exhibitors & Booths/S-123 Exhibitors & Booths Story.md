@@ -11,28 +11,18 @@ approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-51 Event Analytics & Reports", "F-23 Events During"]
-related: ["D-52 Each stand team member gets their own Event Ring and pass", "D-51 A lead is someone who connected or met", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-15 Companies", "S-121 Tickets & Registration Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor"]
+related: ["D-52 Each stand team member gets their own Event Ring and pass", "D-51 A lead is someone who connected or met", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-15 Companies", "S-121 Tickets & Registration Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor", "D-74 Exhibitors publish vouchers, staff scan them", "D-75 Three team roles across all company events", "D-78 Licences in the first release", "F-60 Exhibitor Workspace", "S-131 Exhibitor Workspace Story", "F-61 Vouchers", "S-132 Vouchers Story", "S-129 Licences Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Exhibitors & Booths · User Story
 
-> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): S14: a product enquiry is not a lead, and enquiries come later; S4: products live at company level and are reused. For /pm
+**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled, brought to the licence limits, vouchers and the owner's answers 2026-12-22; S7–S17 added 2026-12-09, waiting for approval; S14's enquiries and S15 later) · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S5: the organizer's Owner and Staff add and change lounges. For /pm
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): An exhibitor invitation can't be accepted at the exhibitor limit; the organizer is told. For /pm
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): exhibitor invitations stop at the licence's exhibitor limit, with a warning to the owner at 80% (F-62). For /pm
-
-> ⚠ Affected by [[D-74 Exhibitors publish vouchers, staff scan them]] (2026-12-22): exhibitor vouchers (new feature): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only
-
-**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled; S7–S17 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]
-
-The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets into each lounge, and asks every exhibitor for the files the event needs. The exhibitor's own tools stay in [[F-24 Exhibitor]], and what visitors see during the event (exhibitors list, floor map, catalogue, lounges) in [[F-23 Events During]] (s54, s55, s57, s58); this is the organizer's side of both. Each stand team member is registered as an exhibitor of the event, with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]). The screens are Organizer · Exhibitors & booths and Exhibitor dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
+The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets into each lounge, and asks every exhibitor for the files the event needs. The exhibitor's own tools stay in [[F-24 Exhibitor]] in the app and in its web workspace, [[F-60 Exhibitor Workspace]] ([[S-131 Exhibitor Workspace Story]]); exhibitors' vouchers, and the organizer's view that hides one, are [[F-61 Vouchers]] ([[S-132 Vouchers Story]], [[D-74 Exhibitors publish vouchers, staff scan them]]); what visitors see during the event (exhibitors list, floor map, catalogue, lounges) in [[F-23 Events During]] (s54, s55, s57, s58); this is the organizer's side of both. Each stand team member is registered as an exhibitor of the event, with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]). Exhibitors count on the organizer's licence: it sets how many the company may have across its events ([[D-78 Licences in the first release]], [[S-129 Licences Story|Licences · S2–S3]]). The screens are Organizer · Exhibitors & booths and Exhibitor dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
 ## Persona
 
@@ -48,7 +38,8 @@ Acceptance criteria:
 - [ ] "Exhibitors and booths" · "Exhibitors are Social Pin companies. What they put in the catalogue shows in the app only after you approve it." · **Invite an exhibitor**.
 - [ ] Tabs **Exhibitors**, **Floor map**, **Catalogue** (with "· {n} to review"), **Lounges**, **File requests** (with "· {n} missing"); count tiles above them.
 - [ ] The table: Company (initial and name), Booth (for example "A1 · A2", or Not assigned), Stand team (a count), Booth payment (Paid · simulated, Free booth, Not paid yet), State (Invited, Setting up, Declined, and ready once set up).
-- [ ] The stand team is the exhibitor's to manage in the app ([[F-24 Exhibitor]]); here it is a count.
+- [ ] The stand team is the exhibitor's to manage, in the app ([[F-24 Exhibitor]]) or its workspace ([[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S7]]); here it is a count.
+- [ ] The exhibitors' vouchers are on their own screen, Organizer · Vouchers ([[S-132 Vouchers Story|Vouchers · S4]]), not on this one.
 - [ ] Not available yet: no route lists an event's exhibitors.
 
 ### S2 · Invite an exhibitor ([Organizer · Exhibitor dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgExhibitorDialogs))
@@ -62,7 +53,8 @@ Acceptance criteria:
 - [ ] **Files to ask for**: the event's file requests to tick (S6).
 - [ ] Cancel, **Send invitation**. The company shows as Invited until its owner accepts, then Setting up.
 - [ ] The Exhibitor ticket level sends a company here rather than to a checkout ([[S-121 Tickets & Registration Story|Tickets & Registration · S1]]).
-- [ ] Not available yet: no route invites an exhibitor; the exhibitor's side of the invitation is [[F-24 Exhibitor]]'s.
+- [ ] **The licence's exhibitor limit** ([[D-78 Licences in the first release]]): an exhibitor counts once it accepts. Once the limit is reached, **an invitation can't be accepted**: the company is told the event can't take more exhibitors now, and **the organizer is told** in the Dashboard ("{company} couldn't accept: your licence's exhibitor limit is reached.") with a link to the licence ([[S-129 Licences Story|Licences · S3–S4]]). The owner is warned at 80% and 100%.
+- [ ] Not available yet: no route invites an exhibitor; the exhibitor's side of the invitation is [[F-24 Exhibitor]]'s and [[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S3]]'s.
 
 ### S3 · Floor map and booths ([Organizer · Exhibitors & booths](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgExhibitors), [Organizer · Exhibitor dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgExhibitorDialogs))
 
@@ -84,14 +76,16 @@ Acceptance criteria:
 - [ ] **Approve** → "Approved · shows in the app".
 - [ ] **Send back** opens "Send back "{item}"?" with **What to change** · "{exhibitor} sees this in the app. It stays out of the catalogue until you approve it." Cancel, Send back → "Sent back to the exhibitor".
 - [ ] An item shows in the app's catalogue ([[F-23 Events During]], s58) only once approved ([[F-49 Exhibitors & Booths]], product rules).
+- [ ] **Products live at company level** and are reused across the company's events; the review is per event: approving one here shows it at this event only, and an exhibitor who edits an approved product sends it back for review at each event that shows it ([[D-51 A lead is someone who connected or met]], *Answered since*; [[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S6, S9]]).
 - [ ] Not available yet.
 
 ### S5 · Lounges ([Organizer · Exhibitors & booths](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgExhibitors))
 
-**As an** organizer **I want** to see each lounge and who gets in **so that** the door and the app agree on it.
+**As an** organizer **I want** to set up each lounge and see who gets in **so that** the door and the app agree on it.
 
 Acceptance criteria:
 - [ ] The Lounges tab: each lounge with its name, when and where ("Both days · Level 2"), "Who gets in: {levels}" and how it is bought ("Not sold separately", or "Upgrade in the app: $100 from Visitor").
+- [ ] **+ Add a lounge**, and **Edit** or **Remove** on each: name, days, place, the ticket levels that get in. The organizer's **Owner** and **Staff** add and change lounges; a Door scanner does not ([[D-75 Three team roles across all company events]]).
 - [ ] Who gets in follows what each ticket level includes ([[S-121 Tickets & Registration Story|Tickets & Registration · S2]]).
 - [ ] Not available yet.
 
@@ -106,7 +100,7 @@ Acceptance criteria:
 - [ ] "An exhibitor still at Invited is asked once it accepts."
 - [ ] Not available yet: no route, and the exhibitor's upload in the app is [[F-24 Exhibitor]]'s.
 
-S7 to S17 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): trade-show tools that Swapcard, Cvent and the SGI Mena show app offer, and a product catalogue visitors can browse. The exhibitor's own web area (profile, catalogue, stand team, tasks) is the Exhibitor Workspace feature the owner has yet to create; this is the organizer's side. No screens are designed for them yet.
+S7 to S17 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): trade-show tools that Swapcard, Cvent and the SGI Mena show app offer, and a product catalogue visitors can browse. The exhibitor's own web area (profile, catalogue, stand team, tasks) is [[F-60 Exhibitor Workspace]] ([[S-131 Exhibitor Workspace Story]]), which already counts on applications (S7), booth packages and picking a booth (S8), staff passes (S10), sectors (S13) and profile completeness (S16); this is the organizer's side. No organizer screens are designed for them yet. **S14's enquiries and S15 are later** (Omar Fostok, 2026-12-22).
 
 ### S7 · Exhibitor applications
 
@@ -186,11 +180,12 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] **Product browsing**, switched on per event: visitors search approved items (S4) by product name, company, country and sector (S13) in the app ([[F-23 Events During]], s58).
-- [ ] **Make Enquiry**, an option: a button on each product; the exhibitor's stand team receives the enquiry with the product named ([[F-24 Exhibitor]]).
-- [ ] The organizer sees enquiries per exhibitor and per product as counts, never who asked.
+- [ ] **Later** (Omar Fostok, 2026-12-22; [[D-51 A lead is someone who connected or met]]): **Make Enquiry**, an option: a button on each product; the exhibitor's stand team receives the enquiry with the product named ([[F-24 Exhibitor]]). The organizer sees enquiries per exhibitor and per product as counts, never who asked. **An enquiry is not a lead**: it never adds the visitor to the exhibitor's leads.
 - [ ] Not available yet.
 
-### S15 · Featured products and home banners
+### S15 · Featured products and home banners · later
+
+> **Later**, not the MVP: sponsors and promotion come later (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to feature some products and show sponsor and premium exhibitor banners **so that** I can sell visibility.
 
@@ -226,13 +221,12 @@ Acceptance criteria:
 
 ## Rules the backend already enforces
 
-None yet: no backend work exists for this feature. The rules it must enforce: an exhibitor's catalogue item shows in the app only once approved ([[F-49 Exhibitors & Booths]]); each stand team member gets their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]); a lead is only someone who connected or met ([[D-51 A lead is someone who connected or met]], counted in [[F-51 Event Analytics & Reports]]).
+None yet: no backend work exists for this feature. The rules it must enforce: an exhibitor's catalogue item shows in the app only once approved ([[F-49 Exhibitors & Booths]]); each stand team member gets their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]); a lead is only someone who connected or met, never an enquiry ([[D-51 A lead is someone who connected or met]], counted in [[F-51 Event Analytics & Reports]]); exhibitors stop at the licence's exhibitor limit ([[D-78 Licences in the first release]]); vouchers follow [[D-74 Exhibitors publish vouchers, staff scan them]].
 
 ## Open questions
 
-- Who may add or change a lounge: the design shows the list only (S5).
-- Whether a product enquiry makes the visitor a lead for that booth, and what the exhibitor sees of them (S14): [[D-51 A lead is someone who connected or met]] says a lead is only someone who connected or met.
-- Whether an exhibitor's products live at company level and are reused across events, or belong to one event (S4, S14).
+- Answered 2026-12-22 by Omar Fostok: the organizer's Owner and Staff add and change lounges (S5, [[D-75 Three team roles across all company events]]); a product enquiry is not a lead, and enquiries come later (S14); products live at company level and are reused (S4, [[D-51 A lead is someone who connected or met]]); an invitation can't be accepted at the exhibitor limit and the organizer is told (S2, [[D-78 Licences in the first release]]).
+- Which of S7 to S13, S16 and S17 are in the first release. [[S-131 Exhibitor Workspace Story|Exhibitor Workspace]], approved, already counts on S7, S8, S10, S13 and S16; S9 task list, S11 pavilions, S12 zones and S17 the downloadable floor plan have no answer yet.
 
 ## Log
 
@@ -240,3 +234,5 @@ None yet: no backend work exists for this feature. The rules it must enforce: an
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
 - 2026-12-09 · S7 to S17 added from the Dynamic Event Model research: applications, booth packages, task list, staff passes, pavilions, zones, sectors, product browsing and enquiries, featured products and banners, profile completeness, downloadable floor plan; new scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-49 Exhibitors & Booths Frontend Requirements]]: S7-S17 added (applications, booth packages, task list, staff passes, pavilions, zones, sectors, product browsing and enquiries, featured products and banners, profile completeness, downloadable floor plan); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · brought to D-74, D-78 and the owner's answers: the intro links the exhibitor's workspace (F-60) and vouchers (F-61, D-74), and exhibitors count on the organizer's licence; S1 points to Organizer · Vouchers; S2 an invitation can't be accepted at the exhibitor limit and the organizer is told; S4 products at company level, reviewed per event; S5 Owner and Staff add and change lounges (D-75); S14's enquiries later and not a lead (D-51); S15 later (sponsors and promotion); the D-51, D-74, D-75 and both D-78 flags cleared. S7–S17 still wait for approval, with which of them are in the first release asked of the owner · `/pm`
+- 2026-12-22 · flagged [[FR-49 Exhibitors & Booths Frontend Requirements]]: S2 an invitation can't be accepted at the exhibitor limit and the organizer is told in the Dashboard; S4 products at company level, reviewed per event; S5 + Add a lounge, Edit, Remove; S14 enquiries and S15 later. For /frontend

@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-48 Attendees", "F-50 Check-in", "F-51 Event Analytics & Reports", "F-53 Event Page & Sharing", "F-55 Messages", "F-61 Vouchers"]
-related: ["D-67 One standard event, templates later", "D-77 Sub-events come later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before"]
+related: ["D-67 One standard event, templates later", "D-77 Sub-events come later", "D-79 Sub-events in the first release", "F-63 Sub-events", "S-130 Sub-events Story", "D-74 Exhibitors publish vouchers, staff scan them", "S-132 Vouchers Story", "S-122 Attendees Story", "S-124 Check-in Story", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before"]
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
@@ -20,13 +20,9 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Settings & Templates · User Story
 
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): Online, Hybrid and Self check-in are hidden in the first release; switching to Free RSVP confirms the people waiting and emails them; no password: Private means by link only. For /pm
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S1–S5 brought to the owner's answers and sub-events 2026-12-22) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
 
-> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): sub-events are in the first release: the Sub-events module is an MVP switch again (S4); F-63 holds the feature. For /pm
-
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
-
-Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event ([[D-55 One level of events only]]); sub-events come later, so in the first release an event is split only with its agenda ([[D-77 Sub-events come later]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
+Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event ([[D-55 One level of events only]]); since [[D-79 Sub-events in the first release]] it may hold sub-events, one level deep, through the Sub-events module ([[F-63 Sub-events]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
 
 **In the MVP:** S1 to S6. **Later** ([[D-67 One standard event, templates later]]): S7 templates and S8 copy, repeat and reuse.
 
@@ -52,10 +48,11 @@ Acceptance criteria:
   - **In person**: "A venue with an address. Floor map, booths and door entry are available."
   - **Online**: "A join link replaces the venue. There is no door, so joining counts as attending."
   - **Hybrid**: "Both at once. Each attendee is at the venue or online, with numbers side by side."
+  - **Online** and **Hybrid** are **hidden in the first release**: the parts they rely on, join links, recordings and online join tracking, come later ([[D-67 One standard event, templates later]]). Only In person is offered.
 - [ ] **Visibility** · "Who can find the event. Separate from Access: an event can be public to see and still need approval to join." The answers:
   - **Public in the app**: "Listed on the Events tab and reachable by link. Anyone can find it."
   - **Unlisted link**: "Not on the Events tab. Anyone with the link can open it."
-  - **Private**: "Only invited people can open it. A password can be added to the page."
+  - **Private**: "Only people with the link can open it." **Private means by link only, with no password** ([[D-67 One standard event, templates later]]); the design's "A password can be added to the page" is not built.
 - [ ] **Schedule** · "How the event sits in time. Decides how the agenda, capacity and guest lists are organized." The answers:
   - **One day**: "A single date with a start and an end time."
   - **Several days**: "One event across consecutive days. The agenda is split by day; a ticket covers one day or all."
@@ -64,7 +61,7 @@ Acceptance criteria:
   - **None**: "Nobody is checked. People walk in. Right for open events, markets and public talks."
   - **Guest-list tick-off**: "Staff search a name and mark it arrived. No pass, no camera. Up to a few hundred people."
   - **QR scan**: "Each attendee has a pass in the app and staff scan it. Right for paid and large events." (The pass or the downloadable badge, [[D-73 One downloadable event badge per registration]].)
-  - **Self check-in**: "One QR code at the door. Attendees scan it with the app. No staff needed."
+  - **Self check-in**: "One QR code at the door. Attendees scan it with the app. No staff needed." **Hidden in the first release**, with [[S-124 Check-in Story|Check-in · S6]] ([[D-67 One standard event, templates later]]).
 - [ ] **A new event starts as the standard event: Free RSVP, In person, Public in the app, One day, QR scan** ([[D-67 One standard event, templates later]]). The organizer changes any of them and only the ones that differ.
 - [ ] Not available yet: no route stores an event's settings.
 
@@ -76,18 +73,17 @@ Acceptance criteria:
 - [ ] **What your changes do**, beside the settings. With nothing changed: "Nothing changed yet. These are the saved answers. Pick another answer on the left to see what it switches on or off before you save."
 - [ ] Picking another answer lists its effects, each headed by the setting and the answer. Effects that remove something are marked as a warning; the others as information. The effects drawn:
   - **Access · Open**: "Registration form, Tickets and orders, Guest list and Meetings switch off. The {n} registrations and {n} orders are archived."
-  - **Access · Free RSVP**: "Tickets and orders switches off and leaves the sidebar. The {n} orders are archived. New people reserve with one tap."
+  - **Access · Free RSVP**: "Tickets and orders switches off and leaves the sidebar. The {n} orders are archived. New people reserve with one tap." From Approval required or with a waitlist, also: "The {n} people waiting are confirmed and emailed." ([[D-67 One standard event, templates later]], [[S-122 Attendees Story|Attendees · S8–S9]].)
   - **Access · Approval required**: "An approval queue appears on Guest list. New requests wait for you; payment is taken only when you approve."
   - **Access · Invite-only**: "Guest list gains an invited list with plus-ones. Only invited people can register from now on."
-  - **Format · Online**: "The venue, floor map and Exhibitors and booths switch off, and Products with them. A join link replaces the venue."
-  - **Format · Hybrid**: "Join links and recordings become available on sessions. Venue and online numbers show side by side."
+  - **Format · Online** and **Format · Hybrid**: not shown in the first release (S1).
   - **Visibility · Unlisted**: "The event leaves the app's Events tab. Its link keeps working for anyone who has it."
-  - **Visibility · Private**: "Only invited people can open the page. The share link stops working for everyone else."
+  - **Visibility · Private**: "The event leaves the app's Events tab. Only people with the link can open it." (How Private then differs from Unlisted is open, [[S-127 Event Page & Sharing Story|Event Page & Sharing]].)
   - **Schedule · One day**: "The agenda is no longer split by day, and tickets stop offering a single day."
   - **Schedule · No end date**: "The Event Ring, event mode and each visitor's code stay active until the person leaves or you close the event. Reminders go out only before the opening. The final report is prepared when you close it."
-  - **Entry · None**: "Check-in leaves the sidebar and the Door scanner role is removed from this event. {n} scanners lose access to it."
+  - **Entry · None**: "Check-in leaves the sidebar. Your {n} door scanners keep their role but have nothing to scan at this event." (In place of the design's "the Door scanner role is removed": the role stays, [[D-75 Three team roles across all company events]].)
   - **Entry · Tick-off**: "Check-in becomes a name search. Passes are no longer scanned."
-  - **Entry · Self check-in**: "Check-in gives you one door QR code to print. Attendees check themselves in."
+  - **Entry · Self check-in**: not shown in the first release (S1).
 - [ ] **Save changes** applies them; **Discard** puts back the saved answers.
 - [ ] Under the buttons: "A module that a setting switches off keeps its data. It is archived, never deleted, and comes back if you change the answer again." · **See the modules for this event →** (S4).
 - [ ] Not available yet.
@@ -101,6 +97,7 @@ Acceptance criteria:
 - [ ] Tightening access (moving down the list: Open, Free RSVP, Paid tickets, Approval required, Invite-only) adds the warning **Notice**: "This tightens access on a published event. A notice goes to the {n} people already registered."
 - [ ] The notice goes by email, as a change notice ([[S-128 Messages Story|Messages · S2]], [[D-71 Event messages go by email only]]).
 - [ ] People already registered keep their registration.
+- [ ] **Loosening access to Free RSVP confirms everyone waiting** (for approval or on the waitlist) **and emails them** that their place is confirmed ([[D-67 One standard event, templates later]]).
 - [ ] Not available yet.
 
 ### S4 · Modules ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
@@ -112,11 +109,11 @@ Acceptance criteria:
 - [ ] Modules are grouped as the sidebar is. Each row shows the module's name and a short line. Each module is one of three kinds:
   - **Always on**, with no switch: Details, Event page ([[F-53 Event Page & Sharing]]), Analytics and report ([[F-51 Event Analytics & Reports]]).
   - **Follows a setting**, locked, with the setting it follows: Registration form, Tickets and orders, Guest list and invites ("Follows Access", [[F-47 Tickets & Registration]], [[F-48 Attendees]]); Check-in and badges ("Follows Entry control", [[F-50 Check-in]]).
-  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events (later), Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings, Feedback and certificates.
+  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events ([[F-63 Sub-events]]), Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings, Feedback and certificates.
 - [ ] A module that needs another one which is off cannot be switched on and reads "Needs {module}, which is off": Speakers needs Agenda; Products and Vouchers need Exhibitors and booths; Meetings needs registration (Access is not Open).
 - [ ] **A new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on**; the organizer switches on the rest ([[D-67 One standard event, templates later]]). Agenda, Speakers, Exhibitors and booths, Products and Vouchers start off.
 - [ ] **The sidebar for this event** shows the result: only the modules that are on, in their groups.
-- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Meetings settings, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]]; Sub-events: [[D-77 Sub-events come later]]).
+- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Meetings settings, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]]). **Sub-events is offered** in the first release ([[D-79 Sub-events in the first release]], [[S-130 Sub-events Story]]), off on a new event.
 - [ ] Not available yet: no route stores which modules an event has on.
 
 ### S5 · Switching a module off ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
@@ -127,6 +124,7 @@ Acceptance criteria:
 - [ ] Switching off a module that holds data asks first: "Switch off {module}?" · "{what it holds, e.g. It holds 4 sessions.} Everything in it is archived, not deleted, and comes back if you switch it on again. {modules that need it} switch off with it." · **Switch off and archive** · **Keep it on**.
 - [ ] The modules that need it switch off with it (switching off Agenda switches off Speakers; Exhibitors and booths takes Products and Vouchers).
 - [ ] Switching it on again brings back what was archived.
+- [ ] Switching **Vouchers** off hides every voucher from the app and the stands at once; their saved and used counts stay in the reports ([[D-74 Exhibitors publish vouchers, staff scan them]], [[S-132 Vouchers Story|Vouchers]]).
 - [ ] A module that holds nothing switches off without asking.
 - [ ] A module that follows a setting cannot be switched here: **Change it in Event settings →** (S1).
 - [ ] Not available yet.
@@ -182,12 +180,12 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- Whether Online, Hybrid and Self check-in are offered in the MVP, since the parts they rely on are later: join links and recordings ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S14–S15]]), online join tracking ([[S-124 Check-in Story|Check-in · S12]]) and self check-in ([[S-124 Check-in Story|Check-in · S6]]).
-- Whether loosening access (for example from Approval required to Free RSVP) also tells the people waiting.
-- Whether a Private event's password (Visibility · Private) is in the MVP.
+- Answered 2026-12-22 by Omar Fostok on [[D-67 One standard event, templates later]]: Online, Hybrid and Self check-in are hidden in the first release (S1, S2); switching to Free RSVP confirms the people waiting and emails them (S2, S3); no password, Private means by link only (S1, S2). Sub-events is offered ([[D-79 Sub-events in the first release]], S4).
 
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-written` · written on Omar Fostok's word from Organizer · Event settings and Organizer · Modules of the Social Pin Dashboard design, to D-67, D-68, D-55 and D-69: S1 the five settings, S2 what a change does, S3 changes on a published event, S4 modules, S5 switching off and archiving, S6 a module's panel; S7 templates and S8 copy, repeat and reuse marked later · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-dec-22-answers` · S4: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages on (D-67's answer); Sub-events not offered, later (D-77); the intro no longer calls an event's parts sub-events; the D-67 and D-77 flags cleared; the status line reads approved. The story stays approved: the change records the owner's decisions · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-open-answers` · S1: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan, from D-67's answer; that open question removed; the D-67 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers folded in: Online, Hybrid and Self check-in hidden in the first release (S1, S2); Private by link only, no password (S1, S2); switching to Free RSVP confirms and emails the people waiting (S2, S3); Entry · None keeps the door scanners' role (D-75); Sub-events offered again (D-79, S4, intro); switching Vouchers off hides them, counts stay in reports (D-74, S5); the D-67 and D-79 flags cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: S2 Entry · None keeps the door scanners' role; Format Online and Hybrid and Self check-in not shown; Private by link only; S5 switching Vouchers off hides them, counts stay in reports; Sub-events offered. For /frontend

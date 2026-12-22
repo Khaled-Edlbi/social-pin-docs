@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-48 Attendees"]
-related: ["D-71 Event messages go by email only", "D-68 An event may have no end date", "D-75 Three team roles across all company events", "D-73 One downloadable event badge per registration", "S-120 Event Setup & Publishing Story", "S-126 Event Settings & Templates Story", "S-122 Attendees Story", "F-39 Notifications", "F-59 Feedback & Certificates"]
+related: ["D-71 Event messages go by email only", "D-68 An event may have no end date", "D-75 Three team roles across all company events", "D-73 One downloadable event badge per registration", "S-120 Event Setup & Publishing Story", "S-126 Event Settings & Templates Story", "S-122 Attendees Story", "F-39 Notifications", "F-59 Feedback & Certificates", "S-121 Tickets & Registration Story"]
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
@@ -20,9 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Messages · User Story
 
-> ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): The email service is the backend's choice, from a no-reply address with the organizer's name; the person's app language, English as fallback; Send me a test goes to the signed-in team member. For /pm
-
-**Feature:** [[F-55 Messages]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-54 Messages Frontend Requirements]] · **Backend Integration:** [[Messages Backend Integration]] · **Verified by:** [[Messages QA Backend]], [[Messages QA Frontend]]
+**Feature:** [[F-55 Messages]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S1 and S2 brought to the owner's answers 2026-12-22) · **Frontend Requirements:** [[FR-54 Messages Frontend Requirements]] · **Backend Integration:** [[Messages Backend Integration]] · **Verified by:** [[Messages QA Backend]], [[Messages QA Frontend]]
 
 Everything an event sends to people goes **by email only**: no push, no text message ([[D-71 Event messages go by email only]]). The event sends its own **automatic emails** (the confirmation, a change notice and the ones its access needs). It also sends **reminders** one day and one hour before it starts, which the organizer can change. The organizer can write to everyone or to one group, within a daily limit, and turn on a thank-you after the event. Reminders, the thank-you and the organizer's emails carry an unsubscribe line that cannot be removed. The organizer sees delivered counts, never who opened an email or who unsubscribed. The screen is Organizer · Messages on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, 1,248 registered). No route sends an event email yet, and the backend has no email sending for events.
 
@@ -47,6 +45,9 @@ Acceptance criteria:
   - **Pending approval**: "Only when Access is Approval required." · subject "We got your request for {event}" · "…Nothing is charged until you are approved." ([[S-122 Attendees Story|Attendees · S8]]).
   - **Declined**: "Only when Access is Approval required." · subject "About your request for {event}".
 - [ ] An email the event's settings do not use reads **Not used** and why ("This event uses Paid tickets.").
+- [ ] Three more go out on their own, with Social Pin's wording, from the owner's answers of 2026-12-22: the **refund** email when a ticket is refunded and the registration cancelled ([[S-122 Attendees Story|Attendees · S6]]); the **event cancelled** email to everyone registered ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S6]], [[S-121 Tickets & Registration Story|Tickets & Registration · S16]]); and the **place confirmed** email to the people waiting when access switches to Free RSVP ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S3]]). The design does not draw them: whether they are listed here with editable wording is for the frontend to show and the owner to approve.
+- [ ] **Who it is from**: every event email goes **from a no-reply address**, with **the organizer's name** as the sender's name. Which email service sends it is the backend's choice ([[D-71 Event messages go by email only]]).
+- [ ] **Language**: each email goes in **the person's app language**, or **English** when the app has none set. The organizer's own wording is sent as written.
 - [ ] Not available yet: no event email is sent.
 
 ### S2 · Edit an automatic email's wording ([Organizer · Messages](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgMessages))
@@ -56,7 +57,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] Picking an automatic email opens it on the right: its name and when it goes, **Subject**, **Message**.
 - [ ] **Fill-ins you can use**: {first name}, {event}, {ticket level}, {date and venue}; each is replaced for every person.
-- [ ] **Save wording** · **Send me a test** (to the person's own email) · **Put back Social Pin's wording**.
+- [ ] **Save wording** · **Send me a test** (to **the signed-in team member's own email**, never the company's, [[D-71 Event messages go by email only]]) · **Put back Social Pin's wording**.
 - [ ] The change notice is also what goes out when the organizer tightens access on a published event ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S3]]).
 - [ ] Not available yet.
 
@@ -120,11 +121,12 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- Which email service sends them, and from which address (the backend's choice; event emails do not use the app's push notifications, [[F-39 Notifications]]).
-- Whether the confirmation is sent in Arabic, English or the person's app language.
-- Whether "Send me a test" goes to the signed-in team member's email or the company's.
+- Answered 2026-12-22 by Omar Fostok on [[D-71 Event messages go by email only]]: the email service is the backend's choice, sent from a no-reply address with the organizer's name (S1); the person's app language, English as fallback (S1); the test goes to the signed-in team member (S2). Event emails still never use the app's push notifications ([[F-39 Notifications]]).
+- Whether the refund, event cancelled and place confirmed emails (S1) can have their wording edited like the others.
 
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-55-messages/S-128-written` · written on Omar Fostok's word from Organizer · Messages of the Social Pin Dashboard design, to D-71 and D-68: S1 automatic emails, S2 edit their wording, S3 reminders, S4 send an email, S5 follow-up, S6 unsubscribe · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-55-messages/S-128-dec-22-answers` · S4: every organizer email counts once toward the daily limit, whoever it goes to; S6: unsubscribing covers that event only, from D-71's answers; the D-71 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers on D-71 folded in: S1 every email from a no-reply address with the organizer's name, the service the backend's choice, in the person's app language with English as fallback, and the refund, event cancelled and place confirmed emails the other answers bring; S2 the test goes to the signed-in team member; the D-71 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-54 Messages Frontend Requirements]]: S1: three more automatic emails from the owner's answers (refund, event cancelled, place confirmed when access switches to Free RSVP); whether their wording is editable is open. For /frontend

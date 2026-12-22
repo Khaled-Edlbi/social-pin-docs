@@ -20,11 +20,9 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Organizers & Events Oversight · User Story
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3: the Licences list replaces the Organizers tab; Stop organizing becomes suspending the licence, which works like expiry: drafts stay, live events run to their end, nothing new is published. For /pm
+**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; S4's event with no end date, S1–S2's licence model and S3's Licences list 2026-12-22) · **Frontend Requirements:** [[FR-44 Organizers & Events Oversight Frontend Requirements]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]] · **Verified by:** [[Organizers & Events Oversight QA Backend]], [[Organizers & Events Oversight QA Frontend]]
 
-**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; S4's event with no end date and S1–S2's licence model 2026-12-22) · **Frontend Requirements:** [[FR-44 Organizers & Events Oversight Frontend Requirements]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]] · **Verified by:** [[Organizers & Events Oversight QA Backend]], [[Organizers & Events Oversight QA Frontend]]
-
-Social Pin staff decide which companies may organize events and keep watch over the events that run. Since [[D-78 Licences in the first release]], a company organizes under an **Events manager licence**: it asks for one with a plan and its business details, and can make drafts at once; a super admin verifies the business and grants the licence, with a reason kept in the audit trail, or asks for more details. Publishing and payouts wait for that check ([[D-42 An organizer is an approved company]]). The licence screens themselves are [[S-129 Licences Story|Licences]]; this story keeps the Organizers list and the events oversight. Staff can pause any published event or take it down for good, with a reason the organizer receives. The screens are Admin · Organizers and Admin · Events on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout). No backend route exists for any of it yet.
+Social Pin staff decide which companies may organize events and keep watch over the events that run. Since [[D-78 Licences in the first release]], a company organizes under an **Events manager licence**: it asks for one with a plan and its business details, and can make drafts at once; a super admin verifies the business and grants the licence, with a reason kept in the audit trail, or asks for more details. Publishing and payouts wait for that check ([[D-42 An organizer is an approved company]]). The licence screens themselves are [[S-129 Licences Story|Licences]], and their list takes the place of the Organizers tab; this story keeps the events oversight. Staff can pause any published event or take it down for good, with a reason the organizer receives. The screens are Admin · Organizers and Admin · Events on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout). No backend route exists for any of it yet.
 
 ## Persona
 
@@ -58,13 +56,14 @@ Acceptance criteria:
 - [ ] Super admin only, as S1, with an audit entry.
 - [ ] Not available yet: no route.
 
-### S3 · Organizers ([Admin · Organizers](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminOrganizers))
+### S3 · Organizers are the Licences list ([Admin · Licences](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminLicences))
 
-**As a** super admin **I want** the list of approved organizers **so that** I know who runs events and can stop one.
+**As a** super admin **I want** the companies that run events in one list, with a way to stop one **so that** I know who organizes and can act on a problem.
 
 Acceptance criteria:
-- [ ] The Organizers tab: Company, Approved (the date and the staff member who approved), Events (how many), Actions.
-- [ ] **Stop organizing** on a row. What it does to the company's draft and published events is not decided yet (Open questions); until then it is not built.
+- [ ] The **Licences list** of [[S-129 Licences Story|Licences · S7]] takes the place of the design's **Organizers** tab on Admin · Organizers, which is not built: a company organizes when it holds a licence ([[D-78 Licences in the first release]]).
+- [ ] **Stop organizing** becomes **Suspend the licence** ([[S-129 Licences Story|Licences · S11]]), with a reason kept in the audit trail and sent to the owner.
+- [ ] A suspended licence works like an ended one: the company's **drafts stay**, its **live events run to their end**, and **nothing new is published** until staff lift the suspension.
 - [ ] Not available yet: no route.
 
 ### S4 · Events oversight ([Admin · Events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminEvents))
@@ -90,7 +89,7 @@ Acceptance criteria:
 **As a** member of staff **I want** the number of organizers and published events among the platform totals **so that** I see the events side of Social Pin at a glance.
 
 Acceptance criteria:
-- [ ] The **Organizers** and **Published events** tiles of [[S-117 Operator Panel Story|Operator Panel · S1]] show the counts of S3 and S4.
+- [ ] The **Organizers** and **Published events** tiles of [[S-117 Operator Panel Story|Operator Panel · S1]] show the counts of S3 and S4: Organizers counts the companies with a live licence.
 - [ ] Counts only, like every other tile.
 - [ ] Not available yet: `GET /admin/stats` does not return them.
 
@@ -107,9 +106,8 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 ## Open questions
 
 - [[ND-54 Refund rules for paid tickets]]: decided 2026-12-04 as [[D-54 The organizer refunds in full until the event starts]]: a take-down refunds every paid order in full, automatically (S4).
-- What **Stop organizing** does to a company's draft and published events (S3).
 - What a company's request asks for: answered by [[D-78 Licences in the first release]] (a plan and the legal name, registration number, country and website).
-- S3: whether the Organizers tab stays beside Admin · Licences or the Licences list takes its place, and whether **Stop organizing** becomes suspending the licence ([[S-129 Licences Story|Licences · S11]]).
+- S3: answered 2026-12-22 on [[D-78 Licences in the first release]]: the Licences list replaces the Organizers tab; Stop organizing becomes suspending the licence, which works like expiry (drafts stay, live events run to their end, nothing new is published).
 
 ## Log
 
@@ -120,3 +118,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 - 2026-12-22 · flagged [[FR-44 Organizers & Events Oversight Frontend Requirements]]: S4: an event with no end date shows 'Since {date} · no end date' in Dates and stays open in the list until its organizer closes it (D-68). For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-written` · S1–S2 to the licence model of [[D-78 Licences in the first release]]: S1 is licence requests and business verification (grant, verify, ask for more details, decline) in place of approving organizer requests; S2 grants a licence without a request in place of making a company an organizer; the licence screens are [[S-129 Licences Story]]; the D-78 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · flagged [[FR-44 Organizers & Events Oversight Frontend Requirements]]: S1-S2 follow the licence model (D-78): staff grant, verify, ask for more details or decline licence requests, and grant a licence without a request, in place of Approve, Decline and Make a company an organizer; the licence screens are S-129. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · S3 from the owner's answers on [[D-78 Licences in the first release]]: the Licences list replaces the Organizers tab, Stop organizing becomes suspending the licence, which works like expiry; S5's Organizers tile counts companies with a live licence; the D-78 flag cleared. The story stays approved: the change records the owner's decision · `/pm`

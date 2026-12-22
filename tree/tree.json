@@ -11232,7 +11232,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17249,
+    "edges": 17271,
     "features": 60,
     "layerNotes": 242,
     "modules": 9,
@@ -50524,7 +50524,22 @@
     {
       "from": "feature:companies",
       "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "related",
       "to": "feature:delegated-admins"
+    },
+    {
+      "from": "feature:companies",
+      "kind": "related",
+      "to": "feature:licences"
     },
     {
       "from": "feature:companies",
@@ -97575,7 +97590,22 @@
     {
       "from": "story:attendees",
       "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
       "to": "decision:D-69"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "decision:D-78"
     },
     {
       "from": "story:attendees",
@@ -97586,6 +97616,16 @@
       "from": "story:attendees",
       "kind": "related",
       "to": "needs-decision:ND-54"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "story:check-in"
+    },
+    {
+      "from": "story:attendees",
+      "kind": "related",
+      "to": "story:event-settings"
     },
     {
       "from": "story:attendees",
@@ -97762,6 +97802,11 @@
     {
       "from": "story:check-in",
       "kind": "related",
+      "to": "decision:D-45"
+    },
+    {
+      "from": "story:check-in",
+      "kind": "related",
       "to": "decision:D-52"
     },
     {
@@ -97783,11 +97828,6 @@
       "from": "story:check-in",
       "kind": "related",
       "to": "feature:events-during"
-    },
-    {
-      "from": "story:check-in",
-      "kind": "related",
-      "to": "story:attendees"
     },
     {
       "from": "story:check-in",
@@ -97879,6 +97919,16 @@
     {
       "from": "story:companies",
       "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
+      "to": "feature:licences"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
       "to": "feature:organizer-account"
     },
     {
@@ -97890,6 +97940,16 @@
       "from": "story:companies",
       "kind": "related",
       "to": "project:ring-access-model"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
+      "to": "story:licences"
+    },
+    {
+      "from": "story:companies",
+      "kind": "related",
+      "to": "story:organizers-oversight"
     },
     {
       "from": "story:companies",
@@ -98791,6 +98851,11 @@
     {
       "from": "story:event-page",
       "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
       "to": "decision:D-69"
     },
     {
@@ -98802,6 +98867,16 @@
       "from": "story:event-page",
       "kind": "related",
       "to": "decision:D-72"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "decision:D-79"
     },
     {
       "from": "story:event-page",
@@ -98822,6 +98897,11 @@
       "from": "story:event-page",
       "kind": "related",
       "to": "story:event-setup"
+    },
+    {
+      "from": "story:event-page",
+      "kind": "related",
+      "to": "story:sub-events"
     },
     {
       "from": "story:event-ring-auto",
@@ -98881,6 +98961,11 @@
     {
       "from": "story:event-settings",
       "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
       "to": "decision:D-75"
     },
     {
@@ -98891,7 +98976,22 @@
     {
       "from": "story:event-settings",
       "kind": "related",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
       "to": "feature:events-before"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "feature:sub-events"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "story:check-in"
     },
     {
       "from": "story:event-settings",
@@ -98904,9 +99004,29 @@
       "to": "story:organizer-account"
     },
     {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "story:sub-events"
+    },
+    {
+      "from": "story:event-settings",
+      "kind": "related",
+      "to": "story:vouchers"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
       "from": "story:event-setup",
       "kind": "related",
       "to": "decision:D-45"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "decision:D-54"
     },
     {
       "from": "story:event-setup",
@@ -98926,6 +99046,11 @@
     {
       "from": "story:event-setup",
       "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
       "to": "feature:event-analytics"
     },
     {
@@ -98936,7 +99061,17 @@
     {
       "from": "story:event-setup",
       "kind": "related",
+      "to": "feature:licences"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
       "to": "feature:messages"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "story:licences"
     },
     {
       "from": "story:event-setup",
@@ -98947,6 +99082,11 @@
       "from": "story:event-setup",
       "kind": "related",
       "to": "story:organizers-oversight"
+    },
+    {
+      "from": "story:event-setup",
+      "kind": "related",
+      "to": "story:tickets-registration"
     },
     {
       "from": "story:events-before",
@@ -99191,6 +99331,21 @@
     {
       "from": "story:exhibitors-booths",
       "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
       "to": "feature:companies"
     },
     {
@@ -99201,12 +99356,32 @@
     {
       "from": "story:exhibitors-booths",
       "kind": "related",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "feature:vouchers"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
       "to": "story:event-setup"
     },
     {
       "from": "story:exhibitors-booths",
       "kind": "related",
+      "to": "story:licences"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
       "to": "story:tickets-registration"
+    },
+    {
+      "from": "story:exhibitors-booths",
+      "kind": "related",
+      "to": "story:vouchers"
     },
     {
       "from": "story:files",
@@ -99257,6 +99432,11 @@
       "from": "story:licences",
       "kind": "related",
       "to": "decision:D-78"
+    },
+    {
+      "from": "story:licences",
+      "kind": "related",
+      "to": "story:attendees"
     },
     {
       "from": "story:licences",
@@ -99324,6 +99504,11 @@
       "to": "story:event-setup"
     },
     {
+      "from": "story:messages",
+      "kind": "related",
+      "to": "story:tickets-registration"
+    },
+    {
       "from": "story:onboarding-imports",
       "kind": "related",
       "to": "decision:D-02"
@@ -99346,7 +99531,22 @@
     {
       "from": "story:operator-panel",
       "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "story:operator-panel",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "story:operator-panel",
+      "kind": "related",
       "to": "feature:audit-log"
+    },
+    {
+      "from": "story:operator-panel",
+      "kind": "related",
+      "to": "feature:licences"
     },
     {
       "from": "story:operator-panel",
@@ -100570,6 +100770,11 @@
     {
       "from": "story:sub-events",
       "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "story:sub-events",
+      "kind": "related",
       "to": "decision:D-70"
     },
     {
@@ -100585,12 +100790,7 @@
     {
       "from": "story:sub-events",
       "kind": "related",
-      "to": "story:event-page"
-    },
-    {
-      "from": "story:sub-events",
-      "kind": "related",
-      "to": "story:event-settings"
+      "to": "story:check-in"
     },
     {
       "from": "story:sub-events",
@@ -100645,6 +100845,16 @@
     {
       "from": "story:tickets-registration",
       "kind": "related",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "related",
       "to": "feature:gemma"
     },
     {
@@ -100655,12 +100865,12 @@
     {
       "from": "story:tickets-registration",
       "kind": "related",
-      "to": "story:event-setup"
+      "to": "story:events-before"
     },
     {
       "from": "story:tickets-registration",
       "kind": "related",
-      "to": "story:events-before"
+      "to": "story:licences"
     },
     {
       "from": "story:tickets-registration",
@@ -100735,12 +100945,7 @@
     {
       "from": "story:vouchers",
       "kind": "related",
-      "to": "story:event-settings"
-    },
-    {
-      "from": "story:vouchers",
-      "kind": "related",
-      "to": "story:exhibitors-booths"
+      "to": "story:event-page"
     },
     {
       "from": "story:widgets",
@@ -136432,11 +136637,6 @@
       "to": "story:events-during"
     },
     {
-      "from": "decision:D-68",
-      "kind": "wikilink",
-      "to": "story:sub-events"
-    },
-    {
       "from": "decision:D-69",
       "kind": "wikilink",
       "to": "feature:tickets-registration"
@@ -136527,11 +136727,6 @@
       "to": "story:exhibitor"
     },
     {
-      "from": "decision:D-74",
-      "kind": "wikilink",
-      "to": "story:exhibitors-booths"
-    },
-    {
       "from": "decision:D-75",
       "kind": "wikilink",
       "to": "feature:check-in"
@@ -136550,16 +136745,6 @@
       "from": "decision:D-75",
       "kind": "wikilink",
       "to": "frontend-requirements:operator-panel"
-    },
-    {
-      "from": "decision:D-75",
-      "kind": "wikilink",
-      "to": "story:exhibitors-booths"
-    },
-    {
-      "from": "decision:D-75",
-      "kind": "wikilink",
-      "to": "story:operator-panel"
     },
     {
       "from": "decision:D-76",
@@ -136585,26 +136770,6 @@
       "from": "decision:D-78",
       "kind": "wikilink",
       "to": "feature:tickets-registration"
-    },
-    {
-      "from": "decision:D-78",
-      "kind": "wikilink",
-      "to": "story:companies"
-    },
-    {
-      "from": "decision:D-78",
-      "kind": "wikilink",
-      "to": "story:event-setup"
-    },
-    {
-      "from": "decision:D-78",
-      "kind": "wikilink",
-      "to": "story:exhibitors-booths"
-    },
-    {
-      "from": "decision:D-78",
-      "kind": "wikilink",
-      "to": "story:tickets-registration"
     },
     {
       "from": "decision:D-79",
@@ -136635,16 +136800,6 @@
       "from": "decision:D-79",
       "kind": "wikilink",
       "to": "frontend-requirements:tickets-registration"
-    },
-    {
-      "from": "decision:D-79",
-      "kind": "wikilink",
-      "to": "story:event-page"
-    },
-    {
-      "from": "decision:D-79",
-      "kind": "wikilink",
-      "to": "story:event-settings"
     },
     {
       "from": "feature:account",
@@ -136790,16 +136945,6 @@
       "from": "feature:companies",
       "kind": "wikilink",
       "to": "decision:D-18"
-    },
-    {
-      "from": "feature:companies",
-      "kind": "wikilink",
-      "to": "decision:D-42"
-    },
-    {
-      "from": "feature:companies",
-      "kind": "wikilink",
-      "to": "decision:D-78"
     },
     {
       "from": "feature:companies",
@@ -142464,11 +142609,6 @@
     {
       "from": "story:event-settings",
       "kind": "wikilink",
-      "to": "decision:D-74"
-    },
-    {
-      "from": "story:event-settings",
-      "kind": "wikilink",
       "to": "feature:attendees"
     },
     {
@@ -142529,22 +142669,7 @@
     {
       "from": "story:event-settings",
       "kind": "wikilink",
-      "to": "story:attendees"
-    },
-    {
-      "from": "story:event-settings",
-      "kind": "wikilink",
-      "to": "story:check-in"
-    },
-    {
-      "from": "story:event-settings",
-      "kind": "wikilink",
       "to": "story:tickets-registration"
-    },
-    {
-      "from": "story:event-setup",
-      "kind": "wikilink",
-      "to": "backend-delivery:organizer-account"
     },
     {
       "from": "story:event-setup",
@@ -142690,21 +142815,6 @@
       "from": "story:interests",
       "kind": "wikilink",
       "to": "feature:gemma"
-    },
-    {
-      "from": "story:licences",
-      "kind": "wikilink",
-      "to": "story:event-setup"
-    },
-    {
-      "from": "story:licences",
-      "kind": "wikilink",
-      "to": "story:exhibitors-booths"
-    },
-    {
-      "from": "story:licences",
-      "kind": "wikilink",
-      "to": "story:tickets-registration"
     },
     {
       "from": "story:linked-accounts",
@@ -142922,11 +143032,6 @@
       "to": "feature:events-before"
     },
     {
-      "from": "story:sub-events",
-      "kind": "wikilink",
-      "to": "story:check-in"
-    },
-    {
       "from": "story:subscription",
       "kind": "wikilink",
       "to": "feature:badge-qr"
@@ -142955,6 +143060,11 @@
       "from": "story:tickets-registration",
       "kind": "wikilink",
       "to": "backend-delivery:payments"
+    },
+    {
+      "from": "story:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-67"
     },
     {
       "from": "story:tickets-registration",
@@ -149571,6 +149681,7 @@
         "decision:D-30",
         "backend-delivery:check-in",
         "backend-delivery:event-setup",
+        "story:event-setup",
         "story:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-integration:organizer-account",
@@ -160601,6 +160712,7 @@
       "priority": null,
       "related": [
         "feature:licences",
+        "feature:companies",
         "needs-decision:ND-76",
         "needs-decision:ND-78",
         "needs-decision:ND-42",
@@ -160904,6 +161016,7 @@
         "story:payments",
         "frontend-requirements:attendees",
         "story:attendees",
+        "story:check-in",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
         "frontend-requirements:event-setup",
@@ -161608,6 +161721,7 @@
         "backend-delivery:attendees",
         "frontend-requirements:attendees",
         "story:attendees",
+        "story:event-setup",
         "backend-delivery:organizers-oversight",
         "frontend-requirements:organizers-oversight",
         "story:organizers-oversight",
@@ -162564,7 +162678,9 @@
         "needs-decision:ND-77",
         "feature:organizer-account",
         "decision:D-77",
+        "story:attendees",
         "story:event-analytics",
+        "story:event-page",
         "frontend-requirements:event-settings",
         "story:event-settings",
         "frontend-requirements:event-setup",
@@ -162651,7 +162767,8 @@
         "frontend-requirements:messages",
         "story:messages",
         "frontend-requirements:organizers-oversight",
-        "story:organizers-oversight"
+        "story:organizers-oversight",
+        "story:sub-events"
       ],
       "release": null,
       "resolution": null,
@@ -162843,10 +162960,12 @@
         "decision:D-68",
         "decision:D-70",
         "feature:organizer-account",
+        "story:attendees",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
         "frontend-requirements:messages",
-        "story:messages"
+        "story:messages",
+        "story:tickets-registration"
       ],
       "release": null,
       "resolution": null,
@@ -163037,8 +163156,11 @@
         "feature:vouchers",
         "needs-decision:ND-74",
         "decision:D-73",
+        "story:event-page",
         "frontend-requirements:event-settings",
+        "story:event-settings",
         "story:exhibitor-workspace",
+        "story:exhibitors-booths",
         "frontend-requirements:vouchers",
         "story:vouchers"
       ],
@@ -163108,10 +163230,12 @@
         "story:event-settings",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
+        "story:exhibitors-booths",
         "frontend-requirements:licences",
         "story:licences",
         "frontend-requirements:messages",
         "story:messages",
+        "story:operator-panel",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:sub-events",
@@ -163314,20 +163438,27 @@
       "priority": null,
       "related": [
         "feature:licences",
+        "feature:companies",
         "decision:D-42",
         "decision:D-76",
         "needs-decision:ND-78",
         "needs-decision:ND-76",
         "decision:D-44",
+        "story:attendees",
+        "story:event-setup",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
+        "story:exhibitors-booths",
         "frontend-requirements:licences",
         "story:licences",
         "frontend-requirements:operator-panel",
+        "story:operator-panel",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:organizers-oversight",
-        "story:organizers-oversight"
+        "story:organizers-oversight",
+        "story:tickets-registration",
+        "story:companies"
       ],
       "release": null,
       "resolution": null,
@@ -163399,6 +163530,8 @@
         "needs-decision:ND-79",
         "needs-decision:ND-77",
         "decision:D-45",
+        "story:event-page",
+        "story:event-settings",
         "frontend-requirements:sub-events",
         "story:sub-events"
       ],
@@ -164301,6 +164434,9 @@
         "feature:sponsors",
         "feature:exhibitor",
         "feature:ring-members",
+        "decision:D-42",
+        "decision:D-78",
+        "feature:licences",
         "feature:ring-invitations",
         "feature:delegated-admins",
         "feature:rings",
@@ -164353,7 +164489,7 @@
         "s73"
       ],
       "status": null,
-      "summary": "My companies (s72) and company detail (s73): the member's side is on the API (GET /businesses/mine, GET /businesses/:id, POST /businesses/:id/leave, POST /businesses/:id/organizer-request, BI-21…",
+      "summary": "My companies (s72) and company detail (s73): the member's side is on the API (GET /businesses/mine, GET /businesses/:id, POST /businesses/:id/leave, BI-21 Companies Backend Integration); nothing…",
       "tags": [
         "feature",
         "module/shared-rings",
@@ -164363,7 +164499,7 @@
       "task": null,
       "title": "F-15 Companies",
       "unmet": [],
-      "updated": "2026-12-02"
+      "updated": "2026-12-22"
     },
     "feature:connections": {
       "affects": [],
@@ -165792,6 +165928,7 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:vouchers",
+        "story:exhibitors-booths",
         "story:vouchers"
       ],
       "release": "mvp",
@@ -166306,8 +166443,12 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "feature:companies",
+        "story:event-setup",
+        "story:operator-panel",
         "story:organizer-account",
-        "story:organizers-oversight"
+        "story:organizers-oversight",
+        "story:companies"
       ],
       "release": "mvp",
       "resolution": null,
@@ -168231,7 +168372,8 @@
         "feature:events-before",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:event-settings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -168586,7 +168728,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "story:exhibitors-booths"
       ],
       "release": "mvp",
       "resolution": null,
@@ -199450,8 +199593,13 @@
         "needs-decision:ND-54",
         "story:tickets-registration",
         "decision:D-54",
+        "decision:D-71",
+        "decision:D-78",
+        "decision:D-67",
         "story:check-in",
+        "story:event-settings",
         "story:event-analytics",
+        "story:licences",
         "story:messages",
         "story:sub-events"
       ],
@@ -199846,6 +199994,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "story:attendees",
         "backend-delivery:check-in",
         "frontend-requirements:check-in",
         "decision:D-73",
@@ -199854,10 +200003,12 @@
         "decision:D-43",
         "decision:D-52",
         "story:operator-panel",
-        "story:attendees",
         "feature:events-during",
         "story:organizer-account",
-        "story:event-analytics"
+        "decision:D-45",
+        "story:event-analytics",
+        "story:event-settings",
+        "story:sub-events"
       ],
       "release": "mvp",
       "resolution": null,
@@ -200112,6 +200263,10 @@
         "decision:D-35",
         "decision:D-36",
         "decision:D-42",
+        "decision:D-78",
+        "feature:licences",
+        "story:licences",
+        "story:organizers-oversight",
         "feature:organizers-oversight",
         "feature:organizer-account",
         "backend-integration:ring-invitations",
@@ -200160,7 +200315,7 @@
       "task": null,
       "title": "S-29 Companies Story",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-22"
     },
     "story:connections": {
       "affects": [
@@ -201092,7 +201247,11 @@
         "story:event-settings",
         "feature:exhibitors-booths",
         "feature:sponsors",
-        "story:sub-events"
+        "decision:D-79",
+        "story:sub-events",
+        "decision:D-74",
+        "decision:D-67",
+        "story:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -201251,10 +201410,17 @@
       "pending": [],
       "priority": null,
       "related": [
+        "story:attendees",
         "story:event-page",
         "frontend-requirements:event-settings",
         "decision:D-67",
         "decision:D-77",
+        "decision:D-79",
+        "feature:sub-events",
+        "story:sub-events",
+        "decision:D-74",
+        "story:vouchers",
+        "story:check-in",
         "decision:D-68",
         "decision:D-55",
         "decision:D-69",
@@ -201263,9 +201429,7 @@
         "story:event-setup",
         "story:organizer-account",
         "feature:events-before",
-        "story:messages",
-        "story:sub-events",
-        "story:vouchers"
+        "story:messages"
       ],
       "release": "mvp",
       "resolution": null,
@@ -201337,17 +201501,22 @@
         "feature:event-analytics",
         "story:organizer-account",
         "feature:messages",
+        "decision:D-78",
+        "feature:licences",
+        "story:licences",
+        "decision:D-54",
+        "backend-delivery:organizer-account",
+        "story:tickets-registration",
         "story:exhibitors-booths",
         "story:messages",
-        "story:sub-events",
-        "story:tickets-registration"
+        "story:sub-events"
       ],
       "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
       "status": "approved",
-      "summary": "An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. Every event starts as the same standard event (D-67 One standard…",
+      "summary": "The events team of a company that holds an Events manager licence, or has asked for one, creates an event and makes it ready (D-78 Licences in the first release, Licences): its details and cover,…",
       "tags": [
         "story",
         "story/approved",
@@ -201738,7 +201907,13 @@
         "story:tickets-registration",
         "story:event-setup",
         "feature:exhibitor",
-        "story:vouchers"
+        "decision:D-74",
+        "decision:D-75",
+        "decision:D-78",
+        "feature:exhibitor-workspace",
+        "feature:vouchers",
+        "story:vouchers",
+        "story:licences"
       ],
       "release": "mvp",
       "resolution": null,
@@ -201755,7 +201930,7 @@
       "task": null,
       "title": "S-123 Exhibitors & Booths Story",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "story:feedback-certificates": {
       "affects": [],
@@ -202068,7 +202243,9 @@
       "pending": [],
       "priority": "high",
       "related": [
+        "story:event-setup",
         "story:exhibitor-workspace",
+        "story:exhibitors-booths",
         "frontend-requirements:licences",
         "decision:D-78",
         "decision:D-42",
@@ -202077,7 +202254,10 @@
         "story:organizers-oversight",
         "story:organizer-account",
         "story:operator-panel",
-        "frontend-requirements:operator-panel"
+        "story:attendees",
+        "frontend-requirements:operator-panel",
+        "story:tickets-registration",
+        "story:companies"
       ],
       "release": "mvp",
       "resolution": null,
@@ -202327,7 +202507,8 @@
         "story:event-settings",
         "story:attendees",
         "feature:notifications",
-        "feature:feedback-certificates"
+        "feature:feedback-certificates",
+        "story:tickets-registration"
       ],
       "release": "mvp",
       "resolution": null,
@@ -202534,6 +202715,9 @@
         "feature:organizer-account",
         "decision:D-42",
         "decision:D-52",
+        "decision:D-78",
+        "decision:D-75",
+        "feature:licences",
         "story:organizer-account",
         "story:organizers-oversight",
         "qa-frontend:account"
@@ -202553,7 +202737,7 @@
       "task": null,
       "title": "S-117 Operator Panel Story",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "story:organizer-account": {
       "affects": [
@@ -202695,7 +202879,8 @@
         "feature:payments",
         "decision:D-68",
         "decision:D-78",
-        "feature:licences"
+        "feature:licences",
+        "story:companies"
       ],
       "release": "mvp",
       "resolution": null,
@@ -204016,15 +204201,17 @@
       "pending": [],
       "priority": "high",
       "related": [
+        "story:event-page",
+        "story:event-settings",
         "frontend-requirements:sub-events",
         "decision:D-79",
         "decision:D-55",
         "decision:D-45",
         "decision:D-70",
         "story:event-setup",
-        "story:event-settings",
-        "story:event-page",
-        "story:attendees"
+        "story:attendees",
+        "decision:D-68",
+        "story:check-in"
       ],
       "release": "mvp",
       "resolution": null,
@@ -204150,17 +204337,21 @@
       "related": [
         "needs-decision:ND-54",
         "story:attendees",
+        "story:event-setup",
         "story:exhibitors-booths",
+        "story:messages",
         "backend-delivery:tickets-registration",
         "frontend-requirements:tickets-registration",
         "decision:D-69",
+        "decision:D-78",
+        "story:licences",
+        "decision:D-71",
         "feature:gemma",
         "decision:D-44",
         "decision:D-53",
         "decision:D-43",
         "story:payments",
         "story:events-before",
-        "story:event-setup",
         "feature:payments",
         "decision:D-54"
       ],
@@ -204327,16 +204518,17 @@
       "pending": [],
       "priority": null,
       "related": [
+        "story:event-settings",
         "story:exhibitor-workspace",
+        "story:exhibitors-booths",
         "frontend-requirements:vouchers",
         "decision:D-74",
         "decision:D-75",
-        "story:exhibitors-booths",
-        "story:event-settings",
         "story:event-analytics",
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
-        "feature:event-settings"
+        "feature:event-settings",
+        "story:event-page"
       ],
       "release": "mvp",
       "resolution": null,

@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-47 Tickets & Registration", "F-49 Exhibitors & Booths", "F-22 Events Before"]
-related: ["D-45 Each attendee owns their own Event Ring", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-70 Speakers without a Pin get a private invitation", "S-118 Organizers & Events Oversight Story", "F-21 Event Ring Auto-creation", "F-51 Event Analytics & Reports", "S-119 Organizer Account & Team Story", "F-55 Messages"]
+related: ["D-45 Each attendee owns their own Event Ring", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-70 Speakers without a Pin get a private invitation", "S-118 Organizers & Events Oversight Story", "F-21 Event Ring Auto-creation", "F-51 Event Analytics & Reports", "S-119 Organizer Account & Team Story", "F-55 Messages", "D-78 Licences in the first release", "F-62 Licences", "S-129 Licences Story", "D-54 The organizer refunds in full until the event starts", "BD-45 Organizer Account & Team Backend Delivery", "S-121 Tickets & Registration Story"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
@@ -20,23 +20,15 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Setup & Publishing · User Story
 
-> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): S16: a closed event can't be reopened. For /pm
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S8 first approved 2026-12-04 by khaled; S2, S3, S5, S6, S8 and S16 for the 22 Dec decisions; S2, S6, S7 and S16 brought to the licence model and the owner's answers 2026-12-22; S9–S15 later) · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
 
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): S6: Unpublish only while nobody is registered, otherwise Cancel event with an email to everyone; S7: a paused event can be edited, not published or unpublished. For /pm
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): publishing waits for a granted licence, stops at the plan's event limit and after the licence ends; drafts are always allowed (F-62). For /pm
-
-> ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): F-45 added a nullable events.business_id (on the backend branch, not on main) so an organizer company can count its events; events belong to a person today (organizer_id). Event Setup should confirm that an event belongs to its organizer company this way and set it on create. For /pm
-
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S8 first approved 2026-12-04 by khaled; S2, S3, S5, S6, S8 and S16 for the 22 Dec decisions; S9–S15 later) · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
-
-An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. Every event starts as the same standard event ([[D-67 One standard event, templates later]]); its settings and modules are [[F-52 Event Settings & Templates]]'s. An event is a **draft** only the team sees, **published** on the app's Events tab ([[F-22 Events Before]]), or **ended**, when it can be read but no longer changed. An event may have **no end date**: it then stays open until the organizer closes it ([[D-68 An event may have no end date]]). Staff may pause it or take it down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]), and every screen of the event says so. The screens are Organizer · Events, Event setup, Event dialogs, Speakers, Event with no end date and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
+The events team of a company that holds an Events manager licence, or has asked for one, creates an event and makes it ready ([[D-78 Licences in the first release]], [[S-129 Licences Story|Licences]]): its details and cover, dates and venue, agenda and speakers. Every event starts as the same standard event ([[D-67 One standard event, templates later]]); its settings and modules are [[F-52 Event Settings & Templates]]'s. An event is a **draft** only the team sees, **published** on the app's Events tab ([[F-22 Events Before]]), or **ended**, when it can be read but no longer changed. An event may have **no end date**: it then stays open until the organizer closes it ([[D-68 An event may have no end date]]). Staff may pause it or take it down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]), and every screen of the event says so. The screens are Organizer · Events, Event setup, Event dialogs, Speakers, Event with no end date and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
 **In the MVP:** S1 to S8 and S16. **Later** (Omar Fostok, 2026-12-22): S9 to S15, the call for speakers, review, the speaker portal, session sign-up, join links and recordings.
 
 ## Persona
 
-The **owner** or a **staff** member of an approved organizer's events team ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]), at a desk, weeks before the event (TechSummit Ltd setting up TechSummit '26), on the first day after approval with nothing yet (Acme Studio), or running a programme with no end date (City Programme Co and its Damascus City Programme).
+The **owner** or a **staff** member of a licensed company's events team ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]), at a desk, weeks before the event (TechSummit Ltd setting up TechSummit '26), on the first day after asking for a licence with nothing yet (Acme Studio), or running a programme with no end date (City Programme Co and its Damascus City Programme).
 
 ## Stories
 
@@ -58,7 +50,9 @@ Acceptance criteria:
 - [ ] **Create event** opens "Create an event" · "It starts as a draft only your team sees. Tickets, agenda and exhibitors come next." No template to pick: every event starts as the standard event ([[D-67 One standard event, templates later]]).
 - [ ] Event name, Starts, Ends, Venue, City; **Cover image**, optional: "Until there is one, the app shows the event's initials." · Cancel, **Create draft**, which opens its setup (S3).
 - [ ] A **No end date** switch beside Ends: "Stays open until you close it. Switch off to set an end date." With it on, Ends is not asked ([[D-68 An event may have no end date]]).
-- [ ] **No events yet** (a newly approved company): "{company} can organize events now. Create your first one; it stays a draft until you publish it." · **Create event** · "Or give your team their roles first" (to Team).
+- [ ] **No events yet** (a company that has just asked for a licence, or just been granted one): "{company} can create events now. Create your first one; it stays a draft until you publish it." · **Create event** · "Or give your team their roles first" (to Team). While the licence is not granted or the business not verified, the line under it says so: "You can publish once Social Pin grants your licence and verifies your business." ([[S-129 Licences Story|Licences · S5]]). This replaces the design's "a newly approved company".
+- [ ] A draft can always be created, whatever the licence's state ([[D-78 Licences in the first release]]).
+- [ ] The event **belongs to the company**, not to the team member who created it, and counts on the company's licence. The backend built so far adds a company to the event for this ([[BD-45 Organizer Account & Team Backend Delivery]], `events.business_id`, on a backend branch, not on main); it is set on create.
 - [ ] Not available yet: no route creates an event.
 
 ### S3 · Details, dates and venue ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup), [Organizer · Event with no end date](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOpenEvent))
@@ -107,7 +101,10 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] **Ready to publish**, one line per module that is on, each with where it stands and a link to its screen: **Details, dates and venue** (S3, "Done"); **Tickets** ("{n} levels, {n} free", [[F-47 Tickets & Registration]]); **Registration form** ("The same for every event", [[D-69 One registration form for every event]]); **Messages** ("Confirmation and {n} reminders, by email", [[F-55 Messages]]); **Exhibitors and booths** ("{n} of {n} booths assigned (optional)", [[F-49 Exhibitors & Booths]]); **Door scanners** ("{n} team members can scan", Team, [[F-45 Organizer Account & Team]]).
 - [ ] A module that is off has no line ([[F-52 Event Settings & Templates]]).
-- [ ] **Publish** puts the event on the app's Events tab; **Unpublish** takes it off and makes it a draft again.
+- [ ] A **Licence** line: the plan and the events used of the limit ("Starter · 2 of 3 events"), and whether the business is verified ([[S-129 Licences Story|Licences · S2]]).
+- [ ] **Publish** puts the event on the app's Events tab. It waits for a **granted licence** and a **verified business**, stops at the plan's **event limit**, and is refused while the licence is **suspended or ended**; the line then says which ([[D-78 Licences in the first release]], [[S-129 Licences Story|Licences · S3, S6, S11]]).
+- [ ] **Unpublish** is offered only while **nobody is registered**: it takes the event off the app and makes it a draft again.
+- [ ] Once someone has registered, **Cancel event** takes its place: "Cancel {event}?" · "It leaves the app, every paid order is refunded in full, and everyone registered is emailed that it is cancelled." · **Cancel the event**, **Keep it**. A cancelled event can't be published again; its reports stay. The refunds are [[S-121 Tickets & Registration Story|Tickets & Registration · S16]]'s ([[D-67 One standard event, templates later]], [[D-71 Event messages go by email only]], [[D-54 The organizer refunds in full until the event starts]]).
 - [ ] A draft cannot take registrations ([[F-48 Attendees]], the empty list: "A draft can't take registrations: publish it first.").
 - [ ] **Preview in the app** shows the event page as people will see it ([[F-53 Event Page & Sharing]]).
 - [ ] Not available yet: no route publishes or unpublishes.
@@ -120,6 +117,7 @@ Acceptance criteria:
 - [ ] **Paused**, on every screen of the event: "{event} is paused by Social Pin staff" · "Since {date} it's off the app's Events tab and its page. People who registered keep their tickets. You can still edit it; it comes back when staff resume it." · "Reason given: “{reason}”".
 - [ ] **Taken down**, on every screen of the event: "This event was taken down by Social Pin staff" · "On {date} it left the app for good, and registered people were told it was cancelled. It can't be edited or published again. Its reports stay here." · "Reason given: “{reason}”".
 - [ ] The reason is the one staff typed ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]).
+- [ ] While paused, the organizer **can edit** the event but **cannot publish or unpublish** it; Publish, Unpublish and Cancel event are not offered ([[D-67 One standard event, templates later]]).
 - [ ] Not available yet.
 
 ### S8 · An ended event ([Organizer · Report of an ended event](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgReport))
@@ -142,6 +140,7 @@ Acceptance criteria:
 - [ ] **While it is open** explains what differs: **Event Ring and event mode** "Stay active for each person until they leave or you close the event."; **Leaving** "People can choose Leave this event in the app at any time. They then keep, merge or let go of their Event Ring."; **Reminders** "One day and one hour before the opening only. After that, you can send one email a day." (Messages →, [[D-71 Event messages go by email only]]); **Numbers** "Live for as long as it is open. The final report is prepared when you close it." (Analytics →).
 - [ ] **Close the event…** asks "Close {event}?" · "It ends for the {n} people in it, and nobody new can join." · "Event mode and every visitor's code stop working." · "The app asks each person what to do with their Event Ring: keep it, merge it or let it go." · "Your final report is prepared from everything counted since {opening date}." · **Close the event** · **Keep it open**.
 - [ ] Once closed, the state reads **Closed** · "You closed it just now. Its final report is being prepared and stays here."; In the event now reads 0, "Event mode has ended"; the event is then an ended event (S8) and its report is [[F-51 Event Analytics & Reports]]'s.
+- [ ] **A closed event can't be reopened**; the dialog says so: "Once closed, it can't be opened again." ([[D-68 An event may have no end date]]).
 - [ ] Not available yet: no route closes an event, and nothing counts who is still in an event.
 
 S9 to S15 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): speakers found through an open call and a portal of their own, a session with its own capacity, and events held online or in both places. They are **later**, not the MVP (Omar Fostok, 2026-12-22); the criteria are kept for when they come.
@@ -243,10 +242,7 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- What **Unpublish** does to the people already registered (S6).
-- Whether a paused event can be unpublished or published by its organizer while paused (S7: the design says only that it can be edited).
-- Whether an event with no end date can be reopened after it is closed (S16).
-- Later parts: for online events, whether a pasted link is enough or a Zoom or YouTube integration is needed (S14); whether someone without a Social Pin account can submit a talk (S9).
+- Answered 2026-12-22 by Omar Fostok: Unpublish only while nobody is registered, otherwise Cancel event with an email to everyone (S6, [[D-67 One standard event, templates later]]); a paused event can be edited, not published or unpublished (S7); a closed event can't be reopened (S16, [[D-68 An event may have no end date]]).- Later parts: for online events, whether a pasted link is enough or a Zoom or YouTube integration is needed (S14); whether someone without a Social Pin account can submit a talk (S9).
 
 ## Log
 
@@ -258,3 +254,5 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 - 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: 22 Dec decisions: S2, S3 No end date switch; S5 speaker by hand with a private invitation; S6 checklist adds Registration form and Messages; S8 no-end-date event ends on close; new S16 Close an event with no end date; S9-S15 later. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-46-event-setup/S-120-dec-22-answers` · S5: the invitation is valid for 30 days and Send again makes a new link and code, from D-70's answer; the open question removed; the D-70 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-46-event-setup/S-120-open-answers` · S5: a linked speaker's own profile replaces what the organizer typed, the talk title stays, from D-70's answer; the D-70 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the licence model and the owner's answers folded in: the intro, persona and S2 speak of a licensed company in place of "a newly approved company"; drafts always allowed, the event belongs to the company (BD-45's `events.business_id`); S6 a Licence line, publishing waits for a granted licence and a verified business within the event limit, Unpublish only with nobody registered, otherwise Cancel event with an email to everyone (D-67); S7 a paused event can be edited, not published or unpublished; S16 a closed event can't be reopened (D-68); the D-67, D-68, D-78 and BD-45 flags cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: S2 a licensed company, drafts always allowed, the event belongs to the company (events.business_id); S6 a Licence line on the checklist, Publish refused without a granted licence and verified business, at the event limit, or while suspended or ended. For /frontend

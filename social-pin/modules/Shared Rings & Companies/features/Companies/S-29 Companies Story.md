@@ -11,18 +11,16 @@ approvedAt: 2026-11-30
 owner: "Omar Fostok"
 depends: []
 affects: ["S-33 Ring Invitations & Join Story", "S-59 Exhibitor Story", "S-31 Delegated Admins Story", "S-16 Ring Members Story", "S-18 Rings Story", "S-03 Counts Story"]
-related: ["D-39 The company domain and the title switch show in the MVP", "D-31 An invitation is its own record", "D-33 Work email joining waits for real emails and Companies", "D-34 A member shows one of their own Rings", "D-35 A join code can be shown as a QR", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "BD-09 Ring Members Backend Delivery", "BI-17 Ring Invitations & Join Backend Integration", "D-02 One main profile every Ring starts from", "S-14 Profiles & Pin Name Story", "S-15 Ring Access Engine Story", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "Ring Access Model"]
+related: ["D-39 The company domain and the title switch show in the MVP", "D-31 An invitation is its own record", "D-33 Work email joining waits for real emails and Companies", "D-34 A member shows one of their own Rings", "D-35 A join code can be shown as a QR", "D-36 Who it's for stays the owner's alone", "D-42 An organizer is an approved company", "D-78 Licences in the first release", "F-62 Licences", "S-129 Licences Story", "S-119 Organizer Account & Team Story", "S-118 Organizers & Events Oversight Story", "BD-15 Companies Backend Delivery", "F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "BD-09 Ring Members Backend Delivery", "BI-17 Ring Invitations & Join Backend Integration", "D-02 One main profile every Ring starts from", "S-14 Profiles & Pin Name Story", "S-15 Ring Access Engine Story", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "Ring Access Model"]
 pending: []
 created: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-22
 tags: [story, story/approved, module/shared-rings, layer/business]
 ---
 
 # Companies · User Story
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The app's Organize events request becomes the licence request of D-78 (plan and business details, granted by staff); the old organizer request is replaced. For /pm
-
-**Feature:** [[F-15 Companies]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-05 by Omar Fostok) · **Frontend Requirements:** [[FR-15 Companies Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[QB-20 Companies QA Backend]], [[QF-10 Companies QA Frontend]]
+**Feature:** [[F-15 Companies]] · **Status:** Approved 2026-11-30 by Omar Fostok, with his decisions of that day (earlier approved 2026-11-05 by Omar Fostok; S15 brought to the licence model of D-78 2026-12-22) · **Frontend Requirements:** [[FR-15 Companies Frontend Requirements]] · **Backend Integration:** not yet · **Verified by:** [[QB-20 Companies QA Backend]], [[QF-10 Companies QA Frontend]]
 
 > **Rewritten 2026-11-05.** The earlier draft (S1–S6) was written before the design was checked, and still carried the merged task T-029 as S6. This version is one set of parts, ordered as the member's journey happens, checked against the design (s72, s73, s74 in the prototype; Wireframe Brief §9.1, §9.3), the backend as it is today ([[BD-15 Companies Backend Delivery]]: tables, no routes), the decisions D-04, D-14, D-16 and D-18, and the stories next to it (S-33 Invitations & Join, S-59 Exhibitor, S-31 Delegated Admins). Eight product questions had no answer; Omar Fostok decided them on 2026-11-05, and they are recorded **in this story** under *Decided in this story* (P1–P8), on purpose without decision cards. The old S6 (list, detail, leave, the business ↔ Ring link) is now S2, S5, S9 and P2.
 
@@ -200,7 +198,7 @@ Acceptance criteria:
 - [ ] The owner sees their company on s72 marked *Owner*, with the people count; s73 lists **every** Ring of the company (they own them all), by name, top first.
 - [ ] An admin sees *Admin*, the Rings they're in (S6) and the roster of the Rings they administer (S7).
 - [ ] Inviting people and changing a Ring's settings happen on the Ring's own screens (s26, s27, [[S-31 Delegated Admins Story]]), not here.
-- [ ] The owner also sees *Organize events* and the state of the company's request on s73 (S15).
+- [ ] The owner also sees *Organize events* and the state of the company's licence on s73 (S15).
 - [ ] The owner sees "You own {company}. Hand it over before you leave." and no *Leave company* (P5). Handing the company to someone else, or deleting it, is not in the MVP (P8).
 - [ ] The roles, as they read on s72 and s73: *Owner*, *Admin* (with its rights line from the admin level, S8), and no badge and no rights line for a member.
 
@@ -236,24 +234,27 @@ Acceptance criteria:
 - [ ] Deleting my account ends my memberships and my place in every company; the owner keeps the record that I was there.
 - [ ] Signing out keeps everything on the server; only the phone's caches clear.
 
-### S15 · Ask to organize events ([[Screen Index#s73|s73]], the Dashboard)
+### S15 · Get a licence to organize events ([[Screen Index#s73|s73]], the Dashboard)
 
-**As a** company's owner **I want** to ask Social Pin to let my company organize events **so that** we can create and run our own events.
+**As a** company's owner **I want** to ask Social Pin for an Events manager licence **so that** we can create and run our own events.
 
 Acceptance criteria:
-- [ ] An organizer is a company a super admin approved, not a new kind of account ([[D-42 An organizer is an approved company]]).
-- [ ] The owner asks from **Organize events** on Company detail (s73, shown to the owner only) or from **Ask to organize events** in the Dashboard ([[F-45 Organizer Account & Team]]); both send the same request, and one company has one request at a time.
-- [ ] s73 shows the request's state to the owner:
-  - **Pending**: the request is waiting.
-  - **Approved**: "You can create events in the Dashboard."
-  - **Declined**: the owner may ask again; nothing says why.
-- [ ] A super admin approves or declines the request in the Admin Console, or makes the company an organizer directly with no request ([[F-44 Organizers & Events Oversight]]); a company made an organizer directly reads Approved.
+- [ ] Since [[D-78 Licences in the first release]], a company organizes events under an **Events manager licence**, not by being approved as an organizer ([[D-42 An organizer is an approved company]]): the owner **asks for a licence** with a **plan** (Starter, Standard, or limits made by staff) and the **business details** (legal name, registration number, country, website); staff verify the business and grant the licence. It is not a new kind of account.
+- [ ] **Organize events** on Company detail (s73, shown to the owner only) **becomes this licence request**: it sends the same request as **Buy a licence** in the Dashboard ([[S-129 Licences Story|Licences · S1]], [[S-119 Organizer Account & Team Story|Organizer Account & Team · S5]]). One company has one request at a time. Nothing is charged in the app; payment is arranged with Social Pin outside it.
+- [ ] Once sent, the company can make drafts in the Dashboard at once; publishing and payouts wait until staff verify the business.
+- [ ] s73 shows the licence's state to the owner, as the Dashboard does ([[S-129 Licences Story|Licences · S2, S5]]):
+  - **No licence yet**: **Organize events**.
+  - **Waiting for Social Pin**: the request is with staff. "You can start a draft in the Dashboard."
+  - **Licence active · verification pending** and **Licence active · business verified**: "You can create events in the Dashboard."
+  - **Not granted**: the owner may ask again; nothing says why.
+  - **Suspended** or **Ended**: "Live events run to their end; nothing new is published." ([[S-129 Licences Story|Licences · S6, S11]]).
+- [ ] A super admin grants, verifies or declines the request in the Admin Console, or grants a licence directly with no request ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S1–S2]], [[S-129 Licences Story|Licences · S8–S9]]).
 - [ ] Admins and members see nothing of it.
-- [ ] Not available yet: the request, its states and the Dashboard. What the request asks for, and any proof beyond the website domain, are still open (D-42).
+- [ ] Not available yet: the licence request and its states. The organizer request the backend built ([[BD-15 Companies Backend Delivery]], `POST /businesses/:id/organizer-request`, `organizerStatus`) is the old model and is replaced.
 
 ## States and motion the design asks for
 
-- **s73, the owner's request to organize events (S15):** none yet, pending, approved, declined.
+- **s73, the owner's licence (S15):** no licence yet, waiting for Social Pin, active with verification pending, active and verified, not granted, suspended, ended.
 - **s72:** loading; MEMBER OF with companies; the waiting section (an invitation, a request with *Cancel*, "Not approved", "no longer valid"); work identity with the switch on or off, or hidden; empty; offline.
 - **s73:** loading; header with or without "Verified · {domain}"; Rings named and unnamed; PEOPLE shown or hidden; MY ROLE HERE with or without admin rights; leaving (progress); left; "no longer part of this company".
 - **Motion:** a new business Ring forms with the Ring-creation motion (S13); a company row collapses out after leaving (S9); reduced motion fades both.
@@ -291,7 +292,7 @@ Not available yet, in the order the journey needs them:
 7. **The required work email domain** and joining by verified work email: **not in this version** (D-33; [[S-33 Ring Invitations & Join Story|Ring Invitations & Join · S4]]).
 8. ~~**Colleagues for a plain member**~~ and names on the roster: built (`GET /rings/:ringId/colleagues`, `GET /rings/:ringId/members` with names, [[BD-09 Ring Members Backend Delivery]]). The company-wide count stays on item 4.
 9. ~~**Business error codes**~~ (built, `E_BUSINESS_*`): no such company or not part of it, the owner can't leave.
-10. **The request to organize events** (S15, [[D-42 An organizer is an approved company]]): the owner sends it, reads its state (pending, approved, declined) and may send it again after a decline; a super admin approves, declines, or makes a company an organizer directly ([[F-44 Organizers & Events Oversight]]). The owner's side is built (`POST /businesses/:id/organizer-request`, `organizerStatus`); the super admin's side waits on F-44.
+10. **The licence request** (S15, [[D-78 Licences in the first release]]): the owner sends a plan and the business details, reads the licence's state and may ask again after Not granted; staff grant, verify, decline or grant directly ([[F-62 Licences]]). The organizer request built earlier (`POST /businesses/:id/organizer-request`, `organizerStatus`, a pending / approved / declined request with a note) is the **old model**: it is replaced by the licence request, which [[F-62 Licences]] specifies.
 11. **An unfinished setup and one company per person** (P13, P14, decided 2026-12-01): the setup saves step by step: step 1's creation makes the company `DRAFT` with its first company Ring, each later step saves its part, and *Finish* sets it `ACTIVE`. The owner reads the draft company they're setting up and the step they reached (so the *Business account* row reads "Finish setting up {name}" and reopens it there), while it stays listed for nobody; a second creation by the same person is refused, draft or active.
 
 ## Rules the backend already enforces
@@ -332,3 +333,6 @@ Not available yet, in the order the journey needs them:
 - 2026-11-30 · flagged [[FR-15 Companies Frontend Requirements]]: S1's business account section on s72 (none on Me), S15 *Organize events* on s73 with its three states, S2 / S3 through S-33's join flow, and what waits for the Companies API; for `/frontend` once the story is approved.
 - 2026-12-01 · `tickets/pm/M-03-shared-rings/F-15-companies/S-29-readings-2026-12-01` · decided by Omar Fostok on the readings the backend took ([[BD-15 Companies Backend Delivery]], *Readings the code took*), recorded as P13–P17. **Confirmed as built:** only active companies are listed (P13); any admin level of a Ring, the owner, and members while the Ring lets them see each other see its people count, and an allowed count that is empty reads 0 (P15); a block with the owner removes the company, team members included (P16); the badge comes from owning the company or administering one of its Rings (P17). **Changed:** (1) an owner whose setup isn't finished sees "Finish setting up {name}" on My companies' *Business account* row, opening the setup where they stopped, the draft still listed for nobody (P13, S1); (2) one company per person in the MVP, the setup refuses a second (P14, S1). The "Not available yet" lines of S2, S5, S7 and S9 now name the shipped routes; the backend list marks items 1, 3, 4, 6, 9 and 10 (owner's side) built and adds item 11. The BD-15 flag cleared. The story stays approved (it records decisions on what was built). Flagged [[BD-15 Companies Backend Delivery]] (its `@pm` item is answered, and item 11 is new) and [[FR-15 Companies Frontend Requirements]] (the "Finish setting up" row).
 - 2026-12-01 · `tickets/pm/M-05-events/F-24-exhibitor/S-59-setup-saves` · decided by Omar Fostok: how the setup saves (answers [[BD-15 Companies Backend Delivery]]'s flag on S-59). Step 1 creates the company as a draft with its first company Ring; each later step saves; *Finish* makes it active, listed and open to its team; a draft is listed for nobody and "Finish setting up {name}" reopens the setup at the step where the owner stopped (P13, S1, S13, backend item 11); one company per person, a second creation refused (P14). P2's link to Exhibitor · S7 repointed to S1. The story stays approved (it records Omar Fostok's decision). Flagged [[BD-15 Companies Backend Delivery]] and [[FR-15 Companies Frontend Requirements]].
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · S15 to the licence model of [[D-78 Licences in the first release]], on Omar Fostok's word: the app's *Organize events* on s73 becomes the licence request (a plan and the business details, the same request as the Dashboard's Buy a licence), with the licence's states in place of pending / approved / declined; backend item 10 says the built organizer request is the old model, replaced; the D-78 flag cleared. The story stays approved: the change records the owner's decision. Flagged [[FR-15 Companies Frontend Requirements]] and [[BD-15 Companies Backend Delivery]].
+- 2026-12-22 · flagged [[FR-15 Companies Frontend Requirements]]: S15: Organize events on s73 becomes the licence request of D-78 (plan and business details, the same request as the Dashboard's Buy a licence), with the licence's states (no licence, waiting, active · verification pending, active · verified, not granted, suspended, ended) in place of pending / approved / declined. For /frontend
+- 2026-12-22 · flagged [[BD-15 Companies Backend Delivery]]: S15 and backend item 10: the built organizer request (POST /businesses/:id/organizer-request, organizerStatus) is the old model, replaced by the licence request of D-78 that F-62 specifies. For /backend

@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-51 Event Analytics & Reports"]
-related: ["D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story"]
+related: ["D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story", "D-45 Each attendee owns their own Event Ring"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
@@ -20,9 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Check-in · User Story
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): The scanner types the door name on the scan screen; the door scanner role stays when entry control is None or tick-off. For /pm
-
-**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 as the downloadable event badge, and S11 in; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 as the downloadable event badge, and S11 in; S2 and S3 brought to the owner's answers 2026-12-22; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
 
@@ -57,6 +55,7 @@ Acceptance criteria:
 - [ ] A second scan: **Already checked in** · "{name} came in at {time} through door {n}." The same result shows when a badge code was **used by someone else first**: the person at the door is told "Already checked in at {time}", and staff follow S11 ([[D-73 One downloadable event badge per registration]]).
 - [ ] A pass of another event, or no pass: **Not for this event** · "This pass is for another event. Nothing about the person is shown."
 - [ ] A stand team member's pass reads "Exhibitor · {company}" like a ticket level ([[D-52 Each stand team member gets their own Event Ring and pass]]).
+- [ ] At an **open event with no registration**, scanning the person's code in the app checks them in and **gives them their Event Ring** there and then ([[D-45 Each attendee owns their own Event Ring]], [[S-122 Attendees Story|Attendees · S13]]).
 - [ ] Nothing of the person's profile, Rings or connections is ever shown ([[D-43 An organizer sees only what the attendee gave at registration]]).
 - [ ] The pass and its 60-second code are [[F-23 Events During]]'s; checking it at the door is not available yet.
 
@@ -65,10 +64,12 @@ Acceptance criteria:
 **As a** door scanner **I want** only the scanner on my phone **so that** I can work the door with one hand and see nothing I don't need.
 
 Acceptance criteria:
-- [ ] One screen, at phone width: "Door scanner", "Today · door {n}", the event's name, **Sign out**.
+- [ ] One screen, at phone width: "Door scanner", "Today · {door}", the event's name, **Sign out**.
+- [ ] **The scanner types the door's name** on the scan screen ("Door 1", "VIP entrance") before scanning, and can change it; it is kept for that device and shows on each scan ("through {door}", S2) and on Latest at the door (S1). Nothing else sets it ([[D-75 Three team roles across all company events]]).
 - [ ] **Checked in** and **Still to come**, the camera and the result (S2).
 - [ ] The foot: "{name} · door scanner for {company}. You see the check-in of today's events only, and of each person only their name and ticket."
 - [ ] A door scanner reaches no other screen of the Organizer Workspace, and only the events on today.
+- [ ] **The role stays when an event's entry control is None or tick-off**: the person keeps the Door scanner role and, at that event, has nothing to scan; the screen says "No scanning at {event}: entry is {None | by guest list}." ([[D-75 Three team roles across all company events]]).
 - [ ] Not available yet.
 
 ### S4 · When the camera is blocked ([Organizer · Event states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgStates))
@@ -182,9 +183,7 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 
 ## Open questions
 
-- Where a scanner's door number ("door 1") is set: the design shows it, nothing sets it.
-- Whether the door scanner role is the `EVENT_SCANNER` scoped grant ([[S-117 Operator Panel Story|Operator Panel · S9]]): open with [[S-119 Organizer Account & Team Story]].
-- Whether the door scanner role disappears when entry control is None or tick-off (S5, S8).
+- Answered 2026-12-22 by Omar Fostok on [[D-75 Three team roles across all company events]]: the scanner types the door name on the scan screen (S3); the door scanner is a team role of its own, not the `EVENT_SCANNER` grant ([[S-117 Operator Panel Story|Operator Panel · S9]]); the role stays when entry control is None or tick-off (S3). For an open event the Event Ring is given at check-in (S2, [[D-45 Each attendee owns their own Event Ring]]).
 
 ## Log
 
@@ -196,3 +195,5 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 - 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: 22 Dec decisions: S10 is now the downloadable event badge (fixed ticket code, door only, Already checked in on a second scan, Ticket no longer valid when cancelled); S6, S9, S12 later. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-dec-22-answers` · S10: the badge downloads as an image, a wallet pass later, from D-73's answer; the D-73 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-open-answers` · S2 and S11: a badge code someone else used first shows Already checked in; staff check ID, undo the wrong check-in and check the person in by name, whatever the entry control, from D-73's answer; the D-73 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers on D-75 folded in: S3 the scanner types the door's name on the scan screen, and the Door scanner role stays when entry control is None or tick-off; S2 at an open event the scan gives the person their Event Ring (D-45); the open questions answered; the D-75 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: S2 at an open event with no registration, the scan gives the person their Event Ring; S3 the door name typed on the scan screen, kept per device; the No scanning at {event} line when entry control is None or tick-off. For /frontend

@@ -11,22 +11,18 @@ approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-44 Organizers & Events Oversight"]
-related: ["F-30 Audit Log", "S-74 Audit Log Story", "S-31 Delegated Admins Story", "F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "D-42 An organizer is an approved company", "D-52 Each stand team member gets their own Event Ring and pass"]
+related: ["F-30 Audit Log", "S-74 Audit Log Story", "S-31 Delegated Admins Story", "F-44 Organizers & Events Oversight", "F-45 Organizer Account & Team", "D-42 An organizer is an approved company", "D-52 Each stand team member gets their own Event Ring and pass", "D-78 Licences in the first release", "D-75 Three team roles across all company events", "F-62 Licences", "S-129 Licences Story", "BD-43 Operator Panel Backend Delivery"]
 pending: []
 created: 2026-10-27
-updated: 2026-12-04
+updated: 2026-12-22
 tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Operator Panel · User Story
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S9: the door scanner of an organizer's team is a team role, not the EVENT_SCANNER scoped grant. For /pm
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled (S1, S8–S10 brought 2026-12-22 to the licence model and the owner's answers) · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
 
-> ⚠ Affected by [[BD-43 Operator Panel Backend Delivery]] (2026-12-04): the open question on GET /admin/stats is answered: it returns activeLast30Days and the Pro count; per-status counts on GET /admin/users and a readable scope name in the grants are gaps on BD-43. For /pm
-
-**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]
-
-Social Pin staff run the platform from the Admin Console, a web workspace in the Dashboard. They find an account and see its state, suspend or reactivate it, set its platform role, grant and revoke scoped roles, read what each role allows, read the audit trail, and watch the platform's totals. They see counts and account state only, never a profile, a Ring or a membership. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout); the Organizers and Events screens of the same page are [[F-44 Organizers & Events Oversight]]. S3 to S7 record the API the backend has already built for these screens.
+Social Pin staff run the platform from the Admin Console, a web workspace in the Dashboard. They find an account and see its state, suspend or reactivate it, set its platform role, grant and revoke scoped roles, read what each role allows, read the audit trail, and watch the platform's totals. They see counts and account state only, never a profile, a Ring or a membership. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin) (sample data throughout); the Events screen of the same page is [[F-44 Organizers & Events Oversight]], and the Licences screen, which takes the place of the Organizers tab ([[D-78 Licences in the first release]]), is [[F-62 Licences]]. S3 to S7 record the API the backend has already built for these screens.
 
 ## Persona
 
@@ -39,13 +35,14 @@ A **super admin** (Sam Khoury in the design) who runs Social Pin, and an **opera
 **As a** member of staff **I want** the platform's totals and what is waiting on me on one page **so that** I start the day knowing where to look.
 
 Acceptance criteria:
-- [ ] The sidebar of every Admin Console screen lists Overview, Accounts, Roles and permissions, Organizers, Events, Audit trail, with "Switch workspace" at its top and the signed-in person and their role ("Super admin", "Operator · Admin") at its foot.
+- [ ] The sidebar of every Admin Console screen lists Overview, Accounts, Roles and permissions, Licences, Events, Audit trail (Licences replaces the design's Organizers entry, [[D-78 Licences in the first release]]), with "Switch workspace" at its top and the signed-in person and their role ("Super admin", "Operator · Admin") at its foot.
 - [ ] The heading line reads "Platform totals: counts only, never whose they are. Figures as of {time}.", the time from `generatedAt` of `GET /admin/stats` (S7). **Refresh** reads it again.
-- [ ] Tiles: Accounts ("Of {n} not deleted"), Signed in in the last 30 days, Pro accounts ("On the Pro plan"), Live Rings ("Across every account"), Profiles ("Main and extra profiles"), Organizers, Published events, Audit events in 24 h ("Every staff change logged").
+- [ ] Tiles: Accounts ("Of {n} not deleted"), Signed in in the last 30 days, Pro accounts ("On the Pro plan"), Live Rings ("Across every account"), Profiles ("Main and extra profiles"), Organizers (companies with a live licence), Published events, Audit events in 24 h ("Every staff change logged").
 - [ ] **Accounts by status** ("All {n}, deleted included"): Active, Pending verification, Suspended, Deleted, from the lifecycle counts of S7.
-- [ ] **Waiting on staff**: organizer requests and events paused by staff, each with its owner and date and a tag (Request, Paused), each opening Organizers or Events; "See all". Not available yet: it comes from [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S1, S4]].
+- [ ] **Waiting on staff**: licence requests to grant, businesses waiting for verification, and events paused by staff, each with its company and date and a tag (Licence request, Verification, Paused), each opening Licences or Events; "See all". Not available yet: it comes from [[S-129 Licences Story|Licences · S7–S8]] and [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]].
 - [ ] **Latest staff actions**: When, Who, Action, the newest audit entries (S6), with a link to Audit trail.
-- [ ] Not available yet: the Organizers and Published events tiles, which `GET /admin/stats` does not count ([[F-44 Organizers & Events Oversight]]). "Signed in, last 30 days" and "Pro accounts" are not in S7's list as written: the backend confirms they are there, or they wait too.
+- [ ] "Signed in, last 30 days" and "Pro accounts" come from `GET /admin/stats` (`activeLast30Days` and the Pro count, [[BD-43 Operator Panel Backend Delivery]]).
+- [ ] Not available yet: the Organizers and Published events tiles, which `GET /admin/stats` does not count ([[F-44 Organizers & Events Oversight]], [[F-62 Licences]]).
 
 ### S2 · Accounts ([Admin · Accounts](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminAccounts), [Admin · Dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminDialogs))
 
@@ -172,7 +169,7 @@ Screens: S1.
 **As an** operator **I want** the same Accounts screen with only what I may do **so that** I never meet a button that fails.
 
 Acceptance criteria:
-- [ ] A notice above the list: "You're an operator. These stay with the super admin:" · "Changing anyone's platform role, and granting or revoking a GLOBAL role." · "Approving, declining or making an organizer (you can read the requests)." · "Opening an audit entry in full; you see who, what, on what and when."
+- [ ] A notice above the list: "You're an operator. These stay with the super admin:" · "Changing anyone's platform role, and granting or revoking a GLOBAL role." · "Granting, verifying, changing or suspending a licence (you can read the requests and the list)." · "Opening an audit entry in full; you see who, what, on what and when."
 - [ ] The account panel shows the platform role read-only, marked "Super admin only".
 - [ ] **Grant** offers RING_ADMIN, BUSINESS_STAFF and EVENT_SCANNER, with "On which Ring, business or event" chosen by id; "GLOBAL roles aren't offered: only a super admin grants them."
 - [ ] Suspend and reactivate work on an account below the operator's level: "Signs them out everywhere at once. Logged in the audit trail with your name."
@@ -190,7 +187,8 @@ Acceptance criteria:
 - [ ] The line under the list: "Holders are a count: who holds a role is read one account at a time, on Accounts. A role is scoped to one of four things: GLOBAL, a Ring, a business or an event."
 - [ ] **Every permission**: "The whole catalogue, on one page." Key, What it allows, Roles that have it, from `GET /admin/roles/permissions` (S5), unpaged.
 - [ ] The role names, descriptions and permission keys shown are the seeded ones the API returns. The design's (SUPER_ADMIN, ADMIN, ORGANIZER, EXHIBITOR, USER; RING_ADMIN, BUSINESS_STAFF, EVENT_SCANNER) are placeholders; the seeded list stays in the backend and is not copied into the docs.
-- [ ] Where the design describes ORGANIZER and EXHIBITOR, it says they give nothing in the Admin Console: running events goes by the company being an approved organizer ([[D-42 An organizer is an approved company]]), and a stand team member gets their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]).
+- [ ] Where the design describes ORGANIZER and EXHIBITOR, it says they give nothing in the Admin Console: running events goes by the company holding a licence ([[D-42 An organizer is an approved company]], [[D-78 Licences in the first release]]), and a stand team member gets their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]).
+- [ ] Where the design describes EVENT_SCANNER, it says it is a platform grant made by staff, not the **Door scanner** of a company's team: that is a team role the company's owner gives ([[D-75 Three team roles across all company events]], [[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]).
 
 ### S10 · Audit trail ([Admin · Audit trail](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminAudit))
 
@@ -198,10 +196,10 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] Heading line: "Every staff change, written with the change itself. Nothing here can be edited or deleted, at any role."
-- [ ] Filters: **Who**; **Action** (Any action, `user.suspend`, `user.reactivate`, `role.grant`, `organizer.approve`, `event.pause`); **On** (Anything, Accounts, Role grants, Organizers, Events); **When** (Last 24 hours, Last 7 days, Last 30 days, Pick dates…). `GET /admin/audit-logs` (S6).
+- [ ] Filters: **Who**; **Action** (Any action, `user.suspend`, `user.reactivate`, `role.grant`, `licence.grant`, `licence.suspend`, `event.pause`); **On** (Anything, Accounts, Role grants, Licences, Events); **When** (Last 24 hours, Last 7 days, Last 30 days, Pick dates…). `GET /admin/audit-logs` (S6).
 - [ ] The table: When, Who, Action (with what it was on).
 - [ ] A row opens the entry: its id and action, Who, on what, When in full, From IP, Device, and **What changed**, "Shown to super admins only." `GET /admin/audit-logs/:id` (S6); an operator sees the row without What changed.
-- [ ] The `organizer.*` and `event.*` actions are written by [[F-44 Organizers & Events Oversight]]; not available yet.
+- [ ] The `licence.*` actions (grant, verify, ask for more details, change limits, record a payment, suspend) are written by [[F-62 Licences]] and the `event.*` actions by [[F-44 Organizers & Events Oversight]]; not available yet.
 
 ## States and motion the design asks for
 
@@ -220,9 +218,10 @@ Acceptance criteria:
 
 ## Open questions
 
-- Whether "Signed in, last 30 days" and "Pro accounts" are already in `GET /admin/stats` (S1): the backend confirms.
-- Whether the door scanner role of an organizer's team ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]) is the `EVENT_SCANNER` scoped grant shown here: open, with that story.
+- None. Answered: "Signed in, last 30 days" and "Pro accounts" are in `GET /admin/stats` ([[BD-43 Operator Panel Backend Delivery]], S1); the door scanner is a team role of its own, not `EVENT_SCANNER` ([[D-75 Three team roles across all company events]], S9).
 
 ## Log
 
 - 2026-12-04 · S1, S2 written and S8–S10 added from the Admin Console page of the Social Pin Dashboard design; S3–S7 kept; the stale Delegated Admins · S6 link in S4 repointed and the S-31 flag cleared · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers folded in: Licences replaces Organizers in the sidebar; Waiting on staff lists licence requests, verifications and paused events (S1); the stats question answered from BD-43; S8's operator notice and S10's actions name licences; S9 says EVENT_SCANNER is not the team's Door scanner (D-75); the D-75 and BD-43 flags cleared · `/pm`
+- 2026-12-22 · flagged [[FR-43 Operator Panel Frontend Requirements]]: S1 Waiting on staff lists licence requests, verifications and paused events; the stats tiles come from GET /admin/stats (BD-43); S8 the operator notice names licences; S9 EVENT_SCANNER is not the team's Door scanner; S10 licence.* actions include suspend and restore. For /frontend

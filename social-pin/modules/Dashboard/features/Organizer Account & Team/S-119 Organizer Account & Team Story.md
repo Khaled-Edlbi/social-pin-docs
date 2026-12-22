@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
-related: ["D-75 Three team roles across all company events", "D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies", "F-30 Audit Log", "D-78 Licences in the first release", "F-62 Licences", "S-129 Licences Story"]
+related: ["D-75 Three team roles across all company events", "D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies", "F-30 Audit Log", "D-78 Licences in the first release", "F-62 Licences", "S-129 Licences Story", "S-131 Exhibitor Workspace Story", "S-124 Check-in Story", "BD-45 Organizer Account & Team Backend Delivery"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
@@ -20,13 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Organizer Account & Team · User Story
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): The door scanner is its own team role, not EVENT_SCANNER; it stays when entry control is off. For /pm
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3–S5: the chooser shows Get a licence to a company owner whose company has none. For /pm
-
-> ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): the S3-S6 backend is built on the backend branch dashboard/F-45/organizer-workspaces (0249306), not on main yet. Two choices the code made for the story to confirm: adding someone to the events team is refused until the company is an approved organizer (reading and removing are not); only the note is kept on the organize request. The door scanner role is not modelled until S-124 answers team role or EVENT_SCANNER grant. For /pm
-
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S5's licence request 2026-12-22; S8–S12 later) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S5's licence request 2026-12-22; S1, S3, S4 and S6 brought to the owner's answers 2026-12-22; S8–S12 later) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
 
 The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it holds an Events manager licence. A company owner whose company has no licence yet asks Social Pin for one, with a plan and the business details, and can make drafts at once; publishing and payouts wait until staff verify the business ([[D-78 Licences in the first release]], [[D-42 An organizer is an approved company]]). The owner gives the company's people a role on the events team: owner, staff or door scanner. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
 
@@ -41,10 +35,10 @@ Anyone with a Social Pin account who comes to the Dashboard at a desk: a **compa
 **As a** person with a Social Pin account **I want** to sign in to the Dashboard the way I sign in to the app **so that** I have one account and nothing new to remember.
 
 Acceptance criteria:
-- [ ] The left side reads "Social Pin Dashboard" · "Run Social Pin and its events, from your desk." · "Staff keep the platform safe in the Admin Console. Approved companies create and run their events in the Organizer Workspace." · "One account: sign in with the same email or phone you use in the app." · "Privacy stays the app's: counts and what people gave you, never their Rings." · "For Social Pin staff and approved organizers only."
+- [ ] The left side reads "Social Pin Dashboard" · "Run Social Pin and its events, from your desk." · "Staff keep the platform safe in the Admin Console. Companies with an Events manager licence create and run their events in the Organizer Workspace." · "One account: sign in with the same email or phone you use in the app." · "Privacy stays the app's: counts and what people gave you, never their Rings." · "For Social Pin staff, and for companies that organize or exhibit at events." (in place of the design's "approved organizers only": a company organizes under a licence, [[D-78 Licences in the first release]], and an exhibiting company has its own workspace, [[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S1]])
 - [ ] **Sign in** · "We'll send a 6-digit code, like in the app." An **Email | Phone** switch, the field (you@company.com, or Phone number), **Send code**: `POST /auth/login { identifier }` ([[D-01 Code-only login]]).
 - [ ] Then "Code sent to {destination}", the 6-digit code, **Use another {email | phone}**, **Verify and continue**: `POST /auth/login/verify { identifier, code }`. On success, the workspace chooser (S3), or the no-workspace screen (S4).
-- [ ] Under the form: "No account yet? Create one in the Social Pin app first. A company owner can then ask to organize events from here." The Dashboard offers no sign-up.
+- [ ] Under the form: "No account yet? Create one in the Social Pin app first. A company owner can then get an Events manager licence from here." The Dashboard offers no sign-up.
 - [ ] The session is the app's (access and refresh tokens, as [[S-02 Auth & Sign-up Story]] describes for the app).
 
 ### S2 · When sign-in goes wrong ([Sign-in states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-SignInStates))
@@ -65,10 +59,12 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] The header shows the person (initials, name, Pin name) and **Sign out**.
 - [ ] "Choose a workspace" · "You can switch any time from the top of the sidebar."
-- [ ] **Social Pin staff**: the **Admin Console** card ("Accounts, roles, organizers, events oversight, audit trail", tagged with the platform role, for example "Super admin"), only for `SUPER_ADMIN` and `ADMIN`.
-- [ ] **Organizer workspaces**: one card per company the person works on, with its initial, name, "Approved organizer · {n} events · you're the {role}" and the tag Approved.
+- [ ] **Social Pin staff**: the **Admin Console** card ("Accounts, roles, licences, events oversight, audit trail", tagged with the platform role, for example "Super admin"), only for `SUPER_ADMIN` and `ADMIN`.
+- [ ] **Organizer workspaces**: one card per company the person works on that holds a licence or has asked for one, with its initial, name, "{plan} licence · {n} events · you're the {role}" and a tag for where it stands (Waiting for Social Pin, Verification pending, Licence active, Suspended, Ended), as [[S-129 Licences Story|Licences · S2, S5]] shows them.
+- [ ] **Get a licence**: a company owner whose company has no licence and no request sees that company's card with **Get a licence**, which opens S5 ([[D-78 Licences in the first release]]). Someone who is not the owner never sees it.
+- [ ] **Exhibitor workspaces** are listed under them ([[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S1]]).
 - [ ] The chooser is also reached from "switch" at the top of the sidebar (S7).
-- [ ] Not available yet: no route says which organizer workspaces a person has.
+- [ ] Not available yet: no route says which organizer workspaces a person has with their licence state.
 
 ### S4 · Signed in, no workspace ([Signed in, no workspace](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-NoWorkspace))
 
@@ -76,7 +72,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] "Nothing to open here yet" · "The Dashboard is for Social Pin staff and for companies that organize events. Your account has neither yet. Everything else you do on Social Pin stays in the app."
-- [ ] **Run events for your company**: "Set up your business account in the app first: Me › My companies. Once you own a company, ask here to organize events and Social Pin staff will review it."
+- [ ] **Run events for your company**: "Set up your business account in the app first: Me › My companies. Once you own a company, get an Events manager licence here and Social Pin staff will review it."
 - [ ] **Working on someone else's event?**: "Join their company in the app with the invitation or code they sent you. Its owner then gives you a role on their team, and their workspace shows here the next time you sign in."
 - [ ] "Signed in with the wrong account? **Use another one**" signs out and returns to S1.
 
@@ -101,11 +97,13 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] "Team" · "People from {company} who work on your events. Each signs in with their own Social Pin account." · **Add from the company**.
-- [ ] The three roles, each with what it can do: **Owner** "Everything, including the team and asking Social Pin to organize. The company owner." · **Staff** "Sets up and runs events: details, tickets, attendees, exhibitors, reports. Can also scan." · **Door scanner** "Only the check-in screen of the events on today. Sees the ticket at the door, nothing else."
+- [ ] The three roles, each with what it can do: **Owner** "Everything, including the team and the company's licence. The company owner." · **Staff** "Sets up and runs events: details, tickets, attendees, exhibitors, reports. Can also scan." · **Door scanner** "Only the check-in screen of the events on today. Sees the ticket at the door, nothing else."
 - [ ] The table: Person (initials, name, Pin name), Role (a choice of Staff or Door scanner; the owner's is fixed), Last here (for example "Today, 09:41 · door 1"), **Remove**.
 - [ ] Under it: "Only the owner gives roles. Someone who leaves {company} in the app leaves this team too."
 - [ ] **Add to the team**: "People in {company} who aren't on the team yet." A list to pick from, a **Role** (Staff, Door scanner), "Someone not in the company joins it in the app first. A team role gives no admin rights on the company's Rings." · "Add {name}".
-- [ ] A door scanner's Dashboard is only the check-in of the events on today ([[F-50 Check-in]]).
+- [ ] A door scanner's Dashboard is only the check-in of the events on today ([[F-50 Check-in]]); they type the door's name on the scan screen ([[S-124 Check-in Story|Check-in]]).
+- [ ] **Door scanner is a team role of its own**, given by the company's owner; it is not the platform's `EVENT_SCANNER` grant made by staff ([[D-75 Three team roles across all company events]], [[S-117 Operator Panel Story|Operator Panel · S9]]).
+- [ ] The role stays when an event's entry control is None or tick-off: the person then has nothing to scan at that event.
 - [ ] Not available yet: no route lists, adds, changes or removes team roles.
 
 ### S7 · The Organizer Workspace frame ([Organizer · Events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEvents))
@@ -195,8 +193,9 @@ Acceptance criteria:
 ## Open questions
 
 - What the request asks for: answered by [[D-78 Licences in the first release]], a plan and the business details (S5).
-- How the chooser offers a company with no licence yet to its owner (S3, S5): the design shows Buy a licence on its own.
-- Whether the door scanner role here is the `EVENT_SCANNER` scoped grant of [[S-117 Operator Panel Story|Operator Panel · S9]], or a team role of its own.
+- How the chooser offers a company with no licence yet to its owner: answered 2026-12-22 on [[D-78 Licences in the first release]], a **Get a licence** card (S3).
+- Whether the door scanner is the `EVENT_SCANNER` grant: answered 2026-12-22 on [[D-75 Three team roles across all company events]], a team role of its own that stays when entry control is off (S6).
+- Whether people can be added to the events team before the licence is granted. The backend built so far ([[BD-45 Organizer Account & Team Backend Delivery]], branch `dashboard/F-45/organizer-workspaces`, not on main) refuses adding until the company is an approved organizer; under D-78 a company makes drafts as soon as it asks, so the owner decides whether its team can be built then too. Its organize request keeping only a note is replaced by the licence request (S5).
 - How the three roles of S6 map onto the ten of S8 once they ship (S6's Staff to Event manager is the likely reading, not decided). Not needed for the MVP: S8 is later.
 
 ## Log
@@ -210,3 +209,4 @@ Acceptance criteria:
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-45-organizer-account/S-119-dec-22-answers` · S10 and S11 later with S8, from D-75's answer, the three roles of S6 deciding until then; the status line reads approved · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-written` · S5 to the licence model of [[D-78 Licences in the first release]]: the owner asks for a licence with a plan and the business details in place of asking to organize; drafts at once, publishing and payouts after staff verify the business; the screen is [[S-129 Licences Story|Licences · S1]]; the D-78 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: S5 follows the licence model (D-78): the owner asks for a licence with a plan and business details in place of asking to organize; drafts at once, publishing and payouts after verification; the screen is S-129 S1. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers folded in: S1's sign-in lines speak of licences and of exhibiting companies, not approved organizers; S3 shows the licence state on each organizer card, **Get a licence** to an owner with none (D-78) and the exhibitor workspaces; S4 says get a licence; S6's Door scanner is a team role of its own, not EVENT_SCANNER, that stays when entry control is off (D-75); BD-45's choice on adding people before the licence moved to the open questions for the owner; the D-75, D-78 and BD-45 flags cleared. The story stays approved: the change records the owner's decision · `/pm`

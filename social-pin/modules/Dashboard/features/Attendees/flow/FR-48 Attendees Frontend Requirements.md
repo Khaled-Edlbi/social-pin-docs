@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Attendees · Frontend Requirements
 
+> ⚠ Affected by [[S-122 Attendees Story]] (2026-12-22): S6 a refund also cancels the registration and pass, removes the person from the Event Ring, emails and tells them in the app; S8 switching to Free RSVP confirms and emails the people waiting; S13 the Event Ring given at check-in. For /frontend
+
 > ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-22): A refund cancels the registration and pass, removes the person from the Event Ring, and tells them by email and in the app. For /frontend
 
 > Blocked by default until [[S-122 Attendees Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Licences · Frontend Requirements
 
+> ⚠ Affected by [[S-129 Licences Story]] (2026-12-22): S1 the price shows [PRICE]; S9 the grant records an outside payment's amount and reference; S11 suspend and restore are in the first release, like expiry. For /frontend
+
 > ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): Suspend is in the first release; no third plan; staff record an outside payment (amount, reference) on the grant; the attendee limit is per licence year across all events, a cancellation frees the place; suspended or ended licence: drafts stay, live events run, nothing new is published. For /frontend
 
 > Blocked by default until [[S-129 Licences Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

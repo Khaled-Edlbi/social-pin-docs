@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Vouchers · Frontend Requirements
 
+> ⚠ Affected by [[S-132 Vouchers Story]] (2026-12-22): S1 Ends no later than the event, no Edit; S4 the module off hides vouchers, counts stay; S5 registered people only. For /frontend
+
 > ⚠ Affected by [[D-74 Exhibitors publish vouchers, staff scan them]] (2026-12-22): Ends no later than the event; no editing of a live voucher; registered people only, never the public page; module off hides them, counts stay in reports. For /frontend
 
 > Blocked by default until [[S-132 Vouchers Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
