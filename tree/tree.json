@@ -217,6 +217,7 @@
     "D-64 A deleted request shows as declined": "decision:D-64",
     "D-65 Add back places them straight into your Ring": "decision:D-65",
     "D-66 The default Ring is called the Core Ring": "decision:D-66",
+    "D-67 One standard event, templates later": "decision:D-67",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -435,6 +436,7 @@
     "ND-64 What deleting a received request shows": "needs-decision:ND-64",
     "ND-65 Adding back someone who added you": "needs-decision:ND-65",
     "ND-66 The default Ring is called Core": "needs-decision:ND-66",
+    "ND-67 One standard event or templates": "needs-decision:ND-67",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -712,6 +714,7 @@
     "D-64": "decision:D-64",
     "D-65": "decision:D-65",
     "D-66": "decision:D-66",
+    "D-67": "decision:D-67",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -917,6 +920,7 @@
     "ND-64": "needs-decision:ND-64",
     "ND-65": "needs-decision:ND-65",
     "ND-66": "needs-decision:ND-66",
+    "ND-67": "needs-decision:ND-67",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -11086,12 +11090,12 @@
     "byKind": {
       "backend-delivery": 48,
       "backend-integration": 25,
-      "decision": 63,
+      "decision": 64,
       "feature": 57,
       "frontend-delivery": 27,
       "frontend-requirements": 48,
       "module": 9,
-      "needs-decision": 64,
+      "needs-decision": 65,
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
@@ -11100,21 +11104,21 @@
     },
     "byLayer": {
       "backend": 81,
-      "business": 274,
+      "business": 276,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
-    "decisions": 64,
-    "edges": 16178,
+    "decisions": 65,
+    "edges": 16197,
     "features": 57,
     "layerNotes": 228,
     "modules": 9,
-    "notes": 508,
+    "notes": 510,
     "partial": 27,
     "placeholders": 169,
-    "records": 63
+    "records": 64
   },
   "deadlines": {
     "missed": {
@@ -13197,6 +13201,26 @@
       "to": "story:rings"
     },
     {
+      "from": "decision:D-67",
+      "kind": "affects",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "affects",
+      "to": "story:event-setup"
+    },
+    {
       "from": "feature:activities",
       "kind": "affects",
       "to": "feature:event-analytics"
@@ -13605,6 +13629,16 @@
       "from": "needs-decision:ND-55",
       "kind": "affects",
       "to": "feature:tickets-registration"
+    },
+    {
+      "from": "needs-decision:ND-67",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-67",
+      "kind": "affects",
+      "to": "feature:event-setup"
     },
     {
       "from": "project:agent-protocol",
@@ -15780,6 +15814,16 @@
       "from": "needs-decision:ND-66",
       "kind": "decision",
       "to": "story:rings"
+    },
+    {
+      "from": "needs-decision:ND-67",
+      "kind": "decision",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-67",
+      "kind": "decision",
+      "to": "feature:event-setup"
     },
     {
       "from": "backend-delivery:attendees",
@@ -48608,6 +48652,11 @@
       "to": "decision:D-22"
     },
     {
+      "from": "decision:D-67",
+      "kind": "related",
+      "to": "feature:organizer-account"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -71606,6 +71655,16 @@
       "from": "needs-decision:ND-66",
       "kind": "related",
       "to": "story:companies"
+    },
+    {
+      "from": "needs-decision:ND-67",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "needs-decision:ND-67",
+      "kind": "related",
+      "to": "decision:D-67"
     },
     {
       "from": "project:admin-agent",
@@ -126763,6 +126822,11 @@
     {
       "from": "feature:event-settings",
       "kind": "tree",
+      "to": "needs-decision:ND-67"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
       "to": "qa-backend:event-settings"
     },
     {
@@ -126799,6 +126863,11 @@
       "from": "feature:event-setup",
       "kind": "tree",
       "to": "needs-decision:ND-45"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-67"
     },
     {
       "from": "feature:event-setup",
@@ -128926,6 +128995,11 @@
       "to": "decision:D-66"
     },
     {
+      "from": "needs-decision:ND-67",
+      "kind": "tree",
+      "to": "decision:D-67"
+    },
+    {
       "from": "root",
       "kind": "tree",
       "to": "group:backend"
@@ -130584,6 +130658,31 @@
       "from": "decision:D-66",
       "kind": "wikilink",
       "to": "story:companies"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "wikilink",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "wikilink",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-setup"
+    },
+    {
+      "from": "decision:D-67",
+      "kind": "wikilink",
+      "to": "story:event-setup"
     },
     {
       "from": "feature:account",
@@ -137095,6 +137194,10 @@
       "name": "D-66 The default Ring is called the Core Ring",
       "type": "decision"
     },
+    "social-pin/decisions/D-67 One standard event, templates later.md": {
+      "name": "D-67 One standard event, templates later",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -138565,6 +138668,10 @@
     },
     "social-pin/needs-decisions/ND-66 The default Ring is called Core.md": {
       "name": "ND-66 The default Ring is called Core",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-67 One standard event or templates.md": {
+      "name": "ND-67 One standard event or templates",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -154563,6 +154670,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-67",
         "needs-decision:ND-55",
         "feature:payments",
         "project:spec-map"
@@ -155393,6 +155501,66 @@
       "title": "D-66 The default Ring is called the Core Ring",
       "unmet": [],
       "updated": "2026-12-21"
+    },
+    "decision:D-67": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-setup",
+        "story:event-setup",
+        "decision:D-55"
+      ],
+      "blockedBy": [],
+      "card": "D-67",
+      "children": [],
+      "code": "D-67",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-67",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-settings",
+        "event-setup"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-67",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-67"
+      ],
+      "path": "social-pin/decisions/D-67 One standard event, templates later.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-67",
+        "feature:organizer-account"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-67 One standard event, templates later",
+      "unmet": [],
+      "updated": "2026-12-22"
     },
     "feature:account": {
       "affects": [],
@@ -157218,7 +157386,8 @@
         "qa-backend:event-settings",
         "frontend-delivery:event-settings",
         "qa-frontend:event-settings",
-        "needs-decision:ND-55"
+        "needs-decision:ND-55",
+        "needs-decision:ND-67"
       ],
       "code": "event-settings",
       "created": "2026-12-09",
@@ -157269,9 +157438,9 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "decided": 1,
+        "decided": 2,
         "missing": 7,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -157301,7 +157470,8 @@
         "qa-backend:event-setup",
         "frontend-delivery:event-setup",
         "qa-frontend:event-setup",
-        "needs-decision:ND-45"
+        "needs-decision:ND-45",
+        "needs-decision:ND-67"
       ],
       "code": "event-setup",
       "created": "2026-11-30",
@@ -157358,11 +157528,11 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 1,
+        "decided": 2,
         "draft": 1,
         "in-progress": 1,
         "missing": 4,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -158762,6 +158932,7 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
+        "decision:D-67",
         "story:operator-panel",
         "backend-delivery:companies",
         "story:companies",
@@ -172014,13 +172185,13 @@
       "rollup": {
         "approved": 11,
         "current": 1,
-        "decided": 8,
+        "decided": 9,
         "draft": 7,
         "in-progress": 18,
         "missing": 98,
         "partial": 1,
         "todo": 8,
-        "verified": 8
+        "verified": 9
       },
       "scope": null,
       "screens": [],
@@ -177052,6 +177223,69 @@
       "title": "ND-66 The default Ring is called Core",
       "unmet": [],
       "updated": "2026-12-21"
+    },
+    "needs-decision:ND-67": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-setup"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:event-settings"
+      ],
+      "card": "ND-67",
+      "children": [
+        "decision:D-67"
+      ],
+      "code": "ND-67",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-settings",
+        "event-setup"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-67",
+      "id": "needs-decision:ND-67",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings",
+        "feature:event-setup"
+      ],
+      "path": "social-pin/needs-decisions/ND-67 One standard event or templates.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-67",
+        "decision:D-55"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "How an organizer starts an event in the first release: from one of ten templates that fill in the event's settings and modules, or from one standard event whose modules and settings the organizer…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-67 One standard event or templates",
+      "unmet": [],
+      "updated": "2026-12-22"
     },
     "project:admin-agent": {
       "affects": [],
@@ -189030,7 +189264,7 @@
         "approved": 59,
         "blocked": 18,
         "current": 13,
-        "decided": 63,
+        "decided": 64,
         "delivered": 24,
         "done": 63,
         "draft": 23,
@@ -189042,7 +189276,7 @@
         "passing": 24,
         "reference": 32,
         "todo": 10,
-        "verified": 65
+        "verified": 66
       },
       "scope": null,
       "screens": [],
