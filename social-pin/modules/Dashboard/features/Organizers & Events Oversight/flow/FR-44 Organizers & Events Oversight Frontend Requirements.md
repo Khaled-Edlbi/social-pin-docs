@@ -3,7 +3,7 @@ id: FR-44
 type: frontend-requirements
 module: dashboard
 feature: organizers-oversight
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,16 +15,14 @@ related: ["S-118 Organizers & Events Oversight Story", "FR-43 Operator Panel Fro
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Organizers & Events Oversight · Frontend Requirements
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The Licences list replaces the Organizers tab; Stop organizing becomes suspending the licence. For /frontend
-
 > Blocked by default until [[S-118 Organizers & Events Oversight Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; S4's event with no end date and S1–S2's licence model added 2026-12-22) · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
+**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** 📨 Ready 2026-12-22, S3 brought to the approved S-118 (the Licences list; approved 2026-12-22 by Omar Fostok with S4's event with no end date and S1–S2's licence model; first approved 2026-12-04 by khaled) · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Admin Console's Organizers and Events screens need, and whether each need is met today. The screens are on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The console frame, the roles and the audit trail are [[FR-43 Operator Panel Frontend Requirements|FR-43]]. Nothing here exists yet.
 
@@ -42,10 +40,11 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 - Needs: **Grant a licence** on Admin Console · Licences, with a company search by Pin name, as [[FR-55 Licences Frontend Requirements|FR-55]] S9; one licence per company.
 - Source today: not yet (S2). Company data lives with [[F-15 Companies]]; the search here is staff-wide, not the owner's own company.
 
-### [Admin · Organizers](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminOrganizers), Organizers tab (S3)
+### Organizers are the Licences list (S3)
 
-- Needs: the companies holding a licence: company, licence granted on and by whom, events count. **Stop organizing** waits on its open question (and on whether it becomes suspending the licence, [[S-129 Licences Story|S-129]] S11) and is not shown until it is decided.
-- Source today: not yet (S3).
+- The design's **Organizers** tab on [Admin · Organizers](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminOrganizers) is **not built**: the **Licences list** of [[FR-55 Licences Frontend Requirements|FR-55]] S7 takes its place ([[D-78 Licences in the first release]]); a company organizes while it holds a live licence.
+- **Stop organizing** becomes **Suspend the licence** ([[FR-55 Licences Frontend Requirements|FR-55]] S11): a reason kept in the audit trail and sent to the owner; it works like expiry (drafts stay, live events run to their end, nothing new is published).
+- No need of its own here: the rows, the suspend and restore actions and their errors are FR-55's.
 
 ### [Admin · Events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminEvents) (S4)
 
@@ -63,8 +62,7 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 |---|---|---|---|
 | Licence requests; grant, verify, ask for more details, decline (super admin) | see [[FR-55 Licences Frontend Requirements\|FR-55]] | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S1, [[D-78 Licences in the first release\|D-78]] |
 | Grant a licence without a request, company search by Pin name (super admin) | see FR-55 | ❌ | S2 |
-| The companies holding a licence: granted on, by whom, events count | — | ❌ | S3 |
-| Stop organizing | — | ❌ | S3, open question |
+| The companies holding a licence, and suspending a licence | see [[FR-55 Licences Frontend Requirements\|FR-55]] | ❌ | S3, [[D-78 Licences in the first release\|D-78]] |
 | Every non-draft event with organizer, dates (an end date that may be empty, and the day an open event closed), registrations, staff state | — | ❌ | S4, [[D-68 An event may have no end date]] |
 | Pause, resume, take down with a reason; take-down refunds every paid order | — | ❌ | S4, [[D-54 The organizer refunds in full until the event starts]] |
 | Organizers and published events counts in the totals | `GET /admin/stats` | ❌ (not counted today) | S5 |
@@ -73,8 +71,8 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 ## Behaviour expectations
 
 - Refetch / realtime: none. After pause, resume or take down, refetch the events list; `admin:stats` refetches on the next Overview open. The licence actions refetch as [[FR-55 Licences Frontend Requirements|FR-55]] says.
-- Caching keys: `admin:organizers`, `admin:events:{filters}` (the licence keys are FR-55's).
-- Pagination / ordering: organizers by the date their licence was granted, events by start date; paginated (`limit` 20, `TABLE_MAX_LIMIT = 50`) with `meta.total`.
+- Caching keys: `admin:events:{filters}` (the licence keys are FR-55's).
+- Pagination / ordering: events by start date; paginated (`limit` 20, `TABLE_MAX_LIMIT = 50`) with `meta.total`.
 - Role-aware UI: an operator reads without Grant, Verify, Ask for more details or Decline (FR-55) and may pause events; the server refuses any other role whatever the screen shows.
 - Confirmations: pause and take down need a non-empty reason before the confirm button is enabled.
 
@@ -93,7 +91,7 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-118 Organizers & Events Oversight Story|S-118]]: what **Stop organizing** does to a company's events (the S3 row); whether the Organizers tab stays beside Admin Console · Licences. What a request asks for is answered by [[D-78 Licences in the first release]] (a plan and the business details, FR-55).
+- No decision card and no open question: what a request asks for, the Organizers tab and Stop organizing are answered by [[D-78 Licences in the first release]] (FR-55).
 - The take-down's refunds wait on the refund in [[FR-27 Payments & Orders Frontend Requirements|FR-27]] (S7).
 
 ## Sign-off
@@ -101,3 +99,4 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 - Approved by: khaled · on: 2026-12-04 (as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S4's event with no end date ("Since {date} · no end date", open until closed, D-68) in the events list; waiting on the backend's review
 - 2026-12-22 · still 📨 ready: S1–S2 to the licence model of D-78: the organizer requests, Declined tab, Undo and Make a company an organizer are replaced by granting and verifying licences on FR-55; the S-118 flag cleared
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-118 S3: the Organizers tab is the Licences list of FR-55, Stop organizing is suspending the licence (FR-55 S11), the Stop organizing row and the organizers keys dropped; the D-78 flag cleared; waiting on the backend's review

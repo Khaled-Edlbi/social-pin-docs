@@ -3,7 +3,7 @@ id: FR-47
 type: frontend-requirements
 module: dashboard
 feature: tickets-registration
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,16 +15,14 @@ related: ["S-121 Tickets & Registration Story", "D-69 One registration form for 
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Tickets & Registration · Frontend Requirements
 
-> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): a ticket level never sells a sub-event; a sub-event's sign-up is free and within the main ticket (F-63). For /frontend
-
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S6 first approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-121 and D-79 (the licence's attendee limit, Cancel the event offered once someone registered, no ticket for a sub-event; approved 2026-12-22 by Omar Fostok; S1–S6 first approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's ticket levels, registration form and orders need, and whether each need is met today. The screens are Organizer · Tickets & registration, Registration form, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. The app's tickets screen and its form ([[F-22 Events Before]]) read what is set here; the checkout and the order are [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s. Nothing here exists yet.
 
@@ -40,7 +38,7 @@ Written by the **frontend** team, read by the backend: what the organizer's tick
 ### [Organizer · Ticket dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTicketDialogs): Add a level (S2)
 
 - Needs: the event's parts to tick for "What it includes" (talks per day, exhibitor floor, workshops, lounges, dinner…); create a level (name, paid or free, price incl. tax, capacity, early-bird price and end, includes, label).
-- Source today: not yet (S2). Where the event's parts come from (a fixed list, or the event's agenda) is for the backend to say; sub-events come later ([[D-77 Sub-events come later]]), so in the first release a part is never a sub-event.
+- Source today: not yet (S2). Where the event's parts come from (a fixed list, or the event's agenda) is for the backend to say; a level **never sells a sub-event**: a sub-event's sign-up is free and covered by the main ticket ([[D-79 Sub-events in the first release]], [[FR-56 Sub-events Frontend Requirements|FR-56]]), so "What it includes" lists no sub-event.
 
 ### [Organizer · Registration form](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgForm): the form (S3)
 
@@ -54,11 +52,12 @@ Written by the **frontend** team, read by the backend: what the organizer's tick
 
 - Needs, the window: opens and closes (date and time), the total capacity of the event, the limit per person, and "{n} of {total} registered"; save them. Before the window opens and after it closes, the app's tickets screen says so ([[F-22 Events Before]]).
 - Needs, editing: whether attendees can edit their own answers in the app, and the cut-off date; save them. The team's correction of one attendee's answers is a row on [[FR-48 Attendees Frontend Requirements|FR-48]].
+- Needs, the licence: on top of the event's capacity and limit per person, the **licence's attendee limit** counts registrations across the licence year on **all the company's events**; a cancellation frees the place. The registered count against it and whether it is reached, so the window says new registrations have stopped on every event of the company; the 80% and 100% warnings to the owner are [[FR-55 Licences Frontend Requirements|FR-55]] S3's ([[D-78 Licences in the first release]]).
 - Source today: not yet (S10, S12).
 
 ### Cancel the event and refund everyone (S16)
 
-- Needs: **Cancel the event**, one action. It refunds every paid order in full (simulated until Stripe), tells everyone registered by email ([[FR-54 Messages Frontend Requirements]], [[D-71 Event messages go by email only]]), and makes the event Cancelled, read-only for good. For the confirm: how many people are registered, how many paid orders, and the total that goes back.
+- Needs: **Cancel the event**, one action, offered **once someone has registered** (before that the organizer unpublishes, [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] S6). It refunds every paid order in full (simulated until Stripe), tells everyone registered by email and in the app ([[FR-54 Messages Frontend Requirements]], [[D-71 Event messages go by email only]]), and makes the event Cancelled, read-only for good. For the confirm: how many people are registered, how many paid orders, and the total that goes back.
 - Source today: not yet (S16, [[D-54 The organizer refunds in full until the event starts]]); each refund is [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s.
 
 ### [Organizer · Orders](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOrders) (S5, S6)
@@ -76,6 +75,7 @@ Written by the **frontend** team, read by the backend: what the organizer's tick
 | Environment and whether Stripe is connected (for the S4 notice and the "In the app" column) | — | ❌ | S4, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] |
 | The industry list (ten, one choice) and the goal choices (five, several) of the fixed form, shared with the app and Smart Match | — | ❌ | S3, [[D-69 One registration form for every event\|D-69]] |
 | The registration window, total capacity and limit per person: read, save | — | ❌ | S10 |
+| The licence's attendee limit: registrations across the licence year on all the company's events (a cancellation frees the place), reached or not; registration refused at the limit | — | ❌ | S10, [[D-78 Licences in the first release\|D-78]] |
 | Attendees may edit their own answers, and the cut-off: read, save | — | ❌ | S12 |
 | Cancel the event: refund every paid order, email everyone, make it Cancelled; the counts for the confirm | — | ❌ | S16, [[D-54 The organizer refunds in full until the event starts]] |
 | The event's paid orders, filtered single or team, with tiles | — | ❌ | S5 |
@@ -106,7 +106,7 @@ The old "Registration questions: list, add" row is gone: there are no organizer 
 | 400 a window that closes before it opens, a capacity below the registered count, a limit under 1 | to be defined by S10 | The field's error under it |
 | 400 a cut-off after the event's start | to be defined by S12 | The field's error under it |
 | 409 change to an ended or cancelled event | to be defined by S1, S16 | Refetch, show it read-only |
-| 409 cancel an event that has started, ended or is already cancelled | to be defined by S16 | Refetch the event |
+| 409 cancel an event that has started, ended or is already cancelled, or that nobody has registered for | to be defined by S16 | Refetch the event |
 | network or 5xx | — | "This didn't load" · Try again |
 
 ## Blocked by
@@ -120,3 +120,4 @@ The old "Registration questions: list, add" row is gone: there are no organizer 
 - Approved by: khaled · on: 2026-12-04 (S1–S6 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S3 is the one fixed form (D-69); S10, S12 and S16 added; waiting on the backend's review
 - 2026-12-22 · still 📨 ready: S3's fixed industry list of ten and the five goal choices, used only by Smart Match (D-69); S2's parts never a sub-event (D-77); the D-69 flag cleared
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-121 and D-79: S2 a level never sells a sub-event; S10 the licence's attendee limit across the licence year on all events, a cancellation frees the place (warnings on FR-55); S16 offered once someone has registered, the email and the app tell everyone; the D-79 flag cleared; waiting on the backend's review

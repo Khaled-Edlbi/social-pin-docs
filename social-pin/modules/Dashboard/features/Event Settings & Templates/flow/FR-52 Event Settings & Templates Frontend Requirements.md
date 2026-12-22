@@ -3,7 +3,7 @@ id: FR-52
 type: frontend-requirements
 module: dashboard
 feature: event-settings
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,20 +15,14 @@ related: ["S-126 Event Settings & Templates Story", "D-77 Sub-events come later"
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Event Settings & Templates · Frontend Requirements
 
-> ⚠ Affected by [[S-126 Event Settings & Templates Story]] (2026-12-22): S2 Entry · None keeps the door scanners' role; Format Online and Hybrid and Self check-in not shown; Private by link only; S5 switching Vouchers off hides them, counts stay in reports; Sub-events offered. For /frontend
-
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): Online, Hybrid and Self check-in hidden; Free RSVP confirms and emails the people waiting; no private password. For /frontend
-
-> ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): sub-events are in the first release: the Sub-events module is an MVP switch again. For /frontend
-
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. Every event starts as the one standard event ([[D-67 One standard event, templates later]]). What is set here decides which screens every other Dashboard feature shows, so the event's settings and modules are read by every organizer screen. Nothing here exists yet: an event has no settings and no modules today.
 
@@ -46,20 +40,21 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
   - **entry control**: none, guest-list tick-off, QR scan, self check-in.
 - The labels and one-line descriptions are drawn by the client from its own copy; the server sends the ids. **A new event starts as free RSVP, in person, public in the app, one day, QR scan** ([[D-67 One standard event, templates later]]): the server sets these when the event is created, and the organizer changes any of them through S2.
 - Schedule "open, no end date" is the same field as the No end date switch on Setup ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], S3): one value, saved from either screen ([[D-68 An event may have no end date]]).
-- Which answers are offered in the MVP: see *Blocked by* (online, hybrid and self check-in rely on later parts).
+- **Hidden in the first release**: Format **Online** and **Hybrid**, and Entry control **Self check-in** ([[D-67 One standard event, templates later]]): the client does not show them, and the server refuses them. Only In person is offered for format.
+- **Private** means by link only, with **no password**: there is no password field ([[D-67 One standard event, templates later]]). How Private differs from Unlisted is open on [[S-127 Event Page & Sharing Story|S-127]]; the client sends the id either way.
 - Source today: not yet ([[S-126 Event Settings & Templates Story|S-126]] S1).
 
 ### [Organizer · Event settings](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSettings): what a change does, and saving (S2, S3)
 
-- Needs, before saving: for a set of changed answers, **what they would do**, computed by the server so the screen and the save agree. Each effect has its setting and answer, a tone (warning when it removes something, information otherwise) and the counts it names: the registrations and orders that would be archived, the scanners who would lose access, the people registered who would get a notice. The client draws the sentence for each effect from its copy, filled with those counts.
+- Needs, before saving: for a set of changed answers, **what they would do**, computed by the server so the screen and the save agree. Each effect has its setting and answer, a tone (warning when it removes something, information otherwise) and the counts it names: the registrations and orders that would be archived, the door scanners who keep their role with nothing to scan at this event (Entry · None: the role stays, [[D-75 Three team roles across all company events]]), the people registered who would get a notice, and the people waiting who would be confirmed and emailed (Access · Free RSVP from Approval required or a waitlist). The client draws the sentence for each effect from its copy, filled with those counts.
 - Needs, on a published event: the number registered, for the banner; whether a change tightens access or entry control, so the **Notice** effect shows.
-- **Save changes** sends the new answers. The server switches the modules that follow a setting, archives their data, and sends the change notice by email when access or entry control is tightened ([[FR-54 Messages Frontend Requirements|FR-54]], [[D-71 Event messages go by email only]]). It returns the saved answers and the modules as they now are. **Discard** is client-only.
+- **Save changes** sends the new answers. The server switches the modules that follow a setting, archives their data, and sends the change notice by email when access or entry control is tightened ([[FR-54 Messages Frontend Requirements|FR-54]], [[D-71 Event messages go by email only]]). When access moves to **Free RSVP**, the server confirms everyone waiting (for approval or on the waitlist) and emails them that their place is confirmed ([[FR-48 Attendees Frontend Requirements|FR-48]] S8). It returns the saved answers and the modules as they now are. **Discard** is client-only.
 - Source today: not yet (S2, S3).
 
 ### [Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules): the list and the sidebar (S4)
 
 - Needs: the event's modules, each with its id, group, kind (always on, follows a setting, a switch), on or off, the setting it follows (access or entry control), the module it needs and whether that one is off, and whether it is offered yet (a module whose feature is later is not).
-- The modules: details, event page, analytics and report (always on); registration form, tickets and orders, guest list and invites (follow access); check-in and badges (follows entry control); messages, agenda, speakers, exhibitors and booths, products, vouchers (switches, in the MVP); sub-events ([[D-77 Sub-events come later]]), promotion, sponsors, meetings, feedback and certificates (later, not offered).
+- The modules: details, event page, analytics and report (always on); registration form, tickets and orders, guest list and invites (follow access); check-in and badges (follows entry control); messages, agenda, **sub-events** ([[D-79 Sub-events in the first release]], [[FR-56 Sub-events Frontend Requirements|FR-56]]), speakers, exhibitors and booths, products, vouchers (switches, in the MVP); promotion, sponsors, meetings, feedback and certificates (later, not offered).
 - **A new event starts with** details, event page, analytics, registration form, tickets and messages **on**; agenda, speakers, exhibitors and booths, products and vouchers start off ([[D-67 One standard event, templates later]]). The server sets this when the event is created; the client draws what it returns.
 - The same list drives **the sidebar for this event** on every organizer screen, and the publish checklist ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], S6): one read per event, cached.
 - Source today: not yet (S4).
@@ -68,6 +63,7 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 
 - Needs: switch a module on or off. Before switching off, **what it holds** (for example "It holds 4 sessions", "18 exhibitors, 24 booths and their catalogue items") and **the modules that switch off with it** (those that need it and are on), for the confirm. Switching off archives its data and the dependants' data; switching on brings it back. A module that holds nothing switches off without the confirm.
 - A module that follows a setting is refused here: it changes only through S1.
+- Switching **Vouchers** off hides every voucher from the app and the stands at once; their saved and used counts stay in the reports ([[D-74 Exhibitors publish vouchers, staff scan them]], [[FR-58 Vouchers Frontend Requirements|FR-58]] S4). The confirm says so.
 - Source today: not yet (S5).
 
 ### [Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules): a module's panel (S6)
@@ -80,9 +76,9 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The event's five settings | — | ❌ | [[S-126 Event Settings & Templates Story\|S-126]] S1, [[D-67 One standard event, templates later\|D-67]] |
+| The event's five settings (Online, Hybrid and Self check-in refused in the first release; no private password) | — | ❌ | [[S-126 Event Settings & Templates Story\|S-126]] S1, [[D-67 One standard event, templates later\|D-67]] |
 | What a set of changed answers would do: effects, tone, counts | — | ❌ | S2 |
-| Save the settings: modules switched and archived, the notice sent; returns settings and modules | — | ❌ | S2, S3 |
+| Save the settings: modules switched and archived, the notice sent, the people waiting confirmed and emailed on Free RSVP; returns settings and modules | — | ❌ | S2, S3, D-67 |
 | The registered count and whether a change tightens access or entry (in the effects) | — | ❌ | S3 |
 | The event's modules: kind, on or off, follows, needs, offered | — | ❌ | S4 |
 | What a module holds, and its dependants that are on | — | ❌ | S5 |
@@ -115,7 +111,7 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-126 Event Settings & Templates Story|S-126]]: whether online, hybrid and self check-in are offered in the MVP, since their parts are later; the rows above take the five settings with every answer, and the server says which are offered. Also whether loosening access tells the people waiting, and whether a private event's password is in the MVP.
+- No decision card. Answered on [[D-67 One standard event, templates later]]: Online, Hybrid and Self check-in hidden; Free RSVP confirms and emails the people waiting; no private password. Open on [[S-127 Event Page & Sharing Story|S-127]]: how Private differs from Unlisted (no row changes here).
 - Every Dashboard feature reads these settings and modules: [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], [[FR-47 Tickets & Registration Frontend Requirements|FR-47]], [[FR-48 Attendees Frontend Requirements|FR-48]], [[FR-50 Check-in Frontend Requirements|FR-50]], [[FR-51 Event Analytics & Reports Frontend Requirements|FR-51]], [[FR-54 Messages Frontend Requirements|FR-54]].
 
 ## Sign-off
@@ -123,3 +119,4 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 - Approved by: — · on: —
 - 2026-12-22 · still 📨 ready: S4's starting modules (D-67); Sub-events moved to later, not offered (D-77); the D-67 and D-77 flags cleared
 - 2026-12-22 · still 📨 ready: S1's starting answers, free RSVP, in person, public in the app, one day, QR scan (D-67); that open question removed; the D-67 flag cleared
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-126, D-67 and D-79: Online, Hybrid and Self check-in hidden; Private by link only, no password; Free RSVP confirms and emails the people waiting; Entry · None keeps the door scanners' role; Sub-events a switch again; Vouchers off hides them, counts stay; the open questions answered; the S-126, D-67 and D-79 flags cleared; waiting on the backend's review
