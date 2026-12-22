@@ -3,7 +3,7 @@ id: FR-51
 type: frontend-requirements
 module: dashboard
 feature: event-analytics
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,14 +15,14 @@ related: ["S-125 Event Analytics & Reports Story", "D-68 An event may have no en
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Event Analytics & Reports · Frontend Requirements
 
 > Blocked by default until [[S-125 Event Analytics & Reports Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
+**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** 📨 Ready 2026-12-22, for the backend's review (approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's analytics, leads per exhibitor, the PDF and the final report need, and whether each need is met today. The screens are Organizer · Analytics & report, Report of an ended event and Event with no end date on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S6 and S8 have no screen drawn yet, so their sections follow the story. **Everything is a count**: no figure can be narrowed down to one person ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). Nothing here exists yet.
 
@@ -109,3 +109,4 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 - Approved by: khaled · on: 2026-12-04 (S1–S4 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: S4 for an event with no end date (D-68), S5 figures by module, S6 meeting counts, S8 attendance; waiting on the backend's review
 - 2026-12-22 · still 📨 ready: S4 every figure readable at any time while an event with no end date is open, only the final report on close (D-68); the D-68 flag cleared
+- 2026-12-22 · set 📨 ready again by the frontend, on Omar Fostok's word: the Dashboard's lists go to the backend, which approves them after reading; nothing in the list changed

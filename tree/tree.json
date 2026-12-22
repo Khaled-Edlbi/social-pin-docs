@@ -11208,7 +11208,7 @@
     }
   },
   "counts": {
-    "blocked": 25,
+    "blocked": 26,
     "bugs": 36,
     "byKind": {
       "backend-delivery": 48,
@@ -11234,7 +11234,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17301,
+    "edges": 17302,
     "features": 60,
     "layerNotes": 242,
     "modules": 9,
@@ -15872,6 +15872,11 @@
       "from": "frontend-requirements:e2e-tests",
       "kind": "blocks",
       "to": "backend-delivery:e2e-tests"
+    },
+    {
+      "from": "frontend-requirements:event-analytics",
+      "kind": "blocks",
+      "to": "backend-delivery:event-analytics"
     },
     {
       "from": "frontend-requirements:event-page",
@@ -148046,7 +148051,13 @@
       "affects": [
         "backend-integration:event-analytics"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:event-analytics",
+          "title": "FR-51 Event Analytics & Reports Frontend Requirements",
+          "why": "FR-51 Event Analytics & Reports Frontend Requirements is ready"
+        }
+      ],
       "card": "BD-51",
       "children": [],
       "code": "event-analytics",
@@ -148056,7 +148067,7 @@
         "frontend-requirements:event-analytics"
       ],
       "deployedTo": [],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -154057,7 +154068,7 @@
         {
           "id": "backend-delivery:event-analytics",
           "title": "BD-51 Event Analytics & Reports Backend Delivery",
-          "why": "BD-51 Event Analytics & Reports Backend Delivery is in progress"
+          "why": "BD-51 Event Analytics & Reports Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -164723,13 +164734,12 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "current": 1,
         "decided": 3,
         "draft": 1,
         "partial": 2,
         "passing": 1,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -165422,10 +165432,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
+        "blocked": 1,
         "decided": 3,
-        "in-progress": 1,
         "missing": 4,
+        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -175021,7 +175032,7 @@
       "depends": [
         "story:companies"
       ],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "companies",
       "foundOn": null,
@@ -175238,11 +175249,11 @@
         "s73",
         "s74"
       ],
-      "status": "ready",
+      "status": "approved",
       "summary": "What the client needs from the backend to build every part of S-29 Companies Story, S1 to S15, and whether each need is met today. Rewritten 2026-11-05 against the approved story and its decisions…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/shared-rings",
         "layer/frontend"
       ],
@@ -176340,7 +176351,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -176394,11 +176405,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "ready",
       "summary": "Written by the frontend team, read by the backend: what the organizer's analytics, leads per exhibitor, the PDF and the final report need, and whether each need is met today. The screens are…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -181385,14 +181396,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 17,
-        "blocked": 7,
+        "approved": 16,
+        "blocked": 8,
         "current": 1,
         "decided": 21,
-        "in-progress": 17,
+        "in-progress": 16,
         "missing": 105,
         "partial": 1,
-        "ready": 15,
+        "ready": 16,
         "todo": 5,
         "verified": 21
       },
@@ -181781,7 +181792,7 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 5,
+        "approved": 6,
         "current": 3,
         "decided": 14,
         "draft": 2,
@@ -181789,7 +181800,6 @@
         "missing": 1,
         "partial": 6,
         "passing": 3,
-        "ready": 1,
         "verified": 14
       },
       "scope": null,
@@ -191650,7 +191660,7 @@
         {
           "id": "backend-delivery:event-analytics",
           "title": "BD-51 Event Analytics & Reports Backend Delivery",
-          "why": "BD-51 Event Analytics & Reports Backend Delivery is in progress"
+          "why": "BD-51 Event Analytics & Reports Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -199582,14 +199592,14 @@
       ],
       "rollup": {
         "approved": 64,
-        "blocked": 25,
+        "blocked": 26,
         "current": 13,
         "decided": 76,
         "delivered": 24,
         "done": 63,
         "draft": 16,
         "failing": 2,
-        "in-progress": 64,
+        "in-progress": 63,
         "missing": 176,
         "needs-decision": 1,
         "partial": 27,

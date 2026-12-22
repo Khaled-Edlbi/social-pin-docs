@@ -3,11 +3,11 @@ id: FR-15
 type: frontend-requirements
 module: shared-rings
 feature: companies
-status: ready
+status: approved
 scope: feature
 screens: [s14, s15, s26, s38, s63, s68, s72, s73, s74]
-approvedBy: "khaled"
-approvedAt: 2026-12-01
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: ["S-29 Companies Story"]
 affects: ["BD-15 Companies Backend Delivery"]
@@ -15,7 +15,7 @@ related: ["S-29 Companies Story", "D-02 One main profile every Ring starts from"
 pending: []
 created: 2026-10-18
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/shared-rings, layer/frontend]
 ---
 
 # 📨 Companies · Frontend Requirements
@@ -26,7 +26,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/shared-rings, 
 
 > ⚠ Affected by [[BD-16 Delegated Admins Backend Delivery]] (2026-12-01): Backend main ea0648f: on GET /businesses/:id myAdminLevel and adminRights.level are CONTENT_MANAGER or MEMBER_MANAGER, never FULL (D-50); adminRights is the highest, MEMBER_MANAGER over CONTENT_MANAGER. The roster GET /rings/:ringId/members answers the owner and a MEMBER_MANAGER only: a CONTENT_MANAGER gets 403 E_RING_05 and sees the count, not the names. The colleagues list answers them only while the Ring lets members see each other, which rings[] does not say (404 E_RING_ACCESS_01 otherwise). BI-21 Flow 3 says how to choose. For /frontend
 
-**Feature:** [[F-15 Companies]] · **Status:** 📨 Ready 2026-12-22, S15 brought to the licence request of D-78 (S-29 approved 2026-12-22); approved by the backend 2026-12-01 (first approved 2026-11-30; again with S-29 P13 and P14) · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** [[BI-21 Companies Backend Integration]] (backend `main` `5260b55`)
+**Feature:** [[F-15 Companies]] · **Status:** Approved 2026-12-22 by Omar Fostok, S15 brought to the licence request of D-78 (S-29 approved 2026-12-22); approved by the backend 2026-12-01 (first approved 2026-11-30; again with S-29 P13 and P14) · **Story:** [[S-29 Companies Story]] (approved 2026-11-30) · **Backend Integration:** [[BI-21 Companies Backend Integration]] (backend `main` `5260b55`)
 
 What the client needs from the backend to build every part of [[S-29 Companies Story]], S1 to S15, and whether each need is met today. **Rewritten 2026-11-05** against the approved story and its decisions P1–P11 ([[S-29 Companies Story#Decided in this story|Decided in this story]]). **Brought back to `draft` 2026-11-15** to match the story as of that day: P12 (a team member in no Ring is listed), D-39 (the title switch and "Verified · {domain}" are shown), D-33 (no verified work email, S12 not in this version), D-36 (no "who it's for" for a member), the owner's line in place of *Leave*, "YOUR COLLEAGUES · {n}", the domain from the business's website (P6), and a new `ownsBusiness` need for *Create a business account*. Rows the backend has built since are marked ✅.
 
@@ -284,7 +284,7 @@ The story is approved and its decisions P1–P12 are in it, so this list isn't b
 
 ## Sign-off
 
-- Approved by: khaled · on: 2026-12-01 (first approved 2026-11-30; back to `ready` 2026-12-01 for the two new rows, see *Log*)
+- Approved by: Omar Fostok · on: 2026-12-22 (S15 as brought to the licence request of D-78; earlier approved by khaled 2026-12-01, first 2026-11-30; see *Log*)
 
 ## Log
 
