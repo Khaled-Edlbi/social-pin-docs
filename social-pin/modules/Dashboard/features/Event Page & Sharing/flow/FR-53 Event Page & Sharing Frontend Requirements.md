@@ -18,6 +18,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Page & Sharing · Frontend Requirements
 
+> ⚠ Affected by [[D-72 The app builds the event page]] (2026-12-22): registration stays in the app only; the web page hands off to the app; web registration comes later. For /frontend
+
 > Blocked by default until [[S-127 Event Page & Sharing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-53 Event Page & Sharing]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-127 Event Page & Sharing Story]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]]

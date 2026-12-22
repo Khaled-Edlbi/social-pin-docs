@@ -46,10 +46,11 @@ tags: [decision, decision/decided]
 
 - **An invitation is valid for 30 days.**
 - **Send again** makes a **new link and code** and **cancels the old one**.
+- **Once a speaker links their account, their own Social Pin profile (what they choose to share) replaces what the organizer typed**; the **talk title stays** as the organizer set it.
 
 ## Still open
 
-- What a linked speaker's entry shows once their Pin replaces what the organizer typed.
+- Nothing on this card.
 
 ## Log
 
@@ -58,3 +59,6 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-49 Events Before Story]]: a speaker without a Pin accepts the event's private invitation (link and code, valid 30 days) in the app; the same verified email links the listing, another email waits for the organizer. For /pm
 - 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: a speaker invitation is valid for 30 days; Send again makes a new link and code and cancels the old one (S5, open question answered). For /pm
 - 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: a speaker invitation is valid for 30 days; Send again makes a new link and code and cancels the old one. For /frontend
+- 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: S5: once a speaker links their account, their own profile (what they share) replaces what the organizer typed; the talk title stays. For /pm
+- 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: once a speaker links their account, their own profile (what they share) replaces what the organizer typed; the talk title stays. For /frontend
+- 2026-12-22 · flagged [[S-127 Event Page & Sharing Story]]: a linked speaker shows their own profile (what they share), not what the organizer typed; the talk title stays. For /pm

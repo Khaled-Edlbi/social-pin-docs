@@ -30,7 +30,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Product rules
 
-- Every event starts as the one standard event; the organizer switches its modules and settings by hand.
+- Every event starts as the one standard event; the organizer switches its modules and settings by hand. The standard event is Free RSVP, In person, Public in the app, One day and QR scan, with Details, Event page, Analytics, Registration form, Tickets and Messages on ([[D-67 One standard event, templates later]]).
 - A module that is off is invisible: no sidebar entry, no checklist line, no empty screen. A module whose release is later is not offered yet.
 - Dependencies hold: session check-in needs the agenda; leads, products and vouchers need exhibitors; meetings and bookable activities need registration, so with open access meetings are off and only drop-in activities work.
 - Switching off a module that holds data asks first and archives it, never deletes it.
@@ -61,3 +61,4 @@ Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]
 
 - 2026-12-09 · created on khaled's word, from the Dynamic Event Model research, with F-53 to F-60
 - 2026-12-22 · business side rewritten to match D-55, D-67 and D-68 on Omar Fostok's word: one standard event; no end date as a schedule; templates, the recurring series and duplicating later; the MVP and later modules named, Vouchers added
+- 2026-12-22 · on Omar Fostok's word: the standard event's five settings and starting modules named (D-67) · `/owner`

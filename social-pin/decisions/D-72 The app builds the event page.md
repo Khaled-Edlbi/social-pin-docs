@@ -42,10 +42,17 @@ tags: [decision, decision/decided]
 - [[F-22 Events Before]]: the app's event page shows the organizer's landing-page link when there is one.
 - [[F-54 Promotion]]: no share kit (ready-made images or posts) to promote the event.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **Registration stays in the app only.** The web page **hands off to the app** to register; **web registration comes later** ([[F-53 Event Page & Sharing]]).
+
 ## Still open
 
-- Whether people without the app can register from the web page, or the page always hands off to the app (open on F-53).
+- Nothing on this card.
 
 ## Log
 
 - 2026-12-22 · flagged [[S-49 Events Before Story]]: the app builds the event page: no page builder, themes or share kit; share link and preview stay; the organizer may link their own landing page
+- 2026-12-22 · flagged [[S-127 Event Page & Sharing Story]]: registration stays in the app only; the web page hands off to the app; web registration comes later. For /pm
+- 2026-12-22 · flagged [[FR-53 Event Page & Sharing Frontend Requirements]]: registration stays in the app only; the web page hands off to the app; web registration comes later. For /frontend
+- 2026-12-22 · flagged [[S-49 Events Before Story]]: the event's web page hands off to the app to register; web registration comes later. For /pm

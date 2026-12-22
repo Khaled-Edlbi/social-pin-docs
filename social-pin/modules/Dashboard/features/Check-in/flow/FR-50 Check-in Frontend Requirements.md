@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Check-in · Frontend Requirements
 
+> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a badge code used by someone else first shows 'Already checked in at {time}'; staff check ID, undo the wrong check-in and check the person in by name. For /frontend
+
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S4 approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]

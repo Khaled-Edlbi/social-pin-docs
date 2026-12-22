@@ -47,9 +47,11 @@ tags: [decision, decision/decided]
 
 - **The badge downloads as an image** in the first release. **A wallet pass comes later.**
 
+- **A badge code someone else used first:** the scan shows **"Already checked in at {time}"**; staff check the person's ID, **undo the wrong check-in** and **check the person in by name** ([[S-124 Check-in Story]] S10, S11, S5).
+
 ## Still open
 
-- What an organizer does when a code is shared and someone else arrives first.
+- Nothing on this card.
 
 ## Log
 
@@ -58,3 +60,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-49 Events Before Story]]: a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
 - 2026-12-22 · flagged [[S-124 Check-in Story]]: the event badge downloads as an image in the first release; a wallet pass comes later (S10). For /pm
 - 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: the event badge downloads as an image in the first release; a wallet pass comes later. For /frontend
+- 2026-12-22 · flagged [[S-124 Check-in Story]]: S10: a badge code used by someone else first shows 'Already checked in at {time}'; staff check ID, undo the wrong check-in (S11) and check the person in by name (S5). For /pm
+- 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: a badge code used by someone else first shows 'Already checked in at {time}'; staff check ID, undo the wrong check-in and check the person in by name. For /frontend

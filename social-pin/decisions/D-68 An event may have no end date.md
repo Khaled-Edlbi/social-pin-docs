@@ -45,10 +45,13 @@ tags: [decision, decision/decided]
 - [[F-51 Event Analytics & Reports]] and [[S-125 Event Analytics & Reports Story]]: the final report is made on close.
 - [[F-25 Post-Event]]: the after-event part starts when the event closes, or for one person when they leave.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **While an event with no end date is open, its analytics are live and can be read**; the **final report is made when it closes** ([[F-51 Event Analytics & Reports]], [[S-125 Event Analytics & Reports Story]] S4).
+
 ## Still open
 
 - What "leaving" an event is in the app (a button, or leaving the Event Ring) is [[F-23 Events During]]'s to say.
-- Whether a report can be read while the event is still open.
 
 ## Log
 
@@ -60,3 +63,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
 - 2026-12-22 · flagged [[F-25 Post-Event]]: when an event with no end date closes, the app asks each person to keep, merge or let go of their Event Ring
 - 2026-12-22 · flagged [[S-118 Organizers & Events Oversight Story]]: events with no end date: the admin's events list shows them open, with no end, until the organizer closes them. For /pm
+- 2026-12-22 · flagged [[S-125 Event Analytics & Reports Story]]: S4: while an event with no end date is open its analytics are live and readable; the final report is made when it closes. For /pm
+- 2026-12-22 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: while an event with no end date is open its analytics are live and readable; the final report is made when it closes. For /frontend
