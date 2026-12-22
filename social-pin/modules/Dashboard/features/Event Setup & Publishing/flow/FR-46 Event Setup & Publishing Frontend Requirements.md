@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Setup & Publishing · Frontend Requirements
 
+> ⚠ Affected by [[S-120 Event Setup & Publishing Story]] (2026-12-22): S2 a licensed company, drafts always allowed, the event belongs to the company (events.business_id); S6 a Licence line on the checklist, Publish refused without a granted licence and verified business, at the event limit, or while suspended or ended. For /frontend
+
 > ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): Unpublish only with no registrations, otherwise Cancel event (emails everyone); a paused event can be edited, not published or unpublished. For /frontend
 
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

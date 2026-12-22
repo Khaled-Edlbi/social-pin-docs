@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/shared-ring
 
 # 📨 Companies · Frontend Requirements
 
+> ⚠ Affected by [[S-29 Companies Story]] (2026-12-22): S15: Organize events on s73 becomes the licence request of D-78 (plan and business details, the same request as the Dashboard's Buy a licence), with the licence's states (no licence, waiting, active · verification pending, active · verified, not granted, suspended, ended) in place of pending / approved / declined. For /frontend
+
 > ⚠ Affected by [[D-66 The default Ring is called the Core Ring]] (2026-12-21): "Show company on my Public Ring" reads "Core Ring" (wording only; company changes are later)
 
 > ⚠ Affected by [[S-29 Companies Story]] (2026-12-01): P13, S1 and S13 now say how the setup saves (decided by Omar Fostok): step 1 creates the company as a draft with its first company Ring, each later step saves, Finish makes it active; "Finish setting up {name}" reopens the setup at the step where the owner stopped. P14: a second creation is refused, draft or active.

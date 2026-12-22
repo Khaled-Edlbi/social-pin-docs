@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Exhibitor Workspace · Frontend Requirements
 
+> ⚠ Affected by [[S-131 Exhibitor Workspace Story]] (2026-12-22): S3 the accept refused at the organizer's limit, the invitation stays open; S7 each person's team role shown read-only; S11 the leads CSV with default-Ring fields only, the average from 5 exhibitors; S13 later. For /frontend
+
 > ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): The leads CSV is in the first release (default-Ring fields only); the average shows from 5 exhibitors; products at company level. For /frontend
 
 > ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3: an accept at the organizer's exhibitor limit is refused; the organizer is told. For /frontend

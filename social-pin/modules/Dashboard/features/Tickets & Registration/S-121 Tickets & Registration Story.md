@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-48 Attendees", "F-22 Events Before"]
-related: ["D-69 One registration form for every event", "F-36 Gemma AI", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders", "D-54 The organizer refunds in full until the event starts"]
+related: ["D-69 One registration form for every event", "D-78 Licences in the first release", "S-129 Licences Story", "D-71 Event messages go by email only", "S-120 Event Setup & Publishing Story", "F-36 Gemma AI", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders", "D-54 The organizer refunds in full until the event starts"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
@@ -20,11 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Tickets & Registration · User Story
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The attendee limit counts registrations across the licence year on all the company's events; a cancellation frees the place. For /pm
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): new sign-ups stop at the licence's attendee limit, with a warning to the owner at 80% (F-62). For /pm
-
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S6 first approved 2026-12-04 by khaled; S3 the fixed form, S10, S12 and S16 in; S7–S9, S11, S13–S15, S17, S18 later) · **Frontend Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S6 first approved 2026-12-04 by khaled; S3 the fixed form, S10, S12 and S16 in; S10's licence limit and S16's email 2026-12-22; S7–S9, S11, S13–S15, S17, S18 later) · **Frontend Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]
 
 The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers when they register. The app's tickets and payment screens ([[F-22 Events Before]], s50, s51) show and sell what is set here; the checkout is [[F-27 Payments & Orders]]. Paid levels sell through a simulated checkout on development and staging and are not on sale in production until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The organizer also follows every paid order, team bookings included ([[D-53 A freed team seat is reassigned or released and refunded]]). The screens are Organizer · Tickets & registration, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout), with the form on Organizer · Registration form. No backend route exists for any of it yet, and the checkout itself is not built ([[BD-27 Payments & Orders Backend Delivery]] is to do). An event is always one event; tickets belong to that event ([[D-55 One level of events only]]).
 
@@ -32,7 +28,7 @@ The organizer decides how people get into an event: free levels (an RSVP) and pa
 
 ## Persona
 
-The **owner** or a **staff** member of an approved organizer's events team, setting up an event's tickets before it is published, then following its orders as they come in (TechSummit '26: Community pass, Visitor, Delegate, VIP, Exhibitor, Staff).
+The **owner** or a **staff** member of a licensed company's events team, setting up an event's tickets before it is published, then following its orders as they come in (TechSummit '26: Community pass, Visitor, Delegate, VIP, Exhibitor, Staff).
 
 ## Stories
 
@@ -160,6 +156,7 @@ Acceptance criteria:
 - [ ] **Total capacity** for the event, on top of each level's capacity: "{n} of {total} registered. Each ticket level also has its own capacity, set on Tickets."
 - [ ] **Limit per person**: a limit of tickets per person.
 - [ ] Before it opens and after it closes, the app's tickets screen says so.
+- [ ] **The licence's attendee limit** comes on top of both: it counts registrations **across the licence year on all the company's events**, and a **cancellation frees the place** ([[D-78 Licences in the first release]]). New registrations stop at the limit, on every event of the company, and the app's tickets screen shows the event as full; the owner is warned at 80% and at 100% ([[S-129 Licences Story|Licences · S3]]).
 - [ ] Not available yet.
 
 ### S11 · Form library · later
@@ -224,7 +221,8 @@ Acceptance criteria:
 **As an** organizer **I want** to cancel an event and refund every order at once **so that** nobody has to ask.
 
 Acceptance criteria:
-- [ ] **Cancel the event** asks to confirm, refunds every paid order in full (simulated until Stripe) and tells everyone registered in the app.
+- [ ] **Cancel the event** asks to confirm, refunds every paid order in full (simulated until Stripe) and tells everyone registered **by email** and in the app ([[D-71 Event messages go by email only]]).
+- [ ] It is offered once someone has registered; before that, the organizer unpublishes instead ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S6]], [[D-67 One standard event, templates later]]).
 - [ ] The event then reads Cancelled; it can be read, not changed or published again.
 - [ ] It is the full refund of [[D-54 The organizer refunds in full until the event starts]], made to everyone at once.
 - [ ] Not available yet.
@@ -278,3 +276,4 @@ None yet: no backend work exists for this feature, and the checkout ([[F-27 Paym
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-47-tickets-registration/S-121-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word, from Organizer · Registration form: **S3 rewritten as the one fixed form** (D-69; industry one choice from a list, goal several choices, as drawn); S10 and S12 kept and linked to their screen; S7–S9, S11, S13–S15, S17, S18 marked later; the Damascus event free to join noted on S3; the D-55 and D-69 flags handled and cleared. New scope, waiting for approval · `/pm`
 - 2026-12-22 · flagged [[FR-47 Tickets & Registration Frontend Requirements]]: 22 Dec decisions: S3 is now the one fixed form (Organizer · Registration form), no Add a question; S10 and S12 drawn on that screen; S7-S9, S11, S13-S15, S17, S18 later. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-47-tickets-registration/S-121-dec-22-answers` · S3: the fixed industry list and the five goal choices, used only by Smart Match, from D-69's answer; the D-69 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · S10: the licence's attendee limit counts registrations across the licence year on all the company's events, a cancellation frees the place, new registrations stop at the limit (D-78); S16: Cancel the event emails everyone, and is offered once someone has registered (D-67, D-71); the persona says a licensed company; both D-78 flags cleared. The story stays approved: the change records the owner's decision · `/pm`

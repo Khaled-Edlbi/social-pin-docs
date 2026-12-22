@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-45 Organizer Account & Team", "F-44 Organizers & Events Oversight", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-49 Exhibitors & Booths"]
-related: ["D-78 Licences in the first release", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-75 Three team roles across all company events", "S-118 Organizers & Events Oversight Story", "S-119 Organizer Account & Team Story", "S-117 Operator Panel Story"]
+related: ["D-78 Licences in the first release", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-75 Three team roles across all company events", "S-118 Organizers & Events Oversight Story", "S-119 Organizer Account & Team Story", "S-117 Operator Panel Story", "S-122 Attendees Story", "S-123 Exhibitors & Booths Story", "S-131 Exhibitor Workspace Story"]
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
@@ -20,15 +20,13 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Licences · User Story
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S11: staff can suspend a licence (first release); no third plan (Starter, Standard, limits made by staff); price stays [PRICE], staff record an outside payment with amount and reference on the grant; the attendee limit counts registrations across the licence year on all the company's events, a cancellation frees the place; suspending works like expiry. For /pm
-
-**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-55 Licences Frontend Requirements]] · **Backend Integration:** [[Licences Backend Integration]] · **Verified by:** [[Licences QA Backend]], [[Licences QA Frontend]]
+**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S1–S3, S9 and S11 brought to the owner's answers 2026-12-22) · **Frontend Requirements:** [[FR-55 Licences Frontend Requirements]] · **Backend Integration:** [[Licences Backend Integration]] · **Verified by:** [[Licences QA Backend]], [[Licences QA Frontend]]
 
 A company runs events under one **Events manager licence** ([[D-78 Licences in the first release]]). The licence is the company's, runs for a year, and sets how many events, attendees and exhibitors it may have. It **replaces asking to organize**: the company owner asks for a licence with a plan and the business details, and can start drafts at once; **publishing and payouts wait until Social Pin staff verify the business**. In the first release the **super admin grants the licence by hand**, with a reason kept in the audit trail, and **payment happens outside the app**; buying online comes with Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The screens are Start · Buy a licence (OrgLicenceBuy) and Organizer · Licence (OrgLicence) on the Organizer Workspace page, and Admin Console · Licences (AdminLicences), in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: TechSummit Ltd, Zaatar Go, Kite AI). No backend route exists for any of it yet.
 
-**In the MVP:** S1 to S10. **Later:** S12 buying and renewing online, with Stripe. **Waiting on the owner:** S11 suspending a licence, drawn on the design but not named in D-78 (open questions).
+**In the MVP:** S1 to S11 (S11 suspending, on the owner's word of 2026-12-22). **Later:** S12 buying and renewing online, with Stripe.
 
-The design draws the first-release flow with online payment ("Pay and start", "Paid through the same checkout as tickets"). This story follows D-78 instead: the company **sends a request**, nothing is charged in the app, and staff grant the licence. The design's third renewal card, "Upgrade to higher limits" (10 events, 20,000 attendees, 60 exhibitors), is not one of D-78's plans; it is left out (open questions).
+The design draws the first-release flow with online payment ("Pay and start", "Paid through the same checkout as tickets"). This story follows D-78 instead: the company **sends a request**, nothing is charged in the app, and staff grant the licence and record the payment made outside it. The design's third renewal card, "Upgrade to higher limits" (10 events, 20,000 attendees, 60 exhibitors), is **not a plan**: the plans are Starter, Standard and limits made by staff (Omar Fostok, 2026-12-22).
 
 ## Persona
 
@@ -44,6 +42,7 @@ The design draws the first-release flow with online payment ("Pay and start", "P
 Acceptance criteria:
 - [ ] A company owner whose company has no licence sees "Get an Events manager licence" · "{company} has no licence yet. A licence lets the company create and publish events, sell tickets and invite exhibitors, within yearly limits." This replaces asking to organize ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S5]]).
 - [ ] **1 · Pick the limits**, one of three: **Starter** "2 events, 2,000 attendees and 10 exhibitors in the year."; **Standard** "5 events, 5,000 attendees and 20 exhibitors in the year."; **Limits made for you** "For larger shows. Social Pin staff set the limits and grant the licence by hand." "You can upgrade at any time; an upgrade keeps the same end date."
+- [ ] Each plan shows its price as **[PRICE]** a year until the owner sets the amounts; nothing is charged in the app ([[D-78 Licences in the first release]]).
 - [ ] "The licence belongs to {company}, not to you. It runs for one year and your team works on it through their roles."
 - [ ] **2 · Business details**, "Used once, to verify the business behind the events.": **Legal name**, **Registration number**, **Country**, **Website**, all required.
 - [ ] "Social Pin staff check these once. You can create drafts straight away; publishing an event and receiving a payout wait for the check."
@@ -61,6 +60,7 @@ Acceptance criteria:
 - [ ] The licence card: **Events manager**, its state (**Waiting for Social Pin**, **Active**, **Ends in {n} days**, **Ended**) and the verification state (**Verification pending**, **Business verified**); **Started**, **Ends** ("{date} · {n} days left"), **How you got it** ("Granted by Social Pin").
 - [ ] **Usage and limits**, one meter each for **Events**, **Attendees** and **Exhibitors**: "{used} of {max}" with a line, e.g. "2 more events can be created.", "3,522 more people can register across all events."
 - [ ] **Where it is used**: one row per event with its state, attendees and exhibitors, and the total used. "A draft counts as an event from the day it is created. Attendees are counted when they register, exhibitors when they accept."
+- [ ] **The attendee limit counts registrations across the licence year on all the company's events**; a **cancellation or refund frees the place** ([[D-78 Licences in the first release]], [[S-122 Attendees Story|Attendees · S6]]).
 - [ ] Every member of the events team sees this screen; only the owner sees the renew, upgrade and business-details actions.
 - [ ] Not available yet.
 
@@ -70,7 +70,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] **At 80%** of a limit the meter turns to a warning ("Only 2 left. A warning shows from 80% of a limit.") and a banner names it: "**{limit} is close to its limit.** {used} of {max} are used. … upgrade to fill the rest." The owner is told in the app ([[D-78 Licences in the first release]]).
-- [ ] **At 100%**: for attendees, new sign-ups stop on every event of the company; for exhibitors, new exhibitor invitations stop; for events, no new event can be created. The owner is told in the app.
+- [ ] **At 100%**: for attendees, new sign-ups stop on every event of the company; for exhibitors, new exhibitor invitations stop and **an invitation already sent can't be accepted**, the organizer being told when a company tries ([[S-123 Exhibitors & Booths Story|Exhibitors & Booths · S2]], [[S-131 Exhibitor Workspace Story|Exhibitor Workspace · S3]]); for events, no new event can be created. The owner is told in the app.
 - [ ] People already registered and exhibitors already accepted keep their place.
 - [ ] The registration form shows people that the event is full ([[S-121 Tickets & Registration Story|Tickets & Registration]]); inviting an exhibitor says "Your licence's exhibitor limit is reached. Upgrade to invite more." ([[S-123 Exhibitors & Booths Story|Exhibitors & Booths]]).
 - [ ] Not available yet.
@@ -136,6 +136,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] **Grant a licence** · "No payment is taken in the app.": **Business, by Pin name** (filled in when granting a request), the plan or **Events**, **Attendees** and **Exhibitors** set by hand, **Ends** (one year by default), **Reason, kept in the audit trail** (required).
 - [ ] **Business already verified**, a switch: "Off: {company} can create drafts but cannot publish or be paid out until you verify it."
+- [ ] **Payment received outside the app**: **Amount** (with its currency) and **Reference** (an invoice or transfer number), kept on the grant and shown on the licence in the list (S7); both can be left empty for a partner granted free ([[D-78 Licences in the first release]]). The same is asked when granting a renewal or an upgrade.
 - [ ] **Grant the licence**: "Licence granted to {company} until {date}. It is in the list below." The owner is told in the app. "The grant is written to the audit trail with your name and reason."
 - [ ] Granting a renewal or an upgrade request (S4) applies it: a year more from the end date, or the new limits with the same end date.
 - [ ] A request can also be declined, with a reason kept for staff; the owner is told.
@@ -150,13 +151,17 @@ Acceptance criteria:
 - [ ] Each change is written to the audit trail with the staff member's name, the old and new values and the reason; the owner is told.
 - [ ] Not available yet.
 
-### S11 · Suspend or restore a licence · waiting on the owner
+### S11 · Suspend or restore a licence ([Admin Console · Licences](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-AdminLicences))
 
-**As** the super admin **I want** to stop a business from creating or publishing events **so that** I can act on a problem without taking its events down.
+**As** the super admin **I want** to stop a business from publishing events **so that** I can act on a problem without taking its events down.
 
 Acceptance criteria:
-- [ ] "Suspending stops the business from creating or publishing events until the licence is restored. Published events stay up; pause or take one down on Events." · **Suspend the licence** / **Restore the licence**.
-- [ ] Not available yet. Drawn on the design; not named in [[D-78 Licences in the first release]] (open questions).
+- [ ] **Suspend the licence** on a licence, with a **Reason, kept in the audit trail** and sent to the owner; **Restore the licence** on a suspended one. Both are in the first release (Omar Fostok, 2026-12-22, [[D-78 Licences in the first release]]).
+- [ ] **A suspended licence works like an ended one** (S6): the company's **drafts stay** and can be edited, its **live events run to their end**, and **nothing new is published** until it is restored. The line reads: "Suspending stops the business from publishing events until the licence is restored. Live events run to their end; pause or take one down on Events."
+- [ ] It replaces **Stop organizing** on the design's Organizers tab, which the Licences list replaces ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S3]]).
+- [ ] The company's licence screen reads **Suspended** with the staff's reason ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S3]] shows the same state on the workspace card).
+- [ ] Only the super admin suspends or restores; an operator reads. Each is an audit entry (`licence.suspend`, `licence.restore`).
+- [ ] Not available yet.
 
 ### S12 · Buy or renew online · later
 
@@ -179,12 +184,11 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- **S11:** whether staff can suspend a licence in the first release; the design draws it, D-78 does not name it.
-- The design's "Upgrade to higher limits" (10 events, 20,000 attendees, 60 exhibitors): a third plan, or only limits made by staff?
-- What each plan costs, and how a payment made outside the app is recorded (open on [[D-78 Licences in the first release]]).
-- Whether the attendee limit counts registrations across the year on all the company's events (the design's reading: "across all events") or per event (open on D-78).
-- Whether an attendee count drops when someone cancels.
+- Answered 2026-12-22 by Omar Fostok on [[D-78 Licences in the first release]]: staff can suspend a licence, in place of Stop organizing, and it works like expiry (S11); no third plan (S1, S4); a payment outside the app is recorded on the grant with its amount and reference (S9); the attendee limit counts registrations across the licence year on all the company's events, and a cancellation frees the place (S2); an invitation can't be accepted at the exhibitor limit and the organizer is told (S3).
+- The amount of each plan's price, shown as [PRICE] until the owner sets it (S1).
 
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-written` · written on Omar Fostok's word from Start · Buy a licence, Organizer · Licence and Admin Console · Licences of the Social Pin Dashboard design, to D-78: S1 ask for a licence (a request, no payment), S2 the licence, S3 limits, S4 renew or upgrade, S5 verification, S6 the end, S7 to S10 staff list, verify, grant, change; S11 suspend waiting on the owner; S12 buying online later · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers on D-78 folded in: S11 suspending is in the first release, replaces Stop organizing and works like expiry; no third plan; the price shows [PRICE] (S1); staff record an outside payment's amount and reference on the grant (S9); the attendee limit across the licence year on all events, a cancellation frees the place (S2); an invitation can't be accepted at the exhibitor limit, the organizer told (S3); the D-78 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-55 Licences Frontend Requirements]]: S1 the price shows [PRICE]; S9 the grant records an outside payment's amount and reference; S11 suspend and restore are in the first release, like expiry. For /frontend

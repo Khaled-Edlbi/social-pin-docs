@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Sub-events · Frontend Requirements
 
+> ⚠ Affected by [[S-130 Sub-events Story]] (2026-12-22): S1 the Attended tile and column dropped; S3 Full, no waiting list; S2 any day of an open-ended event. For /frontend
+
 > ⚠ Affected by [[D-79 Sub-events in the first release]] (2026-12-22): Full instead of a waiting list; drop the Attended column; any day of an open-ended event. For /frontend
 
 > Blocked by default until [[S-130 Sub-events Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

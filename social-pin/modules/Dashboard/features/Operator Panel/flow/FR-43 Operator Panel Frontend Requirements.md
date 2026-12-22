@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Operator Panel · Frontend Requirements
 
+> ⚠ Affected by [[S-117 Operator Panel Story]] (2026-12-22): S1 Waiting on staff lists licence requests, verifications and paused events; the stats tiles come from GET /admin/stats (BD-43); S8 the operator notice names licences; S9 EVENT_SCANNER is not the team's Door scanner; S10 licence.* actions include suspend and restore. For /frontend
+
 > ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): The door scanner is a team role of the organizer, not the EVENT_SCANNER scoped grant. For /frontend
 
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

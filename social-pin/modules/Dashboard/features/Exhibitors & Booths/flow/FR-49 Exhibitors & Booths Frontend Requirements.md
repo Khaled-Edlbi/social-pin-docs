@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Exhibitors & Booths · Frontend Requirements
 
+> ⚠ Affected by [[S-123 Exhibitors & Booths Story]] (2026-12-22): S2 an invitation can't be accepted at the exhibitor limit and the organizer is told in the Dashboard; S4 products at company level, reviewed per event; S5 + Add a lounge, Edit, Remove; S14 enquiries and S15 later. For /frontend
+
 > ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): A product enquiry is not a lead; enquiries come later; products at company level. For /frontend
 
 > ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): Lounges: the organizer's Owner and Staff add and change them. For /frontend

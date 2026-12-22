@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Check-in · Frontend Requirements
 
+> ⚠ Affected by [[S-124 Check-in Story]] (2026-12-22): S2 at an open event with no registration, the scan gives the person their Event Ring; S3 the door name typed on the scan screen, kept per device; the No scanning at {event} line when entry control is None or tick-off. For /frontend
+
 > ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): The door name is typed on the scan screen; the door scanner role stays when entry control is off. For /frontend
 
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

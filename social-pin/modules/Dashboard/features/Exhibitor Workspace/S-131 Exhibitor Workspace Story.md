@@ -20,17 +20,11 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Exhibitor Workspace · User Story
 
-> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): S11: the leads CSV is in the first release, with only what each person shows on the default Ring; S13 enquiries later; S6, S9 products at company level; the booth report's average shows from 5 exhibitors. For /pm
-
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S7, S11: stand roles map onto Owner (Stand owner) and Staff (Catalogue editor, Stand staff); no per-booth roles. For /pm
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3: an invitation can't be accepted once the organizer's exhibitor limit is reached; the organizer is told. For /pm
-
-**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-57 Exhibitor Workspace Frontend Requirements]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]] · **Verified by:** [[Exhibitor Workspace QA Backend]], [[Exhibitor Workspace QA Frontend]]
+**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S3, S6, S7, S9, S11 and S13 brought to the owner's answers 2026-12-22) · **Frontend Requirements:** [[FR-57 Exhibitor Workspace Frontend Requirements]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]] · **Verified by:** [[Exhibitor Workspace QA Backend]], [[Exhibitor Workspace QA Frontend]]
 
 A company that exhibits at events does its heavy setup in the Dashboard. It picks itself under **Exhibitor workspaces** in the same chooser as organizers ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S3]]); the same company can organize one event and exhibit at another. Its workspace lists **every event where it has a booth, an invitation or an application**, with what is still to do. It keeps its **company profile and catalogue once** and reuses them at every event; for each event it answers the invitation and pays the booth, picks which products to show and sends them for review, uploads the files the organizer asked for, names its stand team, picks a free booth, and on the day scans visitors. After the event it reads its leads and a booth report. An exhibitor sees **only its own booth, tasks and figures**, never the rest of the event's setup. Its people work under the three team roles of [[D-75 Three team roles across all company events]]. Every exhibitor that accepts counts on the **organizer's licence** ([[D-78 Licences in the first release]]): the exhibitor needs no licence of its own. The screens are Choose a workspace (exhibitor), Exhibiting, Set up for the event, Booth and vouchers, Profile and catalogue, On the day and Leads and reports in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: Loop at TechSummit '26). No backend route exists for any of it yet.
 
-**In the MVP:** S1 to S11. **Later:** S12 meetings (availability on the setup screen and incoming meetings on the day), and the CSV download of leads (S10). **Waiting on the owner:** S13 product enquiries (an option on the design), and the open questions below. Vouchers are [[S-132 Vouchers Story]]. Sponsors, promotion and feedback are not part of this workspace.
+**In the MVP:** S1 to S11, with the CSV download of leads (S11). **Later:** S12 meetings (availability on the setup screen and incoming meetings on the day) and S13 product enquiries (Omar Fostok, 2026-12-22). Vouchers are [[S-132 Vouchers Story]]. Sponsors, promotion and feedback are not part of this workspace.
 
 ## Persona
 
@@ -67,7 +61,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] "Invitation · answer by {date}" · "You are invited to take a {package} booth ({size}) for {price} incl. tax. Accepting pays the booth through the same checkout as tickets; then the organizer assigns it." · **Accept and pay {price}** · **Decline**. A free booth reads **Accept**.
 - [ ] Payment is simulated until Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). Once accepted: "Accepted · booth to be assigned" · "The organizer assigns your booth next; setup opens here once they do."
-- [ ] **The licence:** accepting counts one exhibitor on the organizer's licence. When the organizer's exhibitor limit is reached, a new invitation cannot be sent ([[S-129 Licences Story|Licences · S3]]); an invitation already sent can still be accepted (open questions).
+- [ ] **The licence:** accepting counts one exhibitor on the organizer's licence. When the organizer's exhibitor limit is reached, a new invitation cannot be sent ([[S-129 Licences Story|Licences · S3]]), and **an invitation already sent can't be accepted**: Accept is refused with "{event} can't take more exhibitors right now. The organizer has been told." and **the organizer is told** ([[D-78 Licences in the first release]], [[S-123 Exhibitors & Booths Story|Exhibitors & Booths · S2]]). The invitation stays open, to accept if the organizer's limit is raised.
 - [ ] Only the owner accepts, declines or pays (S11).
 - [ ] Not available yet.
 
@@ -98,7 +92,7 @@ Acceptance criteria:
 - [ ] "Pick from your company catalogue and send for review. Only what the organizer approves shows in the app. Your package allows up to {n} products."
 - [ ] Each product with its line and state: **Not shown**, **Ready to send**, **In review**, **Approved**, **Sent back** with the organizer's note. **Send {n} for review** sends the ready and sent-back ones; "Nothing new to send" otherwise.
 - [ ] The package's product limit is enforced; the organizer reviews in [[S-123 Exhibitors & Booths Story|Exhibitors & Booths · S4]].
-- [ ] "Edit products in the company catalogue →" (S9).
+- [ ] "Edit products in the company catalogue →" (S9). **Products live at company level** and are reused at every event; only the choice and the review are per event ([[D-51 A lead is someone who connected or met]], *Answered since*).
 - [ ] Not available yet.
 
 ### S7 · Stand team ([Set up for the event](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-ExhEvent))
@@ -108,7 +102,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] "People from {company} on the stand. Each gets a staff pass and signs in with their own Social Pin account. {n} of {max} staff passes used." · **+ Add from the company** · each person with their Pin name.
 - [ ] Adding someone registers them as an exhibitor of the event, with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]); the passes come from the package ([[S-123 Exhibitors & Booths Story|Exhibitors & Booths · S10]]).
-- [ ] The design gives each person a **role on the stand** (Stand owner, Catalogue editor, Stand staff) and **Takes meetings**. In the MVP the company's team roles decide what each person may do (S11); per-booth roles are not built (open questions), and Takes meetings comes with S12.
+- [ ] The design gives each person a **role on the stand** (Stand owner, Catalogue editor, Stand staff) and **Takes meetings**. These **map onto the company's team roles**: Stand owner is the **Owner**; Catalogue editor and Stand staff are **Staff** ([[D-75 Three team roles across all company events]]). The list shows each person's team role, read-only; per-booth roles are not built, and Takes meetings comes with S12.
 - [ ] Not available yet.
 
 ### S8 · Guest passes ([Set up for the event](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-ExhEvent))
@@ -151,8 +145,9 @@ Acceptance criteria:
 - [ ] **Scan**, **Add a lead**: "Scan a visitor's code to add a lead". The result: "Lead added · {n} today" · "{name}, {company}. You see what they make public on their default Ring." A webcam or a hand scanner works on the web; the app does the same ([[F-24 Exhibitor]]).
 - [ ] **Leads and reports**: tiles **Leads** (different people), **Scanned**; **Leads**: person, role and company, how you met (Scan), "Contact they make public" or "Nothing public". "You see only what each person shows on their default Ring. Someone who shows no contact can still be reached by a message in the app." A lead is someone who connected or met ([[D-51 A lead is someone who connected or met]]).
 - [ ] **Booth report**: the company next to the average of all exhibitors (visitors scanned, connections): "You are never compared with a named competitor, and no one sees your figures but you and the organizer." **Download the booth report (PDF)**.
-- [ ] **Roles** ([[D-75 Three team roles across all company events]]): the **Owner** does everything for the company's booths (S3 accept and pay, S7 stand team, S10 booth, vouchers). **Staff** edits the catalogue and products (S6, S9), uploads files (S5), gives guest passes (S8), scans and reads leads. A **Door scanner** scans only.
-- [ ] The design's **Download the list (CSV)** is later: leads stay in the app ([[D-51 A lead is someone who connected or met]]); whether a CSV comes in the first release is open.
+- [ ] **The average shows only from 5 exhibitors** at the event; below that the report shows the company's own figures with "The average shows once 5 exhibitors take part." ([[D-51 A lead is someone who connected or met]], *Answered since*).
+- [ ] **Roles** ([[D-75 Three team roles across all company events]]): the **Owner** does everything for the company's booths (S3 accept and pay, S7 stand team, S10 booth, vouchers). **Staff** edits the catalogue and products (S6, S9), uploads files (S5), gives guest passes (S8), scans and reads leads. A **Door scanner** scans only. The design's stand roles map onto these (S7).
+- [ ] **Download the list (CSV)** is in the first release: one row per lead with **only what that person shows on their default Ring**, and how you met; a person who shows nothing appears with their name and "Nothing public" ([[D-51 A lead is someone who connected or met]], *Answered since*). Owner and Staff download it.
 - [ ] Not available yet.
 
 ### S12 · Meetings · later
@@ -163,13 +158,15 @@ Acceptance criteria:
 - [ ] **Meeting availability** on the setup screen and **Incoming meetings** on the day (accept, or decline with a reason the visitor sees), the **Meetings** tiles and the Meeting leads.
 - [ ] Not available yet: later, with meetings ([[F-58 Meeting Settings]]).
 
-### S13 · Product enquiries · waiting on the owner
+### S13 · Product enquiries · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). An enquiry is not a lead ([[D-51 A lead is someone who connected or met]]). The criteria are kept for when it comes.
 
 **As an** exhibitor **I want** to answer questions visitors send about a product **so that** interest turns into a conversation.
 
 Acceptance criteria:
-- [ ] **Product enquiries** (an option on the design): the visitor, the product, the time, the question, **Answer**; "Answered · {reply}". After the event, **Enquiries by product** (views, enquiries, answered) and the Enquiry leads.
-- [ ] Not available yet. The organizer's side is [[S-123 Exhibitors & Booths Story|Exhibitors & Booths · S14]], still waiting for approval; whether enquiries are in the first release is open.
+- [ ] **Product enquiries** (an option on the design): the visitor, the product, the time, the question, **Answer**; "Answered · {reply}". After the event, **Enquiries by product** (views, enquiries, answered). The design's "Enquiry leads" are not built: an enquiry never adds a lead.
+- [ ] Not available yet. The organizer's side is [[S-123 Exhibitors & Booths Story|Exhibitors & Booths · S14]], also later.
 
 ## States and motion the design asks for
 
@@ -187,13 +184,10 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 
 ## Open questions
 
-- **Roles on the stand:** the design gives per-booth roles (Stand owner, Catalogue editor, Stand staff). D-75 gives one company-wide role per person. This story maps them onto Owner, Staff and Door scanner (S11); confirm, or keep per-booth roles for later with roles built from modules.
-- **Lead export:** whether the CSV download of leads comes in the first release, and what it may contain (only what each person makes public on their default Ring, as the screen shows).
-- **Product enquiries (S13):** in the first release or later.
-- **The licence at accept time:** whether an invitation already sent can be accepted once the organizer's exhibitor limit is reached, or the accept is refused.
-- Whether an exhibitor's products live at company level and are reused across events (the design's reading, this story) — open on [[F-60 Exhibitor Workspace]] since the research.
-- Whether the booth report's averages need a minimum number of exhibitors before they show.
+- Answered 2026-12-22 by Omar Fostok: stand roles map onto Owner and Staff (S7, S11, [[D-75 Three team roles across all company events]]); the leads CSV is in the first release with only what each person shows on their default Ring (S11); product enquiries later (S13); products at company level, reused (S6, S9); the booth report's average from 5 exhibitors (S11) ([[D-51 A lead is someone who connected or met]]); an invitation can't be accepted at the organizer's exhibitor limit, and the organizer is told (S3, [[D-78 Licences in the first release]]).
 
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-60-exhibitor-workspace/S-131-written` · written on Omar Fostok's word from Choose a workspace, Exhibiting, Set up for the event, Booth and vouchers, Profile and catalogue, On the day and Leads and reports of the Social Pin Dashboard design, within D-75 and D-78: S1 to S11 MVP; S12 meetings later; S13 enquiries waiting on the owner; vouchers in S-132 · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers folded in: S3 an invitation can't be accepted at the organizer's exhibitor limit, the organizer told (D-78); S7 and S11 the stand roles map onto Owner and Staff (D-75); S6 products at company level; S11 the leads CSV in the first release with default-Ring fields only, the average from 5 exhibitors; S13 enquiries later, never a lead (D-51); the D-51, D-75 and D-78 flags cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-57 Exhibitor Workspace Frontend Requirements]]: S3 the accept refused at the organizer's limit, the invitation stays open; S7 each person's team role shown read-only; S11 the leads CSV with default-Ring fields only, the average from 5 exhibitors; S13 later. For /frontend

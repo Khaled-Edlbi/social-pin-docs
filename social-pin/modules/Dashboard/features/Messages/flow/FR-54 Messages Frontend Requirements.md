@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Messages · Frontend Requirements
 
+> ⚠ Affected by [[S-128 Messages Story]] (2026-12-22): S1: three more automatic emails from the owner's answers (refund, event cancelled, place confirmed when access switches to Free RSVP); whether their wording is editable is open. For /frontend
+
 > ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): No-reply sender with the organizer's name; app language with English fallback; the test goes to the signed-in team member. For /frontend
 
 > Blocked by default until [[S-128 Messages Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.

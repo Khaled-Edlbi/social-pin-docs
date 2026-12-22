@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Event Page & Sharing · Frontend Requirements
 
+> ⚠ Affected by [[S-127 Event Page & Sharing Story]] (2026-12-22): S1 a Sub-events part and no vouchers on the page; S3 an optional link to the organizer's own page; S4 the web page is the backend's, read-only, with Open in app. For /frontend
+
 > ⚠ Affected by [[D-72 The app builds the event page]] (2026-12-22): The web page is served by the backend, read-only, with Open in app; an optional organizer link field. For /frontend
 
 > Blocked by default until [[S-127 Event Page & Sharing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
