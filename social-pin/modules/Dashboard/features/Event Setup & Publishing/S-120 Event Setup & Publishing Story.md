@@ -3,11 +3,11 @@ id: S-120
 type: story
 module: dashboard
 feature: event-setup
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-47 Tickets & Registration", "F-49 Exhibitors & Booths", "F-22 Events Before"]
@@ -15,7 +15,7 @@ related: ["D-45 Each attendee owns their own Event Ring", "D-67 One standard eve
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Setup & Publishing · User Story

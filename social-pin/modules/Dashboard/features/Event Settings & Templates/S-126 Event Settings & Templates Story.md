@@ -3,11 +3,11 @@ id: S-126
 type: story
 module: dashboard
 feature: event-settings
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-48 Attendees", "F-50 Check-in", "F-51 Event Analytics & Reports", "F-53 Event Page & Sharing", "F-55 Messages", "F-61 Vouchers"]
@@ -15,7 +15,7 @@ related: ["D-67 One standard event, templates later", "D-68 An event may have no
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Settings & Templates · User Story

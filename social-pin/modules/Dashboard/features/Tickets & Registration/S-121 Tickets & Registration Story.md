@@ -3,11 +3,11 @@ id: S-121
 type: story
 module: dashboard
 feature: tickets-registration
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-48 Attendees", "F-22 Events Before"]
@@ -15,7 +15,7 @@ related: ["D-69 One registration form for every event", "F-36 Gemma AI", "D-44 P
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Tickets & Registration · User Story

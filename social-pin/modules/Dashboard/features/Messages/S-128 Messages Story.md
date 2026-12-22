@@ -3,11 +3,11 @@ id: S-128
 type: story
 module: dashboard
 feature: messages
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-48 Attendees"]
@@ -15,7 +15,7 @@ related: ["D-71 Event messages go by email only", "D-68 An event may have no end
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Messages · User Story

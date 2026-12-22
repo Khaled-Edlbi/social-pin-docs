@@ -3,11 +3,11 @@ id: S-124
 type: story
 module: dashboard
 feature: check-in
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-51 Event Analytics & Reports"]
@@ -15,7 +15,7 @@ related: ["D-73 One downloadable event badge per registration", "D-75 Three team
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Check-in · User Story
