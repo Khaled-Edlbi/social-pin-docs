@@ -31,7 +31,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 - An exhibitor's voucher shows to visitors as soon as it is published; there is no approval step.
 - The organizer can hide any voucher at their event; a hidden voucher cannot be redeemed.
 - Redeeming is a scan of the visitor's code by the exhibitor's stand staff; a visitor cannot redeem on their own.
-- One use per person by default.
+- The exhibitor sets the uses per person, once by default, and may set a total limit for the voucher.
 - The exhibitor pays for what the voucher gives; no payment passes through Social Pin.
 - The exhibitor sees counts only; a redemption never gives the exhibitor the visitor's name, contact or profile.
 - It is a module of the event ([[F-52 Event Settings & Templates]]) and needs exhibitors.
@@ -39,7 +39,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-74 Exhibitor vouchers]] → [[D-74 Exhibitors publish vouchers, staff scan them]] (decided 2026-12-22): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only.
-- Still open on D-74: whether an exhibitor can allow more than one use per person, or set a total limit.
+- Answered on D-74 (2026-12-22): the exhibitor sets the uses per person (once by default) and may set a total limit; vouchers belong to the Dashboard module, this feature.
 
 ## Related
 

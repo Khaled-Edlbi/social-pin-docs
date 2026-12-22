@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Tickets & Registration · Frontend Requirements
 
+> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): industry is one choice from a fixed app-wide list of ten (on D-69); goal several of five choices; only Smart Match uses them. For /frontend
+
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S6 approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]

@@ -44,10 +44,15 @@ tags: [decision, decision/decided]
 - [[F-36 Gemma AI]]: Smart Match at an event reads the attendee's industry and goal answers.
 - [[D-43 An organizer sees only what the attendee gave at registration]] stands: the organizer sees these answers and nothing else.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **Industry** is **one choice from a fixed list, the same for the whole app**: Technology, Finance, Health, Education, Retail, Food and hospitality, Manufacturing, Media and marketing, Government and nonprofit, Other.
+- **Goal** is **several choices**: meet people, find suppliers, learn, hire, invest.
+- **Only Smart Match uses them** ([[F-36 Gemma AI]]); other attendees never see someone's industry or goal. The organizer sees the answers on Attendees, as with every answer on the form ([[D-43 An organizer sees only what the attendee gave at registration]]).
+
 ## Still open
 
-- Whether industry is a fixed list or free text, and how goal is asked (a choice or a short sentence).
-- Whether other attendees, or only Smart Match, ever see someone's industry and goal.
+- Nothing on this card.
 
 ## Log
 
@@ -55,3 +60,7 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-122 Attendees Story]]: one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
 - 2026-12-22 · flagged [[FR-47 Tickets & Registration Frontend Requirements]]: one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
 - 2026-12-22 · flagged [[FR-48 Attendees Frontend Requirements]]: one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
+- 2026-12-22 · flagged [[S-121 Tickets & Registration Story]]: industry is one choice from a fixed app-wide list (Technology, Finance, Health, Education, Retail, Food and hospitality, Manufacturing, Media and marketing, Government and nonprofit, Other); goal several choices (meet people, find suppliers, learn, hire, invest); only Smart Match uses them, other attendees never see them. For /pm
+- 2026-12-22 · flagged [[FR-47 Tickets & Registration Frontend Requirements]]: industry is one choice from a fixed app-wide list of ten (on D-69); goal several of five choices; only Smart Match uses them. For /frontend
+- 2026-12-22 · flagged [[S-49 Events Before Story]]: the one fixed registration form in the app: full name, email, company and role, industry (one of a fixed list), goal (several choices); only Smart Match uses industry and goal. For /pm
+- 2026-12-22 · flagged [[F-36 Gemma AI]]: Smart Match uses the registration form's industry (one choice from a fixed app-wide list) and goal (several choices); only Smart Match sees them

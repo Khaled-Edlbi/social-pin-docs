@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Organizer Account & Team · Frontend Requirements
 
+> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S10 sensitive actions and S11 an owner per module come later, with S8 (the open point is answered). For /frontend
+
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-45 Organizer Account & Team]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S7 approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]

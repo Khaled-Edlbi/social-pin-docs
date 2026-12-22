@@ -18,6 +18,10 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Settings & Templates · Frontend Requirements
 
+> ⚠ Affected by [[D-77 Sub-events come later]] (2026-12-22): sub-events come later: the Sub-events module is not offered in the first release; S4 lists it among the MVP switches. For /frontend
+
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest. For /frontend
+
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]

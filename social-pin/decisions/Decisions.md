@@ -1,6 +1,6 @@
 ---
 type: map
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [map]
 ---
 
@@ -56,6 +56,17 @@ Where the design and the backend disagree, and every other decision a card needs
 | [[ND-64 What deleting a received request shows]] | fulfilled (1, same as a decline) | [[D-64 A deleted request shows as declined]] | [[F-14 Connections]] | s45, s46 |
 | [[ND-65 Adding back someone who added you]] | fulfilled (1, straight into my Ring) | [[D-65 Add back places them straight into your Ring]] | [[F-14 Connections]], [[F-09 Ring Members]] | s17, s47 |
 | [[ND-66 The default Ring is called Core]] | fulfilled (1, Core Ring) | [[D-66 The default Ring is called the Core Ring]] | [[F-11 Rings]] | s08, s16, s24 |
+| [[ND-67 One standard event or templates]] | fulfilled (1, one standard event; templates later) | [[D-67 One standard event, templates later]] | [[F-52 Event Settings & Templates]], [[F-46 Event Setup & Publishing]] | — |
+| [[ND-68 Events with no end date]] | fulfilled (1, open until closed) | [[D-68 An event may have no end date]] | [[F-52 Event Settings & Templates]], [[F-46 Event Setup & Publishing]], [[F-51 Event Analytics & Reports]], [[F-55 Messages]] | — |
+| [[ND-69 The registration form]] | fulfilled (1, one fixed form) | [[D-69 One registration form for every event]] | [[F-47 Tickets & Registration]], [[F-48 Attendees]], [[F-36 Gemma AI]] | — |
+| [[ND-70 Speakers without a Pin]] | fulfilled (1, private invitation, 30 days) | [[D-70 Speakers without a Pin get a private invitation]] | [[F-46 Event Setup & Publishing]], [[F-22 Events Before]] | — |
+| [[ND-71 Message channels and limits]] | fulfilled (1, email only) | [[D-71 Event messages go by email only]] | [[F-55 Messages]], [[F-39 Notifications]] | — |
+| [[ND-72 Who builds the event page]] | fulfilled (1, the app builds it) | [[D-72 The app builds the event page]] | [[F-53 Event Page & Sharing]], [[F-22 Events Before]] | — |
+| [[ND-73 The event badge]] | fulfilled (1, downloadable badge, an image) | [[D-73 One downloadable event badge per registration]] | [[F-50 Check-in]], [[F-22 Events Before]] | — |
+| [[ND-74 Exhibitor vouchers]] | fulfilled (1, exhibitors publish, staff scan) | [[D-74 Exhibitors publish vouchers, staff scan them]] | [[F-61 Vouchers]], [[F-24 Exhibitor]] | — |
+| [[ND-75 Roles on the events team]] | fulfilled (1, three roles across all events) | [[D-75 Three team roles across all company events]] | [[F-45 Organizer Account & Team]], [[F-50 Check-in]] | — |
+| [[ND-76 Licences in the first release]] | fulfilled (1, later; no limit) | [[D-76 Licences come later]] | [[F-45 Organizer Account & Team]], [[F-44 Organizers & Events Oversight]] | — |
+| [[ND-77 Sub-events in the first release]] | fulfilled (1, later; agenda only) | [[D-77 Sub-events come later]] | [[F-52 Event Settings & Templates]], [[F-53 Event Page & Sharing]] | — |
 
 ```dataview
 TABLE status, features FROM #needs-decision

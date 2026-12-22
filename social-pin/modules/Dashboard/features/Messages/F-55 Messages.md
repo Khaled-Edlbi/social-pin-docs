@@ -6,7 +6,7 @@ feature: messages
 release: mvp
 screens: []
 owner: "khaled"
-depends: ["F-48 Attendees", "F-39 Notifications"]
+depends: ["F-48 Attendees", "F-39 Notifications", "F-32 Code Delivery"]
 affects: []
 related: ["F-52 Event Settings & Templates", "F-59 Feedback & Certificates", "F-45 Organizer Account & Team"]
 created: 2026-12-09
@@ -42,6 +42,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Related
 
+- [[F-32 Code Delivery]] — the email sending messages depend on: every event email goes out through it.
 - [[F-39 Notifications]] — the app's push notifications; event messages do not use them.
 - [[F-48 Attendees]] — who receives them, and the groups.
 - [[F-52 Event Settings & Templates]] — tightening access sends a notice from here.
@@ -54,3 +55,4 @@ Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]
 
 - 2026-12-09 · created on khaled's word, from the Dynamic Event Model research
 - 2026-12-22 · business side rewritten to match D-71, D-68 and D-75 on Omar Fostok's word: email only; default reminders a day and an hour before; unsubscribe link; daily limits on organizer emails; who may email everyone follows the three roles
+- 2026-12-22 · depends on [[F-32 Code Delivery]] on Omar Fostok's word: messages need email sending · `/owner`

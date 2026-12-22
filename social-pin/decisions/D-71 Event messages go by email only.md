@@ -42,7 +42,18 @@ tags: [decision, decision/decided]
 - [[F-39 Notifications]]: event messages are not push notifications.
 - [[D-70 Speakers without a Pin get a private invitation]]: the speaker's invitation is one of these emails.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **Unsubscribing covers that event only**, never the organizer's other events.
+- **Every organizer email counts once toward the daily limit, whoever it goes to**: an email to one group counts the same as one to everyone.
+
 ## Still open
 
-- Whether an unsubscribe applies to one event or to every event of that organizer.
-- How the limit counts an email to a group (a ticket level) as against one to everyone.
+- Nothing on this card.
+
+## Log
+
+- 2026-12-22 · the two open points answered on Omar Fostok's word · `/owner`
+- 2026-12-22 · flagged [[S-128 Messages Story]]: unsubscribing covers that event only; every organizer email counts once toward the daily limit, whoever it goes to (S4, S6). For /pm
+- 2026-12-22 · flagged [[FR-54 Messages Frontend Requirements]]: unsubscribing covers that event only; every organizer email counts once toward the daily limit, whoever it goes to. For /frontend
+- 2026-12-22 · flagged [[F-39 Notifications]]: event messages go by email only: they never use the app's push notifications

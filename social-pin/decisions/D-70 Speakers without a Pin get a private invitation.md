@@ -42,12 +42,19 @@ tags: [decision, decision/decided]
 - [[F-22 Events Before]]: the event page lists a speaker added by hand straight away, with what the organizer entered, until they link a Pin.
 - [[D-71 Event messages go by email only]]: the invitation goes by email.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **An invitation is valid for 30 days.**
+- **Send again** makes a **new link and code** and **cancels the old one**.
+
 ## Still open
 
-- How long an invitation link and code stay valid.
 - What a linked speaker's entry shows once their Pin replaces what the organizer typed.
 
 ## Log
 
 - 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: speakers without a Pin: added by hand and listed at once; private one-use invitation (link and code); linked on the same verified email, otherwise the organizer approves; cancel and resend; never matched by name
 - 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: speakers without a Pin: added by hand and listed at once; private one-use invitation (link and code); linked on the same verified email, otherwise the organizer approves; cancel and resend; never matched by name
+- 2026-12-22 · flagged [[S-49 Events Before Story]]: a speaker without a Pin accepts the event's private invitation (link and code, valid 30 days) in the app; the same verified email links the listing, another email waits for the organizer. For /pm
+- 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: a speaker invitation is valid for 30 days; Send again makes a new link and code and cancels the old one (S5, open question answered). For /pm
+- 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: a speaker invitation is valid for 30 days; Send again makes a new link and code and cancels the old one. For /frontend

@@ -18,6 +18,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Messages · Frontend Requirements
 
+> ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): unsubscribing covers that event only; every organizer email counts once toward the daily limit, whoever it goes to. For /frontend
+
 > Blocked by default until [[S-128 Messages Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-55 Messages]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-128 Messages Story]] · **Backend Integration:** [[Messages Backend Integration]]

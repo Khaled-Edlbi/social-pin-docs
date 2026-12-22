@@ -13,6 +13,8 @@ tags: [feature, module/platform, priority/critical, release/mvp]
 
 # Notifications
 
+> ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): event messages go by email only: they never use the app's push notifications
+
 **Backend:** TODO · **Priority:** Critical · **Release:** MVP · **Module:** [[M-08 Platform & Cross-cutting Module|Platform & Cross-cutting]]
 
 **Layers:** [[S-96 Notifications Story|Story]] · [[FR-39 Notifications Frontend Requirements|Frontend Requirements]] · [[BD-39 Notifications Backend Delivery|Backend Delivery]] · [[Notifications Backend Integration|Backend Integration]] · [[FD-23 Notifications Frontend Delivery|Frontend Delivery]] · [[Notifications QA Backend|QA Backend]] · [[Notifications QA Frontend|QA Frontend]]
