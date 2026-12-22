@@ -11145,7 +11145,7 @@
     },
     "concepts": 524,
     "decisions": 73,
-    "edges": 16408,
+    "edges": 16411,
     "features": 58,
     "layerNotes": 228,
     "modules": 9,
@@ -132074,6 +132074,21 @@
       "to": "feature:exhibitor-workspace"
     },
     {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "feature:feedback-certificates"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "feature:promotion"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "feature:sponsors"
+    },
+    {
       "from": "feature:event-setup",
       "kind": "wikilink",
       "to": "decision:D-45"
@@ -159225,7 +159240,7 @@
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "The core of the dynamic event model: it lets one Organizer Workspace fit every kind of event instead of one fixed flow. An organizer picks a template for the kind of event (meetup, workshop,…",
+      "summary": "The core of the dynamic event model: it lets one Organizer Workspace fit every kind of event instead of one fixed flow. Every event starts as one standard event (D-67 One standard event, templates…",
       "tags": [
         "feature",
         "module/dashboard",
