@@ -3,11 +3,11 @@ id: S-131
 type: story
 module: dashboard
 feature: exhibitor-workspace
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-49 Exhibitors & Booths", "F-24 Exhibitor", "F-45 Organizer Account & Team"]
@@ -15,12 +15,12 @@ related: ["D-75 Three team roles across all company events", "D-78 Licences in t
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Exhibitor Workspace · User Story
 
-**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[Exhibitor Workspace Frontend Requirements]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]] · **Verified by:** [[Exhibitor Workspace QA Backend]], [[Exhibitor Workspace QA Frontend]]
+**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[Exhibitor Workspace Frontend Requirements]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]] · **Verified by:** [[Exhibitor Workspace QA Backend]], [[Exhibitor Workspace QA Frontend]]
 
 A company that exhibits at events does its heavy setup in the Dashboard. It picks itself under **Exhibitor workspaces** in the same chooser as organizers ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S3]]); the same company can organize one event and exhibit at another. Its workspace lists **every event where it has a booth, an invitation or an application**, with what is still to do. It keeps its **company profile and catalogue once** and reuses them at every event; for each event it answers the invitation and pays the booth, picks which products to show and sends them for review, uploads the files the organizer asked for, names its stand team, picks a free booth, and on the day scans visitors. After the event it reads its leads and a booth report. An exhibitor sees **only its own booth, tasks and figures**, never the rest of the event's setup. Its people work under the three team roles of [[D-75 Three team roles across all company events]]. Every exhibitor that accepts counts on the **organizer's licence** ([[D-78 Licences in the first release]]): the exhibitor needs no licence of its own. The screens are Choose a workspace (exhibitor), Exhibiting, Set up for the event, Booth and vouchers, Profile and catalogue, On the day and Leads and reports in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: Loop at TechSummit '26). No backend route exists for any of it yet.
 
