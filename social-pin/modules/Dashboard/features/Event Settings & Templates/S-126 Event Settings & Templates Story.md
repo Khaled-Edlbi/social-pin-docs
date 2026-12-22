@@ -1,0 +1,187 @@
+---
+id: S-126
+type: story
+module: dashboard
+feature: event-settings
+status: draft
+scope: feature
+screens: []
+approvedBy: ""
+approvedAt: ""
+owner: "Omar Fostok"
+depends: []
+affects: ["F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-48 Attendees", "F-50 Check-in", "F-51 Event Analytics & Reports", "F-53 Event Page & Sharing", "F-55 Messages", "F-61 Vouchers"]
+related: ["D-67 One standard event, templates later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before"]
+pending: []
+created: 2026-12-22
+updated: 2026-12-22
+tags: [story, story/draft, module/dashboard, layer/business]
+---
+
+# Event Settings & Templates · User Story
+
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
+
+Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event; the parts inside it are sub-events ([[D-55 One level of events only]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
+
+**In the MVP:** S1 to S6. **Later** ([[D-67 One standard event, templates later]]): S7 templates and S8 copy, repeat and reuse.
+
+## Persona
+
+The **owner** or a **staff** member of an organizer's events team ([[D-75 Three team roles across all company events]]). They have just created an event ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S2]]) and are deciding what kind it is: a paid conference like TechSummit '26, a free meetup, or a city programme with no end date like the Damascus City Programme. Or the event is already published and they want to change how people get in.
+
+## Stories
+
+### S1 · The five settings ([Organizer · Event settings](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSettings))
+
+**As an** organizer **I want** to answer five questions about my event **so that** it becomes the kind of event I need without building it from parts.
+
+Acceptance criteria:
+- [ ] "Event settings" · "Five questions every event answers, each with one answer. Every event starts from the same standard event; change any answer to make it the kind you need." It is in the event's sidebar after Setup.
+- [ ] **Access** · "Who can come, and what they must do first. Decides whether Registration form, Tickets and orders and Guest list exist, and whether Meetings can be used." The answers:
+  - **Open**: "Anyone can turn up. No registration, no ticket, no list. You see only how many tapped "I'm interested"."
+  - **Free RSVP**: "One tap to reserve a place, up to a capacity. You get names and answers. No money, no orders."
+  - **Paid tickets**: "People choose a ticket level and pay. Orders and refunds exist."
+  - **Approval required**: "People ask to join and wait. You approve or decline. A paid ticket is charged only after approval."
+  - **Invite-only**: "Only people on your guest list can register. Each guest can be allowed plus-ones."
+- [ ] **Format** · "Where the event happens. Decides whether it has a venue and floor map, join links and recordings, or both." The answers:
+  - **In person**: "A venue with an address. Floor map, booths and door entry are available."
+  - **Online**: "A join link replaces the venue. There is no door, so joining counts as attending."
+  - **Hybrid**: "Both at once. Each attendee is at the venue or online, with numbers side by side."
+- [ ] **Visibility** · "Who can find the event. Separate from Access: an event can be public to see and still need approval to join." The answers:
+  - **Public in the app**: "Listed on the Events tab and reachable by link. Anyone can find it."
+  - **Unlisted link**: "Not on the Events tab. Anyone with the link can open it."
+  - **Private**: "Only invited people can open it. A password can be added to the page."
+- [ ] **Schedule** · "How the event sits in time. Decides how the agenda, capacity and guest lists are organized." The answers:
+  - **One day**: "A single date with a start and an end time."
+  - **Several days**: "One event across consecutive days. The agenda is split by day; a ticket covers one day or all."
+  - **Open, no end date**: "Stays open until you close it. Right for a city programme with restaurants and shops." ([[D-68 An event may have no end date]]; the same as the No end date switch on Setup, [[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S3]].)
+- [ ] **Entry control** · "What happens at the door. Decides whether Check-in and the Door scanner role exist for this event." The answers:
+  - **None**: "Nobody is checked. People walk in. Right for open events, markets and public talks."
+  - **Guest-list tick-off**: "Staff search a name and mark it arrived. No pass, no camera. Up to a few hundred people."
+  - **QR scan**: "Each attendee has a pass in the app and staff scan it. Right for paid and large events." (The pass or the downloadable badge, [[D-73 One downloadable event badge per registration]].)
+  - **Self check-in**: "One QR code at the door. Attendees scan it with the app. No staff needed."
+- [ ] The standard event's answers are set for a new event. The organizer only changes the ones that differ.
+- [ ] Not available yet: no route stores an event's settings.
+
+### S2 · See what a change does before saving it ([Organizer · Event settings](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSettings))
+
+**As an** organizer **I want** to see what a different answer switches on or off before I save it **so that** I never lose a screen, or the data in it, by surprise.
+
+Acceptance criteria:
+- [ ] **What your changes do**, beside the settings. With nothing changed: "Nothing changed yet. These are the saved answers. Pick another answer on the left to see what it switches on or off before you save."
+- [ ] Picking another answer lists its effects, each headed by the setting and the answer. Effects that remove something are marked as a warning; the others as information. The effects drawn:
+  - **Access · Open**: "Registration form, Tickets and orders, Guest list and Meetings switch off. The {n} registrations and {n} orders are archived."
+  - **Access · Free RSVP**: "Tickets and orders switches off and leaves the sidebar. The {n} orders are archived. New people reserve with one tap."
+  - **Access · Approval required**: "An approval queue appears on Guest list. New requests wait for you; payment is taken only when you approve."
+  - **Access · Invite-only**: "Guest list gains an invited list with plus-ones. Only invited people can register from now on."
+  - **Format · Online**: "The venue, floor map and Exhibitors and booths switch off, and Products with them. A join link replaces the venue."
+  - **Format · Hybrid**: "Join links and recordings become available on sessions. Venue and online numbers show side by side."
+  - **Visibility · Unlisted**: "The event leaves the app's Events tab. Its link keeps working for anyone who has it."
+  - **Visibility · Private**: "Only invited people can open the page. The share link stops working for everyone else."
+  - **Schedule · One day**: "The agenda is no longer split by day, and tickets stop offering a single day."
+  - **Schedule · No end date**: "The Event Ring, event mode and each visitor's code stay active until the person leaves or you close the event. Reminders go out only before the opening. The final report is prepared when you close it."
+  - **Entry · None**: "Check-in leaves the sidebar and the Door scanner role is removed from this event. {n} scanners lose access to it."
+  - **Entry · Tick-off**: "Check-in becomes a name search. Passes are no longer scanned."
+  - **Entry · Self check-in**: "Check-in gives you one door QR code to print. Attendees check themselves in."
+- [ ] **Save changes** applies them; **Discard** puts back the saved answers.
+- [ ] Under the buttons: "A module that a setting switches off keeps its data. It is archived, never deleted, and comes back if you change the answer again." · **See the modules for this event →** (S4).
+- [ ] Not available yet.
+
+### S3 · Changing access or entry on a published event ([Organizer · Event settings](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSettings))
+
+**As an** organizer of a published event **I want** to know when a change affects the people already registered **so that** they are never caught out at the door.
+
+Acceptance criteria:
+- [ ] On a published event, a banner above the settings, headed **Standard event**: "{event} is published and {n} people have registered. Access and Entry control can be loosened freely. Tightening either one sends a notice to everyone registered."
+- [ ] Tightening access (moving down the list: Open, Free RSVP, Paid tickets, Approval required, Invite-only) adds the warning **Notice**: "This tightens access on a published event. A notice goes to the {n} people already registered."
+- [ ] The notice goes by email, as a change notice ([[S-128 Messages Story|Messages · S2]], [[D-71 Event messages go by email only]]).
+- [ ] People already registered keep their registration.
+- [ ] Not available yet.
+
+### S4 · Modules ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
+
+**As an** organizer **I want** to switch on only what this event needs **so that** a free meetup has no tickets screen and a city programme has no agenda.
+
+Acceptance criteria:
+- [ ] "Modules" · "Every event starts as the same standard event. Switch on only what this one needs, and it becomes the kind of event you want. A module that is off has no sidebar entry, no line on the publish checklist and no empty screen." It is in the event's sidebar after Event settings.
+- [ ] Modules are grouped as the sidebar is. Each row shows the module's name and a short line. Each module is one of three kinds:
+  - **Always on**, with no switch: Details, Event page ([[F-53 Event Page & Sharing]]), Analytics and report ([[F-51 Event Analytics & Reports]]).
+  - **Follows a setting**, locked, with the setting it follows: Registration form, Tickets and orders, Guest list and invites ("Follows Access", [[F-47 Tickets & Registration]], [[F-48 Attendees]]); Check-in and badges ("Follows Entry control", [[F-50 Check-in]]).
+  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events, Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings, Feedback and certificates.
+- [ ] A module that needs another one which is off cannot be switched on and reads "Needs {module}, which is off": Speakers needs Agenda; Products and Vouchers need Exhibitors and booths; Meetings needs registration (Access is not Open).
+- [ ] **The sidebar for this event** shows the result: only the modules that are on, in their groups.
+- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Meetings settings, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]]).
+- [ ] Not available yet: no route stores which modules an event has on.
+
+### S5 · Switching a module off ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
+
+**As an** organizer **I want** to be asked before a module that holds data is switched off **so that** nothing I set up is lost.
+
+Acceptance criteria:
+- [ ] Switching off a module that holds data asks first: "Switch off {module}?" · "{what it holds, e.g. It holds 4 sessions.} Everything in it is archived, not deleted, and comes back if you switch it on again. {modules that need it} switch off with it." · **Switch off and archive** · **Keep it on**.
+- [ ] The modules that need it switch off with it (switching off Agenda switches off Speakers; Exhibitors and booths takes Products and Vouchers).
+- [ ] Switching it on again brings back what was archived.
+- [ ] A module that holds nothing switches off without asking.
+- [ ] A module that follows a setting cannot be switched here: **Change it in Event settings →** (S1).
+- [ ] Not available yet.
+
+### S6 · What a module does ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
+
+**As an** organizer **I want** to read what a module does and what it needs before I switch it on **so that** I choose with confidence.
+
+Acceptance criteria:
+- [ ] Selecting a module opens its panel: its name, **On** or **Off**, what it does, and three sections:
+  - **OPTIONS INSIDE IT**: the options of the module, each with its own switch, shown once the module is on. When it is off: "{n} options appear here once the module is on: {names}." With none: "None. Everything in this module is on when the module is on."
+  - **SWITCHED ON WHEN**: when an event needs it (for Agenda: "The event has more than one thing happening. Off for a dinner or a club night."; for Messages: "On in every event. For an event with open access it reaches people who tapped "I'm interested".").
+  - **NEEDS**: the module it depends on, or "Nothing."
+- [ ] The descriptions are the design's, for example Event page "The app builds it from your details, agenda, speakers and exhibitors, so there is nothing to lay out."; Registration form "One short form, the same for every event: full name and email, with company and role, industry and goal optional. Smart Match uses industry and goal." ([[D-69 One registration form for every event]]); Vouchers "Offers that exhibitors publish for this event. A voucher appears as soon as it is published, and you can hide one at any time. The exhibitor's staff scan the visitor's code and the voucher is marked as used. The exhibitor pays for the discount; no money goes through Social Pin." ([[D-74 Exhibitors publish vouchers, staff scan them]]).
+- [ ] An option whose part is later is not offered yet: for example Session sign-up, Add-ons, Donation, Timed entry, Unlock codes, Cancel or transfer, Session check-in ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S13]], [[S-121 Tickets & Registration Story|Tickets & Registration · S13–S15]], [[S-122 Attendees Story|Attendees · S11–S12]], [[S-124 Check-in Story|Check-in · S9]]). The Badge option of Check-in and badges is in the MVP ([[S-124 Check-in Story|Check-in · S10]]).
+- [ ] Not available yet.
+
+### S7 · Pick a template · later
+
+> **Later**, not the MVP ([[D-67 One standard event, templates later]]). The board is Later · Pick a template ([OrgTemplate](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTemplate)) on the Later page of the design.
+
+**As an** organizer **I want** to start from a template for my kind of event **so that** the settings and modules are filled in for me.
+
+Acceptance criteria:
+- [ ] Ten templates (meetup, workshop, conference, trade show, concert, private event, online, hackathon, fundraiser, open community event), each filling in the five settings and the modules.
+- [ ] A template is only a preset: nothing in it is locked, and every answer can be changed afterwards (S1, S4).
+- [ ] Not available yet.
+
+### S8 · Copy, repeat and reuse · later
+
+> **Later**, not the MVP ([[D-67 One standard event, templates later]]). The board is Later · Copy, repeat and reuse ([OrgSeries](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgSeries)) on the Later page of the design.
+
+**As an** organizer who runs the same event again **I want** to duplicate it, repeat it as a series or save it as a company template **so that** I do not set it up from scratch.
+
+Acceptance criteria:
+- [ ] **Duplicate** copies the page, form, tickets and messages, never the attendees.
+- [ ] A **recurring series** gives each date its own capacity and attendee list and shares the page, form and messages. Each date is still one event ([[D-55 One level of events only]]).
+- [ ] **Save as a company template**: the settings and modules of an event, to start another from.
+- [ ] Not available yet.
+
+## States and motion the design asks for
+
+- State: settings unchanged ("Nothing changed yet…") and changed (the effects list, Save changes enabled).
+- State: the published-event banner (S3).
+- State: the switch-off confirm opens over the Modules screen (S5).
+- State: a module that cannot be switched on because what it needs is off (S4).
+- State: loading and couldn't-load as on every Organizer Workspace screen ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing]], states).
+- Motion: none asked for.
+
+## Rules the backend already enforces
+
+None yet: no backend work exists for this feature. The rules it must enforce are on [[F-52 Event Settings & Templates]]: a module that is off is invisible; dependencies hold; switching off archives, never deletes; tightening access or entry on a published event sends a notice; an event with no end date stays open until it is closed ([[D-68 An event may have no end date]]).
+
+## Open questions
+
+- Whether Online, Hybrid and Self check-in are offered in the MVP, since the parts they rely on are later: join links and recordings ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S14–S15]]), online join tracking ([[S-124 Check-in Story|Check-in · S12]]) and self check-in ([[S-124 Check-in Story|Check-in · S6]]).
+- Which answers the standard event starts with. The design shows TechSummit '26 with Paid tickets, In person, Public in the app, Several days and QR scan, which is that event's own setup. The Damascus City Programme uses Free RSVP, In person, Public in the app, Open with no end date, and None.
+- Whether loosening access (for example from Approval required to Free RSVP) also tells the people waiting.
+- Whether a Private event's password (Visibility · Private) is in the MVP.
+
+## Log
+
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-written` · written on Omar Fostok's word from Organizer · Event settings and Organizer · Modules of the Social Pin Dashboard design, to D-67, D-68, D-55 and D-69: S1 the five settings, S2 what a change does, S3 changes on a published event, S4 modules, S5 switching off and archiving, S6 a module's panel; S7 templates and S8 copy, repeat and reuse marked later · `/pm`

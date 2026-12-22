@@ -8,37 +8,29 @@ scope: feature
 screens: []
 approvedBy: "khaled"
 approvedAt: 2026-12-04
-owner: "khaled"
+owner: "Omar Fostok"
 depends: []
 affects: ["F-47 Tickets & Registration", "F-49 Exhibitors & Booths", "F-22 Events Before"]
-related: ["D-45 Each attendee owns their own Event Ring", "S-118 Organizers & Events Oversight Story", "F-21 Event Ring Auto-creation", "F-51 Event Analytics & Reports", "S-119 Organizer Account & Team Story"]
+related: ["D-45 Each attendee owns their own Event Ring", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-70 Speakers without a Pin get a private invitation", "S-118 Organizers & Events Oversight Story", "F-21 Event Ring Auto-creation", "F-51 Event Analytics & Reports", "S-119 Organizer Account & Team Story", "F-55 Messages"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Event Setup & Publishing · User Story
 
-> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): speakers without a Pin: added by hand and listed at once; private one-use invitation (link and code); linked on the same verified email, otherwise the organizer approves; cancel and resend; never matched by name
-
-> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
-
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
-
-> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55 wording: an event is always one event; sub-events (s50, lounges, MiniEvent) cover the parts inside it, never child events with their own page, list and reports
-
-> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
-
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): F-45 added a nullable events.business_id (on the backend branch, not on main) so an organizer company can count its events; events belong to a person today (organizer_id). Event Setup should confirm that an event belongs to its organizer company this way and set it on create. For /pm
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Draft (S1–S8 approved 2026-12-04 by khaled; S9–S15 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Draft (S1–S8 approved 2026-12-04 by khaled; S2, S3, S5, S6 and S8 changed and S16 added 2026-12-22 for the 22 Dec decisions, waiting for approval; S9–S15 later) · **Frontend Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]] · **Verified by:** [[Event Setup & Publishing QA Backend]], [[Event Setup & Publishing QA Frontend]]
 
-An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. An event is a **draft** only the team sees, **published** on the app's Events tab ([[F-22 Events Before]]), or **ended**, when it can be read but no longer changed. Staff may pause it or take it down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]), and every screen of the event says so. The screens are Organizer · Events, Event setup, Event dialogs and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
+An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. Every event starts as the same standard event ([[D-67 One standard event, templates later]]); its settings and modules are [[F-52 Event Settings & Templates]]'s. An event is a **draft** only the team sees, **published** on the app's Events tab ([[F-22 Events Before]]), or **ended**, when it can be read but no longer changed. An event may have **no end date**: it then stays open until the organizer closes it ([[D-68 An event may have no end date]]). Staff may pause it or take it down ([[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S4]]), and every screen of the event says so. The screens are Organizer · Events, Event setup, Event dialogs, Speakers, Event with no end date and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
+
+**In the MVP:** S1 to S8 and S16. **Later** (Omar Fostok, 2026-12-22): S9 to S15, the call for speakers, review, the speaker portal, session sign-up, join links and recordings.
 
 ## Persona
 
-The **owner** or a **staff** member of an approved organizer's events team ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]), at a desk, weeks before the event (TechSummit Ltd setting up TechSummit '26), or on the first day after approval with nothing yet (Acme Studio).
+The **owner** or a **staff** member of an approved organizer's events team ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]), at a desk, weeks before the event (TechSummit Ltd setting up TechSummit '26), on the first day after approval with nothing yet (Acme Studio), or running a programme with no end date (City Programme Co and its Damascus City Programme).
 
 ## Stories
 
@@ -57,22 +49,23 @@ Acceptance criteria:
 **As an** organizer **I want** to start an event with only its essentials **so that** I can fill in the rest as I learn it.
 
 Acceptance criteria:
-- [ ] **Create event** opens "Create an event" · "It starts as a draft only your team sees. Tickets, agenda and exhibitors come next."
+- [ ] **Create event** opens "Create an event" · "It starts as a draft only your team sees. Tickets, agenda and exhibitors come next." No template to pick: every event starts as the standard event ([[D-67 One standard event, templates later]]).
 - [ ] Event name, Starts, Ends, Venue, City; **Cover image**, optional: "Until there is one, the app shows the event's initials." · Cancel, **Create draft**, which opens its setup (S3).
+- [ ] A **No end date** switch beside Ends: "Stays open until you close it. Switch off to set an end date." With it on, Ends is not asked ([[D-68 An event may have no end date]]).
 - [ ] **No events yet** (a newly approved company): "{company} can organize events now. Create your first one; it stays a draft until you publish it." · **Create event** · "Or give your team their roles first" (to Team).
 - [ ] Not available yet: no route creates an event.
 
-### S3 · Details, dates and venue ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup))
+### S3 · Details, dates and venue ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup), [Organizer · Event with no end date](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOpenEvent))
 
 **As an** organizer **I want** to describe the event as people will see it in the app **so that** they know what it is and where to go.
 
 Acceptance criteria:
-- [ ] The header: "← All events", the event's name, its state with a line ("On the app" when published; "Only your team can see it. Publish when the checklist is done." for a draft), **Preview in the app**, and **Publish** or **Unpublish** (S6).
+- [ ] The header: "← All events", the event's name, its state with a line ("On the app's Events tab since {date}. Changes you save show at once." when published; "Only your team can see it. Publish when the checklist is done." for a draft), **Preview in the app**, and **Publish** or **Unpublish** (S6).
 - [ ] **Details**: the cover (Change cover), Event name, About the event.
-- [ ] **When and where**: Starts, Ends, Venue, City.
-- [ ] The line under them: "Everyone who registers gets their own Event Ring in the app, which only they can see into. It opens event mode on the day and ends with the event, when the post-event summary takes over." ([[D-45 Each attendee owns their own Event Ring]]; the organizer never reads it.)
-- [ ] What is set here is what the app's events list and event page show ([[F-22 Events Before]], s48, s49).
-- [ ] Not available yet: no route saves an event's details.
+- [ ] **When and where**: Starts, Ends, Venue, City, and the **No end date** switch: "Stays open until you close it. Switch off to set an end date." With it on, Ends gives way to "Dates are when the programme opens. It has no closing date to fill in."
+- [ ] The line under them: "Everyone who registers gets their own Event Ring in the app, which only they can see into. It opens event mode on the day and ends with the event, when the post-event summary takes over." With no end date: "… With no end date, the Ring and event mode stay active until the person leaves the event or you close it." ([[D-45 Each attendee owns their own Event Ring]], [[D-68 An event may have no end date]]; the organizer never reads it.)
+- [ ] What is set here is what the app's events list and event page show ([[F-22 Events Before]], s48, s49; [[F-53 Event Page & Sharing]]).
+- [ ] Not available yet: no route saves an event's details, and the event has no "no end date" field.
 
 ### S4 · Agenda ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup), [Organizer · Event dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventDialogs))
 
@@ -84,25 +77,32 @@ Acceptance criteria:
 - [ ] The levels come from [[F-47 Tickets & Registration]].
 - [ ] Not available yet: no route.
 
-### S5 · Speakers ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup), [Organizer · Event dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventDialogs))
+### S5 · Speakers ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup), [Organizer · Event dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventDialogs), [Organizer · Speakers](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgSpeakers))
 
-**As an** organizer **I want** to add speakers by their Pin name **so that** the event shows them as they choose to appear.
+**As an** organizer **I want** to add a speaker by their Pin name, or by hand when they are not on Social Pin yet **so that** the programme is complete the day I announce it ([[D-70 Speakers without a Pin get a private invitation]]).
 
 Acceptance criteria:
-- [ ] **Speakers**: initials, name and Pin name of each; **+ Add by Pin name**; "A speaker is added by their Pin name and accepts in the app; the event shows only what they share."
-- [ ] "Add a speaker" · "They get an invitation in the app. The event shows only what they choose to share." **Pin name** finds the person (name and Pin name only).
-- [ ] **Send invitation** → "Invitation sent"; the speaker reads **Invited · waiting**: "Shown under Speakers as "waiting" until {name} accepts in the app." Close.
-- [ ] Not available yet: no route invites a speaker, and the app has no screen to accept.
+- [ ] **Speakers**: initials, name and Pin name of each, or "Added by hand"; "Add a speaker by Pin name, or by hand if they are not on Social Pin yet." · **Invitations and details →** (Speakers).
+- [ ] **By Pin name**: "Add a speaker" · "They get an invitation in the app. The event shows only what they choose to share." **Pin name** finds the person (name and Pin name only); **Send invitation** → "Invitation sent"; the speaker reads **Invited · waiting** until they accept in the app.
+- [ ] **By hand**: "Add a speaker by hand" · "They show on the event at once, with what you write here." · **Full name**, **Title and company**, **Email, seen only by your team**, **Short bio**, a photo ("Drop a photo or choose one") · "We email them a private invitation with a link and a code, for one use. When they join Social Pin with this email, the listing links to their account. With another email, you approve it first." · Cancel, **Add and invite**.
+- [ ] A speaker added by hand is **listed on the event at once**, with the details the organizer wrote, before they accept.
+- [ ] The invitation is one-use. If it is used with **the same verified email**, the listing links to that person's Pin at once ("The listing now opens {name}'s own profile, and {name} keeps the details up to date.").
+- [ ] Used with **another email**, the organizer is asked first: "Someone used {name}'s invitation while signed in with {email}, not the email you wrote. Is this {name}?" · **Yes, link it** · **No, cancel the invitation** ("The invitation was cancelled. {name} stays listed with the details you wrote.").
+- [ ] On each invitation: **Send again** ("Emailed again just now. The earlier link no longer works.") and **Cancel the invitation** ("The link and code no longer work. {name} stays listed with the details you wrote."). The state reads Invitation sent, or Not invited.
+- [ ] A speaker is never matched to a Pin by their name.
+- [ ] The invitation goes by email ([[D-71 Event messages go by email only]]).
+- [ ] Not available yet: no route invites a speaker by Pin name or by hand, and the app has no screen to accept.
 
 ### S6 · Publish and unpublish ([Organizer · Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup))
 
 **As an** organizer **I want** a checklist before I publish **so that** nothing half-done reaches the app.
 
 Acceptance criteria:
-- [ ] **Ready to publish**: Details, dates and venue (S3); Tickets and Registration questions ([[F-47 Tickets & Registration]]); Exhibitors and booths ([[F-49 Exhibitors & Booths]]); Door scanners (Team, [[F-45 Organizer Account & Team]]); each with a line on where it stands and a link to its screen.
+- [ ] **Ready to publish**, one line per module that is on, each with where it stands and a link to its screen: **Details, dates and venue** (S3, "Done"); **Tickets** ("{n} levels, {n} free", [[F-47 Tickets & Registration]]); **Registration form** ("The same for every event", [[D-69 One registration form for every event]]); **Messages** ("Confirmation and {n} reminders, by email", [[F-55 Messages]]); **Exhibitors and booths** ("{n} of {n} booths assigned (optional)", [[F-49 Exhibitors & Booths]]); **Door scanners** ("{n} team members can scan", Team, [[F-45 Organizer Account & Team]]).
+- [ ] A module that is off has no line ([[F-52 Event Settings & Templates]]).
 - [ ] **Publish** puts the event on the app's Events tab; **Unpublish** takes it off and makes it a draft again.
 - [ ] A draft cannot take registrations ([[F-48 Attendees]], the empty list: "A draft can't take registrations: publish it first.").
-- [ ] **Preview in the app** shows the event page as people will see it.
+- [ ] **Preview in the app** shows the event page as people will see it ([[F-53 Event Page & Sharing]]).
 - [ ] Not available yet: no route publishes or unpublishes.
 
 ### S7 · Paused or taken down by staff ([Organizer · Event states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgStates))
@@ -120,14 +120,28 @@ Acceptance criteria:
 **As an** organizer **I want** an ended event kept as it was **so that** its record does not change after the fact.
 
 Acceptance criteria:
-- [ ] Once its end has passed, an event is **Ended**: "This event is over. Its setup, tickets and attendee list can be read but no longer changed."
+- [ ] Once its end has passed, an event is **Ended**: "This event is over. Its setup, tickets and attendee list can be read but no longer changed." An event with no end date ends only when the organizer closes it (S16).
 - [ ] The events list opens it on its report ([[F-51 Event Analytics & Reports]]).
 - [ ] Attendees' Event Rings end with the event and the post-event summary takes over in the app ([[D-45 Each attendee owns their own Event Ring]], [[F-25 Post-Event]]).
 - [ ] Not available yet.
 
-S9 to S15 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): speakers found through an open call and a portal of their own, a session with its own capacity, and events held online or in both places. No screens are designed for them yet.
+### S16 · Close an event with no end date ([Organizer · Event with no end date](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOpenEvent))
 
-### S9 · Call for speakers
+**As an** organizer **I want** to run an event with no end date and close it when I decide **so that** a programme that is a place more than a date stays open as long as it should ([[D-68 An event may have no end date]]).
+
+Acceptance criteria:
+- [ ] The event's state reads **Published · open** · "Open since {date}. It has no end date: it stays open until you close it."
+- [ ] While it is open: **In the event now** ("Joined and not left"), **Joined since opening** ("{n} have left"), and the figures of the modules that are on, live (for the Damascus City Programme: places taking part, visits, vouchers used; counts only, never who visited where).
+- [ ] **While it is open** explains what differs: **Event Ring and event mode** "Stay active for each person until they leave or you close the event."; **Leaving** "People can choose Leave this event in the app at any time. They then keep, merge or let go of their Event Ring."; **Reminders** "One day and one hour before the opening only. After that, you can send one email a day." (Messages →, [[D-71 Event messages go by email only]]); **Numbers** "Live for as long as it is open. The final report is prepared when you close it." (Analytics →).
+- [ ] **Close the event…** asks "Close {event}?" · "It ends for the {n} people in it, and nobody new can join." · "Event mode and every visitor's code stop working." · "The app asks each person what to do with their Event Ring: keep it, merge it or let it go." · "Your final report is prepared from everything counted since {opening date}." · **Close the event** · **Keep it open**.
+- [ ] Once closed, the state reads **Closed** · "You closed it just now. Its final report is being prepared and stays here."; In the event now reads 0, "Event mode has ended"; the event is then an ended event (S8) and its report is [[F-51 Event Analytics & Reports]]'s.
+- [ ] Not available yet: no route closes an event, and nothing counts who is still in an event.
+
+S9 to S15 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): speakers found through an open call and a portal of their own, a session with its own capacity, and events held online or in both places. They are **later**, not the MVP (Omar Fostok, 2026-12-22); the criteria are kept for when they come.
+
+### S9 · Call for speakers · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to open a call for talks **so that** speakers come to me instead of my inviting each one.
 
@@ -137,7 +151,9 @@ Acceptance criteria:
 - [ ] A person submits with their Social Pin account, as the speakers of S5 accept with theirs.
 - [ ] Not available yet.
 
-### S10 · Review submissions
+### S10 · Review submissions · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** my reviewers to score each talk **so that** we pick the best ones fairly.
 
@@ -147,7 +163,9 @@ Acceptance criteria:
 - [ ] A reviewer sees the others' scores only after giving their own.
 - [ ] Not available yet.
 
-### S11 · Accept and decline talks
+### S11 · Accept and decline talks · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to decide on many talks at once **so that** the agenda is ready the day the call closes.
 
@@ -156,7 +174,9 @@ Acceptance criteria:
 - [ ] An accepted talk becomes an agenda session (S4) with its speaker added (S5), to be given a day, time and room.
 - [ ] Not available yet.
 
-### S12 · Speaker portal
+### S12 · Speaker portal · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As a** speaker **I want** one place to give the organizer what they ask for **so that** nothing is chased by email.
 
@@ -166,7 +186,9 @@ Acceptance criteria:
 - [ ] A speaker sees only their own tasks, never the rest of the event's setup.
 - [ ] Not available yet.
 
-### S13 · Session sign-up
+### S13 · Session sign-up · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** a session to have its own capacity **so that** a workshop room of 30 is not overbooked by a 500-person event.
 
@@ -176,7 +198,9 @@ Acceptance criteria:
 - [ ] A reserved session cannot overlap another session, activity or meeting the person has booked.
 - [ ] Not available yet.
 
-### S14 · Join links for online and hybrid events
+### S14 · Join links for online and hybrid events · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to add a stream or meeting link to the event or to each session **so that** people can attend an online or hybrid event from the app.
 
@@ -186,7 +210,9 @@ Acceptance criteria:
 - [ ] A pasted link is enough; whether a Zoom or YouTube integration is needed is open (see *Open questions*).
 - [ ] Not available yet.
 
-### S15 · Recordings
+### S15 · Recordings · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to attach a recording to a session **so that** people who missed it, or paid for it, can watch it later.
 
@@ -200,19 +226,21 @@ Acceptance criteria:
 - State: **loading**, on any list (Organizer · Event states).
 - State: **couldn't load**, any screen: "This didn't load" · "Check your connection and try again. Nothing you saved was lost." · Try again.
 - State: paused and taken down banners on every screen of the event (S7).
+- State: an event with no end date, open and closed (S16).
 - State: the dialogs open over their screen, which dims behind them.
 - Motion: none asked for.
 
 ## Rules the backend already enforces
 
-None yet: no backend work exists for this feature. The rules it must enforce are on [[F-46 Event Setup & Publishing]] (draft, published, ended; a draft seen only by the team; staff may pause or take down any event) and [[D-45 Each attendee owns their own Event Ring]].
+None yet: no backend work exists for this feature. The rules it must enforce are on [[F-46 Event Setup & Publishing]] (draft, published, ended; a draft seen only by the team; staff may pause or take down any event), [[D-45 Each attendee owns their own Event Ring]], [[D-68 An event may have no end date]] and [[D-70 Speakers without a Pin get a private invitation]].
 
 ## Open questions
 
 - What **Unpublish** does to the people already registered (S6).
 - Whether a paused event can be unpublished or published by its organizer while paused (S7: the design says only that it can be edited).
-- For online events, whether a pasted link is enough or a Zoom or YouTube integration is needed (S14).
-- Whether someone without a Social Pin account can submit a talk (S9).
+- How long a speaker's invitation link and code stay valid (S5; open on [[D-70 Speakers without a Pin get a private invitation]]).
+- Whether an event with no end date can be reopened after it is closed (S16).
+- Later parts: for online events, whether a pasted link is enough or a Zoom or YouTube integration is needed (S14); whether someone without a Social Pin account can submit a talk (S9).
 
 ## Log
 
@@ -220,3 +248,5 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
 - 2026-12-09 · S9 to S15 added from the Dynamic Event Model research: call for speakers, review, accept and decline, speaker portal, session sign-up, join links, recordings; new scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: S9-S15 added (call for speakers, review, accept and decline, speaker portal, session sign-up, join links, recordings); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-46-event-setup/S-120-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word, from Organizer · Event setup, Event dialogs, Speakers and Event with no end date: S2 and S3 the No end date switch (D-68); S5 a speaker by hand with the private invitation (D-70); S6 the checklist with Registration form and Messages; S8 an event with no end date ends on close; **S16 Close an event with no end date** added; S9–S15 marked later; the D-55, D-67, D-68 and D-70 flags handled and cleared. New scope, waiting for approval · `/pm`
+- 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: 22 Dec decisions: S2, S3 No end date switch; S5 speaker by hand with a private invitation; S6 checklist adds Registration form and Messages; S8 no-end-date event ends on close; new S16 Close an event with no end date; S9-S15 later. For /frontend

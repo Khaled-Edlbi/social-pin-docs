@@ -8,23 +8,19 @@ scope: feature
 screens: []
 approvedBy: "khaled"
 approvedAt: 2026-12-04
-owner: "khaled"
+owner: "Omar Fostok"
 depends: []
 affects: []
-related: ["D-51 A lead is someone who connected or met", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "S-123 Exhibitors & Booths Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor", "S-122 Attendees Story", "S-124 Check-in Story", "F-25 Post-Event", "F-26 Meetings"]
+related: ["D-68 An event may have no end date", "D-67 One standard event, templates later", "D-51 A lead is someone who connected or met", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "S-123 Exhibitors & Booths Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor", "S-122 Attendees Story", "S-124 Check-in Story", "F-25 Post-Event", "F-26 Meetings"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Event Analytics & Reports · User Story
 
-> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): an event may have no end date: open until the organizer closes it; Event Ring, event mode and the visitor's code active until the person leaves or the event closes; reminders only before the opening; final report on close
-
-> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
-
-**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S9 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-51 Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
+**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S9 added 2026-12-09; S4's event with no end date added 2026-12-22, waiting for approval; S7 and S9 later) · **Frontend Requirements:** [[FR-51 Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
 
 How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a count; the organizer never sees what one person did, or who connected with whom ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). The screens are Organizer · Analytics & report and Report of an ended event on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
@@ -79,6 +75,7 @@ Acceptance criteria:
 - [ ] **By level**: Level (with its price, "Workshop pass · $40", "Community pass · free"), Registered, Came, Sales.
 - [ ] **Leads per exhibitor** as S2.
 - [ ] The report stays after the event ends, after it is taken down by staff, and is never edited.
+- [ ] **An event with no end date** ([[D-68 An event may have no end date]], [Organizer · Event with no end date](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgOpenEvent)): while it is open its figures are live ("Live for as long as it is open. The final report is prepared when you close it."), with **In the event now** ("Joined and not left") and **Joined since opening** ("{n} have left"); the final report is prepared when the organizer closes it, "from everything counted since {opening date}" ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S16]]), and then reads as above.
 - [ ] Not available yet.
 
 S5 to S9 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#modules) research (2026-12-07): an event switches modules on and off, so its figures follow the modules it uses, and new modules bring new counts. Everything stays a count ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
@@ -90,7 +87,7 @@ S5 to S9 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma
 Acceptance criteria:
 - [ ] Each tile, chart and table belongs to a module; one whose module is switched off on the event is not shown (sales with no tickets, leads with no exhibitors, check-ins with entry control None).
 - [ ] The PDF (S3) follows the same rule.
-- [ ] Which modules are on is the event's setting, held by the owner's Event Settings & Templates feature, not created yet.
+- [ ] Which modules are on is the event's setting, held by [[F-52 Event Settings & Templates]].
 - [ ] Not available yet.
 
 ### S6 · Meeting counts
@@ -103,7 +100,9 @@ Acceptance criteria:
 - [ ] Counts only: the organizer never sees who met whom.
 - [ ] Not available yet; the meetings themselves are [[F-26 Meetings]]'s.
 
-### S7 · Activity counts
+### S7 · Activity counts · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** booked, attended, no-shows and waitlist for each activity **so that** I know which activities to run again.
 
@@ -122,7 +121,9 @@ Acceptance criteria:
 - [ ] Counts only.
 - [ ] Not available yet.
 
-### S9 · Compare events
+### S9 · Compare events · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; recurring series come later, [[D-67 One standard event, templates later]]). The criteria are kept for when it comes.
 
 **As an** organizer who runs an event every year or every month **I want** to put two events, or two dates of a series, side by side **so that** I see what changed.
 
@@ -151,3 +152,5 @@ None yet: no backend work exists for this feature. The rules it must enforce: ac
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
 - 2026-12-09 · S5 to S9 added from the Dynamic Event Model research: figures by module, meeting counts, activity counts, attendance report, compare events; new scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: S5-S9 added (figures by module, meeting counts, activity counts, attendance report, compare events); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-51-event-analytics/S-125-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word: S4 gains the event with no end date, live figures while open and the final report on close (D-68, from Organizer · Event with no end date); S7 and S9 marked later; S5 points to F-52; the D-55 and D-68 flags handled and cleared · `/pm`
+- 2026-12-22 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: 22 Dec decisions: S4 adds the event with no end date (live figures, final report on close); S7 and S9 later. For /frontend

@@ -8,27 +8,23 @@ scope: feature
 screens: []
 approvedBy: "khaled"
 approvedAt: 2026-12-04
-owner: "khaled"
+owner: "Omar Fostok"
 depends: []
 affects: ["F-48 Attendees", "F-22 Events Before"]
-related: ["D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders", "D-54 The organizer refunds in full until the event starts"]
+related: ["D-69 One registration form for every event", "F-36 Gemma AI", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-43 An organizer sees only what the attendee gave at registration", "S-69 Payments & Orders Story", "S-49 Events Before Story", "S-120 Event Setup & Publishing Story", "F-27 Payments & Orders", "D-54 The organizer refunds in full until the event starts"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Tickets & Registration · User Story
 
-> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled; S7–S18 added 2026-12-09; S3 rewritten as the fixed form and S10, S12 drawn 2026-12-22, waiting for approval; S7–S9, S11, S13–S15, S17, S18 later) · **Frontend Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]
 
-> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55 wording: an event is always one event; sub-events (s50, lounges, MiniEvent) cover the parts inside it, never child events with their own page, list and reports
+The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers when they register. The app's tickets and payment screens ([[F-22 Events Before]], s50, s51) show and sell what is set here; the checkout is [[F-27 Payments & Orders]]. Paid levels sell through a simulated checkout on development and staging and are not on sale in production until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The organizer also follows every paid order, team bookings included ([[D-53 A freed team seat is reassigned or released and refunded]]). The screens are Organizer · Tickets & registration, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout), with the form on Organizer · Registration form. No backend route exists for any of it yet, and the checkout itself is not built ([[BD-27 Payments & Orders Backend Delivery]] is to do). An event is always one event; tickets belong to that event ([[D-55 One level of events only]]).
 
-> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
-
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled; S7–S18 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]
-
-The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers when they register. The app's tickets and payment screens ([[F-22 Events Before]], s50, s51) show and sell what is set here; the checkout is [[F-27 Payments & Orders]]. Paid levels sell through a simulated checkout on development and staging and are not on sale in production until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The organizer also follows every paid order, team bookings included ([[D-53 A freed team seat is reassigned or released and refunded]]). The screens are Organizer · Tickets & registration, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet, and the checkout itself is not built ([[BD-27 Payments & Orders Backend Delivery]] is to do).
+**In the MVP:** S1 to S6 (S3 is the one fixed form, [[D-69 One registration form for every event]]), S10, S12 and S16. **Later** (Omar Fostok, 2026-12-22): S7–S9 and S11 (the organizer's own questions), S13 add-ons, S14 donations, S15 timed entry, S17 payouts and fees, S18 invoices.
 
 ## Persona
 
@@ -61,16 +57,23 @@ Acceptance criteria:
 - [ ] Cancel, **Add level**.
 - [ ] Not available yet: no route.
 
-### S3 · Registration questions ([Organizer · Tickets & registration](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTickets), [Organizer · Ticket dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTicketDialogs))
+### S3 · The registration form ([Organizer · Registration form](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgForm))
 
-**As an** organizer **I want** to ask each attendee what I need for the event **so that** I get it without seeing anything else of their profile.
+**As an** organizer **I want** one short form, the same for every event, ready as it is **so that** I get what I need for each attendee, and Smart Match gets what it needs, without building a form ([[D-69 One registration form for every event]]).
 
 Acceptance criteria:
-- [ ] **Registration questions** · "What you'll see of each attendee: these answers and nothing else of their Social Pin profile." ([[D-43 An organizer sees only what the attendee gave at registration]].)
-- [ ] Always asked: **Full name** ("Filled in from their profile; they can change it for this event") and **Email** ("Filled in from their account").
-- [ ] The event's own questions, each with its answer type and Required or Optional: for example Company and role ("Filled in from their profile, optional"), Dietary needs (one choice: none, vegetarian, vegan, halal, other; required), "What do you want to get out of TechSummit?" (short text), T-shirt size (one choice).
-- [ ] **+ Add a question** opens "Add a question": **Question**, **Answer** (Short text, One choice, Several choices), **Choices, one per line**, **Required**. "You see each answer on Attendees and in the CSV; other attendees never do. A question about interests always starts empty: the app never fills it in from someone's interests." Cancel, **Add question**.
-- [ ] Not available yet: no route.
+- [ ] **Registration form** · "What people fill in to register for {event}, inside the app. You see these answers on Attendees and nothing else of their Social Pin profile." ([[D-43 An organizer sees only what the attendee gave at registration]].)
+- [ ] **The form** · "The same short form for every event. It is ready as it is: nothing to set up." Five questions, in this order:
+  - **Full name**, always asked · "Filled in from their profile; they can change it for this event".
+  - **Email**, always asked · "Filled in from their account. The confirmation and reminders go here".
+  - **Company and role**, optional · "Filled in from their profile; they can leave it empty".
+  - **Industry**, optional · "One choice from a list. Smart Match uses it".
+  - **"What do you want to get out of this event?"**, optional · "Several choices: meet people, find suppliers, learn, hire, invest. Smart Match uses it".
+- [ ] "Your own questions, and questions that depend on an answer or a ticket level, come in a later release." No **+ Add a question** (S7–S9, S11 are later).
+- [ ] **What people see**, a preview of the form in the app: "Register for {event}" · "{level} · {dates}", the five questions, **Continue**; "Name, email, company and role are filled in from their Social Pin account. They can change them for this event. Industry and goal are answered here." · "The organizer sees only what you write here. Industry and goal also help Smart Match suggest people to meet."
+- [ ] Industry and goal are used by Smart Match at the event ([[F-36 Gemma AI]]); other attendees never see any answer.
+- [ ] **The Damascus event is free to join**: it registers with this form and a free level, with no checkout ([[D-69 One registration form for every event]]).
+- [ ] Not available yet: no route saves registration answers; the fixed fields are not stored.
 
 ### S4 · A simulated checkout until Stripe ([Organizer · Tickets & registration](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTickets), [Organizer · Ticket dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTicketDialogs))
 
@@ -107,9 +110,11 @@ Acceptance criteria:
 - [ ] A released seat on a paid level is refunded to the booker (simulated until Stripe) and goes back on sale; on a free level it just goes back to the event.
 - [ ] Not available yet.
 
-S7 to S18 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): a registration form built from question types, and the ways of selling the competitors offer. Every amount is simulated until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]), and the organizer still sees only what the attendee gave at registration ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
+S7 to S18 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#flows) research (2026-12-07): a registration form built from question types, and the ways of selling the competitors offer. Every amount is simulated until Stripe is connected ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]), and the organizer still sees only what the attendee gave at registration ([[D-43 An organizer sees only what the attendee gave at registration]]). S10 and S12 are drawn on Organizer · Registration form and are in the MVP; S16 stays as written; S7–S9, S11, S13–S15, S17 and S18 are **later**, not the MVP (Omar Fostok, 2026-12-22), and have no screens yet.
 
-### S7 · More question types
+### S7 · More question types · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; the organizer's own questions, [[D-69 One registration form for every event]]). The criteria are kept for when it comes.
 
 **As an** organizer **I want** more kinds of question than short text and choices **so that** the form asks for exactly what the event needs.
 
@@ -119,7 +124,9 @@ Acceptance criteria:
 - [ ] A File answer is seen only by the organizer's team, on the attendee (S12, [[F-48 Attendees]]).
 - [ ] Not available yet.
 
-### S8 · Conditional questions
+### S8 · Conditional questions · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; [[D-69 One registration form for every event]]). The criteria are kept for when it comes.
 
 **As an** organizer **I want** a question shown only when an earlier answer matches **so that** people are not asked what does not apply to them.
 
@@ -129,7 +136,9 @@ Acceptance criteria:
 - [ ] An option, off unless the organizer turns it on.
 - [ ] Not available yet.
 
-### S9 · Questions per ticket level
+### S9 · Questions per ticket level · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; [[D-69 One registration form for every event]]). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to ask speakers, students or VIPs different questions on the same form **so that** each level answers only what matters for it.
 
@@ -138,18 +147,20 @@ Acceptance criteria:
 - [ ] An option, off unless the organizer turns it on.
 - [ ] Not available yet.
 
-### S10 · Registration window and limits
+### S10 · Registration window and limits ([Organizer · Registration form](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgForm))
 
 **As an** organizer **I want** to set when registration opens and closes and how much one person may take **so that** registration runs on its own.
 
 Acceptance criteria:
-- [ ] Open and close dates for registration, apart from each level's own sale window (S1).
-- [ ] A total capacity for the event, on top of each level's capacity.
-- [ ] A limit of tickets per person.
+- [ ] **Registration window** on the Registration form screen: **Opens**, **Closes**, apart from each level's own sale window (S1).
+- [ ] **Total capacity** for the event, on top of each level's capacity: "{n} of {total} registered. Each ticket level also has its own capacity, set on Tickets."
+- [ ] **Limit per person**: a limit of tickets per person.
 - [ ] Before it opens and after it closes, the app's tickets screen says so.
 - [ ] Not available yet.
 
-### S11 · Form library
+### S11 · Form library · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; [[D-69 One registration form for every event]]). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to save a form and reuse it on another event **so that** I do not rebuild the same questions every time.
 
@@ -158,16 +169,18 @@ Acceptance criteria:
 - [ ] A new event can start from a saved form; changing it there does not change the saved one.
 - [ ] Not available yet.
 
-### S12 · Edit answers
+### S12 · Edit answers ([Organizer · Registration form](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgForm))
 
 **As an** organizer **I want** to correct an attendee's answers, and let them edit their own until a cut-off **so that** a typo in a name does not reach the badge.
 
 Acceptance criteria:
-- [ ] The team can correct an attendee's answers from the attendee ([[S-122 Attendees Story|Attendees · S2]]); the change is in the event's activity log ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S12]]).
-- [ ] The organizer can let attendees edit their own answers in the app until a date it sets.
+- [ ] **Editing answers**: "Your team can correct anyone's answers from their row on Attendees at any time." ([[S-122 Attendees Story|Attendees · S2]]). Recording the change in the event's activity log comes with that log, later ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S12]]).
+- [ ] **Attendees can edit their own answers** · "In the app, until the cut-off below." · **Cut-off**, a date the organizer sets.
 - [ ] Not available yet.
 
-### S13 · Add-ons
+### S13 · Add-ons · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to sell extras with a ticket **so that** a buyer pays once for a workshop seat, parking, a dinner or merchandise.
 
@@ -177,7 +190,9 @@ Acceptance criteria:
 - [ ] An option, off unless the organizer turns it on.
 - [ ] Not available yet.
 
-### S14 · Donation and pay-what-you-want
+### S14 · Donation and pay-what-you-want · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer of a fundraiser **I want** the buyer to choose the amount **so that** people give what they can.
 
@@ -188,7 +203,9 @@ Acceptance criteria:
 - [ ] An option, off unless the organizer turns it on.
 - [ ] Not available yet.
 
-### S15 · Timed entry
+### S15 · Timed entry · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to sell tickets by time slot **so that** a venue that holds 200 at once can sell 1,200 in a day.
 
@@ -208,7 +225,9 @@ Acceptance criteria:
 - [ ] It is the full refund of [[D-54 The organizer refunds in full until the event starts]], made to everyone at once.
 - [ ] Not available yet.
 
-### S17 · Payouts and fees
+### S17 · Payouts and fees · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer's finance person **I want** to see what was sold, the fees taken and what is paid out and when **so that** our books match.
 
@@ -218,7 +237,9 @@ Acceptance criteria:
 - [ ] Only someone granted refunds and payouts sees it ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S10]]).
 - [ ] Not available yet.
 
-### S18 · Invoices and receipts
+### S18 · Invoices and receipts · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As a** buyer paying on behalf of a company **I want** a proper invoice **so that** my company can pay or reclaim the tax.
 
@@ -250,3 +271,5 @@ None yet: no backend work exists for this feature, and the checkout ([[F-27 Paym
 - 2026-12-04 · S5: a refunded order shows Refunded and its seats go back to capacity, from [[D-54 The organizer refunds in full until the event starts]] · `/pm`
 - 2026-12-09 · S7 to S18 added from the Dynamic Event Model research: question types, conditional and per-level questions, registration window, form library, edit answers, add-ons, donations, timed entry, cancel and refund everyone, payouts and fees, invoices; a partial refund is left out because [[D-54 The organizer refunds in full until the event starts]] allows only a full one. New scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-47 Tickets & Registration Frontend Requirements]]: S7-S18 added (question types, conditional and per-level questions, registration window, form library, edit answers, add-ons, donations, timed entry, cancel and refund everyone, payouts and fees, invoices); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-47-tickets-registration/S-121-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word, from Organizer · Registration form: **S3 rewritten as the one fixed form** (D-69; industry one choice from a list, goal several choices, as drawn); S10 and S12 kept and linked to their screen; S7–S9, S11, S13–S15, S17, S18 marked later; the Damascus event free to join noted on S3; the D-55 and D-69 flags handled and cleared. New scope, waiting for approval · `/pm`
+- 2026-12-22 · flagged [[FR-47 Tickets & Registration Frontend Requirements]]: 22 Dec decisions: S3 is now the one fixed form (Organizer · Registration form), no Add a question; S10 and S12 drawn on that screen; S7-S9, S11, S13-S15, S17, S18 later. For /frontend

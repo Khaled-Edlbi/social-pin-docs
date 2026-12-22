@@ -8,23 +8,21 @@ scope: feature
 screens: []
 approvedBy: "khaled"
 approvedAt: 2026-12-04
-owner: "khaled"
+owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
-related: ["D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies", "F-30 Audit Log"]
+related: ["D-75 Three team roles across all company events", "D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies", "F-30 Audit Log"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Organizer Account & Team · User Story
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
-
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): the S3-S6 backend is built on the backend branch dashboard/F-45/organizer-workspaces (0249306), not on main yet. Two choices the code made for the story to confirm: adding someone to the events team is refused until the company is an approved organizer (reading and removing are not); only the note is kept on the organize request. The door scanner role is not modelled until S-124 answers team role or EVENT_SCANNER grant. For /pm
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S12 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S12 added 2026-12-09; S8–S12 later since 2026-12-22) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
 
 The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it is an approved organizer. A company owner whose company does not organize yet asks Social Pin to let it; once approved, the owner gives the company's people a role on the events team: owner, staff or door scanner ([[D-42 An organizer is an approved company]]). The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
 
@@ -117,9 +115,11 @@ Acceptance criteria:
 - [ ] The foot: the person and their role on the team.
 - [ ] Staff see every screen; a door scanner sees only Check-in (S6).
 
-S8 to S12 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#people) research (2026-12-07): once an event is made of modules that are switched on or off, one person can no longer run everything, and the three roles of S6 become roles built from modules. No screens are designed for them yet.
+S8 to S12 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#people) research (2026-12-07): once an event is made of modules that are switched on or off, one person can no longer run everything, and the three roles of S6 become roles built from modules. No screens are designed for them yet. They are **later**, not the MVP (Omar Fostok, 2026-12-22): the MVP has the three roles of S6, Owner, Staff and Door scanner, one per person across all the company's events ([[D-75 Three team roles across all company events]]). The criteria are kept for when they come.
 
-### S8 · Roles built from modules
+### S8 · Roles built from modules · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; [[D-75 Three team roles across all company events]]). The criteria are kept for when it comes.
 
 **As a** company owner **I want** roles made of modules and levels **so that** each person on a large team sees and changes only their part.
 
@@ -130,7 +130,9 @@ Acceptance criteria:
 - [ ] A company with one person needs none of this: that person is the Owner and does everything.
 - [ ] Not available yet: the team has only the three roles of S6.
 
-### S9 · A role for all events or for chosen ones
+### S9 · A role for all events or for chosen ones · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; [[D-75 Three team roles across all company events]]). The criteria are kept for when it comes.
 
 **As a** company owner **I want** to give someone a role on all our events or only on some **so that** a freelancer on one event sees nothing of the others.
 
@@ -140,7 +142,9 @@ Acceptance criteria:
 - [ ] A module switched off on an event is hidden from everyone, whatever their role (the event settings: Event Settings & Templates, a feature the owner has yet to create).
 - [ ] Not available yet.
 
-### S10 · Sensitive actions
+### S10 · Sensitive actions · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As a** company owner **I want** four actions granted on their own **so that** someone who manages a module cannot publish, pay out, export or message everyone by accident.
 
@@ -149,7 +153,9 @@ Acceptance criteria:
 - [ ] The Owner has all four; any other role has one only when the owner grants it.
 - [ ] Not available yet.
 
-### S11 · An owner per module
+### S11 · An owner per module · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** event manager **I want** to name who is responsible for each module of an event **so that** no module is left without someone before we publish.
 
@@ -158,7 +164,9 @@ Acceptance criteria:
 - [ ] The publish checklist ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S6]]) shows that person next to the module, and lists a module with nobody named.
 - [ ] Not available yet.
 
-### S12 · The event's activity log
+### S12 · The event's activity log · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22; [[D-75 Three team roles across all company events]]). The criteria are kept for when it comes.
 
 **As a** company owner **I want** to see who changed what on an event **so that** I can trace a wrong price, a refund or a role given.
 
@@ -185,7 +193,7 @@ Acceptance criteria:
 - What the request asks for, and any proof beyond the website domain: still open on [[D-42 An organizer is an approved company]]. Until then the request asks only for an optional note (S5).
 - How the chooser offers a company that does not organize yet to its owner (S3, S5): the design shows S5 on its own.
 - Whether the door scanner role here is the `EVENT_SCANNER` scoped grant of [[S-117 Operator Panel Story|Operator Panel · S9]], or a team role of its own.
-- How the three roles of S6 map onto the ten of S8 once they ship (S6's Staff to Event manager is the likely reading, not decided).
+- How the three roles of S6 map onto the ten of S8 once they ship (S6's Staff to Event manager is the likely reading, not decided). Not needed for the MVP: S8 is later.
 
 ## Log
 
@@ -193,3 +201,5 @@ Acceptance criteria:
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
 - 2026-12-09 · S8 to S12 added from the Dynamic Event Model research: roles built from modules, per-event roles, sensitive actions, an owner per module, the event's activity log; new scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: S8-S12 added (roles built from modules, per-event roles, sensitive actions, an owner per module, the event's activity log); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-45-organizer-account/S-119-dec-22-decisions` · S8–S12 marked later on Omar Fostok's word; the MVP keeps the three roles of S6 across all company events (D-75); the D-75 flag handled and cleared · `/pm`
+- 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: 22 Dec decisions: S8-S12 later; the MVP keeps the three roles of S6 (D-75). For /frontend

@@ -8,25 +8,23 @@ scope: feature
 screens: []
 approvedBy: "khaled"
 approvedAt: 2026-12-04
-owner: "khaled"
+owner: "Omar Fostok"
 depends: []
 affects: ["F-51 Event Analytics & Reports"]
-related: ["D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story"]
+related: ["D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [story, story/draft, module/dashboard, layer/business]
 ---
 
 # Check-in · User Story
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
-
-> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
-
-**Feature:** [[F-50 Check-in]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S12 added 2026-12-09, waiting for approval) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
+**Feature:** [[F-50 Check-in]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S12 added 2026-12-09; S10 rewritten as the downloadable event badge 2026-12-22, waiting for approval; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
+
+**In the MVP:** S1 to S5, S7, S8, S10 (the downloadable event badge, [[D-73 One downloadable event badge per registration]]) and S11. A door scanner has that one role on every event of the company and sees the check-in of today's events only ([[D-75 Three team roles across all company events]]). **Later** (Omar Fostok, 2026-12-22): S6 self check-in, S9 session check-in, S12 online join tracking.
 
 ## Persona
 
@@ -78,7 +76,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] "The camera is blocked" · "Allow this site to use the camera in your browser's settings, then try again." · **Try again**.
 
-S5 to S12 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#five-settings) research (2026-12-07): entry control becomes a setting of the event (None, guest-list tick-off, QR scan, self check-in), held by the owner's Event Settings & Templates feature, not created yet. The QR scan of S1 to S4 is one of the four. A scan or a tick still shows only the name and ticket ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
+S5 to S12 come from the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#five-settings) research (2026-12-07): entry control becomes a setting of the event (None, guest-list tick-off, QR scan, self check-in), held by [[F-52 Event Settings & Templates]]. The QR scan of S1 to S4 is one of the four. A scan or a tick still shows only the name and ticket ([[D-43 An organizer sees only what the attendee gave at registration]]). No screens are designed for them yet.
 
 ### S5 · Guest-list tick-off
 
@@ -90,7 +88,9 @@ Acceptance criteria:
 - [ ] The counts of S1 move as people are ticked off.
 - [ ] Not available yet.
 
-### S6 · Self check-in
+### S6 · Self check-in · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer with no door staff **I want** attendees to check themselves in **so that** a meetup runs without anyone at the door.
 
@@ -120,7 +120,9 @@ Acceptance criteria:
 - [ ] It counts people, never names them.
 - [ ] Not available yet.
 
-### S9 · Session check-in
+### S9 · Session check-in · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer **I want** to record who attended which session **so that** certificates and reports reflect real attendance.
 
@@ -130,16 +132,19 @@ Acceptance criteria:
 - [ ] An option, off unless the organizer turns it on; it needs the agenda ([[F-46 Event Setup & Publishing]]).
 - [ ] Not available yet.
 
-### S10 · Badges
+### S10 · The downloadable event badge ([Organizer · Check-in](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgCheckin))
 
-**As an** organizer **I want** to design a badge and print it ahead or on arrival **so that** people wear their name at the event.
+**As an** attendee **I want** a badge I can download, with a ticket code that does not change **so that** I get in at the door even from a screenshot or a printout; **and as a** door scanner **I want** the badge to let each person in once **so that** a copied badge does not get a second person in ([[D-73 One downloadable event badge per registration]]).
 
 Acceptance criteria:
-- [ ] A badge template from a few presets: name, company and role (from the answers), ticket level and a colour per level, the event's logo.
-- [ ] Print all badges ahead, or one on arrival when the person is checked in.
-- [ ] A badge carries only what the attendee gave at registration.
-- [ ] An option, off unless the organizer turns it on.
-- [ ] Not available yet.
+- [ ] **One badge per registration**, downloaded by the attendee in the app with their event pass ([[F-22 Events Before]]; the confirmation email says "You can also download your badge there.", [[F-55 Messages]]). It carries a **fixed ticket code** and only what the attendee gave at registration.
+- [ ] It is used **only at the door**, for check-in; it is never the Pin badge, whose code changes every 60 seconds and is for connecting ([[D-59 The badge code changes every 60 seconds]]).
+- [ ] Check-in reads both: "Door scanners point a laptop or phone camera at the attendee's pass in the app or at their downloaded badge. The code on the pass changes every 60 seconds; the ticket code on a badge stays the same. Either one lets a person in once." · "Point the camera at the pass or the badge".
+- [ ] A valid badge: **Let in · {name}** ("{level} · let in with a badge"), as S2.
+- [ ] A **second scan** of the same badge: **Already checked in** · "{name} came in at {time} through door {n}. A copied badge ends here too."
+- [ ] A badge of a cancelled registration: **Ticket no longer valid** · "This registration was cancelled, so its badge stopped working."
+- [ ] On in the Check-in and badges module when entry control is QR scan ([[F-52 Event Settings & Templates]]).
+- [ ] Not available yet: no badge or ticket code is issued, and nothing checks one at the door.
 
 ### S11 · Undo a check-in
 
@@ -147,10 +152,12 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] **Undo** on a row of Latest at the door (S1), or on the attendee, takes the person back to Not yet.
-- [ ] Each undo is in the event's activity log ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S12]]).
+- [ ] Each undo is recorded in the event's activity log once that log exists; it is later ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S12]]).
 - [ ] Not available yet.
 
-### S12 · Join tracking for online and hybrid events
+### S12 · Join tracking for online and hybrid events · later
+
+> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
 
 **As an** organizer of an online or hybrid event **I want** to see how many joined online next to how many came in **so that** I know the real attendance.
 
@@ -181,3 +188,5 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
 - 2026-12-09 · S5 to S12 added from the Dynamic Event Model research: guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking; new scope, so the story is back to draft for approval on khaled's word · `/pm`
 - 2026-12-09 · flagged [[FR-50 Check-in Frontend Requirements]]: S5-S12 added (guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking); the story is back to draft. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word, from Organizer · Check-in: **S10 rewritten as the downloadable event badge** (D-73: fixed ticket code, one per registration, door only, "Already checked in" on a second scan, separate from the Pin badge); S6, S9, S12 marked later; S11's activity log noted as later; the D-73 and D-75 flags handled and cleared. New scope, waiting for approval · `/pm`
+- 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: 22 Dec decisions: S10 is now the downloadable event badge (fixed ticket code, door only, Already checked in on a second scan, Ticket no longer valid when cancelled); S6, S9, S12 later. For /frontend

@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 # Tickets & Registration · Frontend Requirements
 
+> ⚠ Affected by [[S-121 Tickets & Registration Story]] (2026-12-22): 22 Dec decisions: S3 is now the one fixed form (Organizer · Registration form), no Add a question; S10 and S12 drawn on that screen; S7-S9, S11, S13-S15, S17, S18 later. For /frontend
+
 > ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
 
 > ⚠ Affected by [[S-121 Tickets & Registration Story]] (2026-12-09): S7-S18 added (question types, conditional and per-level questions, registration window, form library, edit answers, add-ons, donations, timed entry, cancel and refund everyone, payouts and fees, invoices); the story is back to draft. For /frontend
