@@ -3,9 +3,11 @@ id: FR-58
 type: frontend-requirements
 module: dashboard
 feature: vouchers
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-132 Vouchers Story", "D-74 Exhibitors publish vouchers, staff scan 
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Vouchers · Frontend Requirements
 
 > Blocked by default until [[S-132 Vouchers Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-61 Vouchers]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-132 Vouchers Story]] · **Backend Integration:** [[Vouchers Backend Integration]]
+**Feature:** [[F-61 Vouchers]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-132 Vouchers Story]] · **Backend Integration:** [[Vouchers Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what exhibitor vouchers need (publish, the exhibitor's list, using one at the stand, the organizer's hide, visitors finding and saving one) and whether each need is met today. The screens are Booth and vouchers and On the day in the exhibitor's workspace, and Organizer · Vouchers, in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]]. The rules are [[D-74 Exhibitors publish vouchers, staff scan them]]: **live at once**, no approval; the **organizer can hide** one; used **only by the stand team's scan** of the visitor's code; **uses per person** set by the exhibitor (**once** by default) and an optional **total**; the exhibitor pays, **no payment** in Social Pin; **counts only**, never who saved or used. Vouchers are a module of the event ([[FR-52 Event Settings & Templates Frontend Requirements|FR-52]] S4). Nothing here exists yet.
 
