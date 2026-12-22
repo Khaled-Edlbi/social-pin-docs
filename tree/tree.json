@@ -131676,11 +131676,6 @@
     {
       "from": "decision:D-75",
       "kind": "wikilink",
-      "to": "feature:messages"
-    },
-    {
-      "from": "decision:D-75",
-      "kind": "wikilink",
       "to": "feature:organizer-account"
     },
     {
@@ -132242,6 +132237,11 @@
       "from": "feature:messages",
       "kind": "wikilink",
       "to": "decision:D-71"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "wikilink",
+      "to": "decision:D-75"
     },
     {
       "from": "feature:notifications",
@@ -160451,7 +160451,7 @@
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "Everything an event sends to people. The organizer edits the automatic messages (confirmation, pending approval, waitlist, declined), schedules reminders before the event (a week, a day, an hour),…",
+      "summary": "Everything an event sends to people, by email only (D-71 Event messages go by email only): no push, no text messages. By default the event sends the confirmation and reminders one day and one hour…",
       "tags": [
         "feature",
         "module/dashboard",
