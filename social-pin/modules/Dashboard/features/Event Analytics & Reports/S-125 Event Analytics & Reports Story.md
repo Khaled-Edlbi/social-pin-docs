@@ -3,11 +3,11 @@ id: S-125
 type: story
 module: dashboard
 feature: event-analytics
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: []
@@ -15,7 +15,7 @@ related: ["D-68 An event may have no end date", "D-67 One standard event, templa
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Analytics & Reports · User Story

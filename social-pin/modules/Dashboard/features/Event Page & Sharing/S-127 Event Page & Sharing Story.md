@@ -3,11 +3,11 @@ id: S-127
 type: story
 module: dashboard
 feature: event-page
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-22 Events Before"]
@@ -15,7 +15,7 @@ related: ["D-72 The app builds the event page", "D-70 Speakers without a Pin get
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Page & Sharing · User Story

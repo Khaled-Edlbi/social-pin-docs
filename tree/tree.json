@@ -11151,7 +11151,7 @@
     },
     "concepts": 524,
     "decisions": 73,
-    "edges": 16482,
+    "edges": 16479,
     "features": 58,
     "layerNotes": 231,
     "modules": 9,
@@ -15431,16 +15431,6 @@
       "to": "frontend-requirements:activities"
     },
     {
-      "from": "story:event-page",
-      "kind": "blocks",
-      "to": "frontend-requirements:event-page"
-    },
-    {
-      "from": "story:event-settings",
-      "kind": "blocks",
-      "to": "frontend-requirements:event-settings"
-    },
-    {
       "from": "story:exhibitor-workspace",
       "kind": "blocks",
       "to": "frontend-requirements:exhibitor-workspace"
@@ -15459,11 +15449,6 @@
       "from": "story:meeting-settings",
       "kind": "blocks",
       "to": "frontend-requirements:meeting-settings"
-    },
-    {
-      "from": "story:messages",
-      "kind": "blocks",
-      "to": "frontend-requirements:messages"
     },
     {
       "from": "story:promotion",
@@ -158051,9 +158036,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 2,
-        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 2
@@ -158406,9 +158390,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 2,
-        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 2
@@ -159357,9 +159340,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 3,
-        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 3
@@ -159438,8 +159420,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 1,
-        "draft": 1,
         "missing": 6,
         "verified": 1
       },
@@ -159631,8 +159613,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 3,
-        "draft": 1,
         "missing": 6,
         "verified": 3
       },
@@ -159723,9 +159705,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 4,
-        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 4
@@ -160843,8 +160824,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 6,
         "verified": 2
       },
@@ -161172,10 +161153,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "current": 1,
         "decided": 2,
-        "draft": 1,
         "missing": 3,
         "partial": 1,
         "verified": 2
@@ -162517,9 +162497,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 3,
-        "draft": 1,
         "in-progress": 1,
         "missing": 4,
         "verified": 3
@@ -169991,13 +169970,7 @@
     },
     "frontend-requirements:event-page": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:event-page",
-          "title": "S-127 Event Page & Sharing Story",
-          "why": "S-127 Event Page & Sharing Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-page",
@@ -170174,13 +170147,7 @@
     },
     "frontend-requirements:event-settings": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:event-settings",
-          "title": "S-126 Event Settings & Templates Story",
-          "why": "S-126 Event Settings & Templates Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-settings",
@@ -171394,13 +171361,7 @@
     },
     "frontend-requirements:messages": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "story:messages",
-          "title": "S-128 Messages Story",
-          "why": "S-128 Messages Story is draft"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "messages",
@@ -174610,10 +174571,10 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 11,
+        "approved": 20,
         "current": 1,
         "decided": 17,
-        "draft": 10,
+        "draft": 1,
         "in-progress": 21,
         "missing": 102,
         "partial": 1,
@@ -192293,13 +192254,13 @@
         }
       ],
       "rollup": {
-        "approved": 59,
+        "approved": 68,
         "blocked": 18,
         "current": 13,
         "decided": 72,
         "delivered": 24,
         "done": 63,
-        "draft": 26,
+        "draft": 17,
         "failing": 2,
         "in-progress": 68,
         "missing": 173,
@@ -192543,7 +192504,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,
@@ -192585,11 +192546,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment and their check-in, never their Social Pin profile, Rings or…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -192949,7 +192910,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -192989,11 +192950,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds (F-23 Events During, s56), and let…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -194119,7 +194080,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -194162,11 +194123,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -194186,7 +194147,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-page",
       "foundOn": null,
@@ -194221,11 +194182,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "Every event has a page, and the app builds it from what the organizer has already filled in: the details, the agenda, the speakers and the exhibitors (D-72 The app builds the event page). There is…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -194351,7 +194312,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -194390,11 +194351,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "Every event starts as the same standard event (D-67 One standard event, templates later). The organizer makes it the kind of event they need by answering five settings, each with one answer…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -194418,7 +194379,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -194464,11 +194425,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "An approved organizer's team creates an event and makes it ready: its details and cover, dates and venue, agenda and speakers. Every event starts as the same standard event (D-67 One standard…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -195319,7 +195280,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "messages",
       "foundOn": null,
@@ -195356,11 +195317,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "Everything an event sends to people goes by email only: no push, no text message (D-71 Event messages go by email only). The event sends its own automatic emails (the confirmation, a change notice…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -195589,7 +195550,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -195649,11 +195610,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],
@@ -197070,7 +197031,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "draft",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -197113,11 +197074,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "draft",
+      "status": "approved",
       "summary": "The organizer decides how people get into an event: free levels (an RSVP) and paid ones, their prices, early-bird prices, capacity and what each includes, and the questions every attendee answers…",
       "tags": [
         "story",
-        "story/draft",
+        "story/approved",
         "module/dashboard",
         "layer/business"
       ],

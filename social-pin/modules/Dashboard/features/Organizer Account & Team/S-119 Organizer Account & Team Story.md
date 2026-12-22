@@ -3,11 +3,11 @@ id: S-119
 type: story
 module: dashboard
 feature: organizer-account
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
@@ -15,7 +15,7 @@ related: ["D-75 Three team roles across all company events", "D-42 An organizer 
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Organizer Account & Team · User Story
