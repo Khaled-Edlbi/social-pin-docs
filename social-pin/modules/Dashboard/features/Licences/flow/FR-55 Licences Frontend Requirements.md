@@ -3,10 +3,10 @@ id: FR-55
 type: frontend-requirements
 module: dashboard
 feature: licences
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-129 Licences Story", "D-78 Licences in the first release", "D-42 An
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Licences · Frontend Requirements
 
 > Blocked by default until [[S-129 Licences Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-62 Licences]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-129 and D-78 (the price shown as [PRICE], no third plan, the outside payment on the grant, the attendee limit per licence year, S11 suspend and restore; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-129 Licences Story]] · **Backend Integration:** [[Licences Backend Integration]]
+**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-129 and D-78 (the price shown as [PRICE], no third plan, the outside payment on the grant, the attendee limit per licence year, S11 suspend and restore; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-129 Licences Story]] · **Backend Integration:** [[Licences Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Events manager licence needs on the company's side (asking for one, the licence and its usage, limits, renew or upgrade, business verification, the end) and on the staff side (the list, verify or ask for more, grant, change limits), and whether each need is met today. The screens are Start · Buy a licence and Organizer · Licence on the Organizer Workspace page, and Admin Console · Licences, in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **First release** ([[D-78 Licences in the first release]]): the company **sends a request**, nothing is charged in the app, and the super admin **grants the licence by hand**; the design's "Pay and start" and "Renew for a year" checkout is S12, later with Stripe, and this list asks nothing for it. Nothing here exists yet.
 
@@ -169,3 +169,4 @@ One licence per company, owned by the company. **Drafts at once; publishing and 
 - Approved by: — · on: —
 - 2026-12-22 · written and set 📨 ready by the frontend from the approved [[S-129 Licences Story|S-129]] (S1–S10; S11 waiting on the owner, S12 later), to D-78; waiting on the backend's review
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-129 and D-78: S1 Starter and Standard only, the price shown [PRICE] until set; S2 the attendee limit across the licence year, a cancellation freeing the place; S3 an accept refused at the exhibitor limit; S9 the outside payment's amount and reference on the grant; S11 suspend and restore added, like expiry; the open questions answered but the price; the S-129 and D-78 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-129 · one rule is held: refusing to create an event at the event limit (S3), since S-120 S2 always allows a draft and D-78 puts the limit on publishing; flagged on S-129 · `/backend`

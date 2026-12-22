@@ -3,10 +3,10 @@ id: FR-57
 type: frontend-requirements
 module: dashboard
 feature: exhibitor-workspace
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-131 Exhibitor Workspace Story", "D-75 Three team roles across all c
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Exhibitor Workspace · Frontend Requirements
 
 > Blocked by default until [[S-131 Exhibitor Workspace Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-131, D-51 and D-78 (the accept refused at the limit, the stand roles, the leads CSV, the average from 5 exhibitors, S13 later; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
+**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-131, D-51 and D-78 (the accept refused at the limit, the stand roles, the leads CSV, the average from 5 exhibitors, S13 later; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup, requested files, products for the event, stand team, guest passes, profile and catalogue, picking a booth, scanning visitors, leads and the booth report) and whether each need is met today. The screens are in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **Part of it exists for the app** ([[BI-27 Exhibitor Backend Integration|BI-27]], `/businesses/:id/...`): the invitations with accept and decline, the file requests, the stand team, the leads and the analytics. The web uses the same routes where they fit; the rows say which. Everything else is new.
 
@@ -96,10 +96,10 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 | Guest passes: list, send by Pin name, state | — | ❌ | S8 |
 | Company profile: contact email and phone, sectors, complete | `PATCH /businesses/:id` | ✅ the existing fields; ❌ the new ones | S9 |
 | Catalogue: list, add, edit, remove; import from a spreadsheet with row errors | — | ❌ | S9 |
-| Floor map with free and package per booth; move to a booth | `GET /events/:id/floor-map` | ✅ the map; ❌ the rest | S10 |
+| Floor map with free and package per booth; move to a booth | `GET /events/:id/floor-map` | ❌ (the route is not on `main`: [[BD-23 Events During Backend Delivery\|BD-23]] waits on F-49) | S10 |
 | Scan a visitor's code to add a lead | — | ❌ | S11, [[D-51 A lead is someone who connected or met\|D-51]] |
 | Leads | `GET /businesses/:id/events/:eventId/leads` | ✅; ❌ a scan `via` | S11 |
-| The leads CSV, default-Ring fields only (Owner and Staff) | `GET /businesses/:id/events/:eventId/leads.csv` | ✅ (columns to confirm) | S11, D-51 |
+| The leads CSV, default-Ring fields only (Owner and Staff) | `GET /businesses/:id/events/:eventId/leads.csv` | ✅ for the owner; ❌ Staff, and the columns follow the card the owner sees, not the default Ring | S11, D-51 |
 | Booth analytics; the average across exhibitors (none below 5 exhibitors); the report PDF | `GET /businesses/:id/events/:eventId/analytics` | ✅ the company's counts; ❌ the average and the PDF | S11, D-51 |
 
 ## Behaviour expectations
@@ -141,3 +141,4 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 - Approved by: — · on: —
 - 2026-12-22 · written and set 📨 ready by the frontend from the approved [[S-131 Exhibitor Workspace Story|S-131]] (S1–S11; S12 meetings later; S13 enquiries waiting on the owner); waiting on the backend's review
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-131, D-51 and D-78: S3 Accept refused at the organizer's exhibitor limit, the organizer told, the invitation open; S7 each person's team role read-only; S9 company-level products; S11 the leads CSV in the first release (default-Ring fields only), the average from 5 exhibitors, an enquiry never a lead; S13 later; the open questions answered; the S-131, D-51 and D-78 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-131 · the leads CSV is in the first release, as S11 and its row say; the intro's "later, open on the story" is out of date, for `/frontend` to correct. The rows were checked against `main`: the floor map does not exist yet, and the invitation, file, leads and analytics routes answer the owner only. The company's side of an application waits on FR-49, sent back · `/backend`

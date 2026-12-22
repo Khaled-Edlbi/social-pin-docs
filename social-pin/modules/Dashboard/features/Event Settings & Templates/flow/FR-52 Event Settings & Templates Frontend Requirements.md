@@ -3,10 +3,10 @@ id: FR-52
 type: frontend-requirements
 module: dashboard
 feature: event-settings
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-126 Event Settings & Templates Story", "D-77 Sub-events come later"
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Settings & Templates · Frontend Requirements
 
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. Every event starts as the one standard event ([[D-67 One standard event, templates later]]). What is set here decides which screens every other Dashboard feature shows, so the event's settings and modules are read by every organizer screen. Nothing here exists yet: an event has no settings and no modules today.
 
@@ -120,3 +120,8 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 - 2026-12-22 · still 📨 ready: S4's starting modules (D-67); Sub-events moved to later, not offered (D-77); the D-67 and D-77 flags cleared
 - 2026-12-22 · still 📨 ready: S1's starting answers, free RSVP, in person, public in the app, one day, QR scan (D-67); that open question removed; the D-67 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-126, D-67 and D-79: Online, Hybrid and Self check-in hidden; Private by link only, no password; Free RSVP confirms and emails the people waiting; Entry · None keeps the door scanners' role; Sub-events a switch again; Vouchers off hides them, counts stay; the open questions answered; the S-126, D-67 and D-79 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-126 · the starting modules wait on an answer: a new event starts as Free RSVP with Tickets on (S1, S4), while Free RSVP switches Tickets off (S2); flagged on S-126 · `/backend`
+
+## Log
+
+- 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: S1 and S4 start a new event as Free RSVP with Tickets on, while S2 says Free RSVP switches Tickets off; and are Check-in and Guest list on at the start (QR scan)? The starting modules wait on the answer. For /pm

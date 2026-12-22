@@ -3,7 +3,7 @@ id: FR-44
 type: frontend-requirements
 module: dashboard
 feature: organizers-oversight
-status: ready
+status: draft
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,14 +15,14 @@ related: ["S-118 Organizers & Events Oversight Story", "FR-43 Operator Panel Fro
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/draft, module/dashboard, layer/frontend]
 ---
 
 # Organizers & Events Oversight · Frontend Requirements
 
 > Blocked by default until [[S-118 Organizers & Events Oversight Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** 📨 Ready 2026-12-22, S3 brought to the approved S-118 (the Licences list; approved 2026-12-22 by Omar Fostok with S4's event with no end date and S1–S2's licence model; first approved 2026-12-04 by khaled) · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
+**Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Draft, sent back 2026-12-22 by the backend (what is missing: *Sign-off*); S3 brought to the approved S-118 (the Licences list; approved 2026-12-22 by Omar Fostok with S4's event with no end date and S1–S2's licence model; first approved 2026-12-04 by khaled) · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Admin Console's Organizers and Events screens need, and whether each need is met today. The screens are on the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The console frame, the roles and the audit trail are [[FR-43 Operator Panel Frontend Requirements|FR-43]]. Nothing here exists yet.
 
@@ -100,3 +100,4 @@ Written by the **frontend** team, read by the backend: what the Admin Console's 
 - 2026-12-22 · set 📨 ready again by the frontend: S4's event with no end date ("Since {date} · no end date", open until closed, D-68) in the events list; waiting on the backend's review
 - 2026-12-22 · still 📨 ready: S1–S2 to the licence model of D-78: the organizer requests, Declined tab, Undo and Make a company an organizer are replaced by granting and verifying licences on FR-55; the S-118 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-118 S3: the Organizers tab is the Licences list of FR-55, Stop organizing is suspending the licence (FR-55 S11), the Stop organizing row and the organizers keys dropped; the D-78 flag cleared; waiting on the backend's review
+- 2026-12-22 · sent back to `draft` by the backend. For `/frontend`, missing against S-118: **S4, a take-down tells the registered people the event was cancelled** ("Registered people are told it was cancelled", also D-54). The Events need and the "Pause, resume, take down" row ask only for the reason to the organizer and the refunds; add the notice and how it reaches them (Cancel event, FR-47 S16, uses email and the app). In the same pass: the reason is required on pause and take down, not on resume (S4, "Both") · `/backend`

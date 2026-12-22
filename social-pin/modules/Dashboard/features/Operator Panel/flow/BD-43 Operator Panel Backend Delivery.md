@@ -12,7 +12,7 @@ affects: ["backend-integration"]
 related: ["S-117 Operator Panel Story", "FR-43 Operator Panel Frontend Requirements", "F-44 Organizers & Events Oversight", "S-74 Audit Log Story", "Ring Access Model"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 tags: [backend-delivery, backend-delivery/in-progress, module/dashboard, layer/backend]
 ---
 
@@ -44,12 +44,11 @@ Every route names its roles explicitly; `RolesGuard` knows no hierarchy. The acc
 ### What exists
 
 - [[S-117 Operator Panel Story|S-117]] S3–S7 as listed above: the totals with "signed in, last 30 days" (`activeLast30Days`) and Pro accounts, which answers the story's open question on `GET /admin/stats`; the plan filter (`accountType`); the reason on a role or status change.
+- Since 2026-12-22 (merges `b611dbd`, `3439b18`): the count behind each status chip (`meta.statusCounts` on `GET /admin/users`), the readable scope name on a grant (`scopeName`), the published events and paused events counts on `GET /admin/stats`, and the `event.*` audit actions.
 
 ### Gaps
 
-- Per-status counts on `GET /admin/users` for the chips: not returned; the lifecycle counts of `GET /admin/stats` can serve them → [[S-117 Operator Panel Story|S-117]] S2.
-- A readable scope name (for example "Ring Alma Team") in an account's grants: only the scope id today → S-117 S4.
-- The organizers and published events counts, the waiting-on-staff list and the `organizer.*` / `event.*` audit actions → [[S-118 Organizers & Events Oversight Story|S-118]], [[BD-44 Organizers & Events Oversight Backend Delivery]].
+- The organizers tile counts the old approvals, not the live licences; the waiting-on-staff list (licence requests, verifications, paused events) and the `licence.*` audit actions → [[S-117 Operator Panel Story|S-117]] S1, S10, after [[BD-52 Licences Backend Delivery|BD-52]].
 - The 403 for a non-staff caller has no `ErrorCode` of its own until the error contract lands → [[S-87 Error Contract Story|S-87]].
 - The [[Operator Panel Backend Integration]] note with the wire shapes.
 
@@ -57,3 +56,4 @@ Every route names its roles explicitly; `RolesGuard` knows no hierarchy. The acc
 
 - 2026-12-04 · `in-progress`: [[FR-43 Operator Panel Frontend Requirements|FR-43]] approved by khaled; the admin routes already on `main` recorded, the gaps listed against S-117 · `/backend`
 - 2026-12-04 · flagged [[S-117 Operator Panel Story]]: the open question on GET /admin/stats is answered: it returns activeLast30Days and the Pro count; per-status counts on GET /admin/users and a readable scope name in the grants are gaps on BD-43. For /pm
+- 2026-12-22 · [[FR-43 Operator Panel Frontend Requirements|FR-43]] approved again by khaled, on the licence model; *What exists* and *Gaps* brought to `main`; what is left waits on the licences · `/backend`

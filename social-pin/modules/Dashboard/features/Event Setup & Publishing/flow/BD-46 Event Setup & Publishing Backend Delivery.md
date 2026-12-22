@@ -12,7 +12,7 @@ affects: ["backend-integration"]
 related: ["BD-45 Organizer Account & Team Backend Delivery", "S-120 Event Setup & Publishing Story", "FR-46 Event Setup & Publishing Frontend Requirements", "F-22 Events Before", "BD-22 Events Before Backend Delivery", "BD-44 Organizers & Events Oversight Backend Delivery"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 tags: [backend-delivery, backend-delivery/in-progress, module/dashboard, layer/backend]
 ---
 
@@ -32,7 +32,7 @@ Written by the **backend** team: what shipped and how it works, as it **is**. On
 
 ## How it works
 
-Not built. Only an approved organizer's team writes its events; an ended or taken-down event is read-only.
+Not built. Only the owner and staff of the company's events team write its events; an ended, closed, cancelled or taken-down event is read-only.
 
 ### What exists
 
@@ -52,3 +52,5 @@ Every row of [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]]:
 ## Log
 
 - 2026-12-04 · `in-progress`: [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] approved by khaled; gaps listed against S-120 · `/backend`
+- 2026-12-22 · [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] approved again by khaled, on the licence model; still nothing on `main`. New since the first build: no end date, speakers by hand with a private invitation, the Licence line and its refusals at Publish, Cancel event, Close event, the open event's figures. The first build, stopped on 2026-12-05 and never committed, is taken up again on `BD-46/event-setup/organizer-event-setup` · `/backend`
+- 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: S4 and S5: the agenda shows a session's speaker and a linked speaker keeps their talk title, but no screen sets either; the backend will take optional speakers on a session, its title being the talk title, unless the story says otherwise. For /pm

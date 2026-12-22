@@ -27,6 +27,7 @@
     "backend-delivery:files": "BD-04",
     "backend-delivery:gemma": "BD-36",
     "backend-delivery:interests": "BD-37",
+    "backend-delivery:licences": "BD-52",
     "backend-delivery:linked-accounts": "BD-38",
     "backend-delivery:meetings": "BD-26",
     "backend-delivery:notifications": "BD-39",

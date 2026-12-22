@@ -3,10 +3,10 @@ id: FR-50
 type: frontend-requirements
 module: dashboard
 feature: check-in
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-124 Check-in Story", "D-73 One downloadable event badge per registr
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Check-in · Frontend Requirements
 
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the door needs (scan a pass or a badge, tick off a name, register a walk-in, count heads, the result, live counts), on a laptop and on a door scanner's phone, and whether each need is met today. The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S7, S8 and S11 have no screen drawn yet, so their sections follow the story. The pass and its 60-second code are [[F-23 Events During]]'s; checking it is not built.
 
@@ -136,3 +136,4 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 - 2026-12-22 · still 📨 ready: S11 check-in by name under any Entry control after undoing a badge code someone else used first (D-73); the D-73 flag cleared
 - 2026-12-22 · still 📨 ready: S10's badge downloads as an image, a wallet pass later (D-73); the D-73 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-124 and D-75: S3 the door's name typed on the scan screen, kept per device, sent with each scan; the No scanning line when entry control is None or tick-off; S2 the Event Ring given at an open event's scan; the open questions answered; the S-124 and D-75 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-124 · one row is held, not built yet: the scan at an open event with no registration, since the story does not name the code the person shows (the pass needs a registration, the Pin badge is never used at the door); flagged on S-124 · `/backend`

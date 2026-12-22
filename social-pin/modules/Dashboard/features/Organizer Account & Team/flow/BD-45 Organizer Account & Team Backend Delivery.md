@@ -10,9 +10,9 @@ screens: []
 depends: ["FR-45 Organizer Account & Team Frontend Requirements"]
 affects: ["backend-integration"]
 related: ["S-119 Organizer Account & Team Story", "FR-45 Organizer Account & Team Frontend Requirements", "BI-29 Organizer Account & Team Backend Integration", "D-42 An organizer is an approved company", "F-15 Companies", "F-24 Exhibitor", "F-02 Auth & Sign-up", "BD-44 Organizers & Events Oversight Backend Delivery", "BD-46 Event Setup & Publishing Backend Delivery", "BD-50 Check-in Backend Delivery"]
-pending: ["[[BD-50 Check-in Backend Delivery]]: write lastHereAt (and a scanner's door) on check-in", "[[BD-46 Event Setup & Publishing Backend Delivery]]: set events.business_id when an event is created, so eventsCount counts", "[[S-124 Check-in Story]]: the door scanner as a team role or the EVENT_SCANNER grant, then the role here"]
+pending: ["[[BD-50 Check-in Backend Delivery]]: write lastHereAt (and a scanner's door) on check-in", "[[BD-46 Event Setup & Publishing Backend Delivery]]: set events.business_id when an event is created, so eventsCount counts", "[[FR-45 Organizer Account & Team Frontend Requirements]]: the Door scanner team role (D-75) and the role checked on every organizer route", "[[FR-45 Organizer Account & Team Frontend Requirements]]: the licence in place of the organizer request (plan, licence and verification state in the workspaces, companies with a waiting request included)", "[[FR-45 Organizer Account & Team Frontend Requirements]]: the exhibitor workspaces in the chooser"]
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-22
 tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 ---
 

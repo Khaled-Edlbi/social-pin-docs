@@ -3,10 +3,10 @@ id: FR-46
 type: frontend-requirements
 module: dashboard
 feature: event-setup
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-120 Event Setup & Publishing Story", "D-67 One standard event, temp
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Setup & Publishing · Frontend Requirements
 
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-120 (the licence, Unpublish or Cancel event, a paused event, a closed one; approved 2026-12-22 by Omar Fostok; S1–S8 first approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-120 (the licence, Unpublish or Cancel event, a paused event, a closed one; approved 2026-12-22 by Omar Fostok; S1–S8 first approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's events list and event setup need, and whether each need is met today. The screens are Organizer · Events, Event setup, Event dialogs, Speakers, Event with no end date and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. What is saved here is what the app's events list and event page read ([[F-22 Events Before]]). Nothing here exists yet for the organizer.
 
@@ -139,3 +139,4 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 - 2026-12-22 · still 📨 ready: S5's linked speaker shows their own shared profile, the talk title stays (D-70); the D-70 flag cleared
 - 2026-12-22 · still 📨 ready: S5's invitation valid for 30 days, an expired state and its expiry date; Send again makes a new link and code and cancels the old ones (D-70); the open question removed; the D-70 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-120: S2 drafts whatever the licence, the event the company's; S6 the Licence line and what stops Publish, Unpublish only with nobody registered, otherwise Cancel event (refunds and the email, FR-47 S16); S7 a paused event editable, not published or unpublished; S16 no reopen; the open questions answered; the S-120 and D-67 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-120 · the event limit is built at Publish (S-120 S2 and S6, D-78); S-129 S3 also refuses to create an event at the limit, a conflict between the two stories flagged for `/pm`. Neither the story nor this list says how a session gets its speaker or a speaker their talk title: flagged on S-120 · `/backend`
