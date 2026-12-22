@@ -45,10 +45,11 @@ Every route names its roles explicitly; `RolesGuard` knows no hierarchy. The acc
 
 - [[S-117 Operator Panel Story|S-117]] S3–S7 as listed above: the totals with "signed in, last 30 days" (`activeLast30Days`) and Pro accounts, which answers the story's open question on `GET /admin/stats`; the plan filter (`accountType`); the reason on a role or status change.
 - Since 2026-12-22 (merges `b611dbd`, `3439b18`): the count behind each status chip (`meta.statusCounts` on `GET /admin/users`), the readable scope name on a grant (`scopeName`), the published events and paused events counts on `GET /admin/stats`, and the `event.*` audit actions.
+- With the licences (merge `929242b`): on `GET /admin/stats`, the organizers tile counts companies with a live licence, `openLicenceRequests` replaces `openOrganizerRequests`, and `businessesToVerify` is new; the audit actions `licence.verify`, `licence.ask`, `licence.grant`, `licence.decline`, `licence.change`, `licence.suspend` and `licence.restore`.
 
 ### Gaps
 
-- The organizers tile counts the old approvals, not the live licences; the waiting-on-staff list (licence requests, verifications, paused events) and the `licence.*` audit actions → [[S-117 Operator Panel Story|S-117]] S1, S10, after [[BD-52 Licences Backend Delivery|BD-52]].
+- The waiting-on-staff list itself (licence requests, verifications, paused events, each with company, date and tag): only its counts are returned → [[S-117 Operator Panel Story|S-117]] S1.
 - The 403 for a non-staff caller has no `ErrorCode` of its own until the error contract lands → [[S-87 Error Contract Story|S-87]].
 - The [[Operator Panel Backend Integration]] note with the wire shapes.
 
@@ -57,3 +58,4 @@ Every route names its roles explicitly; `RolesGuard` knows no hierarchy. The acc
 - 2026-12-04 · `in-progress`: [[FR-43 Operator Panel Frontend Requirements|FR-43]] approved by khaled; the admin routes already on `main` recorded, the gaps listed against S-117 · `/backend`
 - 2026-12-04 · flagged [[S-117 Operator Panel Story]]: the open question on GET /admin/stats is answered: it returns activeLast30Days and the Pro count; per-status counts on GET /admin/users and a readable scope name in the grants are gaps on BD-43. For /pm
 - 2026-12-22 · [[FR-43 Operator Panel Frontend Requirements|FR-43]] approved again by khaled, on the licence model; *What exists* and *Gaps* brought to `main`; what is left waits on the licences · `/backend`
+- 2026-12-22 · the licences merged to the backend's `main` (`929242b`, not pushed): the live-licence tile, the two counts and the `licence.*` actions recorded; the waiting-on-staff list started on branch `dashboard/F-42/waiting-on-staff` · `/backend`

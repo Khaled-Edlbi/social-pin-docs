@@ -129,6 +129,12 @@
     "BD-50 Check-in Backend Delivery": "backend-delivery:check-in",
     "BD-51 Event Analytics & Reports Backend Delivery": "backend-delivery:event-analytics",
     "BD-52 Licences Backend Delivery": "backend-delivery:licences",
+    "BD-53 Event Settings & Templates Backend Delivery": "backend-delivery:event-settings",
+    "BD-54 Event Page & Sharing Backend Delivery": "backend-delivery:event-page",
+    "BD-55 Messages Backend Delivery": "backend-delivery:messages",
+    "BD-56 Exhibitor Workspace Backend Delivery": "backend-delivery:exhibitor-workspace",
+    "BD-57 Vouchers Backend Delivery": "backend-delivery:vouchers",
+    "BD-58 Sub-events Backend Delivery": "backend-delivery:sub-events",
     "BI-01 Account Backend Integration": "backend-integration:account",
     "BI-02 Auth & Sign-up Backend Integration": "backend-integration:auth",
     "BI-03 Files Upload Backend Integration": "backend-integration:files",
@@ -669,6 +675,12 @@
     "BD-50": "backend-delivery:check-in",
     "BD-51": "backend-delivery:event-analytics",
     "BD-52": "backend-delivery:licences",
+    "BD-53": "backend-delivery:event-settings",
+    "BD-54": "backend-delivery:event-page",
+    "BD-55": "backend-delivery:messages",
+    "BD-56": "backend-delivery:exhibitor-workspace",
+    "BD-57": "backend-delivery:vouchers",
+    "BD-58": "backend-delivery:sub-events",
     "BI-01": "backend-integration:account",
     "BI-02": "backend-integration:auth",
     "BI-03": "backend-integration:files",
@@ -2605,6 +2617,16 @@
       ],
       "owner": null
     },
+    "E_LICENCE_07": {
+      "containers": [
+        "feature:exhibitor-workspace"
+      ],
+      "kind": "error",
+      "notes": [
+        "backend-delivery:exhibitor-workspace"
+      ],
+      "owner": null
+    },
     "E_PINCAST_01": {
       "containers": [
         "feature:pincast",
@@ -3486,6 +3508,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
@@ -3572,10 +3595,11 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:exhibitor-workspace",
         "backend-integration:exhibitor",
         "frontend-requirements:exhibitor-workspace"
       ],
-      "owner": null
+      "owner": "feature:exhibitor-workspace"
     },
     "GET /businesses/:id/events/:eventId/leads.csv": {
       "containers": [
@@ -4910,6 +4934,16 @@
       ],
       "owner": "feature:event-analytics"
     },
+    "GET /organizer/events/:eventId/preview": {
+      "containers": [
+        "feature:event-page"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:event-page"
+      ],
+      "owner": "feature:event-page"
+    },
     "GET /organizer/payments": {
       "containers": [
         "feature:tickets-registration"
@@ -4927,6 +4961,7 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
         "frontend-requirements:exhibitor-workspace",
@@ -8893,6 +8928,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:exhibitor",
+        "backend-delivery:exhibitor-workspace",
         "backend-integration:exhibitor",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
@@ -11284,7 +11320,7 @@
     "blocked": 21,
     "bugs": 36,
     "byKind": {
-      "backend-delivery": 49,
+      "backend-delivery": 55,
       "backend-integration": 25,
       "decision": 76,
       "feature": 60,
@@ -11299,21 +11335,21 @@
       "task": 36
     },
     "byLayer": {
-      "backend": 82,
+      "backend": 88,
       "business": 310,
       "frontend": 86,
       "qa": 32,
       "shared": 10
     },
-    "concepts": 531,
+    "concepts": 533,
     "decisions": 77,
-    "edges": 17314,
+    "edges": 17397,
     "features": 60,
-    "layerNotes": 243,
+    "layerNotes": 249,
     "modules": 9,
-    "notes": 552,
+    "notes": 558,
     "partial": 27,
-    "placeholders": 175,
+    "placeholders": 169,
     "records": 76
   },
   "deadlines": {
@@ -11537,6 +11573,11 @@
       "to": "backend-integration:event-analytics"
     },
     {
+      "from": "backend-delivery:event-page",
+      "kind": "affects",
+      "to": "backend-integration:event-page"
+    },
+    {
       "from": "backend-delivery:event-ring-auto",
       "kind": "affects",
       "to": "backend-delivery:events-before"
@@ -11550,6 +11591,11 @@
       "from": "backend-delivery:event-ring-auto",
       "kind": "affects",
       "to": "backend-integration:event-ring-auto"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "affects",
+      "to": "backend-integration:event-settings"
     },
     {
       "from": "backend-delivery:event-setup",
@@ -11592,6 +11638,11 @@
       "to": "backend-integration:post-event"
     },
     {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "affects",
+      "to": "backend-integration:exhibitor-workspace"
+    },
+    {
       "from": "backend-delivery:exhibitors-booths",
       "kind": "affects",
       "to": "backend-integration:exhibitors-booths"
@@ -11600,6 +11651,11 @@
       "from": "backend-delivery:licences",
       "kind": "affects",
       "to": "backend-integration:licences"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "affects",
+      "to": "backend-integration:messages"
     },
     {
       "from": "backend-delivery:operator-panel",
@@ -11687,9 +11743,19 @@
       "to": "backend-integration:ring-projection"
     },
     {
+      "from": "backend-delivery:sub-events",
+      "kind": "affects",
+      "to": "backend-integration:sub-events"
+    },
+    {
       "from": "backend-delivery:tickets-registration",
       "kind": "affects",
       "to": "backend-integration:tickets-registration"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "affects",
+      "to": "backend-integration:vouchers"
     },
     {
       "from": "backend-integration:account",
@@ -17097,6 +17163,11 @@
       "to": "frontend-requirements:event-analytics"
     },
     {
+      "from": "backend-delivery:event-page",
+      "kind": "depends",
+      "to": "frontend-requirements:event-page"
+    },
+    {
       "from": "backend-delivery:event-ring-auto",
       "kind": "depends",
       "to": "frontend-requirements:event-ring-auto"
@@ -17105,6 +17176,11 @@
       "from": "backend-delivery:event-ring-auto",
       "kind": "depends",
       "to": "story:event-ring-auto"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "depends",
+      "to": "frontend-requirements:event-settings"
     },
     {
       "from": "backend-delivery:event-setup",
@@ -17142,6 +17218,11 @@
       "to": "story:exhibitor"
     },
     {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "depends",
+      "to": "frontend-requirements:exhibitor-workspace"
+    },
+    {
       "from": "backend-delivery:exhibitors-booths",
       "kind": "depends",
       "to": "frontend-requirements:exhibitors-booths"
@@ -17150,6 +17231,11 @@
       "from": "backend-delivery:licences",
       "kind": "depends",
       "to": "frontend-requirements:licences"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "depends",
+      "to": "frontend-requirements:messages"
     },
     {
       "from": "backend-delivery:operator-panel",
@@ -17272,9 +17358,19 @@
       "to": "frontend-requirements:ring-projection"
     },
     {
+      "from": "backend-delivery:sub-events",
+      "kind": "depends",
+      "to": "frontend-requirements:sub-events"
+    },
+    {
       "from": "backend-delivery:tickets-registration",
       "kind": "depends",
       "to": "frontend-requirements:tickets-registration"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "depends",
+      "to": "frontend-requirements:vouchers"
     },
     {
       "from": "backend-integration:badge-qr",
@@ -18732,9 +18828,19 @@
       "to": "backend-delivery:event-analytics"
     },
     {
+      "from": "frontend-requirements:event-page",
+      "kind": "flow",
+      "to": "backend-delivery:event-page"
+    },
+    {
       "from": "frontend-requirements:event-ring-auto",
       "kind": "flow",
       "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "frontend-requirements:event-settings",
+      "kind": "flow",
+      "to": "backend-delivery:event-settings"
     },
     {
       "from": "frontend-requirements:event-setup",
@@ -18755,6 +18861,11 @@
       "from": "frontend-requirements:exhibitor",
       "kind": "flow",
       "to": "backend-delivery:exhibitor"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "flow",
+      "to": "backend-delivery:exhibitor-workspace"
     },
     {
       "from": "frontend-requirements:exhibitors-booths",
@@ -18790,6 +18901,11 @@
       "from": "frontend-requirements:meetings",
       "kind": "flow",
       "to": "backend-delivery:meetings"
+    },
+    {
+      "from": "frontend-requirements:messages",
+      "kind": "flow",
+      "to": "backend-delivery:messages"
     },
     {
       "from": "frontend-requirements:notifications",
@@ -18867,6 +18983,11 @@
       "to": "backend-delivery:rings"
     },
     {
+      "from": "frontend-requirements:sub-events",
+      "kind": "flow",
+      "to": "backend-delivery:sub-events"
+    },
+    {
       "from": "frontend-requirements:subscription",
       "kind": "flow",
       "to": "backend-delivery:subscription"
@@ -18880,6 +19001,11 @@
       "from": "frontend-requirements:view-as",
       "kind": "flow",
       "to": "backend-delivery:view-as"
+    },
+    {
+      "from": "frontend-requirements:vouchers",
+      "kind": "flow",
+      "to": "backend-delivery:vouchers"
     },
     {
       "from": "frontend-requirements:widgets",
@@ -25782,6 +25908,46 @@
       "to": "story:event-analytics"
     },
     {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "backend-delivery:events-before"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "backend-delivery:sub-events"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "decision:D-72"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "frontend-requirements:event-page"
+    },
+    {
+      "from": "backend-delivery:event-page",
+      "kind": "related",
+      "to": "story:event-page"
+    },
+    {
       "from": "backend-delivery:event-ring-auto",
       "kind": "related",
       "to": "backend-delivery:counts",
@@ -26469,6 +26635,46 @@
         "E_RING_02",
         "GET /rings/:id"
       ]
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "backend-delivery:check-in"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "backend-delivery:tickets-registration"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
+      "to": "story:event-settings"
     },
     {
       "from": "backend-delivery:event-setup",
@@ -28042,6 +28248,66 @@
       ]
     },
     {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor",
+      "via": [
+        "GET /businesses/:id/event-invitations",
+        "GET /businesses/:id/events/:eventId/leads",
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "backend-delivery:licences"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor-workspace"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "related",
+      "to": "story:exhibitor-workspace"
+    },
+    {
       "from": "backend-delivery:exhibitors-booths",
       "kind": "related",
       "to": "backend-delivery:event-setup"
@@ -28528,6 +28794,56 @@
       "from": "backend-delivery:licences",
       "kind": "related",
       "to": "story:licences"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "backend-delivery:tickets-registration"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "decision:D-54"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "decision:D-70"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "frontend-requirements:messages"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "related",
+      "to": "story:messages"
     },
     {
       "from": "backend-delivery:operator-panel",
@@ -33572,6 +33888,41 @@
       ]
     },
     {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "frontend-requirements:sub-events"
+    },
+    {
+      "from": "backend-delivery:sub-events",
+      "kind": "related",
+      "to": "story:sub-events"
+    },
+    {
       "from": "backend-delivery:tickets-registration",
       "kind": "related",
       "to": "backend-delivery:event-setup"
@@ -33615,6 +33966,41 @@
       "from": "backend-delivery:tickets-registration",
       "kind": "related",
       "to": "story:tickets-registration"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "backend-delivery:event-analytics"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor-workspace"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "frontend-requirements:vouchers"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "related",
+      "to": "story:vouchers"
     },
     {
       "from": "backend-integration:account",
@@ -43089,6 +43475,16 @@
       "to": "backend-delivery:event-analytics",
       "via": [
         "GET /businesses/:id/events/:eventId/analytics"
+      ]
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor-workspace",
+      "via": [
+        "GET /businesses/:id/event-invitations",
+        "GET /businesses/:id/events/:eventId/leads",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -82616,6 +83012,14 @@
     {
       "from": "qa-backend:events-during",
       "kind": "related",
+      "to": "backend-delivery:exhibitor-workspace",
+      "via": [
+        "PUT /businesses/:id/events/:eventId/team"
+      ]
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "related",
       "to": "backend-delivery:exhibitors-booths",
       "via": [
         "GET /events/:id/exhibitors"
@@ -83144,6 +83548,15 @@
       "to": "backend-delivery:event-analytics",
       "via": [
         "GET /businesses/:id/events/:eventId/analytics"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor-workspace",
+      "via": [
+        "GET /businesses/:id/event-invitations",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -96353,6 +96766,15 @@
       "to": "backend-delivery:events-during",
       "via": [
         "E_EVENT_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:exhibitor",
+      "kind": "related",
+      "to": "backend-delivery:exhibitor-workspace",
+      "via": [
+        "GET /businesses/:id/event-invitations",
+        "PUT /businesses/:id/events/:eventId/team"
       ]
     },
     {
@@ -135626,6 +136048,11 @@
       "to": "feature:event-settings"
     },
     {
+      "from": "backend-delivery:event-settings",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
       "from": "backend-delivery:events-before",
       "kind": "wikilink",
       "to": "backend-delivery:error-contract"
@@ -135691,6 +136118,11 @@
       "to": "story:meetings"
     },
     {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "feature:exhibitors-booths"
+    },
+    {
       "from": "backend-delivery:gemma",
       "kind": "wikilink",
       "to": "feature:ring-access"
@@ -135729,6 +136161,16 @@
       "from": "backend-delivery:meetings",
       "kind": "wikilink",
       "to": "frontend-requirements:meetings"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "wikilink",
+      "to": "feature:attendees"
+    },
+    {
+      "from": "backend-delivery:messages",
+      "kind": "wikilink",
+      "to": "feature:feedback-certificates"
     },
     {
       "from": "backend-delivery:notifications",
@@ -139218,7 +139660,22 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "backend-delivery:event-page"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:exhibitor-workspace"
     },
     {
       "from": "module:dashboard",
@@ -139229,6 +139686,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "backend-delivery:licences"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:messages"
     },
     {
       "from": "module:dashboard",
@@ -139248,7 +139710,17 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "backend-delivery:sub-events"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "backend-delivery:tickets-registration"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:vouchers"
     },
     {
       "from": "module:dashboard",
@@ -144354,6 +144826,10 @@
       "name": "S-127 Event Page & Sharing Story",
       "type": "story"
     },
+    "social-pin/modules/Dashboard/features/Event Page & Sharing/flow/BD-54 Event Page & Sharing Backend Delivery.md": {
+      "name": "BD-54 Event Page & Sharing Backend Delivery",
+      "type": "backend-delivery"
+    },
     "social-pin/modules/Dashboard/features/Event Page & Sharing/flow/FR-53 Event Page & Sharing Frontend Requirements.md": {
       "name": "FR-53 Event Page & Sharing Frontend Requirements",
       "type": "frontend-requirements"
@@ -144365,6 +144841,10 @@
     "social-pin/modules/Dashboard/features/Event Settings & Templates/S-126 Event Settings & Templates Story.md": {
       "name": "S-126 Event Settings & Templates Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/BD-53 Event Settings & Templates Backend Delivery.md": {
+      "name": "BD-53 Event Settings & Templates Backend Delivery",
+      "type": "backend-delivery"
     },
     "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/FR-52 Event Settings & Templates Frontend Requirements.md": {
       "name": "FR-52 Event Settings & Templates Frontend Requirements",
@@ -144393,6 +144873,10 @@
     "social-pin/modules/Dashboard/features/Exhibitor Workspace/S-131 Exhibitor Workspace Story.md": {
       "name": "S-131 Exhibitor Workspace Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Exhibitor Workspace/flow/BD-56 Exhibitor Workspace Backend Delivery.md": {
+      "name": "BD-56 Exhibitor Workspace Backend Delivery",
+      "type": "backend-delivery"
     },
     "social-pin/modules/Dashboard/features/Exhibitor Workspace/flow/FR-57 Exhibitor Workspace Frontend Requirements.md": {
       "name": "FR-57 Exhibitor Workspace Frontend Requirements",
@@ -144445,6 +144929,10 @@
     "social-pin/modules/Dashboard/features/Messages/S-128 Messages Story.md": {
       "name": "S-128 Messages Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Messages/flow/BD-55 Messages Backend Delivery.md": {
+      "name": "BD-55 Messages Backend Delivery",
+      "type": "backend-delivery"
     },
     "social-pin/modules/Dashboard/features/Messages/flow/FR-54 Messages Frontend Requirements.md": {
       "name": "FR-54 Messages Frontend Requirements",
@@ -144518,6 +145006,10 @@
       "name": "S-130 Sub-events Story",
       "type": "story"
     },
+    "social-pin/modules/Dashboard/features/Sub-events/flow/BD-58 Sub-events Backend Delivery.md": {
+      "name": "BD-58 Sub-events Backend Delivery",
+      "type": "backend-delivery"
+    },
     "social-pin/modules/Dashboard/features/Sub-events/flow/FR-56 Sub-events Frontend Requirements.md": {
       "name": "FR-56 Sub-events Frontend Requirements",
       "type": "frontend-requirements"
@@ -144545,6 +145037,10 @@
     "social-pin/modules/Dashboard/features/Vouchers/S-132 Vouchers Story.md": {
       "name": "S-132 Vouchers Story",
       "type": "story"
+    },
+    "social-pin/modules/Dashboard/features/Vouchers/flow/BD-57 Vouchers Backend Delivery.md": {
+      "name": "BD-57 Vouchers Backend Delivery",
+      "type": "backend-delivery"
     },
     "social-pin/modules/Dashboard/features/Vouchers/flow/FR-58 Vouchers Frontend Requirements.md": {
       "name": "FR-58 Vouchers Frontend Requirements",
@@ -146839,7 +147335,8 @@
         "backend-delivery:events-during",
         "decision:D-43",
         "decision:D-52",
-        "backend-delivery:event-analytics"
+        "backend-delivery:event-analytics",
+        "backend-delivery:event-settings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -148239,6 +148736,7 @@
         "decision:D-44",
         "backend-delivery:exhibitor",
         "backend-delivery:post-event",
+        "backend-delivery:vouchers",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
         "backend-integration:post-event",
@@ -148263,21 +148761,28 @@
       "updated": "2026-12-22"
     },
     "backend-delivery:event-page": {
-      "affects": [],
+      "affects": [
+        "backend-integration:event-page"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "BD-54",
       "children": [],
       "code": "event-page",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:event-page"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-page",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:event-page",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-page"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -148288,21 +148793,35 @@
       "parents": [
         "feature:event-page"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Event Page & Sharing/flow/BD-54 Event Page & Sharing Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:event-page",
+        "frontend-requirements:event-page",
+        "decision:D-72",
+        "decision:D-70",
+        "backend-delivery:event-setup",
+        "backend-delivery:event-settings",
+        "backend-delivery:sub-events",
+        "backend-delivery:events-before"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery event-page",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-53 was approved; nothing…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Event Page & Sharing Backend Delivery",
+      "title": "BD-54 Event Page & Sharing Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:event-ring-auto": {
       "affects": [
@@ -148481,21 +149000,28 @@
       "updated": "2026-12-03"
     },
     "backend-delivery:event-settings": {
-      "affects": [],
+      "affects": [
+        "backend-integration:event-settings"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "BD-53",
       "children": [],
       "code": "event-settings",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:event-settings"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:event-settings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-settings"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -148506,21 +149032,39 @@
       "parents": [
         "feature:event-settings"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/BD-53 Event Settings & Templates Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "backend-delivery:event-page",
+        "story:event-settings",
+        "frontend-requirements:event-settings",
+        "decision:D-67",
+        "decision:D-68",
+        "decision:D-75",
+        "backend-delivery:event-setup",
+        "backend-delivery:tickets-registration",
+        "backend-delivery:check-in",
+        "backend-delivery:messages",
+        "backend-delivery:sub-events",
+        "backend-delivery:vouchers"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery event-settings",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-52 was approved; nothing…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Event Settings & Templates Backend Delivery",
+      "title": "BD-53 Event Settings & Templates Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:event-setup": {
       "affects": [
@@ -148559,6 +149103,8 @@
       "pending": [],
       "priority": null,
       "related": [
+        "backend-delivery:event-page",
+        "backend-delivery:event-settings",
         "backend-delivery:organizer-account",
         "story:event-setup",
         "frontend-requirements:event-setup",
@@ -148567,6 +149113,8 @@
         "backend-delivery:organizers-oversight",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:licences",
+        "backend-delivery:messages",
+        "backend-delivery:sub-events",
         "backend-delivery:tickets-registration",
         "frontend-requirements:discover-hub",
         "story:discover-hub",
@@ -148650,6 +149198,7 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
+        "backend-delivery:event-page",
         "backend-delivery:event-setup",
         "backend-delivery:tickets-registration",
         "backend-delivery:discover-hub",
@@ -148999,6 +149548,7 @@
         "frontend-requirements:connections",
         "qa-backend:connections",
         "backend-delivery:event-analytics",
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
@@ -149119,21 +149669,28 @@
       "updated": "2026-12-04"
     },
     "backend-delivery:exhibitor-workspace": {
-      "affects": [],
+      "affects": [
+        "backend-integration:exhibitor-workspace"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "BD-56",
       "children": [],
       "code": "exhibitor-workspace",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:exhibitor-workspace"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:exhibitor-workspace",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:exhibitor-workspace"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -149144,21 +149701,43 @@
       "parents": [
         "feature:exhibitor-workspace"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Exhibitor Workspace/flow/BD-56 Exhibitor Workspace Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:exhibitor-workspace",
+        "frontend-requirements:exhibitor-workspace",
+        "decision:D-44",
+        "decision:D-51",
+        "decision:D-52",
+        "decision:D-75",
+        "decision:D-78",
+        "backend-delivery:exhibitor",
+        "backend-delivery:organizer-account",
+        "backend-delivery:licences",
+        "frontend-requirements:exhibitors-booths",
+        "backend-delivery:vouchers",
+        "qa-backend:events-during",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery exhibitor-workspace",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-57 was approved.",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Exhibitor Workspace Backend Delivery",
+      "title": "BD-56 Exhibitor Workspace Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:exhibitors-booths": {
       "affects": [
@@ -149547,6 +150126,7 @@
       "pending": [],
       "priority": "high",
       "related": [
+        "backend-delivery:exhibitor-workspace",
         "story:licences",
         "frontend-requirements:licences",
         "decision:D-78",
@@ -149751,21 +150331,28 @@
       "updated": "2026-10-29"
     },
     "backend-delivery:messages": {
-      "affects": [],
+      "affects": [
+        "backend-integration:messages"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "BD-55",
       "children": [],
       "code": "messages",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:messages"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "messages",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:messages",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:messages"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -149776,21 +150363,37 @@
       "parents": [
         "feature:messages"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Messages/flow/BD-55 Messages Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:messages",
+        "frontend-requirements:messages",
+        "decision:D-71",
+        "decision:D-68",
+        "decision:D-54",
+        "decision:D-70",
+        "decision:D-73",
+        "backend-delivery:event-setup",
+        "backend-delivery:tickets-registration",
+        "backend-delivery:event-settings"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery messages",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-54 was approved; nothing…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Messages Backend Delivery",
+      "title": "BD-55 Messages Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:notifications": {
       "affects": [],
@@ -150045,6 +150648,7 @@
         "backend-delivery:check-in",
         "backend-delivery:event-setup",
         "story:event-setup",
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:licences",
         "story:organizer-account",
         "frontend-requirements:organizer-account",
@@ -151811,21 +152415,29 @@
       "updated": null
     },
     "backend-delivery:sub-events": {
-      "affects": [],
+      "affects": [
+        "backend-integration:sub-events"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "BD-58",
       "children": [],
       "code": "sub-events",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:sub-events"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "sub-events",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:sub-events",
-      "inherits": {},
+      "inherits": {
+        "priority": "feature:sub-events",
+        "release": "feature:sub-events"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -151836,21 +152448,35 @@
       "parents": [
         "feature:sub-events"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Sub-events/flow/BD-58 Sub-events Backend Delivery.md",
       "pending": [],
-      "priority": null,
-      "related": [],
-      "release": null,
+      "priority": "high",
+      "related": [
+        "backend-delivery:event-page",
+        "story:sub-events",
+        "frontend-requirements:sub-events",
+        "decision:D-79",
+        "decision:D-55",
+        "decision:D-68",
+        "backend-delivery:event-setup",
+        "backend-delivery:event-settings"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery sub-events",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-56 was approved; nothing…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Sub-events Backend Delivery",
+      "title": "BD-58 Sub-events Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:subscription": {
       "affects": [],
@@ -151949,6 +152575,8 @@
       "priority": null,
       "related": [
         "backend-delivery:attendees",
+        "backend-delivery:event-settings",
+        "backend-delivery:messages",
         "backend-delivery:event-setup",
         "story:tickets-registration",
         "frontend-requirements:tickets-registration",
@@ -152107,21 +152735,28 @@
       "updated": "2026-12-21"
     },
     "backend-delivery:vouchers": {
-      "affects": [],
+      "affects": [
+        "backend-integration:vouchers"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "BD-57",
       "children": [],
       "code": "vouchers",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:vouchers"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "vouchers",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:vouchers",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:vouchers"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -152132,21 +152767,34 @@
       "parents": [
         "feature:vouchers"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Vouchers/flow/BD-57 Vouchers Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:vouchers",
+        "frontend-requirements:vouchers",
+        "decision:D-74",
+        "decision:D-75",
+        "backend-delivery:exhibitor-workspace",
+        "backend-delivery:event-settings",
+        "backend-delivery:event-analytics"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery vouchers",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-58 was approved; nothing…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Vouchers Backend Delivery",
+      "title": "BD-57 Vouchers Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:widgets": {
       "affects": [],
@@ -154232,8 +154880,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:event-page",
-          "title": "Event Page & Sharing Backend Delivery",
-          "why": "Event Page & Sharing Backend Delivery is not written yet"
+          "title": "BD-54 Event Page & Sharing Backend Delivery",
+          "why": "BD-54 Event Page & Sharing Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -154479,8 +155127,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:event-settings",
-          "title": "Event Settings & Templates Backend Delivery",
-          "why": "Event Settings & Templates Backend Delivery is not written yet"
+          "title": "BD-53 Event Settings & Templates Backend Delivery",
+          "why": "BD-53 Event Settings & Templates Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -155016,6 +155664,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:event-analytics",
         "frontend-delivery:post-event",
@@ -155090,8 +155739,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:exhibitor-workspace",
-          "title": "Exhibitor Workspace Backend Delivery",
-          "why": "Exhibitor Workspace Backend Delivery is not written yet"
+          "title": "BD-56 Exhibitor Workspace Backend Delivery",
+          "why": "BD-56 Exhibitor Workspace Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -155633,8 +156282,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:messages",
-          "title": "Messages Backend Delivery",
-          "why": "Messages Backend Delivery is not written yet"
+          "title": "BD-55 Messages Backend Delivery",
+          "why": "BD-55 Messages Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -157553,8 +158202,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:sub-events",
-          "title": "Sub-events Backend Delivery",
-          "why": "Sub-events Backend Delivery is not written yet"
+          "title": "BD-58 Sub-events Backend Delivery",
+          "why": "BD-58 Sub-events Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -157864,8 +158513,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:vouchers",
-          "title": "Vouchers Backend Delivery",
-          "why": "Vouchers Backend Delivery is not written yet"
+          "title": "BD-57 Vouchers Backend Delivery",
+          "why": "BD-57 Vouchers Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -161279,6 +161928,7 @@
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
@@ -161851,6 +162501,7 @@
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
@@ -161936,6 +162587,7 @@
         "backend-delivery:check-in",
         "frontend-requirements:check-in",
         "story:check-in",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
@@ -162094,6 +162746,7 @@
         "frontend-requirements:attendees",
         "story:attendees",
         "story:event-setup",
+        "backend-delivery:messages",
         "backend-delivery:organizers-oversight",
         "frontend-requirements:organizers-oversight",
         "story:organizers-oversight",
@@ -162170,6 +162823,7 @@
         "project:spec-map",
         "frontend-requirements:event-settings",
         "story:event-settings",
+        "backend-delivery:sub-events",
         "frontend-requirements:sub-events",
         "story:sub-events"
       ],
@@ -163053,6 +163707,7 @@
         "story:attendees",
         "story:event-analytics",
         "story:event-page",
+        "backend-delivery:event-settings",
         "frontend-requirements:event-settings",
         "story:event-settings",
         "frontend-requirements:event-setup",
@@ -163132,14 +163787,17 @@
         "decision:D-71",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "backend-delivery:event-settings",
         "frontend-requirements:event-settings",
         "story:event-settings",
         "frontend-requirements:event-setup",
         "story:event-setup",
+        "backend-delivery:messages",
         "frontend-requirements:messages",
         "story:messages",
         "frontend-requirements:organizers-oversight",
         "story:organizers-oversight",
+        "backend-delivery:sub-events",
         "story:sub-events"
       ],
       "release": null,
@@ -163268,10 +163926,12 @@
       "related": [
         "needs-decision:ND-70",
         "decision:D-71",
+        "backend-delivery:event-page",
         "frontend-requirements:event-page",
         "story:event-page",
         "frontend-requirements:event-setup",
         "story:event-setup",
+        "backend-delivery:messages",
         "story:sub-events"
       ],
       "release": null,
@@ -163335,6 +163995,7 @@
         "story:attendees",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "backend-delivery:messages",
         "frontend-requirements:messages",
         "story:messages",
         "story:tickets-registration"
@@ -163396,6 +164057,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-72",
+        "backend-delivery:event-page",
         "frontend-requirements:event-page",
         "story:event-page"
       ],
@@ -163463,6 +164125,7 @@
         "story:check-in",
         "frontend-requirements:event-settings",
         "story:event-settings",
+        "backend-delivery:messages",
         "frontend-requirements:messages",
         "story:messages"
       ],
@@ -163534,6 +164197,7 @@
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
+        "backend-delivery:vouchers",
         "frontend-requirements:vouchers",
         "story:vouchers"
       ],
@@ -163600,7 +164264,9 @@
         "story:event-setup",
         "frontend-requirements:check-in",
         "story:check-in",
+        "backend-delivery:event-settings",
         "story:event-settings",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
@@ -163613,6 +164279,7 @@
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:sub-events",
+        "backend-delivery:vouchers",
         "frontend-requirements:vouchers",
         "story:vouchers"
       ],
@@ -163820,6 +164487,7 @@
         "decision:D-44",
         "story:attendees",
         "story:event-setup",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
@@ -163908,6 +164576,7 @@
         "decision:D-45",
         "story:event-page",
         "story:event-settings",
+        "backend-delivery:sub-events",
         "frontend-requirements:sub-events",
         "story:sub-events"
       ],
@@ -165634,7 +166303,8 @@
       "rollup": {
         "approved": 2,
         "decided": 2,
-        "missing": 5,
+        "in-progress": 1,
+        "missing": 4,
         "verified": 2
       },
       "scope": null,
@@ -165831,7 +166501,8 @@
       "rollup": {
         "approved": 2,
         "decided": 5,
-        "missing": 5,
+        "in-progress": 1,
+        "missing": 4,
         "verified": 5
       },
       "scope": null,
@@ -166314,7 +166985,8 @@
       "rollup": {
         "approved": 2,
         "decided": 1,
-        "missing": 5,
+        "in-progress": 1,
+        "missing": 4,
         "verified": 1
       },
       "scope": null,
@@ -167158,7 +167830,8 @@
       "rollup": {
         "approved": 2,
         "decided": 2,
-        "missing": 5,
+        "in-progress": 1,
+        "missing": 4,
         "verified": 2
       },
       "scope": null,
@@ -168760,7 +169433,8 @@
       "rollup": {
         "approved": 2,
         "decided": 1,
-        "missing": 5,
+        "in-progress": 1,
+        "missing": 4,
         "verified": 1
       },
       "scope": null,
@@ -169116,7 +169790,8 @@
       "resolution": null,
       "rollup": {
         "approved": 2,
-        "missing": 5
+        "in-progress": 1,
+        "missing": 4
       },
       "scope": null,
       "screens": [],
@@ -176560,6 +177235,7 @@
       "priority": null,
       "related": [
         "task:B-03",
+        "backend-delivery:event-page",
         "story:event-page",
         "decision:D-72",
         "decision:D-70",
@@ -176772,6 +177448,7 @@
         "frontend-requirements:check-in",
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-page",
+        "backend-delivery:event-settings",
         "story:event-settings",
         "decision:D-77",
         "decision:D-67",
@@ -177329,6 +178006,7 @@
       "related": [
         "task:B-03",
         "task:B-07",
+        "backend-delivery:exhibitor-workspace",
         "story:exhibitor-workspace",
         "decision:D-75",
         "decision:D-78",
@@ -177430,6 +178108,7 @@
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-page",
         "frontend-requirements:event-setup",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "story:exhibitors-booths",
@@ -178176,6 +178855,7 @@
         "frontend-requirements:attendees",
         "frontend-requirements:event-settings",
         "frontend-requirements:event-setup",
+        "backend-delivery:messages",
         "story:messages",
         "decision:D-71",
         "decision:D-68",
@@ -180508,6 +181188,7 @@
       "priority": "high",
       "related": [
         "task:B-03",
+        "backend-delivery:sub-events",
         "story:sub-events",
         "decision:D-79",
         "decision:D-55",
@@ -180969,6 +181650,7 @@
         "task:B-03",
         "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
+        "backend-delivery:vouchers",
         "story:vouchers",
         "decision:D-74",
         "decision:D-75",
@@ -181509,8 +182191,8 @@
         "current": 1,
         "decided": 21,
         "draft": 3,
-        "in-progress": 22,
-        "missing": 104,
+        "in-progress": 28,
+        "missing": 98,
         "partial": 1,
         "todo": 5,
         "verified": 21
@@ -191816,8 +192498,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:event-page",
-          "title": "Event Page & Sharing Backend Delivery",
-          "why": "Event Page & Sharing Backend Delivery is not written yet"
+          "title": "BD-54 Event Page & Sharing Backend Delivery",
+          "why": "BD-54 Event Page & Sharing Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -192069,8 +192751,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:event-settings",
-          "title": "Event Settings & Templates Backend Delivery",
-          "why": "Event Settings & Templates Backend Delivery is not written yet"
+          "title": "BD-53 Event Settings & Templates Backend Delivery",
+          "why": "BD-53 Event Settings & Templates Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -192367,6 +193049,7 @@
         "qa-backend:exhibitor",
         "frontend-requirements:exhibitor",
         "frontend-delivery:exhibitor",
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:events-before",
         "story:events-before",
@@ -192523,6 +193206,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:event-analytics",
         "backend-delivery:organizer-account",
@@ -192593,8 +193277,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:exhibitor-workspace",
-          "title": "Exhibitor Workspace Backend Delivery",
-          "why": "Exhibitor Workspace Backend Delivery is not written yet"
+          "title": "BD-56 Exhibitor Workspace Backend Delivery",
+          "why": "BD-56 Exhibitor Workspace Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -193216,8 +193900,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:messages",
-          "title": "Messages Backend Delivery",
-          "why": "Messages Backend Delivery is not written yet"
+          "title": "BD-55 Messages Backend Delivery",
+          "why": "BD-55 Messages Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -195450,8 +196134,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:sub-events",
-          "title": "Sub-events Backend Delivery",
-          "why": "Sub-events Backend Delivery is not written yet"
+          "title": "BD-58 Sub-events Backend Delivery",
+          "why": "BD-58 Sub-events Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -195800,8 +196484,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:vouchers",
-          "title": "Vouchers Backend Delivery",
-          "why": "Vouchers Backend Delivery is not written yet"
+          "title": "BD-57 Vouchers Backend Delivery",
+          "why": "BD-57 Vouchers Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -197790,6 +198474,7 @@
         "frontend-requirements:companies",
         "project:frontend-api-guide",
         "frontend-requirements:exhibitor-workspace",
+        "backend-delivery:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
@@ -199709,8 +200394,8 @@
         "done": 63,
         "draft": 19,
         "failing": 2,
-        "in-progress": 69,
-        "missing": 175,
+        "in-progress": 75,
+        "missing": 169,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
@@ -201631,6 +202316,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "backend-delivery:event-page",
         "frontend-requirements:event-page",
         "decision:D-72",
         "decision:D-70",
@@ -201804,6 +202490,7 @@
       "related": [
         "story:attendees",
         "story:event-page",
+        "backend-delivery:event-settings",
         "frontend-requirements:event-settings",
         "decision:D-67",
         "decision:D-77",
@@ -202222,6 +202909,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
         "decision:D-75",
         "decision:D-78",
@@ -202891,6 +203579,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "backend-delivery:messages",
         "frontend-requirements:messages",
         "decision:D-71",
         "decision:D-68",
@@ -204596,6 +205285,7 @@
       "related": [
         "story:event-page",
         "story:event-settings",
+        "backend-delivery:sub-events",
         "frontend-requirements:sub-events",
         "decision:D-79",
         "decision:D-55",
@@ -204914,6 +205604,7 @@
         "story:event-settings",
         "story:exhibitor-workspace",
         "story:exhibitors-booths",
+        "backend-delivery:vouchers",
         "frontend-requirements:vouchers",
         "decision:D-74",
         "decision:D-75",
