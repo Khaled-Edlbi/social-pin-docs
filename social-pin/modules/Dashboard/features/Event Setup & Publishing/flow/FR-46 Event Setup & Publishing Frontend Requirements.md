@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Setup & Publishing · Frontend Requirements
 
-> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): once a speaker links their account, their own profile (what they share) replaces what the organizer typed; the talk title stays. For /frontend
-
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-46 Event Setup & Publishing]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S8 approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
@@ -59,6 +57,7 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 - Needs, by hand: add a speaker from full name, title and company, email (seen only by the team), short bio and an optional photo. They are listed on the event at once, and the server emails them a one-use private invitation with a link and a code, **valid for 30 days** from when it was sent ([[D-70 Speakers without a Pin get a private invitation]], [[D-71 Event messages go by email only]]).
 - Per hand-added speaker: the invitation state (sent on {date} and not used; sent again, with the earlier link no longer working; expired after 30 days; cancelled; linked to a Pin; used with another email and waiting for the organizer), the email it went to, when it was sent and when it expires. Actions: **Send again** (the server makes a **new link and code**, valid for 30 days, and cancels the old ones; also offered on an expired invitation), **Cancel the invitation** (the speaker stays listed with what was written).
 - Used with another email: the email it was used with, and **Yes, link it** or **No, cancel the invitation**. Once linked, the listing opens the person's own profile and shows what they chose to share.
+- A linked speaker's entry: the server returns the person's own Social Pin profile, what they share, in place of the name, title and company, bio and photo the organizer typed, both in this list and on the event; the **talk title stays** as the organizer set it ([[D-70 Speakers without a Pin get a private invitation]]). The client never merges the two: it draws what the server returns, and the hand-typed fields are no longer editable once linked.
 - The counts for the screen's line: accepted, waiting, added by hand.
 - Source today: not yet (S5). The person lookup returns only what the Pin-name rules allow ([[F-07 Profiles & Pin Name]]). The app's side of accepting and of joining from an invitation is not built. A speaker is never matched to a Pin by name: linking happens only through the invitation.
 
@@ -86,6 +85,7 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 | Add a speaker by hand (name, title and company, email, bio, photo); listed at once; the private invitation emailed | — | ❌ | S5, [[D-70 Speakers without a Pin get a private invitation\|D-70]] |
 | A hand-added speaker's invitation: state (expired after 30 days included) and expiry date; send again (a new link and code, the old ones cancelled); cancel | — | ❌ | S5, D-70 |
 | An invitation used with another email: the email; link or cancel | — | ❌ | S5, D-70 |
+| A linked speaker returned with their own shared profile, the talk title kept | — | ❌ | S5, D-70 |
 | The publish checklist, one line per module that is on | — | ❌ | S6 |
 | Publish; unpublish | — | ❌ | S6, open question |
 | Preview: the event as the app shows it | — | ❌ | S6, [[FR-53 Event Page & Sharing Frontend Requirements]] |
@@ -131,4 +131,5 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 
 - Approved by: khaled · on: 2026-12-04 (S1–S8 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend for the 22 Dec changes (S2, S3, S5, S6, S8, S16); waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S5's linked speaker shows their own shared profile, the talk title stays (D-70); the D-70 flag cleared
 - 2026-12-22 · still 📨 ready: S5's invitation valid for 30 days, an expired state and its expiry date; Send again makes a new link and code and cancels the old ones (D-70); the open question removed; the D-70 flag cleared

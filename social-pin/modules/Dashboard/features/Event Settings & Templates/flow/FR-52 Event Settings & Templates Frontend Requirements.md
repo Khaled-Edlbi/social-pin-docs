@@ -18,8 +18,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Settings & Templates · Frontend Requirements
 
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): a new event starts as Free RSVP, In person, Public in the app, One day, QR scan; the server sets them on create. For /frontend
-
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
@@ -38,7 +36,7 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
   - **visibility**: public in the app, unlisted link, private;
   - **schedule**: one day, several days, open with no end date;
   - **entry control**: none, guest-list tick-off, QR scan, self check-in.
-- The labels and one-line descriptions are drawn by the client from its own copy; the server sends the ids. A new event carries the standard event's answers.
+- The labels and one-line descriptions are drawn by the client from its own copy; the server sends the ids. **A new event starts as free RSVP, in person, public in the app, one day, QR scan** ([[D-67 One standard event, templates later]]): the server sets these when the event is created, and the organizer changes any of them through S2.
 - Schedule "open, no end date" is the same field as the No end date switch on Setup ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], S3): one value, saved from either screen ([[D-68 An event may have no end date]]).
 - Which answers are offered in the MVP: see *Blocked by* (online, hybrid and self check-in rely on later parts).
 - Source today: not yet ([[S-126 Event Settings & Templates Story|S-126]] S1).
@@ -109,10 +107,11 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-126 Event Settings & Templates Story|S-126]]: whether online, hybrid and self check-in are offered in the MVP, since their parts are later; the rows above take the five settings with every answer, and the server says which are offered. Also which answers the standard event's five settings start with (its modules are answered on D-67), whether loosening access tells the people waiting, and whether a private event's password is in the MVP.
+- No decision card. Open questions on [[S-126 Event Settings & Templates Story|S-126]]: whether online, hybrid and self check-in are offered in the MVP, since their parts are later; the rows above take the five settings with every answer, and the server says which are offered. Also whether loosening access tells the people waiting, and whether a private event's password is in the MVP.
 - Every Dashboard feature reads these settings and modules: [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], [[FR-47 Tickets & Registration Frontend Requirements|FR-47]], [[FR-48 Attendees Frontend Requirements|FR-48]], [[FR-50 Check-in Frontend Requirements|FR-50]], [[FR-51 Event Analytics & Reports Frontend Requirements|FR-51]], [[FR-54 Messages Frontend Requirements|FR-54]].
 
 ## Sign-off
 
 - Approved by: — · on: —
 - 2026-12-22 · still 📨 ready: S4's starting modules (D-67); Sub-events moved to later, not offered (D-77); the D-67 and D-77 flags cleared
+- 2026-12-22 · still 📨 ready: S1's starting answers, free RSVP, in person, public in the app, one day, QR scan (D-67); that open question removed; the D-67 flag cleared
