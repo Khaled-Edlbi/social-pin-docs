@@ -56,6 +56,7 @@
     "backend-integration:counts": "BI-14",
     "backend-integration:delegated-admins": "BI-23",
     "backend-integration:discover-hub": "BI-19",
+    "backend-integration:error-contract": "BI-18",
     "backend-integration:event-ring-auto": "BI-25",
     "backend-integration:events-before": "BI-22",
     "backend-integration:events-during": "BI-26",

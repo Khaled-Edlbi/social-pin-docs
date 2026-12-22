@@ -142,6 +142,7 @@
     "BI-15 Badge & QR Backend Integration": "backend-integration:badge-qr",
     "BI-16 Connections Backend Integration": "backend-integration:connections",
     "BI-17 Ring Invitations & Join Backend Integration": "backend-integration:ring-invitations",
+    "BI-18 Error Contract Backend Integration": "backend-integration:error-contract",
     "BI-19 Discover Hub & Search Backend Integration": "backend-integration:discover-hub",
     "BI-20 PinCast & Nearby Backend Integration": "backend-integration:pincast",
     "BI-21 Companies Backend Integration": "backend-integration:companies",
@@ -636,6 +637,7 @@
     "BI-15": "backend-integration:badge-qr",
     "BI-16": "backend-integration:connections",
     "BI-17": "backend-integration:ring-invitations",
+    "BI-18": "backend-integration:error-contract",
     "BI-19": "backend-integration:discover-hub",
     "BI-20": "backend-integration:pincast",
     "BI-21": "backend-integration:companies",
@@ -1518,6 +1520,7 @@
         "backend-delivery:auth",
         "backend-delivery:error-contract",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "frontend-requirements:auth",
         "project:auth-model",
         "project:frontend-passwordless-migration",
@@ -1553,6 +1556,7 @@
         "backend-delivery:view-as",
         "backend-integration:account",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "backend-integration:organizer-account",
         "decision:D-20",
         "frontend-delivery:account",
@@ -1630,6 +1634,7 @@
         "backend-integration:auth",
         "backend-integration:badge-qr",
         "backend-integration:discover-hub",
+        "backend-integration:error-contract",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-integration:organizer-account",
@@ -1697,6 +1702,7 @@
       "notes": [
         "backend-delivery:auth",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "decision:D-30",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
@@ -1732,6 +1738,7 @@
       "notes": [
         "backend-delivery:auth",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "decision:D-30",
         "frontend-requirements:auth",
         "frontend-requirements:code-delivery",
@@ -1779,6 +1786,7 @@
       "notes": [
         "backend-delivery:auth",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
         "project:frontend-passwordless-migration",
@@ -2601,6 +2609,7 @@
         "backend-delivery:auth",
         "backend-delivery:profiles",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "backend-integration:profiles",
         "frontend-delivery:auth",
         "frontend-delivery:profiles",
@@ -2657,6 +2666,7 @@
       "notes": [
         "backend-delivery:error-contract",
         "backend-delivery:rings",
+        "backend-integration:error-contract",
         "backend-integration:rings",
         "feature:error-contract",
         "frontend-requirements:error-contract",
@@ -2994,11 +3004,14 @@
     },
     "E_RING_11": {
       "containers": [
+        "feature:error-contract",
         "feature:event-ring-auto"
       ],
       "kind": "error",
       "notes": [
+        "backend-delivery:error-contract",
         "backend-delivery:event-ring-auto",
+        "backend-integration:error-contract",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
         "qa-backend:event-ring-auto",
@@ -3079,6 +3092,7 @@
         "backend-delivery:view-as",
         "backend-integration:account",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "feature:account",
         "frontend-delivery:account",
         "frontend-delivery:auth",
@@ -3144,6 +3158,7 @@
         "backend-delivery:auth",
         "backend-delivery:error-contract",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "frontend-requirements:auth",
         "project:auth-model",
         "project:frontend-passwordless-migration",
@@ -8093,6 +8108,7 @@
         "feature:auth",
         "feature:companies",
         "feature:connections",
+        "feature:error-contract",
         "feature:event-ring-auto",
         "feature:exhibitor",
         "feature:files",
@@ -8113,9 +8129,11 @@
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:error-contract",
         "backend-delivery:event-ring-auto",
         "backend-delivery:rings",
         "backend-delivery:view-as",
+        "backend-integration:error-contract",
         "backend-integration:event-ring-auto",
         "backend-integration:rings",
         "backend-integration:view-as",
@@ -8793,6 +8811,7 @@
         "backend-delivery:auth",
         "backend-delivery:linked-accounts",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "feature:auth",
         "feature:linked-accounts",
         "frontend-delivery:auth",
@@ -8829,6 +8848,7 @@
         "backend-delivery:auth",
         "backend-delivery:code-delivery",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "feature:auth",
         "feature:code-delivery",
         "frontend-delivery:auth",
@@ -8958,6 +8978,7 @@
         "backend-delivery:auth",
         "backend-delivery:profiles",
         "backend-integration:auth",
+        "backend-integration:error-contract",
         "backend-integration:profiles",
         "feature:auth",
         "feature:profiles",
@@ -9382,6 +9403,7 @@
       "kind": "screen",
       "notes": [
         "backend-delivery:rings",
+        "backend-integration:error-contract",
         "backend-integration:rings",
         "feature:rings",
         "frontend-delivery:rings",
@@ -10801,6 +10823,7 @@
         "backend-integration:connections",
         "backend-integration:counts",
         "backend-integration:discover-hub",
+        "backend-integration:error-contract",
         "backend-integration:photo-library",
         "backend-integration:profiles",
         "feature:account",
@@ -11060,7 +11083,7 @@
     "bugs": 36,
     "byKind": {
       "backend-delivery": 48,
-      "backend-integration": 24,
+      "backend-integration": 25,
       "decision": 62,
       "feature": 57,
       "frontend-delivery": 27,
@@ -11074,7 +11097,7 @@
       "task": 36
     },
     "byLayer": {
-      "backend": 80,
+      "backend": 81,
       "business": 273,
       "frontend": 79,
       "qa": 32,
@@ -11082,13 +11105,13 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 16002,
+    "edges": 16152,
     "features": 57,
-    "layerNotes": 227,
+    "layerNotes": 228,
     "modules": 9,
-    "notes": 506,
+    "notes": 507,
     "partial": 27,
-    "placeholders": 170,
+    "placeholders": 169,
     "records": 62
   },
   "deadlines": {
@@ -11250,6 +11273,61 @@
       "from": "backend-delivery:discover-hub",
       "kind": "affects",
       "to": "qa-backend:discover-hub"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-delivery:connections"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-delivery:ring-projection"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-delivery:rings"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-integration:connections"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-integration:error-contract"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-integration:ring-projection"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "backend-integration:rings"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "frontend-requirements:error-contract"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "project:frontend-api-guide"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "affects",
+      "to": "project:spec-map"
     },
     {
       "from": "backend-delivery:event-analytics",
@@ -11450,6 +11528,11 @@
       "from": "backend-integration:discover-hub",
       "kind": "affects",
       "to": "frontend-delivery:discover-hub"
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "affects",
+      "to": "frontend-requirements:error-contract"
     },
     {
       "from": "backend-integration:event-ring-auto",
@@ -14187,16 +14270,6 @@
       "to": "qa-backend:e2e-tests"
     },
     {
-      "from": "backend-delivery:error-contract",
-      "kind": "blocks",
-      "to": "backend-integration:error-contract"
-    },
-    {
-      "from": "backend-delivery:error-contract",
-      "kind": "blocks",
-      "to": "qa-backend:error-contract"
-    },
-    {
       "from": "backend-delivery:event-analytics",
       "kind": "blocks",
       "to": "backend-integration:event-analytics"
@@ -14465,11 +14538,6 @@
       "from": "backend-integration:e2e-tests",
       "kind": "blocks",
       "to": "frontend-delivery:e2e-tests"
-    },
-    {
-      "from": "backend-integration:error-contract",
-      "kind": "blocks",
-      "to": "frontend-delivery:error-contract"
     },
     {
       "from": "backend-integration:event-analytics",
@@ -15782,6 +15850,16 @@
       "to": "story:discover-hub"
     },
     {
+      "from": "backend-delivery:error-contract",
+      "kind": "depends",
+      "to": "frontend-requirements:error-contract"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "depends",
+      "to": "story:error-contract"
+    },
+    {
       "from": "backend-delivery:event-analytics",
       "kind": "depends",
       "to": "frontend-requirements:event-analytics"
@@ -16015,6 +16093,11 @@
       "from": "backend-integration:discover-hub",
       "kind": "depends",
       "to": "backend-integration:view-as"
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "depends",
+      "to": "backend-delivery:error-contract"
     },
     {
       "from": "backend-integration:event-ring-auto",
@@ -16960,6 +17043,11 @@
       "from": "backend-delivery:discover-hub",
       "kind": "flow",
       "to": "qa-backend:discover-hub"
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "flow",
+      "to": "backend-integration:error-contract"
     },
     {
       "from": "backend-delivery:event-ring-auto",
@@ -18239,6 +18327,15 @@
     {
       "from": "backend-delivery:account",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:account",
+      "kind": "related",
       "to": "backend-integration:organizer-account",
       "via": [
         "E_AUTH_03",
@@ -18716,6 +18813,18 @@
       "kind": "related",
       "to": "backend-integration:auth",
       "via": [
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:auth",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
         "E_USER_01"
       ]
     },
@@ -24041,6 +24150,249 @@
       ]
     },
     {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "backend-delivery:rings",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_01",
+        "E_RING_11",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "backend-integration:rings",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "backend-integration:view-as",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "decision:D-57",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "feature:error-contract",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-delivery:files",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-delivery:rings",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:auth",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:companies",
+      "via": [
+        "E_RING_02",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:error-contract",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:event-ring-auto",
+      "via": [
+        "E_RING_01",
+        "E_RING_11",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "needs-decision:ND-05",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "needs-decision:ND-57",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "project:spec-map",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "project:status-report-2026-10-15",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "qa-backend:companies",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "qa-backend:view-as",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "story:companies",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "story:error-contract",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "story:event-ring-auto",
+      "via": [
+        "E_RING_01",
+        "E_RING_11",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "story:exhibitor",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "story:files",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "story:meetings",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "task:B-14",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "task:B-17",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
       "from": "backend-delivery:event-analytics",
       "kind": "related",
       "to": "backend-delivery:attendees"
@@ -24120,7 +24472,9 @@
       "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_11",
+        "POST /rings"
       ]
     },
     {
@@ -24191,6 +24545,14 @@
       "via": [
         "E_RING_02",
         "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_11"
       ]
     },
     {
@@ -28497,6 +28859,14 @@
     {
       "from": "backend-delivery:profiles",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_PROFILE_02"
+      ]
+    },
+    {
+      "from": "backend-delivery:profiles",
+      "kind": "related",
       "to": "backend-integration:events-before",
       "via": [
         "GET /profiles"
@@ -31906,6 +32276,16 @@
     {
       "from": "backend-integration:account",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:account",
+      "kind": "related",
       "to": "backend-integration:organizer-account",
       "via": [
         "E_AUTH_03",
@@ -32366,6 +32746,18 @@
       "kind": "related",
       "to": "backend-delivery:view-as",
       "via": [
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:auth",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
         "E_USER_01"
       ]
     },
@@ -37990,6 +38382,557 @@
       ]
     },
     {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-delivery:rings",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-delivery:view-as",
+      "via": [
+        "E_AUTH_03",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:badge-qr",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:connections"
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:discover-hub",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:pincast",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:post-event",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:ring-projection"
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "backend-integration:rings",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "decision:D-20",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "feature:account",
+      "via": [
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "feature:error-contract",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-delivery:account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-delivery:auth",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:app-shell",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:attendees",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:auth",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:badge-qr",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:check-in",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:code-delivery",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:companies",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:connections",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:delegated-admins",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:devices",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:discover-hub",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
+        "E_RING_01",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:event-analytics",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:event-ring-auto",
+      "via": [
+        "E_RING_01",
+        "E_RING_11"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:event-setup",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:events-before",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:events-during",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitor",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:exhibitors-booths",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:interests",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:linked-accounts",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:notifications",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:operator-panel",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:organizers-oversight",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:payments",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:pincast",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:post-event",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:ring-invitations",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:subscription",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "frontend-requirements:tickets-registration",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "needs-decision:ND-20",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "project:auth-model",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_06",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "project:frontend-api-guide",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "project:frontend-contract",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "project:frontend-passwordless-migration",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "qa-backend:account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "qa-backend:badge-qr",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "qa-backend:events-before",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:account",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:code-delivery",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06",
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:event-ring-auto",
+      "via": [
+        "E_RING_01",
+        "E_RING_11"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:meetings",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "story:organizer-account",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_05",
+        "E_AUTH_06"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "task:B-01",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "backend-integration:error-contract",
+      "kind": "related",
+      "to": "task:B-02",
+      "via": [
+        "E_AUTH_03",
+        "E_USER_01"
+      ]
+    },
+    {
       "from": "backend-integration:event-ring-auto",
       "kind": "related",
       "to": "backend-delivery:companies",
@@ -38021,7 +38964,9 @@
       "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_11",
+        "POST /rings"
       ]
     },
     {
@@ -38134,6 +39079,14 @@
       "via": [
         "E_RING_02",
         "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_11"
       ]
     },
     {
@@ -39156,6 +40109,14 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "backend-integration:events-during",
       "via": [
         "E_AUTH_04",
@@ -39774,6 +40735,14 @@
       "from": "backend-integration:events-during",
       "kind": "related",
       "to": "backend-integration:discover-hub",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
       "via": [
         "E_AUTH_04"
       ]
@@ -44112,6 +45081,14 @@
     {
       "from": "backend-integration:profiles",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_PROFILE_02"
+      ]
+    },
+    {
+      "from": "backend-integration:profiles",
+      "kind": "related",
       "to": "backend-integration:events-before",
       "via": [
         "GET /profiles"
@@ -46805,6 +47782,15 @@
         "E_AUTH_06",
         "POST /auth/login/verify",
         "POST /auth/verify-code"
+      ]
+    },
+    {
+      "from": "decision:D-30",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -56887,14 +57873,6 @@
     {
       "from": "frontend-requirements:companies",
       "kind": "related",
-      "to": "backend-delivery:error-contract",
-      "via": [
-        "E_RING_02"
-      ]
-    },
-    {
-      "from": "frontend-requirements:companies",
-      "kind": "related",
       "to": "backend-delivery:events-before",
       "via": [
         "GET /profiles",
@@ -57798,7 +58776,8 @@
       "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -60612,11 +61591,6 @@
       "via": [
         "GET /views/pin/:pinName"
       ]
-    },
-    {
-      "from": "frontend-requirements:error-contract",
-      "kind": "related",
-      "to": "backend-delivery:error-contract"
     },
     {
       "from": "frontend-requirements:error-contract",
@@ -64161,6 +65135,14 @@
     {
       "from": "frontend-requirements:profiles",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_PROFILE_02"
+      ]
+    },
+    {
+      "from": "frontend-requirements:profiles",
+      "kind": "related",
       "to": "backend-integration:events-before",
       "via": [
         "GET /profiles"
@@ -67506,6 +68488,15 @@
     {
       "from": "frontend-requirements:rings",
       "kind": "related",
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:rings",
+      "kind": "related",
       "to": "backend-delivery:ring-invitations",
       "via": [
         "GET /rings/invitations/mine",
@@ -67551,6 +68542,15 @@
         "GET /rings/:id",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "frontend-requirements:rings",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
       ]
     },
     {
@@ -68161,6 +69161,16 @@
       "to": "backend-integration:companies",
       "via": [
         "GET /views/ring/:ringId"
+      ]
+    },
+    {
+      "from": "frontend-requirements:view-as",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_USER_01"
       ]
     },
     {
@@ -69451,6 +70461,15 @@
         "E_AUTH_06",
         "POST /auth/login/verify",
         "POST /auth/verify-code"
+      ]
+    },
+    {
+      "from": "needs-decision:ND-30",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_05",
+        "E_AUTH_06"
       ]
     },
     {
@@ -71009,6 +72028,20 @@
       "to": "backend-integration:badge-qr",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
+        "E_AUTH_08",
+        "E_PROFILE_02",
+        "E_USER_01"
       ]
     },
     {
@@ -76518,6 +77551,14 @@
     {
       "from": "qa-backend:discover-hub",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "qa-backend:discover-hub",
+      "kind": "related",
       "to": "backend-integration:events-before",
       "via": [
         "GET /profiles"
@@ -77271,7 +78312,9 @@
       "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_11",
+        "POST /rings"
       ]
     },
     {
@@ -77397,6 +78440,15 @@
       "via": [
         "E_RING_02",
         "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_11",
+        "POST /rings"
       ]
     },
     {
@@ -80605,7 +81657,8 @@
       "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -80719,6 +81772,14 @@
       "via": [
         "GET /profiles",
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "POST /rings"
       ]
     },
     {
@@ -82918,6 +83979,14 @@
       "to": "backend-integration:badge-qr",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:profiles",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_PROFILE_02"
       ]
     },
     {
@@ -85875,7 +86944,8 @@
       "kind": "related",
       "to": "backend-delivery:error-contract",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -86784,7 +87854,8 @@
       "to": "backend-delivery:error-contract",
       "via": [
         "E_RING_01",
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -86849,6 +87920,15 @@
         "GET /rings/:id",
         "GET /rings/shared-with-me",
         "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
       ]
     },
     {
@@ -87797,6 +88877,15 @@
     {
       "from": "qa-backend:view-as",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "qa-backend:view-as",
+      "kind": "related",
       "to": "backend-integration:organizer-account",
       "via": [
         "E_AUTH_03"
@@ -88448,6 +89537,16 @@
       "to": "backend-integration:badge-qr",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_USER_01"
       ]
     },
     {
@@ -89293,6 +90392,20 @@
       "to": "backend-integration:counts",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
+        "E_AUTH_08",
+        "E_PROFILE_02",
+        "E_USER_01"
       ]
     },
     {
@@ -95946,6 +97059,15 @@
     {
       "from": "story:rings",
       "kind": "related",
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
       "to": "backend-delivery:event-ring-auto",
       "via": [
         "POST /rings"
@@ -95973,6 +97095,15 @@
       "to": "backend-integration:auth",
       "via": [
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:rings",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_RING_01",
+        "POST /rings"
       ]
     },
     {
@@ -96559,6 +97690,14 @@
     {
       "from": "task:B-03",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "task:B-03",
+      "kind": "related",
       "to": "backend-integration:events-before",
       "via": [
         "E_AUTH_04"
@@ -97099,6 +98238,14 @@
       "via": [
         "E_AUTH_05",
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "task:B-05",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_05"
       ]
     },
     {
@@ -98556,6 +99703,14 @@
     {
       "from": "task:B-13",
       "kind": "related",
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "task:B-13",
+      "kind": "related",
       "to": "backend-delivery:event-ring-auto",
       "via": [
         "GET /rings",
@@ -98642,6 +99797,14 @@
       "to": "backend-integration:delegated-admins",
       "via": [
         "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "task:B-13",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "POST /rings"
       ]
     },
     {
@@ -99862,6 +101025,14 @@
     {
       "from": "task:B-16",
       "kind": "related",
+      "to": "backend-delivery:error-contract",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "task:B-16",
+      "kind": "related",
       "to": "backend-delivery:event-ring-auto",
       "via": [
         "POST /rings"
@@ -99907,6 +101078,14 @@
       "to": "backend-integration:delegated-admins",
       "via": [
         "PATCH /rings/:id"
+      ]
+    },
+    {
+      "from": "task:B-16",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "POST /rings"
       ]
     },
     {
@@ -100866,6 +102045,14 @@
     {
       "from": "task:B-18",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03"
+      ]
+    },
+    {
+      "from": "task:B-18",
+      "kind": "related",
       "to": "backend-integration:organizer-account",
       "via": [
         "E_AUTH_03"
@@ -101497,6 +102684,14 @@
     {
       "from": "task:B-23",
       "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_USER_01"
+      ]
+    },
+    {
+      "from": "task:B-23",
+      "kind": "related",
       "to": "backend-integration:ring-access",
       "via": [
         "GET /users/me"
@@ -101767,6 +102962,14 @@
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /users/me"
+      ]
+    },
+    {
+      "from": "task:B-24",
+      "kind": "related",
+      "to": "backend-integration:error-contract",
+      "via": [
+        "E_AUTH_03"
       ]
     },
     {
@@ -106351,6 +107554,14 @@
     {
       "from": "decision:D-57",
       "kind": "shares",
+      "to": "feature:error-contract",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "decision:D-57",
+      "kind": "shares",
       "to": "feature:event-ring-auto",
       "via": [
         "POST /rings"
@@ -108350,7 +109561,8 @@
         "E_USER_04",
         "POST /auth/complete-registration",
         "POST /auth/login/verify",
-        "POST /auth/refresh"
+        "POST /auth/refresh",
+        "POST /rings"
       ]
     },
     {
@@ -110458,7 +111670,8 @@
       "kind": "shares",
       "to": "feature:error-contract",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings"
       ]
     },
     {
@@ -111114,7 +112327,8 @@
       "via": [
         "E_AUTH_04",
         "E_BADGE_01",
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -113965,7 +115179,9 @@
       "to": "feature:event-ring-auto",
       "via": [
         "E_RING_01",
-        "E_RING_02"
+        "E_RING_02",
+        "E_RING_11",
+        "POST /rings"
       ]
     },
     {
@@ -114001,7 +115217,8 @@
       "to": "feature:exhibitor",
       "via": [
         "DELETE /rings/:id",
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings"
       ]
     },
     {
@@ -114017,7 +115234,8 @@
       "kind": "shares",
       "to": "feature:files",
       "via": [
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -114043,7 +115261,8 @@
       "to": "feature:meetings",
       "via": [
         "E_RING_01",
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -114168,7 +115387,8 @@
       "to": "feature:ring-projection",
       "via": [
         "DELETE /rings/:id",
-        "E_RING_02"
+        "E_RING_02",
+        "POST /rings"
       ]
     },
     {
@@ -114180,7 +115400,8 @@
         "E_RING_01",
         "E_RING_02",
         "E_RING_04",
-        "POST /auth/complete-registration"
+        "POST /auth/complete-registration",
+        "POST /rings"
       ]
     },
     {
@@ -114207,7 +115428,8 @@
         "DELETE /rings/:id",
         "E_AUTH_03",
         "E_AUTH_04",
-        "E_USER_01"
+        "E_USER_01",
+        "POST /rings"
       ]
     },
     {
@@ -114216,6 +115438,14 @@
       "to": "feature:widgets",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "needs-decision:ND-05",
+      "via": [
+        "POST /rings"
       ]
     },
     {
@@ -114235,6 +115465,14 @@
         "E_AUTH_05",
         "E_AUTH_06",
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "needs-decision:ND-57",
+      "via": [
+        "POST /rings"
       ]
     },
     {
@@ -114311,7 +115549,8 @@
         "E_BADGE_01",
         "E_RING_01",
         "E_RING_02",
-        "POST /auth/refresh"
+        "POST /auth/refresh",
+        "POST /rings"
       ]
     },
     {
@@ -114319,7 +115558,8 @@
       "kind": "shares",
       "to": "project:frontend-contract",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings"
       ]
     },
     {
@@ -114352,10 +115592,19 @@
     {
       "from": "feature:error-contract",
       "kind": "shares",
+      "to": "project:spec-map",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
       "to": "project:status-report-2026-10-15",
       "via": [
         "DELETE /rings/:id",
-        "POST /auth/complete-registration"
+        "POST /auth/complete-registration",
+        "POST /rings"
       ]
     },
     {
@@ -114397,10 +115646,42 @@
     {
       "from": "feature:error-contract",
       "kind": "shares",
+      "to": "task:B-13",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "task:B-14",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
       "to": "task:B-15",
       "via": [
         "E_RING_02",
         "E_RING_04"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "task:B-16",
+      "via": [
+        "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:error-contract",
+      "kind": "shares",
+      "to": "task:B-17",
+      "via": [
+        "POST /rings"
       ]
     },
     {
@@ -128035,7 +129316,7 @@
     {
       "from": "backend-delivery:error-contract",
       "kind": "wikilink",
-      "to": "story:error-contract"
+      "to": "project:api-conventions"
     },
     {
       "from": "backend-delivery:events-before",
@@ -132005,6 +133286,11 @@
     {
       "from": "module:platform",
       "kind": "wikilink",
+      "to": "backend-integration:error-contract"
+    },
+    {
+      "from": "module:platform",
+      "kind": "wikilink",
       "to": "feature:operator-panel"
     },
     {
@@ -132391,6 +133677,11 @@
       "from": "needs-decision:ND-19",
       "kind": "wikilink",
       "to": "backend-delivery:error-contract"
+    },
+    {
+      "from": "needs-decision:ND-19",
+      "kind": "wikilink",
+      "to": "backend-integration:error-contract"
     },
     {
       "from": "needs-decision:ND-19",
@@ -136708,6 +137999,10 @@
       "name": "BD-35 Error Contract Backend Delivery",
       "type": "backend-delivery"
     },
+    "social-pin/modules/Platform & Cross-cutting/features/Error Contract/flow/BI-18 Error Contract Backend Integration.md": {
+      "name": "BI-18 Error Contract Backend Integration",
+      "type": "backend-integration"
+    },
     "social-pin/modules/Platform & Cross-cutting/features/Error Contract/flow/FR-35 Error Contract Frontend Requirements.md": {
       "name": "FR-35 Error Contract Frontend Requirements",
       "type": "frontend-requirements"
@@ -137568,6 +138863,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "project:auth-model",
         "frontend-requirements:operator-panel",
         "story:organizer-account",
@@ -137891,6 +139187,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model",
         "project:database-migrations",
@@ -139394,15 +140691,30 @@
       "updated": "2026-10-29"
     },
     "backend-delivery:error-contract": {
-      "affects": [],
+      "affects": [
+        "frontend-requirements:error-contract",
+        "backend-integration:error-contract",
+        "project:frontend-api-guide",
+        "project:api-conventions",
+        "project:spec-map",
+        "backend-delivery:rings",
+        "backend-integration:rings",
+        "backend-delivery:ring-projection",
+        "backend-integration:ring-projection",
+        "backend-delivery:connections",
+        "backend-integration:connections"
+      ],
       "blockedBy": [],
       "card": "BD-35",
       "children": [],
       "code": "error-contract",
       "created": "2026-10-15",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "in-progress",
+      "depends": [
+        "frontend-requirements:error-contract",
+        "story:error-contract"
+      ],
+      "effectiveStatus": "done",
       "effort": null,
       "feature": "error-contract",
       "foundOn": null,
@@ -139428,6 +140740,8 @@
       "related": [
         "task:B-02",
         "task:B-10",
+        "task:B-13",
+        "task:B-16",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",
@@ -139463,9 +140777,38 @@
         "backend-delivery:ring-projection",
         "frontend-requirements:ring-projection",
         "qa-backend:ring-projection",
+        "frontend-requirements:rings",
         "qa-backend:rings",
-        "frontend-requirements:error-contract",
+        "story:rings",
+        "feature:error-contract",
+        "project:frontend-contract",
+        "task:B-14",
+        "task:B-17",
+        "needs-decision:ND-05",
+        "needs-decision:ND-57",
+        "decision:D-57",
+        "frontend-requirements:event-ring-auto",
+        "story:event-ring-auto",
+        "story:exhibitor",
+        "frontend-requirements:auth",
+        "frontend-delivery:files",
+        "story:files",
+        "backend-delivery:rings",
+        "backend-integration:rings",
+        "frontend-delivery:rings",
+        "backend-delivery:view-as",
+        "backend-integration:view-as",
+        "qa-backend:view-as",
+        "story:meetings",
+        "backend-integration:error-contract",
         "frontend-requirements:companies",
+        "qa-backend:companies",
+        "story:companies",
+        "project:spec-map",
+        "project:status-report-2026-10-15",
+        "project:frontend-api-guide",
+        "frontend-requirements:error-contract",
+        "story:error-contract",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
         "frontend-requirements:delegated-admins",
@@ -139476,18 +140819,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "in-progress",
+      "status": "done",
       "summary": "What the backend shipped for this feature and how it works. The sum of this feature's task-level Backend Delivery notes (see the Tasks table below).",
       "tags": [
         "backend-delivery",
-        "backend-delivery/in-progress",
+        "backend-delivery/done",
         "module/platform",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-35 Error Contract Backend Delivery",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-11-11"
     },
     "backend-delivery:event-analytics": {
       "affects": [
@@ -139748,6 +141091,7 @@
         "project:docs-tree",
         "project:frontend-agent-prompt",
         "story:event-ring-auto",
+        "backend-integration:error-contract",
         "backend-delivery:post-event",
         "qa-frontend:auth",
         "backend-delivery:ring-members",
@@ -142005,6 +143349,7 @@
         "frontend-requirements:exhibitor",
         "frontend-delivery:files",
         "story:files",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "story:error-contract",
         "qa-frontend:delegated-admins",
@@ -142940,6 +144285,8 @@
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "qa-frontend:delegated-admins",
         "project:database-migrations"
       ],
@@ -143243,6 +144590,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -143445,6 +144794,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "project:auth-model",
         "frontend-requirements:operator-panel",
         "story:organizer-account",
@@ -143690,6 +145040,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model",
         "backend-delivery:profiles",
@@ -143903,7 +145254,8 @@
         "qa-frontend:counts",
         "qa-backend:profiles",
         "backend-delivery:ring-members",
-        "frontend-delivery:ring-members"
+        "frontend-delivery:ring-members",
+        "backend-integration:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -144460,7 +145812,8 @@
         "decision:D-63",
         "decision:D-64",
         "decision:D-62",
-        "qa-frontend:pincast"
+        "qa-frontend:pincast",
+        "backend-integration:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -145058,6 +146411,7 @@
         "qa-backend:counts",
         "qa-backend:photo-library",
         "qa-backend:ring-projection",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": "mvp",
@@ -145130,27 +146484,28 @@
       "updated": null
     },
     "backend-integration:error-contract": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:error-contract",
-          "title": "BD-35 Error Contract Backend Delivery",
-          "why": "BD-35 Error Contract Backend Delivery is in progress"
-        }
+      "affects": [
+        "frontend-requirements:error-contract"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BI-18",
       "children": [],
       "code": "error-contract",
-      "created": null,
+      "created": "2026-11-11",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "backend-delivery:error-contract"
+      ],
+      "effectiveStatus": "current",
       "effort": null,
       "feature": "error-contract",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-integration:error-contract",
-      "inherits": {},
+      "inherits": {
+        "priority": "feature:error-contract",
+        "release": "feature:error-contract"
+      },
       "kind": "backend-integration",
       "label": "Backend Integration",
       "labels": [],
@@ -145161,21 +146516,130 @@
       "parents": [
         "feature:error-contract"
       ],
-      "path": null,
+      "path": "social-pin/modules/Platform & Cross-cutting/features/Error Contract/flow/BI-18 Error Contract Backend Integration.md",
       "pending": [],
-      "priority": null,
-      "related": [],
-      "release": null,
+      "priority": "critical",
+      "related": [
+        "task:B-03",
+        "task:B-05",
+        "task:B-13",
+        "task:B-16",
+        "task:B-18",
+        "task:B-23",
+        "task:B-24",
+        "needs-decision:ND-30",
+        "decision:D-30",
+        "qa-backend:discover-hub",
+        "backend-delivery:event-ring-auto",
+        "backend-integration:event-ring-auto",
+        "qa-backend:event-ring-auto",
+        "backend-integration:events-before",
+        "backend-integration:events-during",
+        "backend-delivery:account",
+        "backend-integration:account",
+        "qa-frontend:account",
+        "backend-delivery:auth",
+        "backend-integration:auth",
+        "qa-backend:auth",
+        "qa-frontend:auth",
+        "qa-backend:photo-library",
+        "backend-delivery:profiles",
+        "backend-integration:profiles",
+        "frontend-requirements:profiles",
+        "qa-backend:profiles",
+        "frontend-requirements:rings",
+        "qa-backend:rings",
+        "story:rings",
+        "frontend-requirements:view-as",
+        "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "story:error-contract",
+        "frontend-requirements:error-contract",
+        "project:frontend-api-guide",
+        "project:frontend-contract",
+        "backend-integration:rings",
+        "backend-integration:ring-projection",
+        "backend-integration:connections",
+        "feature:error-contract",
+        "frontend-requirements:event-ring-auto",
+        "story:event-ring-auto",
+        "backend-delivery:rings",
+        "story:meetings",
+        "task:B-01",
+        "task:B-02",
+        "needs-decision:ND-20",
+        "decision:D-20",
+        "frontend-requirements:operator-panel",
+        "backend-integration:organizer-account",
+        "frontend-requirements:organizer-account",
+        "story:organizer-account",
+        "frontend-delivery:account",
+        "frontend-requirements:account",
+        "qa-backend:account",
+        "story:account",
+        "frontend-delivery:auth",
+        "frontend-requirements:auth",
+        "story:auth",
+        "backend-delivery:view-as",
+        "frontend-requirements:devices",
+        "project:auth-model",
+        "project:frontend-passwordless-migration",
+        "frontend-requirements:payments",
+        "frontend-requirements:subscription",
+        "frontend-requirements:connections",
+        "frontend-requirements:attendees",
+        "frontend-requirements:check-in",
+        "frontend-requirements:event-analytics",
+        "frontend-requirements:event-setup",
+        "frontend-requirements:exhibitors-booths",
+        "frontend-requirements:organizers-oversight",
+        "frontend-requirements:tickets-registration",
+        "backend-integration:badge-qr",
+        "frontend-requirements:badge-qr",
+        "qa-backend:badge-qr",
+        "backend-integration:discover-hub",
+        "frontend-requirements:discover-hub",
+        "backend-integration:pincast",
+        "frontend-requirements:pincast",
+        "frontend-requirements:events-before",
+        "qa-backend:events-before",
+        "frontend-requirements:events-during",
+        "frontend-requirements:exhibitor",
+        "backend-integration:post-event",
+        "frontend-requirements:post-event",
+        "frontend-requirements:app-shell",
+        "frontend-requirements:interests",
+        "frontend-requirements:linked-accounts",
+        "frontend-requirements:notifications",
+        "frontend-requirements:companies",
+        "frontend-requirements:delegated-admins",
+        "frontend-requirements:ring-invitations",
+        "frontend-requirements:code-delivery",
+        "story:code-delivery",
+        "feature:account"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
-      "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration error-contract",
-      "tags": [],
+      "screens": [
+        "s01",
+        "s02",
+        "s06",
+        "s18",
+        "s68"
+      ],
+      "status": "current",
+      "summary": "Written by the backend team for the frontend: how to read every error the API sends. Matches backend main 3cef5d7.",
+      "tags": [
+        "backend-integration",
+        "backend-integration/current",
+        "module/platform",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Integration Template.md",
-      "title": "Error Contract Backend Integration",
+      "title": "BI-18 Error Contract Backend Integration",
       "unmet": [],
-      "updated": null
+      "updated": "2026-11-11"
     },
     "backend-integration:event-analytics": {
       "affects": [],
@@ -145445,6 +146909,7 @@
         "project:agent-rules",
         "project:docs-tree",
         "project:frontend-agent-prompt",
+        "backend-integration:error-contract",
         "qa-backend:exhibitor",
         "backend-delivery:post-event",
         "backend-delivery:ring-members"
@@ -145677,6 +147142,7 @@
         "frontend-requirements:view-as",
         "frontend-requirements:app-shell",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:interests",
         "frontend-requirements:linked-accounts",
@@ -145879,6 +147345,7 @@
         "frontend-requirements:view-as",
         "frontend-requirements:app-shell",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:interests",
         "frontend-requirements:linked-accounts",
@@ -146813,6 +148280,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -147231,6 +148699,7 @@
         "qa-frontend:account",
         "backend-delivery:ring-members",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies"
       ],
@@ -147443,6 +148912,7 @@
         "qa-frontend:account",
         "backend-delivery:ring-projection",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies"
       ],
@@ -147603,6 +149073,7 @@
         "frontend-requirements:exhibitor",
         "frontend-delivery:files",
         "story:files",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "story:error-contract",
         "qa-frontend:delegated-admins",
@@ -148209,7 +149680,8 @@
         "backend-integration:ring-invitations",
         "qa-backend:ring-invitations",
         "project:frontend-api-guide",
-        "story:rings"
+        "story:rings",
+        "backend-integration:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -148389,6 +149861,8 @@
         "frontend-requirements:cleanup-jobs",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "qa-frontend:delegated-admins"
       ],
       "release": "mvp",
@@ -148707,7 +150181,8 @@
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
         "qa-backend:ring-invitations",
-        "story:ring-invitations"
+        "story:ring-invitations",
+        "backend-delivery:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -150359,6 +151834,7 @@
         "qa-backend:ring-access",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -151026,6 +152502,7 @@
         "project:developer-setup",
         "story:organizer-account",
         "qa-frontend:auth",
+        "backend-integration:error-contract",
         "story:error-contract",
         "project:frontend-api-guide",
         "project:auth-model"
@@ -153044,7 +154521,8 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "story:rings"
+        "story:rings",
+        "backend-delivery:error-contract"
       ],
       "release": null,
       "resolution": null,
@@ -153781,6 +155259,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -155229,15 +156708,19 @@
         "project:ring-access-model",
         "project:architecture",
         "project:spec-map",
-        "qa-backend:rings"
+        "qa-backend:rings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
+        "current": 1,
         "decided": 1,
-        "in-progress": 1,
-        "missing": 4,
+        "delivered": 1,
+        "done": 1,
+        "missing": 3,
         "verified": 1
       },
       "scope": null,
@@ -155253,7 +156736,7 @@
       "task": null,
       "title": "F-35 Error Contract",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-11-11"
     },
     "feature:event-analytics": {
       "affects": [],
@@ -158723,6 +160206,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "project:auth-model"
@@ -159082,6 +160566,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -160277,13 +161762,7 @@
     },
     "frontend-delivery:error-contract": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-integration:error-contract",
-          "title": "Error Contract Backend Integration",
-          "why": "Error Contract Backend Integration is not written yet"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "error-contract",
@@ -161228,7 +162707,8 @@
         "qa-backend:ring-projection",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "frontend-delivery:view-as"
+        "frontend-delivery:view-as",
+        "backend-delivery:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -163034,6 +164514,7 @@
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-delivery:error-contract",
         "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
@@ -163586,6 +165067,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -163718,6 +165200,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "frontend-delivery:app-shell",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins"
@@ -163795,6 +165278,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -163957,6 +165441,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -164110,6 +165596,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -164193,6 +165680,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -164356,6 +165844,7 @@
         "backend-integration:account",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": "mvp",
@@ -164490,6 +165979,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -164583,7 +166074,6 @@
         "backend-delivery:events-during",
         "frontend-requirements:events-during",
         "qa-backend:events-during",
-        "backend-delivery:error-contract",
         "project:agent-rules",
         "project:docs-tree",
         "project:api-conventions",
@@ -164848,6 +166338,7 @@
         "backend-delivery:account",
         "backend-integration:account",
         "qa-frontend:account",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": "mvp",
@@ -165141,6 +166632,7 @@
         "backend-integration:view-as",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -165284,6 +166776,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -165437,6 +166930,7 @@
         "frontend-requirements:profiles",
         "qa-backend:profiles",
         "qa-backend:ring-projection",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies"
       ],
@@ -165541,6 +167035,7 @@
       "affects": [
         "story:error-contract"
       ],
+      "autoDelivered": true,
       "blockedBy": [],
       "card": "FR-35",
       "children": [],
@@ -165548,7 +167043,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "delivered",
       "effort": null,
       "feature": "error-contract",
       "foundOn": null,
@@ -165605,8 +167100,9 @@
         "story:rings",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
-        "story:error-contract",
         "backend-delivery:error-contract",
+        "backend-integration:error-contract",
+        "story:error-contract",
         "project:frontend-api-guide",
         "project:frontend-contract",
         "project:api-conventions",
@@ -165736,6 +167232,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -165906,6 +167403,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
@@ -166034,6 +167533,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -166152,6 +167652,7 @@
         "qa-backend:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -166282,6 +167783,7 @@
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
@@ -166416,6 +167918,7 @@
         "qa-backend:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-delivery:companies",
@@ -166546,6 +168049,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -166882,6 +168386,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-delivery:interests",
         "feature:auth",
@@ -166960,6 +168465,7 @@
         "qa-frontend:auth",
         "qa-backend:ring-access",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": "mvp",
@@ -167234,6 +168740,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-delivery:notifications"
       ],
@@ -167402,6 +168909,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -167484,6 +168992,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -167556,6 +169065,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -167631,6 +169141,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -168020,6 +169531,7 @@
         "qa-backend:ring-members",
         "backend-delivery:ring-projection",
         "qa-backend:ring-projection",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
@@ -168155,6 +169667,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -168307,7 +169820,8 @@
         "frontend-delivery:files",
         "story:files",
         "frontend-delivery:delegated-admins",
-        "frontend-delivery:ring-projection"
+        "frontend-delivery:ring-projection",
+        "backend-integration:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -168681,6 +170195,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -169347,6 +170862,8 @@
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-frontend:delegated-admins"
@@ -169469,6 +170986,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": "mvp",
@@ -169543,6 +171061,7 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -169757,6 +171276,7 @@
         "frontend-delivery:account",
         "story:account",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model",
         "project:frontend-passwordless-migration",
@@ -170630,13 +172150,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 11,
+        "approved": 10,
         "blocked": 12,
+        "current": 1,
         "decided": 4,
-        "done": 2,
+        "delivered": 1,
+        "done": 3,
         "draft": 10,
-        "in-progress": 12,
-        "missing": 39,
+        "in-progress": 11,
+        "missing": 38,
         "verified": 4
       },
       "scope": null,
@@ -171022,7 +172544,8 @@
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "story:rings"
+        "story:rings",
+        "backend-delivery:error-contract"
       ],
       "release": null,
       "resolution": null,
@@ -172037,6 +173560,7 @@
         "qa-backend:ring-access",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
       "release": null,
@@ -172774,6 +174298,7 @@
         "project:developer-setup",
         "story:organizer-account",
         "qa-frontend:auth",
+        "backend-integration:error-contract",
         "story:error-contract",
         "project:frontend-api-guide",
         "project:auth-model"
@@ -174627,7 +176152,8 @@
         "qa-backend:photo-library",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "story:rings"
+        "story:rings",
+        "backend-delivery:error-contract"
       ],
       "release": null,
       "resolution": null,
@@ -175861,6 +177387,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "feature:account",
         "frontend-delivery:account",
@@ -176580,6 +178107,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -176743,6 +178272,8 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
@@ -176827,6 +178358,7 @@
         "story:rings",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -177527,6 +179059,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -177655,6 +179188,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -177830,6 +179364,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -178126,6 +179661,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:payments",
         "frontend-requirements:subscription",
         "frontend-requirements:attendees",
@@ -178359,7 +179895,8 @@
         "qa-frontend:auth",
         "qa-frontend:counts",
         "qa-backend:profiles",
-        "backend-delivery:ring-members"
+        "backend-delivery:ring-members",
+        "backend-integration:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -178615,6 +180152,7 @@
         "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-delivery:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-requirements:companies",
@@ -179536,6 +181074,7 @@
         "frontend-requirements:auth",
         "story:auth",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "story:error-contract",
         "project:auth-model",
@@ -179623,13 +181162,7 @@
     },
     "qa-backend:error-contract": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:error-contract",
-          "title": "BD-35 Error Contract Backend Delivery",
-          "why": "BD-35 Error Contract Backend Delivery is in progress"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "error-contract",
@@ -179918,6 +181451,8 @@
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "story:companies",
         "task:B-11",
         "needs-decision:ND-10",
@@ -179940,7 +181475,6 @@
         "qa-frontend:photo-library",
         "backend-integration:ring-members",
         "qa-backend:ring-members",
-        "backend-delivery:error-contract",
         "project:agent-rules",
         "project:docs-tree",
         "project:frontend-agent-prompt",
@@ -180169,6 +181703,7 @@
         "qa-backend:ring-projection",
         "qa-backend:rings",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
@@ -181568,6 +183103,8 @@
         "qa-backend:rings",
         "story:rings",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "qa-backend:companies",
         "story:companies",
         "needs-decision:ND-66",
@@ -181586,7 +183123,6 @@
         "frontend-requirements:ring-members",
         "frontend-requirements:meetings",
         "frontend-requirements:cleanup-jobs",
-        "backend-delivery:error-contract",
         "backend-delivery:delegated-admins",
         "backend-integration:delegated-admins",
         "qa-backend:ring-invitations",
@@ -182094,6 +183630,7 @@
         "frontend-requirements:view-as",
         "story:view-as",
         "frontend-requirements:e2e-tests",
+        "backend-integration:error-contract",
         "qa-frontend:delegated-admins",
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
@@ -183167,6 +184704,8 @@
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "story:companies",
         "needs-decision:ND-47",
         "needs-decision:ND-48",
@@ -183204,7 +184743,6 @@
         "story:view-as",
         "frontend-requirements:widgets",
         "feature:error-contract",
-        "backend-delivery:error-contract",
         "frontend-requirements:error-contract",
         "backend-integration:ring-members",
         "project:agent-rules",
@@ -183563,12 +185101,14 @@
         "frontend-requirements:auth",
         "story:auth",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model",
         "project:frontend-passwordless-migration",
         "feature:account",
         "story:files",
-        "story:photo-library"
+        "story:photo-library",
+        "backend-delivery:error-contract"
       ],
       "release": "mvp",
       "resolution": null,
@@ -183755,6 +185295,7 @@
         "feature:account",
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model",
         "frontend-requirements:operator-panel",
@@ -184169,6 +185710,7 @@
         "story:organizer-account",
         "backend-delivery:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "project:auth-model",
         "frontend-requirements:payments",
         "frontend-requirements:subscription",
@@ -187286,16 +188828,16 @@
         }
       ],
       "rollup": {
-        "approved": 60,
+        "approved": 59,
         "blocked": 19,
-        "current": 12,
+        "current": 13,
         "decided": 62,
-        "delivered": 23,
-        "done": 62,
+        "delivered": 24,
+        "done": 63,
         "draft": 23,
         "failing": 2,
-        "in-progress": 65,
-        "missing": 170,
+        "in-progress": 64,
+        "missing": 169,
         "needs-decision": 2,
         "partial": 27,
         "passing": 24,
@@ -187396,6 +188938,7 @@
         "frontend-requirements:ring-projection",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "project:auth-model"
@@ -187743,6 +189286,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins",
@@ -188077,6 +189621,7 @@
         "frontend-delivery:auth",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "story:ring-invitations"
       ],
@@ -188203,6 +189748,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
         "frontend-delivery:companies",
@@ -189062,6 +190608,8 @@
         "qa-backend:rings",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:interests",
         "frontend-requirements:companies",
@@ -189261,6 +190809,8 @@
         "story:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins"
       ],
@@ -189627,6 +191177,7 @@
         "frontend-requirements:rings",
         "qa-backend:rings",
         "story:rings",
+        "backend-delivery:error-contract",
         "backend-delivery:companies",
         "backend-integration:companies",
         "qa-backend:companies",
@@ -189877,6 +191428,7 @@
         "story:rings",
         "frontend-delivery:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
         "qa-frontend:delegated-admins"
       ],
       "release": "mvp",
@@ -190190,7 +191742,9 @@
         "qa-backend:rings",
         "story:rings",
         "story:widgets",
-        "feature:widgets"
+        "feature:widgets",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract"
       ],
       "release": null,
       "resolution": null,
@@ -190523,6 +192077,7 @@
         "qa-frontend:auth",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -191764,6 +193319,8 @@
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
@@ -192257,6 +193814,7 @@
         "qa-backend:ring-access",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -192376,6 +193934,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
         "frontend-requirements:delegated-admins"
@@ -192489,6 +194048,7 @@
         "frontend-requirements:account",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:interests",
         "frontend-requirements:linked-accounts",
         "frontend-requirements:notifications",
@@ -192657,6 +194217,7 @@
         "qa-frontend:auth",
         "frontend-requirements:code-delivery",
         "story:code-delivery",
+        "backend-integration:error-contract",
         "story:error-contract",
         "project:frontend-api-guide",
         "qa-backend:profiles"
@@ -193463,6 +195024,8 @@
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "story:companies",
         "needs-decision:ND-46",
         "decision:D-46",
@@ -193562,6 +195125,7 @@
         "project:frontend-api-guide",
         "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
+        "backend-delivery:error-contract",
         "frontend-requirements:companies"
       ],
       "release": "mvp",
@@ -193774,6 +195338,8 @@
         "backend-integration:view-as",
         "qa-backend:view-as",
         "story:meetings",
+        "backend-delivery:error-contract",
+        "backend-integration:error-contract",
         "frontend-requirements:companies",
         "qa-backend:companies",
         "story:companies",
@@ -193933,7 +195499,8 @@
         "qa-backend:pincast",
         "qa-backend:event-ring-auto",
         "qa-backend:photo-library",
-        "story:rings"
+        "story:rings",
+        "backend-delivery:error-contract"
       ],
       "release": "mvp",
       "resolution": "fixed",
@@ -194023,6 +195590,7 @@
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "story:error-contract",
         "project:auth-model",
@@ -194396,6 +195964,7 @@
         "backend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
@@ -194499,6 +196068,7 @@
         "frontend-requirements:view-as",
         "qa-backend:view-as",
         "frontend-requirements:devices",
+        "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "story:error-contract",
         "project:auth-model",
