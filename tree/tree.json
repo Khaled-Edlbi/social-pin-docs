@@ -11145,7 +11145,7 @@
     }
   },
   "counts": {
-    "blocked": 23,
+    "blocked": 24,
     "bugs": 36,
     "byKind": {
       "backend-delivery": 48,
@@ -11171,7 +11171,7 @@
     },
     "concepts": 524,
     "decisions": 75,
-    "edges": 16732,
+    "edges": 16735,
     "features": 58,
     "layerNotes": 234,
     "modules": 9,
@@ -15524,6 +15524,11 @@
       "from": "frontend-requirements:onboarding-imports",
       "kind": "blocks",
       "to": "backend-delivery:onboarding-imports"
+    },
+    {
+      "from": "frontend-requirements:organizers-oversight",
+      "kind": "blocks",
+      "to": "backend-delivery:organizers-oversight"
     },
     {
       "from": "frontend-requirements:promotion",
@@ -63347,6 +63352,11 @@
     {
       "from": "frontend-requirements:event-settings",
       "kind": "related",
+      "to": "decision:D-77"
+    },
+    {
+      "from": "frontend-requirements:event-settings",
+      "kind": "related",
       "to": "frontend-requirements:event-setup"
     },
     {
@@ -64579,6 +64589,11 @@
       "from": "frontend-requirements:organizers-oversight",
       "kind": "related",
       "to": "decision:D-54"
+    },
+    {
+      "from": "frontend-requirements:organizers-oversight",
+      "kind": "related",
+      "to": "decision:D-68"
     },
     {
       "from": "frontend-requirements:organizers-oversight",
@@ -133460,11 +133475,6 @@
       "to": "feature:event-setup"
     },
     {
-      "from": "decision:D-77",
-      "kind": "wikilink",
-      "to": "frontend-requirements:event-settings"
-    },
-    {
       "from": "feature:account",
       "kind": "wikilink",
       "to": "task:B-01"
@@ -135318,6 +135328,11 @@
       "from": "frontend-requirements:tickets-registration",
       "kind": "wikilink",
       "to": "decision:D-71"
+    },
+    {
+      "from": "frontend-requirements:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-77"
     },
     {
       "from": "frontend-requirements:tickets-registration",
@@ -146185,7 +146200,13 @@
       "affects": [
         "backend-integration:organizers-oversight"
       ],
-      "blockedBy": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:organizers-oversight",
+          "title": "FR-44 Organizers & Events Oversight Frontend Requirements",
+          "why": "FR-44 Organizers & Events Oversight Frontend Requirements is ready"
+        }
+      ],
       "card": "BD-44",
       "children": [],
       "code": "organizers-oversight",
@@ -146195,7 +146216,7 @@
         "frontend-requirements:organizers-oversight"
       ],
       "deployedTo": [],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "blocked",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -151909,7 +151930,7 @@
         {
           "id": "backend-delivery:organizers-oversight",
           "title": "BD-44 Organizers & Events Oversight Backend Delivery",
-          "why": "BD-44 Organizers & Events Oversight Backend Delivery is in progress"
+          "why": "BD-44 Organizers & Events Oversight Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -159051,6 +159072,7 @@
         "story:event-setup",
         "frontend-requirements:messages",
         "story:messages",
+        "frontend-requirements:organizers-oversight",
         "story:organizers-oversight"
       ],
       "release": null,
@@ -159625,6 +159647,7 @@
       "related": [
         "needs-decision:ND-77",
         "decision:D-67",
+        "frontend-requirements:event-settings",
         "story:event-settings"
       ],
       "release": null,
@@ -163180,10 +163203,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 2,
+        "approved": 1,
+        "blocked": 1,
         "decided": 2,
-        "in-progress": 1,
         "missing": 4,
+        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -172174,6 +172198,7 @@
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-page",
         "story:event-settings",
+        "decision:D-77",
         "decision:D-67",
         "decision:D-68",
         "decision:D-55",
@@ -173798,7 +173823,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "approved",
+      "effectiveStatus": "ready",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -173830,6 +173855,7 @@
         "story:organizers-oversight",
         "decision:D-42",
         "decision:D-54",
+        "decision:D-68",
         "project:frontend-contract",
         "backend-integration:events-before",
         "backend-integration:events-during",
@@ -173844,18 +173870,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "approved",
+      "status": "ready",
       "summary": "Written by the frontend team, read by the backend: what the Admin Console's Organizers and Events screens need, and whether each need is met today. The screens are on the Admin Console page of the…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/approved",
+        "frontend-requirements/ready",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-44 Organizers & Events Oversight Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "frontend-requirements:payments": {
       "affects": [
@@ -176647,15 +176673,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 14,
-        "blocked": 5,
+        "approved": 13,
+        "blocked": 6,
         "current": 1,
         "decided": 19,
         "draft": 1,
-        "in-progress": 16,
+        "in-progress": 15,
         "missing": 99,
         "partial": 1,
-        "ready": 9,
+        "ready": 10,
         "todo": 6,
         "verified": 19
       },
@@ -188384,7 +188410,7 @@
         {
           "id": "backend-delivery:organizers-oversight",
           "title": "BD-44 Organizers & Events Oversight Backend Delivery",
-          "why": "BD-44 Organizers & Events Oversight Backend Delivery is in progress"
+          "why": "BD-44 Organizers & Events Oversight Backend Delivery is blocked"
         }
       ],
       "card": null,
@@ -194475,20 +194501,20 @@
         }
       ],
       "rollup": {
-        "approved": 62,
-        "blocked": 23,
+        "approved": 61,
+        "blocked": 24,
         "current": 13,
         "decided": 74,
         "delivered": 24,
         "done": 63,
         "draft": 17,
         "failing": 2,
-        "in-progress": 63,
+        "in-progress": 62,
         "missing": 170,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
-        "ready": 9,
+        "ready": 10,
         "reference": 32,
         "todo": 8,
         "verified": 76

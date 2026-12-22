@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Organizer Account & Team · Frontend Requirements
 
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): S10 sensitive actions and S11 an owner per module come later, with S8 (the open point is answered). For /frontend
-
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-45 Organizer Account & Team]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S7 approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
@@ -111,9 +109,10 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-119 Organizer Account & Team Story|S-119]]: what the request asks for beyond the note ([[D-42 An organizer is an approved company]]); how the chooser offers a company that does not organize yet; the door scanner is a **team role**, one per person across all the company's events ([[D-75 Three team roles across all company events]]), not a per-event grant; whether the backend reuses the `EVENT_SCANNER` grant of [[FR-43 Operator Panel Frontend Requirements|FR-43]] underneath is its choice, as long as the team rows above return it as a role. S10 and S11 have no rows: later with S8 (D-75, still open there).
+- No decision card. Open questions on [[S-119 Organizer Account & Team Story|S-119]]: what the request asks for beyond the note ([[D-42 An organizer is an approved company]]); how the chooser offers a company that does not organize yet; the door scanner is a **team role**, one per person across all the company's events ([[D-75 Three team roles across all company events]]), not a per-event grant; whether the backend reuses the `EVENT_SCANNER` grant of [[FR-43 Operator Panel Frontend Requirements|FR-43]] underneath is its choice, as long as the team rows above return it as a role. S10 and S11 have no rows: they come later, with S8 (answered on D-75, 2026-12-22); until then the three roles of S6 decide who does what, so the screens gate publishing, refunds, export and Email everyone by role only.
 
 ## Sign-off
 
 - Approved by: khaled · on: 2026-12-04 (S1–S7 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: the door scanner role as a team role across all the company's events (D-75); S8–S12 later; waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S10 and S11 later with S8, answered on D-75; the screens gate the four actions by S6's roles until then; the D-75 flag cleared

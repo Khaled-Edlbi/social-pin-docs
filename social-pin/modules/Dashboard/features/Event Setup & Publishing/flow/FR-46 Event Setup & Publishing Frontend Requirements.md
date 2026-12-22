@@ -20,8 +20,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Setup & Publishing · Frontend Requirements
 
-> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): a speaker invitation is valid for 30 days; Send again makes a new link and code and cancels the old one. For /frontend
-
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-46 Event Setup & Publishing]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S8 approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
@@ -56,8 +54,8 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 ### Speakers ([Event setup](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventSetup), [Event dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgEventDialogs), [Organizer · Speakers](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgSpeakers)) (S5)
 
 - Needs, by Pin name: the speakers with initials, name, Pin name, state (invited and waiting, accepted); find a person by Pin name (name and Pin name only); invite them.
-- Needs, by hand: add a speaker from full name, title and company, email (seen only by the team), short bio and an optional photo. They are listed on the event at once, and the server emails them a one-use private invitation with a link and a code ([[D-70 Speakers without a Pin get a private invitation]], [[D-71 Event messages go by email only]]).
-- Per hand-added speaker: the invitation state (sent on {date} and not used; sent again, with the earlier link no longer working; cancelled; linked to a Pin; used with another email and waiting for the organizer), the email it went to, and when it was sent. Actions: **Send again** (the earlier link stops working), **Cancel the invitation** (the speaker stays listed with what was written).
+- Needs, by hand: add a speaker from full name, title and company, email (seen only by the team), short bio and an optional photo. They are listed on the event at once, and the server emails them a one-use private invitation with a link and a code, **valid for 30 days** from when it was sent ([[D-70 Speakers without a Pin get a private invitation]], [[D-71 Event messages go by email only]]).
+- Per hand-added speaker: the invitation state (sent on {date} and not used; sent again, with the earlier link no longer working; expired after 30 days; cancelled; linked to a Pin; used with another email and waiting for the organizer), the email it went to, when it was sent and when it expires. Actions: **Send again** (the server makes a **new link and code**, valid for 30 days, and cancels the old ones; also offered on an expired invitation), **Cancel the invitation** (the speaker stays listed with what was written).
 - Used with another email: the email it was used with, and **Yes, link it** or **No, cancel the invitation**. Once linked, the listing opens the person's own profile and shows what they chose to share.
 - The counts for the screen's line: accepted, waiting, added by hand.
 - Source today: not yet (S5). The person lookup returns only what the Pin-name rules allow ([[F-07 Profiles & Pin Name]]). The app's side of accepting and of joining from an invitation is not built. A speaker is never matched to a Pin by name: linking happens only through the invitation.
@@ -84,7 +82,7 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 | Sessions: list, add (title, day, from, room, levels) | — | ❌ | S4 |
 | Speakers: list with state and counts; find by Pin name; invite | — | ❌ | S5 |
 | Add a speaker by hand (name, title and company, email, bio, photo); listed at once; the private invitation emailed | — | ❌ | S5, [[D-70 Speakers without a Pin get a private invitation\|D-70]] |
-| A hand-added speaker's invitation: state; send again; cancel | — | ❌ | S5, D-70 |
+| A hand-added speaker's invitation: state (expired after 30 days included) and expiry date; send again (a new link and code, the old ones cancelled); cancel | — | ❌ | S5, D-70 |
 | An invitation used with another email: the email; link or cancel | — | ❌ | S5, D-70 |
 | The publish checklist, one line per module that is on | — | ❌ | S6 |
 | Publish; unpublish | — | ❌ | S6, open question |
@@ -124,10 +122,11 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-120 Event Setup & Publishing Story|S-120]]: what **Unpublish** does to people already registered (the unpublish row); whether a paused event can be published or unpublished by its organizer; how long a speaker's invitation stays valid (open on [[D-70 Speakers without a Pin get a private invitation|D-70]]); whether a closed event can be reopened (S16).
+- No decision card. Open questions on [[S-120 Event Setup & Publishing Story|S-120]]: what **Unpublish** does to people already registered (the unpublish row); whether a paused event can be published or unpublished by its organizer; whether a closed event can be reopened (S16).
 - S16's live counts wait on the app recording who joined and who left an event ([[F-22 Events Before]], [[F-25 Post-Event]]).
 
 ## Sign-off
 
 - Approved by: khaled · on: 2026-12-04 (S1–S8 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend for the 22 Dec changes (S2, S3, S5, S6, S8, S16); waiting on the backend's review
+- 2026-12-22 · still 📨 ready: S5's invitation valid for 30 days, an expired state and its expiry date; Send again makes a new link and code and cancels the old ones (D-70); the open question removed; the D-70 flag cleared

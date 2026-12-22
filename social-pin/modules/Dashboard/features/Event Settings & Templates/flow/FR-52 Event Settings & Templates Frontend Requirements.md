@@ -9,7 +9,7 @@ screens: []
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-126 Event Settings & Templates Story", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-74 Exhibitors publish vouchers, staff scan them", "D-71 Event messages go by email only", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract"]
+related: ["S-126 Event Settings & Templates Story", "D-77 Sub-events come later", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-74 Exhibitors publish vouchers, staff scan them", "D-71 Event messages go by email only", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
@@ -17,10 +17,6 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 ---
 
 # Event Settings & Templates · Frontend Requirements
-
-> ⚠ Affected by [[D-77 Sub-events come later]] (2026-12-22): sub-events come later: the Sub-events module is not offered in the first release; S4 lists it among the MVP switches. For /frontend
-
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest. For /frontend
 
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
@@ -55,7 +51,8 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 ### [Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules): the list and the sidebar (S4)
 
 - Needs: the event's modules, each with its id, group, kind (always on, follows a setting, a switch), on or off, the setting it follows (access or entry control), the module it needs and whether that one is off, and whether it is offered yet (a module whose feature is later is not).
-- The modules: details, event page, analytics and report (always on); registration form, tickets and orders, guest list and invites (follow access); check-in and badges (follows entry control); messages, agenda, sub-events, speakers, exhibitors and booths, products, vouchers (switches, in the MVP); promotion, sponsors, meetings, feedback and certificates (later, not offered).
+- The modules: details, event page, analytics and report (always on); registration form, tickets and orders, guest list and invites (follow access); check-in and badges (follows entry control); messages, agenda, speakers, exhibitors and booths, products, vouchers (switches, in the MVP); sub-events ([[D-77 Sub-events come later]]), promotion, sponsors, meetings, feedback and certificates (later, not offered).
+- **A new event starts with** details, event page, analytics, registration form, tickets and messages **on**; agenda, speakers, exhibitors and booths, products and vouchers start off ([[D-67 One standard event, templates later]]). The server sets this when the event is created; the client draws what it returns.
 - The same list drives **the sidebar for this event** on every organizer screen, and the publish checklist ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], S6): one read per event, cached.
 - Source today: not yet (S4).
 
@@ -110,9 +107,10 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-126 Event Settings & Templates Story|S-126]]: whether online, hybrid and self check-in are offered in the MVP, since their parts are later; the rows above take the five settings with every answer, and the server says which are offered. Also which answers the standard event starts with, whether loosening access tells the people waiting, and whether a private event's password is in the MVP.
+- No decision card. Open questions on [[S-126 Event Settings & Templates Story|S-126]]: whether online, hybrid and self check-in are offered in the MVP, since their parts are later; the rows above take the five settings with every answer, and the server says which are offered. Also which answers the standard event's five settings start with (its modules are answered on D-67), whether loosening access tells the people waiting, and whether a private event's password is in the MVP.
 - Every Dashboard feature reads these settings and modules: [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], [[FR-47 Tickets & Registration Frontend Requirements|FR-47]], [[FR-48 Attendees Frontend Requirements|FR-48]], [[FR-50 Check-in Frontend Requirements|FR-50]], [[FR-51 Event Analytics & Reports Frontend Requirements|FR-51]], [[FR-54 Messages Frontend Requirements|FR-54]].
 
 ## Sign-off
 
 - Approved by: — · on: —
+- 2026-12-22 · still 📨 ready: S4's starting modules (D-67); Sub-events moved to later, not offered (D-77); the D-67 and D-77 flags cleared
