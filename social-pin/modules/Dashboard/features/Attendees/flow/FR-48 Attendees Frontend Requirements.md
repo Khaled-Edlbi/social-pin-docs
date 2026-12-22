@@ -3,7 +3,7 @@ id: FR-48
 type: frontend-requirements
 module: dashboard
 feature: attendees
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -11,42 +11,40 @@ approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-122 Attendees Story", "D-43 An organizer sees only what the attendee gave at registration", "D-45 Each attendee owns their own Event Ring", "D-52 Each stand team member gets their own Event Ring and pass", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "FR-27 Payments & Orders Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-50 Check-in Frontend Requirements", "Frontend Contract"]
+related: ["S-122 Attendees Story", "D-69 One registration form for every event", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-52 Each stand team member gets their own Event Ring and pass", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "FR-27 Payments & Orders Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+updated: 2026-12-22
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Attendees · Frontend Requirements
 
-> ⚠ Affected by [[S-122 Attendees Story]] (2026-12-22): 22 Dec decisions: S11 and S12 later; the answers shown are the fixed form's (D-69). For /frontend
-
-> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): one registration form: full name and email required; company and role, industry, goal optional; Smart Match uses industry and goal; organizer questions later; the Damascus event is free to join
-
-> ⚠ Affected by [[S-122 Attendees Story]] (2026-12-09): S8-S13 added (approval queue, waitlist, invite-only guest list with plus-ones, unlock codes, cancel or transfer, an open event's count); the story is back to draft. For /frontend
-
 > Blocked by default until [[S-122 Attendees Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
+**Feature:** [[F-48 Attendees]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S7 approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
 
-Written by the **frontend** team, read by the backend: what the organizer's attendee list, its panel, free tickets, invitations, the CSV and the refund need, and whether each need is met today. The screens are Organizer · Attendees, People dialogs and the empty state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]], so each section links its artboard. Every row carries only what the attendee gave at registration, their payment and their check-in ([[D-43 An organizer sees only what the attendee gave at registration]]). Nothing here exists yet.
+Written by the **frontend** team, read by the backend: what the organizer's attendee list, its panel, free tickets, invitations, the CSV, the refund and the guest-list states need, and whether each need is met today. The screens are Organizer · Attendees, People dialogs and the empty state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S8, S9, S10 and S13 have no screen drawn yet, so their sections follow the story. Every row carries only what the attendee gave at registration, their payment and their check-in ([[D-43 An organizer sees only what the attendee gave at registration]]). Nothing here exists yet.
+
+**Since 2026-12-22** (the story approved by Omar Fostok): the answers are those of **the one fixed form**: full name, email, company and role, industry and goal ([[D-69 One registration form for every event]]). Which list states exist follows the event's **Access** setting ([[FR-52 Event Settings & Templates Frontend Requirements]]): requests with Approval required, an invited list with Invite-only, a count only with Open. S11 (unlock codes) and S12 (cancel or transfer) are **later**: this list asks nothing for them.
 
 ## Per screen
 
 ### [Organizer · Attendees](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgAttendees) (S1, S5)
 
-- Needs: the event's attendees searched by name or email and filtered by payment and check-in: attendee id, the name and email they gave, ticket (level; "Exhibitor · {company}" for a stand team member), payment (paid simulated or real, free, refunded), check-in (not yet, or when), and the answer to each of the event's questions as a column; the tiles (registered, paid, free tickets, checked in); the total for the count line. Export the list as filtered to a CSV with the same columns and nothing more.
+- Needs: the event's attendees, searched by name or email and filtered by payment and check-in. Per row: attendee id, the name and email they gave, ticket (level; "Exhibitor · {company}" for a stand team member), payment (paid simulated or real, free, refunded), check-in (not yet, or when), and the fixed form's answers as columns (company and role, industry, goal). The tiles: registered, paid, free tickets, checked in. The total for the count line.
+- Export the list as filtered to a CSV with the same columns and nothing more.
 - Source today: not yet ([[S-122 Attendees Story|S-122]] S1, S5).
 
 ### [Organizer · People dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgPeopleDialogs): one attendee (S2)
 
-- Needs: one attendee: name, email, registered on, ticket, payment, check-in, every question with its answer. No link to their profile, Rings or Event Ring.
+- Needs: one attendee: name, email, registered on, ticket, payment, check-in, and each of the five questions with its answer (industry and goal by their labels). No link to their profile, Rings or Event Ring.
+- **Correct the answers**: the team can change any of the five answers at any time ([[S-121 Tickets & Registration Story|Tickets & Registration · S12]]); save them.
 - Source today: not yet (S2).
 
 ### Give a free ticket (S3)
 
-- Needs: the event's free levels (from [[FR-47 Tickets & Registration Frontend Requirements|FR-47]]); send a free ticket to a Pin name on a level; the person appears once they accept and answer in the app.
+- Needs: the event's free levels (from [[FR-47 Tickets & Registration Frontend Requirements|FR-47]]); send a free ticket to a Pin name on a level; the person appears once they accept and fill in the form in the app.
 - Source today: not yet (S3); the app has no screen to accept one.
 
 ### Invite by Pin name (S4)
@@ -56,7 +54,7 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 
 ### Refund a ticket (S6)
 
-- Needs: on a paid attendee, until the event starts, **Refund** in full; after it the payment reads Refunded and the seat goes back on sale. Whether the order may still be refunded (event not started, order paid, not already refunded), so the action shows only when it applies. A released team seat reads Refunded the same way ([[D-53 A freed team seat is reassigned or released and refunded]]).
+- Needs: on a paid attendee, until the event starts, **Refund** in full. After it, the payment reads Refunded and the seat goes back on sale. Whether the order may still be refunded (event not started, order paid, not already refunded), so the action shows only when it applies. A released team seat reads Refunded the same way ([[D-53 A freed team seat is reassigned or released and refunded]]).
 - Source today: not yet (S6, [[D-54 The organizer refunds in full until the event starts]]); the refund itself is [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s.
 
 ### [Organizer · Event states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgStates): nobody yet (S7)
@@ -64,24 +62,51 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 - Needs: an empty list, and whether the event is a draft, to show "Go to setup".
 - Source today: not yet (S7).
 
+### Approval queue (S8), no screen drawn
+
+- Needs, when Access is Approval required: a **Requests** filter on the list, with each request's answers and when it was made. **Approve** or **Decline**, one by one or for several ticked at once; the person is told by email ([[FR-54 Messages Frontend Requirements]]: pending approval, declined). On a paid level, the payment is taken only on approval (simulated until Stripe).
+- Source today: not yet (S8, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+
+### Waitlist (S9), no screen drawn
+
+- Needs, when the waitlist option is on: a **Waitlist** filter, in order, with when each person joined. The place a freed seat is offered to, and until when (24 hours by default). **Move from the waitlist** by hand.
+- Source today: not yet (S9). The offer itself goes by email ([[FR-54 Messages Frontend Requirements]]: on the waitlist).
+
+### Invite-only guest list (S10), no screen drawn
+
+- Needs, when Access is Invite-only: add guests by Pin name (as S4) or upload a list of names and emails. The plus-ones allowed per guest. Each guest's state (invited, registered, declined) with their plus-ones under them.
+- Source today: not yet (S10).
+
+### An open event (S13), no screen drawn
+
+- Needs, when Access is Open: no attendee list. Instead, how many tapped **I'm interested** in the app, and how many arrived if a headcount is kept ([[FR-50 Check-in Frontend Requirements|FR-50]], S8). Never who tapped.
+- Source today: not yet (S13).
+
 ## Endpoints required
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The event's attendees, searched and filtered, with question answers and tiles | — | ❌ | [[S-122 Attendees Story\|S-122]] S1 |
+| The event's attendees, searched and filtered, with the fixed form's answers and tiles | — | ❌ | [[S-122 Attendees Story\|S-122]] S1, [[D-69 One registration form for every event\|D-69]] |
 | One attendee with every answer | — | ❌ | S2 |
+| Correct one attendee's answers | — | ❌ | S2, [[S-121 Tickets & Registration Story\|S-121]] S12 |
 | The same list as a CSV, as filtered | — | ❌ | S5 |
 | Send a free ticket to a Pin name on a free level | — | ❌ | S3 |
 | Send event invitations to several Pin names | — | ❌ | S4 |
 | Refund a paid order in full until the event starts, and whether it may be | — | ❌ | S6, [[D-54 The organizer refunds in full until the event starts]], [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
+| Requests: list; approve or decline, one or several | — | ❌ | S8 |
+| Waitlist: list in order, with the current offer; move someone off it | — | ❌ | S9 |
+| Guest list: add by Pin name or upload names and emails; plus-ones per guest; each guest's state | — | ❌ | S10 |
+| An open event's count of "I'm interested" | — | ❌ | S13 |
 
 ## Behaviour expectations
 
-- Refetch / realtime: none; the list on open and after a free ticket, an invitation or a refund; the check-in column is as of the last read (live counts are [[FR-50 Check-in Frontend Requirements|FR-50]]'s).
-- Caching keys: `event:{id}:attendees:{filters}`, `event:{id}:attendee:{attendeeId}`, `event:{id}:levels:free`.
-- Pagination / ordering: by registration date, newest first; paginated (`limit` 20, `TABLE_MAX_LIMIT = 50`), `meta.total` for "Showing {n} of {total}". The CSV is generated by the server for the whole filtered list, not stitched from pages.
+- Refetch / realtime: none. The list on open and after a free ticket, an invitation, a refund, an approval or a waitlist move. The check-in column is as of the last read (live counts are [[FR-50 Check-in Frontend Requirements|FR-50]]'s).
+- Which filters and sections show follows the event's Access setting, read with the event ([[FR-52 Event Settings & Templates Frontend Requirements]]); the server refuses an action the setting does not allow.
+- Caching keys: `event:{id}:attendees:{filters}`, `event:{id}:attendee:{attendeeId}`, `event:{id}:levels:free`, `event:{id}:requests`, `event:{id}:waitlist`, `event:{id}:guests`, `event:{id}:interested`.
+- Pagination / ordering: by registration date, newest first; requests by when they were made; the waitlist in its order; paginated (`limit` 20, `TABLE_MAX_LIMIT = 50`), `meta.total` for "Showing {n} of {total}". The CSV is generated by the server for the whole filtered list, not stitched from pages. A guest list upload is sent as one file and the server returns how many were added and which lines it refused.
+- Bulk approve or decline: one request for the ticked rows; the result says how many went through.
 - Refund: one request in flight; the confirmation names the amount and "Simulated · no money moved" until Stripe; on success the row reads Refunded.
-- Privacy: nothing beyond what the attendee gave at registration, in the list, the panel or the CSV ([[D-43 An organizer sees only what the attendee gave at registration]]).
+- Privacy: nothing beyond what the attendee gave at registration, in the list, the panel, the requests or the CSV ([[D-43 An organizer sees only what the attendee gave at registration]]). An open event's count names nobody.
 
 ## Error states the UI must handle
 
@@ -91,16 +116,22 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 |---|---|---|
 | 401 | `E_AUTH_04` | Sign in again |
 | 403 not on the event's team | to be defined by [[S-122 Attendees Story\|S-122]] S1 | Back to the workspace chooser |
-| 404 Pin name not found | to be defined by S3, S4 | "No one with that Pin name" (one body for not found and not findable: [[Frontend Contract]]) |
+| 404 Pin name not found | to be defined by S3, S4, S10 | "No one with that Pin name" (one body for not found and not findable: [[Frontend Contract]]) |
 | 409 free level full | to be defined by S3 | "This level is full"; refetch the levels |
 | 409 refund not allowed (event started, already refunded, not paid) | to be defined by S6 | Refetch the row; the action goes |
 | 409 a draft event (no registrations) | to be defined by S7 | The S7 empty state |
+| 400 a correction that empties full name or email, or a bad email | to be defined by S2 | The field's error under it |
+| 409 approve when the level is full; a request already answered | to be defined by S8 | Refetch the requests; say which were not approved |
+| 409 an action the event's access does not allow (requests on a paid event, guests on an open one) | to be defined by S8, S10, S13 | Refetch the event and its sections |
+| 400 a guest list file with no valid line | to be defined by S10 | "Nothing in this file could be added" with the refused lines |
 | network or 5xx | — | "This didn't load" · Try again |
 
 ## Blocked by
 
 - No decision card ([[ND-54 Refund rules for paid tickets]] is fulfilled by [[D-54 The organizer refunds in full until the event starts]]). The refund row waits on the refund in [[FR-27 Payments & Orders Frontend Requirements|FR-27]]. What a refund does to the person's registration, pass and Event Ring is still open on D-54.
+- S8–S10 and S13 wait on the event's Access setting ([[FR-52 Event Settings & Templates Frontend Requirements]]); for an open event, who gets an Event Ring and when is open on [[S-122 Attendees Story|S-122]].
 
 ## Sign-off
 
-- Approved by: khaled · on: 2026-12-04
+- Approved by: khaled · on: 2026-12-04 (S1–S7 as written then)
+- 2026-12-22 · set 📨 ready again by the frontend: the fixed form's answers (D-69), correcting answers, S8 approval queue, S9 waitlist, S10 invite-only guest list, S13 an open event's count; waiting on the backend's review

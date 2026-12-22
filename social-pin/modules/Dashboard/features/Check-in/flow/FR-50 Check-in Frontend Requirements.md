@@ -3,7 +3,7 @@ id: FR-50
 type: frontend-requirements
 module: dashboard
 feature: check-in
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -11,62 +11,93 @@ approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-124 Check-in Story", "F-23 Events During", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "FR-45 Organizer Account & Team Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-43 Operator Panel Frontend Requirements", "Frontend Contract"]
+related: ["S-124 Check-in Story", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-23 Events During", "F-22 Events Before", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "FR-45 Organizer Account & Team Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-43 Operator Panel Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+updated: 2026-12-22
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Check-in · Frontend Requirements
 
-> ⚠ Affected by [[S-124 Check-in Story]] (2026-12-22): 22 Dec decisions: S10 is now the downloadable event badge (fixed ticket code, door only, Already checked in on a second scan, Ticket no longer valid when cancelled); S6, S9, S12 later. For /frontend
-
-> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
-
-> ⚠ Affected by [[S-124 Check-in Story]] (2026-12-09): S5-S12 added (guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking); the story is back to draft. For /frontend
-
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
+**Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S4 approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
 
-Written by the **frontend** team, read by the backend: what the door needs (scan a pass, the result, live counts), on a laptop and on a door scanner's phone, and whether each need is met today. The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]], so each section links its artboard. The pass and its 60-second code are [[F-23 Events During]]'s; checking it is not built.
+Written by the **frontend** team, read by the backend: what the door needs (scan a pass or a badge, tick off a name, register a walk-in, count heads, the result, live counts), on a laptop and on a door scanner's phone, and whether each need is met today. The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S7, S8 and S11 have no screen drawn yet, so their sections follow the story. The pass and its 60-second code are [[F-23 Events During]]'s; checking it is not built.
+
+**Since 2026-12-22** (the story approved by Omar Fostok): the door reads **the pass in the app or the downloadable event badge**, one badge per registration with a fixed ticket code ([[D-73 One downloadable event badge per registration]]). What the screen does follows the event's **Entry control** setting ([[FR-52 Event Settings & Templates Frontend Requirements]]): QR scan (S1–S3, S10), guest-list tick-off (S5), none with a headcount (S8). A door scanner is a team role on every event of the company ([[D-75 Three team roles across all company events]]). S6 self check-in, S9 session check-in and S12 online join tracking are **later**: this list asks nothing for them.
 
 ## Per screen
 
-### [Organizer · Check-in](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgCheckin) (S1, S2)
+### [Organizer · Check-in](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgCheckin) (S1, S2, S10)
 
-- Needs: the counts checked in, still to come, in the last 15 minutes, doors open and scanners working; the latest scans (newest first: the name when let in, what happened, the time); send the code read from a pass and get the result: let in (name, level, what it includes), code expired, already checked in (name, time, door), not for this event (nothing about the person). The counts and the latest scans move as scans come in at every door.
-- Source today: not yet ([[S-124 Check-in Story|S-124]] S1, S2).
+- Needs: the counts checked in, still to come, in the last 15 minutes, doors open and scanners working; the latest scans (newest first: the name when let in, what happened, the time).
+- Send the code read from **a pass or a badge** and get the result: let in (name, level, what it includes, and whether it came in with a badge: "{level} · let in with a badge"); code expired (a pass code more than 60 seconds old); already checked in (name, time, door; the same for a copied badge); **ticket no longer valid** (a badge of a cancelled registration); not for this event (nothing about the person).
+- The counts and the latest scans move as scans come in at every door.
+- Source today: not yet ([[S-124 Check-in Story|S-124]] S1, S2, S10).
+
+### The downloadable event badge (S10)
+
+- Needs, for the door: one fixed ticket code per registration that the check-in call accepts alongside the 60-second pass code, each letting a person in once ([[D-73 One downloadable event badge per registration]]). It is never the Pin badge's code, which changes every 60 seconds and is for connecting ([[D-59 The badge code changes every 60 seconds]]). A cancelled registration's ticket code stops working.
+- Needs, for the attendee (the app's side, [[F-22 Events Before]]): the badge to download with the pass, carrying the ticket code and only what the attendee gave at registration. The download format is open on D-73.
+- Source today: not yet (S10). No ticket code is issued.
 
 ### [Door scanner · phone](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgScanner) (S3)
 
 - Needs: the scanner's event on today and their door; checked in and still to come; the same scan and result as S2; sign out. Only the events on today, and no other screen.
-- Source today: not yet (S3). The door scanner role and the scanner's door are [[FR-45 Organizer Account & Team Frontend Requirements|FR-45]]'s, and where the door is set is an open question.
+- Source today: not yet (S3). The door scanner role is [[FR-45 Organizer Account & Team Frontend Requirements|FR-45]]'s; where the door is set is an open question.
 
 ### [Organizer · Event states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgStates): camera blocked (S4)
 
 - Needs: nothing from the server; the browser's camera permission, and Try again.
 - Source today: the browser.
 
+### Guest-list tick-off (S5), no screen drawn
+
+- Needs, when Entry control is guest-list tick-off: the attendees searched by name, each row with the name and ticket only, and whether they arrived. **Arrived** checks the person in. The counts of S1 move as people are ticked off.
+- Source today: not yet (S5).
+
+### Walk-in registration (S7), no screen drawn
+
+- Needs, when the walk-in option is on: **Register a walk-in** with name, email, ticket level and the fixed form's required fields (full name, email); on a paid level, the payment at the door (simulated until Stripe). The person is registered and checked in at once and appears on Attendees ([[FR-48 Attendees Frontend Requirements|FR-48]]).
+- Source today: not yet (S7, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
+
+### Headcount for open events (S8), no screen drawn
+
+- Needs, when Entry control is None: **+1** in and **−1** out, and how many are inside now, added up across every door and every person counting at once. Counts only, never names.
+- Source today: not yet (S8). The same count feeds an open event's arrivals on Attendees ([[FR-48 Attendees Frontend Requirements|FR-48]], S13).
+
+### Undo a check-in (S11), no screen drawn
+
+- Needs: **Undo** on a row of the latest scans, or on the attendee, takes the person back to not checked in; the counts move back.
+- Source today: not yet (S11). Recording it in the event's activity log comes with that log, later ([[S-119 Organizer Account & Team Story|S-119]] S12): no row asks for it.
+
 ## Endpoints required
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Check in a pass from the code it shows; the result and only the name and ticket | — | ❌ | [[S-124 Check-in Story\|S-124]] S2 |
+| Check in from the code a pass or a badge shows; the result and only the name and ticket | — | ❌ | [[S-124 Check-in Story\|S-124]] S2, S10 |
+| A fixed ticket code per registration, accepted at the door once, refused when the registration is cancelled | — | ❌ | S10, [[D-73 One downloadable event badge per registration\|D-73]] |
 | The event's check-in counts (in, to come, last 15 minutes, doors and scanners) | — | ❌ | S1 |
 | The latest scans at every door | — | ❌ | S1 |
-| A way to hear new scans and counts without reloading (push, or a poll interval the backend sets) | — | ❌ | S1 |
+| A way to hear new scans and counts without reloading (push, or a poll interval the backend sets) | — | ❌ | S1, S8 |
 | The scanner's event on today and their door | — | ❌ | S3, [[FR-45 Organizer Account & Team Frontend Requirements\|FR-45]] |
+| Tick-off: attendees searched by name with arrived or not; mark arrived | — | ❌ | S5 |
+| Register a walk-in and check them in, with payment on a paid level | — | ❌ | S7 |
+| Headcount: +1, −1, and the total inside, across doors | — | ❌ | S8 |
+| Undo a check-in | — | ❌ | S11 |
 
 ## Behaviour expectations
 
-- Scanning: the camera reads the pass's QR in the browser; the client sends the code it read and never decodes, stores or shows anything else of it. One scan in flight; the same code read twice within a second is ignored on the client.
-- Result: shown at once and kept until the next scan; a sound or a colour per outcome is the client's choice.
-- Realtime: the counts and the latest scans update as scans happen at every door, by push if the backend offers it, otherwise polled every few seconds while the screen is open and paused when the tab is hidden.
-- Caching keys: `event:{id}:checkin:counts`, `event:{id}:checkin:latest`, `me:scanner`.
+- Scanning: the camera reads the pass's or the badge's QR in the browser; the client sends the code it read and never decodes, stores or shows anything else of it. One scan in flight; the same code read twice within a second is ignored on the client. Which code it is (pass or badge) is the server's to tell.
+- Result: shown at once and kept until the next scan; a sound or a colour per outcome is the client's choice. Nobody is let in on a failed call.
+- Mode: the screen shows the scan, the tick-off list or the counter from the event's Entry control, read with the event; the server refuses the other actions.
+- Realtime: the counts, the latest scans and the headcount update as they happen at every door, by push if the backend offers it, otherwise polled every few seconds while the screen is open and paused when the tab is hidden.
+- Headcount: each tap is one request; the client shows the server's total, not its own sum.
+- Caching keys: `event:{id}:checkin:counts`, `event:{id}:checkin:latest`, `event:{id}:checkin:search:{q}`, `event:{id}:headcount`, `me:scanner`.
 - Phone: the door scanner's screen fits a phone width; the camera is the rear one by default.
-- Privacy: a scan shows the name, the level and what it includes, nothing of the profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]); a stand team member's pass reads "Exhibitor · {company}" ([[D-52 Each stand team member gets their own Event Ring and pass]]).
+- Privacy: a scan or a tick shows the name, the level and what it includes, nothing of the profile, Rings or connections ([[D-43 An organizer sees only what the attendee gave at registration]]); a stand team member's pass reads "Exhibitor · {company}" ([[D-52 Each stand team member gets their own Event Ring and pass]]).
 
 ## Error states the UI must handle
 
@@ -76,17 +107,23 @@ Written by the **frontend** team, read by the backend: what the door needs (scan
 |---|---|---|
 | 401 | `E_AUTH_04` | Sign in again |
 | 403 not a scanner or staff of the event, or the event is not on today | to be defined by [[S-124 Check-in Story\|S-124]] S3 | "You can't check people in for this event" |
-| code more than 60 seconds old | to be defined by S2 | **Code expired** · "Ask them to open their pass in the app." Nobody is checked in |
-| already checked in | to be defined by S2 | **Already checked in** · "{name} came in at {time} through door {n}." |
-| pass of another event, or no valid pass | to be defined by S2 | **Not for this event** · nothing about the person |
+| pass code more than 60 seconds old | to be defined by S2 | **Code expired** · "Ask them to open their pass again." Nobody is checked in |
+| already checked in (a pass, or a badge used before, a copy included) | to be defined by S2, S10 | **Already checked in** · "{name} came in at {time} through door {n}. A copied badge ends here too." |
+| badge of a cancelled registration | to be defined by S10 | **Ticket no longer valid** · "This registration was cancelled, so its badge stopped working." |
+| pass or badge of another event, or no valid code | to be defined by S2 | **Not for this event** · nothing about the person |
+| 409 an action the event's entry control does not allow | to be defined by S5, S8 | Refetch the event; show its mode |
+| 400 a walk-in with no name, a bad email, or a full level | to be defined by S7 | The field's error under it; "This level is full" |
+| 409 undo a person who is not checked in | to be defined by S11 | Refetch the row |
 | camera permission denied | — (browser) | "The camera is blocked" · Try again |
 | network or 5xx while scanning | — | "Couldn't check this pass" · scan again; nobody is let in on a failed call |
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-124 Check-in Story|S-124]]: where a scanner's door number is set; whether the door scanner role is the `EVENT_SCANNER` grant ([[FR-43 Operator Panel Frontend Requirements|FR-43]]) or a team role ([[FR-45 Organizer Account & Team Frontend Requirements|FR-45]]).
-- The scan waits on the pass and its rotating code in [[F-23 Events During]].
+- No decision card. Open questions on [[S-124 Check-in Story|S-124]]: where a scanner's door number is set; whether the door scanner role goes when entry control is None or tick-off. The door scanner is a team role ([[D-75 Three team roles across all company events]], [[FR-45 Organizer Account & Team Frontend Requirements|FR-45]]).
+- Open on [[D-73 One downloadable event badge per registration|D-73]]: the badge's download format; what happens when a shared code gets someone else in first.
+- The scan waits on the pass and its rotating code in [[F-23 Events During]]; the badge on its download in the app ([[F-22 Events Before]]).
 
 ## Sign-off
 
-- Approved by: khaled · on: 2026-12-04
+- Approved by: khaled · on: 2026-12-04 (S1–S4 as written then)
+- 2026-12-22 · set 📨 ready again by the frontend: S10 the downloadable event badge (D-73), S5 tick-off, S7 walk-ins, S8 headcount, S11 undo; waiting on the backend's review
