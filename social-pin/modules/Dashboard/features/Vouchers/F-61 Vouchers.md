@@ -18,7 +18,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace, exhibiting)
 
-**Layers:** [[S-132 Vouchers Story|Story]] · [[Vouchers Frontend Requirements|Frontend Requirements]] · [[Vouchers Backend Delivery|Backend Delivery]] · [[Vouchers Backend Integration|Backend Integration]] · [[Vouchers Frontend Delivery|Frontend Delivery]] · [[Vouchers QA Backend|QA Backend]] · [[Vouchers QA Frontend|QA Frontend]]
+**Layers:** [[S-132 Vouchers Story|Story]] · [[FR-58 Vouchers Frontend Requirements|Frontend Requirements]] · [[Vouchers Backend Delivery|Backend Delivery]] · [[Vouchers Backend Integration|Backend Integration]] · [[Vouchers Frontend Delivery|Frontend Delivery]] · [[Vouchers QA Backend|QA Backend]] · [[Vouchers QA Frontend|QA Frontend]]
 
 An exhibitor offers visitors something at their stand, a discount or a gift, as a **voucher** ([[D-74 Exhibitors publish vouchers, staff scan them]]). The exhibitor **publishes** it from their workspace ([[F-60 Exhibitor Workspace]]) and it **shows to visitors at once** with the exhibitor in the app ([[F-24 Exhibitor]]); the **organizer can hide** any voucher ([[F-49 Exhibitors & Booths]]). A visitor redeems it at the stand: the **exhibitor's staff scan the visitor's code** ([[F-23 Events During]]), and by default each person can use a voucher **once**. The **exhibitor pays** for what it gives; Social Pin handles no money for it. Afterwards the exhibitor sees **how many** redeemed it, never who. Nothing of this exists yet.
 
