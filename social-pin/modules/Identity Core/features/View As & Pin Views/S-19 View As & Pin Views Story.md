@@ -6,12 +6,12 @@ feature: view-as
 status: approved
 scope: feature
 screens: [s10, s31, s44, s62]
-approvedBy: "khaled"
-approvedAt: 2026-11-09
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-15 Several Rings per connection, remove or disconnect", "D-14 Shared with me lists people, never the Ring", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "ND-12 What the badge QR encodes", "ND-22 Public web page by Pin name", "S-14 Profiles & Pin Name Story", "S-17 Ring Projection Story", "S-23 Connections Story", "F-03 Counts"]
+related: ["S-02 Auth & Sign-up Story", "D-15 Several Rings per connection, remove or disconnect", "D-14 Shared with me lists people, never the Ring", "D-16 Files load from signed links that expire in 15 minutes", "D-18 Ring names shown when joined knowingly", "ND-12 What the badge QR encodes", "ND-22 Public web page by Pin name", "S-14 Profiles & Pin Name Story", "S-17 Ring Projection Story", "S-23 Connections Story", "F-03 Counts"]
 created: 2026-10-18
-updated: 2026-11-12
+updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -23,7 +23,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 > ⚠ Affected by [[S-23 Connections Story]] (2026-11-04): S-23 was rewritten as one set of parts, so the part numbers moved: Connections · S8–S12 (send, blocked pair, inbox, sent, notify) → S2–S4; S13–S18 (accept, window, Ring kept private, decline, errors) → S5–S7; S19–S24 (contacts, detail, shares, roster names, wizard, in common) → S8–S12; S25 (block) → S13; S26 (introduce) → S9 and Open questions. Repoint the links that name the old parts.
 
-**Feature:** [[F-12 View As & Pin Views]] · **Status:** Approved 2026-11-09 by khaled (S4 and S5 now follow D-15: the Ring the viewer was put in first; before: approved 2026-10-29 by Omar Fostok, first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S2, S3, S7 changed) · **Frontend Requirements:** [[FR-12 View As & Pin Views Frontend Requirements]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
+**Feature:** [[F-12 View As & Pin Views]] · **Status:** Approved 2026-12-21 by Omar Fostok (S1 retired from sign-up); before that approved 2026-11-09 by khaled (S4 and S5 now follow D-15: the Ring the viewer was put in first; before: approved 2026-10-29 by Omar Fostok, first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S2, S3, S7 changed) · **Frontend Requirements:** [[FR-12 View As & Pin Views Frontend Requirements]] · **Backend Integration:** [[BI-09 View As & Pin Views Backend Integration]]
 
 Two people, one screen component. The owner flips to "View as" to see a Ring exactly as its members do: the "aha" that teaches the whole model. A viewer scans a badge or types a `!pinname` and gets the one perspective they are allowed, with no hint of which Ring that is or whether other Rings exist. Both render the same shape from the same route, which is what makes the preview trustworthy. Photos and files load from signed links that expire in 15 minutes ([[D-16 Files load from signed links that expire in 15 minutes]]).
 
@@ -34,6 +34,8 @@ A Ring owner in onboarding ([[Screen Index#s10|s10]]) or on Ring data flipping t
 ## Stories
 
 ### S1 · View as teaser ([[Screen Index#s10|s10]])
+
+*Retired 2026-12-21 (sign-up round, APP_READY_PLAN S5): sign-up ends on "You're all set" ([[S-02 Auth & Sign-up Story|Auth & Sign-up · S7]], [[S-18 Rings Story|Rings · S1]]) and s10 is no longer shown; View As stays on each Ring (s31, S2). Kept as the record of what was approved.*
 
 **As a** new user **I want** to see my first Ring the way its audience will, and the way I see it **so that** I understand what a Ring is before I reach Home.
 
@@ -141,3 +143,5 @@ Acceptance criteria:
 - 2026-11-09 · `tickets/pm/M-01-identity/F-12-view-as/S-19-save-contact` · S7 Save contact sits next to Save for later (S-37 S8), not instead of it, only when the card shares a phone number; decided by Omar Fostok, the story stays approved
 - 2026-11-09 · flagged [[FR-12 View As & Pin Views Frontend Requirements]]: S7 Save contact sits next to Save for later, not instead of it, only when the card shares a phone number
 - 2026-11-12 · `tickets/pm/M-01-identity/F-12-view-as/S-19-app-778d9b4` · S1 (s10) matched to the app: the first View as shows the labelled card with no flip and no Ring picker, "This is what {ring} sees", a preview from sign-up while the view is slow, and "Go to the app"; decided by Omar Fostok 2026-11-11, app 778d9b4. The story stays approved. Flagged [[FR-12 View As & Pin Views Frontend Requirements]] and [[FD-17 View As & Pin Views Frontend Delivery]]
+- 2026-12-21 · `tickets/pm/M-01-identity/F-12-view-as/S-19-sign-up-round` · S1 View as teaser (s10) retired: sign-up ends on "You're all set" (APP_READY_PLAN "Sign-up round", S5; S-02 S7, S-18 S1); View As stays on each Ring (S2). New scope, waiting on product approval
+- 2026-12-21 · flagged [[FR-12 View As & Pin Views Frontend Requirements]]: S1 View as teaser (s10) retired: sign-up ends on You're all set; View As stays on each Ring (S2); waiting on product approval

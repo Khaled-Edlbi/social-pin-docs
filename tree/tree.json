@@ -1784,6 +1784,7 @@
         "project:frontend-passwordless-migration",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "story:auth",
         "story:error-contract"
       ],
       "owner": null
@@ -6913,6 +6914,7 @@
         "qa-backend:view-as",
         "qa-frontend:photo-library",
         "story:account",
+        "story:auth",
         "story:profiles"
       ],
       "owner": "feature:profiles"
@@ -7245,6 +7247,7 @@
         "project:frontend-passwordless-migration",
         "project:status-report-2026-10-15",
         "qa-backend:auth",
+        "story:auth",
         "story:onboarding-imports",
         "story:profiles",
         "story:rings",
@@ -7900,6 +7903,7 @@
     },
     "POST /files": {
       "containers": [
+        "feature:auth",
         "feature:delegated-admins",
         "feature:discover-hub",
         "feature:exhibitor",
@@ -7949,6 +7953,7 @@
         "qa-backend:profiles",
         "qa-frontend:exhibitor",
         "qa-frontend:photo-library",
+        "story:auth",
         "story:files",
         "story:photo-library",
         "story:profiles",
@@ -8596,7 +8601,8 @@
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
         "frontend-requirements:rings",
-        "qa-backend:ring-invitations"
+        "qa-backend:ring-invitations",
+        "story:ring-invitations"
       ],
       "owner": "feature:ring-invitations"
     },
@@ -8844,6 +8850,7 @@
     },
     "s03": {
       "containers": [
+        "feature:auth",
         "feature:onboarding-imports"
       ],
       "kind": "screen",
@@ -8851,6 +8858,7 @@
         "backend-delivery:onboarding-imports",
         "feature:onboarding-imports",
         "frontend-requirements:onboarding-imports",
+        "story:auth",
         "story:onboarding-imports"
       ],
       "owner": null
@@ -8973,6 +8981,7 @@
     },
     "s07": {
       "containers": [
+        "feature:auth",
         "feature:interests"
       ],
       "kind": "screen",
@@ -8981,6 +8990,7 @@
         "feature:interests",
         "frontend-delivery:interests",
         "frontend-requirements:interests",
+        "story:auth",
         "story:interests"
       ],
       "owner": null
@@ -9166,6 +9176,7 @@
         "story:files",
         "story:post-event",
         "story:ring-projection",
+        "story:widgets",
         "task:B-07",
         "task:B-08"
       ],
@@ -9781,6 +9792,7 @@
         "feature:ring-access",
         "feature:ring-projection",
         "feature:view-as",
+        "feature:widgets",
         "needs-decision:ND-16",
         "task:B-07",
         "task:B-17"
@@ -9803,6 +9815,7 @@
         "qa-backend:view-as",
         "story:files",
         "story:view-as",
+        "story:widgets",
         "task:B-07",
         "task:B-17"
       ],
@@ -10166,6 +10179,7 @@
         "story:ring-access",
         "story:ring-projection",
         "story:view-as",
+        "story:widgets",
         "task:B-07",
         "task:B-17",
         "task:B-28",
@@ -11068,7 +11082,7 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 15979,
+    "edges": 16002,
     "features": 57,
     "layerNotes": 227,
     "modules": 9,
@@ -26728,6 +26742,14 @@
     {
       "from": "backend-delivery:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-delivery:files",
+      "kind": "related",
       "to": "story:files",
       "via": [
         "E_FILE_01",
@@ -27026,6 +27048,14 @@
       "from": "backend-delivery:photo-library",
       "kind": "related",
       "to": "story:account",
+      "via": [
+        "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:photo-library",
+      "kind": "related",
+      "to": "story:auth",
       "via": [
         "PATCH /profiles/:id"
       ]
@@ -28900,7 +28930,9 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -29866,6 +29898,7 @@
         "GET /rings/join-requests/mine",
         "GET /rings/shared-with-me",
         "POST /rings/:ringId/leave",
+        "POST /rings/invitations/:id/decline",
         "PUT /rings/:ringId/my-card"
       ]
     },
@@ -41417,6 +41450,14 @@
     {
       "from": "backend-integration:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "backend-integration:files",
+      "kind": "related",
       "to": "story:files",
       "via": [
         "DELETE /files/:id",
@@ -41889,6 +41930,15 @@
       "to": "story:account",
       "via": [
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:photo-library",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -44458,7 +44508,9 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -57540,7 +57592,8 @@
       "kind": "related",
       "to": "story:auth",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "PATCH /profiles/:id"
       ]
     },
     {
@@ -62035,6 +62088,14 @@
     {
       "from": "frontend-requirements:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:files",
+      "kind": "related",
       "to": "story:companies",
       "via": [
         "E_RING_05"
@@ -63159,6 +63220,15 @@
       "via": [
         "GET /profiles",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "frontend-requirements:photo-library",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -64473,7 +64543,10 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -67859,6 +67932,14 @@
       "via": [
         "GET /views/ring/:ringId",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "frontend-requirements:rings",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -71586,8 +71667,10 @@
         "E_AUTH_04",
         "E_AUTH_05",
         "E_AUTH_06",
+        "E_AUTH_08",
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
+        "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/logout",
         "POST /auth/logout-everywhere",
@@ -80345,6 +80428,14 @@
     {
       "from": "qa-backend:files",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-backend:files",
+      "kind": "related",
       "to": "story:badge-qr",
       "via": [
         "GET /views/pin/:pinName"
@@ -81483,6 +81574,15 @@
       "via": [
         "GET /profiles",
         "PATCH /profiles/:id"
+      ]
+    },
+    {
+      "from": "qa-backend:photo-library",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -83376,7 +83476,10 @@
       "to": "story:auth",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -85101,6 +85204,7 @@
         "GET /rings/join-requests/mine",
         "GET /rings/shared-with-me",
         "POST /rings/:ringId/leave",
+        "POST /rings/invitations/:id/decline",
         "PUT /rings/:ringId/my-card"
       ]
     },
@@ -86482,6 +86586,14 @@
       "to": "qa-frontend:discover-hub",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "qa-backend:ring-projection",
+      "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -89008,7 +89120,8 @@
       "to": "story:auth",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "PATCH /profiles/:id"
       ]
     },
     {
@@ -90038,9 +90151,11 @@
         "E_AUTH_04",
         "E_AUTH_05",
         "E_AUTH_06",
+        "E_AUTH_08",
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
+        "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/logout",
         "POST /auth/logout-everywhere",
@@ -93091,6 +93206,15 @@
     {
       "from": "qa-frontend:photo-library",
       "kind": "related",
+      "to": "story:auth",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:photo-library",
+      "kind": "related",
       "to": "story:badge-qr",
       "via": [
         "E_RING_02"
@@ -93520,6 +93644,11 @@
     {
       "from": "story:auth",
       "kind": "related",
+      "to": "decision:D-01"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
       "to": "decision:D-06"
     },
     {
@@ -93540,7 +93669,30 @@
     {
       "from": "story:auth",
       "kind": "related",
+      "to": "story:interests"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
+      "to": "story:onboarding-imports"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
       "to": "story:profiles"
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
+      "to": "story:rings",
+      "via": [
+        "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "story:auth",
+      "kind": "related",
+      "to": "story:view-as"
     },
     {
       "from": "story:badge-qr",
@@ -94946,9 +95098,19 @@
       "to": "decision:D-06"
     },
     {
+      "from": "story:meetings",
+      "kind": "related",
+      "to": "feature:widgets"
+    },
+    {
       "from": "story:onboarding-imports",
       "kind": "related",
       "to": "decision:D-02"
+    },
+    {
+      "from": "story:onboarding-imports",
+      "kind": "related",
+      "to": "story:profiles"
     },
     {
       "from": "story:operator-panel",
@@ -95308,11 +95470,6 @@
     {
       "from": "story:profiles",
       "kind": "related",
-      "to": "story:onboarding-imports"
-    },
-    {
-      "from": "story:profiles",
-      "kind": "related",
       "to": "story:ring-projection"
     },
     {
@@ -95639,6 +95796,11 @@
       "from": "story:ring-invitations",
       "kind": "related",
       "to": "decision:D-36"
+    },
+    {
+      "from": "story:ring-invitations",
+      "kind": "related",
+      "to": "decision:D-64"
     },
     {
       "from": "story:ring-invitations",
@@ -96229,7 +96391,22 @@
     {
       "from": "story:widgets",
       "kind": "related",
+      "to": "decision:D-56"
+    },
+    {
+      "from": "story:widgets",
+      "kind": "related",
       "to": "feature:gemma"
+    },
+    {
+      "from": "story:widgets",
+      "kind": "related",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "story:widgets",
+      "kind": "related",
+      "to": "story:meetings"
     },
     {
       "from": "task:B-01",
@@ -97063,7 +97240,8 @@
       "kind": "related",
       "to": "story:auth",
       "via": [
-        "E_AUTH_05"
+        "E_AUTH_05",
+        "POST /auth/complete-registration"
       ]
     },
     {
@@ -97391,6 +97569,14 @@
       "from": "task:B-07",
       "kind": "related",
       "to": "qa-frontend:photo-library",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "task:B-07",
+      "kind": "related",
+      "to": "story:auth",
       "via": [
         "POST /files"
       ]
@@ -108118,7 +108304,8 @@
       "to": "feature:delegated-admins",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
       ]
     },
     {
@@ -108142,7 +108329,8 @@
         "GET /profiles",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /users/me",
-        "PATCH /profiles/:id"
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -108217,6 +108405,7 @@
       "via": [
         "E_AUTH_04",
         "GET /rings",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -108234,6 +108423,7 @@
       "to": "feature:files",
       "via": [
         "PATCH /profiles/:id",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -108289,7 +108479,8 @@
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
         "PATCH /profiles/:id",
-        "POST /auth/complete-registration"
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -108337,7 +108528,8 @@
       "via": [
         "GET /profiles",
         "GET /rings",
-        "PATCH /profiles/:id"
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -108370,6 +108562,7 @@
         "GET /rings",
         "PATCH /profiles/:id",
         "POST /auth/complete-registration",
+        "POST /files",
         "POST /profiles"
       ]
     },
@@ -108409,6 +108602,7 @@
         "GET /rings/:id/projection",
         "GET /users/me",
         "PATCH /profiles/:id",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -108474,6 +108668,14 @@
     {
       "from": "feature:auth",
       "kind": "shares",
+      "to": "needs-decision:ND-21",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
       "to": "needs-decision:ND-30",
       "via": [
         "E_AUTH_05",
@@ -108488,6 +108690,14 @@
       "to": "needs-decision:ND-57",
       "via": [
         "POST /rings"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "needs-decision:ND-58",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -108539,6 +108749,7 @@
         "GET /rings",
         "POST /auth/logout-everywhere",
         "POST /auth/refresh",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -108551,6 +108762,7 @@
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "POST /auth/sign-up",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -108604,6 +108816,7 @@
         "GET /rings",
         "POST /auth/complete-registration",
         "POST /auth/sign-up",
+        "POST /files",
         "POST /rings"
       ]
     },
@@ -108654,6 +108867,14 @@
       "via": [
         "E_AUTH_05",
         "POST /auth/complete-registration"
+      ]
+    },
+    {
+      "from": "feature:auth",
+      "kind": "shares",
+      "to": "task:B-07",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -128594,11 +128815,6 @@
     {
       "from": "decision:D-01",
       "kind": "wikilink",
-      "to": "story:auth"
-    },
-    {
-      "from": "decision:D-01",
-      "kind": "wikilink",
       "to": "story:linked-accounts"
     },
     {
@@ -134752,11 +134968,6 @@
       "to": "needs-decision:ND-10"
     },
     {
-      "from": "story:widgets",
-      "kind": "wikilink",
-      "to": "feature:meetings"
-    },
-    {
       "from": "task:B-01",
       "kind": "wikilink",
       "to": "frontend-delivery:account"
@@ -140437,6 +140648,7 @@
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-integration:photo-library",
@@ -141280,6 +141492,7 @@
         "frontend-delivery:account",
         "story:account",
         "backend-delivery:auth",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "qa-backend:photo-library",
         "qa-frontend:photo-library",
@@ -146059,6 +146272,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-delivery:photo-library",
@@ -146780,6 +146994,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:onboarding-imports",
         "backend-delivery:photo-library",
@@ -148608,7 +148823,8 @@
         "needs-decision:ND-01",
         "feature:code-delivery",
         "frontend-requirements:organizer-account",
-        "story:organizer-account"
+        "story:organizer-account",
+        "story:auth"
       ],
       "release": null,
       "resolution": null,
@@ -152753,6 +152969,7 @@
         "story:ring-projection",
         "qa-backend:view-as",
         "frontend-requirements:widgets",
+        "story:widgets",
         "frontend-requirements:companies"
       ],
       "release": null,
@@ -153313,7 +153530,8 @@
         "backend-integration:connections",
         "frontend-requirements:connections",
         "qa-backend:connections",
-        "story:connections"
+        "story:connections",
+        "story:ring-invitations"
       ],
       "release": null,
       "resolution": null,
@@ -153920,7 +154138,7 @@
       "deadline": null,
       "depends": [],
       "dir": "social-pin/modules/Identity Core/features/Auth & Sign-up",
-      "effectiveStatus": "done",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "auth",
       "foundOn": null,
@@ -153972,11 +154190,12 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
+        "approved": 1,
         "decided": 2,
         "delivered": 2,
         "done": 11,
         "passing": 2,
-        "verified": 3
+        "verified": 2
       },
       "scope": null,
       "screens": [
@@ -156466,7 +156685,8 @@
         "project:api-conventions",
         "project:spec-map",
         "story:event-analytics",
-        "frontend-requirements:widgets"
+        "frontend-requirements:widgets",
+        "story:widgets"
       ],
       "release": null,
       "resolution": null,
@@ -158377,7 +158597,8 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "needs-decision:ND-56"
+        "needs-decision:ND-56",
+        "story:meetings"
       ],
       "release": "mvp",
       "resolution": null,
@@ -166465,6 +166686,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "qa-backend:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -167531,6 +167753,7 @@
         "needs-decision:ND-58",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -169069,6 +169292,7 @@
         "backend-integration:auth",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "story:onboarding-imports",
         "backend-integration:profiles",
@@ -170276,19 +170500,19 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 13,
+        "approved": 14,
         "blocked": 4,
         "current": 2,
         "decided": 15,
         "delivered": 16,
-        "done": 47,
+        "done": 46,
         "draft": 2,
-        "in-progress": 10,
+        "in-progress": 11,
         "missing": 14,
         "needs-decision": 1,
         "partial": 7,
         "passing": 13,
-        "verified": 18
+        "verified": 17
       },
       "scope": null,
       "screens": [],
@@ -180494,6 +180718,7 @@
         "needs-decision:ND-58",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -181249,6 +181474,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "story:files",
         "frontend-requirements:onboarding-imports",
@@ -182307,8 +182533,8 @@
         "story:companies",
         "backend-delivery:exhibitor",
         "project:frontend-api-guide",
-        "frontend-requirements:badge-qr",
         "story:ring-invitations",
+        "frontend-requirements:badge-qr",
         "feature:rings",
         "needs-decision:ND-14",
         "needs-decision:ND-18",
@@ -182730,6 +182956,7 @@
         "needs-decision:ND-58",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "frontend-delivery:photo-library",
         "story:photo-library",
@@ -183518,6 +183745,7 @@
         "backend-delivery:ring-projection",
         "backend-integration:ring-projection",
         "frontend-requirements:companies",
+        "story:auth",
         "backend-integration:files",
         "frontend-requirements:onboarding-imports",
         "qa-backend:photo-library",
@@ -183534,7 +183762,6 @@
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "frontend-requirements:auth",
-        "story:auth",
         "frontend-requirements:devices",
         "project:frontend-passwordless-migration",
         "frontend-requirements:payments",
@@ -186214,6 +186441,7 @@
         "qa-backend:discover-hub",
         "frontend-delivery:exhibitor",
         "frontend-requirements:exhibitor",
+        "story:auth",
         "story:files",
         "frontend-requirements:onboarding-imports",
         "backend-delivery:profiles",
@@ -187033,7 +187261,7 @@
       "release": null,
       "releases": [
         {
-          "done": 3,
+          "done": 2,
           "id": "mvp",
           "partial": 0,
           "total": 28
@@ -187058,22 +187286,22 @@
         }
       ],
       "rollup": {
-        "approved": 59,
+        "approved": 60,
         "blocked": 19,
         "current": 12,
         "decided": 62,
         "delivered": 23,
-        "done": 63,
+        "done": 62,
         "draft": 23,
         "failing": 2,
-        "in-progress": 64,
+        "in-progress": 65,
         "missing": 170,
         "needs-decision": 2,
         "partial": 27,
         "passing": 24,
         "reference": 32,
         "todo": 10,
-        "verified": 65
+        "verified": 64
       },
       "scope": null,
       "screens": [],
@@ -187422,7 +187650,7 @@
       "created": "2026-10-18",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "verified",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "auth",
       "foundOn": null,
@@ -187449,6 +187677,7 @@
         "task:B-03",
         "task:B-04",
         "task:B-05",
+        "task:B-07",
         "task:B-13",
         "task:B-18",
         "task:B-19",
@@ -187479,14 +187708,28 @@
         "qa-backend:auth",
         "qa-frontend:auth",
         "decision:D-06",
+        "decision:D-01",
         "frontend-requirements:auth",
         "feature:onboarding-imports",
         "feature:interests",
         "story:profiles",
+        "story:onboarding-imports",
+        "story:rings",
+        "story:interests",
+        "story:view-as",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
         "qa-frontend:counts",
+        "backend-delivery:files",
+        "backend-integration:files",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "backend-delivery:photo-library",
+        "backend-integration:photo-library",
+        "frontend-requirements:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
         "backend-delivery:profiles",
         "backend-integration:profiles",
         "frontend-requirements:profiles",
@@ -187494,6 +187737,8 @@
         "frontend-delivery:ring-members",
         "frontend-requirements:ring-members",
         "frontend-requirements:ring-projection",
+        "qa-backend:ring-projection",
+        "frontend-requirements:rings",
         "qa-backend:rings",
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
@@ -187509,23 +187754,25 @@
       "screens": [
         "s01",
         "s02",
+        "s03",
         "s06",
+        "s07",
         "s08",
         "s68",
         "s75"
       ],
-      "status": "verified",
+      "status": "approved",
       "summary": "A person arrives with nothing but an email address or a phone number and leaves with a working identity: an active account, a Pin name, a default Ring and its projection. Coming back later costs…",
       "tags": [
         "story",
-        "story/verified",
+        "story/approved",
         "module/identity",
         "layer/business"
       ],
       "task": null,
       "title": "S-02 Auth & Sign-up Story",
       "unmet": [],
-      "updated": "2026-11-23"
+      "updated": "2026-12-21"
     },
     "story:badge-qr": {
       "affects": [],
@@ -189759,6 +190006,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "story:auth",
         "frontend-delivery:interests"
       ],
       "release": "mvp",
@@ -189779,7 +190027,7 @@
       "task": null,
       "title": "S-92 Interests Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-21"
     },
     "story:linked-accounts": {
       "affects": [],
@@ -189940,7 +190188,9 @@
         "backend-integration:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
-        "story:rings"
+        "story:rings",
+        "story:widgets",
+        "feature:widgets"
       ],
       "release": null,
       "resolution": null,
@@ -189963,7 +190213,7 @@
       "task": null,
       "title": "S-64 Meetings Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-21"
     },
     "story:messages": {
       "affects": [],
@@ -190117,12 +190367,13 @@
         "needs-decision:ND-21",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "story:auth",
         "decision:D-02",
+        "story:profiles",
         "qa-frontend:photo-library",
         "story:photo-library",
         "frontend-requirements:profiles",
         "qa-backend:profiles",
-        "story:profiles",
         "frontend-requirements:rings",
         "story:rings"
       ],
@@ -190147,7 +190398,7 @@
       "task": null,
       "title": "S-08 Onboarding Imports Story",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-21"
     },
     "story:operator-panel": {
       "affects": [
@@ -190806,6 +191057,7 @@
         "frontend-requirements:files",
         "qa-backend:files",
         "frontend-requirements:onboarding-imports",
+        "story:onboarding-imports",
         "backend-delivery:photo-library",
         "backend-integration:photo-library",
         "frontend-delivery:photo-library",
@@ -190824,7 +191076,6 @@
         "needs-decision:ND-22",
         "decision:D-22",
         "story:account",
-        "story:onboarding-imports",
         "story:ring-projection",
         "story:view-as",
         "story:gemma",
@@ -190857,7 +191108,7 @@
       "task": null,
       "title": "S-14 Profiles & Pin Name Story",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-21"
     },
     "story:promotion": {
       "affects": [],
@@ -191131,6 +191382,7 @@
         "frontend-delivery:ring-invitations",
         "frontend-requirements:ring-invitations",
         "qa-backend:ring-invitations",
+        "decision:D-64",
         "decision:D-04",
         "decision:D-14",
         "decision:D-15",
@@ -191175,7 +191427,7 @@
       "task": null,
       "title": "S-33 Ring Invitations & Join Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "story:ring-members": {
       "affects": [],
@@ -191456,6 +191708,7 @@
         "story:post-event",
         "qa-backend:auth",
         "qa-frontend:auth",
+        "story:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "frontend-delivery:counts",
@@ -191484,6 +191737,7 @@
         "frontend-delivery:rings",
         "frontend-requirements:rings",
         "qa-backend:rings",
+        "decision:D-45",
         "decision:D-04",
         "decision:D-05",
         "decision:D-14",
@@ -191496,7 +191750,6 @@
         "story:view-as",
         "decision:D-66",
         "decision:D-57",
-        "decision:D-45",
         "decision:D-40",
         "task:B-17",
         "needs-decision:ND-05",
@@ -191803,6 +192056,7 @@
         "qa-backend:pincast",
         "backend-integration:event-ring-auto",
         "qa-backend:event-ring-auto",
+        "story:auth",
         "qa-backend:files",
         "story:files",
         "qa-backend:photo-library",
@@ -191853,7 +192107,7 @@
       "task": null,
       "title": "S-19 View As & Pin Views Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "story:widgets": {
       "affects": [],
@@ -191906,14 +192160,20 @@
         "frontend-requirements:view-as",
         "frontend-delivery:widgets",
         "decision:D-03",
-        "feature:gemma"
+        "feature:gemma",
+        "story:meetings",
+        "feature:meetings",
+        "decision:D-56"
       ],
       "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [
+        "s14",
+        "s31",
         "s36",
-        "s37"
+        "s37",
+        "s44"
       ],
       "status": "approved",
       "summary": "A Ring owner wants a Ring to do more than list facts: show availability for a meeting, a way to pay, what they are playing, a testimonial, a map, a gallery. Widgets are blocks on a Ring's…",
@@ -191926,7 +192186,7 @@
       "task": null,
       "title": "S-20 Widgets Story",
       "unmet": [],
-      "updated": "2026-11-12"
+      "updated": "2026-12-21"
     },
     "task:B-01": {
       "affects": [
@@ -192379,6 +192639,7 @@
         "backend-delivery:auth",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
+        "story:auth",
         "frontend-requirements:onboarding-imports",
         "story:onboarding-imports",
         "backend-integration:profiles",
@@ -192394,7 +192655,6 @@
         "frontend-requirements:organizer-account",
         "story:organizer-account",
         "qa-frontend:auth",
-        "story:auth",
         "frontend-requirements:code-delivery",
         "story:code-delivery",
         "story:error-contract",
@@ -192541,6 +192801,7 @@
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
+        "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:files",
         "frontend-requirements:onboarding-imports",

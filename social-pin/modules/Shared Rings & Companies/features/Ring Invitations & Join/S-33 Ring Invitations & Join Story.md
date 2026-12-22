@@ -7,11 +7,11 @@ status: approved
 scope: feature
 screens: [s15, s17, s19, s26, s43, s72, s73, s74]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-11-08
+approvedAt: 2026-12-21
 owner: "Omar Fostok"
-related: ["D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-18 Ring names shown when joined knowingly", "D-31 An invitation is its own record", "D-32 Several join codes per Ring", "D-33 Work email joining waits for real emails and Companies", "D-34 A member shows one of their own Rings", "D-35 A join code can be shown as a QR", "D-36 Who it's for stays the owner's alone", "ND-31 What an invitation is", "ND-32 How a Ring's join code works", "ND-33 When a work email is checked", "ND-34 What a member contributes to a shared Ring", "ND-35 A colleague's QR offering their company Ring", "ND-36 Whether an invitee sees who a Ring is for", "S-16 Ring Members Story", "S-18 Rings Story", "S-29 Companies Story", "S-31 Delegated Admins Story", "S-37 Badge & QR Story", "S-78 Code Delivery Story", "BI-08 Rings Backend Integration", "FR-15 Companies Frontend Requirements"]
+related: ["D-64 A deleted request shows as declined", "S-23 Connections Story", "D-04 Ring settings at launch and their defaults", "D-14 Shared with me lists people, never the Ring", "D-15 Several Rings per connection, remove or disconnect", "D-17 Requests expire after 30 days, optional note, ask again at once", "D-18 Ring names shown when joined knowingly", "D-31 An invitation is its own record", "D-32 Several join codes per Ring", "D-33 Work email joining waits for real emails and Companies", "D-34 A member shows one of their own Rings", "D-35 A join code can be shown as a QR", "D-36 Who it's for stays the owner's alone", "ND-31 What an invitation is", "ND-32 How a Ring's join code works", "ND-33 When a work email is checked", "ND-34 What a member contributes to a shared Ring", "ND-35 A colleague's QR offering their company Ring", "ND-36 Whether an invitee sees who a Ring is for", "S-16 Ring Members Story", "S-18 Rings Story", "S-29 Companies Story", "S-31 Delegated Admins Story", "S-37 Badge & QR Story", "S-78 Code Delivery Story", "BI-08 Rings Backend Integration", "FR-15 Companies Frontend Requirements"]
 created: 2026-10-18
-updated: 2026-11-12
+updated: 2026-12-21
 tags: [story, story/approved, module/shared-rings, layer/business]
 ---
 
@@ -23,7 +23,7 @@ tags: [story, story/approved, module/shared-rings, layer/business]
 
 > ⚠ Affected by [[BD-17 Ring Invitations & Join Backend Delivery]] (2026-11-08): backend main 1c460b0 shipped S1-S3 and S5-S9 (invitations, join codes and the join QR, join requests, Ring names on Shared with me for Rings joined knowingly, joinPolicy / requireApproval / membersCanInvite enforced); the Not available yet lines of those parts and What exists today no longer hold. S10, S11, S12 not built; a Shared with me row now opens the oldest Ring joined knowingly before an older placed one (D-15, to confirm)
 
-**Feature:** [[F-17 Ring Invitations & Join]] · **Status:** Approved (2026-11-08 by Omar Fostok) · **Frontend Requirements:** [[FR-17 Ring Invitations & Join Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-17 Ring Invitations & Join]] · **Status:** Approved 2026-12-21 by Omar Fostok (S13 added; first approved 2026-11-08) · **Frontend Requirements:** [[FR-17 Ring Invitations & Join Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 > **Rewritten 2026-11-08** as one set of parts, ordered as the journey happens, against backend `main` @ `12172c6` ([[BI-08 Rings Backend Integration]]), [[D-04 Ring settings at launch and their defaults]] and [[D-18 Ring names shown when joined knowingly]]; **updated the same day** with the answers to its six questions, [[D-31 An invitation is its own record|D-31]] to [[D-36 Who it's for stays the owner's alone|D-36]]. The merged tasks T-026 to T-028 (old S7–S9) are folded into the parts below. The owner's side, which [[S-16 Ring Members Story]] and [[S-18 Rings Story]] handed to this story, is S6–S8; the company asks of [[FR-15 Companies Frontend Requirements]] are in S1 and S5.
 
@@ -183,6 +183,21 @@ Acceptance criteria:
 - [ ] Never a decline, a withdrawal, an expiry or a removal: those are silent.
 - [ ] Sent once notifications exist ([[F-39 Notifications]]); no push carries a Ring's name except to someone who joined it knowingly. What the invitation notification says, and whether it carries a note from the inviter: still open (D-31).
 
+### S13 · Delete an invitation ([[Screen Index#s74|s74]], [[Screen Index#s17|s17]])
+
+*Added 2026-12-21 (app-ready plan item 15, 26 Nov meeting point 14): the same as deleting a connection request ([[S-23 Connections Story|Connections · S19]], [[D-64 A deleted request shows as declined|D-64]]), for Ring invitations. New scope.*
+
+**As a** person invited into a Ring **I want** to delete an invitation I don't want **so that** it leaves my list at once, with nothing to undo.
+
+Acceptance criteria:
+- [ ] A **Delete** (a bin) next to *Join Ring* on the review (s74, S2) and on the invitation card on Shared with me (s17, S1). It asks first: **"Delete this invitation?"** · "It leaves your list. {owner} will see it wasn't accepted." · **Delete**.
+- [ ] Delete leaves my list **at once, with no undo**, unlike *Decline* on the card, whose "Undo · 5" stays as it is (S2).
+- [ ] **For the owner, and whoever sent it, it is the same as a decline:** the invitation reads declined in **Invited · N** (S6), never why, and they may invite me again (S2).
+- [ ] It is the decline call, `POST /rings/invitations/:id/decline` (exists, [[BD-17 Ring Invitations & Join Backend Delivery|BD-17]]), made at once without the phone's undo hold; the invitation becomes `DECLINED`, with no new status. No backend change.
+- [ ] An invitation that is no longer valid keeps its *Dismiss* only (S1); there is nothing to delete on the server.
+- [ ] **Join** is unchanged: accepting still shows **one** of my own Rings to the Ring's members, chosen on the "Your card in <Ring>" step (S10, [[D-34 A member shows one of their own Rings|D-34]] stands; decided again 2026-12-21, no new card).
+- [ ] The invitation card on Home has no Delete: its *Join* opens the review (S2), where Delete is.
+
 ## States and motion the design asks for
 
 - States: invitation pending, accepted, declined, withdrawn, expired, no longer valid; code idle, checking, refused; request sent, declined; owner's Invited and Waiting lists; join codes active, off, ended, used up, at the limit of 10; Show as QR; "Your card in <Ring>" picking, saved.
@@ -259,3 +274,5 @@ Left by those decisions, none blocking:
 - 2026-11-11 · flagged [[D-32 Several join codes per Ring]]: the codes now live on the Ring's People tab (S7), not under Edit Ring → Joining
 - 2026-11-12 · `tickets/pm/M-03-shared-rings/F-17-ring-invitations/S-33-app-778d9b4` · S1: "· N people" only when the Ring lets members see each other (the server sends memberCount only then), the stale "always null" line goes; S2: Join and Decline on the invitation card (owner with !pinname, "Invited by …", "Access until / from …", Decline "Undo · 5" before it is sent, tapping the card opens s74, Home's Join opens s74), decided by Omar Fostok 2026-11-11, app 778d9b4
 - 2026-11-12 · flagged [[FR-17 Ring Invitations & Join Frontend Requirements]]: S2 Join and Decline on the s17 invitation card, S1 "· N people" only with memberCount
+- 2026-12-21 · `tickets/pm/M-03-shared-rings/F-17-ring-invitations/S-33-delete-invitation` · **S13 Delete an invitation** added (app-ready plan item 15): a Delete next to Join on s74 and on the s17 card, asks first, no undo, the decline call made at once; the owner sees it as declined; Join still shows one of my Rings (D-34 stands). New scope, waiting on product approval; no backend change
+- 2026-12-21 · flagged [[FR-17 Ring Invitations & Join Frontend Requirements]]: S13 Delete an invitation: a Delete next to Join on s74 and on the s17 card, a confirm, no undo, the decline call (POST /rings/invitations/:id/decline) sent at once; new scope, waiting on product approval; no backend change

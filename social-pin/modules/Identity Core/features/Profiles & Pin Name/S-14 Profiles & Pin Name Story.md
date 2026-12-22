@@ -11,7 +11,7 @@ approvedAt: 2026-10-29
 owner: "Omar Fostok"
 related: ["D-02 One main profile every Ring starts from", "D-05 Inherit per field, copy without members", "D-06 Yearly rename, old name freed, case-insensitive", "ND-22 Public web page by Pin name", "D-22 The public page only says the Pin exists", "S-01 Account Story", "S-08 Onboarding Imports Story", "S-17 Ring Projection Story", "S-19 View As & Pin Views Story", "S-89 Gemma AI Story", "F-18 Badge & QR"]
 created: 2026-10-18
-updated: 2026-11-09
+updated: 2026-12-21
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -117,6 +117,7 @@ Acceptance criteria:
 - [ ] The photo is uploaded with `POST /files` first and sent as its file id; until [[ND-16 Viewer access to file bytes]] is decided and served it shows as initials everywhere.
 - [ ] A failure here never undoes the account: the values are kept on the phone and sent again on the next launch, or edited in the profile editor.
 - [ ] Imports fill the same fields ([[S-08 Onboarding Imports Story|Onboarding Imports · S7]], [[S-08 Onboarding Imports Story|Onboarding Imports · S8]]): not available yet.
+- [ ] **Checked 2026-12-21 (sign-up round, design v2):** *Profile basics* is no longer one screen. It is split into one step per question ([[S-02 Auth & Sign-up Story|Auth & Sign-up · S7]]): **Name** before the Pin name (required, sent as `fullName` with `complete-registration`), then, after the Pin is created, **Photo**, **Job title**, **Company** and **City**, each skippable. The rules above hold unchanged for those four: they are still sent by the app's `ProfileBasicsSender` right after registration, `POST /files` then `PATCH /profiles/:id`, a field left empty is not sent, and a failure keeps them on the phone and sends them again. **Job title** fills `headline`, the field the headline on *Profile basics* filled; **City** fills `location`. An import prefills the same steps ([[S-08 Onboarding Imports Story|Onboarding Imports · S9]]). No backend change.
 
 ### S10 · See and change my main profile (the profile editor, from the Me header, [[Screen Index#s68|s68]])
 
@@ -187,6 +188,7 @@ Acceptance criteria:
 - Whether a Ring may change **role** was not asked; until product says otherwise it follows headline (D-02, *Still open*).
 - D-06 left open whether the year starts at sign-up or at the first rename; this story takes the natural reading (first rename free). Product can say otherwise before S12 is built.
 - Which main-profile fields an import may overwrite without asking is [[F-05 Onboarding Imports]]' story to say.
+- The sign-up **Job title** step fills `headline`, as *Profile basics* did (S9, 2026-12-21). Whether it should fill **role** instead, since the step asks for a job title, was not asked; until product says otherwise it stays `headline`, so nothing the app sends changes.
 - **Public web page by Pin name** (`socialpin.me/<pinName>`): decided 2026-11-05 in [[D-22 The public page only says the Pin exists]] (option 2 of [[ND-22 Public web page by Pin name]]): the name and the Pin name only, D-06 kept after a rename, built by the frontend on `socialpin.me`. The page is new scope for this story: a part to write and have approved before it is built.
 - **Several profiles per account** (Personal, Professional, Business) and choosing the default: later, not in v1. The backend supports it (`POST /profiles`, `POST /profiles/:id/default`, `DELETE /profiles/:id`, 409 `E_PROFILE_03`); the app uses the default profile only. A business identity is a company ([[F-15 Companies]], s63), not a second profile.
 - **The nickname on Rings**: shown to every Ring by default, or only to Rings that switch it on (like the sensitive fields)? Until product says otherwise, it follows the main profile like the bio: shown unless a Ring changes it. For the designer, with S3.
@@ -196,3 +198,5 @@ Acceptance criteria:
 
 - 2026-11-09 · `tickets/pm/M-01-identity/F-07-profiles/S-14-clear-hides-first` · S4: Clear on a private field first hides it on every Ring, then clears the value; decided by Omar Fostok, the story stays approved
 - 2026-11-09 · flagged [[FR-07 Profiles & Pin Name Frontend Requirements]] and [[FD-09 Profiles & Pin Name Frontend Delivery]]: S4 Clear on a private field first turns it off on every Ring that shows it, then sends null
+- 2026-12-21 · `tickets/pm/M-01-identity/F-07-profiles/S-14-sign-up-round` · S9 checked for the sign-up round (APP_READY_PLAN, design v2): *Profile basics* is split into the Name step (before the Pin name) and Photo, Job title, Company, City (after it, each skippable); still sent by `ProfileBasicsSender` after registration; Job title fills `headline`, City `location`. An open question added: `headline` or `role` for Job title. The rules of S9 are unchanged, so the story stays approved; no backend change
+- 2026-12-21 · flagged [[FR-07 Profiles & Pin Name Frontend Requirements]]: S9 checked: Profile basics split into Name (before the Pin) and Photo, Job title, Company, City (after it, skippable); still sent by ProfileBasicsSender; Job title fills headline, City location; no rule change
