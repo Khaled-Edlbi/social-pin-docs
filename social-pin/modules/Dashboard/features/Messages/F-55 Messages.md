@@ -18,7 +18,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-128 Messages Story|Story]] · [[Messages Frontend Requirements|Frontend Requirements]] · [[Messages Backend Delivery|Backend Delivery]] · [[Messages Backend Integration|Backend Integration]] · [[Messages Frontend Delivery|Frontend Delivery]] · [[Messages QA Backend|QA Backend]] · [[Messages QA Frontend|QA Frontend]]
+**Layers:** [[S-128 Messages Story|Story]] · [[FR-54 Messages Frontend Requirements|Frontend Requirements]] · [[Messages Backend Delivery|Backend Delivery]] · [[Messages Backend Integration|Backend Integration]] · [[Messages Frontend Delivery|Frontend Delivery]] · [[Messages QA Backend|QA Backend]] · [[Messages QA Frontend|QA Frontend]]
 
 Everything an event sends to people, **by email only** ([[D-71 Event messages go by email only]]): no push, no text messages. By default the event sends the **confirmation** and **reminders one day and one hour before** it opens; the organizer can change the reminders, edit the automatic messages (confirmation, pending approval, waitlist, declined), **send emails** to everyone or to a group (a ticket level, checked in, not checked in) and schedule a thank-you after the event. When the date, time or venue changes, registered people are told automatically. Reminders go only before the opening, so an event with no end date gets none after it ([[D-68 An event may have no end date]]). Today the event sends nothing.
 

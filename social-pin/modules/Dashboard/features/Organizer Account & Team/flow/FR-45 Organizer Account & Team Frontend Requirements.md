@@ -3,7 +3,7 @@ id: FR-45
 type: frontend-requirements
 module: dashboard
 feature: organizer-account
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -11,26 +11,22 @@ approvedAt: 2026-12-04
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-119 Organizer Account & Team Story", "F-02 Auth & Sign-up", "S-02 Auth & Sign-up Story", "D-01 Code-only login", "D-42 An organizer is an approved company", "F-15 Companies", "FR-43 Operator Panel Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-50 Check-in Frontend Requirements", "Frontend Contract"]
+related: ["D-75 Three team roles across all company events", "S-119 Organizer Account & Team Story", "F-02 Auth & Sign-up", "S-02 Auth & Sign-up Story", "D-01 Code-only login", "D-42 An organizer is an approved company", "F-15 Companies", "FR-43 Operator Panel Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-50 Check-in Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-05
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+updated: 2026-12-22
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Organizer Account & Team · Frontend Requirements
 
-> ⚠ Affected by [[S-119 Organizer Account & Team Story]] (2026-12-22): 22 Dec decisions: S8-S12 later; the MVP keeps the three roles of S6 (D-75). For /frontend
-
-> ⚠ Affected by [[D-75 Three team roles across all company events]] (2026-12-22): three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
-
-> ⚠ Affected by [[S-119 Organizer Account & Team Story]] (2026-12-09): S8-S12 added (roles built from modules, per-event roles, sensitive actions, an owner per module, the event's activity log); the story is back to draft. For /frontend
-
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S7 approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the organize request) and the organizer's events team need, and whether each need is met today. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start); they have no ids in [[Screen Index]], so each section links its artboard. Code sign-in exists ([[F-02 Auth & Sign-up]]); everything after it does not.
+
+**Since 2026-12-22** (the story approved by Omar Fostok): the team has the three roles of S6, **Owner, Staff and Door scanner, one per person across all the company's events** ([[D-75 Three team roles across all company events]]). S8 to S12 (roles built from modules, a role for chosen events, sensitive actions, an owner per module, the event's activity log) are **later**: this list asks nothing for them.
 
 ## Per screen
 
@@ -82,7 +78,7 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 | Send (or send again) an organize request with an optional note | `POST /businesses/:id/organizer-request` `{ note }` | ✅ | S5, [[D-42 An organizer is an approved company]] |
 | The events team of a company | `GET /businesses/:id/events-team` | ✅ | S6 |
 | Members of the company not on the team | `GET /businesses/:id/events-team/candidates` | ✅ | S6 |
-| Add a member to the team with a role; change a role; remove | `POST /businesses/:id/events-team`, `PATCH` / `DELETE /businesses/:id/events-team/:userId` | ✅ staff only; the door scanner role waits on [[S-124 Check-in Story\|S-124]] | S6 |
+| Add a member to the team with a role; change a role; remove | `POST /businesses/:id/events-team`, `PATCH` / `DELETE /businesses/:id/events-team/:userId` | ✅ staff only; ❌ the **door scanner** role, now decided as a team role across all the company's events ([[D-75 Three team roles across all company events\|D-75]]) | S6 |
 | "Last here" per team member (and the door for a scanner) | `lastHereAt` on the team members | ❌ returned but always null until check-in writes it; the door is not returned | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
 
 ## Behaviour expectations
@@ -93,7 +89,7 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 - Refetch: the workspaces list on every sign-in and on opening the chooser; the request state on opening S5; the team after every change.
 - Caching keys: `me`, `me:workspaces`, `company:{id}:organize-request`, `company:{id}:team`, `company:{id}:members:not-on-team`.
 - Pagination / ordering: the team and the members to add are short lists (owner first, then by name); unpaged unless the backend says otherwise.
-- Role-aware UI: Team only for the owner; a door scanner lands on Check-in and sees nothing else (S6, S7). The server refuses on its own.
+- Role-aware UI: Team only for the owner; a door scanner lands on Check-in and sees nothing else (S6, S7). The server refuses on its own. A role holds on every event of the company; there is no per-event role to show (D-75).
 
 ## Error states the UI must handle
 
@@ -113,8 +109,9 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-119 Organizer Account & Team Story|S-119]]: what the request asks for beyond the note ([[D-42 An organizer is an approved company]]); how the chooser offers a company that does not organize yet; whether the door scanner role is the `EVENT_SCANNER` grant of [[FR-43 Operator Panel Frontend Requirements|FR-43]] or a team role of its own (the team rows above are written for a team role).
+- No decision card. Open questions on [[S-119 Organizer Account & Team Story|S-119]]: what the request asks for beyond the note ([[D-42 An organizer is an approved company]]); how the chooser offers a company that does not organize yet; the door scanner is a **team role**, one per person across all the company's events ([[D-75 Three team roles across all company events]]), not a per-event grant; whether the backend reuses the `EVENT_SCANNER` grant of [[FR-43 Operator Panel Frontend Requirements|FR-43]] underneath is its choice, as long as the team rows above return it as a role. S10 and S11 have no rows: later with S8 (D-75, still open there).
 
 ## Sign-off
 
-- Approved by: khaled · on: 2026-12-04
+- Approved by: khaled · on: 2026-12-04 (S1–S7 as written then)
+- 2026-12-22 · set 📨 ready again by the frontend: the door scanner role as a team role across all the company's events (D-75); S8–S12 later; waiting on the backend's review
