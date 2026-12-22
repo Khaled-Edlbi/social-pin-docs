@@ -3,6 +3,7 @@ id: F-52
 type: feature
 module: dashboard
 feature: event-settings
+release: mvp
 screens: []
 owner: "khaled"
 depends: ["F-46 Event Setup & Publishing"]
@@ -10,12 +11,12 @@ affects: ["F-45 Organizer Account & Team", "F-47 Tickets & Registration", "F-48 
 related: ["F-22 Events Before", "F-44 Organizers & Events Oversight"]
 created: 2026-12-09
 updated: 2026-12-22
-tags: [feature, module/dashboard]
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Event Settings & Templates
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Event Settings & Templates Story|Story]] · [[Event Settings & Templates Frontend Requirements|Frontend Requirements]] · [[Event Settings & Templates Backend Delivery|Backend Delivery]] · [[Event Settings & Templates Backend Integration|Backend Integration]] · [[Event Settings & Templates Frontend Delivery|Frontend Delivery]] · [[Event Settings & Templates QA Backend|QA Backend]] · [[Event Settings & Templates QA Frontend|QA Frontend]]
 

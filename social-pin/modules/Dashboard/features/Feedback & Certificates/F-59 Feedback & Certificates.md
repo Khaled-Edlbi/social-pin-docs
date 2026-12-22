@@ -3,19 +3,20 @@ id: F-59
 type: feature
 module: dashboard
 feature: feedback-certificates
+release: later
 screens: []
 owner: "khaled"
 depends: ["F-50 Check-in", "F-25 Post-Event"]
 affects: ["F-51 Event Analytics & Reports"]
 related: ["F-55 Messages", "F-46 Event Setup & Publishing", "F-53 Event Page & Sharing"]
 created: 2026-12-09
-updated: 2026-12-09
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/later]
 ---
 
 # Feedback & Certificates
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** Later · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Feedback & Certificates Story|Story]] · [[Feedback & Certificates Frontend Requirements|Frontend Requirements]] · [[Feedback & Certificates Backend Delivery|Backend Delivery]] · [[Feedback & Certificates Backend Integration|Backend Integration]] · [[Feedback & Certificates Frontend Delivery|Frontend Delivery]] · [[Feedback & Certificates QA Backend|QA Backend]] · [[Feedback & Certificates QA Frontend|QA Frontend]]
 

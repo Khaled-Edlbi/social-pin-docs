@@ -3,19 +3,20 @@ id: F-60
 type: feature
 module: dashboard
 feature: exhibitor-workspace
+release: mvp
 screens: []
 owner: "khaled"
 depends: ["F-49 Exhibitors & Booths", "F-24 Exhibitor", "F-15 Companies", "F-45 Organizer Account & Team"]
 affects: ["F-49 Exhibitors & Booths"]
 related: ["F-23 Events During", "F-56 Activities", "F-58 Meeting Settings"]
 created: 2026-12-09
-updated: 2026-12-09
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Exhibitor Workspace
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Exhibitor Workspace Story|Story]] · [[Exhibitor Workspace Frontend Requirements|Frontend Requirements]] · [[Exhibitor Workspace Backend Delivery|Backend Delivery]] · [[Exhibitor Workspace Backend Integration|Backend Integration]] · [[Exhibitor Workspace Frontend Delivery|Frontend Delivery]] · [[Exhibitor Workspace QA Backend|QA Backend]] · [[Exhibitor Workspace QA Frontend|QA Frontend]]
 

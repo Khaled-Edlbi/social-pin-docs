@@ -3,19 +3,20 @@ id: F-50
 type: feature
 module: dashboard
 feature: check-in
+release: mvp
 screens: []
 owner: "Omar Fostok"
 depends: ["F-48 Attendees", "F-23 Events During"]
 affects: ["F-51 Event Analytics & Reports"]
 related: ["F-45 Organizer Account & Team"]
 created: 2026-11-30
-updated: 2026-11-30
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Check-in
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-124 Check-in Story|Story]] · [[FR-50 Check-in Frontend Requirements|Frontend Requirements]] · [[BD-50 Check-in Backend Delivery|Backend Delivery]] · [[Check-in Backend Integration|Backend Integration]] · [[Check-in Frontend Delivery|Frontend Delivery]] · [[Check-in QA Backend|QA Backend]] · [[Check-in QA Frontend|QA Frontend]]
 

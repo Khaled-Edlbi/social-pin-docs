@@ -140253,7 +140253,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:attendees",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:attendees"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -140279,7 +140281,7 @@
         "backend-delivery:check-in",
         "backend-delivery:event-analytics"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -140688,7 +140690,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:check-in",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:check-in"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -140713,7 +140717,7 @@
         "decision:D-52",
         "backend-delivery:event-analytics"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -142081,7 +142085,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:event-analytics",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-analytics"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -142113,7 +142119,7 @@
         "frontend-delivery:post-event",
         "qa-backend:post-event"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -142422,7 +142428,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:event-setup",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-setup"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -142454,7 +142462,7 @@
         "frontend-delivery:events-before",
         "qa-backend:events-before"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -143062,7 +143070,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:exhibitors-booths",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:exhibitors-booths"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -143094,7 +143104,7 @@
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -143805,7 +143815,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:organizer-account",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizer-account"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -143864,7 +143876,7 @@
         "backend-delivery:delegated-admins",
         "qa-backend:delegated-admins"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -145675,7 +145687,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:tickets-registration",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:tickets-registration"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -145701,7 +145715,7 @@
         "backend-delivery:payments",
         "backend-delivery:events-before"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -149466,7 +149480,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-integration:organizer-account",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizer-account"
+      },
       "kind": "backend-integration",
       "label": "Backend Integration",
       "labels": [],
@@ -149517,7 +149533,7 @@
         "qa-frontend:companies",
         "project:auth-model"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -157196,7 +157212,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "later",
       "resolution": null,
       "rollup": {
         "missing": 7
@@ -157207,12 +157223,13 @@
       "summary": "Optional things to do next to the main agenda, which attendees book or skip. Four kinds: a group activity (one time, one room, limited seats: a workshop, a roundtable), one-to-one slots (a host…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/later"
       ],
       "task": null,
       "title": "F-56 Activities",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:app-shell": {
       "affects": [],
@@ -157350,7 +157367,7 @@
         "feature:messages",
         "story:payments"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -157366,12 +157383,13 @@
       "summary": "The organizer's list of the people coming to an event. Each attendee shows only what they gave at registration, their payment status and whether they have checked in. From here the organizer gives…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-48 Attendees",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "feature:audit-log": {
       "affects": [],
@@ -157704,7 +157722,7 @@
         "feature:event-settings",
         "feature:feedback-certificates"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -157720,12 +157738,13 @@
       "summary": "At the door, the organizer's door scanners scan each attendee's event pass, the 60-second rotating code the app shows (F-23 Events During, s56), and let them in. The organizer watches live counts…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-50 Check-in",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:cleanup-jobs": {
       "affects": [],
@@ -158653,7 +158672,7 @@
         "backend-delivery:exhibitor",
         "story:exhibitor"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -158669,12 +158688,13 @@
       "summary": "How an event went, for its organizer: registrations, attendance, the activity at the event in aggregate, the leads each exhibitor collected, and the post-event report. Everything here is a count;…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-51 Event Analytics & Reports",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:event-page": {
       "affects": [
@@ -158733,7 +158753,7 @@
         "project:spec-map",
         "feature:feedback-certificates"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "decided": 1,
@@ -158746,7 +158766,8 @@
       "summary": "The organizer shapes the page people see for the event and gets a link to share it. The app already shows an event page, with its agenda and speakers (F-22 Events Before), and the organizer can…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-53 Event Page & Sharing",
@@ -158923,7 +158944,7 @@
         "feature:meeting-settings",
         "feature:messages"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "decided": 3,
@@ -158936,7 +158957,8 @@
       "summary": "The core of the dynamic event model: it lets one Organizer Workspace fit every kind of event instead of one fixed flow. An organizer picks a template for the kind of event (meetup, workshop,…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-52 Event Settings & Templates",
@@ -159013,7 +159035,7 @@
         "frontend-requirements:events-during",
         "story:events-during"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -159029,7 +159051,8 @@
       "summary": "An approved organizer's team creates an event: its details, venue, dates, agenda and speakers. The event moves through draft, published and ended; only a published event is seen by people in the…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-46 Event Setup & Publishing",
@@ -159387,7 +159410,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "decided": 1,
@@ -159400,12 +159423,13 @@
       "summary": "The web area where an exhibiting company does its heavy setup. A company signs in to the same Dashboard, picks itself in the same workspace chooser (F-45 Organizer Account & Team) and finds an…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-60 Exhibitor Workspace",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:exhibitors-booths": {
       "affects": [
@@ -159476,7 +159500,7 @@
         "frontend-requirements:exhibitor",
         "story:exhibitor"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -159492,12 +159516,13 @@
       "summary": "The organizer brings exhibitors to an event: invites exhibitor companies, assigns their booths, draws the floor map, approves what each exhibitor puts in the catalogue, and sets up the lounges.…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-49 Exhibitors & Booths",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:feedback-certificates": {
       "affects": [
@@ -159555,7 +159580,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "later",
       "resolution": null,
       "rollup": {
         "missing": 7
@@ -159566,12 +159591,13 @@
       "summary": "What happens after the event ends, for the people who came. The organizer sends an event survey and per-session ratings and reads the results as counts and averages, issues certificates of…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/later"
       ],
       "task": null,
       "title": "F-59 Feedback & Certificates",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:files": {
       "affects": [],
@@ -159960,7 +159986,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "later",
       "resolution": null,
       "rollup": {
         "missing": 7
@@ -159971,12 +159997,13 @@
       "summary": "The organizer's control over the meetings people book at an event. The app already lets visitors and exhibitors book time slots, each with a temporary meeting Ring (F-26 Meetings); the Dashboard…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/later"
       ],
       "task": null,
       "title": "F-58 Meeting Settings",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:meetings": {
       "affects": [],
@@ -160119,7 +160146,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "decided": 2,
@@ -160132,7 +160159,8 @@
       "summary": "Everything an event sends to people. The organizer edits the automatic messages (confirmation, pending approval, waitlist, declined), schedules reminders before the event (a week, a day, an hour),…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-55 Messages",
@@ -160445,7 +160473,7 @@
         "story:companies",
         "story:delegated-admins"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -160462,12 +160490,13 @@
       "summary": "The way into the Organizer Workspace. A company owner turns on \"Organize events\" for their company and signs in to the Dashboard with the same Social Pin account they use in the app; there is no…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-45 Organizer Account & Team",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:organizers-oversight": {
       "affects": [
@@ -161040,7 +161069,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "later",
       "resolution": null,
       "rollup": {
         "missing": 7
@@ -161051,12 +161080,13 @@
       "summary": "Tools to bring people to an event and see what worked. The organizer creates promo codes (a percentage or a fixed discount, with a limit and an end date), makes a tracking link per channel and…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/later"
       ],
       "task": null,
       "title": "F-54 Promotion",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:ring-access": {
       "affects": [],
@@ -161620,7 +161650,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": null,
+      "release": "later",
       "resolution": null,
       "rollup": {
         "missing": 7
@@ -161631,12 +161661,13 @@
       "summary": "Companies that pay for visibility without needing a booth. The organizer defines tiers (Gold, Silver …) with a price and what each includes, and places sponsor logos by tier on the event page, in…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/later"
       ],
       "task": null,
       "title": "F-57 Sponsors",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "feature:subscription": {
       "affects": [],
@@ -161786,7 +161817,7 @@
         "frontend-requirements:events-before",
         "story:events-before"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -161802,12 +161833,13 @@
       "summary": "The organizer decides how people get into an event: free tickets (RSVP) and paid levels and packages, their prices, the capacity of each and when it is sold out, and the questions people answer…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-47 Tickets & Registration",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:view-as": {
       "affects": [],
@@ -167120,7 +167152,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:attendees",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:attendees"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -167157,7 +167191,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -167524,7 +167558,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:check-in",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:check-in"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -167559,7 +167595,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -169073,7 +169109,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:event-analytics",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-analytics"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -169111,7 +169149,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -169376,7 +169414,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:event-setup",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-setup"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -169412,7 +169452,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -169890,7 +169930,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:exhibitors-booths",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:exhibitors-booths"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -169928,7 +169970,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -170823,7 +170865,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:organizer-account",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizer-account"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -170876,7 +170920,7 @@
         "qa-frontend:companies",
         "project:auth-model"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -172902,7 +172946,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:tickets-registration",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:tickets-registration"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -172940,7 +172986,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -191253,7 +191299,7 @@
           "done": 2,
           "id": "mvp",
           "partial": 0,
-          "total": 28
+          "total": 39
         },
         {
           "done": 0,
@@ -191265,13 +191311,13 @@
           "done": 0,
           "id": "later",
           "partial": 0,
-          "total": 0
+          "total": 5
         },
         {
           "done": 0,
           "id": null,
           "partial": 0,
-          "total": 29
+          "total": 13
         }
       ],
       "rollup": {
@@ -191531,7 +191577,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:attendees",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:attendees"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -191559,7 +191607,7 @@
         "story:check-in",
         "story:event-analytics"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -191933,7 +191981,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:check-in",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:check-in"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -191958,7 +192008,7 @@
         "story:organizer-account",
         "story:event-analytics"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -193098,7 +193148,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:event-analytics",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-analytics"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -193127,7 +193179,7 @@
         "feature:post-event",
         "feature:meetings"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -193348,7 +193400,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:event-setup",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-setup"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -193375,7 +193429,7 @@
         "story:exhibitors-booths",
         "story:tickets-registration"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -193718,7 +193772,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:exhibitors-booths",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:exhibitors-booths"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -193744,7 +193800,7 @@
         "story:event-setup",
         "feature:exhibitor"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -194489,7 +194545,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:organizer-account",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizer-account"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -194535,7 +194593,7 @@
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -195966,7 +196024,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:tickets-registration",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:tickets-registration"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -195995,7 +196055,7 @@
         "feature:payments",
         "decision:D-54"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],

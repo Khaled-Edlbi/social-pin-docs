@@ -3,19 +3,20 @@ id: F-54
 type: feature
 module: dashboard
 feature: promotion
+release: later
 screens: []
 owner: "khaled"
 depends: ["F-47 Tickets & Registration"]
 affects: ["F-51 Event Analytics & Reports"]
 related: ["F-53 Event Page & Sharing", "F-27 Payments & Orders"]
 created: 2026-12-09
-updated: 2026-12-09
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/later]
 ---
 
 # Promotion
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** Later · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Promotion Story|Story]] · [[Promotion Frontend Requirements|Frontend Requirements]] · [[Promotion Backend Delivery|Backend Delivery]] · [[Promotion Backend Integration|Backend Integration]] · [[Promotion Frontend Delivery|Frontend Delivery]] · [[Promotion QA Backend|QA Backend]] · [[Promotion QA Frontend|QA Frontend]]
 

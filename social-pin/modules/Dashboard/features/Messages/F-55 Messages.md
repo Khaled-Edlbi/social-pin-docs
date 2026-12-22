@@ -3,6 +3,7 @@ id: F-55
 type: feature
 module: dashboard
 feature: messages
+release: mvp
 screens: []
 owner: "khaled"
 depends: ["F-48 Attendees", "F-39 Notifications"]
@@ -10,12 +11,12 @@ affects: []
 related: ["F-52 Event Settings & Templates", "F-59 Feedback & Certificates", "F-45 Organizer Account & Team"]
 created: 2026-12-09
 updated: 2026-12-22
-tags: [feature, module/dashboard]
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Messages
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Messages Story|Story]] · [[Messages Frontend Requirements|Frontend Requirements]] · [[Messages Backend Delivery|Backend Delivery]] · [[Messages Backend Integration|Backend Integration]] · [[Messages Frontend Delivery|Frontend Delivery]] · [[Messages QA Backend|QA Backend]] · [[Messages QA Frontend|QA Frontend]]
 

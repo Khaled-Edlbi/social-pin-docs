@@ -3,6 +3,7 @@ id: F-53
 type: feature
 module: dashboard
 feature: event-page
+release: mvp
 screens: []
 owner: "khaled"
 depends: ["F-46 Event Setup & Publishing", "F-22 Events Before"]
@@ -10,12 +11,12 @@ affects: ["F-22 Events Before"]
 related: ["F-52 Event Settings & Templates", "F-57 Sponsors", "F-54 Promotion"]
 created: 2026-12-09
 updated: 2026-12-22
-tags: [feature, module/dashboard]
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Event Page & Sharing
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Event Page & Sharing Story|Story]] · [[Event Page & Sharing Frontend Requirements|Frontend Requirements]] · [[Event Page & Sharing Backend Delivery|Backend Delivery]] · [[Event Page & Sharing Backend Integration|Backend Integration]] · [[Event Page & Sharing Frontend Delivery|Frontend Delivery]] · [[Event Page & Sharing QA Backend|QA Backend]] · [[Event Page & Sharing QA Frontend|QA Frontend]]
 
