@@ -3,7 +3,7 @@ id: FR-48
 type: frontend-requirements
 module: dashboard
 feature: attendees
-status: ready
+status: draft
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,14 +15,14 @@ related: ["S-122 Attendees Story", "D-69 One registration form for every event",
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/draft, module/dashboard, layer/frontend]
 ---
 
 # Attendees · Frontend Requirements
 
 > Blocked by default until [[S-122 Attendees Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-48 Attendees]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-122 and D-54 (what a refund does, Free RSVP, the Event Ring at check-in; approved 2026-12-22 by Omar Fostok; S1–S7 first approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
+**Feature:** [[F-48 Attendees]] · **Status:** Draft, sent back 2026-12-22 by the backend (what is missing: *Sign-off*); brought to the approved S-122 and D-54 (what a refund does, Free RSVP, the Event Ring at check-in; approved 2026-12-22 by Omar Fostok; S1–S7 first approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's attendee list, its panel, free tickets, invitations, the CSV, the refund and the guest-list states need, and whether each need is met today. The screens are Organizer · Attendees, People dialogs and the empty state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S8, S9, S10 and S13 have no screen drawn yet, so their sections follow the story. Every row carries only what the attendee gave at registration, their payment and their check-in ([[D-43 An organizer sees only what the attendee gave at registration]]). Nothing here exists yet.
 
@@ -137,3 +137,4 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 - Approved by: khaled · on: 2026-12-04 (S1–S7 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: the fixed form's answers (D-69), correcting answers, S8 approval queue, S9 waitlist, S10 invite-only guest list, S13 an open event's count; waiting on the backend's review
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-122 and D-54: S6 a refund cancels the registration and pass, removes the person from the Event Ring, tells them by email and in the app, frees the licence place; S8 Free RSVP confirms and emails the people waiting; S13 the Event Ring at check-in; the open questions answered; the S-122 and D-54 flags cleared; waiting on the backend's review
+- 2026-12-22 · sent back to `draft` by the backend. For `/frontend`, against S-122: **(1) S8** says a person approved or declined "is told in the app"; this list says "by email" only: ask for both, as S6 does, or have `/pm` change the story. **(2) S10** "Only someone on the list can register; anyone else who opens the event is told it is by invitation" is missing: add the refusal and its error. **(3)** name the list that owns the attendee's side: asking to join (S8), joining the waitlist and taking an offered seat (S9), registering as a guest or plus-one or declining (S10), tapping I'm interested (S13); neither this list nor FR-22 asks for them · `/backend`

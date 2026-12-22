@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Licences · User Story
 
+> ⚠ Affected by [[BD-52 Licences Backend Delivery]] (2026-12-22): S3 refuses to create an event at the event limit, while S-120 S2 always allows a draft and D-78 puts the limit on publishing: which one? Held until answered. For /pm
+
 **Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S1–S3, S9 and S11 brought to the owner's answers 2026-12-22) · **Frontend Requirements:** [[FR-55 Licences Frontend Requirements]] · **Backend Integration:** [[Licences Backend Integration]] · **Verified by:** [[Licences QA Backend]], [[Licences QA Frontend]]
 
 A company runs events under one **Events manager licence** ([[D-78 Licences in the first release]]). The licence is the company's, runs for a year, and sets how many events, attendees and exhibitors it may have. It **replaces asking to organize**: the company owner asks for a licence with a plan and the business details, and can start drafts at once; **publishing and payouts wait until Social Pin staff verify the business**. In the first release the **super admin grants the licence by hand**, with a reason kept in the audit trail, and **payment happens outside the app**; buying online comes with Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The screens are Start · Buy a licence (OrgLicenceBuy) and Organizer · Licence (OrgLicence) on the Organizer Workspace page, and Admin Console · Licences (AdminLicences), in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: TechSummit Ltd, Zaatar Go, Kite AI). No backend route exists for any of it yet.

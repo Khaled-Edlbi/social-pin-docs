@@ -3,10 +3,10 @@ id: FR-53
 type: frontend-requirements
 module: dashboard
 feature: event-page
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-127 Event Page & Sharing Story", "D-72 The app builds the event pag
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Page & Sharing · Frontend Requirements
 
 > Blocked by default until [[S-127 Event Page & Sharing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-53 Event Page & Sharing]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-127 and D-72 (the Sub-events part, no vouchers, the organizer's own link, the backend's web page; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-127 Event Page & Sharing Story]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]]
+**Feature:** [[F-53 Event Page & Sharing]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-127 and D-72 (the Sub-events part, no vouchers, the organizer's own link, the backend's web page; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-127 Event Page & Sharing Story]] · **Backend Integration:** [[Event Page & Sharing Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's view of the event page, its links and its preview need, and whether each need is met today. The screen is Organizer · Event page on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); it has no id in [[Screen Index]]. **The app builds the page** from the event's details, agenda, speakers and exhibitors ([[D-72 The app builds the event page]]): there is no page editor, so nothing on this screen is saved except through the screens it links to. The app's event page is [[F-22 Events Before]]'s (s48, s49). Nothing here exists yet, and there is no web page for an event.
 
@@ -89,3 +89,4 @@ Written by the **frontend** team, read by the backend: what the organizer's view
 - Approved by: — · on: —
 - 2026-12-22 · still 📨 ready: S4 registration stays in the app, the web page hands off (D-72); a linked speaker shows their own profile, the talk title stays (D-70); the D-72 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-127 and D-72: S1 the Sub-events part, no vouchers on the page; S2 a private event by link only; S3 the optional link to the organizer's own page; S4 the web page served by the backend, read-only, with Open in app; the S-127 and D-72 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-127 · `/backend`

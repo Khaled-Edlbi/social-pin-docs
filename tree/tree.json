@@ -128,6 +128,7 @@
     "BD-49 Exhibitors & Booths Backend Delivery": "backend-delivery:exhibitors-booths",
     "BD-50 Check-in Backend Delivery": "backend-delivery:check-in",
     "BD-51 Event Analytics & Reports Backend Delivery": "backend-delivery:event-analytics",
+    "BD-52 Licences Backend Delivery": "backend-delivery:licences",
     "BI-01 Account Backend Integration": "backend-integration:account",
     "BI-02 Auth & Sign-up Backend Integration": "backend-integration:auth",
     "BI-03 Files Upload Backend Integration": "backend-integration:files",
@@ -667,6 +668,7 @@
     "BD-49": "backend-delivery:exhibitors-booths",
     "BD-50": "backend-delivery:check-in",
     "BD-51": "backend-delivery:event-analytics",
+    "BD-52": "backend-delivery:licences",
     "BI-01": "backend-integration:account",
     "BI-02": "backend-integration:auth",
     "BI-03": "backend-integration:files",
@@ -4289,6 +4291,26 @@
       ],
       "owner": null
     },
+    "GET /events/:id/check-in/counts": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
+    "GET /events/:id/check-in/scans": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
     "GET /events/:id/exhibitors": {
       "containers": [
         "feature:events-during",
@@ -4867,6 +4889,36 @@
         "frontend-requirements:events-before"
       ],
       "owner": "feature:events-before"
+    },
+    "GET /organizer/check-in/today": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
+    "GET /organizer/events/:eventId/analytics": {
+      "containers": [
+        "feature:event-analytics"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:event-analytics"
+      ],
+      "owner": "feature:event-analytics"
+    },
+    "GET /organizer/payments": {
+      "containers": [
+        "feature:tickets-registration"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:tickets-registration"
+      ],
+      "owner": "feature:tickets-registration"
     },
     "GET /organizer/workspaces": {
       "containers": [
@@ -7800,6 +7852,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:companies",
+        "backend-delivery:licences",
         "backend-delivery:organizer-account",
         "backend-delivery:organizers-oversight",
         "backend-integration:companies",
@@ -7916,6 +7969,16 @@
         "frontend-requirements:pincast"
       ],
       "owner": null
+    },
+    "POST /events/:id/check-in/scans": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
     },
     "POST /events/:id/exhibitors/:exhibitorId/views": {
       "containers": [
@@ -8111,6 +8174,16 @@
         "frontend-requirements:events-before"
       ],
       "owner": "feature:events-before"
+    },
+    "POST /organizer/events/:eventId/levels": {
+      "containers": [
+        "feature:tickets-registration"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:tickets-registration"
+      ],
+      "owner": "feature:tickets-registration"
     },
     "POST /pincasts": {
       "containers": [
@@ -11208,10 +11281,10 @@
     }
   },
   "counts": {
-    "blocked": 26,
+    "blocked": 21,
     "bugs": 36,
     "byKind": {
-      "backend-delivery": 48,
+      "backend-delivery": 49,
       "backend-integration": 25,
       "decision": 76,
       "feature": 60,
@@ -11226,21 +11299,21 @@
       "task": 36
     },
     "byLayer": {
-      "backend": 81,
+      "backend": 82,
       "business": 310,
       "frontend": 86,
       "qa": 32,
       "shared": 10
     },
-    "concepts": 524,
+    "concepts": 531,
     "decisions": 77,
-    "edges": 17302,
+    "edges": 17314,
     "features": 60,
-    "layerNotes": 242,
+    "layerNotes": 243,
     "modules": 9,
-    "notes": 551,
+    "notes": 552,
     "partial": 27,
-    "placeholders": 176,
+    "placeholders": 175,
     "records": 76
   },
   "deadlines": {
@@ -11522,6 +11595,11 @@
       "from": "backend-delivery:exhibitors-booths",
       "kind": "affects",
       "to": "backend-integration:exhibitors-booths"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "affects",
+      "to": "backend-integration:licences"
     },
     {
       "from": "backend-delivery:operator-panel",
@@ -15849,11 +15927,6 @@
       "to": "backend-delivery:audit-log"
     },
     {
-      "from": "frontend-requirements:check-in",
-      "kind": "blocks",
-      "to": "backend-delivery:check-in"
-    },
-    {
       "from": "frontend-requirements:cleanup-jobs",
       "kind": "blocks",
       "to": "backend-delivery:cleanup-jobs"
@@ -15872,31 +15945,6 @@
       "from": "frontend-requirements:e2e-tests",
       "kind": "blocks",
       "to": "backend-delivery:e2e-tests"
-    },
-    {
-      "from": "frontend-requirements:event-analytics",
-      "kind": "blocks",
-      "to": "backend-delivery:event-analytics"
-    },
-    {
-      "from": "frontend-requirements:event-page",
-      "kind": "blocks",
-      "to": "backend-delivery:event-page"
-    },
-    {
-      "from": "frontend-requirements:event-settings",
-      "kind": "blocks",
-      "to": "backend-delivery:event-settings"
-    },
-    {
-      "from": "frontend-requirements:event-setup",
-      "kind": "blocks",
-      "to": "backend-delivery:event-setup"
-    },
-    {
-      "from": "frontend-requirements:exhibitor-workspace",
-      "kind": "blocks",
-      "to": "backend-delivery:exhibitor-workspace"
     },
     {
       "from": "frontend-requirements:exhibitors-booths",
@@ -15919,11 +15967,6 @@
       "to": "backend-delivery:interests"
     },
     {
-      "from": "frontend-requirements:licences",
-      "kind": "blocks",
-      "to": "backend-delivery:licences"
-    },
-    {
       "from": "frontend-requirements:linked-accounts",
       "kind": "blocks",
       "to": "backend-delivery:linked-accounts"
@@ -15939,11 +15982,6 @@
       "to": "backend-delivery:meetings"
     },
     {
-      "from": "frontend-requirements:messages",
-      "kind": "blocks",
-      "to": "backend-delivery:messages"
-    },
-    {
       "from": "frontend-requirements:notifications",
       "kind": "blocks",
       "to": "backend-delivery:notifications"
@@ -15952,11 +15990,6 @@
       "from": "frontend-requirements:onboarding-imports",
       "kind": "blocks",
       "to": "backend-delivery:onboarding-imports"
-    },
-    {
-      "from": "frontend-requirements:operator-panel",
-      "kind": "blocks",
-      "to": "backend-delivery:operator-panel"
     },
     {
       "from": "frontend-requirements:organizers-oversight",
@@ -15974,24 +16007,9 @@
       "to": "backend-delivery:sponsors"
     },
     {
-      "from": "frontend-requirements:sub-events",
-      "kind": "blocks",
-      "to": "backend-delivery:sub-events"
-    },
-    {
       "from": "frontend-requirements:subscription",
       "kind": "blocks",
       "to": "backend-delivery:subscription"
-    },
-    {
-      "from": "frontend-requirements:tickets-registration",
-      "kind": "blocks",
-      "to": "backend-delivery:tickets-registration"
-    },
-    {
-      "from": "frontend-requirements:vouchers",
-      "kind": "blocks",
-      "to": "backend-delivery:vouchers"
     },
     {
       "from": "frontend-requirements:widgets",
@@ -17127,6 +17145,11 @@
       "from": "backend-delivery:exhibitors-booths",
       "kind": "depends",
       "to": "frontend-requirements:exhibitors-booths"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "depends",
+      "to": "frontend-requirements:licences"
     },
     {
       "from": "backend-delivery:operator-panel",
@@ -18754,6 +18777,11 @@
       "to": "backend-delivery:interests"
     },
     {
+      "from": "frontend-requirements:licences",
+      "kind": "flow",
+      "to": "backend-delivery:licences"
+    },
+    {
       "from": "frontend-requirements:linked-accounts",
       "kind": "flow",
       "to": "backend-delivery:linked-accounts"
@@ -19346,7 +19374,7 @@
     {
       "from": "backend-delivery:organizer-account",
       "kind": "pending",
-      "to": "story:check-in"
+      "to": "frontend-requirements:organizer-account"
     },
     {
       "from": "backend-delivery:profiles",
@@ -21448,6 +21476,14 @@
         "GET /businesses/:id",
         "GET /rings/:ringId/members",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "backend-delivery:companies",
+      "kind": "related",
+      "to": "backend-delivery:licences",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -28459,6 +28495,41 @@
       ]
     },
     {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "backend-delivery:event-setup"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "backend-delivery:operator-panel"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "backend-delivery:organizer-account"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "frontend-requirements:licences"
+    },
+    {
+      "from": "backend-delivery:licences",
+      "kind": "related",
+      "to": "story:licences"
+    },
+    {
       "from": "backend-delivery:operator-panel",
       "kind": "related",
       "to": "feature:organizers-oversight"
@@ -35390,6 +35461,14 @@
       "to": "backend-delivery:events-before",
       "via": [
         "GET /rings/:ringId/members"
+      ]
+    },
+    {
+      "from": "backend-integration:companies",
+      "kind": "related",
+      "to": "backend-delivery:licences",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -76682,6 +76761,14 @@
     {
       "from": "qa-backend:companies",
       "kind": "related",
+      "to": "backend-delivery:licences",
+      "via": [
+        "POST /businesses/:id/organizer-request"
+      ]
+    },
+    {
+      "from": "qa-backend:companies",
+      "kind": "related",
       "to": "backend-delivery:organizer-account",
       "via": [
         "E_BUSINESS_01",
@@ -94381,6 +94468,14 @@
       "via": [
         "GET /businesses/:id",
         "POST /businesses/:id/leave"
+      ]
+    },
+    {
+      "from": "qa-frontend:companies",
+      "kind": "related",
+      "to": "backend-delivery:licences",
+      "via": [
+        "POST /businesses/:id/organizer-request"
       ]
     },
     {
@@ -135421,6 +135516,21 @@
       "to": "feature:cleanup-jobs"
     },
     {
+      "from": "backend-delivery:check-in",
+      "kind": "wikilink",
+      "to": "decision:D-73"
+    },
+    {
+      "from": "backend-delivery:check-in",
+      "kind": "wikilink",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "backend-delivery:check-in",
+      "kind": "wikilink",
+      "to": "feature:event-settings"
+    },
+    {
       "from": "backend-delivery:cleanup-jobs",
       "kind": "wikilink",
       "to": "frontend-requirements:cleanup-jobs"
@@ -135499,6 +135609,21 @@
       "from": "backend-delivery:error-contract",
       "kind": "wikilink",
       "to": "project:api-conventions"
+    },
+    {
+      "from": "backend-delivery:event-analytics",
+      "kind": "wikilink",
+      "to": "backend-delivery:payments"
+    },
+    {
+      "from": "backend-delivery:event-analytics",
+      "kind": "wikilink",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "backend-delivery:event-analytics",
+      "kind": "wikilink",
+      "to": "feature:event-settings"
     },
     {
       "from": "backend-delivery:events-before",
@@ -135586,6 +135711,11 @@
       "to": "frontend-requirements:interests"
     },
     {
+      "from": "backend-delivery:licences",
+      "kind": "wikilink",
+      "to": "backend-delivery:organizers-oversight"
+    },
+    {
       "from": "backend-delivery:linked-accounts",
       "kind": "wikilink",
       "to": "frontend-requirements:linked-accounts"
@@ -135629,11 +135759,6 @@
       "from": "backend-delivery:operator-panel",
       "kind": "wikilink",
       "to": "story:error-contract"
-    },
-    {
-      "from": "backend-delivery:operator-panel",
-      "kind": "wikilink",
-      "to": "story:organizers-oversight"
     },
     {
       "from": "backend-delivery:organizer-account",
@@ -135824,6 +135949,16 @@
       "from": "backend-delivery:subscription",
       "kind": "wikilink",
       "to": "frontend-requirements:subscription"
+    },
+    {
+      "from": "backend-delivery:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "backend-delivery:tickets-registration",
+      "kind": "wikilink",
+      "to": "decision:D-78"
     },
     {
       "from": "backend-delivery:view-as",
@@ -138453,6 +138588,11 @@
     {
       "from": "frontend-requirements:exhibitor-workspace",
       "kind": "wikilink",
+      "to": "backend-delivery:events-during"
+    },
+    {
+      "from": "frontend-requirements:exhibitor-workspace",
+      "kind": "wikilink",
       "to": "feature:companies"
     },
     {
@@ -139084,6 +139224,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "backend-delivery:exhibitors-booths"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:licences"
     },
     {
       "from": "module:dashboard",
@@ -144281,6 +144426,10 @@
       "name": "S-129 Licences Story",
       "type": "story"
     },
+    "social-pin/modules/Dashboard/features/Licences/flow/BD-52 Licences Backend Delivery.md": {
+      "name": "BD-52 Licences Backend Delivery",
+      "type": "backend-delivery"
+    },
     "social-pin/modules/Dashboard/features/Licences/flow/FR-55 Licences Frontend Requirements.md": {
       "name": "FR-55 Licences Frontend Requirements",
       "type": "frontend-requirements"
@@ -146210,7 +146359,7 @@
         {
           "id": "frontend-requirements:attendees",
           "title": "FR-48 Attendees Frontend Requirements",
-          "why": "FR-48 Attendees Frontend Requirements is ready"
+          "why": "FR-48 Attendees Frontend Requirements is draft"
         }
       ],
       "card": "BD-48",
@@ -146649,13 +146798,7 @@
       "affects": [
         "backend-integration:check-in"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:check-in",
-          "title": "FR-50 Check-in Frontend Requirements",
-          "why": "FR-50 Check-in Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-50",
       "children": [],
       "code": "check-in",
@@ -146665,7 +146808,7 @@
         "frontend-requirements:check-in"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -146703,7 +146846,7 @@
       "scope": "feature",
       "screens": [],
       "status": "in-progress",
-      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-50 was approved; nothing of…",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-50 was approved; the first…",
       "tags": [
         "backend-delivery",
         "backend-delivery/in-progress",
@@ -146713,7 +146856,7 @@
       "task": null,
       "title": "BD-50 Check-in Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "backend-delivery:cleanup-jobs": {
       "affects": [],
@@ -146948,6 +147091,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "backend-integration:organizer-account",
         "backend-delivery:organizers-oversight",
@@ -148051,13 +148195,7 @@
       "affects": [
         "backend-integration:event-analytics"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-analytics",
-          "title": "FR-51 Event Analytics & Reports Frontend Requirements",
-          "why": "FR-51 Event Analytics & Reports Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-51",
       "children": [],
       "code": "event-analytics",
@@ -148067,7 +148205,7 @@
         "frontend-requirements:event-analytics"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -148112,7 +148250,7 @@
       "scope": "feature",
       "screens": [],
       "status": "in-progress",
-      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-51 was approved; nothing of…",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-51 was approved; the first…",
       "tags": [
         "backend-delivery",
         "backend-delivery/in-progress",
@@ -148122,17 +148260,11 @@
       "task": null,
       "title": "BD-51 Event Analytics & Reports Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "backend-delivery:event-page": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-page",
-          "title": "FR-53 Event Page & Sharing Frontend Requirements",
-          "why": "FR-53 Event Page & Sharing Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-page",
@@ -148350,13 +148482,7 @@
     },
     "backend-delivery:event-settings": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-settings",
-          "title": "FR-52 Event Settings & Templates Frontend Requirements",
-          "why": "FR-52 Event Settings & Templates Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-settings",
@@ -148400,13 +148526,7 @@
       "affects": [
         "backend-integration:event-setup"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-setup",
-          "title": "FR-46 Event Setup & Publishing Frontend Requirements",
-          "why": "FR-46 Event Setup & Publishing Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-46",
       "children": [],
       "code": "event-setup",
@@ -148416,7 +148536,7 @@
         "frontend-requirements:event-setup"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -148446,6 +148566,7 @@
         "backend-delivery:events-before",
         "backend-delivery:organizers-oversight",
         "backend-delivery:exhibitors-booths",
+        "backend-delivery:licences",
         "backend-delivery:tickets-registration",
         "frontend-requirements:discover-hub",
         "story:discover-hub",
@@ -148471,7 +148592,7 @@
       "task": null,
       "title": "BD-46 Event Setup & Publishing Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "backend-delivery:events-before": {
       "affects": [
@@ -148999,13 +149120,7 @@
     },
     "backend-delivery:exhibitor-workspace": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:exhibitor-workspace",
-          "title": "FR-57 Exhibitor Workspace Frontend Requirements",
-          "why": "FR-57 Exhibitor Workspace Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "exhibitor-workspace",
@@ -149053,7 +149168,7 @@
         {
           "id": "frontend-requirements:exhibitors-booths",
           "title": "FR-49 Exhibitors & Booths Frontend Requirements",
-          "why": "FR-49 Exhibitors & Booths Frontend Requirements is ready"
+          "why": "FR-49 Exhibitors & Booths Frontend Requirements is draft"
         }
       ],
       "card": "BD-49",
@@ -149395,27 +149510,29 @@
       "updated": "2026-10-29"
     },
     "backend-delivery:licences": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:licences",
-          "title": "FR-55 Licences Frontend Requirements",
-          "why": "FR-55 Licences Frontend Requirements is ready"
-        }
+      "affects": [
+        "backend-integration:licences"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BD-52",
       "children": [],
       "code": "licences",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:licences"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "licences",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:licences",
-      "inherits": {},
+      "inherits": {
+        "priority": "feature:licences",
+        "release": "feature:licences"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -149426,21 +149543,38 @@
       "parents": [
         "feature:licences"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Licences/flow/BD-52 Licences Backend Delivery.md",
       "pending": [],
-      "priority": null,
-      "related": [],
-      "release": null,
+      "priority": "high",
+      "related": [
+        "story:licences",
+        "frontend-requirements:licences",
+        "decision:D-78",
+        "decision:D-42",
+        "backend-delivery:organizer-account",
+        "backend-delivery:operator-panel",
+        "backend-delivery:event-setup",
+        "backend-delivery:companies",
+        "backend-integration:companies",
+        "qa-backend:companies",
+        "qa-frontend:companies"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery licences",
-      "tags": [],
+      "status": "in-progress",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, when FR-55 was approved; nothing of…",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/in-progress",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Licences Backend Delivery",
+      "title": "BD-52 Licences Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "backend-delivery:linked-accounts": {
       "affects": [],
@@ -149618,13 +149752,7 @@
     },
     "backend-delivery:messages": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:messages",
-          "title": "FR-54 Messages Frontend Requirements",
-          "why": "FR-54 Messages Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "messages",
@@ -149790,13 +149918,7 @@
       "affects": [
         "backend-integration:operator-panel"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:operator-panel",
-          "title": "FR-43 Operator Panel Frontend Requirements",
-          "why": "FR-43 Operator Panel Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-43",
       "children": [],
       "code": "operator-panel",
@@ -149806,7 +149928,7 @@
         "frontend-requirements:operator-panel"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -149829,6 +149951,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "backend-delivery:licences",
         "story:operator-panel",
         "frontend-requirements:operator-panel",
         "feature:organizers-oversight",
@@ -149851,7 +149974,7 @@
       "task": null,
       "title": "BD-43 Operator Panel Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "backend-delivery:organizer-account": {
       "affects": [
@@ -149900,8 +150023,18 @@
         },
         {
           "person": null,
-          "text": "the door scanner as a team role or the EVENT_SCANNER grant, then the role here",
-          "to": "story:check-in"
+          "text": "the Door scanner team role (D-75) and the role checked on every organizer route",
+          "to": "frontend-requirements:organizer-account"
+        },
+        {
+          "person": null,
+          "text": "the licence in place of the organizer request (plan, licence and verification state in the workspaces, companies with a waiting request included)",
+          "to": "frontend-requirements:organizer-account"
+        },
+        {
+          "person": null,
+          "text": "the exhibitor workspaces in the chooser",
+          "to": "frontend-requirements:organizer-account"
         }
       ],
       "priority": null,
@@ -149912,6 +150045,7 @@
         "backend-delivery:check-in",
         "backend-delivery:event-setup",
         "story:event-setup",
+        "backend-delivery:licences",
         "story:organizer-account",
         "frontend-requirements:organizer-account",
         "backend-integration:organizer-account",
@@ -149950,7 +150084,7 @@
       "task": null,
       "title": "BD-45 Organizer Account & Team Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-05"
+      "updated": "2026-12-22"
     },
     "backend-delivery:organizers-oversight": {
       "affects": [
@@ -149960,7 +150094,7 @@
         {
           "id": "frontend-requirements:organizers-oversight",
           "title": "FR-44 Organizers & Events Oversight Frontend Requirements",
-          "why": "FR-44 Organizers & Events Oversight Frontend Requirements is ready"
+          "why": "FR-44 Organizers & Events Oversight Frontend Requirements is draft"
         }
       ],
       "card": "BD-44",
@@ -151678,13 +151812,7 @@
     },
     "backend-delivery:sub-events": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:sub-events",
-          "title": "FR-56 Sub-events Frontend Requirements",
-          "why": "FR-56 Sub-events Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "sub-events",
@@ -151787,13 +151915,7 @@
       "affects": [
         "backend-integration:tickets-registration"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:tickets-registration",
-          "title": "FR-47 Tickets & Registration Frontend Requirements",
-          "why": "FR-47 Tickets & Registration Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-47",
       "children": [],
       "code": "tickets-registration",
@@ -151803,7 +151925,7 @@
         "frontend-requirements:tickets-registration"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -151842,7 +151964,7 @@
       "scope": "feature",
       "screens": [],
       "status": "in-progress",
-      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-47 was approved; nothing of…",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when FR-47 was approved; the first…",
       "tags": [
         "backend-delivery",
         "backend-delivery/in-progress",
@@ -151852,7 +151974,7 @@
       "task": null,
       "title": "BD-47 Tickets & Registration Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-22"
     },
     "backend-delivery:view-as": {
       "affects": [],
@@ -151986,13 +152108,7 @@
     },
     "backend-delivery:vouchers": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:vouchers",
-          "title": "FR-58 Vouchers Frontend Requirements",
-          "why": "FR-58 Vouchers Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "vouchers",
@@ -152698,7 +152814,7 @@
         {
           "id": "backend-delivery:check-in",
           "title": "BD-50 Check-in Backend Delivery",
-          "why": "BD-50 Check-in Backend Delivery is blocked"
+          "why": "BD-50 Check-in Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -152944,6 +153060,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "backend-integration:organizer-account",
         "backend-delivery:organizers-oversight",
@@ -154068,7 +154185,7 @@
         {
           "id": "backend-delivery:event-analytics",
           "title": "BD-51 Event Analytics & Reports Backend Delivery",
-          "why": "BD-51 Event Analytics & Reports Backend Delivery is blocked"
+          "why": "BD-51 Event Analytics & Reports Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -154411,7 +154528,7 @@
         {
           "id": "backend-delivery:event-setup",
           "title": "BD-46 Event Setup & Publishing Backend Delivery",
-          "why": "BD-46 Event Setup & Publishing Backend Delivery is blocked"
+          "why": "BD-46 Event Setup & Publishing Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -155324,8 +155441,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:licences",
-          "title": "Licences Backend Delivery",
-          "why": "Licences Backend Delivery is not written yet"
+          "title": "BD-52 Licences Backend Delivery",
+          "why": "BD-52 Licences Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -155661,7 +155778,7 @@
         {
           "id": "backend-delivery:operator-panel",
           "title": "BD-43 Operator Panel Backend Delivery",
-          "why": "BD-43 Operator Panel Backend Delivery is blocked"
+          "why": "BD-43 Operator Panel Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -157533,7 +157650,7 @@
         {
           "id": "backend-delivery:tickets-registration",
           "title": "BD-47 Tickets & Registration Backend Delivery",
-          "why": "BD-47 Tickets & Registration Backend Delivery is blocked"
+          "why": "BD-47 Tickets & Registration Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -160973,6 +161090,7 @@
         "decision:D-39",
         "decision:D-78",
         "decision:D-76",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "story:licences",
         "story:operator-panel",
@@ -163706,6 +163824,7 @@
         "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "story:licences",
         "frontend-requirements:operator-panel",
@@ -164122,8 +164241,8 @@
         "approved": 1,
         "blocked": 1,
         "decided": 2,
+        "draft": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -164475,11 +164594,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 2,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -165432,11 +165550,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 3,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -165515,10 +165632,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 2,
         "missing": 5,
-        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -165713,10 +165829,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 5,
         "missing": 5,
-        "ready": 1,
         "verified": 5
       },
       "scope": null,
@@ -165811,11 +165926,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 7,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 7
       },
       "scope": null,
@@ -166198,10 +166312,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 1,
         "missing": 5,
-        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -166298,8 +166411,8 @@
         "approved": 1,
         "blocked": 1,
         "decided": 1,
+        "draft": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -166718,10 +166831,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 1,
-        "missing": 5,
-        "ready": 1,
+        "in-progress": 1,
+        "missing": 4,
         "verified": 1
       },
       "scope": null,
@@ -167043,10 +167156,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 2,
         "missing": 5,
-        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -167288,10 +167400,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
-        "missing": 4,
-        "ready": 1
+        "approved": 2,
+        "in-progress": 1,
+        "missing": 4
       },
       "scope": null,
       "screens": [],
@@ -167379,12 +167490,11 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "current": 1,
         "decided": 4,
         "missing": 3,
         "partial": 1,
-        "ready": 1,
         "verified": 4
       },
       "scope": null,
@@ -167472,8 +167582,8 @@
         "approved": 1,
         "blocked": 1,
         "decided": 3,
+        "draft": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -168648,10 +168758,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
+        "approved": 2,
         "decided": 1,
         "missing": 5,
-        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -168822,11 +168931,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 3,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -169007,9 +169115,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "missing": 5,
-        "ready": 1
+        "approved": 2,
+        "missing": 5
       },
       "scope": null,
       "screens": [],
@@ -174375,7 +174482,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "attendees",
       "foundOn": null,
@@ -174429,11 +174536,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "draft",
       "summary": "Written by the frontend team, read by the backend: what the organizer's attendee list, its panel, free tickets, invitations, the CSV, the refund and the guest-list states need, and whether each…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/draft",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -174786,7 +174893,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -174840,11 +174947,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the door needs (scan a pass or a badge, tick off a name, register a walk-in, count heads, the result, live counts), on a laptop and on a…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -176351,7 +176458,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -176405,11 +176512,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the organizer's analytics, leads per exhibitor, the PDF and the final report need, and whether each need is met today. The screens are…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -176429,7 +176536,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-page",
       "foundOn": null,
@@ -176478,11 +176585,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the organizer's view of the event page, its links and its preview need, and whether each need is met today. The screen is Organizer · Event…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -176637,7 +176744,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -176693,11 +176800,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -176717,7 +176824,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-setup",
       "foundOn": null,
@@ -176774,11 +176881,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the organizer's events list and event setup need, and whether each need is met today. The screens are Organizer · Events, Event setup, Event…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -177197,7 +177304,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
@@ -177272,11 +177379,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup,…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -177296,7 +177403,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitors-booths",
       "foundOn": null,
@@ -177355,11 +177462,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "draft",
       "summary": "Written by the frontend team, read by the backend: what the organizer's side of exhibitors needs (invitations, halls and booths, catalogue review, lounges, file requests; then applications, booth…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/draft",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -177725,7 +177832,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "licences",
       "foundOn": null,
@@ -177752,6 +177859,7 @@
         "task:B-03",
         "frontend-requirements:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
+        "backend-delivery:licences",
         "story:licences",
         "decision:D-78",
         "decision:D-42",
@@ -177780,11 +177888,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the Events manager licence needs on the company's side (asking for one, the licence and its usage, limits, renew or upgrade, business…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -178041,7 +178149,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "messages",
       "foundOn": null,
@@ -178090,11 +178198,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the event's emails need (the automatic emails and their wording, reminders, emails the organizer writes, the thank-you, unsubscribing) and…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -178271,7 +178379,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "operator-panel",
       "foundOn": null,
@@ -178326,11 +178434,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -178350,7 +178458,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "organizer-account",
       "foundOn": null,
@@ -178415,11 +178523,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the licence request) and the organizer's events team need, and whether each need is met…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -178439,7 +178547,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "organizers-oversight",
       "foundOn": null,
@@ -178488,11 +178596,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "draft",
       "summary": "Written by the frontend team, read by the backend: what the Admin Console's Organizers and Events screens need, and whether each need is met today. The screens are on the Admin Console page of the…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/draft",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -180375,7 +180483,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "sub-events",
       "foundOn": null,
@@ -180424,11 +180532,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what an event's sub-events need (the list with sign-ups, add or edit one with its speakers, its own sign-up with a capacity, what stays the main…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -180511,7 +180619,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "tickets-registration",
       "foundOn": null,
@@ -180567,11 +180675,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the organizer's ticket levels, registration form and orders need, and whether each need is met today. The screens are Organizer · Tickets &…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -180835,7 +180943,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "vouchers",
       "foundOn": null,
@@ -180882,11 +180990,11 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what exhibitor vouchers need (publish, the exhibitor's list, using one at the stand, the organizer's hide, visitors finding and saving one) and…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
@@ -181396,14 +181504,14 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 16,
-        "blocked": 8,
+        "approved": 29,
+        "blocked": 3,
         "current": 1,
         "decided": 21,
-        "in-progress": 16,
-        "missing": 105,
+        "draft": 3,
+        "in-progress": 22,
+        "missing": 104,
         "partial": 1,
-        "ready": 16,
         "todo": 5,
         "verified": 21
       },
@@ -190377,7 +190485,7 @@
         {
           "id": "backend-delivery:check-in",
           "title": "BD-50 Check-in Backend Delivery",
-          "why": "BD-50 Check-in Backend Delivery is blocked"
+          "why": "BD-50 Check-in Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -190628,6 +190736,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "backend-integration:organizer-account",
         "backend-delivery:organizers-oversight",
@@ -191660,7 +191769,7 @@
         {
           "id": "backend-delivery:event-analytics",
           "title": "BD-51 Event Analytics & Reports Backend Delivery",
-          "why": "BD-51 Event Analytics & Reports Backend Delivery is blocked"
+          "why": "BD-51 Event Analytics & Reports Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -192009,7 +192118,7 @@
         {
           "id": "backend-delivery:event-setup",
           "title": "BD-46 Event Setup & Publishing Backend Delivery",
-          "why": "BD-46 Event Setup & Publishing Backend Delivery is blocked"
+          "why": "BD-46 Event Setup & Publishing Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -192915,8 +193024,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:licences",
-          "title": "Licences Backend Delivery",
-          "why": "Licences Backend Delivery is not written yet"
+          "title": "BD-52 Licences Backend Delivery",
+          "why": "BD-52 Licences Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -193252,7 +193361,7 @@
         {
           "id": "backend-delivery:operator-panel",
           "title": "BD-43 Operator Panel Backend Delivery",
-          "why": "BD-43 Operator Panel Backend Delivery is blocked"
+          "why": "BD-43 Operator Panel Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -195438,7 +195547,7 @@
         {
           "id": "backend-delivery:tickets-registration",
           "title": "BD-47 Tickets & Registration Backend Delivery",
-          "why": "BD-47 Tickets & Registration Backend Delivery is blocked"
+          "why": "BD-47 Tickets & Registration Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -196611,6 +196720,7 @@
         "frontend-delivery:delegated-admins",
         "frontend-requirements:delegated-admins",
         "qa-backend:delegated-admins",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "backend-integration:organizer-account",
         "backend-delivery:organizers-oversight",
@@ -199591,20 +199701,19 @@
         }
       ],
       "rollup": {
-        "approved": 64,
-        "blocked": 26,
+        "approved": 77,
+        "blocked": 21,
         "current": 13,
         "decided": 76,
         "delivered": 24,
         "done": 63,
-        "draft": 16,
+        "draft": 19,
         "failing": 2,
-        "in-progress": 63,
-        "missing": 176,
+        "in-progress": 69,
+        "missing": 175,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
-        "ready": 16,
         "reference": 32,
         "todo": 7,
         "verified": 78
@@ -202529,6 +202638,7 @@
         "story:event-setup",
         "story:exhibitor-workspace",
         "story:exhibitors-booths",
+        "backend-delivery:licences",
         "frontend-requirements:licences",
         "decision:D-78",
         "decision:D-42",

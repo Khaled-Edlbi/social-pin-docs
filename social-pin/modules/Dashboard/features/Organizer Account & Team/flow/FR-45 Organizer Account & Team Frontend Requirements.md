@@ -3,10 +3,10 @@ id: FR-45
 type: frontend-requirements
 module: dashboard
 feature: organizer-account
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["D-75 Three team roles across all company events", "S-119 Organizer Ac
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Organizer Account & Team · Frontend Requirements
 
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-119 (Get a licence, the licence tags, the exhibitor workspaces, the Door scanner's door; approved 2026-12-22 by Omar Fostok; S1–S7 first approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added; S5's licence request under D-78 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-119 (Get a licence, the licence tags, the exhibitor workspaces, the Door scanner's door; approved 2026-12-22 by Omar Fostok; S1–S7 first approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added; S5's licence request under D-78 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the licence request) and the organizer's events team need, and whether each need is met today. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start); they have no ids in [[Screen Index]], so each section links its artboard. Code sign-in exists ([[F-02 Auth & Sign-up]]); everything after it does not.
 
@@ -124,3 +124,4 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 - 2026-12-22 · still 📨 ready: S10 and S11 later with S8, answered on D-75; the screens gate the four actions by S6's roles until then; the D-75 flag cleared
 - 2026-12-22 · still 📨 ready: S5 to the licence model of D-78: the licence request (plan and business details) replaces the organize request and its note, its routes on FR-55; the workspaces carry the licence and verification state; the S-119 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-119: S3's Get a licence card for an owner with no licence, the plan and the Suspended and Ended tags on each card, the exhibitor workspaces (FR-57); S4 empty only with no owned company; S6 the scanner's door typed on the scan screen, the role kept when entry control is off; the open question on adding people before the licence; the D-78 flag cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-119 · until the open question is answered, adding to the events team stays refused before the licence is granted, as `main` refuses it before the approval · `/backend`

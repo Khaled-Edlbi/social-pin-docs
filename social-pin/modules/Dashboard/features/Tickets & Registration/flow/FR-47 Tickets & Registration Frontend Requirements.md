@@ -3,10 +3,10 @@ id: FR-47
 type: frontend-requirements
 module: dashboard
 feature: tickets-registration
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-121 Tickets & Registration Story", "D-69 One registration form for 
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Tickets & Registration · Frontend Requirements
 
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-121 and D-79 (the licence's attendee limit, Cancel the event offered once someone registered, no ticket for a sub-event; approved 2026-12-22 by Omar Fostok; S1–S6 first approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-121 and D-79 (the licence's attendee limit, Cancel the event offered once someone registered, no ticket for a sub-event; approved 2026-12-22 by Omar Fostok; S1–S6 first approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's ticket levels, registration form and orders need, and whether each need is met today. The screens are Organizer · Tickets & registration, Registration form, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. The app's tickets screen and its form ([[F-22 Events Before]]) read what is set here; the checkout and the order are [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s. Nothing here exists yet.
 
@@ -121,3 +121,4 @@ The old "Registration questions: list, add" row is gone: there are no organizer 
 - 2026-12-22 · set 📨 ready again by the frontend: S3 is the one fixed form (D-69); S10, S12 and S16 added; waiting on the backend's review
 - 2026-12-22 · still 📨 ready: S3's fixed industry list of ten and the five goal choices, used only by Smart Match (D-69); S2's parts never a sub-event (D-77); the D-69 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-121 and D-79: S2 a level never sells a sub-event; S10 the licence's attendee limit across the licence year on all events, a cancellation frees the place (warnings on FR-55); S16 offered once someone has registered, the email and the app tell everyone; the D-79 flag cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-121 · the server also refuses a door scanner on these routes (S-124 S3, D-75) · `/backend`

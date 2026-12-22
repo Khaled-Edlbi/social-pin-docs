@@ -3,7 +3,7 @@ id: FR-49
 type: frontend-requirements
 module: dashboard
 feature: exhibitors-booths
-status: ready
+status: draft
 scope: feature
 screens: []
 approvedBy: "khaled"
@@ -15,14 +15,14 @@ related: ["S-123 Exhibitors & Booths Story", "F-24 Exhibitor", "F-23 Events Duri
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/draft, module/dashboard, layer/frontend]
 ---
 
 # Exhibitors & Booths · Frontend Requirements
 
 > Blocked by default until [[S-123 Exhibitors & Booths Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-123 (S1–S6 to the licence, vouchers and the owner's answers; S7–S17 added, S14's enquiries and S15 later; S1–S6 first approved 2026-12-04 by khaled) · **Story:** [[S-123 Exhibitors & Booths Story]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]]
+**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Draft, sent back 2026-12-22 by the backend (what is missing: *Sign-off*); brought to the approved S-123 (S1–S6 to the licence, vouchers and the owner's answers; S7–S17 added, S14's enquiries and S15 later; S1–S6 first approved 2026-12-04 by khaled) · **Story:** [[S-123 Exhibitors & Booths Story]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's side of exhibitors needs (invitations, halls and booths, catalogue review, lounges, file requests; then applications, booth packages, tasks, staff passes, pavilions, zones, sectors, product browsing, profile completeness and the downloadable floor plan), and whether each need is met today. The screens of S1–S6 are Organizer · Exhibitors & booths and Exhibitor dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]], so each section links its artboard. **S7–S17 have no organizer screen drawn**: their sections name what the screen needs, on the tabs of S1–S6. The exhibitor's own side is [[F-24 Exhibitor]] in the app and [[FR-57 Exhibitor Workspace Frontend Requirements|FR-57]] on the web, what visitors see [[F-23 Events During]]; all read what is set here. Exhibitors' vouchers, and the organizer's view that hides one, are [[FR-58 Vouchers Frontend Requirements|FR-58]] ([[D-74 Exhibitors publish vouchers, staff scan them]]). Nothing here exists yet.
 
@@ -177,3 +177,4 @@ Written by the **frontend** team, read by the backend: what the organizer's side
 
 - Approved by: khaled · on: 2026-12-04 (S1–S6 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-123: S1 vouchers on FR-58; S2 the licence's exhibitor limit, the accept refused and the organizer told; S4 company-level products reviewed per event; S5 lounges added, edited and removed by Owner and Staff; S7–S14, S16 and S17 added (no screen drawn), S14's enquiries and S15 later; the S-123, D-51, D-74, D-75 flags cleared and the 2026-12-09 S-123 flag answered; waiting on the backend's review
+- 2026-12-22 · sent back to `draft` by the backend. For `/frontend`, missing against S-123: **(1) S3, where a booth sits on the hall's plan** (set it, move it): "What is set here is what the app's floor map shows", and FR-23 reads `x`, `y` per booth and an `entrance` from here; only the zones (S12) have a place on the plan. **(2) S3, editing a booth's name and size.** **(3) S7, the company's side of an application** (open the share link, read the questions and packages, send it): this list gives it to FR-57 S2 and FR-57 gives it back; one of the two has to ask for it. **(4) S6**, an exhibitor still at Invited is asked for its files only once it accepts. S9, S11, S12 and S17 wait on the open question of the first release · `/backend`

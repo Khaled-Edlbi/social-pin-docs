@@ -3,10 +3,10 @@ id: FR-43
 type: frontend-requirements
 module: dashboard
 feature: operator-panel
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "F
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Operator Panel · Frontend Requirements
 
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-117 and D-75 (approved 2026-12-22 by Omar Fostok with the licence model of D-78; first approved 2026-12-04 by khaled) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-117 and D-75 (approved 2026-12-22 by Omar Fostok with the licence model of D-78; first approved 2026-12-04 by khaled) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The admin routes below are the ones [[S-117 Operator Panel Story|S-117]] S3–S7 records as built; **no Backend Integration note documents them yet**, so they are marked ✅ on the story's word and the backend confirms each one (shape, filters, role) in [[Operator Panel Backend Integration]].
 
@@ -123,3 +123,4 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 - Approved by: khaled · on: 2026-12-04 (as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: the licence model of D-78: Waiting on staff lists licence requests to grant or verify, the audit trail's `licence.*` actions and the Licences resource kind, the Licences sidebar entry (FR-55); waiting on the backend's review
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-117 and D-75: Waiting on staff (licence requests, verifications, paused events, with tags); the stats question answered from BD-43; Licences in place of Organizers; the operator notice's licence line; EVENT_SCANNER is not the team's Door scanner; `licence.suspend` and `licence.restore` among the audit actions; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-117 · on `main`: the plan filter, the per-status counts (`meta.statusCounts`), the reason on a role or status change and the readable scope name (`scopeName`) · `/backend`

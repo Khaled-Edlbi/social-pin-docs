@@ -3,10 +3,10 @@ id: FR-56
 type: frontend-requirements
 module: dashboard
 feature: sub-events
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
+approvedBy: "khaled"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
@@ -15,14 +15,14 @@ related: ["S-130 Sub-events Story", "D-79 Sub-events in the first release", "D-5
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Sub-events · Frontend Requirements
 
 > Blocked by default until [[S-130 Sub-events Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-63 Sub-events]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-130 and D-79 (no Attended, Full with no waiting list, any day of an open-ended event; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-130 Sub-events Story]] · **Backend Integration:** [[Sub-events Backend Integration]]
+**Feature:** [[F-63 Sub-events]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-130 and D-79 (no Attended, Full with no waiting list, any day of an open-ended event; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-130 Sub-events Story]] · **Backend Integration:** [[Sub-events Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what an event's sub-events need (the list with sign-ups, add or edit one with its speakers, its own sign-up with a capacity, what stays the main event's, the page and the app) and whether each need is met today. The screen is Organizer · Sub-events on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgSubEvents); it has no id in [[Screen Index]]. A sub-event is a panel, a show or a forum **inside one event**: **no ticket, no payment and no Event Ring of its own** ([[D-79 Sub-events in the first release]], [[D-55 One level of events only]], [[D-45 Each attendee owns their own Event Ring]]). It is a module the organizer switches on ([[FR-52 Event Settings & Templates Frontend Requirements|FR-52]] S4). Nothing here exists yet.
 
@@ -109,3 +109,4 @@ Written by the **frontend** team, read by the backend: what an event's sub-event
 - Approved by: — · on: —
 - 2026-12-22 · written and set 📨 ready by the frontend from the approved [[S-130 Sub-events Story|S-130]] (S1–S5), to D-79; waiting on the backend's review
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-130 and D-79: S1 the Attended tile and column dropped, Full shown; S2 any day an open-ended event is open; S3 no waiting list; S4 no check-in of its own; the open questions answered; the S-130 and D-79 flags cleared; waiting on the backend's review
+- 2026-12-22 · approved by khaled after the backend's review against S-130 · `/backend`
