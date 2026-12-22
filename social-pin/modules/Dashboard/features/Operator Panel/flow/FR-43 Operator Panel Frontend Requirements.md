@@ -3,11 +3,11 @@ id: FR-43
 type: frontend-requirements
 module: dashboard
 feature: operator-panel
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -15,14 +15,14 @@ related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "F
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Operator Panel · Frontend Requirements
 
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (approved 2026-12-04 by khaled; the licence model of D-78 added) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; the licence model of D-78 added) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The admin routes below are the ones [[S-117 Operator Panel Story|S-117]] S3–S7 records as built; **no Backend Integration note documents them yet**, so they are marked ✅ on the story's word and the backend confirms each one (shape, filters, role) in [[Operator Panel Backend Integration]].
 

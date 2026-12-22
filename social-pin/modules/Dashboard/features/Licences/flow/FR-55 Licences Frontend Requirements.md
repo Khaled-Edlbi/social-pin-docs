@@ -3,9 +3,11 @@ id: FR-55
 type: frontend-requirements
 module: dashboard
 feature: licences
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,14 +15,14 @@ related: ["S-129 Licences Story", "D-78 Licences in the first release", "D-42 An
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Licences · Frontend Requirements
 
 > Blocked by default until [[S-129 Licences Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-62 Licences]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-129 Licences Story]] · **Backend Integration:** [[Licences Backend Integration]]
+**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-129 Licences Story]] · **Backend Integration:** [[Licences Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Events manager licence needs on the company's side (asking for one, the licence and its usage, limits, renew or upgrade, business verification, the end) and on the staff side (the list, verify or ask for more, grant, change limits), and whether each need is met today. The screens are Start · Buy a licence and Organizer · Licence on the Organizer Workspace page, and Admin Console · Licences, in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **First release** ([[D-78 Licences in the first release]]): the company **sends a request**, nothing is charged in the app, and the super admin **grants the licence by hand**; the design's "Pay and start" and "Renew for a year" checkout is S12, later with Stripe, and this list asks nothing for it. Nothing here exists yet.
 

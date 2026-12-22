@@ -3,11 +3,11 @@ id: FR-48
 type: frontend-requirements
 module: dashboard
 feature: attendees
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -15,14 +15,14 @@ related: ["S-122 Attendees Story", "D-69 One registration form for every event",
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Attendees · Frontend Requirements
 
 > Blocked by default until [[S-122 Attendees Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-48 Attendees]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S7 approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
+**Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's attendee list, its panel, free tickets, invitations, the CSV, the refund and the guest-list states need, and whether each need is met today. The screens are Organizer · Attendees, People dialogs and the empty state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S8, S9, S10 and S13 have no screen drawn yet, so their sections follow the story. Every row carries only what the attendee gave at registration, their payment and their check-in ([[D-43 An organizer sees only what the attendee gave at registration]]). Nothing here exists yet.
 
