@@ -3,11 +3,11 @@ id: S-130
 type: story
 module: dashboard
 feature: sub-events
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-52 Event Settings & Templates", "F-53 Event Page & Sharing", "F-48 Attendees", "F-22 Events Before"]
@@ -15,12 +15,12 @@ related: ["D-79 Sub-events in the first release", "D-55 One level of events only
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Sub-events · User Story
 
-**Feature:** [[F-63 Sub-events]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[Sub-events Frontend Requirements]] · **Backend Integration:** [[Sub-events Backend Integration]] · **Verified by:** [[Sub-events QA Backend]], [[Sub-events QA Frontend]]
+**Feature:** [[F-63 Sub-events]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[Sub-events Frontend Requirements]] · **Backend Integration:** [[Sub-events Backend Integration]] · **Verified by:** [[Sub-events QA Backend]], [[Sub-events QA Frontend]]
 
 A **sub-event** is a smaller event inside an event: a **panel**, a **show** or a **forum**, with its own name, time, place and speakers ([[D-79 Sub-events in the first release]]). It can have **its own sign-up with a capacity**, for a part people must reserve. It stays part of the one event: **the ticket, the check-in and the Event Ring are the main event's**, and a sub-event never has its own Ring, ticket or payment ([[D-55 One level of events only]]). It is a module the organizer switches on ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S4]]). The screen is Organizer · Sub-events on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgSubEvents) (sample data: TechSummit '26, Founders Forum, Women in Tech panel, Startup pitch night, Student day). No backend route exists for any of it yet.
 

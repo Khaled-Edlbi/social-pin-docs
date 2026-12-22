@@ -3,11 +3,11 @@ id: S-129
 type: story
 module: dashboard
 feature: licences
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: ""
-approvedAt: ""
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-45 Organizer Account & Team", "F-44 Organizers & Events Oversight", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-49 Exhibitors & Booths"]
@@ -15,12 +15,12 @@ related: ["D-78 Licences in the first release", "D-42 An organizer is an approve
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Licences · User Story
 
-**Feature:** [[F-62 Licences]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[Licences Frontend Requirements]] · **Backend Integration:** [[Licences Backend Integration]] · **Verified by:** [[Licences QA Backend]], [[Licences QA Frontend]]
+**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[Licences Frontend Requirements]] · **Backend Integration:** [[Licences Backend Integration]] · **Verified by:** [[Licences QA Backend]], [[Licences QA Frontend]]
 
 A company runs events under one **Events manager licence** ([[D-78 Licences in the first release]]). The licence is the company's, runs for a year, and sets how many events, attendees and exhibitors it may have. It **replaces asking to organize**: the company owner asks for a licence with a plan and the business details, and can start drafts at once; **publishing and payouts wait until Social Pin staff verify the business**. In the first release the **super admin grants the licence by hand**, with a reason kept in the audit trail, and **payment happens outside the app**; buying online comes with Stripe ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). The screens are Start · Buy a licence (OrgLicenceBuy) and Organizer · Licence (OrgLicence) on the Organizer Workspace page, and Admin Console · Licences (AdminLicences), in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6) (sample data: TechSummit Ltd, Zaatar Go, Kite AI). No backend route exists for any of it yet.
 
