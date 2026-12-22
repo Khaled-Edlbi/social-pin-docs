@@ -3,7 +3,7 @@ id: FR-45
 type: frontend-requirements
 module: dashboard
 feature: organizer-account
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,16 +15,14 @@ related: ["D-75 Three team roles across all company events", "S-119 Organizer Ac
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Organizer Account & Team · Frontend Requirements
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): The chooser shows Get a licence to an owner whose company has none. For /frontend
-
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added; S5's licence request under D-78 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-119 (Get a licence, the licence tags, the exhibitor workspaces, the Door scanner's door; approved 2026-12-22 by Omar Fostok; S1–S7 first approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added; S5's licence request under D-78 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Dashboard's way in (sign-in, workspace chooser, the licence request) and the organizer's events team need, and whether each need is met today. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start); they have no ids in [[Screen Index]], so each section links its artboard. Code sign-in exists ([[F-02 Auth & Sign-up]]); everything after it does not.
 
@@ -37,6 +35,7 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 ### [Sign in](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-Main) (S1)
 
 - Needs: send a 6-digit code to an email or a phone; verify it and receive the session (access and refresh tokens, as the app); the code's `expiresAt` to show "expired" against "wrong". No sign-up.
+- The sign-in side's wording names companies with an Events manager licence and companies that exhibit, not approved organizers: static text, no new need.
 - Source today: `POST /auth/login { identifier }`, `POST /auth/login/verify { identifier, code }` ([[S-02 Auth & Sign-up Story|S-02]], [[D-01 Code-only login]]). The web client keeps the session as [[Frontend Contract]] says for refresh (single-use, rotating, serialised).
 
 ### [Sign-in states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-SignInStates) (S2)
@@ -46,13 +45,13 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 
 ### [Choose a workspace](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-Workspace) (S3)
 
-- Needs: the person (initials, name, Pin name); whether they reach the Admin Console and with which platform role (`SUPER_ADMIN`, `ADMIN`); one entry per organizer workspace they work on: company id, initial, name, licence state (waiting for Social Pin, active, ended) and verification state (pending, verified), events count, their team role (owner, staff, door scanner). Sign out.
-- Source today: the person and platform role from the session's user ([[Frontend Contract]]); the organizer workspaces not yet ([[S-119 Organizer Account & Team Story|S-119]] S3).
+- Needs: the person (initials, name, Pin name); whether they reach the Admin Console and with which platform role (`SUPER_ADMIN`, `ADMIN`); one entry per organizer workspace they work on that holds a licence or has asked for one: company id, initial, name, plan, licence state (waiting for Social Pin, active, suspended, ended) and verification state (pending, verified), events count, their team role (owner, staff, door scanner), for the card's line "{plan} licence · {n} events · you're the {role}" and its tag (Waiting for Social Pin, Verification pending, Licence active, Suspended, Ended); **Get a licence**: the company the person owns when it has no licence and no request (a card that opens S5; never shown to someone who is not the owner, [[D-78 Licences in the first release]]); the **exhibitor workspaces** listed under them ([[FR-57 Exhibitor Workspace Frontend Requirements|FR-57]] S1). Sign out.
+- Source today: the person and platform role from the session's user ([[Frontend Contract]]); the organizer workspaces and the owned company with no licence not yet ([[S-119 Organizer Account & Team Story|S-119]] S3); the exhibitor workspaces are FR-57's.
 
 ### [Signed in, no workspace](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-NoWorkspace) (S4)
 
-- Needs: the same workspaces answer, empty; whether the person owns a company with no licence yet, to offer the licence request (S5) rather than this screen. Use another account (sign out).
-- Source today: not yet (S3, S4); how the chooser offers a company with no licence is an open question on the story.
+- Needs: the same workspaces answer, empty (no organizer, exhibitor or admin workspace, and no owned company: an owner with no licence sees the **Get a licence** card of S3 instead). Use another account (sign out).
+- Source today: not yet (S3, S4).
 
 ### [Start · Buy a licence](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgLicenceBuy) (S5)
 
@@ -63,7 +62,8 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 ### [Organizer · Team](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTeam) and [People dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgPeopleDialogs) (S6)
 
 - Needs: the events team of the company: person (initials, name, Pin name), role (owner fixed; staff or door scanner), last here (time, and the door for a scanner); the company's members not on the team yet, to add one with a role; change a role; remove someone. Owner only.
-- Source today: not yet (S6). Company membership is [[F-15 Companies]]'s; the team role is new.
+- The door a scanner is at is the name they type on the scan screen ([[FR-50 Check-in Frontend Requirements|FR-50]] S3); the Door scanner role stays when an event's entry control is None or tick-off. Door scanner is a team role of its own, not the platform's `EVENT_SCANNER` grant ([[D-75 Three team roles across all company events]]).
+- Source today: not yet (S6). Company membership is [[F-15 Companies]]'s; the team role is new. Whether people can be added before the licence is granted is open on the story (see Blocked by).
 
 ### The Organizer Workspace frame (every organizer screen, S7)
 
@@ -80,7 +80,7 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 | The person and platform role | the app's current-user route ([[Frontend Contract]]) | ✅ | S3 |
 | My organizer workspaces: company, state, events count, my team role | `GET /organizer/workspaces` | ✅ ([[BI-29 Organizer Account & Team Backend Integration\|BI-29]]); `eventsCount` reads 0 until Event Setup | S3 |
 | My workspaces with the licence and verification state in place of "approved" | `GET /organizer/workspaces` | ❌ (returns approved organizers only; a company with a waiting request must be listed for drafts) | S3, [[D-78 Licences in the first release\|D-78]] |
-| My company, if I own one, with its licence state | `ownedCompany` on `GET /organizer/workspaces` | ✅ the company; ❌ the licence state (today the organize-request state, `GET /businesses/:id/organizer-request`) | S4, S5 |
+| My company, if I own one, with its licence state (for **Get a licence**) | `ownedCompany` on `GET /organizer/workspaces` | ✅ the company; ❌ the licence state (today the organize-request state, `GET /businesses/:id/organizer-request`) | S4, S5 |
 | Send (or send again) a licence request: plan and business details | see [[FR-55 Licences Frontend Requirements\|FR-55]] S1 | ❌ (`POST /businesses/:id/organizer-request { note }` is the old model; replaced) | S5, D-78 |
 | The events team of a company | `GET /businesses/:id/events-team` | ✅ | S6 |
 | Members of the company not on the team | `GET /businesses/:id/events-team/candidates` | ✅ | S6 |
@@ -115,7 +115,7 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 
 ## Blocked by
 
-- No decision card. Open questions on [[S-119 Organizer Account & Team Story|S-119]]: what the request asks for is answered by [[D-78 Licences in the first release]] (a plan and the business details, FR-55); how the chooser offers a company with no licence yet; the door scanner is a **team role**, one per person across all the company's events ([[D-75 Three team roles across all company events]]), not a per-event grant; whether the backend reuses the `EVENT_SCANNER` grant of [[FR-43 Operator Panel Frontend Requirements|FR-43]] underneath is its choice, as long as the team rows above return it as a role. S10 and S11 have no rows: they come later, with S8 (answered on D-75, 2026-12-22); until then the three roles of S6 decide who does what, so the screens gate publishing, refunds, export and Email everyone by role only.
+- No decision card. Open questions on [[S-119 Organizer Account & Team Story|S-119]]: whether people can be added to the events team **before the licence is granted** (the backend built so far refuses until the company is approved; the add row of S6 waits on the answer). Answered: what the request asks for and how the chooser offers a company with no licence (**Get a licence**) by [[D-78 Licences in the first release]]; the door scanner is a **team role**, one per person across all the company's events ([[D-75 Three team roles across all company events]]), not a per-event grant; whether the backend reuses the `EVENT_SCANNER` grant of [[FR-43 Operator Panel Frontend Requirements|FR-43]] underneath is its choice, as long as the team rows above return it as a role. S10 and S11 have no rows: they come later, with S8 (answered on D-75, 2026-12-22); until then the three roles of S6 decide who does what, so the screens gate publishing, refunds, export and Email everyone by role only.
 
 ## Sign-off
 
@@ -123,3 +123,4 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 - 2026-12-22 · set 📨 ready again by the frontend: the door scanner role as a team role across all the company's events (D-75); S8–S12 later; waiting on the backend's review
 - 2026-12-22 · still 📨 ready: S10 and S11 later with S8, answered on D-75; the screens gate the four actions by S6's roles until then; the D-75 flag cleared
 - 2026-12-22 · still 📨 ready: S5 to the licence model of D-78: the licence request (plan and business details) replaces the organize request and its note, its routes on FR-55; the workspaces carry the licence and verification state; the S-119 flag cleared
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-119: S3's Get a licence card for an owner with no licence, the plan and the Suspended and Ended tags on each card, the exhibitor workspaces (FR-57); S4 empty only with no owned company; S6 the scanner's door typed on the scan screen, the role kept when entry control is off; the open question on adding people before the licence; the D-78 flag cleared; waiting on the backend's review

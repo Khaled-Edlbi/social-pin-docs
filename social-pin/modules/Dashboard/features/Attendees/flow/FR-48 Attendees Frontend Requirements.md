@@ -3,7 +3,7 @@ id: FR-48
 type: frontend-requirements
 module: dashboard
 feature: attendees
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,18 +15,14 @@ related: ["S-122 Attendees Story", "D-69 One registration form for every event",
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Attendees · Frontend Requirements
 
-> ⚠ Affected by [[S-122 Attendees Story]] (2026-12-22): S6 a refund also cancels the registration and pass, removes the person from the Event Ring, emails and tells them in the app; S8 switching to Free RSVP confirms and emails the people waiting; S13 the Event Ring given at check-in. For /frontend
-
-> ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-22): A refund cancels the registration and pass, removes the person from the Event Ring, and tells them by email and in the app. For /frontend
-
 > Blocked by default until [[S-122 Attendees Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-48 Attendees]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
+**Feature:** [[F-48 Attendees]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-122 and D-54 (what a refund does, Free RSVP, the Event Ring at check-in; approved 2026-12-22 by Omar Fostok; S1–S7 first approved 2026-12-04 by khaled; S8, S9, S10 and S13 and the fixed form's answers added) · **Story:** [[S-122 Attendees Story]] · **Backend Integration:** [[Attendees Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's attendee list, its panel, free tickets, invitations, the CSV, the refund and the guest-list states need, and whether each need is met today. The screens are Organizer · Attendees, People dialogs and the empty state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S8, S9, S10 and S13 have no screen drawn yet, so their sections follow the story. Every row carries only what the attendee gave at registration, their payment and their check-in ([[D-43 An organizer sees only what the attendee gave at registration]]). Nothing here exists yet.
 
@@ -58,7 +54,7 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 
 ### Refund a ticket (S6)
 
-- Needs: on a paid attendee, until the event starts, **Refund** in full. After it, the payment reads Refunded and the seat goes back on sale. Whether the order may still be refunded (event not started, order paid, not already refunded), so the action shows only when it applies. A released team seat reads Refunded the same way ([[D-53 A freed team seat is reassigned or released and refunded]]).
+- Needs: on a paid attendee, until the event starts, **Refund** in full. After it, the payment reads Refunded, the seat goes back on sale, and the server also **cancels the registration and the pass**, **removes the person from the Event Ring**, tells them **by email and in the app**, and frees their place on the licence's attendee limit ([[D-54 The organizer refunds in full until the event starts]]); the row then reads Refunded · Cancelled, and the confirm says so ("Their ticket is cancelled and they leave the Event Ring"). Whether the order may still be refunded (event not started, order paid, not already refunded), so the action shows only when it applies. A released team seat reads Refunded the same way ([[D-53 A freed team seat is reassigned or released and refunded]]).
 - Source today: not yet (S6, [[D-54 The organizer refunds in full until the event starts]]); the refund itself is [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s.
 
 ### [Organizer · Event states](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgStates): nobody yet (S7)
@@ -69,6 +65,7 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 ### Approval queue (S8), no screen drawn
 
 - Needs, when Access is Approval required: a **Requests** filter on the list, with each request's answers and when it was made. **Approve** or **Decline**, one by one or for several ticked at once; the person is told by email ([[FR-54 Messages Frontend Requirements]]: pending approval, declined). On a paid level, the payment is taken only on approval (simulated until Stripe).
+- If the organizer switches Access to **Free RSVP**, the server confirms everyone waiting and emails them ([[D-67 One standard event, templates later]], [[FR-52 Event Settings & Templates Frontend Requirements|FR-52]]); the list refetches and the Requests filter goes.
 - Source today: not yet (S8, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
 
 ### Waitlist (S9), no screen drawn
@@ -83,7 +80,7 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 
 ### An open event (S13), no screen drawn
 
-- Needs, when Access is Open: no attendee list. Instead, how many tapped **I'm interested** in the app, and how many arrived if a headcount is kept ([[FR-50 Check-in Frontend Requirements|FR-50]], S8). Never who tapped.
+- Needs, when Access is Open: no attendee list. Instead, how many tapped **I'm interested** in the app, and how many arrived if a headcount is kept ([[FR-50 Check-in Frontend Requirements|FR-50]], S8). Never who tapped. A person gets their Event Ring **at check-in**, when their app code is scanned at the door ([[FR-50 Check-in Frontend Requirements|FR-50]] S2); the list shows nothing of it.
 - Source today: not yet (S13).
 
 ## Endpoints required
@@ -96,8 +93,8 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 | The same list as a CSV, as filtered | — | ❌ | S5 |
 | Send a free ticket to a Pin name on a free level | — | ❌ | S3 |
 | Send event invitations to several Pin names | — | ❌ | S4 |
-| Refund a paid order in full until the event starts, and whether it may be | — | ❌ | S6, [[D-54 The organizer refunds in full until the event starts]], [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
-| Requests: list; approve or decline, one or several | — | ❌ | S8 |
+| Refund a paid order in full until the event starts, and whether it may be; the refund cancels the registration and pass, removes the person from the Event Ring and tells them by email and in the app | — | ❌ | S6, [[D-54 The organizer refunds in full until the event starts]], [[FR-27 Payments & Orders Frontend Requirements\|FR-27]] |
+| Requests: list; approve or decline, one or several; all confirmed and emailed when Access switches to Free RSVP | — | ❌ | S8, D-67 |
 | Waitlist: list in order, with the current offer; move someone off it | — | ❌ | S9 |
 | Guest list: add by Pin name or upload names and emails; plus-ones per guest; each guest's state | — | ❌ | S10 |
 | An open event's count of "I'm interested" | — | ❌ | S13 |
@@ -132,10 +129,11 @@ Written by the **frontend** team, read by the backend: what the organizer's atte
 
 ## Blocked by
 
-- No decision card ([[ND-54 Refund rules for paid tickets]] is fulfilled by [[D-54 The organizer refunds in full until the event starts]]). The refund row waits on the refund in [[FR-27 Payments & Orders Frontend Requirements|FR-27]]. What a refund does to the person's registration, pass and Event Ring is still open on D-54.
-- S8–S10 and S13 wait on the event's Access setting ([[FR-52 Event Settings & Templates Frontend Requirements]]); for an open event, who gets an Event Ring and when is open on [[S-122 Attendees Story|S-122]].
+- No decision card ([[ND-54 Refund rules for paid tickets]] is fulfilled by [[D-54 The organizer refunds in full until the event starts]]). The refund row waits on the refund in [[FR-27 Payments & Orders Frontend Requirements|FR-27]]; what a refund does to the registration, pass and Event Ring is answered on D-54.
+- S8–S10 and S13 wait on the event's Access setting ([[FR-52 Event Settings & Templates Frontend Requirements]]); for an open event, the Event Ring is given at check-in (answered on [[S-122 Attendees Story|S-122]] S13).
 
 ## Sign-off
 
 - Approved by: khaled · on: 2026-12-04 (S1–S7 as written then)
 - 2026-12-22 · set 📨 ready again by the frontend: the fixed form's answers (D-69), correcting answers, S8 approval queue, S9 waitlist, S10 invite-only guest list, S13 an open event's count; waiting on the backend's review
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-122 and D-54: S6 a refund cancels the registration and pass, removes the person from the Event Ring, tells them by email and in the app, frees the licence place; S8 Free RSVP confirms and emails the people waiting; S13 the Event Ring at check-in; the open questions answered; the S-122 and D-54 flags cleared; waiting on the backend's review

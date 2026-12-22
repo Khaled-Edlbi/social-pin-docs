@@ -3,7 +3,7 @@ id: FR-54
 type: frontend-requirements
 module: dashboard
 feature: messages
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,18 +15,14 @@ related: ["S-128 Messages Story", "D-71 Event messages go by email only", "D-68 
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Messages · Frontend Requirements
 
-> ⚠ Affected by [[S-128 Messages Story]] (2026-12-22): S1: three more automatic emails from the owner's answers (refund, event cancelled, place confirmed when access switches to Free RSVP); whether their wording is editable is open. For /frontend
-
-> ⚠ Affected by [[D-71 Event messages go by email only]] (2026-12-22): No-reply sender with the organizer's name; app language with English fallback; the test goes to the signed-in team member. For /frontend
-
 > Blocked by default until [[S-128 Messages Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-55 Messages]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-128 Messages Story]] · **Backend Integration:** [[Messages Backend Integration]]
+**Feature:** [[F-55 Messages]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-128 and D-71 (three more automatic emails, the sender, the language, the test; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-128 Messages Story]] · **Backend Integration:** [[Messages Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the event's emails need (the automatic emails and their wording, reminders, emails the organizer writes, the thank-you, unsubscribing) and whether each need is met today. The screen is Organizer · Messages on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); it has no id in [[Screen Index]]. **Everything goes by email** ([[D-71 Event messages go by email only]]): nothing here uses the app's push notifications ([[F-39 Notifications]]). The server sends every email; the client only sets them up and reads counts. Nothing here exists yet, and the backend sends no event email.
 
@@ -34,11 +30,13 @@ Written by the **frontend** team, read by the backend: what the event's emails n
 
 ### [Organizer · Messages](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgMessages): automatic emails and their wording (S1, S2)
 
-- Needs: the event's automatic emails: id (confirmation, change notice, on the waitlist, pending approval, declined), state (on; always on for the change notice; not used, with the reason, when the event's access does not need it), subject and message as the event has them, and whether they are Social Pin's wording or the organizer's.
-- **Save wording** (subject, message), **Put back Social Pin's wording**, and **Send me a test** (to the signed-in person's email, with the fill-ins filled from sample data).
+- Needs: the event's automatic emails: id (confirmation, change notice, on the waitlist, pending approval, declined, and the three the owner's answers add: **refund**, **event cancelled**, **place confirmed**), state (on; always on for the change notice; not used, with the reason, when the event's access does not need it), subject and message as the event has them, and whether they are Social Pin's wording or the organizer's.
+- **Save wording** (subject, message), **Put back Social Pin's wording**, and **Send me a test** (to **the signed-in team member's own email**, never the company's, with the fill-ins filled from sample data; the client sends no address, [[D-71 Event messages go by email only]]).
+- The refund, event cancelled and place confirmed emails are listed with Social Pin's wording; whether their wording can be edited is open on the story, so the server says per email whether it is editable and the client offers Save wording only where it is.
 - The fill-ins the server replaces: {first name}, {event}, {ticket level}, {date and venue}. The client inserts them as text; the server rejects an unknown one.
 - The confirmation's default wording names the pass in the app and the downloadable badge ([[D-73 One downloadable event badge per registration]]).
-- The server sends them on its own when their moment comes: a registration or payment, a change of date, time or venue ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] S3), joining a waitlist, a request, a decline ([[FR-48 Attendees Frontend Requirements|FR-48]] S8, S9). Tightening access on a published event sends the change notice ([[FR-52 Event Settings & Templates Frontend Requirements|FR-52]] S3).
+- The server sends them on its own when their moment comes: a registration or payment, a change of date, time or venue ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] S3), joining a waitlist, a request, a decline ([[FR-48 Attendees Frontend Requirements|FR-48]] S8, S9). Tightening access on a published event sends the change notice ([[FR-52 Event Settings & Templates Frontend Requirements|FR-52]] S3). The **refund** email when a ticket is refunded and the registration cancelled ([[FR-48 Attendees Frontend Requirements|FR-48]] S6); the **event cancelled** email to everyone registered ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] S6, [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] S16); the **place confirmed** email to the people waiting when access switches to Free RSVP ([[FR-52 Event Settings & Templates Frontend Requirements|FR-52]] S2).
+- **Who it is from** and **the language** are the server's, nothing on screen: every email from a no-reply address with the organizer's name as the sender's name, the service the backend's choice; in the person's app language, English when none is set; the organizer's own wording sent as written ([[D-71 Event messages go by email only]]).
 - Source today: not yet ([[S-128 Messages Story|S-128]] S1, S2).
 
 ### [Organizer · Messages](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgMessages): reminders (S3)
@@ -69,10 +67,10 @@ Written by the **frontend** team, read by the backend: what the event's emails n
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The event's automatic emails: state, subject, message, whose wording | — | ❌ | [[S-128 Messages Story\|S-128]] S1 |
+| The event's automatic emails (refund, event cancelled and place confirmed included): state, subject, message, whose wording, editable or not | — | ❌ | [[S-128 Messages Story\|S-128]] S1 |
 | Save an automatic email's wording; put back the default | — | ❌ | S2 |
-| Send me a test of an email | — | ❌ | S2 |
-| The automatic emails sent by the server at their moment | — | ❌ | S1, [[D-71 Event messages go by email only\|D-71]] |
+| Send me a test of an email, to the signed-in team member's own email | — | ❌ | S2, D-71 |
+| The automatic emails sent by the server at their moment, from a no-reply address with the organizer's name, in the person's app language (English as fallback) | — | ❌ | S1, [[D-71 Event messages go by email only\|D-71]] |
 | Reminders: list with delivered counts; add; change the time; switch on or off | — | ❌ | S3, [[D-68 An event may have no end date\|D-68]] |
 | The groups with their counts (unsubscribed left out) | — | ❌ | S4 |
 | Send or schedule an email to a group, within the daily limit; the limit used today | — | ❌ | S4, D-71 |
@@ -106,10 +104,11 @@ Written by the **frontend** team, read by the backend: what the event's emails n
 
 ## Blocked by
 
-- No decision card. Open on [[S-128 Messages Story|S-128]]: which email service sends the emails and from which address; the language of the emails; whether "Send me a test" goes to the person's email or the company's.
+- No decision card. Answered on [[D-71 Event messages go by email only]]: the service and the no-reply sender, the language, the test's address. Open on [[S-128 Messages Story|S-128]]: whether the refund, event cancelled and place confirmed emails can have their wording edited (the editable flag above).
 - The follow-up's survey link waits on [[F-59 Feedback & Certificates]] (later).
 
 ## Sign-off
 
 - Approved by: — · on: —
 - 2026-12-22 · still 📨 ready: S4 every organizer email counts once toward the limit, whoever it goes to; S6 unsubscribing covers that event only (D-71); the D-71 flag cleared
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-128 and D-71: S1 the refund, event cancelled and place confirmed emails, editable or not as the server says; the no-reply sender with the organizer's name and the app language with English fallback, the server's; S2 the test to the signed-in team member; the S-128 and D-71 flags cleared; waiting on the backend's review

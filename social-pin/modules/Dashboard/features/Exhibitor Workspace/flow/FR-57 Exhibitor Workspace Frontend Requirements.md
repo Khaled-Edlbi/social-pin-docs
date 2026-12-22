@@ -3,7 +3,7 @@ id: FR-57
 type: frontend-requirements
 module: dashboard
 feature: exhibitor-workspace
-status: approved
+status: ready
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
@@ -15,20 +15,14 @@ related: ["S-131 Exhibitor Workspace Story", "D-75 Three team roles across all c
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Exhibitor Workspace · Frontend Requirements
 
-> ⚠ Affected by [[S-131 Exhibitor Workspace Story]] (2026-12-22): S3 the accept refused at the organizer's limit, the invitation stays open; S7 each person's team role shown read-only; S11 the leads CSV with default-Ring fields only, the average from 5 exhibitors; S13 later. For /frontend
-
-> ⚠ Affected by [[D-51 A lead is someone who connected or met]] (2026-12-22): The leads CSV is in the first release (default-Ring fields only); the average shows from 5 exhibitors; products at company level. For /frontend
-
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S3: an accept at the organizer's exhibitor limit is refused; the organizer is told. For /frontend
-
 > Blocked by default until [[S-131 Exhibitor Workspace Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
+**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-131, D-51 and D-78 (the accept refused at the limit, the stand roles, the leads CSV, the average from 5 exhibitors, S13 later; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup, requested files, products for the event, stand team, guest passes, profile and catalogue, picking a booth, scanning visitors, leads and the booth report) and whether each need is met today. The screens are in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **Part of it exists for the app** ([[BI-27 Exhibitor Backend Integration|BI-27]], `/businesses/:id/...`): the invitations with accept and decline, the file requests, the stand team, the leads and the analytics. The web uses the same routes where they fit; the rows say which. Everything else is new.
 
@@ -52,7 +46,7 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 ### Exhibiting: answer an invitation (S3)
 
 - Needs: **Accept** (free) or **Accept and pay {price}** (paid, through the same simulated checkout as tickets, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]]); **Decline**. The answer is the new row.
-- Accepting counts one exhibitor on the organizer's licence; whether an accept is refused at the organizer's exhibitor limit is open on the story, so the client needs a distinct error for it.
+- Accepting counts one exhibitor on the organizer's licence. **At the organizer's exhibitor limit, Accept is refused** with "{event} can't take more exhibitors right now. The organizer has been told."; the server tells the organizer ([[FR-49 Exhibitors & Booths Frontend Requirements|FR-49]] S2) and **the invitation stays open**, to accept if the limit is raised ([[D-78 Licences in the first release]]). The client needs a distinct error for it.
 - Owner only.
 - Source today: `POST /businesses/:id/event-invitations/:eventId/accept` and `…/decline` ✅ for a free booth; ❌ a paid booth answers 403 `E_EVENT_04` today ([[BI-27 Exhibitor Backend Integration|BI-27]]): the simulated checkout for a booth is new.
 
@@ -61,13 +55,13 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 - **Header and package (S4):** event, booth and hall, dates, venue, organizer; the package's size, price, staff passes, guest passes and their ticket level, product limit; paid on; **Download the invoice (PDF)** (simulated, "no money moved"). Source: ❌ the package and the invoice.
 - **Requested files (S5):** each request's label, format, due date and the uploaded file's name; upload or replace. Source: `POST /files` then `PUT /businesses/:id/event-invitations/:eventId/file-requests/:requestId { fileId }` ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]); ❌ the expected format on a request.
 - **Products for this event (S6):** the company's catalogue products with their state at this event (not shown, ready to send, in review, approved, sent back with the organizer's note) and the package's product limit; pick or unpick; **Send for review** (the ready and sent-back ones). The server refuses past the limit. Source: ❌.
-- **Stand team (S7):** the people with name and Pin name; passes used of given; add from the company's members, remove. Adding registers them as exhibitors with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]). Source: `GET` / `PUT /businesses/:id/events/:eventId/team { userIds }` ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]); ❌ passes given and used from the package. No per-booth role and no "takes meetings" column (open on the story; meetings later).
+- **Stand team (S7):** the people with name, Pin name and **their team role, read-only** (Owner or Staff: the design's Stand owner is the Owner, Catalogue editor and Stand staff are Staff; no per-booth role, and Takes meetings comes with S12, [[D-75 Three team roles across all company events]]); passes used of given; add from the company's members, remove. Adding registers them as exhibitors with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]). Source: `GET` / `PUT /businesses/:id/events/:eventId/team { userIds }` ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]); ❌ passes given and used from the package. No per-booth role and no "takes meetings" column (open on the story; meetings later).
 - **Guest passes (S8):** given of included; send one by Pin name; each with its state (sent, waiting, accepted). A guest pass is a registration at the package's ticket level and counts toward the organizer's attendee limit ([[FR-55 Licences Frontend Requirements|FR-55]] S3). Source: ❌.
 
 ### [Profile and catalogue](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-ExhCatalogue) (S9)
 
 - **Company profile:** logo, description, contact email, contact phone, website, country, sectors; whether it is complete. Saved on the company ([[F-15 Companies]]). Source: `GET` / `PATCH /businesses/:id` ✅ for the fields the company has; ❌ contact email and phone, sectors and the complete flag, to confirm.
-- **Catalogue:** products with name, description, sector, price (a number, or "from"), photos and a PDF, where each is shown and its review state, updated; add, edit, remove. Editing an approved product sends it back for review at each event that shows it; removing takes it out of every event.
+- **Catalogue:** products with name, description, sector, price (a number, or "from"), photos and a PDF, where each is shown and its review state, updated; add, edit, remove. Editing an approved product sends it back for review at each event that shows it; removing takes it out of every event. **Products live at company level** and are reused across events; the review is per event ([[D-51 A lead is someone who connected or met]]).
 - **Import:** a template to download (name, description, sector, price, photo links); upload a spreadsheet; the result (new, updated, rows to fix with the row number, the product and what to fix). A row with an existing name updates that product.
 - Sectors: the event's own list is matched to the company's when it joins, and the company confirms the match (the organizer's sectors are [[FR-49 Exhibitors & Booths Frontend Requirements|FR-49]] S13).
 - Source: ❌ the catalogue and the import.
@@ -82,8 +76,8 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 
 - **Scan a visitor to add a lead:** the stand team scans the visitor's code (webcam or hand scanner on the web) and the server adds the lead and answers with the name, company and the count today; what the client then shows is only what the person makes public on their default Ring. Source: ❌ (today the visitor scans the exhibitor's QR; the reverse scan is new).
 - **Tiles:** visitors scanned (day so far), and vouchers used ([[FR-58 Vouchers Frontend Requirements|FR-58]]).
-- **Leads:** person, role and company, how (scan; meeting and enquiry later), the contact they make public, or nothing public; the count of different people. Source: `GET /businesses/:id/events/:eventId/leads` ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]: `via`, `fields` only as the person shows them, [[D-51 A lead is someone who connected or met]]); ❌ a `via` for a stand scan. The leads CSV exists (`GET …/leads.csv`) but the web does not show it until the owner answers (S11).
-- **Booth report:** the company's figures (visitors scanned, connections) next to the average of all the event's exhibitors; **Download the booth report (PDF)**. Source: `GET /businesses/:id/events/:eventId/analytics` gives the company's counts ✅; ❌ the average across exhibitors and the PDF.
+- **Leads:** person, role and company, how (scan; meeting later; an enquiry is **never** a lead, [[D-51 A lead is someone who connected or met]]), the contact they make public, or nothing public; the count of different people. Source: `GET /businesses/:id/events/:eventId/leads` ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]: `via`, `fields` only as the person shows them, [[D-51 A lead is someone who connected or met]]); ❌ a `via` for a stand scan. **Download the list (CSV)** is in the first release, for Owner and Staff: one row per lead with only what that person shows on their default Ring, and how you met; someone who shows nothing has their name and "Nothing public". Source: `GET …/leads.csv` ✅ ([[BI-27 Exhibitor Backend Integration|BI-27]]); the backend confirms its columns follow the default Ring.
+- **Booth report:** the company's figures (visitors scanned, connections) next to the average of all the event's exhibitors; **Download the booth report (PDF)**. **The average shows only from 5 exhibitors** at the event: below that the server sends none and the report reads "The average shows once 5 exhibitors take part." ([[D-51 A lead is someone who connected or met]]). Source: `GET /businesses/:id/events/:eventId/analytics` gives the company's counts ✅; ❌ the average across exhibitors and the PDF.
 
 ## Endpoints required
 
@@ -105,7 +99,8 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 | Floor map with free and package per booth; move to a booth | `GET /events/:id/floor-map` | ✅ the map; ❌ the rest | S10 |
 | Scan a visitor's code to add a lead | — | ❌ | S11, [[D-51 A lead is someone who connected or met\|D-51]] |
 | Leads | `GET /businesses/:id/events/:eventId/leads` | ✅; ❌ a scan `via` | S11 |
-| Booth analytics; the average across exhibitors; the report PDF | `GET /businesses/:id/events/:eventId/analytics` | ✅ the company's counts; ❌ the average and the PDF | S11 |
+| The leads CSV, default-Ring fields only (Owner and Staff) | `GET /businesses/:id/events/:eventId/leads.csv` | ✅ (columns to confirm) | S11, D-51 |
+| Booth analytics; the average across exhibitors (none below 5 exhibitors); the report PDF | `GET /businesses/:id/events/:eventId/analytics` | ✅ the company's counts; ❌ the average and the PDF | S11, D-51 |
 
 ## Behaviour expectations
 
@@ -138,10 +133,11 @@ An exhibitor sees **only its own booth, tasks and figures**. The company's peopl
 
 ## Blocked by
 
-- No decision card. Open on [[S-131 Exhibitor Workspace Story|S-131]], for the owner: the stand roles (mapped onto D-75 here); the leads CSV; product enquiries (S13); an accept at the organizer's exhibitor limit; products at company level (assumed here); a minimum number of exhibitors before the booth report's average shows.
-- The organizer's side of packages, booth picking, product review, applications and sectors is [[FR-49 Exhibitors & Booths Frontend Requirements|FR-49]], whose story parts S7–S17 still wait for approval on [[S-123 Exhibitors & Booths Story|S-123]].
+- No decision card and no open question on [[S-131 Exhibitor Workspace Story|S-131]]: the stand roles, the leads CSV, products at company level, the 5-exhibitor average ([[D-51 A lead is someone who connected or met]], [[D-75 Three team roles across all company events]]) and the accept at the limit ([[D-78 Licences in the first release]]) are answered; S13 product enquiries are later (no rows).
+- The organizer's side of packages, booth picking, product review, applications and sectors is [[FR-49 Exhibitors & Booths Frontend Requirements|FR-49]] S7–S16; which of those parts are in the first release is open on [[S-123 Exhibitors & Booths Story|S-123]].
 
 ## Sign-off
 
 - Approved by: — · on: —
 - 2026-12-22 · written and set 📨 ready by the frontend from the approved [[S-131 Exhibitor Workspace Story|S-131]] (S1–S11; S12 meetings later; S13 enquiries waiting on the owner); waiting on the backend's review
+- 2026-12-22 · set 📨 ready again by the frontend, to the approved S-131, D-51 and D-78: S3 Accept refused at the organizer's exhibitor limit, the organizer told, the invitation open; S7 each person's team role read-only; S9 company-level products; S11 the leads CSV in the first release (default-Ring fields only), the average from 5 exhibitors, an enquiry never a lead; S13 later; the open questions answered; the S-131, D-51 and D-78 flags cleared; waiting on the backend's review
