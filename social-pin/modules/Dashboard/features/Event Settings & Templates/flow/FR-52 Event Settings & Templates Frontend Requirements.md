@@ -3,9 +3,11 @@ id: FR-52
 type: frontend-requirements
 module: dashboard
 feature: event-settings
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
@@ -13,7 +15,7 @@ related: ["S-126 Event Settings & Templates Story", "D-77 Sub-events come later"
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Settings & Templates · Frontend Requirements
@@ -22,7 +24,7 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22 for the backend's review · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. Every event starts as the one standard event ([[D-67 One standard event, templates later]]). What is set here decides which screens every other Dashboard feature shows, so the event's settings and modules are read by every organizer screen. Nothing here exists yet: an event has no settings and no modules today.
 
