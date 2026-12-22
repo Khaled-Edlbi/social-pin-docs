@@ -1,0 +1,56 @@
+---
+id: F-61
+type: feature
+module: dashboard
+feature: vouchers
+release: mvp
+screens: []
+owner: "Omar Fostok"
+depends: ["F-49 Exhibitors & Booths", "F-60 Exhibitor Workspace", "F-23 Events During"]
+affects: ["F-24 Exhibitor", "F-51 Event Analytics & Reports"]
+related: ["D-74 Exhibitors publish vouchers, staff scan them", "F-52 Event Settings & Templates"]
+created: 2026-12-22
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
+---
+
+# Vouchers
+
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace, exhibiting)
+
+**Layers:** [[Vouchers Story|Story]] · [[Vouchers Frontend Requirements|Frontend Requirements]] · [[Vouchers Backend Delivery|Backend Delivery]] · [[Vouchers Backend Integration|Backend Integration]] · [[Vouchers Frontend Delivery|Frontend Delivery]] · [[Vouchers QA Backend|QA Backend]] · [[Vouchers QA Frontend|QA Frontend]]
+
+An exhibitor offers visitors something at their stand, a discount or a gift, as a **voucher** ([[D-74 Exhibitors publish vouchers, staff scan them]]). The exhibitor **publishes** it from their workspace ([[F-60 Exhibitor Workspace]]) and it **shows to visitors at once** with the exhibitor in the app ([[F-24 Exhibitor]]); the **organizer can hide** any voucher ([[F-49 Exhibitors & Booths]]). A visitor redeems it at the stand: the **exhibitor's staff scan the visitor's code** ([[F-23 Events During]]), and by default each person can use a voucher **once**. The **exhibitor pays** for what it gives; Social Pin handles no money for it. Afterwards the exhibitor sees **how many** redeemed it, never who. Nothing of this exists yet.
+
+## Design reference
+
+No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30); the screens are still to be designed: the exhibitor's voucher list and editor, the organizer's hide action, the visitor's view of a voucher in the app and the stand staff's scan.
+
+## Product rules
+
+- An exhibitor's voucher shows to visitors as soon as it is published; there is no approval step.
+- The organizer can hide any voucher at their event; a hidden voucher cannot be redeemed.
+- Redeeming is a scan of the visitor's code by the exhibitor's stand staff; a visitor cannot redeem on their own.
+- One use per person by default.
+- The exhibitor pays for what the voucher gives; no payment passes through Social Pin.
+- The exhibitor sees counts only; a redemption never gives the exhibitor the visitor's name, contact or profile.
+- It is a module of the event ([[F-52 Event Settings & Templates]]) and needs exhibitors.
+
+## Decisions
+
+- [[ND-74 Exhibitor vouchers]] → [[D-74 Exhibitors publish vouchers, staff scan them]] (decided 2026-12-22): exhibitors publish, shown at once, organizer can hide, staff scan the visitor's code, one use per person by default, exhibitor pays, counts only.
+- Still open on D-74: whether an exhibitor can allow more than one use per person, or set a total limit.
+
+## Related
+
+- [[F-60 Exhibitor Workspace]] — where the exhibitor publishes vouchers and reads their counts.
+- [[F-49 Exhibitors & Booths]] — the organizer's side: hiding a voucher.
+- [[F-24 Exhibitor]] — the app's exhibitor page, where visitors see vouchers.
+- [[F-23 Events During]] — the visitor's code that stand staff scan.
+- [[F-51 Event Analytics & Reports]] — redemption counts.
+
+Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]] · [[Spec Map]]
+
+## Log
+
+- 2026-12-22 · created on Omar Fostok's word, release MVP, from [[D-74 Exhibitors publish vouchers, staff scan them]]

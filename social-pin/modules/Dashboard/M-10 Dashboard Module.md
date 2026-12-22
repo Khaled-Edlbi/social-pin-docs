@@ -4,7 +4,7 @@ type: module
 module: dashboard
 owner: "Omar Fostok"
 created: 2026-11-30
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [module, module/dashboard]
 ---
 
@@ -37,6 +37,7 @@ A module is the sum of its features; a feature is the sum of its cards, and all 
 | [[F-58 Meeting Settings]] | ⬜ To do | [[Meeting Settings Story\|Story]] | [[Meeting Settings Frontend Requirements\|Req.]] | [[Meeting Settings Backend Delivery\|Delivery]] · [[Meeting Settings Backend Integration\|Integration]] | [[Meeting Settings Frontend Delivery\|Delivery]] | [[Meeting Settings QA Backend\|Backend]] · [[Meeting Settings QA Frontend\|Frontend]] |
 | [[F-59 Feedback & Certificates]] | ⬜ To do | [[Feedback & Certificates Story\|Story]] | [[Feedback & Certificates Frontend Requirements\|Req.]] | [[Feedback & Certificates Backend Delivery\|Delivery]] · [[Feedback & Certificates Backend Integration\|Integration]] | [[Feedback & Certificates Frontend Delivery\|Delivery]] | [[Feedback & Certificates QA Backend\|Backend]] · [[Feedback & Certificates QA Frontend\|Frontend]] |
 | [[F-60 Exhibitor Workspace]] | ⬜ To do | [[Exhibitor Workspace Story\|Story]] | [[Exhibitor Workspace Frontend Requirements\|Req.]] | [[Exhibitor Workspace Backend Delivery\|Delivery]] · [[Exhibitor Workspace Backend Integration\|Integration]] | [[Exhibitor Workspace Frontend Delivery\|Delivery]] | [[Exhibitor Workspace QA Backend\|Backend]] · [[Exhibitor Workspace QA Frontend\|Frontend]] |
+| [[F-61 Vouchers]] | ⬜ To do | [[Vouchers Story\|Story]] | [[Vouchers Frontend Requirements\|Req.]] | [[Vouchers Backend Delivery\|Delivery]] · [[Vouchers Backend Integration\|Integration]] | [[Vouchers Frontend Delivery\|Delivery]] | [[Vouchers QA Backend\|Backend]] · [[Vouchers QA Frontend\|Frontend]] |
 
 One web app, two workspaces (decided by Omar Fostok 2026-11-30):
 
@@ -61,3 +62,4 @@ The mobile side of events stays in [[M-05 Events Module]] (F-21 to F-25); the or
 - 2026-11-30 · [[F-42 Operator Panel]] moved in from [[M-08 Platform & Cross-cutting Module]], with [[S-117 Operator Panel Story]]; the name and the code kept · `/admin`
 - 2026-11-30 · F-44 to F-51 created on Omar Fostok's word: the Admin Console's organizer oversight and the seven Organizer Workspace features; the module is one web app with two workspaces, and the mobile side of events stays in [[M-05 Events Module]]
 - 2026-12-09 · F-52 to F-60 created on khaled's word, from the Dynamic Event Model research: the event settings and templates, seven new modules and the exhibiting area; still one web app with two workspaces
+- 2026-12-22 · [[F-61 Vouchers]] created on Omar Fostok's word, release MVP, from [[D-74 Exhibitors publish vouchers, staff scan them]]

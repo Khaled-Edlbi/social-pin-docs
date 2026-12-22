@@ -287,6 +287,7 @@
     "F-58 Meeting Settings": "feature:meeting-settings",
     "F-59 Feedback & Certificates": "feature:feedback-certificates",
     "F-60 Exhibitor Workspace": "feature:exhibitor-workspace",
+    "F-61 Vouchers": "feature:vouchers",
     "FD-04 Account Frontend Delivery": "frontend-delivery:account",
     "FD-05 Auth & Sign-up Frontend Delivery": "frontend-delivery:auth",
     "FD-06 Counts Frontend Delivery": "frontend-delivery:counts",
@@ -796,6 +797,7 @@
     "F-58": "feature:meeting-settings",
     "F-59": "feature:feedback-certificates",
     "F-60": "feature:exhibitor-workspace",
+    "F-61": "feature:vouchers",
     "FD-04": "frontend-delivery:account",
     "FD-05": "frontend-delivery:auth",
     "FD-06": "frontend-delivery:counts",
@@ -11123,7 +11125,7 @@
       "backend-delivery": 48,
       "backend-integration": 25,
       "decision": 72,
-      "feature": 57,
+      "feature": 58,
       "frontend-delivery": 27,
       "frontend-requirements": 48,
       "module": 9,
@@ -11136,20 +11138,20 @@
     },
     "byLayer": {
       "backend": 81,
-      "business": 292,
+      "business": 293,
       "frontend": 79,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
     "decisions": 73,
-    "edges": 16375,
-    "features": 57,
+    "edges": 16408,
+    "features": 58,
     "layerNotes": 228,
     "modules": 9,
-    "notes": 526,
+    "notes": 527,
     "partial": 27,
-    "placeholders": 169,
+    "placeholders": 176,
     "records": 72
   },
   "deadlines": {
@@ -13418,6 +13420,11 @@
       "to": "feature:exhibitors-booths"
     },
     {
+      "from": "decision:D-74",
+      "kind": "affects",
+      "to": "feature:vouchers"
+    },
+    {
       "from": "decision:D-75",
       "kind": "affects",
       "to": "feature:check-in"
@@ -13591,6 +13598,16 @@
       "from": "feature:tickets-registration",
       "kind": "affects",
       "to": "feature:attendees"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "affects",
+      "to": "feature:exhibitor"
     },
     {
       "from": "frontend-requirements:attendees",
@@ -14883,6 +14900,16 @@
       "to": "qa-backend:tickets-registration"
     },
     {
+      "from": "backend-delivery:vouchers",
+      "kind": "blocks",
+      "to": "backend-integration:vouchers"
+    },
+    {
+      "from": "backend-delivery:vouchers",
+      "kind": "blocks",
+      "to": "qa-backend:vouchers"
+    },
+    {
       "from": "backend-delivery:widgets",
       "kind": "blocks",
       "to": "backend-integration:widgets"
@@ -15041,6 +15068,11 @@
       "from": "backend-integration:tickets-registration",
       "kind": "blocks",
       "to": "frontend-delivery:tickets-registration"
+    },
+    {
+      "from": "backend-integration:vouchers",
+      "kind": "blocks",
+      "to": "frontend-delivery:vouchers"
     },
     {
       "from": "backend-integration:widgets",
@@ -15208,6 +15240,11 @@
       "to": "qa-frontend:tickets-registration"
     },
     {
+      "from": "frontend-delivery:vouchers",
+      "kind": "blocks",
+      "to": "qa-frontend:vouchers"
+    },
+    {
       "from": "frontend-delivery:widgets",
       "kind": "blocks",
       "to": "qa-frontend:widgets"
@@ -15318,6 +15355,11 @@
       "to": "backend-delivery:subscription"
     },
     {
+      "from": "frontend-requirements:vouchers",
+      "kind": "blocks",
+      "to": "backend-delivery:vouchers"
+    },
+    {
       "from": "frontend-requirements:widgets",
       "kind": "blocks",
       "to": "backend-delivery:widgets"
@@ -15376,6 +15418,11 @@
       "from": "story:sponsors",
       "kind": "blocks",
       "to": "frontend-requirements:sponsors"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "blocks",
+      "to": "frontend-requirements:vouchers"
     },
     {
       "from": "needs-decision:ND-01",
@@ -16826,6 +16873,21 @@
       "from": "feature:tickets-registration",
       "kind": "depends",
       "to": "feature:payments"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "depends",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "depends",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "depends",
+      "to": "feature:exhibitors-booths"
     },
     {
       "from": "frontend-delivery:auth",
@@ -51220,6 +51282,61 @@
     },
     {
       "from": "feature:view-as",
+      "kind": "related",
+      "to": "project:spec-map"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "project:api-conventions"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "project:architecture"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "related",
+      "to": "project:ring-access-model"
+    },
+    {
+      "from": "feature:vouchers",
       "kind": "related",
       "to": "project:spec-map"
     },
@@ -128757,6 +128874,41 @@
       "to": "story:view-as"
     },
     {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "backend-delivery:vouchers"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "backend-integration:vouchers"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "frontend-delivery:vouchers"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "frontend-requirements:vouchers"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "qa-backend:vouchers"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "qa-frontend:vouchers"
+    },
+    {
+      "from": "feature:vouchers",
+      "kind": "tree",
+      "to": "story:vouchers"
+    },
+    {
       "from": "feature:widgets",
       "kind": "tree",
       "to": "backend-delivery:widgets"
@@ -129090,6 +129242,11 @@
       "from": "module:dashboard",
       "kind": "tree",
       "to": "feature:tickets-registration"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "tree",
+      "to": "feature:vouchers"
     },
     {
       "from": "module:discovery",
@@ -132427,6 +132584,11 @@
       "to": "decision:D-62"
     },
     {
+      "from": "feature:vouchers",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-74"
+    },
+    {
       "from": "feature:widgets",
       "kind": "wikilink",
       "to": "decision:D-03"
@@ -133500,6 +133662,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "backend-integration:organizer-account"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "decision:D-74"
     },
     {
       "from": "module:dashboard",
@@ -138447,6 +138614,10 @@
     "social-pin/modules/Dashboard/features/Tickets & Registration/flow/FR-47 Tickets & Registration Frontend Requirements.md": {
       "name": "FR-47 Tickets & Registration Frontend Requirements",
       "type": "frontend-requirements"
+    },
+    "social-pin/modules/Dashboard/features/Vouchers/F-61 Vouchers.md": {
+      "name": "F-61 Vouchers",
+      "type": "feature"
     },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
@@ -145862,6 +146033,54 @@
       "unmet": [],
       "updated": "2026-12-21"
     },
+    "backend-delivery:vouchers": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-requirements:vouchers",
+          "title": "Vouchers Frontend Requirements",
+          "why": "Vouchers Frontend Requirements is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-delivery:vouchers",
+      "inherits": {},
+      "kind": "backend-delivery",
+      "label": "Backend Delivery",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Delivery Template.md",
+      "title": "Vouchers Backend Delivery",
+      "unmet": [],
+      "updated": null
+    },
     "backend-delivery:widgets": {
       "affects": [],
       "blockedBy": [
@@ -151450,6 +151669,54 @@
       "unmet": [],
       "updated": "2026-12-21"
     },
+    "backend-integration:vouchers": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:vouchers",
+          "title": "Vouchers Backend Delivery",
+          "why": "Vouchers Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "backend-integration:vouchers",
+      "inherits": {},
+      "kind": "backend-integration",
+      "label": "Backend Integration",
+      "labels": [],
+      "layer": "backend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/Backend Integration Template.md",
+      "title": "Vouchers Backend Integration",
+      "unmet": [],
+      "updated": null
+    },
     "backend-integration:widgets": {
       "affects": [],
       "blockedBy": [
@@ -156941,6 +157208,7 @@
     },
     "decision:D-74": {
       "affects": [
+        "feature:vouchers",
         "feature:exhibitors-booths",
         "feature:exhibitor-workspace",
         "feature:exhibitor",
@@ -156982,6 +157250,7 @@
       "pending": [],
       "priority": null,
       "related": [
+        "feature:vouchers",
         "needs-decision:ND-74",
         "decision:D-73"
       ],
@@ -158668,6 +158937,7 @@
         "feature:feedback-certificates",
         "feature:meeting-settings",
         "feature:promotion",
+        "feature:vouchers",
         "story:event-setup",
         "backend-delivery:exhibitor",
         "story:exhibitor"
@@ -158942,7 +159212,8 @@
         "project:api-conventions",
         "project:spec-map",
         "feature:meeting-settings",
-        "feature:messages"
+        "feature:messages",
+        "feature:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -159200,6 +159471,7 @@
         "feature:check-in",
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:vouchers",
         "feature:badge-qr",
         "feature:event-ring-auto",
         "feature:events-before",
@@ -159301,6 +159573,7 @@
         "feature:event-analytics",
         "feature:exhibitor-workspace",
         "feature:exhibitors-booths",
+        "feature:vouchers",
         "feature:events-during",
         "feature:view-as",
         "feature:companies",
@@ -159408,7 +159681,8 @@
         "project:ring-access-model",
         "project:architecture",
         "project:api-conventions",
-        "project:spec-map"
+        "project:spec-map",
+        "feature:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -159490,6 +159764,7 @@
         "project:spec-map",
         "feature:meeting-settings",
         "feature:sponsors",
+        "feature:vouchers",
         "frontend-delivery:events-before",
         "backend-delivery:events-during",
         "frontend-delivery:events-during",
@@ -161940,6 +162215,84 @@
       "title": "F-12 View As & Pin Views",
       "unmet": [],
       "updated": "2026-11-01"
+    },
+    "feature:vouchers": {
+      "affects": [
+        "feature:exhibitor",
+        "feature:event-analytics"
+      ],
+      "blockedBy": [],
+      "card": "F-61",
+      "children": [
+        "story:vouchers",
+        "frontend-requirements:vouchers",
+        "backend-delivery:vouchers",
+        "backend-integration:vouchers",
+        "qa-backend:vouchers",
+        "frontend-delivery:vouchers",
+        "qa-frontend:vouchers"
+      ],
+      "code": "vouchers",
+      "created": "2026-12-22",
+      "deadline": null,
+      "depends": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor-workspace",
+        "feature:events-during"
+      ],
+      "dir": "social-pin/modules/Dashboard/features/Vouchers",
+      "effectiveStatus": "todo",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "feature:vouchers",
+      "inherits": {},
+      "kind": "feature",
+      "label": "Feature",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "name": "Vouchers",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "module:dashboard"
+      ],
+      "path": "social-pin/modules/Dashboard/features/Vouchers/F-61 Vouchers.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-74",
+        "feature:event-settings",
+        "feature:exhibitor-workspace",
+        "feature:exhibitors-booths",
+        "feature:exhibitor",
+        "feature:events-during",
+        "feature:event-analytics",
+        "project:ring-access-model",
+        "project:architecture",
+        "project:api-conventions",
+        "project:spec-map"
+      ],
+      "release": "mvp",
+      "resolution": null,
+      "rollup": {
+        "missing": 7
+      },
+      "scope": null,
+      "screens": [],
+      "status": null,
+      "summary": "An exhibitor offers visitors something at their stand, a discount or a gift, as a voucher (D-74 Exhibitors publish vouchers, staff scan them). The exhibitor publishes it from their workspace (F-60…",
+      "tags": [
+        "feature",
+        "module/dashboard",
+        "release/mvp"
+      ],
+      "task": null,
+      "title": "F-61 Vouchers",
+      "unmet": [],
+      "updated": "2026-12-22"
     },
     "feature:widgets": {
       "affects": [],
@@ -166815,6 +167168,54 @@
       "title": "FD-17 View As & Pin Views Frontend Delivery",
       "unmet": [],
       "updated": "2026-11-24"
+    },
+    "frontend-delivery:vouchers": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-integration:vouchers",
+          "title": "Vouchers Backend Integration",
+          "why": "Vouchers Backend Integration is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-delivery:vouchers",
+      "inherits": {},
+      "kind": "frontend-delivery",
+      "label": "Frontend Delivery",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-delivery vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Delivery Template.md",
+      "title": "Vouchers Frontend Delivery",
+      "unmet": [],
+      "updated": null
     },
     "frontend-delivery:widgets": {
       "affects": [],
@@ -173240,6 +173641,54 @@
       "unmet": [],
       "updated": "2026-12-21"
     },
+    "frontend-requirements:vouchers": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "story:vouchers",
+          "title": "Vouchers Story",
+          "why": "Vouchers Story is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "frontend-requirements:vouchers",
+      "inherits": {},
+      "kind": "frontend-requirements",
+      "label": "Frontend Requirements",
+      "labels": [],
+      "layer": "frontend",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold frontend-requirements vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/Frontend Requirements Template.md",
+      "title": "Vouchers Frontend Requirements",
+      "unmet": [],
+      "updated": null
+    },
     "frontend-requirements:widgets": {
       "affects": [
         "backend-delivery:widgets"
@@ -173707,7 +174156,8 @@
         "feature:organizers-oversight",
         "feature:promotion",
         "feature:sponsors",
-        "feature:tickets-registration"
+        "feature:tickets-registration",
+        "feature:vouchers"
       ],
       "code": null,
       "created": "2026-11-30",
@@ -173743,9 +174193,9 @@
         "decided": 17,
         "draft": 7,
         "in-progress": 21,
-        "missing": 98,
+        "missing": 105,
         "partial": 1,
-        "todo": 5,
+        "todo": 6,
         "verified": 17
       },
       "scope": null,
@@ -173760,7 +174210,7 @@
       "template": null,
       "title": "M-10 Dashboard Module",
       "unmet": [],
-      "updated": "2026-12-09"
+      "updated": "2026-12-22"
     },
     "module:discovery": {
       "affects": [],
@@ -179618,6 +180068,7 @@
         "feature:promotion",
         "feature:sponsors",
         "feature:tickets-registration",
+        "feature:vouchers",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -179767,6 +180218,7 @@
         "feature:promotion",
         "feature:sponsors",
         "feature:tickets-registration",
+        "feature:vouchers",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -181251,6 +181703,7 @@
         "feature:promotion",
         "feature:sponsors",
         "feature:tickets-registration",
+        "feature:vouchers",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -181428,6 +181881,7 @@
         "feature:promotion",
         "feature:sponsors",
         "feature:tickets-registration",
+        "feature:vouchers",
         "feature:badge-qr",
         "feature:discover-hub",
         "feature:pincast",
@@ -187625,6 +188079,54 @@
       "unmet": [],
       "updated": "2026-12-21"
     },
+    "qa-backend:vouchers": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "backend-delivery:vouchers",
+          "title": "Vouchers Backend Delivery",
+          "why": "Vouchers Backend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-backend:vouchers",
+      "inherits": {},
+      "kind": "qa-backend",
+      "label": "QA Backend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-backend vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Backend Template.md",
+      "title": "Vouchers QA Backend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-backend:widgets": {
       "affects": [],
       "blockedBy": [
@@ -191202,6 +191704,54 @@
       "unmet": [],
       "updated": null
     },
+    "qa-frontend:vouchers": {
+      "affects": [],
+      "blockedBy": [
+        {
+          "id": "frontend-delivery:vouchers",
+          "title": "Vouchers Frontend Delivery",
+          "why": "Vouchers Frontend Delivery is not written yet"
+        }
+      ],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "qa-frontend:vouchers",
+      "inherits": {},
+      "kind": "qa-frontend",
+      "label": "QA Frontend",
+      "labels": [],
+      "layer": "qa",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold qa-frontend vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/QA Frontend Template.md",
+      "title": "Vouchers QA Frontend",
+      "unmet": [],
+      "updated": null
+    },
     "qa-frontend:widgets": {
       "affects": [],
       "blockedBy": [
@@ -191299,7 +191849,7 @@
           "done": 2,
           "id": "mvp",
           "partial": 0,
-          "total": 39
+          "total": 40
         },
         {
           "done": 0,
@@ -191330,12 +191880,12 @@
         "draft": 23,
         "failing": 2,
         "in-progress": 68,
-        "missing": 169,
+        "missing": 176,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
         "reference": 32,
-        "todo": 7,
+        "todo": 8,
         "verified": 74
       },
       "scope": null,
@@ -196181,6 +196731,48 @@
       "title": "S-19 View As & Pin Views Story",
       "unmet": [],
       "updated": "2026-12-21"
+    },
+    "story:vouchers": {
+      "affects": [],
+      "blockedBy": [],
+      "card": null,
+      "children": [],
+      "code": "vouchers",
+      "created": null,
+      "deadline": null,
+      "depends": [],
+      "effectiveStatus": "missing",
+      "effort": null,
+      "feature": "vouchers",
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "story:vouchers",
+      "inherits": {},
+      "kind": "story",
+      "label": "User Story",
+      "labels": [],
+      "layer": "business",
+      "module": "dashboard",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:vouchers"
+      ],
+      "path": null,
+      "pending": [],
+      "priority": null,
+      "related": [],
+      "release": null,
+      "scope": "feature",
+      "screens": [],
+      "status": null,
+      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story vouchers",
+      "tags": [],
+      "task": null,
+      "template": "templates/Story Template.md",
+      "title": "Vouchers Story",
+      "unmet": [],
+      "updated": null
     },
     "story:widgets": {
       "affects": [],
