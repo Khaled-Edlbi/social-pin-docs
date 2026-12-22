@@ -12,6 +12,8 @@ tags: [feature, module/platform]
 
 # Gemma AI
 
+> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): Smart Match uses the registration form's industry (one choice from a fixed app-wide list) and goal (several choices); only Smart Match sees them
+
 **Backend:** TODO · **Module:** [[M-08 Platform & Cross-cutting Module|Platform & Cross-cutting]]
 
 **Layers:** [[S-89 Gemma AI Story|Story]] · [[FR-36 Gemma AI Frontend Requirements|Frontend Requirements]] · [[BD-36 Gemma AI Backend Delivery|Backend Delivery]] · [[Gemma AI Backend Integration|Backend Integration]] · [[Gemma AI Frontend Delivery|Frontend Delivery]] · [[Gemma AI QA Backend|QA Backend]] · [[Gemma AI QA Frontend|QA Frontend]]

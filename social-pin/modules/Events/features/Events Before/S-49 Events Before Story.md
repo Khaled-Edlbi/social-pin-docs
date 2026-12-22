@@ -18,6 +18,10 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events Before · User Story
 
+> ⚠ Affected by [[D-70 Speakers without a Pin get a private invitation]] (2026-12-22): a speaker without a Pin accepts the event's private invitation (link and code, valid 30 days) in the app; the same verified email links the listing, another email waits for the organizer. For /pm
+
+> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): the one fixed registration form in the app: full name, email, company and role, industry (one of a fixed list), goal (several choices); only Smart Match uses industry and goal. For /pm
+
 > ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
 
 > ⚠ Affected by [[D-72 The app builds the event page]] (2026-12-22): the app builds the event page: no page builder, themes or share kit; share link and preview stay; the organizer may link their own landing page

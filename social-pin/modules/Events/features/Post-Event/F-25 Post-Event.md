@@ -12,6 +12,8 @@ tags: [feature, module/events]
 
 # Post-Event
 
+> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): when an event with no end date closes, the app asks each person to keep, merge or let go of their Event Ring
+
 **Backend:** Done (`main` `b0a41db`, 2026-12-03: the recap's summary, the event's follow-ups and the disposition; see [[BI-28 Post-Event Backend Integration|BI-28]]) · **Module:** [[M-05 Events Module|Events]]
 
 **Layers:** [[S-62 Post-Event Story|Story]] · [[FR-25 Post-Event Frontend Requirements|Frontend Requirements]] · [[BD-25 Post-Event Backend Delivery|Backend Delivery]] · [[BI-28 Post-Event Backend Integration|Backend Integration]] · [[FD-29 Post-Event Frontend Delivery|Frontend Delivery]] · [[QB-25 Post-Event QA Backend|QA Backend]] · [[Post-Event QA Frontend|QA Frontend]]

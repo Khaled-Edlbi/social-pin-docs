@@ -20,6 +20,10 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Settings & Templates · User Story
 
+> ⚠ Affected by [[D-77 Sub-events come later]] (2026-12-22): sub-events come later: the Sub-events module is not offered in the first release; S4 lists it among the MVP switches. For /pm
+
+> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest (S4). For /pm
+
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
 
 Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event; the parts inside it are sub-events ([[D-55 One level of events only]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.

@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Check-in · User Story
 
+> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): the event badge downloads as an image in the first release; a wallet pass comes later (S10). For /pm
+
 **Feature:** [[F-50 Check-in]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S12 added 2026-12-09; S10 rewritten as the downloadable event badge 2026-12-22, waiting for approval; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.

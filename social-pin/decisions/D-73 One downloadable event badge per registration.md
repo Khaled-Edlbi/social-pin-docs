@@ -43,9 +43,12 @@ tags: [decision, decision/decided]
 - [[F-22 Events Before]]: the attendee downloads the badge from the event in the app.
 - [[F-18 Badge & QR]]: unchanged; the Pin badge is not an entry ticket.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **The badge downloads as an image** in the first release. **A wallet pass comes later.**
+
 ## Still open
 
-- The download format (an image, a PDF, a wallet pass).
 - What an organizer does when a code is shared and someone else arrives first.
 
 ## Log
@@ -53,3 +56,5 @@ tags: [decision, decision/decided]
 - 2026-12-22 · flagged [[S-124 Check-in Story]]: a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
 - 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
 - 2026-12-22 · flagged [[S-49 Events Before Story]]: a downloadable event badge with a fixed ticket code, one per registration, door only; a second scan shows Already checked in; separate from the Pin badge (D-59)
+- 2026-12-22 · flagged [[S-124 Check-in Story]]: the event badge downloads as an image in the first release; a wallet pass comes later (S10). For /pm
+- 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: the event badge downloads as an image in the first release; a wallet pass comes later. For /frontend

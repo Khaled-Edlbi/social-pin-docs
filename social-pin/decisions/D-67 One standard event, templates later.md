@@ -39,13 +39,19 @@ tags: [decision, decision/decided]
 - [[F-46 Event Setup & Publishing]] and [[S-120 Event Setup & Publishing Story]]: *Create an event* picks no template; it opens the standard event (`/pm`).
 - [[D-55 One level of events only]]: the recurring series it names as the way to repeat an event is now a later feature; until then a repeated event is created again.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **The standard event's modules:** a new event starts with **Details, Event page, Analytics, Registration form, Tickets and Messages** switched on; the organizer switches on the rest ([[F-52 Event Settings & Templates]], [[S-126 Event Settings & Templates Story]] S4).
+
 ## Still open
 
-- Which modules the standard event has switched on when it is created.
 - When templates, the series and duplicating come: a release for the owner to set on F-52 later.
+- Which answers the standard event's five settings start with (open on [[S-126 Event Settings & Templates Story]]).
 
 ## Log
 
 - 2026-12-22 · flagged [[S-120 Event Setup & Publishing Story]]: one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
 - 2026-12-22 · flagged [[FR-46 Event Setup & Publishing Frontend Requirements]]: one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
 - 2026-12-22 · flagged [[D-55 One level of events only]]: one standard event: the organizer switches modules and settings; templates, recurring series and duplicating come later
+- 2026-12-22 · flagged [[S-126 Event Settings & Templates Story]]: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest (S4). For /pm
+- 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest. For /frontend

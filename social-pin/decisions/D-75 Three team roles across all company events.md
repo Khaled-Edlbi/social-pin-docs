@@ -40,12 +40,17 @@ tags: [decision, decision/decided]
 - [[F-50 Check-in]]: a door scanner sees only the check-in of the events on today, on every event of the company.
 - [[F-55 Messages]]: who may email everyone follows the three roles until sensitive actions exist.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **S10 (sensitive actions) and S11 (an owner per module) come later, with S8** ([[S-119 Organizer Account & Team Story]]). Until then the three roles of S6 decide who does what.
+
 ## Still open
 
-- S10 (sensitive actions) and S11 (an owner per module) were not named: whether they go later with S8, or which of the three roles holds each of the four sensitive actions until then. For the PM to raise with the owner.
+- Nothing on this card.
 
 ## Log
 
 - 2026-12-22 · flagged [[S-119 Organizer Account & Team Story]]: three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
 - 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
 - 2026-12-22 · flagged [[S-124 Check-in Story]]: three team roles, Owner, Staff, Door scanner, one per person across all company events; roles built from modules (S8), per-event roles (S9) and the activity log (S12) later
+- 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: S10 sensitive actions and S11 an owner per module come later, with S8 (the open point is answered). For /frontend

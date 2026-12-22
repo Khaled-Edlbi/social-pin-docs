@@ -226,6 +226,8 @@
     "D-73 One downloadable event badge per registration": "decision:D-73",
     "D-74 Exhibitors publish vouchers, staff scan them": "decision:D-74",
     "D-75 Three team roles across all company events": "decision:D-75",
+    "D-76 Licences come later": "decision:D-76",
+    "D-77 Sub-events come later": "decision:D-77",
     "Database & Migrations": "project:database-migrations",
     "Developer Guide": "project:developer-guide",
     "Developer Setup": "project:developer-setup",
@@ -457,6 +459,8 @@
     "ND-73 The event badge": "needs-decision:ND-73",
     "ND-74 Exhibitor vouchers": "needs-decision:ND-74",
     "ND-75 Roles on the events team": "needs-decision:ND-75",
+    "ND-76 Licences in the first release": "needs-decision:ND-76",
+    "ND-77 Sub-events in the first release": "needs-decision:ND-77",
     "Owner Agent": "project:owner-agent",
     "PM Agent": "project:pm-agent",
     "Project Overview": "project:project-overview",
@@ -746,6 +750,8 @@
     "D-73": "decision:D-73",
     "D-74": "decision:D-74",
     "D-75": "decision:D-75",
+    "D-76": "decision:D-76",
+    "D-77": "decision:D-77",
     "F-01": "feature:account",
     "F-02": "feature:auth",
     "F-03": "feature:counts",
@@ -964,6 +970,8 @@
     "ND-73": "needs-decision:ND-73",
     "ND-74": "needs-decision:ND-74",
     "ND-75": "needs-decision:ND-75",
+    "ND-76": "needs-decision:ND-76",
+    "ND-77": "needs-decision:ND-77",
     "P-01": "project:feature-graph",
     "P-02": "project:feature-tree",
     "P-03": "project:glossary",
@@ -11142,12 +11150,12 @@
     "byKind": {
       "backend-delivery": 48,
       "backend-integration": 25,
-      "decision": 72,
+      "decision": 74,
       "feature": 58,
       "frontend-delivery": 27,
       "frontend-requirements": 51,
       "module": 9,
-      "needs-decision": 73,
+      "needs-decision": 75,
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
@@ -11156,21 +11164,21 @@
     },
     "byLayer": {
       "backend": 81,
-      "business": 296,
+      "business": 300,
       "frontend": 82,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
-    "decisions": 73,
-    "edges": 16680,
+    "decisions": 75,
+    "edges": 16732,
     "features": 58,
     "layerNotes": 234,
     "modules": 9,
-    "notes": 533,
+    "notes": 537,
     "partial": 27,
     "placeholders": 170,
-    "records": 72
+    "records": 74
   },
   "deadlines": {
     "missed": {
@@ -13463,6 +13471,51 @@
       "to": "story:organizer-account"
     },
     {
+      "from": "decision:D-76",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-76",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-76",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "affects",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "affects",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "affects",
+      "to": "story:event-settings"
+    },
+    {
       "from": "feature:activities",
       "kind": "affects",
       "to": "feature:event-analytics"
@@ -14006,6 +14059,36 @@
       "from": "needs-decision:ND-75",
       "kind": "affects",
       "to": "story:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "affects",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "affects",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "affects",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "affects",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "affects",
+      "to": "feature:event-setup"
     },
     {
       "from": "project:agent-protocol",
@@ -16383,6 +16466,31 @@
       "to": "story:organizer-account"
     },
     {
+      "from": "needs-decision:ND-76",
+      "kind": "decision",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "decision",
+      "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "decision",
+      "to": "feature:organizers-oversight"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "decision",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "decision",
+      "to": "feature:event-setup"
+    },
+    {
       "from": "backend-delivery:attendees",
       "kind": "depends",
       "to": "frontend-requirements:attendees"
@@ -16921,6 +17029,11 @@
       "from": "feature:messages",
       "kind": "depends",
       "to": "feature:attendees"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "depends",
+      "to": "feature:code-delivery"
     },
     {
       "from": "feature:messages",
@@ -49366,6 +49479,26 @@
       "to": "story:event-setup"
     },
     {
+      "from": "decision:D-76",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "decision:D-76",
+      "kind": "related",
+      "to": "needs-decision:ND-76"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "related",
+      "to": "needs-decision:ND-77"
+    },
+    {
       "from": "feature:account",
       "kind": "related",
       "to": "feature:auth"
@@ -50724,6 +50857,11 @@
       "from": "feature:messages",
       "kind": "related",
       "to": "feature:attendees"
+    },
+    {
+      "from": "feature:messages",
+      "kind": "related",
+      "to": "feature:code-delivery"
     },
     {
       "from": "feature:messages",
@@ -72807,6 +72945,21 @@
       "from": "needs-decision:ND-75",
       "kind": "related",
       "to": "decision:D-75"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "related",
+      "to": "decision:D-42"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "related",
+      "to": "decision:D-55"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "related",
+      "to": "decision:D-67"
     },
     {
       "from": "project:admin-agent",
@@ -129139,6 +129292,11 @@
     {
       "from": "feature:event-settings",
       "kind": "tree",
+      "to": "needs-decision:ND-77"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "tree",
       "to": "qa-backend:event-settings"
     },
     {
@@ -129185,6 +129343,16 @@
       "from": "feature:event-setup",
       "kind": "tree",
       "to": "needs-decision:ND-68"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-76"
+    },
+    {
+      "from": "feature:event-setup",
+      "kind": "tree",
+      "to": "needs-decision:ND-77"
     },
     {
       "from": "feature:event-setup",
@@ -129854,6 +130022,11 @@
     {
       "from": "feature:organizer-account",
       "kind": "tree",
+      "to": "needs-decision:ND-76"
+    },
+    {
+      "from": "feature:organizer-account",
+      "kind": "tree",
       "to": "qa-backend:organizer-account"
     },
     {
@@ -129890,6 +130063,11 @@
       "from": "feature:organizers-oversight",
       "kind": "tree",
       "to": "needs-decision:ND-42"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "tree",
+      "to": "needs-decision:ND-76"
     },
     {
       "from": "feature:organizers-oversight",
@@ -131430,6 +131608,16 @@
       "from": "needs-decision:ND-75",
       "kind": "tree",
       "to": "decision:D-75"
+    },
+    {
+      "from": "needs-decision:ND-76",
+      "kind": "tree",
+      "to": "decision:D-76"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "tree",
+      "to": "decision:D-77"
     },
     {
       "from": "root",
@@ -132974,6 +133162,11 @@
     {
       "from": "decision:D-55",
       "kind": "wikilink",
+      "to": "decision:D-77"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
       "to": "feature:attendees"
     },
     {
@@ -133134,11 +133327,6 @@
     {
       "from": "decision:D-68",
       "kind": "wikilink",
-      "to": "feature:post-event"
-    },
-    {
-      "from": "decision:D-68",
-      "kind": "wikilink",
       "to": "story:event-ring-auto"
     },
     {
@@ -133147,9 +133335,9 @@
       "to": "story:events-during"
     },
     {
-      "from": "decision:D-69",
+      "from": "decision:D-68",
       "kind": "wikilink",
-      "to": "feature:gemma"
+      "to": "story:organizers-oversight"
     },
     {
       "from": "decision:D-69",
@@ -133157,14 +133345,19 @@
       "to": "feature:tickets-registration"
     },
     {
+      "from": "decision:D-69",
+      "kind": "wikilink",
+      "to": "story:events-before"
+    },
+    {
       "from": "decision:D-70",
       "kind": "wikilink",
       "to": "feature:events-before"
     },
     {
-      "from": "decision:D-71",
+      "from": "decision:D-70",
       "kind": "wikilink",
-      "to": "feature:notifications"
+      "to": "story:events-before"
     },
     {
       "from": "decision:D-72",
@@ -133250,6 +133443,26 @@
       "from": "decision:D-75",
       "kind": "wikilink",
       "to": "feature:organizer-account"
+    },
+    {
+      "from": "decision:D-76",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "wikilink",
+      "to": "feature:event-setup"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "decision:D-77",
+      "kind": "wikilink",
+      "to": "story:event-settings"
     },
     {
       "from": "feature:account",
@@ -133582,6 +133795,16 @@
       "to": "decision:D-72"
     },
     {
+      "from": "feature:event-page",
+      "kind": "wikilink",
+      "to": "decision:D-77"
+    },
+    {
+      "from": "feature:event-page",
+      "kind": "wikilink",
+      "to": "needs-decision:ND-77"
+    },
+    {
       "from": "feature:event-ring-auto",
       "kind": "wikilink",
       "to": "decision:D-44"
@@ -133625,6 +133848,11 @@
       "from": "feature:event-settings",
       "kind": "wikilink",
       "to": "decision:D-68"
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "wikilink",
+      "to": "decision:D-77"
     },
     {
       "from": "feature:event-settings",
@@ -133769,6 +133997,11 @@
     {
       "from": "feature:gemma",
       "kind": "wikilink",
+      "to": "decision:D-69"
+    },
+    {
+      "from": "feature:gemma",
+      "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
     },
     {
@@ -133804,6 +134037,11 @@
     {
       "from": "feature:notifications",
       "kind": "wikilink",
+      "to": "decision:D-71"
+    },
+    {
+      "from": "feature:notifications",
+      "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
     },
     {
@@ -133827,6 +134065,11 @@
       "to": "decision:D-42"
     },
     {
+      "from": "feature:organizer-account",
+      "kind": "wikilink",
+      "to": "decision:D-76"
+    },
+    {
       "from": "feature:organizers-oversight",
       "kind": "wikilink",
       "to": "decision:D-42"
@@ -133835,6 +134078,11 @@
       "from": "feature:organizers-oversight",
       "kind": "wikilink",
       "to": "decision:D-54"
+    },
+    {
+      "from": "feature:organizers-oversight",
+      "kind": "wikilink",
+      "to": "decision:D-76"
     },
     {
       "from": "feature:payments",
@@ -133905,6 +134153,11 @@
       "from": "feature:post-event",
       "kind": "wikilink",
       "to": "decision:D-51"
+    },
+    {
+      "from": "feature:post-event",
+      "kind": "wikilink",
+      "to": "decision:D-68"
     },
     {
       "from": "feature:post-event",
@@ -136775,6 +137028,21 @@
       "from": "needs-decision:ND-75",
       "kind": "wikilink",
       "to": "feature:organizer-account"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "wikilink",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "wikilink",
+      "to": "story:event-page"
+    },
+    {
+      "from": "needs-decision:ND-77",
+      "kind": "wikilink",
+      "to": "story:event-settings"
     },
     {
       "from": "project:admin-agent",
@@ -140102,6 +140370,14 @@
       "name": "D-75 Three team roles across all company events",
       "type": "decision"
     },
+    "social-pin/decisions/D-76 Licences come later.md": {
+      "name": "D-76 Licences come later",
+      "type": "decision"
+    },
+    "social-pin/decisions/D-77 Sub-events come later.md": {
+      "name": "D-77 Sub-events come later",
+      "type": "decision"
+    },
     "social-pin/decisions/Decisions.md": {
       "name": "Decisions",
       "type": "map"
@@ -141636,6 +141912,14 @@
     },
     "social-pin/needs-decisions/ND-75 Roles on the events team.md": {
       "name": "ND-75 Roles on the events team",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-76 Licences in the first release.md": {
+      "name": "ND-76 Licences in the first release",
+      "type": "needs-decision"
+    },
+    "social-pin/needs-decisions/ND-77 Sub-events in the first release.md": {
+      "name": "ND-77 Sub-events in the first release",
       "type": "needs-decision"
     },
     "templates/Backend Delivery Template.md": {
@@ -145758,7 +146042,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:operator-panel",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:operator-panel"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -145780,7 +146066,7 @@
         "project:ring-access-model",
         "backend-delivery:organizers-oversight"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -145915,7 +146201,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:organizers-oversight",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizers-oversight"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -145944,7 +146232,7 @@
         "qa-backend:companies",
         "qa-frontend:companies"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -156738,8 +157026,10 @@
       "pending": [],
       "priority": null,
       "related": [
+        "needs-decision:ND-76",
         "needs-decision:ND-42",
         "decision:D-39",
+        "decision:D-76",
         "story:operator-panel",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
@@ -157791,6 +158081,7 @@
       "priority": null,
       "related": [
         "needs-decision:ND-67",
+        "needs-decision:ND-77",
         "needs-decision:ND-55",
         "feature:payments",
         "project:spec-map",
@@ -158671,7 +158962,9 @@
       "priority": null,
       "related": [
         "needs-decision:ND-67",
+        "needs-decision:ND-77",
         "feature:organizer-account",
+        "decision:D-77",
         "story:event-analytics",
         "frontend-requirements:event-settings",
         "story:event-settings",
@@ -159222,6 +159515,128 @@
       ],
       "task": null,
       "title": "D-75 Three team roles across all company events",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-76": {
+      "affects": [
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup"
+      ],
+      "blockedBy": [],
+      "card": "D-76",
+      "children": [],
+      "code": "D-76",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-76",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-setup",
+        "organizer-account",
+        "organizers-oversight"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-76",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-76"
+      ],
+      "path": "social-pin/decisions/D-76 Licences come later.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-76",
+        "decision:D-42"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-76 Licences come later",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "decision:D-77": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-setup",
+        "feature:event-page",
+        "story:event-settings",
+        "frontend-requirements:event-settings",
+        "decision:D-55"
+      ],
+      "blockedBy": [],
+      "card": "D-77",
+      "children": [],
+      "code": "D-77",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decidedAt": "2026-12-22",
+      "decidedBy": "Omar Fostok",
+      "decides": "ND-77",
+      "depends": [],
+      "effectiveStatus": "decided",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-settings",
+        "event-setup"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "id": "decision:D-77",
+      "inherits": {},
+      "kind": "decision",
+      "label": "Decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "needs-decision:ND-77"
+      ],
+      "path": "social-pin/decisions/D-77 Sub-events come later.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "needs-decision:ND-77",
+        "decision:D-67"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "decided",
+      "summary": null,
+      "tags": [
+        "decision",
+        "decision/decided"
+      ],
+      "task": null,
+      "title": "D-77 Sub-events come later",
       "unmet": [],
       "updated": "2026-12-22"
     },
@@ -160026,6 +160441,7 @@
       "pending": [],
       "priority": "critical",
       "related": [
+        "feature:messages",
         "feature:auth",
         "feature:notifications",
         "project:ring-access-model",
@@ -160932,7 +161348,7 @@
       "scope": null,
       "screens": [],
       "status": null,
-      "summary": "Every event has a page, and the app builds it from what the organizer has set up: the event's details, dates and venue, its agenda and sub-events, and its speakers (D-72 The app builds the event…",
+      "summary": "Every event has a page, and the app builds it from what the organizer has set up: the event's details, dates and venue, its agenda (sub-events later, D-77 Sub-events come later), and its speakers…",
       "tags": [
         "feature",
         "module/dashboard",
@@ -161065,7 +161481,8 @@
         "qa-frontend:event-settings",
         "needs-decision:ND-55",
         "needs-decision:ND-67",
-        "needs-decision:ND-68"
+        "needs-decision:ND-68",
+        "needs-decision:ND-77"
       ],
       "code": "event-settings",
       "created": "2026-12-09",
@@ -161118,10 +161535,10 @@
       "resolution": null,
       "rollup": {
         "approved": 1,
-        "decided": 3,
+        "decided": 4,
         "missing": 5,
         "ready": 1,
-        "verified": 3
+        "verified": 4
       },
       "scope": null,
       "screens": [],
@@ -161154,7 +161571,9 @@
         "qa-frontend:event-setup",
         "needs-decision:ND-45",
         "needs-decision:ND-67",
-        "needs-decision:ND-68"
+        "needs-decision:ND-68",
+        "needs-decision:ND-76",
+        "needs-decision:ND-77"
       ],
       "code": "event-setup",
       "created": "2026-11-30",
@@ -161212,10 +161631,10 @@
       "rollup": {
         "approved": 1,
         "blocked": 1,
-        "decided": 4,
+        "decided": 6,
         "missing": 4,
         "ready": 1,
-        "verified": 4
+        "verified": 6
       },
       "scope": null,
       "screens": [],
@@ -162297,7 +162716,8 @@
       "deadline": null,
       "depends": [
         "feature:attendees",
-        "feature:notifications"
+        "feature:notifications",
+        "feature:code-delivery"
       ],
       "dir": "social-pin/modules/Dashboard/features/Messages",
       "effectiveStatus": "in-progress",
@@ -162325,6 +162745,7 @@
         "feature:feedback-certificates",
         "feature:event-settings",
         "feature:organizer-account",
+        "feature:code-delivery",
         "feature:notifications",
         "feature:attendees",
         "project:ring-access-model",
@@ -162578,7 +162999,7 @@
         "feature:organizers-oversight",
         "story:organizers-oversight"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 2,
@@ -162591,12 +163012,13 @@
       "summary": "How the team that runs Social Pin operates it: find an account, see its state, suspend or reactivate it, say what an operator may do (the platform role and the scoped grants in userroles), read…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-42 Operator Panel",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:organizer-account": {
       "affects": [
@@ -162613,7 +163035,8 @@
         "qa-backend:organizer-account",
         "frontend-delivery:organizer-account",
         "qa-frontend:organizer-account",
-        "needs-decision:ND-42"
+        "needs-decision:ND-42",
+        "needs-decision:ND-76"
       ],
       "code": "organizer-account",
       "created": "2026-11-30",
@@ -162669,11 +163092,11 @@
       "rollup": {
         "approved": 1,
         "current": 1,
-        "decided": 2,
+        "decided": 3,
         "missing": 3,
         "partial": 1,
         "ready": 1,
-        "verified": 2
+        "verified": 3
       },
       "scope": null,
       "screens": [],
@@ -162703,7 +163126,8 @@
         "qa-backend:organizers-oversight",
         "frontend-delivery:organizers-oversight",
         "qa-frontend:organizers-oversight",
-        "needs-decision:ND-42"
+        "needs-decision:ND-42",
+        "needs-decision:ND-76"
       ],
       "code": "organizers-oversight",
       "created": "2026-11-30",
@@ -162751,14 +163175,14 @@
         "backend-delivery:companies",
         "story:companies"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 2,
-        "decided": 1,
+        "decided": 2,
         "in-progress": 1,
         "missing": 4,
-        "verified": 1
+        "verified": 2
       },
       "scope": null,
       "screens": [],
@@ -162766,12 +163190,13 @@
       "summary": "Social Pin staff, in the Admin Console, decide which companies may organize events and keep watch over the events that run. A company asks to organize; staff approve or decline the request, or…",
       "tags": [
         "feature",
-        "module/dashboard"
+        "module/dashboard",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-44 Organizers & Events Oversight",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-22"
     },
     "feature:payments": {
       "affects": [],
@@ -173211,7 +173636,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:operator-panel",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:operator-panel"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -173251,7 +173678,7 @@
         "frontend-requirements:error-contract",
         "project:auth-model"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -173375,7 +173802,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:organizers-oversight",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizers-oversight"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -173409,7 +173838,7 @@
         "backend-integration:error-contract",
         "frontend-requirements:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -176219,14 +176648,14 @@
         "approved": 14,
         "blocked": 5,
         "current": 1,
-        "decided": 17,
+        "decided": 19,
         "draft": 1,
         "in-progress": 16,
         "missing": 99,
         "partial": 1,
         "ready": 9,
         "todo": 6,
-        "verified": 17
+        "verified": 19
       },
       "scope": null,
       "screens": [],
@@ -181824,6 +182253,137 @@
       ],
       "task": null,
       "title": "ND-75 Roles on the events team",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-76": {
+      "affects": [
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:organizer-account"
+      ],
+      "card": "ND-76",
+      "children": [
+        "decision:D-76"
+      ],
+      "code": "ND-76",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-setup",
+        "organizer-account",
+        "organizers-oversight"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-76",
+      "id": "needs-decision:ND-76",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:organizer-account",
+        "feature:organizers-oversight",
+        "feature:event-setup"
+      ],
+      "path": "social-pin/needs-decisions/ND-76 Licences in the first release.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-42",
+        "decision:D-76"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Whether an organizer needs a licence to run events in the first release. A licence would set how many events a company may run: the organizer sees it and buys it in the Organizer Workspace, and…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-76 Licences in the first release",
+      "unmet": [],
+      "updated": "2026-12-22"
+    },
+    "needs-decision:ND-77": {
+      "affects": [
+        "feature:event-settings",
+        "feature:event-setup",
+        "feature:event-page"
+      ],
+      "blockedBy": [],
+      "blocks": [
+        "feature:event-settings"
+      ],
+      "card": "ND-77",
+      "children": [
+        "decision:D-77"
+      ],
+      "code": "ND-77",
+      "created": "2026-12-22",
+      "deadline": null,
+      "decider": "owner",
+      "depends": [],
+      "effectiveStatus": "verified",
+      "effort": null,
+      "feature": null,
+      "features": [
+        "event-settings",
+        "event-setup"
+      ],
+      "foundOn": null,
+      "frontendOnly": false,
+      "fulfilledBy": "decision:D-77",
+      "id": "needs-decision:ND-77",
+      "inherits": {},
+      "kind": "needs-decision",
+      "label": "Needs decision",
+      "labels": [],
+      "layer": "business",
+      "module": null,
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "feature:event-settings",
+        "feature:event-setup"
+      ],
+      "path": "social-pin/needs-decisions/ND-77 Sub-events in the first release.md",
+      "pending": [],
+      "priority": null,
+      "related": [
+        "decision:D-55",
+        "decision:D-67",
+        "decision:D-77"
+      ],
+      "release": null,
+      "resolution": null,
+      "scope": null,
+      "screens": [],
+      "status": "needs-decision",
+      "summary": "Whether sub-events (smaller events inside the event, such as a panel, a show or a forum, each with its own name, time, place and speakers, on the event's own ticket and check-in, D-55 One level of…",
+      "tags": [
+        "needs-decision",
+        "needs-decision/open"
+      ],
+      "task": null,
+      "title": "ND-77 Sub-events in the first release",
       "unmet": [],
       "updated": "2026-12-22"
     },
@@ -193891,7 +194451,7 @@
           "done": 2,
           "id": "mvp",
           "partial": 0,
-          "total": 40
+          "total": 42
         },
         {
           "done": 0,
@@ -193909,14 +194469,14 @@
           "done": 0,
           "id": null,
           "partial": 0,
-          "total": 13
+          "total": 11
         }
       ],
       "rollup": {
         "approved": 62,
         "blocked": 23,
         "current": 13,
-        "decided": 72,
+        "decided": 74,
         "delivered": 24,
         "done": 63,
         "draft": 17,
@@ -193929,7 +194489,7 @@
         "ready": 9,
         "reference": 32,
         "todo": 8,
-        "verified": 74
+        "verified": 76
       },
       "scope": null,
       "screens": [],
@@ -197153,7 +197713,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:operator-panel",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:operator-panel"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -197182,7 +197744,7 @@
         "story:organizers-oversight",
         "qa-frontend:account"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
@@ -197304,7 +197866,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:organizers-oversight",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:organizers-oversight"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -197331,7 +197895,7 @@
         "decision:D-54",
         "feature:payments"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],

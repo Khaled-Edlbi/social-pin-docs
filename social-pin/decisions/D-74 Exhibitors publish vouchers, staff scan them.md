@@ -45,10 +45,14 @@ tags: [decision, decision/decided]
 - [[F-24 Exhibitor]]: visitors see an exhibitor's vouchers in the app; stand staff scan the visitor's code to redeem.
 - [[F-23 Events During]]: the visitor's code is what stand staff scan.
 
+## Answered since (2026-12-22, Omar Fostok)
+
+- **The exhibitor sets the uses per person** (**once** by default) and **may set a total limit** for the voucher.
+- **Vouchers belong to the Dashboard module**: [[F-61 Vouchers]].
+
 ## Still open
 
-- Whether an exhibitor can allow more than one use per person, and set a total limit.
-- Which module the vouchers feature belongs to (Dashboard or Events).
+- Nothing on this card.
 
 ## Log
 

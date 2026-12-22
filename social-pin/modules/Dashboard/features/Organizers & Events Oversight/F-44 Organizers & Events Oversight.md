@@ -3,21 +3,22 @@ id: F-44
 type: feature
 module: dashboard
 feature: organizers-oversight
+release: mvp
 screens: []
 owner: "Omar Fostok"
 depends: ["F-42 Operator Panel", "F-15 Companies"]
 affects: ["F-45 Organizer Account & Team"]
 related: ["F-46 Event Setup & Publishing"]
 created: 2026-11-30
-updated: 2026-11-30
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Organizers & Events Oversight
 
 > ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): a take-down refunds every paid order in full, automatically (simulated until Stripe). For /pm: the Decisions list
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Admin Console)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Admin Console)
 
 **Layers:** [[S-118 Organizers & Events Oversight Story|Story]] · [[FR-44 Organizers & Events Oversight Frontend Requirements|Frontend Requirements]] · [[BD-44 Organizers & Events Oversight Backend Delivery|Backend Delivery]] · [[Organizers & Events Oversight Backend Integration|Backend Integration]] · [[Organizers & Events Oversight Frontend Delivery|Frontend Delivery]] · [[Organizers & Events Oversight QA Backend|QA Backend]] · [[Organizers & Events Oversight QA Frontend|QA Frontend]]
 
@@ -35,6 +36,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 ## Decisions
 
 - [[ND-42 Who may organize events]] → [[D-42 An organizer is an approved company]] (decided 2026-11-30): an organizer is a company a super admin approved, on its request or directly.
+- [[ND-76 Licences in the first release]] → [[D-76 Licences come later]] (decided 2026-12-22): approval is the only gate in the first release; staff have no licence to grant or change yet.
 
 ## Related
 
@@ -48,3 +50,4 @@ Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]
 ## Log
 
 - 2026-11-30 · created on Omar Fostok's word, with the Dashboard's Organizer Workspace features F-45 to F-51
+- 2026-12-22 · release mvp on Omar Fostok's word: staff must approve a company before it can create events · `/owner`
