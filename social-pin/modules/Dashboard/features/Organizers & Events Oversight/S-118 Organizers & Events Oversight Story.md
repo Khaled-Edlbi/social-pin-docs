@@ -11,16 +11,14 @@ approvedAt: 2026-12-04
 owner: "khaled"
 depends: []
 affects: ["F-45 Organizer Account & Team", "F-46 Event Setup & Publishing"]
-related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets", "S-117 Operator Panel Story", "D-54 The organizer refunds in full until the event starts", "F-27 Payments & Orders"]
+related: ["D-42 An organizer is an approved company", "F-42 Operator Panel", "F-15 Companies", "ND-54 Refund rules for paid tickets", "S-117 Operator Panel Story", "D-54 The organizer refunds in full until the event starts", "F-27 Payments & Orders", "D-68 An event may have no end date"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Organizers & Events Oversight · User Story
-
-> ⚠ Affected by [[D-68 An event may have no end date]] (2026-12-22): events with no end date: the admin's events list shows them open, with no end, until the organizer closes them. For /pm
 
 **Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** Approved 2026-12-04 by khaled · **Frontend Requirements:** [[FR-44 Organizers & Events Oversight Frontend Requirements]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]] · **Verified by:** [[Organizers & Events Oversight QA Backend]], [[Organizers & Events Oversight QA Frontend]]
 
@@ -75,6 +73,7 @@ Acceptance criteria:
 - [ ] Heading line: "Every published event on Social Pin. Staff can pause one (it leaves the app until resumed) or take it down for good. Drafts stay with their organizer."
 - [ ] Tiles: Published, Paused, Taken down, Ended this year.
 - [ ] The table: Event (name and place), Organizer, Dates, Registrations (a count), State (Published, Paused by staff, Taken down), Actions. Drafts are never listed.
+- [ ] An event with no end date shows in Dates as **"Since {date} · no end date"** and stays in the list as open until its organizer closes it ([[D-68 An event may have no end date]]); once closed, Dates shows its start and the day it closed.
 - [ ] **Pause** asks "Pause {event}?": "It leaves the Events tab and its page until you resume it. People who registered keep their tickets." **Pause event**, Cancel.
 - [ ] **Resume** on a paused event brings it back to the app.
 - [ ] **Take down** asks "Take down {event}?": "It leaves the app for good. Registered people are told it was cancelled. The organizer keeps their reports." **Take it down**, Cancel. A taken-down event offers no action.
@@ -115,3 +114,5 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 - 2026-12-04 · written from the Admin · Organizers, Events, Dialogs and Overview screens of the Social Pin Dashboard design · `/pm`
 - 2026-12-04 · the cards it builds on moved from `depends` to `related`, so the story is not held until they are done and can be approved now · `/pm`
 - 2026-12-04 · S4: a take-down refunds every paid order in full, automatically, from [[D-54 The organizer refunds in full until the event starts]] · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-44-organizers-oversight/S-118-dec-22-answers` · S4: an event with no end date shows "Since {date} · no end date" in Dates, open until its organizer closes it, from [[D-68 An event may have no end date]]; the D-68 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-44 Organizers & Events Oversight Frontend Requirements]]: S4: an event with no end date shows 'Since {date} · no end date' in Dates and stays open in the list until its organizer closes it (D-68). For /frontend

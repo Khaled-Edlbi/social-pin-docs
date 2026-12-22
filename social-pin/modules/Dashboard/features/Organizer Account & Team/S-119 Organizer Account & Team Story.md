@@ -22,7 +22,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): the S3-S6 backend is built on the backend branch dashboard/F-45/organizer-workspaces (0249306), not on main yet. Two choices the code made for the story to confirm: adding someone to the events team is refused until the company is an approved organizer (reading and removing are not); only the note is kept on the organize request. The door scanner role is not modelled until S-124 answers team role or EVENT_SCANNER grant. For /pm
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Draft (S1–S7 approved 2026-12-04 by khaled; S8–S12 added 2026-12-09; S8–S12 later since 2026-12-22) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S8–S12 later) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
 
 The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it is an approved organizer. A company owner whose company does not organize yet asks Social Pin to let it; once approved, the owner gives the company's people a role on the events team: owner, staff or door scanner ([[D-42 An organizer is an approved company]]). The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
 
@@ -144,7 +144,7 @@ Acceptance criteria:
 
 ### S10 · Sensitive actions · later
 
-> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
+> **Later**, with S8, not the MVP (Omar Fostok, 2026-12-22; [[D-75 Three team roles across all company events]]). Until then the three roles of S6 decide who does what. The criteria are kept for when it comes.
 
 **As a** company owner **I want** four actions granted on their own **so that** someone who manages a module cannot publish, pay out, export or message everyone by accident.
 
@@ -155,7 +155,7 @@ Acceptance criteria:
 
 ### S11 · An owner per module · later
 
-> **Later**, not the MVP (Omar Fostok, 2026-12-22). The criteria are kept for when it comes.
+> **Later**, with S8, not the MVP (Omar Fostok, 2026-12-22; [[D-75 Three team roles across all company events]]). The criteria are kept for when it comes.
 
 **As an** event manager **I want** to name who is responsible for each module of an event **so that** no module is left without someone before we publish.
 
@@ -203,3 +203,4 @@ Acceptance criteria:
 - 2026-12-09 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: S8-S12 added (roles built from modules, per-event roles, sensitive actions, an owner per module, the event's activity log); the story is back to draft. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-45-organizer-account/S-119-dec-22-decisions` · S8–S12 marked later on Omar Fostok's word; the MVP keeps the three roles of S6 across all company events (D-75); the D-75 flag handled and cleared · `/pm`
 - 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: 22 Dec decisions: S8-S12 later; the MVP keeps the three roles of S6 (D-75). For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-45-organizer-account/S-119-dec-22-answers` · S10 and S11 later with S8, from D-75's answer, the three roles of S6 deciding until then; the status line reads approved · `/pm`

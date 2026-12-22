@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-48 Attendees", "F-50 Check-in", "F-51 Event Analytics & Reports", "F-53 Event Page & Sharing", "F-55 Messages", "F-61 Vouchers"]
-related: ["D-67 One standard event, templates later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before"]
+related: ["D-67 One standard event, templates later", "D-77 Sub-events come later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before"]
 pending: []
 created: 2026-12-22
 updated: 2026-12-22
@@ -20,13 +20,9 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Settings & Templates · User Story
 
-> ⚠ Affected by [[D-77 Sub-events come later]] (2026-12-22): sub-events come later: the Sub-events module is not offered in the first release; S4 lists it among the MVP switches. For /pm
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
 
-> ⚠ Affected by [[D-67 One standard event, templates later]] (2026-12-22): a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on; the organizer switches on the rest (S4). For /pm
-
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Draft (written 2026-12-22 from the Dashboard design, waiting for approval) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
-
-Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event; the parts inside it are sub-events ([[D-55 One level of events only]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
+Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event ([[D-55 One level of events only]]); sub-events come later, so in the first release an event is split only with its agenda ([[D-77 Sub-events come later]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
 
 **In the MVP:** S1 to S6. **Later** ([[D-67 One standard event, templates later]]): S7 templates and S8 copy, repeat and reuse.
 
@@ -112,10 +108,11 @@ Acceptance criteria:
 - [ ] Modules are grouped as the sidebar is. Each row shows the module's name and a short line. Each module is one of three kinds:
   - **Always on**, with no switch: Details, Event page ([[F-53 Event Page & Sharing]]), Analytics and report ([[F-51 Event Analytics & Reports]]).
   - **Follows a setting**, locked, with the setting it follows: Registration form, Tickets and orders, Guest list and invites ("Follows Access", [[F-47 Tickets & Registration]], [[F-48 Attendees]]); Check-in and badges ("Follows Entry control", [[F-50 Check-in]]).
-  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events, Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings, Feedback and certificates.
+  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events (later), Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings, Feedback and certificates.
 - [ ] A module that needs another one which is off cannot be switched on and reads "Needs {module}, which is off": Speakers needs Agenda; Products and Vouchers need Exhibitors and booths; Meetings needs registration (Access is not Open).
+- [ ] **A new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on**; the organizer switches on the rest ([[D-67 One standard event, templates later]]). Agenda, Speakers, Exhibitors and booths, Products and Vouchers start off.
 - [ ] **The sidebar for this event** shows the result: only the modules that are on, in their groups.
-- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Meetings settings, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]]).
+- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Meetings settings, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]]; Sub-events: [[D-77 Sub-events come later]]).
 - [ ] Not available yet: no route stores which modules an event has on.
 
 ### S5 · Switching a module off ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
@@ -189,3 +186,4 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 ## Log
 
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-written` · written on Omar Fostok's word from Organizer · Event settings and Organizer · Modules of the Social Pin Dashboard design, to D-67, D-68, D-55 and D-69: S1 the five settings, S2 what a change does, S3 changes on a published event, S4 modules, S5 switching off and archiving, S6 a module's panel; S7 templates and S8 copy, repeat and reuse marked later · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-dec-22-answers` · S4: a new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages on (D-67's answer); Sub-events not offered, later (D-77); the intro no longer calls an event's parts sub-events; the D-67 and D-77 flags cleared; the status line reads approved. The story stays approved: the change records the owner's decisions · `/pm`

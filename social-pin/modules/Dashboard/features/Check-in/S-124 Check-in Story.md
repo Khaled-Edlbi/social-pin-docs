@@ -20,9 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Check-in · User Story
 
-> ⚠ Affected by [[D-73 One downloadable event badge per registration]] (2026-12-22): the event badge downloads as an image in the first release; a wallet pass comes later (S10). For /pm
-
-**Feature:** [[F-50 Check-in]] · **Status:** Draft (S1–S4 approved 2026-12-04 by khaled; S5–S12 added 2026-12-09; S10 rewritten as the downloadable event badge 2026-12-22, waiting for approval; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 as the downloadable event badge, and S11 in; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
 
@@ -140,6 +138,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] **One badge per registration**, downloaded by the attendee in the app with their event pass ([[F-22 Events Before]]; the confirmation email says "You can also download your badge there.", [[F-55 Messages]]). It carries a **fixed ticket code** and only what the attendee gave at registration.
+- [ ] The badge **downloads as an image** in the first release, to keep on the phone or print. **A wallet pass comes later** ([[D-73 One downloadable event badge per registration]]).
 - [ ] It is used **only at the door**, for check-in; it is never the Pin badge, whose code changes every 60 seconds and is for connecting ([[D-59 The badge code changes every 60 seconds]]).
 - [ ] Check-in reads both: "Door scanners point a laptop or phone camera at the attendee's pass in the app or at their downloaded badge. The code on the pass changes every 60 seconds; the ticket code on a badge stays the same. Either one lets a person in once." · "Point the camera at the pass or the badge".
 - [ ] A valid badge: **Let in · {name}** ("{level} · let in with a badge"), as S2.
@@ -192,3 +191,4 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 - 2026-12-09 · flagged [[FR-50 Check-in Frontend Requirements]]: S5-S12 added (guest-list tick-off, self check-in, walk-ins, headcount, session check-in, badges, undo, online join tracking); the story is back to draft. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-dec-22-decisions` · updated to the 22 Dec decisions on Omar Fostok's word, from Organizer · Check-in: **S10 rewritten as the downloadable event badge** (D-73: fixed ticket code, one per registration, door only, "Already checked in" on a second scan, separate from the Pin badge); S6, S9, S12 marked later; S11's activity log noted as later; the D-73 and D-75 flags handled and cleared. New scope, waiting for approval · `/pm`
 - 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: 22 Dec decisions: S10 is now the downloadable event badge (fixed ticket code, door only, Already checked in on a second scan, Ticket no longer valid when cancelled); S6, S9, S12 later. For /frontend
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-dec-22-answers` · S10: the badge downloads as an image, a wallet pass later, from D-73's answer; the D-73 flag cleared; the status line reads approved. The story stays approved: the change records the owner's decision · `/pm`
