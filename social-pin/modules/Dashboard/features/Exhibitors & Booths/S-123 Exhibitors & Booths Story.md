@@ -3,11 +3,11 @@ id: S-123
 type: story
 module: dashboard
 feature: exhibitors-booths
-status: draft
+status: approved
 scope: feature
 screens: []
-approvedBy: "khaled"
-approvedAt: 2026-12-04
+approvedBy: "Omar Fostok"
+approvedAt: 2026-12-22
 owner: "khaled"
 depends: []
 affects: ["F-51 Event Analytics & Reports", "F-23 Events During"]
@@ -15,12 +15,12 @@ related: ["D-52 Each stand team member gets their own Event Ring and pass", "D-5
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
-tags: [story, story/draft, module/dashboard, layer/business]
+tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Exhibitors & Booths · User Story
 
-**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Draft (S1–S6 approved 2026-12-04 by khaled, brought to the licence limits, vouchers and the owner's answers 2026-12-22; S7–S17 added 2026-12-09, waiting for approval; S14's enquiries and S15 later) · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]
+**Feature:** [[F-49 Exhibitors & Booths]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S6 first approved 2026-12-04 by khaled, brought to the licence limits, vouchers and the owner's answers 2026-12-22; S7–S17 added 2026-12-09; S14's enquiries and S15 later) · **Frontend Requirements:** [[FR-49 Exhibitors & Booths Frontend Requirements]] · **Backend Integration:** [[Exhibitors & Booths Backend Integration]] · **Verified by:** [[Exhibitors & Booths QA Backend]], [[Exhibitors & Booths QA Frontend]]
 
 The organizer brings exhibitors to an event: invites Social Pin companies with a paid or free booth, assigns their booths on the floor map, approves what each puts in the catalogue, sees who gets into each lounge, and asks every exhibitor for the files the event needs. The exhibitor's own tools stay in [[F-24 Exhibitor]] in the app and in its web workspace, [[F-60 Exhibitor Workspace]] ([[S-131 Exhibitor Workspace Story]]); exhibitors' vouchers, and the organizer's view that hides one, are [[F-61 Vouchers]] ([[S-132 Vouchers Story]], [[D-74 Exhibitors publish vouchers, staff scan them]]); what visitors see during the event (exhibitors list, floor map, catalogue, lounges) in [[F-23 Events During]] (s54, s55, s57, s58); this is the organizer's side of both. Each stand team member is registered as an exhibitor of the event, with their own Event Ring and pass ([[D-52 Each stand team member gets their own Event Ring and pass]]). Exhibitors count on the organizer's licence: it sets how many the company may have across its events ([[D-78 Licences in the first release]], [[S-129 Licences Story|Licences · S2–S3]]). The screens are Organizer · Exhibitors & booths and Exhibitor dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
