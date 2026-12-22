@@ -2,12 +2,12 @@
 id: D-74
 type: decision
 status: decided
-features: [exhibitors-booths, exhibitor-workspace, exhibitor]
+features: [vouchers, exhibitors-booths, exhibitor-workspace, exhibitor]
 decision: ND-74
 decidedBy: "Omar Fostok"
 decidedAt: 2026-12-22
 owner: "Omar Fostok"
-affects: ["F-49 Exhibitors & Booths", "F-60 Exhibitor Workspace", "F-24 Exhibitor", "F-23 Events During"]
+affects: ["F-61 Vouchers", "F-49 Exhibitors & Booths", "F-60 Exhibitor Workspace", "F-24 Exhibitor", "F-23 Events During"]
 related: ["ND-74 Exhibitor vouchers", "D-73 One downloadable event badge per registration"]
 created: 2026-12-22
 updated: 2026-12-22
@@ -16,7 +16,7 @@ tags: [decision, decision/decided]
 
 # ✅ D-74 · Exhibitors publish vouchers, staff scan them
 
-**Answers:** [[ND-74 Exhibitor vouchers]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-49 Exhibitors & Booths]] (until the vouchers feature card exists)
+**Answers:** [[ND-74 Exhibitor vouchers]] · **Decided by:** Omar Fostok · **On:** 2026-12-22 · **Feature:** [[F-61 Vouchers]], [[F-49 Exhibitors & Booths]]
 
 > This card is the answer to [[ND-74 Exhibitor vouchers]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. `draft` while the answer is prepared; `decided` only by the PM or the owner, on the user's word, with `decidedBy` and `decidedAt`: then [[ND-74 Exhibitor vouchers]] shows Fulfilled by itself and the cards it blocked continue.
 
@@ -39,7 +39,7 @@ tags: [decision, decision/decided]
 
 ## What it changes
 
-- A **new feature card** for vouchers, to be created by the owner (it has none yet; this card stands on [[F-49 Exhibitors & Booths]] until then).
+- [[F-61 Vouchers]]: the new feature, created 2026-12-22 on Omar Fostok's word, release MVP.
 - [[F-60 Exhibitor Workspace]]: the exhibitor publishes vouchers and sees their counts.
 - [[F-49 Exhibitors & Booths]]: the organizer can hide a voucher.
 - [[F-24 Exhibitor]]: visitors see an exhibitor's vouchers in the app; stand staff scan the visitor's code to redeem.
