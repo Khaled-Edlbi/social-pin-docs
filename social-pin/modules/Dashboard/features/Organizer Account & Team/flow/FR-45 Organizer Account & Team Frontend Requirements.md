@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Organizer Account & Team · Frontend Requirements
 
+> ⚠ Affected by [[S-119 Organizer Account & Team Story]] (2026-12-22): S5 follows the licence model (D-78): the owner asks for a licence with a plan and business details in place of asking to organize; drafts at once, publishing and payouts after verification; the screen is S-129 S1. For /frontend
+
 > Blocked by default until [[S-119 Organizer Account & Team Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-45 Organizer Account & Team]] · **Status:** 📨 Ready 2026-12-22 for the backend's review (S1–S7 approved 2026-12-04 by khaled; the door scanner as a team role under D-75 added) · **Story:** [[S-119 Organizer Account & Team Story]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]]

@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Organizers & Events Oversight · Frontend Requirements
 
+> ⚠ Affected by [[S-118 Organizers & Events Oversight Story]] (2026-12-22): S1-S2 follow the licence model (D-78): staff grant, verify, ask for more details or decline licence requests, and grant a licence without a request, in place of Approve, Decline and Make a company an organizer; the licence screens are S-129. For /frontend
+
 > Blocked by default until [[S-118 Organizers & Events Oversight Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-44 Organizers & Events Oversight]] · **Status:** 📨 Ready 2026-12-22 for the backend to approve (approved 2026-12-04 by khaled; S4's event with no end date added 2026-12-22) · **Story:** [[S-118 Organizers & Events Oversight Story]] · **Backend Integration:** [[Organizers & Events Oversight Backend Integration]]

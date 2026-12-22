@@ -11,7 +11,7 @@ approvedAt: 2026-12-22
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
-related: ["D-75 Three team roles across all company events", "D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies", "F-30 Audit Log"]
+related: ["D-75 Three team roles across all company events", "D-42 An organizer is an approved company", "D-01 Code-only login", "S-02 Auth & Sign-up Story", "S-29 Companies Story", "S-117 Operator Panel Story", "S-118 Organizers & Events Oversight Story", "F-02 Auth & Sign-up", "F-15 Companies", "F-30 Audit Log", "D-78 Licences in the first release", "F-62 Licences", "S-129 Licences Story"]
 pending: []
 created: 2026-12-04
 updated: 2026-12-22
@@ -20,13 +20,11 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Organizer Account & Team · User Story
 
-> ⚠ Affected by [[D-78 Licences in the first release]] (2026-12-22): S5: the licence replaces asking to organize; the company asks for a licence with a plan and business details and can make drafts at once; publishing and payouts wait until staff verify the business (F-62). For /pm
-
 > ⚠ Affected by [[BD-45 Organizer Account & Team Backend Delivery]] (2026-12-05): the S3-S6 backend is built on the backend branch dashboard/F-45/organizer-workspaces (0249306), not on main yet. Two choices the code made for the story to confirm: adding someone to the events team is refused until the company is an approved organizer (reading and removing are not); only the note is kept on the organize request. The door scanner role is not modelled until S-124 answers team role or EVENT_SCANNER grant. For /pm
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S8–S12 later) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S7 first approved 2026-12-04 by khaled; S5's licence request 2026-12-22; S8–S12 later) · **Frontend Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **Backend Integration:** [[BI-29 Organizer Account & Team Backend Integration]] · **Verified by:** [[Organizer Account & Team QA Backend]], [[Organizer Account & Team QA Frontend]]
 
-The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it is an approved organizer. A company owner whose company does not organize yet asks Social Pin to let it; once approved, the owner gives the company's people a role on the events team: owner, staff or door scanner ([[D-42 An organizer is an approved company]]). The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
+The way into the Dashboard. A person signs in with the same Social Pin account they use in the app, with a 6-digit code, and picks a workspace: the Admin Console if they are staff, their company's Organizer Workspace if it holds an Events manager licence. A company owner whose company has no licence yet asks Social Pin for one, with a plan and the business details, and can make drafts at once; publishing and payouts wait until staff verify the business ([[D-78 Licences in the first release]], [[D-42 An organizer is an approved company]]). The owner gives the company's people a role on the events team: owner, staff or door scanner. The screens are the Start page and Organizer · Team of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-start) (sample data throughout). Code sign-in exists today ([[F-02 Auth & Sign-up]]); the workspaces, the request and the team do not.
 
 ## Persona
 
@@ -78,20 +76,20 @@ Acceptance criteria:
 - [ ] **Working on someone else's event?**: "Join their company in the app with the invitation or code they sent you. Its owner then gives you a role on their team, and their workspace shows here the next time you sign in."
 - [ ] "Signed in with the wrong account? **Use another one**" signs out and returns to S1.
 
-### S5 · Ask to organize events ([Ask to organize events](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgAsk))
+### S5 · Ask for a licence ([Start · Buy a licence](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgLicenceBuy))
 
-**As a** company owner **I want** to ask Social Pin to let my company organize events **so that** I can create and run them here.
+**As a** company owner **I want** to ask Social Pin for an Events manager licence **so that** my company can create and run events here.
 
 Acceptance criteria:
-- [ ] "Organize events with Social Pin" · "Your company creates its events, sells tickets and checks people in from here. Social Pin staff approve a company before it can start."
-- [ ] The company card: initial, name, "You own it · {domain} · {n} people", and its state: **Not organizing yet**, **Request sent**, **Approved**, **Not approved**. One company per person in the MVP ([[S-29 Companies Story|Companies · P14]]), so the company is not picked.
-- [ ] Not organizing yet: **What events do you plan?** (optional; "For example: two design meetups a year in Beirut, about 150 people each.") · "Staff see your company, its website and this note. You'll find the answer here and on {company} in the app. The same request can be sent from the app, and a company has one request at a time." · **Send request**.
-- [ ] Request sent: "Sent on {date}. Social Pin staff will review it; until then you can't create events."
-- [ ] Approved: "You can create events in the Dashboard. Give your team their roles from Team." · **Open the workspace**.
-- [ ] Not approved: "Your request wasn't approved this time. You can ask again." · **Ask again**. The reason staff kept is not shown.
+- [ ] Asking to organize is replaced by asking for a licence ([[D-78 Licences in the first release]]): the owner of a company with no licence picks a plan (Starter, Standard, or limits made by staff) and gives the business details (legal name, registration number, country, website), then **Send the request**. The screen and its states are [[S-129 Licences Story|Licences · S1]].
+- [ ] The company card keeps: initial, name, "You own it · {domain} · {n} people", and its state: **No licence yet**, **Waiting for Social Pin**, **Licence active · verification pending**, **Licence active · business verified**, **Not granted**. One company per person in the MVP ([[S-29 Companies Story|Companies · P14]]), so the company is not picked.
+- [ ] Once the request is sent the company **can make drafts at once**: its Organizer Workspace opens. **Publishing an event and receiving a payout wait** until staff verify the business ([[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S6]]).
+- [ ] Not granted: "Your request wasn't granted this time. You can ask again." · **Ask again**. The reason staff kept is not shown.
+- [ ] Nothing is charged in the app: payment is arranged with Social Pin outside the app in the first release; buying online comes later with Stripe ([[S-129 Licences Story|Licences · S12]]).
 - [ ] "← Back to workspaces".
-- [ ] Only the company's owner sends the request; staff review it in [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S1]].
-- [ ] Not available yet: no route sends or reads a request.
+- [ ] Only the company's owner sends the request; staff grant and verify it in [[S-118 Organizers & Events Oversight Story|Organizers & Events Oversight · S1]] and [[S-129 Licences Story|Licences · S8–S9]].
+- [ ] The design's Ask to organize events screen (OrgAsk), with its optional note, is replaced and not built.
+- [ ] Not available yet: no route sends or reads a licence request.
 
 ### S6 · The events team ([Organizer · Team](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgTeam), [Organizer · People dialogs](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgPeopleDialogs))
 
@@ -192,8 +190,8 @@ Acceptance criteria:
 
 ## Open questions
 
-- What the request asks for, and any proof beyond the website domain: still open on [[D-42 An organizer is an approved company]]. Until then the request asks only for an optional note (S5).
-- How the chooser offers a company that does not organize yet to its owner (S3, S5): the design shows S5 on its own.
+- What the request asks for: answered by [[D-78 Licences in the first release]], a plan and the business details (S5).
+- How the chooser offers a company with no licence yet to its owner (S3, S5): the design shows Buy a licence on its own.
 - Whether the door scanner role here is the `EVENT_SCANNER` scoped grant of [[S-117 Operator Panel Story|Operator Panel · S9]], or a team role of its own.
 - How the three roles of S6 map onto the ten of S8 once they ship (S6's Staff to Event manager is the likely reading, not decided). Not needed for the MVP: S8 is later.
 
@@ -206,3 +204,5 @@ Acceptance criteria:
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-45-organizer-account/S-119-dec-22-decisions` · S8–S12 marked later on Omar Fostok's word; the MVP keeps the three roles of S6 across all company events (D-75); the D-75 flag handled and cleared · `/pm`
 - 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: 22 Dec decisions: S8-S12 later; the MVP keeps the three roles of S6 (D-75). For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-45-organizer-account/S-119-dec-22-answers` · S10 and S11 later with S8, from D-75's answer, the three roles of S6 deciding until then; the status line reads approved · `/pm`
+- 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-written` · S5 to the licence model of [[D-78 Licences in the first release]]: the owner asks for a licence with a plan and the business details in place of asking to organize; drafts at once, publishing and payouts after staff verify the business; the screen is [[S-129 Licences Story|Licences · S1]]; the D-78 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-22 · flagged [[FR-45 Organizer Account & Team Frontend Requirements]]: S5 follows the licence model (D-78): the owner asks for a licence with a plan and business details in place of asking to organize; drafts at once, publishing and payouts after verification; the screen is S-129 S1. For /frontend
