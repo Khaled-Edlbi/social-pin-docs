@@ -11107,7 +11107,7 @@
     },
     "concepts": 524,
     "decisions": 64,
-    "edges": 16173,
+    "edges": 16178,
     "features": 57,
     "layerNotes": 228,
     "modules": 9,
@@ -12825,6 +12825,11 @@
       "from": "decision:D-55",
       "kind": "affects",
       "to": "feature:events-before"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "affects",
+      "to": "feature:events-during"
     },
     {
       "from": "decision:D-55",
@@ -48500,7 +48505,17 @@
     {
       "from": "decision:D-55",
       "kind": "related",
+      "to": "feature:payments"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "related",
       "to": "needs-decision:ND-55"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "related",
+      "to": "project:spec-map"
     },
     {
       "from": "decision:D-56",
@@ -130453,6 +130468,11 @@
     {
       "from": "decision:D-55",
       "kind": "wikilink",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
       "to": "feature:tickets-registration"
     },
     {
@@ -130479,6 +130499,11 @@
       "from": "decision:D-55",
       "kind": "wikilink",
       "to": "story:events-before"
+    },
+    {
+      "from": "decision:D-55",
+      "kind": "wikilink",
+      "to": "story:events-during"
     },
     {
       "from": "decision:D-55",
@@ -154501,7 +154526,8 @@
         "feature:attendees",
         "feature:event-analytics",
         "feature:event-ring-auto",
-        "feature:events-before"
+        "feature:events-before",
+        "feature:events-during"
       ],
       "blockedBy": [],
       "card": "D-55",
@@ -154537,7 +154563,9 @@
       "pending": [],
       "priority": null,
       "related": [
-        "needs-decision:ND-55"
+        "needs-decision:ND-55",
+        "feature:payments",
+        "project:spec-map"
       ],
       "release": null,
       "resolution": null,
@@ -158902,6 +158930,7 @@
         "feature:tickets-registration",
         "needs-decision:ND-07",
         "needs-decision:ND-44",
+        "decision:D-55",
         "story:attendees",
         "story:organizers-oversight",
         "frontend-requirements:tickets-registration",
@@ -179157,6 +179186,7 @@
         "task:B-31",
         "task:B-33",
         "task:B-36",
+        "decision:D-55",
         "backend-delivery:connections",
         "backend-integration:connections",
         "frontend-requirements:connections",

@@ -18,6 +18,8 @@ tags: [story, story/approved, module/events, layer/business]
 
 # Events Before · User Story
 
+> ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55 wording: an event is always one event; sub-events (s50, lounges, MiniEvent) cover the parts inside it, never child events with their own page, list and reports
+
 > ⚠ Affected by [[D-55 One level of events only]] (2026-12-22): D-55: one level of events only (ND-55 option 1): no parent or child events, no pass across events; repetition is a recurring series, a festival is one event with an agenda
 
 > ⚠ Affected by [[BD-22 Events Before Backend Delivery]] (2026-12-01): S1, S2, S3, S5 and S6 shipped on backend main 01de38d (local, not pushed); S4 and S7 not built, the badge number always null. Readings the code took, for the PM to confirm or change: myRegistration.level is the level's name; a topic matches whole; the compare matrix is the entitlements, so "expo hall" and "days" are only in a level's includes; contacts going is my live, unblocked connections with no switch to hide it; an ended event opens on reads but refuses a registration (404 E_EVENT_01); a paid level on the free route is 400; a new registration is REGISTERED / VISITOR; a cancelled or no-show registration is taken up again with its Ring (the last five kept on the user's word 2026-12-01). For /pm
