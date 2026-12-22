@@ -3,19 +3,20 @@ id: F-58
 type: feature
 module: dashboard
 feature: meeting-settings
+release: later
 screens: []
 owner: "khaled"
 depends: ["F-26 Meetings", "F-46 Event Setup & Publishing"]
 affects: ["F-26 Meetings", "F-51 Event Analytics & Reports"]
 related: ["F-49 Exhibitors & Booths", "F-47 Tickets & Registration", "F-57 Sponsors", "F-52 Event Settings & Templates"]
 created: 2026-12-09
-updated: 2026-12-09
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/later]
 ---
 
 # Meeting Settings
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** Later · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Meeting Settings Story|Story]] · [[Meeting Settings Frontend Requirements|Frontend Requirements]] · [[Meeting Settings Backend Delivery|Backend Delivery]] · [[Meeting Settings Backend Integration|Backend Integration]] · [[Meeting Settings Frontend Delivery|Frontend Delivery]] · [[Meeting Settings QA Backend|QA Backend]] · [[Meeting Settings QA Frontend|QA Frontend]]
 

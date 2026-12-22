@@ -3,19 +3,20 @@ id: F-48
 type: feature
 module: dashboard
 feature: attendees
+release: mvp
 screens: []
 owner: "khaled"
 depends: ["F-47 Tickets & Registration"]
 affects: ["F-50 Check-in", "F-51 Event Analytics & Reports"]
 related: ["F-27 Payments & Orders"]
 created: 2026-11-30
-updated: 2026-12-04
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Attendees
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-122 Attendees Story|Story]] · [[FR-48 Attendees Frontend Requirements|Frontend Requirements]] · [[BD-48 Attendees Backend Delivery|Backend Delivery]] · [[Attendees Backend Integration|Backend Integration]] · [[Attendees Frontend Delivery|Frontend Delivery]] · [[Attendees QA Backend|QA Backend]] · [[Attendees QA Frontend|QA Frontend]]
 

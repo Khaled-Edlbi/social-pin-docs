@@ -3,19 +3,20 @@ id: F-57
 type: feature
 module: dashboard
 feature: sponsors
+release: later
 screens: []
 owner: "khaled"
 depends: ["F-46 Event Setup & Publishing"]
 affects: ["F-53 Event Page & Sharing"]
 related: ["F-49 Exhibitors & Booths", "F-15 Companies", "F-58 Meeting Settings"]
 created: 2026-12-09
-updated: 2026-12-09
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/later]
 ---
 
 # Sponsors
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** Later · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Sponsors Story|Story]] · [[Sponsors Frontend Requirements|Frontend Requirements]] · [[Sponsors Backend Delivery|Backend Delivery]] · [[Sponsors Backend Integration|Backend Integration]] · [[Sponsors Frontend Delivery|Frontend Delivery]] · [[Sponsors QA Backend|QA Backend]] · [[Sponsors QA Frontend|QA Frontend]]
 

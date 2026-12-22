@@ -3,19 +3,20 @@ id: F-49
 type: feature
 module: dashboard
 feature: exhibitors-booths
+release: mvp
 screens: []
 owner: "Omar Fostok"
 depends: ["F-46 Event Setup & Publishing", "F-24 Exhibitor"]
 affects: ["F-51 Event Analytics & Reports"]
 related: ["F-23 Events During", "F-15 Companies"]
 created: 2026-11-30
-updated: 2026-11-30
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Exhibitors & Booths
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-123 Exhibitors & Booths Story|Story]] · [[FR-49 Exhibitors & Booths Frontend Requirements|Frontend Requirements]] · [[BD-49 Exhibitors & Booths Backend Delivery|Backend Delivery]] · [[Exhibitors & Booths Backend Integration|Backend Integration]] · [[Exhibitors & Booths Frontend Delivery|Frontend Delivery]] · [[Exhibitors & Booths QA Backend|QA Backend]] · [[Exhibitors & Booths QA Frontend|QA Frontend]]
 

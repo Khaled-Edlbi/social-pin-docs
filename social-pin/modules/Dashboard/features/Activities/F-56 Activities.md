@@ -3,19 +3,20 @@ id: F-56
 type: feature
 module: dashboard
 feature: activities
+release: later
 screens: []
 owner: "khaled"
 depends: ["F-46 Event Setup & Publishing", "F-48 Attendees"]
 affects: ["F-51 Event Analytics & Reports"]
 related: ["F-49 Exhibitors & Booths", "F-60 Exhibitor Workspace", "F-26 Meetings", "F-50 Check-in", "F-52 Event Settings & Templates"]
 created: 2026-12-09
-updated: 2026-12-09
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/later]
 ---
 
 # Activities
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** Later · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Activities Story|Story]] · [[Activities Frontend Requirements|Frontend Requirements]] · [[Activities Backend Delivery|Backend Delivery]] · [[Activities Backend Integration|Backend Integration]] · [[Activities Frontend Delivery|Frontend Delivery]] · [[Activities QA Backend|QA Backend]] · [[Activities QA Frontend|QA Frontend]]
 

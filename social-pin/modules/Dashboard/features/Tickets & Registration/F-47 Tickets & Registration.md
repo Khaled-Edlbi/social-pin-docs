@@ -3,21 +3,22 @@ id: F-47
 type: feature
 module: dashboard
 feature: tickets-registration
+release: mvp
 screens: []
 owner: "Omar Fostok"
 depends: ["F-46 Event Setup & Publishing", "F-27 Payments & Orders"]
 affects: ["F-48 Attendees"]
 related: ["F-22 Events Before"]
 created: 2026-11-30
-updated: 2026-11-30
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Tickets & Registration
 
 > ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): a refunded order's seats go back to the level's capacity; Orders shows Refunded. For /pm: the Decisions list
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-121 Tickets & Registration Story|Story]] · [[FR-47 Tickets & Registration Frontend Requirements|Frontend Requirements]] · [[BD-47 Tickets & Registration Backend Delivery|Backend Delivery]] · [[Tickets & Registration Backend Integration|Backend Integration]] · [[Tickets & Registration Frontend Delivery|Frontend Delivery]] · [[Tickets & Registration QA Backend|QA Backend]] · [[Tickets & Registration QA Frontend|QA Frontend]]
 

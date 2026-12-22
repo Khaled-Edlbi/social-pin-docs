@@ -3,6 +3,7 @@ id: F-46
 type: feature
 module: dashboard
 feature: event-setup
+release: mvp
 screens: []
 owner: "Omar Fostok"
 depends: ["F-45 Organizer Account & Team"]
@@ -10,12 +11,12 @@ affects: ["F-47 Tickets & Registration", "F-49 Exhibitors & Booths"]
 related: ["F-22 Events Before", "F-21 Event Ring Auto-creation"]
 created: 2026-11-30
 updated: 2026-12-22
-tags: [feature, module/dashboard]
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Event Setup & Publishing
 
-**Backend:** not started · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-120 Event Setup & Publishing Story|Story]] · [[FR-46 Event Setup & Publishing Frontend Requirements|Frontend Requirements]] · [[BD-46 Event Setup & Publishing Backend Delivery|Backend Delivery]] · [[Event Setup & Publishing Backend Integration|Backend Integration]] · [[Event Setup & Publishing Frontend Delivery|Frontend Delivery]] · [[Event Setup & Publishing QA Backend|QA Backend]] · [[Event Setup & Publishing QA Frontend|QA Frontend]]
 

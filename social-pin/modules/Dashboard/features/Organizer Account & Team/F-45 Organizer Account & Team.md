@@ -3,19 +3,20 @@ id: F-45
 type: feature
 module: dashboard
 feature: organizer-account
+release: mvp
 screens: []
 owner: "Omar Fostok"
 depends: ["F-15 Companies", "F-44 Organizers & Events Oversight"]
 affects: ["F-46 Event Setup & Publishing", "F-50 Check-in"]
 related: []
 created: 2026-11-30
-updated: 2026-11-30
-tags: [feature, module/dashboard]
+updated: 2026-12-22
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Organizer Account & Team
 
-**Backend:** S3–S6 on `main` 2026-12-05 ([[BD-45 Organizer Account & Team Backend Delivery|BD-45]], [[BI-29 Organizer Account & Team Backend Integration|BI-29]]); last here, the events count and the scanner role pending · **Priority:** — · **Release:** — · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** S3–S6 on `main` 2026-12-05 ([[BD-45 Organizer Account & Team Backend Delivery|BD-45]], [[BI-29 Organizer Account & Team Backend Integration|BI-29]]); last here, the events count and the scanner role pending · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-119 Organizer Account & Team Story|Story]] · [[FR-45 Organizer Account & Team Frontend Requirements|Frontend Requirements]] · [[BD-45 Organizer Account & Team Backend Delivery|Backend Delivery]] · [[BI-29 Organizer Account & Team Backend Integration|Backend Integration]] · [[Organizer Account & Team Frontend Delivery|Frontend Delivery]] · [[Organizer Account & Team QA Backend|QA Backend]] · [[Organizer Account & Team QA Frontend|QA Frontend]]
 
