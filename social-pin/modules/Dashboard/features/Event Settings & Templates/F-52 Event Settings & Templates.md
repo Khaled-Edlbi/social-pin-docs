@@ -9,7 +9,7 @@ depends: ["F-46 Event Setup & Publishing"]
 affects: ["F-45 Organizer Account & Team", "F-47 Tickets & Registration", "F-48 Attendees", "F-49 Exhibitors & Booths", "F-50 Check-in", "F-51 Event Analytics & Reports", "F-53 Event Page & Sharing", "F-54 Promotion", "F-55 Messages", "F-56 Activities", "F-57 Sponsors", "F-58 Meeting Settings", "F-59 Feedback & Certificates"]
 related: ["F-22 Events Before", "F-44 Organizers & Events Oversight"]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [feature, module/dashboard]
 ---
 
@@ -37,7 +37,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- [[ND-55 Parent and child events]] (open, Omar Fostok decides): whether an event can hold child events with their own tickets, list and reports; blocks this feature until decided.
+- [[ND-55 Parent and child events]]: decided 2026-12-22 by Omar Fostok, [[D-55 One level of events only]]: no parent or child events; repetition is a recurring series, a festival is one event with an agenda. No longer blocks this feature.
 
 ## Related
 

@@ -9,11 +9,11 @@ screens: []
 affects: ["F-52 Event Settings & Templates", "F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-48 Attendees", "F-51 Event Analytics & Reports"]
 related: ["F-21 Event Ring Auto-creation", "F-22 Events Before"]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [needs-decision, needs-decision/open]
 ---
 
-# ❓ ND-55 · Parent and child events
+# ✅ ND-55 · Parent and child events
 
 **Status:** open · **Decider:** Omar Fostok (owner) · **Raised:** 2026-12-09 · **Needed by:** [[F-52 Event Settings & Templates]] · **Feature:** [[F-52 Event Settings & Templates]]
 
@@ -41,4 +41,4 @@ Whether an event can hold child events: an umbrella event (a season, a festival 
 
 ## Decision
 
-— (answered on its decision card, never written here: the PM or the owner, on the user's word, runs `node scripts/build-tree.mjs --scaffold decision ND-55 "<the answer>"`, fills the decision card D-NN (what was decided, why, what it changes with every feature and card in its `affects`, what stays open) and sets it `decided` with `decidedBy` and `decidedAt`; this card then shows Fulfilled by itself; the H1 gets ✅, and this line is replaced by "Fulfilled by" and a wikilink to the decision card, then "decided <date> by <who>: option <n>"; then `--impact D-NN` and flag the notes it lists)
+Fulfilled by [[D-55 One level of events only]], decided 2026-12-22 by Omar Fostok: option 1.
