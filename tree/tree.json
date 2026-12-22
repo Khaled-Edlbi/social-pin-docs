@@ -526,6 +526,8 @@
     "S-128 Messages Story": "story:messages",
     "S-129 Licences Story": "story:licences",
     "S-130 Sub-events Story": "story:sub-events",
+    "S-131 Exhibitor Workspace Story": "story:exhibitor-workspace",
+    "S-132 Vouchers Story": "story:vouchers",
     "S-14 Profiles & Pin Name Story": "story:profiles",
     "S-15 Ring Access Engine Story": "story:ring-access",
     "S-16 Ring Members Story": "story:ring-members",
@@ -1070,6 +1072,8 @@
     "S-128": "story:messages",
     "S-129": "story:licences",
     "S-130": "story:sub-events",
+    "S-131": "story:exhibitor-workspace",
+    "S-132": "story:vouchers",
     "S-14": "story:profiles",
     "S-15": "story:ring-access",
     "S-16": "story:ring-members",
@@ -11184,25 +11188,25 @@
       "project": 28,
       "qa-backend": 23,
       "qa-frontend": 9,
-      "story": 53,
+      "story": 55,
       "task": 36
     },
     "byLayer": {
       "backend": 81,
-      "business": 308,
+      "business": 310,
       "frontend": 84,
       "qa": 32,
       "shared": 10
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17043,
+    "edges": 17075,
     "features": 60,
-    "layerNotes": 238,
+    "layerNotes": 240,
     "modules": 9,
-    "notes": 547,
+    "notes": 549,
     "partial": 27,
-    "placeholders": 180,
+    "placeholders": 178,
     "records": 76
   },
   "deadlines": {
@@ -14701,6 +14705,21 @@
       "to": "feature:tickets-registration"
     },
     {
+      "from": "story:exhibitor-workspace",
+      "kind": "affects",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "affects",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "affects",
+      "to": "feature:organizer-account"
+    },
+    {
       "from": "story:exhibitors-booths",
       "kind": "affects",
       "to": "feature:event-analytics"
@@ -14819,6 +14838,21 @@
       "from": "story:tickets-registration",
       "kind": "affects",
       "to": "feature:events-before"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "affects",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "affects",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "affects",
+      "to": "feature:exhibitor"
     },
     {
       "from": "task:B-01",
@@ -98582,6 +98616,66 @@
       "to": "story:ring-invitations"
     },
     {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-44"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-51"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-52"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "decision:D-78"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:companies"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "story:exhibitors-booths"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "story:licences"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "story:organizer-account"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "related",
+      "to": "story:vouchers"
+    },
+    {
       "from": "story:exhibitors-booths",
       "kind": "related",
       "to": "decision:D-44"
@@ -100109,6 +100203,46 @@
       "from": "story:view-as",
       "kind": "related",
       "to": "story:connections"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "decision:D-74"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "feature:event-settings"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "feature:exhibitors-booths"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "story:event-analytics"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "story:event-settings"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "related",
+      "to": "story:exhibitors-booths"
     },
     {
       "from": "story:widgets",
@@ -137470,6 +137604,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "story:exhibitor-workspace"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "story:exhibitors-booths"
     },
     {
@@ -137506,6 +137645,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "story:tickets-registration"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "story:vouchers"
     },
     {
       "from": "module:discovery",
@@ -141138,6 +141282,16 @@
       "to": "decision:D-42"
     },
     {
+      "from": "story:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "feature:exhibitor"
+    },
+    {
+      "from": "story:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "feature:meeting-settings"
+    },
+    {
       "from": "story:exhibitors-booths",
       "kind": "wikilink",
       "to": "feature:event-analytics"
@@ -141496,6 +141650,16 @@
       "from": "story:view-as",
       "kind": "wikilink",
       "to": "needs-decision:ND-10"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "wikilink",
+      "to": "feature:events-during"
+    },
+    {
+      "from": "story:vouchers",
+      "kind": "wikilink",
+      "to": "feature:exhibitor"
     },
     {
       "from": "task:B-01",
@@ -142462,6 +142626,10 @@
       "name": "F-60 Exhibitor Workspace",
       "type": "feature"
     },
+    "social-pin/modules/Dashboard/features/Exhibitor Workspace/S-131 Exhibitor Workspace Story.md": {
+      "name": "S-131 Exhibitor Workspace Story",
+      "type": "story"
+    },
     "social-pin/modules/Dashboard/features/Exhibitors & Booths/F-49 Exhibitors & Booths.md": {
       "name": "F-49 Exhibitors & Booths",
       "type": "feature"
@@ -142601,6 +142769,10 @@
     "social-pin/modules/Dashboard/features/Vouchers/F-61 Vouchers.md": {
       "name": "F-61 Vouchers",
       "type": "feature"
+    },
+    "social-pin/modules/Dashboard/features/Vouchers/S-132 Vouchers Story.md": {
+      "name": "S-132 Vouchers Story",
+      "type": "story"
     },
     "social-pin/modules/Discovery/M-04 Discovery Module.md": {
       "name": "M-04 Discovery Module",
@@ -159267,6 +159439,7 @@
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "story:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
@@ -159834,6 +160007,7 @@
         "backend-delivery:event-analytics",
         "frontend-requirements:event-analytics",
         "story:event-analytics",
+        "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
         "backend-delivery:events-during",
@@ -159917,6 +160091,7 @@
         "backend-delivery:check-in",
         "frontend-requirements:check-in",
         "story:check-in",
+        "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
         "story:operator-panel",
@@ -161501,7 +161676,9 @@
         "feature:vouchers",
         "needs-decision:ND-74",
         "decision:D-73",
-        "frontend-requirements:event-settings"
+        "frontend-requirements:event-settings",
+        "story:exhibitor-workspace",
+        "story:vouchers"
       ],
       "release": null,
       "resolution": null,
@@ -161564,13 +161741,15 @@
         "frontend-requirements:check-in",
         "story:check-in",
         "story:event-settings",
+        "story:exhibitor-workspace",
         "frontend-requirements:licences",
         "story:licences",
         "frontend-requirements:messages",
         "story:messages",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
-        "frontend-requirements:sub-events"
+        "frontend-requirements:sub-events",
+        "story:vouchers"
       ],
       "release": null,
       "resolution": null,
@@ -161773,6 +161952,7 @@
         "needs-decision:ND-78",
         "needs-decision:ND-76",
         "decision:D-44",
+        "story:exhibitor-workspace",
         "frontend-requirements:licences",
         "story:licences",
         "frontend-requirements:operator-panel",
@@ -162767,6 +162947,7 @@
         "decision:D-33",
         "decision:D-37",
         "decision:D-39",
+        "story:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "frontend-requirements:exhibitors-booths",
         "story:exhibitors-booths",
@@ -163760,7 +163941,8 @@
         "feature:meeting-settings",
         "feature:messages",
         "feature:sub-events",
-        "feature:vouchers"
+        "feature:vouchers",
+        "story:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -164047,6 +164229,7 @@
         "backend-delivery:check-in",
         "frontend-requirements:check-in",
         "story:check-in",
+        "story:exhibitor-workspace",
         "frontend-requirements:exhibitors-booths",
         "backend-delivery:badge-qr",
         "frontend-delivery:events-before",
@@ -164238,13 +164421,15 @@
         "project:architecture",
         "project:api-conventions",
         "project:spec-map",
-        "feature:vouchers"
+        "feature:vouchers",
+        "story:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
       "rollup": {
         "decided": 1,
-        "missing": 7,
+        "draft": 1,
+        "missing": 6,
         "verified": 1
       },
       "scope": null,
@@ -164324,6 +164509,7 @@
         "feature:vouchers",
         "frontend-requirements:event-page",
         "story:event-page",
+        "story:vouchers",
         "frontend-delivery:events-before",
         "backend-delivery:events-during",
         "frontend-delivery:events-during",
@@ -167035,7 +167221,8 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "missing": 7
+        "draft": 1,
+        "missing": 6
       },
       "scope": null,
       "screens": [],
@@ -175209,8 +175396,8 @@
       "blockedBy": [
         {
           "id": "story:exhibitor-workspace",
-          "title": "Exhibitor Workspace Story",
-          "why": "Exhibitor Workspace Story is not written yet"
+          "title": "S-131 Exhibitor Workspace Story",
+          "why": "S-131 Exhibitor Workspace Story is draft"
         }
       ],
       "card": null,
@@ -178782,8 +178969,8 @@
       "blockedBy": [
         {
           "id": "story:vouchers",
-          "title": "Vouchers Story",
-          "why": "Vouchers Story is not written yet"
+          "title": "S-132 Vouchers Story",
+          "why": "S-132 Vouchers Story is draft"
         }
       ],
       "card": null,
@@ -179329,9 +179516,9 @@
         "approved": 27,
         "current": 1,
         "decided": 21,
-        "draft": 1,
+        "draft": 3,
         "in-progress": 23,
-        "missing": 109,
+        "missing": 107,
         "partial": 1,
         "todo": 6,
         "verified": 21
@@ -197508,10 +197695,10 @@
         "decided": 76,
         "delivered": 24,
         "done": 63,
-        "draft": 17,
+        "draft": 19,
         "failing": 2,
         "in-progress": 70,
-        "missing": 180,
+        "missing": 178,
         "needs-decision": 1,
         "partial": 27,
         "passing": 24,
@@ -199366,7 +199553,8 @@
         "story:attendees",
         "story:check-in",
         "feature:post-event",
-        "feature:meetings"
+        "feature:meetings",
+        "story:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -199599,7 +199787,8 @@
         "story:organizer-account",
         "feature:events-before",
         "story:messages",
-        "story:sub-events"
+        "story:sub-events",
+        "story:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -199960,21 +200149,27 @@
       "updated": "2026-12-01"
     },
     "story:exhibitor-workspace": {
-      "affects": [],
+      "affects": [
+        "feature:exhibitors-booths",
+        "feature:exhibitor",
+        "feature:organizer-account"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "S-131",
       "children": [],
       "code": "exhibitor-workspace",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:exhibitor-workspace",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:exhibitor-workspace"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -199985,21 +200180,39 @@
       "parents": [
         "feature:exhibitor-workspace"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Exhibitor Workspace/S-131 Exhibitor Workspace Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "decision:D-75",
+        "decision:D-78",
+        "decision:D-51",
+        "decision:D-52",
+        "decision:D-44",
+        "decision:D-74",
+        "story:organizer-account",
+        "story:exhibitors-booths",
+        "story:licences",
+        "story:vouchers",
+        "feature:companies",
+        "feature:events-during"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story exhibitor-workspace",
-      "tags": [],
+      "status": "draft",
+      "summary": "A company that exhibits at events does its heavy setup in the Dashboard. It picks itself under Exhibitor workspaces in the same chooser as organizers (Organizer Account & Team · S3); the same…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Exhibitor Workspace Story",
+      "title": "S-131 Exhibitor Workspace Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "story:exhibitors-booths": {
       "affects": [
@@ -200037,6 +200250,7 @@
       "priority": null,
       "related": [
         "story:event-analytics",
+        "story:exhibitor-workspace",
         "backend-delivery:exhibitors-booths",
         "frontend-requirements:exhibitors-booths",
         "decision:D-52",
@@ -200045,7 +200259,8 @@
         "feature:companies",
         "story:tickets-registration",
         "story:event-setup",
-        "feature:exhibitor"
+        "feature:exhibitor",
+        "story:vouchers"
       ],
       "release": "mvp",
       "resolution": null,
@@ -200375,6 +200590,7 @@
       "pending": [],
       "priority": "high",
       "related": [
+        "story:exhibitor-workspace",
         "frontend-requirements:licences",
         "decision:D-78",
         "decision:D-42",
@@ -200906,6 +201122,7 @@
         "story:check-in",
         "story:event-settings",
         "story:event-setup",
+        "story:exhibitor-workspace",
         "story:licences",
         "backend-delivery:organizer-account",
         "backend-integration:organizer-account",
@@ -202597,21 +202814,27 @@
       "updated": "2026-12-21"
     },
     "story:vouchers": {
-      "affects": [],
+      "affects": [
+        "feature:exhibitor",
+        "feature:event-analytics",
+        "feature:events-during"
+      ],
       "blockedBy": [],
-      "card": null,
+      "card": "S-132",
       "children": [],
       "code": "vouchers",
-      "created": null,
+      "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "missing",
+      "effectiveStatus": "draft",
       "effort": null,
       "feature": "vouchers",
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:vouchers",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:vouchers"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -202622,21 +202845,36 @@
       "parents": [
         "feature:vouchers"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Vouchers/S-132 Vouchers Story.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:exhibitor-workspace",
+        "decision:D-74",
+        "decision:D-75",
+        "story:exhibitors-booths",
+        "story:event-settings",
+        "story:event-analytics",
+        "feature:exhibitor-workspace",
+        "feature:exhibitors-booths",
+        "feature:event-settings"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold story vouchers",
-      "tags": [],
+      "status": "draft",
+      "summary": "An exhibitor offers visitors something at its stand, a discount or a gift, as a voucher (D-74 Exhibitors publish vouchers, staff scan them). The exhibitor publishes it from its workspace and it…",
+      "tags": [
+        "story",
+        "story/draft",
+        "module/dashboard",
+        "layer/business"
+      ],
       "task": null,
-      "template": "templates/Story Template.md",
-      "title": "Vouchers Story",
+      "title": "S-132 Vouchers Story",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-22"
     },
     "story:widgets": {
       "affects": [],

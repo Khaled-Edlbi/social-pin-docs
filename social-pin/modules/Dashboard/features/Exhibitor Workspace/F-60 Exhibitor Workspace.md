@@ -18,13 +18,13 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[Exhibitor Workspace Story|Story]] · [[Exhibitor Workspace Frontend Requirements|Frontend Requirements]] · [[Exhibitor Workspace Backend Delivery|Backend Delivery]] · [[Exhibitor Workspace Backend Integration|Backend Integration]] · [[Exhibitor Workspace Frontend Delivery|Frontend Delivery]] · [[Exhibitor Workspace QA Backend|QA Backend]] · [[Exhibitor Workspace QA Frontend|QA Frontend]]
+**Layers:** [[S-131 Exhibitor Workspace Story|Story]] · [[Exhibitor Workspace Frontend Requirements|Frontend Requirements]] · [[Exhibitor Workspace Backend Delivery|Backend Delivery]] · [[Exhibitor Workspace Backend Integration|Backend Integration]] · [[Exhibitor Workspace Frontend Delivery|Frontend Delivery]] · [[Exhibitor Workspace QA Backend|QA Backend]] · [[Exhibitor Workspace QA Frontend|QA Frontend]]
 
 The web area where an exhibiting company does its heavy setup. A company signs in to the same Dashboard, picks itself in the same workspace chooser ([[F-45 Organizer Account & Team]]) and finds an **Exhibiting** area listing every event where it has a booth, with what is still to do. There it keeps its company profile once (logo, description, contacts, sectors), its product catalogue (one by one or from a spreadsheet), picks which products to show at each event and sends them for review, does the organizer's tasks and file requests, adds its stand team with roles (stand owner, catalogue editor, stand staff), sets its meeting availability, proposes an activity at its booth, sees its package and invoice, and after the event reads its leads, enquiries and own analytics. Quick actions on the day stay in the app ([[F-24 Exhibitor]]).
 
 ## Design reference
 
-No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30); the screens are still to be designed. What the app shows: [[F-24 Exhibitor]] (s63 to s65). The model it comes from: the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#people) research (2026-12-07).
+The [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6): Choose a workspace (exhibitor), Exhibiting, Set up for the event, Booth and vouchers, Profile and catalogue, On the day, Leads and reports; the story is [[S-131 Exhibitor Workspace Story]] (2026-12-22). What the app shows: [[F-24 Exhibitor]] (s63 to s65). The model it comes from: the [Dynamic Event Model](https://claude.ai/artifact/JfTt7pma6voGDGBNiLt8yU#people) research (2026-12-07).
 
 ## Product rules
 
