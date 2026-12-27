@@ -30,7 +30,7 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Product rules
 
-- On by default for meetups, conferences and trade shows; off with open access, since a meeting needs a registered person.
+- Off by default on every event, until the organizer switches it on (decided by Omar Fostok, 2026-12-27); not available with open access, since a meeting needs a registered person.
 - The organizer never sees who met whom: only counts.
 - A meeting table is never booked twice, and a slot never overlaps a session the person has reserved.
 
@@ -51,4 +51,4 @@ Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]
 ## Log
 
 - 2026-12-09 · created on khaled's word, from the Dynamic Event Model research
-- 2026-12-27 · release later → mvp on Omar Fostok's word: only the meetings switch and the counts are in the MVP
+- 2026-12-27 · release later → mvp on Omar Fostok's word: only the meetings switch and the counts are in the MVP; meetings are off by default until the organizer switches them on
