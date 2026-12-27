@@ -17,6 +17,10 @@ tags: [story, story/verified, module/identity, layer/business]
 
 # Account · User Story
 
+> ⚠ Affected by [[FD-04 Account Frontend Delivery]] (2026-12-27): the 404 E_USER_01 decision of the flag below is now built: on social_pin main 036ce8e a 404 E_USER_01 on any authenticated route ends the session as deleted (S4); 'not built yet' there is out of date. For /pm
+
+> ⚠ Affected by [[FD-04 Account Frontend Delivery]] (2026-12-27): S7 shipped on social_pin main db62e4d: the find-me switch on Privacy (PATCH /users/me findableByPinName); its 'Not available yet' line is out of date. Also decided 2026-12-27 by Omar Fostok: a 404 E_USER_01 from any authenticated route ends the session (not built yet). For /pm
+
 > ⚠ Affected by [[BD-01 Account Backend Delivery]] (2026-11-09): S4 says deleting an account makes every Ring, projection and session go; DELETE /users/me (backend local main ebdca36) ends the sessions and, since D-25, the connections, requests and blocks, but leaves the account's Rings, memberships and badge codes untouched: a badge code issued before the deletion still opens the card (GET /views/qr/:token) until it expires. Written down as a gap in BD-01 and BD-18; nothing decided
 
 **Feature:** [[F-01 Account]] · **Status:** Fulfilled 2026-11-09 (approved 2026-11-09 by Omar Fostok; QB-04 and QF-04 passing, nothing pending) · **Frontend Requirements:** [[FR-01 Account Frontend Requirements]] · **Backend Integration:** [[BI-01 Account Backend Integration]]
