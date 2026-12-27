@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ Account · Frontend Delivery
 
+> ⚠ Affected by [[QF-04 Account QA Frontend]] (2026-12-27): AC-42 on social_pin 1b49032: the text under the find-me switch ('People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you.') lacks S7's 'only' name and photo and 'never anything I share in my Rings'; QF-04 has it in unmet. Change the text, or the PM changes S7; then /qa re-runs AC-42 (/frontend)
+
 **Feature:** [[F-01 Account]] · **Status:** Done · **Built from:** [[BI-01 Account Backend Integration]] · **Against:** [[S-01 Account Story]] · **Requirements:** [[FR-01 Account Frontend Requirements]] · **QA:** [[QF-04 Account QA Frontend]]
 
 What the client shipped for the account section of Me, on `social_pin` `main` @ `47ce960` (s68 in `99b97e7`, the account kept current and the sign-out states in `e032a48`, the Privacy rows in `47ce960`; delete in `461958f`, the header in `a58e6b8`), and on branch `rings/F-11/honest-rings` @ `f462a28`, on `main` since 2026-11-24 at `866240a`, the Me cleanup of 2026-11-05 (initials in `a1c14b1`, no made-up values in `98357f1` and `3064c9d`, Manage account removed in `fbb07c0`, messages inside the tabs in `f462a28`). The QA checklist is AC-01…AC-19, DA-01…DA-08 and RP-12 / RP-13 in the client's `docs/TEST_CASES_2026-10-18.md`.
