@@ -20,7 +20,7 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Meeting Settings · User Story
 
-**Feature:** [[F-58 Meeting Settings]] · **Status:** Approved 2026-12-27 by Omar Fostok (written 2026-12-27) · **Frontend Requirements:** [[Meeting Settings Frontend Requirements]] · **Backend Integration:** [[Meeting Settings Backend Integration]] · **Verified by:** [[Meeting Settings QA Backend]], [[Meeting Settings QA Frontend]]
+**Feature:** [[F-58 Meeting Settings]] · **Status:** Approved 2026-12-27 by Omar Fostok (written 2026-12-27) · **Frontend Requirements:** [[FR-59 Meeting Settings Frontend Requirements]] · **Backend Integration:** [[Meeting Settings Backend Integration]] · **Verified by:** [[Meeting Settings QA Backend]], [[Meeting Settings QA Frontend]]
 
 An organizer decides whether people can book meetings at their event. In the app, visitors book exhibitors and exhibitors book each other, from the free slots each exhibitor sets for its booth ([[S-64 Meetings Story]]). The Dashboard's part in the first release is small: **one switch that turns meetings on for an event, and the meeting counts**. Everything else the research describes (meeting hours and slot length set by the organizer, tables and zones, requests per ticket level, meeting breaks, proposed schedules) comes later. No screen is designed for it, and no backend route exists yet.
 
