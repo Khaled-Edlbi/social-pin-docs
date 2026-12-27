@@ -5973,6 +5973,7 @@
     },
     "GET /search/pin-names": {
       "containers": [
+        "feature:account",
         "feature:discover-hub",
         "project:architecture",
         "project:frontend-api-guide"
@@ -5986,6 +5987,7 @@
         "project:architecture",
         "project:frontend-api-guide",
         "qa-backend:discover-hub",
+        "qa-frontend:account",
         "qa-frontend:discover-hub",
         "story:discover-hub"
       ],
@@ -11245,12 +11247,12 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17436,
+    "edges": 17440,
     "features": 60,
     "layerNotes": 244,
     "modules": 9,
     "notes": 553,
-    "partial": 28,
+    "partial": 27,
     "placeholders": 174,
     "records": 76
   },
@@ -19540,6 +19542,11 @@
       "to": "backend-delivery:view-as"
     },
     {
+      "from": "qa-frontend:account",
+      "kind": "pending",
+      "to": "frontend-delivery:account"
+    },
+    {
       "from": "qa-frontend:discover-hub",
       "kind": "pending",
       "to": "task:B-30"
@@ -25361,6 +25368,7 @@
       "to": "qa-frontend:account",
       "via": [
         "GET /profiles",
+        "GET /search/pin-names",
         "GET /users/me",
         "PATCH /users/me"
       ]
@@ -39656,6 +39664,7 @@
       "via": [
         "E_AUTH_04",
         "GET /profiles",
+        "GET /search/pin-names",
         "GET /users/me",
         "PATCH /users/me"
       ]
@@ -55218,6 +55227,7 @@
       "to": "qa-frontend:account",
       "via": [
         "GET /profiles",
+        "GET /search/pin-names",
         "GET /users/me",
         "PATCH /users/me"
       ]
@@ -81154,6 +81164,7 @@
         "DELETE /users/me",
         "E_AUTH_03",
         "GET /profiles",
+        "GET /search/pin-names",
         "GET /users/me",
         "PATCH /profiles/:id",
         "PATCH /users/me"
@@ -93363,14 +93374,6 @@
     {
       "from": "qa-frontend:account",
       "kind": "related",
-      "to": "qa-frontend:discover-hub",
-      "via": [
-        "PATCH /users/me"
-      ]
-    },
-    {
-      "from": "qa-frontend:account",
-      "kind": "related",
       "to": "qa-frontend:photo-library",
       "via": [
         "PATCH /profiles/:id"
@@ -96472,6 +96475,15 @@
     {
       "from": "qa-frontend:discover-hub",
       "kind": "related",
+      "to": "qa-frontend:account",
+      "via": [
+        "GET /search/pin-names",
+        "PATCH /users/me"
+      ]
+    },
+    {
+      "from": "qa-frontend:discover-hub",
+      "kind": "related",
       "to": "story:account",
       "via": [
         "PATCH /users/me"
@@ -99203,6 +99215,14 @@
       "to": "qa-backend:events-before",
       "via": [
         "GET /events"
+      ]
+    },
+    {
+      "from": "story:discover-hub",
+      "kind": "related",
+      "to": "qa-frontend:account",
+      "via": [
+        "GET /search/pin-names"
       ]
     },
     {
@@ -108586,6 +108606,14 @@
     {
       "from": "task:B-30",
       "kind": "related",
+      "to": "qa-frontend:account",
+      "via": [
+        "GET /search/pin-names"
+      ]
+    },
+    {
+      "from": "task:B-30",
+      "kind": "related",
       "to": "qa-frontend:discover-hub",
       "via": [
         "GET /search/pin-names",
@@ -112149,6 +112177,7 @@
         "E_AUTH_03",
         "E_AUTH_04",
         "GET /profiles",
+        "GET /search/pin-names",
         "GET /users/me",
         "PATCH /profiles/:id",
         "PATCH /users/me"
@@ -112539,6 +112568,14 @@
     {
       "from": "feature:account",
       "kind": "shares",
+      "to": "project:architecture",
+      "via": [
+        "GET /search/pin-names"
+      ]
+    },
+    {
+      "from": "feature:account",
+      "kind": "shares",
       "to": "project:auth-model",
       "via": [
         "E_AUTH_03",
@@ -112579,6 +112616,7 @@
         "E_AUTH_04",
         "E_RING_01",
         "GET /rings",
+        "GET /search/pin-names",
         "GET /users/:id",
         "GET /views/qr/:token",
         "PATCH /users/me",
@@ -148741,6 +148779,7 @@
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
         "story:discover-hub",
+        "qa-frontend:account",
         "project:architecture",
         "project:frontend-api-guide",
         "task:B-02",
@@ -148750,7 +148789,6 @@
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
-        "qa-frontend:account",
         "story:account",
         "backend-delivery:auth",
         "frontend-delivery:auth",
@@ -154737,6 +154775,7 @@
         "feature:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "qa-frontend:account",
         "project:architecture",
         "project:frontend-api-guide",
         "task:B-02",
@@ -154746,7 +154785,6 @@
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
-        "qa-frontend:account",
         "story:account",
         "backend-delivery:auth",
         "frontend-delivery:auth",
@@ -164878,7 +164916,7 @@
         "decided": 1,
         "delivered": 2,
         "done": 9,
-        "partial": 1,
+        "failing": 1,
         "passing": 1,
         "verified": 1
       },
@@ -171617,6 +171655,7 @@
         "feature:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
+        "qa-frontend:account",
         "project:architecture",
         "project:frontend-api-guide",
         "task:B-08",
@@ -171653,7 +171692,6 @@
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
-        "qa-frontend:account",
         "backend-delivery:auth",
         "frontend-delivery:auth",
         "qa-backend:auth",
@@ -182675,10 +182713,11 @@
         "delivered": 16,
         "done": 45,
         "draft": 2,
+        "failing": 1,
         "in-progress": 12,
         "missing": 14,
         "needs-decision": 1,
-        "partial": 8,
+        "partial": 7,
         "passing": 12,
         "verified": 16
       },
@@ -196869,7 +196908,7 @@
       "depends": [
         "frontend-delivery:account"
       ],
-      "effectiveStatus": "partial",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "account",
       "foundOn": null,
@@ -196890,18 +196929,7 @@
         "feature:account"
       ],
       "path": "social-pin/modules/Identity Core/features/Account/flow/QF-04 Account QA Frontend.md",
-      "pending": [
-        {
-          "person": "frontend",
-          "text": "Patrol cases for AC-42 (the PEOPLE heading and the text under the find-me switch), AC-45 and AC-46 (two dev-API accounts: off hides me from a stranger's search at once; a blocked person never finds me), AC-47 and AC-48 (a 404 E_USER_01 on a route other than GET /users/me lands on Welcome; a bare 404 keeps the session)",
-          "to": null
-        },
-        {
-          "person": "qa",
-          "text": "run them once they exist",
-          "to": null
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-01",
@@ -196914,6 +196942,7 @@
         "task:B-26",
         "task:B-27",
         "task:B-28",
+        "task:B-30",
         "backend-delivery:connections",
         "backend-integration:connections",
         "qa-backend:connections",
@@ -196922,6 +196951,8 @@
         "backend-integration:discover-hub",
         "frontend-delivery:discover-hub",
         "qa-backend:discover-hub",
+        "qa-frontend:discover-hub",
+        "story:discover-hub",
         "backend-integration:events-before",
         "backend-integration:events-during",
         "backend-delivery:account",
@@ -196950,7 +196981,6 @@
         "task:B-29",
         "task:B-35",
         "needs-decision:ND-20",
-        "qa-frontend:discover-hub",
         "backend-delivery:ring-access",
         "project:spec-map",
         "project:frontend-api-guide",
@@ -197039,17 +197069,23 @@
         "s11",
         "s70"
       ],
-      "status": "passing",
+      "status": "failing",
       "summary": "Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, not test code. status: passing or failing after a run; the verdict tells the PM whether the…",
       "tags": [
         "qa-frontend",
-        "qa-frontend/passing",
+        "qa-frontend/failing",
         "module/identity",
         "layer/qa"
       ],
       "task": null,
       "title": "QF-04 Account QA Frontend",
-      "unmet": [],
+      "unmet": [
+        {
+          "person": null,
+          "text": "S7 · the story says the text under the find-me switch tells that a stranger sees only my account name and photo and a Connect button, never anything I share in my Rings; the build (social_pin 1b49032) says 'People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you.', without 'only' and without 'never anything I share in my Rings' (AC-42)",
+          "to": "frontend-delivery:account"
+        }
+      ],
       "updated": "2026-12-27"
     },
     "qa-frontend:activities": {
@@ -198200,6 +198236,7 @@
         "story:discover-hub",
         "decision:D-41",
         "feature:discover-hub",
+        "qa-frontend:account",
         "project:architecture",
         "project:frontend-api-guide",
         "task:B-08",
@@ -198256,7 +198293,6 @@
         "backend-integration:pincast",
         "frontend-requirements:pincast",
         "qa-frontend:pincast",
-        "qa-frontend:account",
         "qa-backend:counts",
         "qa-backend:photo-library",
         "qa-backend:profiles",
@@ -200691,11 +200727,11 @@
         "delivered": 24,
         "done": 62,
         "draft": 15,
-        "failing": 2,
+        "failing": 3,
         "in-progress": 65,
         "missing": 174,
         "needs-decision": 1,
-        "partial": 28,
+        "partial": 27,
         "passing": 23,
         "ready": 18,
         "reference": 32,
@@ -202311,6 +202347,7 @@
         "story:ring-access",
         "feature:events-before",
         "feature:discover-hub",
+        "qa-frontend:account",
         "project:architecture",
         "project:frontend-api-guide",
         "backend-delivery:event-setup",
@@ -208920,6 +208957,7 @@
         "project:spec-map",
         "project:frontend-api-guide",
         "feature:discover-hub",
+        "qa-frontend:account",
         "project:architecture",
         "task:B-31",
         "backend-integration:badge-qr",
