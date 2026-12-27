@@ -13,13 +13,11 @@ depends: ["S-17 Ring Projection Story"]
 affects: ["BD-10 Ring Projection Backend Delivery"]
 related: ["D-56 The main button uses a contact detail on its Ring", "GET /views/pin/:pinName", "GET /views/qr/:token", "POST /rings/:id/copy", "FR-13 Widgets Frontend Requirements", "FR-14 Connections Frontend Requirements", "BI-07 Ring Projection Backend Integration", "D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "ND-16 Viewer access to file bytes", "D-16 Files load from signed links that expire in 15 minutes", "FR-04 Files Upload Frontend Requirements", "FR-06 Photo Library Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "S-14 Profiles & Pin Name Story", "S-20 Widgets Story", "S-89 Gemma AI Story", "S-87 Error Contract Story", "D-66 The default Ring is called the Core Ring", "BI-08 Rings Backend Integration", "GET /rings/:ringId/projection", "PATCH /rings/:ringId/projection", "GET /views/ring/:ringId", "GET /profiles", "GET /rings", "GET /rings/:id", "POST /rings/:id/default", E_RING_05, E_RING_02, E_FILE_04]
 created: 2026-10-18
-updated: 2026-12-21
+updated: 2026-12-27
 tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Ring Projection · Frontend Requirements
-
-> ⚠ Affected by [[S-17 Ring Projection Story]] (2026-12-27): S12: Book a meeting pointing at an Availability widget is later (decided by Omar Fostok 2026-12-27); it uses the booking link
 
 > ⚠ Affected by [[S-17 Ring Projection Story]] (2026-11-12): S10 matched to app 778d9b4: the per-field control is Your Pin / Own here / Hidden (no Reset to Pin) on s24; photo, bio and nickname are Your Pin / Own here; links and custom fields reorder per Ring (sortOrder with Save); S3's s23 rows point to S10
 
@@ -70,7 +68,7 @@ What the client needs from the backend to build the "what this Ring shows" edito
 - **s44, viewer** (the card from a scan, a Pin name, Discover, Shared with me, View as): the resolved button on every viewer response (`GET /views/ring/:ringId`, `GET /views/pin/:pinName`, `GET /views/qr/:token`), proposed `primaryAction: { type, label, value }` where `value` is the URL, `mailto:` address or E.164 number to open; **`CONNECT` when the chosen detail is switched off or deleted**, so the button never shows what the Ring hides. ✅ (`312cff2`), as `{ type, linkType, label, value }`: `linkType` added for the icon.
 - s44 layout: someone **not connected** sees **Connect** and the main button side by side; someone **already in the Ring** sees the main button only. The app tells them apart from the connection state the card already has (Connect / Requested / Connected, [[FR-14 Connections Frontend Requirements|FR-14]]).
 - Labels on the app: **Book a meeting** (`BOOKING`), **Visit website** (`WEBSITE`, `CUSTOM_URL`), **Email me** (`EMAIL`), **Call me** (`PHONE`), **WhatsApp me** (`WHATSAPP`, `WHATSAPP_BUSINESS`); the tap opens the link, the mail app, the dialer or WhatsApp.
-- An Availability widget as the target of "Book a meeting": later, once Widgets has one ([[FR-13 Widgets Frontend Requirements|FR-13]]).
+- An Availability widget as the target of "Book a meeting": **later**, not the MVP (decided by Omar Fostok 2026-12-27, [[S-17 Ring Projection Story|S-17]] S12): booking a meeting from a Ring's Availability widget, outside events, comes later ([[FR-13 Widgets Frontend Requirements|FR-13]] S8). "Book a meeting" uses the Ring's booking link; no row asks for the widget target.
 - Not decided yet (D-56, *Still open*): what a member sees when the target is Connect (no button, or the next contact detail); the response shape above serves either answer.
 - States: Connect (default), a detail chosen, the detail switched off since (the row reads Connect), saving, the 400.
 
@@ -175,3 +173,4 @@ Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships, branch on s
 - 2026-12-21 · flagged [[BD-10 Ring Projection Backend Delivery]]: S-17 S12 main button: primaryAction on GET/PATCH /rings/:ringId/projection, on the view responses, copied by POST /rings/:id/copy; set ready for review: take as pending
 - 2026-12-21 · `tickets/backend/M-01-identity/F-10-ring-projection/FR-10-accepted` · approved by the backend (khaled): S12 matches D-56 (the button never shows a detail the Ring hides; Connect for a member stays open in D-56, the shape serves either answer); S11 is frontend only and holds on `isDefault`, `showPhone`, `showEmail`. The backend names the field and the 400 code in [[BD-10 Ring Projection Backend Delivery]]; the three asks are `pending` there
 - 2026-12-21 · `docs/backend/M-01-identity/F-10-ring-projection/BD-10-main-button` · S12 rows ✅ on backend local `main` `312cff2` (not pushed): `primaryAction` on the projection (400 `E_RING_PROFILE_07`), resolved on the three views as `{ type, linkType, label, value }`, copied with the Ring. Shapes in [[BI-07 Ring Projection Backend Integration]]
+- 2026-12-27 · `tickets/frontend/M-08-platform/F-36-gemma/FR-36-story-flags` · S12 brought to the approved S-17 (decided by Omar Fostok 2026-12-27): the Availability widget as the target of Book a meeting is later; Book a meeting uses the booking link. No row changed, nothing new asked: the list stays approved. The S-17 flag cleared

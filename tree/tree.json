@@ -11242,7 +11242,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17430,
+    "edges": 17432,
     "features": 60,
     "layerNotes": 244,
     "modules": 9,
@@ -72855,6 +72855,11 @@
       "from": "frontend-requirements:widgets",
       "kind": "related",
       "to": "feature:meetings"
+    },
+    {
+      "from": "frontend-requirements:widgets",
+      "kind": "related",
+      "to": "frontend-requirements:meetings"
     },
     {
       "from": "frontend-requirements:widgets",
@@ -139456,6 +139461,11 @@
     {
       "from": "frontend-requirements:gemma",
       "kind": "wikilink",
+      "to": "frontend-requirements:meetings"
+    },
+    {
+      "from": "frontend-requirements:gemma",
+      "kind": "wikilink",
       "to": "needs-decision:ND-06"
     },
     {
@@ -178604,7 +178614,7 @@
       "task": null,
       "title": "FR-36 Gemma AI Frontend Requirements",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-27"
     },
     "frontend-requirements:interests": {
       "affects": [
@@ -178994,6 +179004,7 @@
         "frontend-delivery:view-as",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "frontend-requirements:widgets",
         "story:meetings",
         "story:meeting-settings",
         "story:exhibitor-workspace",
@@ -179579,7 +179590,7 @@
         "s68"
       ],
       "status": "approved",
-      "summary": "Written by the frontend team, read by the backend: what the client needs to create an order, pay for it (simulated until Stripe), learn the result, read its orders and see a refund, and whether…",
+      "summary": "Written by the frontend team, read by the backend: what the client needs to create an order, pay for it (simulated until a provider is connected), learn the result, read its orders and see a…",
       "tags": [
         "frontend-requirements",
         "frontend-requirements/approved",
@@ -179589,7 +179600,7 @@
       "task": null,
       "title": "FR-27 Payments & Orders Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-04"
+      "updated": "2026-12-27"
     },
     "frontend-requirements:photo-library": {
       "affects": [
@@ -181127,7 +181138,7 @@
       "task": null,
       "title": "FR-10 Ring Projection Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-21"
+      "updated": "2026-12-27"
     },
     "frontend-requirements:rings": {
       "affects": [
@@ -181995,6 +182006,7 @@
         "story:ring-projection",
         "decision:D-03",
         "feature:meetings",
+        "frontend-requirements:meetings",
         "backend-integration:companies",
         "frontend-requirements:companies",
         "backend-delivery:delegated-admins",
@@ -182025,7 +182037,7 @@
       "task": null,
       "title": "FR-13 Widgets Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-21"
+      "updated": "2026-12-27"
     },
     "group:backend": {
       "affects": [],
