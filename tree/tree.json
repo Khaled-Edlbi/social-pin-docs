@@ -1741,7 +1741,6 @@
         "backend-integration:organizer-account",
         "backend-integration:pincast",
         "backend-integration:post-event",
-        "frontend-delivery:account",
         "frontend-requirements:account",
         "frontend-requirements:app-shell",
         "frontend-requirements:attendees",
@@ -2768,6 +2767,7 @@
     },
     "E_RING_01": {
       "containers": [
+        "feature:account",
         "feature:error-contract",
         "feature:event-ring-auto",
         "feature:meetings",
@@ -2781,6 +2781,7 @@
         "backend-integration:error-contract",
         "backend-integration:rings",
         "feature:error-contract",
+        "frontend-delivery:account",
         "frontend-requirements:error-contract",
         "frontend-requirements:event-ring-auto",
         "frontend-requirements:rings",
@@ -3217,6 +3218,7 @@
         "qa-backend:view-as",
         "qa-frontend:account",
         "qa-frontend:auth",
+        "story:account",
         "task:B-02",
         "task:B-23"
       ],
@@ -11242,7 +11244,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17433,
+    "edges": 17434,
     "features": 60,
     "layerNotes": 244,
     "modules": 9,
@@ -20010,6 +20012,7 @@
       "via": [
         "DELETE /users/me",
         "E_AUTH_03",
+        "E_USER_01",
         "PATCH /users/me",
         "POST /auth/login",
         "POST /auth/login/verify"
@@ -20276,6 +20279,14 @@
         "POST /auth/request-code",
         "POST /auth/sign-up",
         "POST /auth/verify-code"
+      ]
+    },
+    {
+      "from": "backend-delivery:auth",
+      "kind": "related",
+      "to": "story:account",
+      "via": [
+        "E_USER_01"
       ]
     },
     {
@@ -25530,6 +25541,14 @@
       "from": "backend-delivery:error-contract",
       "kind": "related",
       "to": "feature:error-contract",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:error-contract",
+      "kind": "related",
+      "to": "frontend-delivery:account",
       "via": [
         "E_RING_01"
       ]
@@ -34032,6 +34051,7 @@
       "via": [
         "DELETE /users/me",
         "E_AUTH_03",
+        "E_USER_01",
         "GET /users/me",
         "PATCH /users/me",
         "POST /auth/login",
@@ -34239,6 +34259,14 @@
         "POST /auth/request-code",
         "POST /auth/sign-up",
         "POST /auth/verify-code"
+      ]
+    },
+    {
+      "from": "backend-integration:auth",
+      "kind": "related",
+      "to": "story:account",
+      "via": [
+        "E_USER_01"
       ]
     },
     {
@@ -39852,7 +39880,7 @@
       "to": "frontend-delivery:account",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04",
+        "E_RING_01",
         "E_USER_01"
       ]
     },
@@ -40291,7 +40319,8 @@
       "kind": "related",
       "to": "story:account",
       "via": [
-        "E_AUTH_03"
+        "E_AUTH_03",
+        "E_USER_01"
       ]
     },
     {
@@ -41621,14 +41650,6 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
-      "to": "frontend-delivery:account",
-      "via": [
-        "E_AUTH_04"
-      ]
-    },
-    {
-      "from": "backend-integration:events-before",
-      "kind": "related",
       "to": "frontend-delivery:events-before",
       "via": [
         "E_EVENT_01",
@@ -42333,14 +42354,6 @@
       "from": "backend-integration:events-during",
       "kind": "related",
       "to": "decision:D-51"
-    },
-    {
-      "from": "backend-integration:events-during",
-      "kind": "related",
-      "to": "frontend-delivery:account",
-      "via": [
-        "E_AUTH_04"
-      ]
     },
     {
       "from": "backend-integration:events-during",
@@ -63662,7 +63675,6 @@
       "to": "frontend-delivery:account",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04",
         "E_USER_01"
       ]
     },
@@ -64075,7 +64087,8 @@
       "kind": "related",
       "to": "story:account",
       "via": [
-        "E_AUTH_03"
+        "E_AUTH_03",
+        "E_USER_01"
       ]
     },
     {
@@ -71994,7 +72007,6 @@
       "to": "frontend-delivery:account",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04",
         "E_USER_01"
       ]
     },
@@ -72644,7 +72656,8 @@
       "kind": "related",
       "to": "story:account",
       "via": [
-        "E_AUTH_03"
+        "E_AUTH_03",
+        "E_USER_01"
       ]
     },
     {
@@ -74680,7 +74693,8 @@
       "kind": "related",
       "to": "story:account",
       "via": [
-        "E_AUTH_03"
+        "E_AUTH_03",
+        "E_USER_01"
       ]
     },
     {
@@ -75023,7 +75037,6 @@
       "to": "frontend-delivery:account",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04",
         "E_USER_01",
         "POST /auth/logout",
         "POST /auth/logout-everywhere"
@@ -75691,6 +75704,7 @@
       "to": "story:account",
       "via": [
         "E_AUTH_03",
+        "E_USER_01",
         "POST /auth/login",
         "POST /auth/login/verify"
       ]
@@ -91168,6 +91182,14 @@
     {
       "from": "qa-backend:rings",
       "kind": "related",
+      "to": "frontend-delivery:account",
+      "via": [
+        "E_RING_01"
+      ]
+    },
+    {
+      "from": "qa-backend:rings",
+      "kind": "related",
       "to": "frontend-delivery:app-shell",
       "via": [
         "GET /rings"
@@ -92378,7 +92400,8 @@
       "kind": "related",
       "to": "story:account",
       "via": [
-        "E_AUTH_03"
+        "E_AUTH_03",
+        "E_USER_01"
       ]
     },
     {
@@ -92698,7 +92721,6 @@
       "via": [
         "DELETE /users/me",
         "E_AUTH_03",
-        "E_AUTH_04",
         "E_USER_01",
         "E_USER_02",
         "E_USER_03",
@@ -93343,6 +93365,7 @@
       "via": [
         "DELETE /users/me",
         "E_AUTH_03",
+        "E_USER_01",
         "E_USER_02",
         "E_USER_03",
         "GET /profiles",
@@ -93629,7 +93652,6 @@
       "to": "frontend-delivery:account",
       "via": [
         "E_AUTH_03",
-        "E_AUTH_04",
         "E_USER_01",
         "GET /users/me",
         "POST /auth/logout",
@@ -94459,6 +94481,7 @@
       "to": "story:account",
       "via": [
         "E_AUTH_03",
+        "E_USER_01",
         "GET /users/me",
         "POST /auth/login",
         "POST /auth/login/verify"
@@ -101635,14 +101658,6 @@
     {
       "from": "task:B-03",
       "kind": "related",
-      "to": "frontend-delivery:account",
-      "via": [
-        "E_AUTH_04"
-      ]
-    },
-    {
-      "from": "task:B-03",
-      "kind": "related",
       "to": "frontend-delivery:auth",
       "via": [
         "POST /auth/refresh"
@@ -106854,6 +106869,7 @@
       "kind": "related",
       "to": "story:account",
       "via": [
+        "E_USER_01",
         "GET /users/me"
       ]
     },
@@ -112127,6 +112143,7 @@
       "via": [
         "E_AUTH_03",
         "E_AUTH_04",
+        "E_RING_01",
         "E_USER_01",
         "POST /auth/login/verify",
         "POST /auth/refresh"
@@ -112153,6 +112170,7 @@
       "kind": "shares",
       "to": "feature:event-ring-auto",
       "via": [
+        "E_RING_01",
         "GET /rings"
       ]
     },
@@ -112268,7 +112286,8 @@
       "kind": "shares",
       "to": "feature:meetings",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_RING_01"
       ]
     },
     {
@@ -112420,6 +112439,7 @@
       "kind": "shares",
       "to": "feature:rings",
       "via": [
+        "E_RING_01",
         "GET /rings",
         "GET /rings/:ringId/projection",
         "POST /auth/login"
@@ -112539,6 +112559,7 @@
         "DELETE /users/me",
         "E_AUTH_03",
         "E_AUTH_04",
+        "E_RING_01",
         "GET /rings",
         "GET /users/:id",
         "GET /views/qr/:token",
@@ -147332,6 +147353,7 @@
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
+        "story:account",
         "backend-integration:auth",
         "frontend-delivery:auth",
         "qa-backend:auth",
@@ -148968,6 +148990,7 @@
         "project:spec-map",
         "project:status-report-2026-10-15",
         "project:frontend-api-guide",
+        "frontend-delivery:account",
         "frontend-requirements:error-contract",
         "story:error-contract",
         "backend-delivery:delegated-admins",
@@ -153395,6 +153418,7 @@
         "feature:account",
         "frontend-delivery:account",
         "frontend-requirements:account",
+        "story:account",
         "frontend-delivery:auth",
         "qa-backend:auth",
         "qa-frontend:auth",
@@ -154925,6 +154949,7 @@
         "feature:error-contract",
         "frontend-requirements:event-ring-auto",
         "story:event-ring-auto",
+        "frontend-delivery:account",
         "backend-delivery:rings",
         "story:meetings",
         "task:B-01",
@@ -154935,7 +154960,6 @@
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
-        "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
         "story:account",
@@ -155508,7 +155532,6 @@
         "frontend-requirements:badge-qr",
         "qa-backend:badge-qr",
         "backend-integration:account",
-        "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
         "qa-frontend:account",
@@ -155720,7 +155743,6 @@
         "backend-integration:discover-hub",
         "frontend-requirements:discover-hub",
         "backend-integration:account",
-        "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
         "qa-frontend:account",
@@ -170107,7 +170129,6 @@
       "pending": [],
       "priority": "critical",
       "related": [
-        "task:B-03",
         "task:B-18",
         "task:B-23",
         "task:B-24",
@@ -170127,8 +170148,6 @@
         "frontend-delivery:discover-hub",
         "qa-backend:discover-hub",
         "qa-frontend:discover-hub",
-        "backend-integration:events-before",
-        "backend-integration:events-during",
         "backend-delivery:account",
         "backend-integration:account",
         "frontend-requirements:account",
@@ -170160,8 +170179,10 @@
         "qa-backend:profiles",
         "qa-backend:ring-access",
         "frontend-requirements:ring-projection",
+        "qa-backend:rings",
         "frontend-requirements:view-as",
         "qa-backend:view-as",
+        "backend-delivery:error-contract",
         "backend-integration:error-contract",
         "frontend-requirements:error-contract",
         "frontend-requirements:companies",
@@ -170186,7 +170207,7 @@
       "task": null,
       "title": "FD-04 Account Frontend Delivery",
       "unmet": [],
-      "updated": "2026-11-24"
+      "updated": "2026-12-27"
     },
     "frontend-delivery:activities": {
       "affects": [],
@@ -188852,6 +188873,7 @@
         "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-backend:account",
+        "story:account",
         "frontend-delivery:auth",
         "backend-delivery:view-as",
         "task:B-01",
@@ -188860,7 +188882,6 @@
         "backend-integration:organizer-account",
         "frontend-requirements:organizer-account",
         "story:organizer-account",
-        "story:account",
         "frontend-requirements:auth",
         "story:auth",
         "frontend-requirements:devices",
@@ -196281,6 +196302,7 @@
         "story:view-as",
         "frontend-requirements:widgets",
         "feature:error-contract",
+        "frontend-delivery:account",
         "frontend-requirements:error-contract",
         "backend-integration:ring-members",
         "project:agent-rules",
@@ -200721,6 +200743,8 @@
         "frontend-delivery:account",
         "feature:profiles",
         "decision:D-41",
+        "backend-delivery:auth",
+        "backend-integration:auth",
         "qa-backend:auth",
         "qa-frontend:auth",
         "qa-backend:counts",
@@ -206302,7 +206326,6 @@
         "backend-integration:post-event",
         "frontend-requirements:post-event",
         "backend-integration:account",
-        "frontend-delivery:account",
         "frontend-requirements:account",
         "qa-frontend:auth",
         "frontend-requirements:view-as",
