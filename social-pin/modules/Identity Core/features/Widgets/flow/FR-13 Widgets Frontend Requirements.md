@@ -17,6 +17,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/identity, laye
 
 # Widgets · Frontend Requirements
 
+> ⚠ Affected by [[S-20 Widgets Story]] (2026-12-27): S8 Availability widget marked later (decided by Omar Fostok 2026-12-27): booking a meeting from a Ring's Availability widget, outside events, is not in the MVP
+
 > ⚠ Affected by [[S-20 Widgets Story]] (2026-12-21): S8 Availability widget written: the slots are the owner's Meetings availability (also outside events), config holds the meeting length (15/30/45/60) and how far ahead (7/14/30 days), a picked time sends a Meetings request the owner confirms; the main button may point at it. FR-13 can leave draft once you add it; new scope, waiting on product approval
 
 > ⚠ Affected by [[S-20 Widgets Story]] (2026-11-12): S1: the Widget entry on s36 and Gemma's "Booking availability" suggestion are shown disabled with "Coming soon" and don't open s37 until widget endpoints exist (app 778d9b4)

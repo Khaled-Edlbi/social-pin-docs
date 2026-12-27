@@ -16,6 +16,8 @@ tags: [decision, decision/decided]
 
 # ⚖️ D-07 · Stripe for all four flows
 
+> ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-12-27): the payment provider is still to be chosen (decided by Omar Fostok, 2026-12-27): Stripe is open again; the simulated checkout stays until a provider is chosen and connected (D-44); see S-69
+
 **Answers:** [[ND-07 Payment provider]] · **Decided by:** khaled · **On:** 2026-10-21 · **Feature:** [[F-27 Payments & Orders]], [[F-28 Subscription (Free vs Pro)]]
 
 > This card is the answer to [[ND-07 Payment provider]]. The needs-decision card keeps the question, the facts and the options; this decision card says what was decided, why, and what it changes. It is written when the decision is taken, by the PM or the owner on the user's word, never before; the needs-decision card is `decided` once this card exists.

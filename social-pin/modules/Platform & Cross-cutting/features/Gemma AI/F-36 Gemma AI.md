@@ -12,6 +12,8 @@ tags: [feature, module/platform]
 
 # Gemma AI
 
+> ⚠ Affected by [[S-89 Gemma AI Story]] (2026-12-27): Smart Match at events is for every attendee, not only Pro (decided by Omar Fostok 2026-12-27, as S-53 S6); Gemma's automatic meeting requests later
+
 > ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): Smart Match uses the registration form's industry (one choice from a fixed app-wide list) and goal (several choices); only Smart Match sees them
 
 **Backend:** TODO · **Module:** [[M-08 Platform & Cross-cutting Module|Platform & Cross-cutting]]

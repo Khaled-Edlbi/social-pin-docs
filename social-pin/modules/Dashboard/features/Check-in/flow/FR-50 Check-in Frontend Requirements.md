@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Check-in · Frontend Requirements
 
+> ⚠ Affected by [[S-124 Check-in Story]] (2026-12-27): S13 Exit scan added (client request 2026-12-23, decided by Omar Fostok): the scanner switches the device between Entry and Exit; someone scanned out comes back in with the same pass or badge; leaving doesn't end the Event Ring or event mode; Check-in shows inside now and the latest to leave; needs QR scan. S8: when Entry is None Check-in keeps the headcount (2026-12-27)
+
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
