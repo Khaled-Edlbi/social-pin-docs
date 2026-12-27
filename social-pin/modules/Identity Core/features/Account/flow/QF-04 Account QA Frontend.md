@@ -10,23 +10,23 @@ owner: "Omar Fostok"
 depends: ["FD-04 Account Frontend Delivery"]
 affects: []
 related: ["S-01 Account Story", "BI-01 Account Backend Integration", "FR-01 Account Frontend Requirements", "QB-04 Account QA Backend", "BI-02 Auth & Sign-up Backend Integration", "S-87 Error Contract Story", "S-117 Operator Panel Story", "D-20 The changed address still signs in, the words are corrected", "B-01 An unverified changed email still signs in", "B-02 Deleted account answers 401, not the documented 404 E_USER_01", "B-23 A deleted account opened cold lands on Home, not Welcome", "B-24 A suspended account stays signed in when the account read says SUSPENDED", "B-25 The change sheet doesn't focus the field after a taken error", "B-26 The delete sheet doesn't say every Ring, projection and session goes", "B-27 Opening the phone sheet throws an invisible semantics node error", "GET /users/me", "PATCH /users/me", "DELETE /users/me", "GET /profiles", "PATCH /profiles/:id", E_USER_01, E_USER_02, E_USER_03, E_AUTH_03, E_AUTH_04]
-pending: []
+pending: ["@frontend: Patrol cases for AC-42 (the PEOPLE heading and the text under the find-me switch), AC-45 and AC-46 (two dev-API accounts: off hides me from a stranger's search at once; a blocked person never finds me), AC-47 and AC-48 (a 404 E_USER_01 on a route other than GET /users/me lands on Welcome; a bare 404 keeps the session)", "@qa: run them once they exist"]
 unmet: []
 created: 2026-10-26
-updated: 2026-11-09
+updated: 2026-12-27
 tags: [qa-frontend, qa-frontend/passing, module/identity, layer/qa]
 ---
 
 # 🧪 Account · QA Frontend
 
-**Feature:** [[F-01 Account]] · **Verifies:** [[FD-04 Account Frontend Delivery]] against [[S-01 Account Story]] · **Verdict:** ✅ Passing · 2026-11-09 · `social_pin` `0aaca9e` · 36 of 36 tests, every row run (the first run that day, on `b646053`, was 31 of 36: B-23 to B-27, all closed)
+**Feature:** [[F-01 Account]] · **Verifies:** [[FD-04 Account Frontend Delivery]] against [[S-01 Account Story]] · **Verdict:** ✅ Passing, Partial · 2026-12-27 · `social_pin` `036ce8e` · S7 and the S4 404 rows added: 4 of 8 run, none failed, 4 waiting on test cases (pending). Before: 2026-11-09 · `0aaca9e` · 36 of 36 tests, every row run (the first run that day, on `b646053`, was 31 of 36: B-23 to B-27, all closed)
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil goes in `unmet`; a part built as asked that breaks is a bug, named in `pending`.
 
 ## Scope
 
 - **Screens:** [[Screen Index#s68|s68]] Me / Account: the profile card (as the header), the plan card, the ACCOUNT group and its change email / phone sheet, the PRIVACY group and its pickers, Delete account; the sign-out states that land on [[Screen Index#s01|s01]] Welcome; Upgrade → [[Screen Index#s70|s70]]. Me also carries the profile editor (F-07) and the Connections and Blocked people rows (F-14): these rows only check that Account's rows still work beside them (AC-21, AC-34).
-- **48 rows, AC-01 to AC-40 and DA-01 to DA-08** (with AC-01b, AC-03b, AC-13b, DA-02b, DA-04b), from the client's case list `social_pin/docs/testing/patrol/F-01 Account test cases.md` (2026-11-09), which replaces the checklist F1–F20 and the Maestro flows in `.maestro/account/`. The *Was* column names the old F row. AC-40 was added after the list: it is in the list's run results, not its case tables.
+- **56 rows, AC-01 to AC-48 and DA-01 to DA-08** (with AC-01b, AC-03b, AC-13b, DA-02b, DA-04b; AC-41 to AC-48 added 2026-12-27 for S7 and the S4 404 on any route, from the user's request, not the client's list), from the client's case list `social_pin/docs/testing/patrol/F-01 Account test cases.md` (2026-11-09), which replaces the checklist F1–F20 and the Maestro flows in `.maestro/account/`. The *Was* column names the old F row. AC-40 was added after the list: it is in the list's run results, not its case tables.
 - **How a row runs** (Patrol, Android emulator, `development` flavor):
   - **R**: against the development API, a new account per test (`qa+<timestamp>@socialpin.test`) deleted at the end; read-only rows use the fixed QA account;
   - **F**: against a fake backend the test controls (`GET` / `PATCH` / `DELETE /users/me` that behave like the server), for what the server can't produce on demand;
@@ -98,6 +98,8 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 | AC-13 | S4 | The test deletes the account via the API; background → foreground | Welcome, "Your account has been deleted." ([[B-02 Deleted account answers 401, not the documented 404 E_USER_01\|B-02]] regression) | R | F15 | ✅ |
 | AC-13b | S4 | `GET /users/me` answers a bare 404 on resume | The same, no "not found" toast | F | F15 | ✅ |
 | AC-14 | S4 | As AC-13, then open the app cold | Welcome with "Your account has been deleted.", never Home | R | F15 | ✅ on the re-run, Welcome in 2.5 s (first run: Home, a test fault, [[B-23 A deleted account opened cold lands on Home, not Welcome\|B-23]], cannot-reproduce) |
+| AC-47 | S4 | Signed in on a screen other than Me (a Ring); the account is deleted elsewhere; the next call (not `GET /users/me`) answers 404 `E_USER_01` | Signed out on that call, no `POST /auth/refresh`; Welcome with "Your account has been deleted."; two such calls at once end it once | F | — | ⬜ not run on a screen: no Patrol case yet. The interceptor's unit tests pass on `036ce8e` (`token_refresh_test.dart`: "a 404 with E_USER_01 ends the session as deleted, without refreshing", "parallel 404s with E_USER_01 end the session once"), which checks the session ends, not the Welcome screen |
+| AC-48 | S4 | A call answers a bare 404, or a 404 with another code (a missing Ring, `E_RING_01`) | Still signed in; the screen's own not-found handling | F | — | ⬜ not run on a screen: no Patrol case yet. Unit test passes on `036ce8e` ("a 404 without E_USER_01 keeps the session") |
 
 ### E · Privacy defaults (s68 PRIVACY) · S5
 
@@ -106,6 +108,17 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 | AC-16 | S5 | New account → Privacy; Gender → Female | Each row "Not set", "Hidden from all Rings"; the note; never "public". **Female**, still hidden | R | F17, F18 | ✅ |
 | AC-17 | S5 | Marital status → Single, then Single again | The second pick just closes | R | F18 | ✅ |
 | AC-18 | S5 | Birthdate → a date → Done | The date shows; a picker, not the editor (FD-04 deviation) | R | F18 | ✅ |
+
+### E2 · Let people find me by Pin name (Privacy) · S7
+
+| # | Story | Steps | Expected | Run | Was | Checked |
+|---|---|---|---|---|---|---|
+| AC-41 | S7 | An account that never set it → Me → Privacy | The switch is **on** | F | — | ✅ through DS-11: the first move sends `findableByPinName: false` |
+| AC-42 | S7 | Privacy → scroll to PEOPLE | Under **PEOPLE**, "Let people find me by Pin name"; under it, that a stranger sees only my name and photo and a Connect button, never anything I share in my Rings | F | — | ⬜ not run: no case reads the heading or the text under the switch |
+| AC-43 | S7 | Move the switch off | Saves at once: one `PATCH /users/me { findableByPinName: false }`, the server's value is off | F | — | ✅ DS-11 |
+| AC-44 | S7 | Move it back on; the save answers 500 | "Couldn't save that. Try again."; the server's value stays off | F | — | ✅ DS-11 (the message and the request are checked; the switch's own position is not read by the test) |
+| AC-45 | S7 | Account A turns it off; account B, not in A's Rings, searches part of A's Pin name in Discover | A is not in B's results, at once; with it on, A is | R | — | ⬜ not run: needs two dev-API accounts; no case yet |
+| AC-46 | S7 | A blocks B; B searches A's Pin name, with A's switch on and then off | A is never in B's results | R | — | ⬜ not run: needs two dev-API accounts; no case yet |
 
 ### F · Lose access while signed in · S6
 
@@ -161,12 +174,19 @@ flowchart LR
 | — (client check) | change email sheet | "Enter your email." / "Enter an email like name@example.com." |
 | — (client check) | change phone sheet | "Enter your phone number." / "That number doesn't look right. Check it and the country code." |
 | `E_USER_01` (404), or a bare 404 | any read of `GET /users/me` | Welcome: "Your account has been deleted." |
+| `E_USER_01` (404) | any other authenticated call (since `036ce8e`) | Welcome: "Your account has been deleted."; a bare 404 or another code there keeps the session (AC-47, AC-48) |
+| — (save failed) | Privacy, the find-me switch | "Couldn't save that. Try again." (AC-44) |
 | `E_AUTH_03` (401), or `status: SUSPENDED` | any call / the account read | Welcome: "This account can't sign in right now. Contact support if this keeps happening." |
 | `E_AUTH_04` (401) | the refresh | Welcome: "Your session has expired. Please sign in again." |
 | — (no connection) | a save, Delete account | The connection toast; the session is kept. |
 
 ## Verdict
 
+- **Run on: 2026-12-27** · build: `social_pin` `main` @ `036ce8e` (with uncommitted Photo library work in the tree; it doesn't touch Account), Android emulator `emulator-5554`, flavor `development` · result: ✅ **no row failed**, **4 of 8 new rows run**, so the note is **Partial** until the other four run.
+  - `patrol_test/fake/f_discover_search_test.dart`: 11 of 11 (2 m 35 s); DS-11 is AC-41, AC-43, AC-44. The other ten are F-19's Discover rows and are not recorded here.
+  - `test/core/auth/token_refresh_test.dart` (`flutter test`): 21 of 21, including the three 404 `E_USER_01` cases of `036ce8e`. A unit test, not a screen: it backs AC-47 and AC-48 but does not run them.
+  - **Not run:** AC-42 (the PEOPLE heading and the text), AC-45 and AC-46 (two accounts on the dev API), AC-47 and AC-48 on a screen. Each needs a Patrol case in the app; they are in `pending`.
+  - **For the PM, from reading the build's `en.json`, not a run:** the text under the switch reads "People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you." S7 asks for "a Connect button" and "never anything I share in my Rings"; FD-04 records the second as a deviation. AC-42 decides it when it runs.
 - **Re-run on: 2026-11-09** · build: `social_pin` `rings/F-11/honest-rings` @ `0aaca9e` (the fixes, run before they were committed and committed as `0aaca9e`), Android emulator `emulator-5554` (Medium_Phone), flavor `development`, Patrol 4.11 · result: ✅ **passing**, **36 of 36**.
   - `patrol_test/fake/account_test.dart` (fake backend): 26 of 26, run together with F-02's `fake/d_session_test.dart` (8 of 8): 34 ✅ (8 m 0 s).
   - `patrol_test/real/account_test.dart` (dev API): 10 of 10, run together with F-02's `real/d_session_test.dart` and `real/c_registration_test.dart` (4 + 3): 17 ✅ (7 m 27 s). Those F-02 suites were re-run because the test's restart changed (AC-14); they belong to [[QF-05 Auth & Sign-up QA Frontend]] and are not recorded there by this run.
@@ -188,3 +208,4 @@ flowchart LR
 - 2026-11-05 · flagged [[B-01 An unverified changed email still signs in]]: the row F10 asked for is QF-04's F6 and its 'something unverified' state, passing on 2026-10-26 and again 2026-11-05: your QF-04 pending item is settled; /pm clears it
 - 2026-11-09 · rewritten from the client's Patrol case list (AC-01 to AC-40, DA-01 to DA-08); run on social_pin b646053, emulator-5554: 36 tests, 31 pass, 5 fail; B-23 to B-27 filed against FD-04; flagged [[FD-04 Account Frontend Delivery]]
 - 2026-11-09 · re-run on social_pin 0aaca9e, emulator-5554: 36 of 36, passing; B-23 closed cannot-reproduce (a test fault), B-24 to B-27 closed fixed; `pending` empty; flagged [[FD-04 Account Frontend Delivery]] again (the AC-14 point withdrawn, the fixes to record)
+- 2026-12-27 · AC-41 to AC-48 added (S7 find-me switch; S4 a 404 E_USER_01 on any route) and run on social_pin main 036ce8e, emulator-5554: DS-11 ✅ (AC-41, AC-43, AC-44), token_refresh_test 21 of 21 (unit, backs AC-47 and AC-48); AC-42, AC-45 to AC-48 not run, no test case yet, in `pending` for /frontend; no row failed, no bug filed; stays passing, Partial · `/qa`
