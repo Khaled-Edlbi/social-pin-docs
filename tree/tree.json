@@ -166876,7 +166876,7 @@
         "project:api-conventions",
         "project:spec-map"
       ],
-      "release": "later",
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "missing": 7
@@ -166888,12 +166888,12 @@
       "tags": [
         "feature",
         "module/dashboard",
-        "release/later"
+        "release/mvp"
       ],
       "task": null,
       "title": "F-58 Meeting Settings",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-27"
     },
     "feature:meetings": {
       "affects": [],
@@ -199569,7 +199569,7 @@
           "done": 2,
           "id": "mvp",
           "partial": 0,
-          "total": 44
+          "total": 45
         },
         {
           "done": 0,
@@ -199581,7 +199581,7 @@
           "done": 0,
           "id": "later",
           "partial": 0,
-          "total": 5
+          "total": 4
         },
         {
           "done": 0,

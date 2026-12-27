@@ -3,24 +3,26 @@ id: F-58
 type: feature
 module: dashboard
 feature: meeting-settings
-release: later
+release: mvp
 screens: []
 owner: "khaled"
 depends: ["F-26 Meetings", "F-46 Event Setup & Publishing"]
 affects: ["F-26 Meetings", "F-51 Event Analytics & Reports"]
 related: ["F-49 Exhibitors & Booths", "F-47 Tickets & Registration", "F-57 Sponsors", "F-52 Event Settings & Templates"]
 created: 2026-12-09
-updated: 2026-12-22
-tags: [feature, module/dashboard, release/later]
+updated: 2026-12-27
+tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Meeting Settings
 
-**Backend:** not started · **Priority:** — · **Release:** Later · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[Meeting Settings Story|Story]] · [[Meeting Settings Frontend Requirements|Frontend Requirements]] · [[Meeting Settings Backend Delivery|Backend Delivery]] · [[Meeting Settings Backend Integration|Backend Integration]] · [[Meeting Settings Frontend Delivery|Frontend Delivery]] · [[Meeting Settings QA Backend|QA Backend]] · [[Meeting Settings QA Frontend|QA Frontend]]
 
 The organizer's control over the meetings people book at an event. The app already lets visitors and exhibitors book time slots, each with a temporary meeting Ring ([[F-26 Meetings]]); the Dashboard only shows a count. Here the organizer switches meetings on and chooses who can meet whom (visitors with exhibitors, exhibitors with each other, attendees with each other, speakers, sponsors), sets meeting hours, slot length and a cap on requests, chooses where meetings happen (at the booth, at meeting tables or zones, on a video link for online events), sets how many requests each ticket level includes, marks agenda breaks as meeting time, records that a meeting took place, and can start a proposed schedule from Smart Match. Meetings also stop depending on exhibitors, so a networking event can use them.
+
+**In the MVP** (at the client's request, 23 Dec 2026, on Omar Fostok's word): only the switch that turns meetings on for an event, and the meeting counts. Meetings are between visitors and exhibitors, and between exhibitors; the exhibitor sets its own free slots ([[F-26 Meetings]]). Everything else above (who can meet whom, meeting hours and slot length set by the organizer, request caps, tables, zones and video links, requests per ticket level, meeting breaks, recording that a meeting took place, proposed schedules) stays later.
 
 ## Design reference
 
@@ -49,3 +51,4 @@ Project context: [[Ring Access Model]] · [[Architecture]] · [[API Conventions]
 ## Log
 
 - 2026-12-09 · created on khaled's word, from the Dynamic Event Model research
+- 2026-12-27 · release later → mvp on Omar Fostok's word: only the meetings switch and the counts are in the MVP
