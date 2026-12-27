@@ -11242,7 +11242,7 @@
     },
     "concepts": 524,
     "decisions": 77,
-    "edges": 17432,
+    "edges": 17433,
     "features": 60,
     "layerNotes": 244,
     "modules": 9,
@@ -138399,6 +138399,11 @@
       "to": "project:status-report-2026-10-15"
     },
     {
+      "from": "feature:gemma",
+      "kind": "wikilink",
+      "to": "story:events-during"
+    },
+    {
       "from": "feature:interests",
       "kind": "wikilink",
       "to": "project:status-report-2026-10-15"
@@ -167520,7 +167525,7 @@
       "task": null,
       "title": "F-36 Gemma AI",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-12-27"
     },
     "feature:interests": {
       "affects": [],
