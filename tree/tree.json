@@ -149578,7 +149578,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:meetings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:meetings"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -149593,7 +149595,7 @@
       "pending": [],
       "priority": null,
       "related": [],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [
@@ -166955,7 +166957,7 @@
         "frontend-requirements:widgets",
         "story:widgets"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "rollup": {
         "approved": 1,
@@ -166975,12 +166977,13 @@
       "summary": "Availability slots, request a meeting with a slot (s59), a temporary Ring created per meeting, accept by offering slots or decline with a reason (s64), my meetings and calendar (s61, s66), meeting…",
       "tags": [
         "feature",
-        "module/meetings"
+        "module/meetings",
+        "release/mvp"
       ],
       "task": null,
       "title": "F-26 Meetings",
       "unmet": [],
-      "updated": "2026-11-01"
+      "updated": "2026-12-27"
     },
     "feature:messages": {
       "affects": [],
@@ -177931,7 +177934,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "frontend-requirements:meetings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:meetings"
+      },
       "kind": "frontend-requirements",
       "label": "Frontend Requirements",
       "labels": [],
@@ -178007,7 +178012,7 @@
         "frontend-delivery:ring-invitations",
         "qa-backend:ring-invitations"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [
@@ -199569,7 +199574,7 @@
           "done": 2,
           "id": "mvp",
           "partial": 0,
-          "total": 44
+          "total": 45
         },
         {
           "done": 0,
@@ -199587,7 +199592,7 @@
           "done": 0,
           "id": null,
           "partial": 0,
-          "total": 11
+          "total": 10
         }
       ],
       "rollup": {
@@ -202681,7 +202686,9 @@
       "foundOn": null,
       "frontendOnly": false,
       "id": "story:meetings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:meetings"
+      },
       "kind": "story",
       "label": "User Story",
       "labels": [],
@@ -202724,7 +202731,7 @@
         "backend-delivery:error-contract",
         "backend-integration:error-contract"
       ],
-      "release": null,
+      "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [
