@@ -7,20 +7,20 @@ status: approved
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedAt: 2026-12-27
 owner: "Omar Fostok"
 depends: []
 affects: ["F-46 Event Setup & Publishing", "F-47 Tickets & Registration", "F-48 Attendees", "F-50 Check-in", "F-51 Event Analytics & Reports", "F-53 Event Page & Sharing", "F-55 Messages", "F-61 Vouchers"]
-related: ["D-67 One standard event, templates later", "D-77 Sub-events come later", "D-79 Sub-events in the first release", "F-63 Sub-events", "S-130 Sub-events Story", "D-74 Exhibitors publish vouchers, staff scan them", "S-132 Vouchers Story", "S-122 Attendees Story", "S-124 Check-in Story", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before"]
+related: ["D-67 One standard event, templates later", "D-77 Sub-events come later", "D-79 Sub-events in the first release", "F-63 Sub-events", "S-130 Sub-events Story", "D-74 Exhibitors publish vouchers, staff scan them", "S-132 Vouchers Story", "S-122 Attendees Story", "S-124 Check-in Story", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "S-120 Event Setup & Publishing Story", "S-119 Organizer Account & Team Story", "F-22 Events Before", "S-133 Meeting Settings Story", "F-58 Meeting Settings"]
 pending: []
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-27
 tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Settings & Templates · User Story
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-22 by Omar Fostok (written 2026-12-22 from the Dashboard design; S1–S5 brought to the owner's answers and sub-events 2026-12-22) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-27 by Omar Fostok (S1, S2, S4, S5: Meetings and Exit scan modules, the headcount when Entry is None; earlier approved 2026-12-22, written that day from the Dashboard design) · **Frontend Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]] · **Verified by:** [[Event Settings & Templates QA Backend]], [[Event Settings & Templates QA Frontend]]
 
 Every event starts as the same **standard event** ([[D-67 One standard event, templates later]]). The organizer makes it the kind of event they need by answering **five settings**, each with one answer (access, format, visibility, schedule, entry control), and by switching **modules** on or off. A module that is off disappears from the event: no sidebar entry, no line on the publish checklist, no empty screen. Switching one off archives its data and never deletes it. An event is always one event ([[D-55 One level of events only]]); since [[D-79 Sub-events in the first release]] it may hold sub-events, one level deep, through the Sub-events module ([[F-63 Sub-events]]). The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data: TechSummit '26, paid tickets, 1,248 registered). No backend route exists for any of it yet: an event has no settings and no modules today.
 
@@ -58,7 +58,8 @@ Acceptance criteria:
   - **Several days**: "One event across consecutive days. The agenda is split by day; a ticket covers one day or all."
   - **Open, no end date**: "Stays open until you close it. Right for a city programme with restaurants and shops." ([[D-68 An event may have no end date]]; the same as the No end date switch on Setup, [[S-120 Event Setup & Publishing Story|Event Setup & Publishing · S3]].)
 - [ ] **Entry control** · "What happens at the door. Decides whether Check-in and the Door scanner role exist for this event." The answers:
-  - **None**: "Nobody is checked. People walk in. Right for open events, markets and public talks."
+  - **None**: "Nobody is checked. People walk in. Right for open events, markets and public talks." Check-in keeps the open-event headcount ([[S-124 Check-in Story|Check-in · S8]]; decided by Omar Fostok, 2026-12-27).
+  - With **QR scan**, the organizer may also switch on **Exit scan** (S4, [[S-124 Check-in Story|Check-in · S13]]); it needs QR scan (decided by Omar Fostok, 2026-12-27).
   - **Guest-list tick-off**: "Staff search a name and mark it arrived. No pass, no camera. Up to a few hundred people."
   - **QR scan**: "Each attendee has a pass in the app and staff scan it. Right for paid and large events." (The pass or the downloadable badge, [[D-73 One downloadable event badge per registration]].)
   - **Self check-in**: "One QR code at the door. Attendees scan it with the app. No staff needed." **Hidden in the first release**, with [[S-124 Check-in Story|Check-in · S6]] ([[D-67 One standard event, templates later]]).
@@ -81,8 +82,9 @@ Acceptance criteria:
   - **Visibility · Private**: "The event leaves the app's Events tab. Only people with the link can open it." (How Private then differs from Unlisted is open, [[S-127 Event Page & Sharing Story|Event Page & Sharing]].)
   - **Schedule · One day**: "The agenda is no longer split by day, and tickets stop offering a single day."
   - **Schedule · No end date**: "The Event Ring, event mode and each visitor's code stay active until the person leaves or you close the event. Reminders go out only before the opening. The final report is prepared when you close it."
-  - **Entry · None**: "Check-in leaves the sidebar. Your {n} door scanners keep their role but have nothing to scan at this event." (In place of the design's "the Door scanner role is removed": the role stays, [[D-75 Three team roles across all company events]].)
+  - **Entry · None**: **Check-in stays, as the open-event headcount** ([[S-124 Check-in Story|Check-in · S8]]): when Entry is None, Check-in keeps the headcount (decided by Omar Fostok, 2026-12-27), in place of the design's "Check-in leaves the sidebar". The effect says Check-in becomes the headcount and that the {n} door scanners keep their role with no passes to scan (in place of the design's "the Door scanner role is removed": the role stays, [[D-75 Three team roles across all company events]]). The copy is not drawn yet.
   - **Entry · Tick-off**: "Check-in becomes a name search. Passes are no longer scanned."
+  - **Entry · None** or **Tick-off** with Exit scan on: the effect also says Exit scan switches off, since it needs QR scan (S4).
   - **Entry · Self check-in**: not shown in the first release (S1).
 - [ ] **Save changes** applies them; **Discard** puts back the saved answers.
 - [ ] Under the buttons: "A module that a setting switches off keeps its data. It is archived, never deleted, and comes back if you change the answer again." · **See the modules for this event →** (S4).
@@ -109,11 +111,11 @@ Acceptance criteria:
 - [ ] Modules are grouped as the sidebar is. Each row shows the module's name and a short line. Each module is one of three kinds:
   - **Always on**, with no switch: Details, Event page ([[F-53 Event Page & Sharing]]), Analytics and report ([[F-51 Event Analytics & Reports]]).
   - **Follows a setting**, locked, with the setting it follows: Registration form, Tickets and orders, Guest list and invites ("Follows Access", [[F-47 Tickets & Registration]], [[F-48 Attendees]]); Check-in and badges ("Follows Entry control", [[F-50 Check-in]]).
-  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events ([[F-63 Sub-events]]), Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings, Feedback and certificates.
-- [ ] A module that needs another one which is off cannot be switched on and reads "Needs {module}, which is off": Speakers needs Agenda; Products and Vouchers need Exhibitors and booths; Meetings needs registration (Access is not Open).
-- [ ] **A new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on**; the organizer switches on the rest ([[D-67 One standard event, templates later]]). Agenda, Speakers, Exhibitors and booths, Products and Vouchers start off.
+  - **A switch**: Promotion, Messages ([[F-55 Messages]]), Agenda, Sub-events ([[F-63 Sub-events]]), Speakers, Exhibitors and booths ([[F-49 Exhibitors & Booths]]), Products, Sponsors, Vouchers ([[F-61 Vouchers]]), Meetings ([[F-58 Meeting Settings]]), **Exit scan** ([[S-124 Check-in Story|Check-in · S13]]), Feedback and certificates. **Meetings and Exit scan are modules the organizer switches on or off** (decided by Omar Fostok, 2026-12-27).
+- [ ] A module that needs another one which is off cannot be switched on and reads "Needs {module}, which is off": Speakers needs Agenda; Products and Vouchers need Exhibitors and booths; **Meetings needs Exhibitors and booths and registration** (Access is not Open; [[S-133 Meeting Settings Story|Meeting Settings · S1]]); **Exit scan needs Entry control set to QR scan** (decided by Omar Fostok, 2026-12-27).
+- [ ] **A new event starts with Details, Event page, Analytics, Registration form, Tickets and Messages switched on**; the organizer switches on the rest ([[D-67 One standard event, templates later]]). Agenda, Speakers, Exhibitors and booths, Products, Vouchers, **Meetings** (off by default, decided by Omar Fostok, 2026-12-27) and **Exit scan** start off.
 - [ ] **The sidebar for this event** shows the result: only the modules that are on, in their groups.
-- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Meetings settings, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-58 Meeting Settings]], [[F-59 Feedback & Certificates]]). **Sub-events is offered** in the first release ([[D-79 Sub-events in the first release]], [[S-130 Sub-events Story]]), off on a new event.
+- [ ] A module whose feature comes later is not offered yet (Promotion, Sponsors, Feedback and certificates: [[F-54 Promotion]], [[F-57 Sponsors]], [[F-59 Feedback & Certificates]]). **Meetings is offered** in the first release, as a switch with no settings of its own; the organizer's meeting settings come later ([[S-133 Meeting Settings Story|Meeting Settings · S3]]). **Sub-events is offered** in the first release ([[D-79 Sub-events in the first release]], [[S-130 Sub-events Story]]), off on a new event.
 - [ ] Not available yet: no route stores which modules an event has on.
 
 ### S5 · Switching a module off ([Organizer · Modules](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#artboard-OrgModules))
@@ -122,7 +124,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] Switching off a module that holds data asks first: "Switch off {module}?" · "{what it holds, e.g. It holds 4 sessions.} Everything in it is archived, not deleted, and comes back if you switch it on again. {modules that need it} switch off with it." · **Switch off and archive** · **Keep it on**.
-- [ ] The modules that need it switch off with it (switching off Agenda switches off Speakers; Exhibitors and booths takes Products and Vouchers).
+- [ ] The modules that need it switch off with it (switching off Agenda switches off Speakers; Exhibitors and booths takes Products, Vouchers and Meetings, S4).
 - [ ] Switching it on again brings back what was archived.
 - [ ] Switching **Vouchers** off hides every voucher from the app and the stands at once; their saved and used counts stay in the reports ([[D-74 Exhibitors publish vouchers, staff scan them]], [[S-132 Vouchers Story|Vouchers]]).
 - [ ] A module that holds nothing switches off without asking.
@@ -189,3 +191,5 @@ None yet: no backend work exists for this feature. The rules it must enforce are
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-52-event-settings/S-126-open-answers` · S1: a new event starts as Free RSVP, In person, Public in the app, One day, QR scan, from D-67's answer; that open question removed; the D-67 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers folded in: Online, Hybrid and Self check-in hidden in the first release (S1, S2); Private by link only, no password (S1, S2); switching to Free RSVP confirms and emails the people waiting (S2, S3); Entry · None keeps the door scanners' role (D-75); Sub-events offered again (D-79, S4, intro); switching Vouchers off hides them, counts stay in reports (D-74, S5); the D-67 and D-79 flags cleared. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: S2 Entry · None keeps the door scanners' role; Format Online and Hybrid and Self check-in not shown; Private by link only; S5 switching Vouchers off hides them, counts stay in reports; Sub-events offered. For /frontend
+- 2026-12-27 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-mvp` · decided by Omar Fostok, 2026-12-27: S4 Meetings and Exit scan are modules the organizer switches on or off, both off on a new event; Meetings offered (needs Exhibitors and booths and registration), its settings later; Exit scan needs Entry set to QR scan; S2 when Entry is None, Check-in keeps the open-event headcount (the conflict with S-124 S8 fixed); S5 Exhibitors and booths takes Meetings with it. Approved by Omar Fostok on his word · `/pm`
+- 2026-12-27 · flagged [[FR-52 Event Settings & Templates Frontend Requirements]]: decided by Omar Fostok 2026-12-27: S4 Meetings and Exit scan are switch modules, off on a new event; Meetings offered (needs Exhibitors and booths and registration); Exit scan needs Entry set to QR scan; S2 Entry · None keeps Check-in as the open-event headcount (no longer leaves the sidebar); None or Tick-off switches Exit scan off; S5 Exhibitors and booths takes Meetings with it

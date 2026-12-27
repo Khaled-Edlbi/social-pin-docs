@@ -7,24 +7,24 @@ status: approved
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedAt: 2026-12-27
 owner: "Omar Fostok"
 depends: []
 affects: ["F-51 Event Analytics & Reports"]
-related: ["D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story", "D-45 Each attendee owns their own Event Ring"]
+related: ["D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "S-117 Operator Panel Story", "S-122 Attendees Story", "F-23 Events During", "S-119 Organizer Account & Team Story", "D-45 Each attendee owns their own Event Ring", "S-126 Event Settings & Templates Story", "S-125 Event Analytics & Reports Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-27
 tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Check-in · User Story
 
-**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 as the downloadable event badge, and S11 in; S2 and S3 brought to the owner's answers 2026-12-22; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-27 by Omar Fostok (S13 Exit scan added, S8's headcount kept when Entry is None; earlier approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 as the downloadable event badge, and S11 in; S2 and S3 brought to the owner's answers 2026-12-22; S6, S9, S12 later) · **Frontend Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Backend Integration:** [[Check-in Backend Integration]] · **Verified by:** [[Check-in QA Backend]], [[Check-in QA Frontend]]
 
 At the door, the organizer's door scanners point a laptop or phone camera at each attendee's event pass, the code the app shows that changes every 60 seconds ([[F-23 Events During]], s56), and let them in. The scan shows only the person's name and ticket; the organizer watches live counts of who has arrived. A door scanner's Dashboard is this screen and nothing else ([[S-119 Organizer Account & Team Story|Organizer Account & Team · S6]]). The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No check-in route exists yet.
 
-**In the MVP:** S1 to S5, S7, S8, S10 (the downloadable event badge, [[D-73 One downloadable event badge per registration]]) and S11. A door scanner has that one role on every event of the company and sees the check-in of today's events only ([[D-75 Three team roles across all company events]]). **Later** (Omar Fostok, 2026-12-22): S6 self check-in, S9 session check-in, S12 online join tracking.
+**In the MVP:** S1 to S5, S7, S8, S10 (the downloadable event badge, [[D-73 One downloadable event badge per registration]]), S11 and S13 (Exit scan, at the client's request, 2026-12-23, decided by Omar Fostok). A door scanner has that one role on every event of the company and sees the check-in of today's events only ([[D-75 Three team roles across all company events]]). **Later** (Omar Fostok, 2026-12-22): S6 self check-in, S9 session check-in, S12 online join tracking.
 
 ## Persona
 
@@ -118,7 +118,7 @@ Acceptance criteria:
 **As an** organizer of an open event **I want** to count people in and out **so that** I know how many are inside without registering anyone.
 
 Acceptance criteria:
-- [ ] When entry control is None, Check-in shows a counter: **+1** in and **−1** out, and how many are inside now.
+- [ ] When entry control is None, Check-in shows a counter: **+1** in and **−1** out, and how many are inside now. **Check-in stays in the sidebar for this**: when Entry is None, Check-in keeps the open-event headcount (decided by Omar Fostok, 2026-12-27; [[S-126 Event Settings & Templates Story|Event Settings & Templates · S2]]).
 - [ ] Several staff can count at once, at several doors; the total adds them up.
 - [ ] It counts people, never names them.
 - [ ] Not available yet.
@@ -171,6 +171,20 @@ Acceptance criteria:
 - [ ] Check-in shows **Joined online** beside **Checked in at the venue**.
 - [ ] Not available yet.
 
+### S13 · Exit scan
+
+> **In the MVP**, at the client's request (2026-12-23, decided by Omar Fostok). An option: the **Exit scan** module, which the organizer switches on, and which needs Entry control set to QR scan ([[S-126 Event Settings & Templates Story|Event Settings & Templates · S4]]; decided by Omar Fostok, 2026-12-27). No screen is designed for it yet.
+
+**As an** organizer of an event with QR entry **I want** people scanned out as they leave **so that** I know how many are inside now.
+
+Acceptance criteria:
+- [ ] **The door scanner switches the device between Entry and Exit** on the scan screen (S3); on Exit, a scan of the pass or the badge records the person as having left.
+- [ ] **Someone scanned out can come back in** with the same pass or badge: their next Entry scan lets them in, not "Already checked in" (S2, S10).
+- [ ] **Leaving does not end the Event Ring or event mode** for the person ([[D-45 Each attendee owns their own Event Ring]]).
+- [ ] **The check-in screen shows how many are inside now and the latest to leave** (S1).
+- [ ] An exit scan shows only the name and ticket, as an entry scan does ([[D-43 An organizer sees only what the attendee gave at registration]]).
+- [ ] Not available yet.
+
 ## States and motion the design asks for
 
 - State: the result panel changes with each scan (S2); the design's "Try a scan (prototype)" buttons stand in for real passes and are not part of the product.
@@ -197,3 +211,5 @@ None yet: no check-in work exists. The rules it must enforce: the door scanner r
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-50-check-in/S-124-open-answers` · S2 and S11: a badge code someone else used first shows Already checked in; staff check ID, undo the wrong check-in and check the person in by name, whatever the entry control, from D-73's answer; the D-73 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-62-licences/S-129-answers` · the owner's answers on D-75 folded in: S3 the scanner types the door's name on the scan screen, and the Door scanner role stays when entry control is None or tick-off; S2 at an open event the scan gives the person their Event Ring (D-45); the open questions answered; the D-75 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
 - 2026-12-22 · flagged [[FR-50 Check-in Frontend Requirements]]: S2 at an open event with no registration, the scan gives the person their Event Ring; S3 the door name typed on the scan screen, kept per device; the No scanning at {event} line when entry control is None or tick-off. For /frontend
+- 2026-12-27 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-mvp` · S13 Exit scan added at the client's request (2026-12-23), decided by Omar Fostok: the door scanner switches the device between Entry and Exit; someone scanned out comes back in with the same pass or badge; leaving doesn't end the Event Ring or event mode; Check-in shows how many are inside now and the latest to leave; the Exit scan module needs QR scan (2026-12-27). S8: when Entry is None, Check-in keeps the open-event headcount (2026-12-27, the conflict with S-126 S2 fixed). Approved by Omar Fostok on his word · `/pm`
+- 2026-12-27 · flagged [[FR-50 Check-in Frontend Requirements]]: S13 Exit scan added (client request 2026-12-23, decided by Omar Fostok): the scanner switches the device between Entry and Exit; someone scanned out comes back in with the same pass or badge; leaving doesn't end the Event Ring or event mode; Check-in shows inside now and the latest to leave; needs QR scan. S8: when Entry is None Check-in keeps the headcount (2026-12-27)

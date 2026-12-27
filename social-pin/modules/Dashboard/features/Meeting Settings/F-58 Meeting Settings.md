@@ -16,9 +16,11 @@ tags: [feature, module/dashboard, release/mvp]
 
 # Meeting Settings
 
+> ⚠ Affected by [[S-133 Meeting Settings Story]] (2026-12-27): S-133 written (decided by Omar Fostok 2026-12-27): Meetings needs the Exhibitors and booths module and registration, so the intro's 'Meetings also stop depending on exhibitors' and 'who can meet whom' no longer hold for the MVP; who meets whom is fixed (visitor-exhibitor, exhibitor-exhibitor)
+
 **Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[Meeting Settings Story|Story]] · [[Meeting Settings Frontend Requirements|Frontend Requirements]] · [[Meeting Settings Backend Delivery|Backend Delivery]] · [[Meeting Settings Backend Integration|Backend Integration]] · [[Meeting Settings Frontend Delivery|Frontend Delivery]] · [[Meeting Settings QA Backend|QA Backend]] · [[Meeting Settings QA Frontend|QA Frontend]]
+**Layers:** [[S-133 Meeting Settings Story|Story]] · [[Meeting Settings Frontend Requirements|Frontend Requirements]] · [[Meeting Settings Backend Delivery|Backend Delivery]] · [[Meeting Settings Backend Integration|Backend Integration]] · [[Meeting Settings Frontend Delivery|Frontend Delivery]] · [[Meeting Settings QA Backend|QA Backend]] · [[Meeting Settings QA Frontend|QA Frontend]]
 
 The organizer's control over the meetings people book at an event. The app already lets visitors and exhibitors book time slots, each with a temporary meeting Ring ([[F-26 Meetings]]); the Dashboard only shows a count. Here the organizer switches meetings on and chooses who can meet whom (visitors with exhibitors, exhibitors with each other, attendees with each other, speakers, sponsors), sets meeting hours, slot length and a cap on requests, chooses where meetings happen (at the booth, at meeting tables or zones, on a video link for online events), sets how many requests each ticket level includes, marks agenda breaks as meeting time, records that a meeting took place, and can start a proposed schedule from Smart Match. Meetings also stop depending on exhibitors, so a networking event can use them.
 
@@ -36,7 +38,8 @@ No prototype screens exist for the Dashboard (decided by Omar Fostok 2026-11-30)
 
 ## Decisions
 
-- None yet. Open in the research: whether attendees can request meetings with each other and what Smart Match suggests then; who provides availability when the person being met is not an exhibitor.
+- Decided by Omar Fostok, 2026-12-27, written in [[S-133 Meeting Settings Story]] (no decision card): only the Meetings switch and the meeting counts are MVP, off by default; Meetings needs the Exhibitors and booths module and registration (not with Open access); a held meeting is a confirmed one whose time passed without being cancelled; organizer meeting hours, slot length, tables, zones, requests per ticket level, breaks and proposed schedules later.
+- Open in the research, for later: whether attendees can request meetings with each other and what Smart Match suggests then; who provides availability when the person being met is not an exhibitor.
 
 ## Related
 

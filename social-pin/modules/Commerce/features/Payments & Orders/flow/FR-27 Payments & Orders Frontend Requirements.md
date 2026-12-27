@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/commerce, l
 
 # Payments & Orders · Frontend Requirements
 
+> ⚠ Affected by [[S-69 Payments & Orders Story]] (2026-12-27): the payment provider is still to be chosen (decided by Omar Fostok 2026-12-27): S2, S3, S4, S6, S7 say the provider instead of Stripe; the simulated checkout stays until one is connected
+
 **Feature:** [[F-27 Payments & Orders]] · **Status:** Approved 2026-12-04 by khaled · **Story:** [[S-69 Payments & Orders Story]] (approved 2026-12-04, S1–S7) · **Backend Integration:** not yet (backend not built)
 
 Written by the **frontend** team, read by the backend: what the client needs to create an order, pay for it (simulated until Stripe), learn the result, read its orders and see a refund, and whether each need is met today. Nothing is available. The provider is Stripe ([[D-07 Stripe for all four flows]]); until the Stripe account exists, paid orders go through a simulated checkout on development and staging only, and production shows paid tickets as not on sale ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]). Rewritten 2026-12-04 for the approved story: the old "provider undecided" and the old S7 task are gone.

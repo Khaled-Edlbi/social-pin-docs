@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Exhibitor Workspace · Frontend Requirements
 
+> ⚠ Affected by [[S-131 Exhibitor Workspace Story]] (2026-12-27): S4 Meeting availability, S7 Takes meetings and S12 meetings now in the MVP (decided by Omar Fostok 2026-12-27); S11 a scan is a count for the booth, not a lead: the design's Add a lead and Lead added are not built; a visitor becomes a lead only by accepting the connection or having a meeting (D-51); leads show how they became a lead (connected or met)
+
 > Blocked by default until [[S-131 Exhibitor Workspace Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-60 Exhibitor Workspace]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-131, D-51 and D-78 (the accept refused at the limit, the stand roles, the leads CSV, the average from 5 exhibitors, S13 later; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]

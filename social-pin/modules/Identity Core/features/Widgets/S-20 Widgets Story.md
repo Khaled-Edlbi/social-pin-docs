@@ -7,17 +7,17 @@ status: approved
 scope: feature
 screens: [s14, s31, s36, s37, s44]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-12-21
+approvedAt: 2026-12-27
 owner: "Omar Fostok"
 related: ["D-03 Links entered once, switched on or off per Ring", "F-36 Gemma AI", "S-64 Meetings Story", "F-26 Meetings", "S-17 Ring Projection Story", "D-56 The main button uses a contact detail on its Ring"]
 created: 2026-10-18
-updated: 2026-12-21
+updated: 2026-12-27
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
 # Widgets · User Story
 
-**Feature:** [[F-13 Widgets]] · **Status:** Approved 2026-12-21 by Omar Fostok (S8 added; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-13 Widgets Frontend Requirements]] · **API Integration:** not yet (backend not built)
+**Feature:** [[F-13 Widgets]] · **Status:** Approved 2026-12-27 by Omar Fostok (S8 marked later; S8 added and approved 2026-12-21 by Omar Fostok; first approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-13 Widgets Frontend Requirements]] · **API Integration:** not yet (backend not built)
 
 A Ring owner wants a Ring to do more than list facts: show availability for a meeting, a way to pay, what they are playing, a testimonial, a map, a gallery. Widgets are blocks on a Ring's projection, ordered and switchable per Ring, and rendered to viewers through the same perspective as everything else. They are built on the library model ND-03 chose for links ([[D-03 Links entered once, switched on or off per Ring]]): a widget is set up once and each Ring switches it on or off. The table exists; the endpoints and the design's full type list do not.
 
@@ -89,7 +89,9 @@ Screens: [[Screen Index#s37|s37]] Widgets
 
 Screens: [[Screen Index#s36|s36]] Add to this Ring · [[Screen Index#s37|s37]] Widgets
 
-### S8 · Availability widget ([[Screen Index#s37|s37]], [[Screen Index#s14|s14]], [[Screen Index#s44|s44]])
+### S8 · Availability widget ([[Screen Index#s37|s37]], [[Screen Index#s14|s14]], [[Screen Index#s44|s44]]) · later
+
+> **Later**, not the MVP (decided by Omar Fostok, 2026-12-27): booking a meeting from a Ring's Availability widget, outside events, comes later; meetings in the MVP are booked at events only ([[S-64 Meetings Story|Meetings · S8]]). The criteria are kept for when it comes.
 
 *Added 2026-12-21 (app-ready plan item 16). Where the slots come from and what a booking makes: decided by Omar Fostok, 2026-12-21 (the Meetings slots; a meeting request, not a booked meeting). New scope. It defines the Availability `config` that S7 asked for.*
 
@@ -129,3 +131,5 @@ Acceptance criteria:
 - 2026-11-12 · flagged [[FR-13 Widgets Frontend Requirements]]: the same
 - 2026-12-21 · `tickets/pm/M-01-identity/F-13-widgets/S-20-availability-widget` · **S8 Availability widget** added (app-ready plan item 16): the slots are the owner's Meetings availability, extended outside events (one calendar); the widget holds the meeting length and how far ahead; picking a time sends a Meetings request the owner confirms or answers with other times; the main button may point at it. Both choices decided by Omar Fostok, 2026-12-21. Defines the Availability `config` S7 asked for. New scope, waiting on product approval
 - 2026-12-21 · flagged [[FR-13 Widgets Frontend Requirements]]: S8 Availability widget written: the slots are the owner's Meetings availability (also outside events), config holds the meeting length (15/30/45/60) and how far ahead (7/14/30 days), a picked time sends a Meetings request the owner confirms; the main button may point at it. FR-13 can leave draft once you add it; new scope, waiting on product approval
+- 2026-12-27 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-mvp` · S8 marked later, decided by Omar Fostok, 2026-12-27: booking a meeting from a Ring's Availability widget, outside events, is not in the MVP; the criteria kept. Approved by Omar Fostok on his word · `/pm`
+- 2026-12-27 · flagged [[FR-13 Widgets Frontend Requirements]]: S8 Availability widget marked later (decided by Omar Fostok 2026-12-27): booking a meeting from a Ring's Availability widget, outside events, is not in the MVP

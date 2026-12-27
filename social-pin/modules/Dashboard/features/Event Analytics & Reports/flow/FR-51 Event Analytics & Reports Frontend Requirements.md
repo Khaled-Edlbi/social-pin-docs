@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Analytics & Reports · Frontend Requirements
 
+> ⚠ Affected by [[S-125 Event Analytics & Reports Story]] (2026-12-27): decided by Omar Fostok 2026-12-27: S6 a held meeting is a confirmed meeting whose time passed without being cancelled (no meeting check-in), shown only while Meetings is on; S8 departures and inside-now only when Exit scan is on, counts only
+
 > Blocked by default until [[S-125 Event Analytics & Reports Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-51 Event Analytics & Reports]] · **Status:** 📨 Ready 2026-12-22, for the backend's review (approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]

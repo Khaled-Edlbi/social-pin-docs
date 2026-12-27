@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, lay
 
 # Event Settings & Templates · Frontend Requirements
 
+> ⚠ Affected by [[S-126 Event Settings & Templates Story]] (2026-12-27): decided by Omar Fostok 2026-12-27: S4 Meetings and Exit scan are switch modules, off on a new event; Meetings offered (needs Exhibitors and booths and registration); Exit scan needs Entry set to QR scan; S2 Entry · None keeps Check-in as the open-event headcount (no longer leaves the sidebar); None or Tick-off switches Exit scan off; S5 Exhibitors and booths takes Meetings with it
+
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-22, brought to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]

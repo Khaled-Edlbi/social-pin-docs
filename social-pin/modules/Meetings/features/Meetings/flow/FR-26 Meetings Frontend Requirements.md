@@ -13,6 +13,8 @@ tags: [frontend-requirements, frontend-requirements/draft, module/meetings, laye
 
 # Meetings · Frontend Requirements
 
+> ⚠ Affected by [[S-64 Meetings Story]] (2026-12-27): client MVP scope written in (decided by Omar Fostok 2026-12-23): visitor-exhibitor and exhibitor-exhibitor (only at an event where both exhibit, Meetings switched on); slots belong to the booth; any stand team member answers; accept/decline only, decline needs a reason; offered times not held, first confirmed booking wins; meeting Ring live 15 min before to 15 min after, both own it, each chooses keep/merge/delete, a kept one outside the 5-Ring limit; requests and answers in-app; a block closes the meeting Ring; Gemma auto-requests later; S8 booking from a Ring's Availability widget outside events later (2026-12-27)
+
 > ⚠ Affected by [[S-64 Meetings Story]] (2026-12-21): S8: availability also exists outside events (the Ring's Availability widget, S-20 S8); a request from the widget is a meeting request answered as S4/S5; new scope, waiting on product approval
 
 **Feature:** [[F-26 Meetings]] · **Status:** Draft · **Story:** [[S-64 Meetings Story]] · **API Integration:** not yet (backend not built)
