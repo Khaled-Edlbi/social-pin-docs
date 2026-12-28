@@ -7,20 +7,20 @@ status: approved
 scope: feature
 screens: []
 approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedAt: 2026-12-27
 owner: "Omar Fostok"
 depends: []
 affects: []
-related: ["D-68 An event may have no end date", "D-67 One standard event, templates later", "D-51 A lead is someone who connected or met", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "S-123 Exhibitors & Booths Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor", "S-122 Attendees Story", "S-124 Check-in Story", "F-25 Post-Event", "F-26 Meetings"]
+related: ["D-68 An event may have no end date", "D-67 One standard event, templates later", "D-51 A lead is someone who connected or met", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "S-123 Exhibitors & Booths Story", "S-120 Event Setup & Publishing Story", "F-24 Exhibitor", "S-122 Attendees Story", "S-124 Check-in Story", "F-25 Post-Event", "F-26 Meetings", "S-133 Meeting Settings Story", "F-58 Meeting Settings", "S-64 Meetings Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-27
 tags: [story, story/approved, module/dashboard, layer/business]
 ---
 
 # Event Analytics & Reports · User Story
 
-**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added; S7 and S9 later) · **Frontend Requirements:** [[FR-51 Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
+**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-27 by Omar Fostok (S6 held meetings without a meeting check-in, S8 departures and inside-now with Exit scan; earlier approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added; S7 and S9 later) · **Frontend Requirements:** [[FR-51 Event Analytics & Reports Frontend Requirements]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]] · **Verified by:** [[Event Analytics & Reports QA Backend]], [[Event Analytics & Reports QA Frontend]]
 
 How an event went, for its organizer: registrations, attendance, sales, the activity at the event, the leads each exhibitor collected, and the final report once it has ended. Everything here is a count; the organizer never sees what one person did, or who connected with whom ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). The screens are Organizer · Analytics & report and Report of an ended event on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer) (sample data throughout). No backend route exists for any of it yet.
 
@@ -96,8 +96,9 @@ Acceptance criteria:
 **As an** organizer **I want** to see how meetings went **so that** I can tell exhibitors and sponsors what the event gave them.
 
 Acceptance criteria:
+- [ ] Shown only while the event's Meetings module is on ([[S-133 Meeting Settings Story|Meeting Settings · S1]], S5).
 - [ ] Requested, confirmed, declined and held, with the acceptance rate, in total, per exhibitor and by hour.
-- [ ] Held counts only meetings checked in by a scan or by both people confirming.
+- [ ] **A held meeting is a confirmed meeting whose time passed without being cancelled**; there is no meeting check-in in the MVP (decided by Omar Fostok, 2026-12-27), in place of "checked in by a scan or by both people confirming".
 - [ ] Counts only: the organizer never sees who met whom.
 - [ ] Not available yet; the meetings themselves are [[F-26 Meetings]]'s.
 
@@ -119,6 +120,7 @@ Acceptance criteria:
 Acceptance criteria:
 - [ ] No-shows (registered and never checked in), arrivals by hour (as S4, during the event too), and attendance per session when session check-in is on ([[S-124 Check-in Story|Check-in · S9]]).
 - [ ] For online and hybrid events, online joins beside venue check-ins ([[S-124 Check-in Story|Check-in · S12]]).
+- [ ] **Departures and inside-now show only when Exit scan is on, and only as counts** (decided by Omar Fostok, 2026-12-27; [[S-124 Check-in Story|Check-in · S13]]): how many left and how many are inside now, never who.
 - [ ] Counts only.
 - [ ] Not available yet.
 
@@ -157,3 +159,5 @@ None yet: no backend work exists for this feature. The rules it must enforce: ac
 - 2026-12-22 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: 22 Dec decisions: S4 adds the event with no end date (live figures, final report on close); S7 and S9 later. For /frontend
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-51-event-analytics/S-125-dec-22-answers` · the status line reads approved (approved 2026-12-22 by Omar Fostok) · `/pm`
 - 2026-12-22 · `tickets/pm/M-10-dashboard/F-51-event-analytics/S-125-open-answers` · S4: while an event with no end date is open its analytics can be read at any time, live; only the final report waits for the close, from D-68's answer; the D-68 flag cleared. The story stays approved: the change records the owner's decision · `/pm`
+- 2026-12-27 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-mvp` · decided by Omar Fostok, 2026-12-27: S6 a held meeting is a confirmed meeting whose time passed without being cancelled (no meeting check-in in the MVP), shown only while Meetings is on; S8 departures and inside-now only when Exit scan is on, counts only. Approved by Omar Fostok on his word · `/pm`
+- 2026-12-27 · flagged [[FR-51 Event Analytics & Reports Frontend Requirements]]: decided by Omar Fostok 2026-12-27: S6 a held meeting is a confirmed meeting whose time passed without being cancelled (no meeting check-in), shown only while Meetings is on; S8 departures and inside-now only when Exit scan is on, counts only

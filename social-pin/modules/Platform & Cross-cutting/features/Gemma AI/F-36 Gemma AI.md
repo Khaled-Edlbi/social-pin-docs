@@ -6,19 +6,23 @@ feature: gemma
 screens: [s13, s60]
 owner: "omar"
 created: 2026-10-15
-updated: 2026-11-01
+updated: 2026-12-27
 tags: [feature, module/platform]
 ---
 
 # Gemma AI
-
-> ⚠ Affected by [[D-69 One registration form for every event]] (2026-12-22): Smart Match uses the registration form's industry (one choice from a fixed app-wide list) and goal (several choices); only Smart Match sees them
 
 **Backend:** TODO · **Module:** [[M-08 Platform & Cross-cutting Module|Platform & Cross-cutting]]
 
 **Layers:** [[S-89 Gemma AI Story|Story]] · [[FR-36 Gemma AI Frontend Requirements|Frontend Requirements]] · [[BD-36 Gemma AI Backend Delivery|Backend Delivery]] · [[Gemma AI Backend Integration|Backend Integration]] · [[Gemma AI Frontend Delivery|Frontend Delivery]] · [[Gemma AI QA Backend|QA Backend]] · [[Gemma AI QA Frontend|QA Frontend]]
 
 The cross-cutting assistant: assistant sheet (s13), Smart Match (s60), and suggestions everywhere (Pin name, Ring name, which Ring on accept, bio rewrite, meeting agenda).
+
+## Product rules
+
+- Smart Match at events is for every attendee, not only Pro (decided by Omar Fostok 2026-12-27, as [[S-53 Events During Story|S-53 S6]]).
+- Smart Match uses the registration form's industry (one choice from a fixed app-wide list) and goal (several choices); only Smart Match sees them ([[D-69 One registration form for every event|D-69]]).
+- Gemma never sends meeting requests by itself in the first release: automatic meeting requests are later (decided by Omar Fostok 2026-12-27).
 
 ## Design reference
 

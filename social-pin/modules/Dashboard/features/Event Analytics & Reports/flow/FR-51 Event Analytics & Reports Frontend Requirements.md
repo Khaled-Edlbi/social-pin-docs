@@ -3,26 +3,26 @@ id: FR-51
 type: frontend-requirements
 module: dashboard
 feature: event-analytics
-status: approved
+status: ready
 scope: feature
 screens: []
-approvedBy: "khaled"
+approvedBy: "Omar Fostok"
 approvedAt: 2026-12-22
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
-related: ["S-125 Event Analytics & Reports Story", "D-68 An event may have no end date", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "F-24 Exhibitor", "F-25 Post-Event", "F-26 Meetings", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-49 Exhibitors & Booths Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "Frontend Contract"]
+related: ["S-125 Event Analytics & Reports Story", "D-68 An event may have no end date", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "F-24 Exhibitor", "F-25 Post-Event", "F-26 Meetings", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-49 Exhibitors & Booths Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "Frontend Contract", "FR-26 Meetings Frontend Requirements", "FR-59 Meeting Settings Frontend Requirements", "S-133 Meeting Settings Story", "S-124 Check-in Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
-tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
+updated: 2026-12-27
+tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
 ---
 
 # Event Analytics & Reports · Frontend Requirements
 
 > Blocked by default until [[S-125 Event Analytics & Reports Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-22 by khaled, after the backend's review (story approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
+**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** 📨 Ready 2026-12-27, brought to the approved S-125 of 2026-12-27 (held meetings without a meeting check-in, departures and inside-now with Exit scan), for the backend's review (approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's analytics, leads per exhibitor, the PDF and the final report need, and whether each need is met today. The screens are Organizer · Analytics & report, Report of an ended event and Event with no end date on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S6 and S8 have no screen drawn yet, so their sections follow the story. **Everything is a count**: no figure can be narrowed down to one person ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). Nothing here exists yet.
 
@@ -53,12 +53,15 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 
 ### Meeting counts (S6), no screen drawn
 
-- Needs, when Meetings is on: requested, confirmed, declined and held, with the acceptance rate, in total, per exhibitor and by hour. Held counts only meetings checked in by a scan or by both people confirming.
-- Source today: not yet (S6); the meetings themselves are [[F-26 Meetings]]'s.
+- Needs, **only while the event's Meetings module is on** ([[FR-59 Meeting Settings Frontend Requirements|FR-59]]): requested, confirmed, declined and held, with the acceptance rate, in total, per exhibitor and by hour.
+- **Held is a confirmed meeting whose time passed without being cancelled** (decided by Omar Fostok 2026-12-27): there is no meeting check-in in the MVP, so the server counts held from the meeting's status and time alone; the client shows the number it gets. (In place of "checked in by a scan or by both people confirming".)
+- Counts only: nothing names who met whom.
+- Source today: not yet (S6); the meetings themselves are [[FR-26 Meetings Frontend Requirements|FR-26]]'s.
 
 ### Attendance report (S8), no screen drawn
 
 - Needs: no-shows (registered and never checked in), arrivals by hour (as S4, during the event too). Attendance per session and online joins are not asked: they need session check-in and join tracking, which are later ([[S-124 Check-in Story|S-124]] S9, S12).
+- **Departures and inside now, only when Exit scan is on, as counts** (decided by Omar Fostok 2026-12-27; [[FR-50 Check-in Frontend Requirements|FR-50]] S13): how many left, by hour like arrivals, and how many are inside now during the event; never who. With Exit scan off, neither shows, and the PDF leaves them out too (S5).
 - Source today: not yet (S8).
 
 ## Endpoints required
@@ -73,14 +76,15 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 | An open event's live figures: in the event now, joined since opening, left | — | ❌ | S4, [[D-68 An event may have no end date\|D-68]] |
 | The final report of a closed event, and whether it is ready | — | ❌ | S4, D-68 |
 | Only the figures of the modules that are on (the PDF too) | — | ❌ | S5 |
-| Meeting counts: requested, confirmed, declined, held, acceptance rate; total, per exhibitor, by hour | — | ❌ | S6 |
+| Meeting counts, only while Meetings is on: requested, confirmed, declined, held (confirmed and not cancelled once its time passed), acceptance rate; total, per exhibitor, by hour | — | ❌ | S6, [[S-133 Meeting Settings Story\|S-133]] S2 |
 | No-shows; arrivals by hour during the event | — | ❌ | S8 |
+| Departures by hour and inside now, only while Exit scan is on, counts only | — | ❌ | S8, [[S-124 Check-in Story\|S-124]] S13 |
 
 ## Behaviour expectations
 
 - Refetch / realtime: no realtime; figures on open and on return to the tab, with "as of {time}" from the server. A final report never changes, so it can be cached for long; while a closed event's report is being prepared, refetch it on open until it is ready.
 - Which tiles, charts and tables show follows what the server returns: the client never draws an empty panel for a module that is off.
-- Caching keys: `event:{id}:analytics`, `event:{id}:leads`, `event:{id}:meetings:counts`, `event:{id}:attendance`, `event:{id}:live`, `event:{id}:report`.
+- Caching keys: `event:{id}:analytics`, `event:{id}:leads`, `event:{id}:meetings:counts`, `event:{id}:attendance` (with departures and inside now when Exit scan is on), `event:{id}:live`, `event:{id}:report`, `event:{id}:modules` (shared with FR-52).
 - Charts: the series come from the server with their buckets (week, hour) and time zone; the client draws them and never re-buckets.
 - PDF: a server-made file the browser downloads; the client never assembles it.
 - Amounts: sales as the server returns them, with "Simulated · no money moved" while the checkout is simulated ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
@@ -101,7 +105,7 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 
 ## Blocked by
 
-- No decision card. The figures wait on the attendees ([[FR-48 Attendees Frontend Requirements|FR-48]]), the check-ins ([[FR-50 Check-in Frontend Requirements|FR-50]]), the exhibitors ([[FR-49 Exhibitors & Booths Frontend Requirements|FR-49]]), the meetings ([[F-26 Meetings]]) and the app's connections at the event ([[F-24 Exhibitor]], [[F-25 Post-Event]]).
+- No decision card. The figures wait on the attendees ([[FR-48 Attendees Frontend Requirements|FR-48]]), the check-ins ([[FR-50 Check-in Frontend Requirements|FR-50]]), the exhibitors ([[FR-49 Exhibitors & Booths Frontend Requirements|FR-49]]), the meetings ([[FR-26 Meetings Frontend Requirements|FR-26]], the Meetings switch in [[FR-59 Meeting Settings Frontend Requirements|FR-59]]), the exit scans (FR-50 S13) and the app's connections at the event ([[F-24 Exhibitor]], [[F-25 Post-Event]]).
 - The open event's figures wait on the app recording who joined and who left ([[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]], S16).
 
 ## Sign-off
@@ -111,3 +115,4 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 - 2026-12-22 · still 📨 ready: S4 every figure readable at any time while an event with no end date is open, only the final report on close (D-68); the D-68 flag cleared
 - 2026-12-22 · set 📨 ready again by the frontend, on Omar Fostok's word: the Dashboard's lists go to the backend, which approves them after reading; nothing in the list changed
 - 2026-12-22 · approved by khaled after the backend's review against S-125 · `/backend`
+- 2026-12-27 · set 📨 ready again by the frontend, to the approved S-125 of 2026-12-27 (decided by Omar Fostok): S6 held is a confirmed meeting whose time passed without being cancelled, no meeting check-in, shown only while Meetings is on; S8 departures by hour and inside now only while Exit scan is on, counts only; rows added; the S-125 flag cleared; waiting on the backend's review

@@ -6,10 +6,10 @@ feature: gemma
 status: draft
 scope: feature
 screens: [s13, s60]
-owner: "omar"
-related: ["D-06 Yearly rename, old name freed, case-insensitive"]
+owner: "Omar Fostok"
+related: ["D-06 Yearly rename, old name freed, case-insensitive", "S-53 Events During Story", "S-64 Meetings Story"]
 created: 2026-10-18
-updated: 2026-11-11
+updated: 2026-12-27
 tags: [story, story/draft, module/platform, layer/business]
 ---
 
@@ -25,7 +25,7 @@ Gemma is the assistant that sits across the app rather than in a tab: a sheet op
 
 ## Persona
 
-A personal user on Home (Free, or Pro for automation), and the same user in event mode looking for the right five people to meet. Pro gates Smart Match and any action Gemma takes on the user's behalf.
+A personal user on Home (Free, or Pro for automation), and the same user in event mode looking for the right five people to meet. **Smart Match at events is for every attendee, not only Pro** (decided by Omar Fostok, 2026-12-27, as [[S-53 Events During Story|Events During · S6]]); Pro gates any action Gemma takes on the user's behalf.
 
 ## Stories
 
@@ -56,22 +56,22 @@ Acceptance criteria:
 
 ### S4 · Smart Match at an event ([[Screen Index#s60|s60]])
 
-**As a** Pro user in event mode **I want** a ranked list of people and exhibitors worth meeting, with Strong / Good / Weak strength **so that** I spend the event on the right conversations.
+**As an** attendee in event mode **I want** a ranked list of people and exhibitors worth meeting, with Strong / Good / Weak strength **so that** I spend the event on the right conversations.
 
 Acceptance criteria:
 - [ ] Each card shows the match strength and human-readable reasons that never name a private interest ("shared industry", not which one).
 - [ ] Cards surface and stack by strength; the list only includes people and exhibitors registered for the event and visible to the user.
-- [ ] A Free user sees the entry point with an upgrade prompt, not the list.
-- [ ] **For the designer** (Nov 2026 design, kept by Omar Fostok 2026-11-11): s60 shows 94% / 88% / 81%, a reason naming the interest ("You both work on AI support tools"), and the list to a Free user. Strength stays Strong / Good / Weak, reasons stay general, and a Free user gets the upgrade prompt.
+- [ ] **Every attendee gets the list, Free or Pro** (decided by Omar Fostok, 2026-12-27, as [[S-53 Events During Story|Events During · S6]]); there is no upgrade prompt in its place.
+- [ ] **For the designer** (Nov 2026 design, kept by Omar Fostok 2026-11-11): s60 shows 94% / 88% / 81% and a reason naming the interest ("You both work on AI support tools"). Strength stays Strong / Good / Weak and reasons stay general. (The design's list for a Free user stands since 2026-12-27.)
 - [ ] **Interests never leave the app** (kept 2026-11-11): no organizer form (s50a, [[S-49 Events Before Story|Events Before]]) is pre-filled with my interests and nothing sends them out; they only shape suggestions inside the app (Rules, [[F-37 Interests]]).
 
 ### S5 · Request a meeting from a match ([[Screen Index#s60|s60]])
 
-**As a** Pro user **I want** "Request meeting" on a card to open the slot-based request **so that** acting on a match is continuous.
+**As an** attendee **I want** "Request meeting" on a card to open the slot-based request **so that** acting on a match is continuous.
 
 Acceptance criteria:
 - [ ] "Request meeting" goes to s59 pre-filled with the matched person; the request is sent by [[F-26 Meetings]].
-- [ ] Gemma may auto-send requests only after an explicit per-batch confirmation; each sent request is recorded as an executed AI action.
+- [ ] **Later** (decided by Omar Fostok, 2026-12-23, [[S-64 Meetings Story|Meetings]]): automatic meeting requests by Gemma. When they come, Gemma may auto-send requests only after an explicit per-batch confirmation; each sent request is recorded as an executed AI action.
 
 ### S6 · Suggestions while typing
 
@@ -95,13 +95,13 @@ Screens: [[Screen Index#s13|s13]] Gemma sheet
 
 *From T-052 (status then: Blocked), merged 2026-10-27.*
 
-Over interests and event participants; strength Strong / Good / Weak; Pro only; auto-request meetings via Meetings · S9.
+Over interests and event participants; strength Strong / Good / Weak; auto-request meetings via Meetings · S9. Since 2026-12-27 (decided by Omar Fostok): **for every attendee at events, not only Pro**; the automatic meeting requests are later (2026-12-23).
 
 Screens: [[Screen Index#s60|s60]] Smart Match
 
 ## States and motion the design asks for
 
-- State: sheet idle, loading, suggestions, "needs confirmation", Pro upsell; Smart Match empty (no event), loading, list, Free locked ([[Wireframe Brief#Smart Match|§8.4]], [[Wireframe Brief#Gemma|§13]]).
+- State: sheet idle, loading, suggestions, "needs confirmation", Pro upsell; Smart Match empty (no event), loading, list ([[Wireframe Brief#Smart Match|§8.4]], [[Wireframe Brief#Gemma|§13]]); the brief's "Free locked" state is not built for Smart Match at events (S4, 2026-12-27).
 - Motion: the sheet rises over the current screen; match cards surface and stack by strength; accepting a suggestion flows straight into the slot-based meeting request.
 
 ## Rules the backend already enforces
@@ -119,3 +119,6 @@ Screens: [[Screen Index#s60|s60]] Smart Match
 
 - 2026-11-11 · `tickets/pm/M-08-platform/F-36-gemma/S-89-design-nov-2026` · the Nov 2026 design refused on s60 (% scores, a reason naming the interest, the list for Free users) and s50a (interests sent to the organizer), decided by Omar Fostok: S4 keeps Strong / Good / Weak, general reasons, Pro only; interests never leave the app. Stays draft
 - 2026-11-11 · flagged [[S-49 Events Before Story]]: s50a must not pre-fill or send my interests to the organizer (S-89 S4)
+- 2026-12-27 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-mvp` · decided by Omar Fostok, 2026-12-27: Smart Match at events is for every attendee, not only Pro, as S-53 S6 (Persona, S4, S5, S8); Gemma's automatic meeting requests later (2026-12-23, S-64). Stays draft: the story was never approved as a whole
+- 2026-12-27 · flagged [[FR-36 Gemma AI Frontend Requirements]]: Smart Match at events is for every attendee, not only Pro (decided by Omar Fostok 2026-12-27, as S-53 S6): no upgrade prompt in place of the list; Gemma's automatic meeting requests later (2026-12-23)
+- 2026-12-27 · flagged [[F-36 Gemma AI]]: Smart Match at events is for every attendee, not only Pro (decided by Omar Fostok 2026-12-27, as S-53 S6); Gemma's automatic meeting requests later

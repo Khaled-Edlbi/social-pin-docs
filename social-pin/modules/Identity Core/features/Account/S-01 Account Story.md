@@ -3,7 +3,7 @@ id: S-01
 type: story
 module: identity
 feature: account
-status: verified
+status: approved
 scope: feature
 screens: [s68]
 approvedBy: "Omar Fostok"
@@ -11,15 +11,19 @@ approvedAt: 2026-11-09
 owner: "Omar Fostok"
 related: ["ND-20 Whether an unverified new address may sign in", "D-20 The changed address still signs in, the words are corrected", "B-01 An unverified changed email still signs in", "FD-04 Account Frontend Delivery", "QF-04 Account QA Frontend", "F-07 Profiles & Pin Name", "D-41 Discover searches people by part of their Pin name", "S-42 Discover Hub & Search Story"]
 created: 2026-10-18
-updated: 2026-11-17
-tags: [story, story/verified, module/identity, layer/business]
+updated: 2026-12-27
+tags: [story, story/approved, module/identity, layer/business]
 ---
 
 # Account · User Story
 
+> ⚠ Affected by [[FD-04 Account Frontend Delivery]] (2026-12-27): the 404 E_USER_01 decision of the flag below is now built: on social_pin main 036ce8e a 404 E_USER_01 on any authenticated route ends the session as deleted (S4); 'not built yet' there is out of date. For /pm
+
+> ⚠ Affected by [[FD-04 Account Frontend Delivery]] (2026-12-27): S7 shipped on social_pin main db62e4d: the find-me switch on Privacy (PATCH /users/me findableByPinName); its 'Not available yet' line is out of date. Also decided 2026-12-27 by Omar Fostok: a 404 E_USER_01 from any authenticated route ends the session (not built yet). For /pm
+
 > ⚠ Affected by [[BD-01 Account Backend Delivery]] (2026-11-09): S4 says deleting an account makes every Ring, projection and session go; DELETE /users/me (backend local main ebdca36) ends the sessions and, since D-25, the connections, requests and blocks, but leaves the account's Rings, memberships and badge codes untouched: a badge code issued before the deletion still opens the card (GET /views/qr/:token) until it expires. Written down as a gap in BD-01 and BD-18; nothing decided
 
-**Feature:** [[F-01 Account]] · **Status:** Fulfilled 2026-11-09 (approved 2026-11-09 by Omar Fostok; QB-04 and QF-04 passing, nothing pending) · **Frontend Requirements:** [[FR-01 Account Frontend Requirements]] · **Backend Integration:** [[BI-01 Account Backend Integration]]
+**Feature:** [[F-01 Account]] · **Status:** Approved, back from fulfilled 2026-12-27 on Omar Fostok's word: S7 (new scope since 2026-11-17) and the S4 404 rows (AC-41 to AC-48) are not fully checked in [[QF-04 Account QA Frontend|QF-04]]; S1–S6 were fulfilled 2026-11-09 (approved 2026-11-09 by Omar Fostok; QB-04 and QF-04 passing then) · **Frontend Requirements:** [[FR-01 Account Frontend Requirements]] · **Backend Integration:** [[BI-01 Account Backend Integration]]
 
 A signed-in person opens Me to check which email and phone their account is on, to change one of them, and, rarely, to leave. The account is the thin layer under the profile: it holds the sign-in identity, the verified state of each destination and the Free / Pro type. Everything that describes the person (name, photo, bio) lives on the profile and on Ring projections, so the Me header is composed from three sources, never fetched from one.
 
@@ -131,3 +135,4 @@ Acceptance criteria:
 - 2026-11-12 · `tickets/pm/M-01-identity/F-01-account/S-01-app-778d9b4` · S1 Me made slim: a header with the plan pill, the headline and three tiles (Rings, Connections, Photos); "Account & sign-in" holds email, phone, plan, My devices, sign out of all devices and Delete; "Privacy" holds the private fields, View as and Blocked people; S5 moved onto the Privacy screen; motion is the tab cross-fade (D-40). Decided by Omar Fostok 2026-11-11, app 778d9b4. Status kept: this records what shipped
 - 2026-11-12 · flagged [[FD-04 Account Frontend Delivery]] and [[FR-01 Account Frontend Requirements]]: the slim Me layout (S1, S5)
 - 2026-11-17 · `tickets/pm/M-04-discovery/F-19-discover-hub/S-42-open-questions` · S7 added: "Let people find me by Pin name" under PEOPLE on the Privacy screen, on by default, with what a stranger sees; off, only people in my Rings find me, at once (D-41, decided by Omar Fostok 2026-11-17; S-42 Q3). S1's Privacy line and "no user search" brought to it. New scope on a fulfilled story; status kept until Omar Fostok says. Cleared the D-41 and S-42 flags
+- 2026-12-27 · `docs/qa/M-01-identity/F-01-account/QF-04-s7-s4-rows` · moved from verified back to approved on Omar Fostok's word: S7 (new scope since 2026-11-17) and the S4 404 on any route are not fully checked; QF-04's run on social_pin 036ce8e left AC-42 and AC-45 to AC-48 not run (pending). approvedBy / approvedAt kept (2026-11-09). The two FD-04 flags of 2026-12-27 stay for the S7 and S4 update · `/pm`

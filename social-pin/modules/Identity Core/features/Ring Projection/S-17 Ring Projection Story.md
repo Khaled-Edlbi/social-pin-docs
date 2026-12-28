@@ -7,11 +7,11 @@ status: approved
 scope: feature
 screens: [s14, s20, s23, s24, s25, s28, s29, s30, s36, s37, s44, s68]
 approvedBy: "Omar Fostok"
-approvedAt: 2026-12-21
+approvedAt: 2026-12-27
 owner: "Omar Fostok"
 related: ["D-02 One main profile every Ring starts from", "D-03 Links entered once, switched on or off per Ring", "D-05 Inherit per field, copy without members", "D-66 The default Ring is called the Core Ring", "D-56 The main button uses a contact detail on its Ring", "S-20 Widgets Story", "F-12 View As & Pin Views", "S-18 Rings Story", "S-06 Files Upload Story", "S-14 Profiles & Pin Name Story", "S-19 View As & Pin Views Story", "S-89 Gemma AI Story", "F-38 Linked Accounts (OAuth)"]
 created: 2026-10-18
-updated: 2026-12-21
+updated: 2026-12-27
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -19,7 +19,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 > ⚠ Affected by [[FD-11 Ring Projection Frontend Delivery]] (2026-11-15): app 778d9b4 has no s23 screen: the photo, bio, nickname and the four profile fields are ABOUT YOU on s24 (Your Pin / Own here / Hidden; the photo, bio and nickname without Hidden), and Copy from a Ring (s28) is reached from New Ring step 3 only, not from the editor; S3 still puts the photo, nickname, bio and Copy a Ring on s23
 
-**Feature:** [[F-10 Ring Projection]] · **Status:** Approved 2026-12-21 by Omar Fostok (first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S3, S4, S5, S7 changed, S9 and S10 added; S11 and S12 added and approved 2026-12-21) · **Frontend Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
+**Feature:** [[F-10 Ring Projection]] · **Status:** Approved 2026-12-27 by Omar Fostok (S12's Book a meeting to an Availability widget later; earlier approved 2026-12-21 by Omar Fostok; first approved 2026-10-25 by khaled; reworked 2026-10-29 by the design review: S1, S3, S4, S5, S7 changed, S9 and S10 added; S11 and S12 added and approved 2026-12-21) · **Frontend Requirements:** [[FR-10 Ring Projection Frontend Requirements]] · **Backend Integration:** [[BI-07 Ring Projection Backend Integration]]
 
 A Ring owner decides what one audience sees: the headline, role, company and location they go by there (or none of them), the nickname, the bio, the photo, which social and contact links, which custom fields, which files, and whether this Ring may see their birthdate, gender, marital status, phone and email. The projection is the Ring's perspective of the one profile; editing it and then checking it with "View as" is the core loop of the product. Decided, built in this story's S9 and S10: links, custom fields and files are one library each Ring switches on or off ([[D-03 Links entered once, switched on or off per Ring]]), and each main-profile field follows the main profile until the Ring changes or hides it ([[D-02 One main profile every Ring starts from]], [[D-05 Inherit per field, copy without members]]).
 
@@ -171,7 +171,7 @@ Acceptance criteria:
 - [ ] **Who sees it** on the Ring's card (s44, [[F-12 View As & Pin Views]]): someone **not connected** sees **Connect** and the main button side by side; someone **already in the Ring** sees the main button only. View as (S8) shows it as the audience would.
 - [ ] **It never shows what the Ring hides:** when the chosen detail is switched off in the Ring, or deleted, the button falls back to **Connect** at once, for every viewer; the owner's row on s24 then reads Connect.
 - [ ] Copying the Ring (Copy a Ring, [[S-18 Rings Story|Rings · S4]]) copies its main button; it falls back to Connect if the detail isn't on in the copy.
-- [ ] "Book a meeting" uses the Ring's booking link. An Availability widget can be the target once Widgets has one ([[S-20 Widgets Story]]; not available yet).
+- [ ] "Book a meeting" uses the Ring's booking link. An Availability widget as its target is **later** (decided by Omar Fostok, 2026-12-27): booking a meeting from a Ring's Availability widget, outside events, is not in the MVP ([[S-20 Widgets Story|Widgets · S8]]).
 - [ ] Not decided yet (D-56, *Still open*): what a member sees when the target is Connect (they are already in): no button, or the next contact detail.
 
 ## States and motion the design asks for
@@ -202,3 +202,5 @@ Acceptance criteria:
 - 2026-12-21 · flagged [[FR-10 Ring Projection Frontend Requirements]]: S11 Keep the Core Ring public: on s24 of the default Ring only, the notice "Only what you'd show a stranger", the subtitle "Seen by everyone who scans you" and a one-line warning under Phone and Email when turned on; frontend only
 - 2026-12-21 · S12 *Main button* added ([[D-56 The main button uses a contact detail on its Ring|D-56]], app-ready plan item 5): the picker on s24, Connect + main button for non-members and the main button alone for members on s44, the fall-back to Connect; s44 added to the screens. New scope approved by Omar Fostok 2026-12-21, so the story stays approved
 - 2026-12-21 · flagged [[FR-10 Ring Projection Frontend Requirements]]: S12 Main button written and approved: the picker on s24, Connect + main button for non-members, main button alone for members, fall-back to Connect
+- 2026-12-27 · `tickets/pm/M-06-meetings/F-26-meetings/S-64-mvp` · S12: the main button's Book a meeting pointing at a Ring's Availability widget is later, decided by Omar Fostok, 2026-12-27 (booking outside events not in the MVP, S-20 S8); it uses the booking link. Approved by Omar Fostok on his word · `/pm`
+- 2026-12-27 · flagged [[FR-10 Ring Projection Frontend Requirements]]: S12: Book a meeting pointing at an Availability widget is later (decided by Omar Fostok 2026-12-27); it uses the booking link
