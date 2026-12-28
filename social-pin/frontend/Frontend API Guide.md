@@ -3,7 +3,7 @@ id: P-07
 type: project
 layer: frontend
 created: 2026-10-15
-updated: 2026-12-21
+updated: 2026-12-28
 tags: [project]
 ---
 # Frontend API guide
@@ -359,9 +359,8 @@ business per person. How to call it: [[BI-27 Exhibitor Backend Integration]].
 | POST | `/businesses` | Setup step 1: `{ name, website, industry?, activity? }` → 201 `{ businessId, ringId, status: "DRAFT" }`, the company and its card Ring together; 409 `E_BUSINESS_07` if you already own a business |
 | PATCH | `/businesses/:id` | The owner saves a setup step, or edits the company later: any of the setup fields and `setupStep` → 200, the owner's detail; 400 `E_FILE_04`, 403 `E_BUSINESS_05` |
 | POST | `/businesses/:id/finish` | The owner makes the `DRAFT` `ACTIVE` → 201 `{ businessId, ringId, status: "ACTIVE" }`; 400 `E_BUSINESS_08` with `missing` (required: `name`, `website`, `industry`, `email`, `about`) |
-| GET | `/businesses/:id` | One company: the row above plus `domain`, `cardRingId`, `rings[]` (`ringId`, `name`, `myExpiresAt`, `peopleCount`, `myAdminLevel`), `adminRights`, `colleagues`, `organizerStatus`, and `setup` (the owner's, `null` for anyone else); the owner also reads their own `DRAFT` |
+| GET | `/businesses/:id` | One company: the row above plus `domain`, `cardRingId`, `rings[]` (`ringId`, `name`, `myExpiresAt`, `peopleCount`, `myAdminLevel`), `adminRights`, `colleagues`, `licenceState`, and `setup` (the owner's, `null` for anyone else); the owner also reads their own `DRAFT` |
 | POST | `/businesses/:id/leave` | Leave the company in one step: its Rings, your admin rights, your pending join requests, your place on its team, your places on its stands at events not over (201, no body; 409 `E_BUSINESS_02` for the owner) |
-| POST | `/businesses/:id/organizer-request` | The owner asks to organize events (201, no body; 403 `E_BUSINESS_05` if not the owner; 409 `E_BUSINESS_04` while one is open; 409 `E_BUSINESS_06` once approved) |
 | GET | `/businesses/:id/events/:eventId/team` | The owner reads the stand team at an event: `{ exhibitorStatus, editable, levelLabel, members[], available[] }`; 404 `E_EXHIBITOR_02` if the company doesn't exhibit there |
 | PUT | `/businesses/:id/events/:eventId/team` | The owner sets the whole stand team, `{ userIds }` (≤ 50); each is registered as an exhibitor with their own Event Ring and pass, no ticket → 200, the same body; 409 `E_EXHIBITOR_03` not approved yet, 400 `E_BUSINESS_09` not on the team, 409 `E_EXHIBITOR_04` registered otherwise (both name `userIds`) |
 | GET | `/businesses/:id/event-invitations` | The owner reads the organizers' invitations, latest event first, paged (`limit` default 20, max 50): `{ data: [{ eventId, eventName, dates, status, boothPrice, currency, payment, booth, discoverable, fileRequests[] }], meta: { total } }`; `[]` for a `DRAFT` company |
@@ -378,7 +377,9 @@ Accepting an invitation to a company's card Ring (`POST /rings/invitations/:id/a
 
 `peopleCount` and `colleagues` are `null` when you may not see the people: show
 nothing, and never call a roster to find out. A Ring's `name` is `null` when you
-were placed in it. `organizerStatus` is `null` for everyone but the owner.
+were placed in it. `licenceState` is `null` for everyone but the owner. Asking to
+organize events is the licence request now (see *Dashboard* below); the
+`/businesses/:id/organizer-request` routes and `organizerStatus` are gone.
 Anything you are not part of is one 404, `E_BUSINESS_01`, whatever the reason.
 Joining a company Ring is the Ring join flow above, never a route here. Details:
 [[BI-21 Companies Backend Integration]].
@@ -387,17 +388,17 @@ Joining a company Ring is the Ring join flow above, never a route here. Details:
 
 The visitor's side of an event before it ([[F-22 Events Before]]): published
 events only, read the same by every signed-in user, and the free RSVP, which
-also makes your own Event Ring ([[F-21 Event Ring Auto-creation]]). Nothing on
-the organizer's side exists yet; the one event is seeded demo data, and none of
-its levels is free.
+also makes your own Event Ring ([[F-21 Event Ring Auto-creation]]). The
+organizer's side is *Dashboard* below.
 
 | Method | Path | |
 |---|---|---|
 | GET | `/events` | `view=discover` (default: published, not ended, soonest first) or `view=mine` (my registrations, upcoming then past, `isPast`); filters `q`, `category`, `city`, `from`, `to`, `maxPrice`; paged (`limit` default 20, max 50): `{ data: EventCard[], meta: { total } }`; `contactsGoing` is `null` or `{ count, faces[≤3] }` |
 | GET | `/events/:id` | The card plus `description`, `schedule` (by day, in the event's `timezone`), `counts`, `lounges`, `myRegistration { levelId, level, badgeNumber, eventRingId } \| null`, `onSale`, `allSoldOut`, `amExhibitor`; an `ENDED` event still opens |
 | GET | `/events/:id/levels` | `{ levels, sessions }`, not paged: each level with `price` (`"0.00"` free), `wasPrice`, `pill`, `capacityLeft`, `soldOut`, `buyable` (false for the exhibitor level), `onSale`, `features`; paid sessions with `includedIn` |
-| GET | `/events/:id/questions` | `{ data: [{ id, text, kind, options, required, prefillFrom }], meta: { total } }`, in order, not paged |
-| POST | `/events/:id/registrations` | The free RSVP: `{ levelId, answers?: [{ questionId, values[] }] }`, optional header `Idempotency-Key` → 201 `{ registrationId, eventRingId }` (a registration and your Event Ring in one transaction, **no order**; `eventRingId` never `null` here). 404 `E_EVENT_01` (no such event, not published, or ended), 409 `E_EVENT_02` (sold out), 409 `E_EVENT_03` (already registered), 400 `E_EVENT_05` (the exhibitor level); a paid level or a bad answer is 400 with no code |
+| GET | `/events/registration-form` | The two choice lists of the one registration form, `{ industries, goals }`, each `{ id, label }` |
+| GET, PATCH | `/events/:id/registrations/mine/form` | My own answers, `{ form, canEdit, editableUntil }`, and correcting them while `canEdit`; 409 `E_EVENT_REGISTRATION_04`, 404 `E_EVENT_REGISTRATION_05` |
+| POST | `/events/:id/registrations` | The free RSVP: `{ levelId, form: { fullName, email, company, jobRole, industry, goals } }` (name and email required), 409 `E_EVENT_REGISTRATION_02` (registration not open), 409 `E_LICENCE_06` (the organizer's attendee limit), optional header `Idempotency-Key` → 201 `{ registrationId, eventRingId }` (a registration and your Event Ring in one transaction, **no order**; `eventRingId` never `null` here). 404 `E_EVENT_01` (no such event, not published, or ended), 409 `E_EVENT_02` (sold out), 409 `E_EVENT_03` (already registered), 400 `E_EVENT_05` (the exhibitor level); a paid level or a bad answer is 400 with no code |
 
 **One key per attempt.** Make an `Idempotency-Key` (a UUID) when the person taps
 *Register* and send the same key on every retry: a retry with it gets the same
@@ -405,12 +406,34 @@ its levels is free.
 none, is 409 `E_EVENT_03`. The rule is in `API Conventions`.
 
 Money is a decimal string with two places (`"120.00"`). Never send interests:
-only the answers to the organizer's questions. Take the Event Ring from
+only the registration form's fields; the event's own questions
+(`GET /events/:id/questions`) are gone. Take the Event Ring from
 `eventRingId`, never from `GET /rings`. Leave empty filters out (`limit=` and
-`skip=` empty are 400, as on every list). Not yet: the team booking, paid
-levels and orders (`E_EVENT_04`), the badge number (`badgeNumber` is always
-`null`). Details: [[BI-22 Events Before Backend Integration]],
+`skip=` empty are 400, as on every list). A paid level is bought through
+`GET /payments/availability`, `POST /orders`, `GET /orders`, `GET /orders/:id`
+and `POST /orders/:id/simulated-payment`: a simulated checkout, no money moves,
+off in production (403 `E_EVENT_04`). `badgeNumber` is always `null`. The form, the window, the orders and their
+errors: [[BI-32 Tickets & Registration Backend Integration]]. The rest:
+[[BI-22 Events Before Backend Integration]],
 [[BI-25 Event Ring Auto-creation Backend Integration]].
+
+### Dashboard — `/organizer`, the licence, the door
+
+The web console's organizer side ([[M-10 Dashboard Module]]). Each guide has its
+screens, shapes and errors:
+
+| Area | Routes | Guide |
+|---|---|---|
+| The workspaces and the events team | `GET /organizer/workspaces`; `/businesses/:id/events-team` | [[BI-29 Organizer Account & Team Backend Integration]] |
+| The company's licence | `GET /licences/plans`; `/businesses/:id/licence…` | [[BI-34 Licences Backend Integration]] |
+| Events: create, set up, publish, cancel, close | `/organizer/workspaces/:businessId/events`; `/organizer/events/:eventId…` | [[BI-31 Event Setup & Publishing Backend Integration]] |
+| Ticket levels, registration settings, orders, refund | `GET /organizer/payments`; `/organizer/events/:eventId/levels`, `/level-parts`, `/registration-settings`, `/orders`; `POST /events/:eventId/orders/:orderId/refund` | [[BI-32 Tickets & Registration Backend Integration]] |
+| The door | `GET /organizer/check-in/today`; `/events/:id/check-in/…`; `POST /events/:id/badge` | [[BI-33 Check-in Backend Integration]] |
+| The Admin Console | *Admin panel* below, and `/admin/licences`, `/admin/companies` | [[BI-30 Operator Panel Backend Integration]], [[BI-34 Licences Backend Integration]] |
+
+The attendees' routes (`/organizer/events/:eventId/attendees…`) and staff's
+`/admin/events` are on `main` too, with no guide yet: their requirements are
+back with the frontend.
 
 ### Ring projection — `/rings/:ringId/projection`
 
@@ -572,7 +595,7 @@ their own data.
 
 | Method | Path | Role | |
 |---|---|---|---|
-| GET | `/admin/stats` | SUPER_ADMIN, ADMIN | Dashboard tiles: account lifecycle breakdown, live ring/profile/role counts, `generatedAt` |
+| GET | `/admin/stats` | SUPER_ADMIN, ADMIN | Dashboard tiles: account lifecycle breakdown, live ring/profile/role counts, `organizers`, `publishedEvents`, `openLicenceRequests`, `businessesToVerify`, `pausedEvents`, `generatedAt` |
 | GET | `/admin/users` | SUPER_ADMIN, ADMIN | `search` matches email or phone; `status`, `accountType`, `role`, `createdFrom`/`createdTo`, `includeDeleted` |
 | GET | `/admin/users/:id` | SUPER_ADMIN, ADMIN | Account, scoped grants, and `counts` of profiles/rings |
 | PATCH | `/admin/users/:id/status` | SUPER_ADMIN, ADMIN | `ACTIVE` or `SUSPENDED` only, plus an optional `reason` |
@@ -637,18 +660,16 @@ Worth knowing up front:
 - `RING_INVITATION_STATUS`: `PENDING`, `ACCEPTED`, `DECLINED`, `WITHDRAWN`, `EXPIRED`
 - `RING_JOIN_REQUEST_STATUS`: `PENDING`, `APPROVED`, `DECLINED`, `CANCELLED`
 - `JOIN_CODE_STATE` (computed): `ACTIVE`, `OFF`, `ENDED`, `USED_UP`; `JOIN_CODE_OUTCOME`: `JOINED`, `REQUESTED`
-- `BUSINESS_BADGE` (computed): `OWNER`, `ADMIN`, `MEMBER`; `BUSINESS_ORGANIZER_STATUS` (computed): `NONE`, `PENDING`, `APPROVED`, `DECLINED`
+- `BUSINESS_BADGE` (computed): `OWNER`, `ADMIN`, `MEMBER`; `LICENCE_STATE` (computed): `NONE`, `WAITING`, `NOT_GRANTED`, `ACTIVE`, `SUSPENDED`, `ENDED`
 - `RING_ADMIN_APPOINTABLE_LEVEL` (on the wire): `CONTENT_MANAGER`, `MEMBER_MANAGER` (which includes the first). The stored `RING_ADMIN_LEVEL` also has `FULL`, which is never sent: it reads as `MEMBER_MANAGER` (D-50)
-- `EVENT_CATEGORY`: `CONFERENCE`, `MEETUP`, `EXPO`, `WORKSHOP`, `OTHER`; `EVENT_QUESTION_KIND`: `TEXT`, `CHOICE`, `MULTI_CHOICE`; `EVENT_QUESTION_PREFILL`: `COMPANY`, `ROLE`, `HEADLINE`; `MINI_EVENT_TYPE`: `SEMINAR`, `WORKSHOP`, `LOUNGE`, `VIP_SESSION`, `NETWORKING`, `KEYNOTE`, `OTHER`
+- `EVENT_CATEGORY`: `CONFERENCE`, `MEETUP`, `EXPO`, `WORKSHOP`, `OTHER`; `EVENT_GOAL`: `MEET_PEOPLE`, `FIND_SUPPLIERS`, `LEARN`, `HIRE`, `INVEST`; `INDUSTRY`: ten values, read them from `GET /events/registration-form`; `MINI_EVENT_TYPE`: `SEMINAR`, `WORKSHOP`, `LOUNGE`, `VIP_SESSION`, `NETWORKING`, `KEYNOTE`, `OTHER`
 
 ## Not yet available
 
-Schema exists, endpoints do not: the event team booking, its invitations and
-anything for the organizer (reading events and the free RSVP are available, see
-*Events* above), exhibitors and booths, meetings and availability
-slots, nearby discovery by ring (the radar), the business setup and its team
-(reading and leaving a company is available, see *Companies* above), orders and payments,
-notifications, analytics, and Gemma. See `Spec Map.md` for the current state of
+Schema exists, endpoints do not: the invitations of an event team booking, the
+organizer's own side of exhibitors and booths, meetings and availability
+slots, nearby discovery by ring (the radar), real payments (every order is
+simulated), reading notifications, and Gemma. See `Spec Map.md` for the current state of
 each.
 
 Badge codes are available (see *Badge* above), and so are Connect, Block and
@@ -663,6 +684,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-28 · backend `main` `929242b` (pushed), the first round of the Dashboard ([[BI-29 Organizer Account & Team Backend Integration]], [[BI-30 Operator Panel Backend Integration]], [[BI-31 Event Setup & Publishing Backend Integration]], [[BI-32 Tickets & Registration Backend Integration]], [[BI-33 Check-in Backend Integration]], [[BI-34 Licences Backend Integration]]) · new *Dashboard* section; *Events*: the fixed registration form in place of the questions, orders with a simulated checkout; *Companies*: `licenceState` in place of `organizerStatus`, the organizer request removed; *Admin panel*: the new totals.
 - 2026-12-03 · backend local `main` `60a52c3` (not pushed), the merge of `B-33/connection/event-tag-both-present` ([[BD-25 Post-Event Backend Delivery]], [[BI-28 Post-Event Backend Integration]], [[BI-16 Connections Backend Integration]]) · *Connections*: `eventId` on `POST /connections/requests` (since `b0a41db`) tags only when both are at the event; `source` on the sender's side never reads `EVENT`; `eventId` on `GET /connections/requests` with `incoming` only, a 400 with `sent`.
 - 2026-12-03 · backend `main` `5ba81b1` (pushed), the merge of `BD-24/exhibitor/stand-team` ([[BD-24 Exhibitor Backend Delivery]], [[BI-27 Exhibitor Backend Integration]]) · *Companies*: `GET` / `PUT /businesses/:id/events/:eventId/team`; the card Ring invitation's accept puts the person on the team; leave ends stand places; `levelLabel` on the pass and `GET /events/:id/mode`; `E_BUSINESS_09`, `E_EXHIBITOR_02`, `E_EXHIBITOR_03`, `E_EXHIBITOR_04`
 - 2026-12-03 · backend `main` `490c16c` (pushed), the merge of `BD-24/business/business-setup` ([[BD-24 Exhibitor Backend Delivery]], [[BI-27 Exhibitor Backend Integration]]) · *Companies*: `POST /businesses`, `PATCH /businesses/:id`, `POST /businesses/:id/finish`; `setup` and the owner's `DRAFT` on `GET /businesses/:id`; `E_BUSINESS_07`, `E_BUSINESS_08`
