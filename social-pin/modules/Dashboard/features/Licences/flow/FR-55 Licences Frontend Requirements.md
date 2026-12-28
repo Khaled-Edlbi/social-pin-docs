@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-129 Licences Story", "D-78 Licences in the first release", "D-42 An organizer is an approved company", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-75 Three team roles across all company events", "FR-43 Operator Panel Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-49 Exhibitors & Booths Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -22,7 +22,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 > Blocked by default until [[S-129 Licences Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-129 and D-78 (the price shown as [PRICE], no third plan, the outside payment on the grant, the attendee limit per licence year, S11 suspend and restore; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-129 Licences Story]] · **Backend Integration:** [[Licences Backend Integration]]
+**Feature:** [[F-62 Licences]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-129 and D-78 (the price shown as [PRICE], no third plan, the outside payment on the grant, the attendee limit per licence year, S11 suspend and restore; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-129 Licences Story]] · **Backend Integration:** [[BI-34 Licences Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the Events manager licence needs on the company's side (asking for one, the licence and its usage, limits, renew or upgrade, business verification, the end) and on the staff side (the list, verify or ask for more, grant, change limits), and whether each need is met today. The screens are Start · Buy a licence and Organizer · Licence on the Organizer Workspace page, and Admin Console · Licences, in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **First release** ([[D-78 Licences in the first release]]): the company **sends a request**, nothing is charged in the app, and the super admin **grants the licence by hand**; the design's "Pay and start" and "Renew for a year" checkout is S12, later with Stripe, and this list asks nothing for it. Nothing here exists yet.
 
@@ -110,26 +110,26 @@ One licence per company, owned by the company. **Drafts at once; publishing and 
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The plans offered: Starter and Standard with id, name, limits and the price a year (none until set: shown [PRICE]); no third plan | — | ❌ | [[S-129 Licences Story\|S-129]] S1, [[D-78 Licences in the first release\|D-78]] |
-| My company's licence state (none, waiting, active, not granted, suspended, ended) | — | ❌ | S1, S2, S11 |
-| Send a licence request: plan, legal name, registration number, country, website | — | ❌ (replaces `POST /businesses/:id/organizer-request`) | S1, D-78 |
-| The company's licence: state, verification, plan, dates, how got | — | ❌ | S2, S5, S6 |
-| Usage per limit (used, max, 80% and 100%) and per event; attendees across the licence year on all events, a cancellation freeing the place | — | ❌ | S2, S3, D-78 |
-| Refusals at 100% (register, invite an exhibitor, accept an invitation, create an event), each its own error | — | ❌ | S3 |
-| In-app notices to the owner: 80%, 100%, 30 days before the end, granted, verified, more details asked, declined, suspended, restored | — | ❌ | S3, S5, S6, S8, S9, S11 |
-| Renew or upgrade choices; send a renewal or upgrade request | — | ❌ | S4 |
-| Update business details (a new check on legal name or registration number) | — | ❌ | S5 |
-| Publishing refused until verified; nothing new published after the end or while suspended | — | ❌ | S5, S6, [[FR-46 Event Setup & Publishing Frontend Requirements\|FR-46]] |
-| All licences and requests, filtered, with tile counts (staff) | — | ❌ | S7 |
-| One licence or request with the business details (staff) | — | ❌ | S7, S8 |
-| Verify a business (super admin) | — | ❌ | S8 |
-| Ask for more details, with a message (super admin) | — | ❌ | S8 |
-| Grant a licence, on a request or directly, with reason, the verified switch and the outside payment (amount with currency, reference; optional) (super admin) | — | ❌ | S9, D-78 |
-| Decline a request with a staff-only reason (super admin) | — | ❌ | S9 |
-| Search companies by Pin name for a grant | — | ❌ | S9 |
-| Change limits and end date with a reason (super admin) | — | ❌ | S10 |
-| Suspend with a reason, restore (super admin) | — | ❌ | S11, D-78 |
-| `licence.*` actions in the audit trail (grant, verify, ask, decline, change, suspend, restore) | — | ❌ | S8–S11, [[FR-43 Operator Panel Frontend Requirements\|FR-43]] |
+| The plans offered: Starter and Standard with id, name, limits and the price a year (none until set: shown [PRICE]); no third plan | `GET /licences/plans` | ✅ | [[S-129 Licences Story\|S-129]] S1, [[D-78 Licences in the first release\|D-78]] |
+| My company's licence state (none, waiting, active, not granted, suspended, ended) | `GET /businesses/:id/licence` | ✅ | S1, S2, S11 |
+| Send a licence request: plan, legal name, registration number, country, website | `POST /businesses/:id/licence/requests` | ✅ (replaces `POST /businesses/:id/organizer-request`) | S1, D-78 |
+| The company's licence: state, verification, plan, dates, how got | `GET /businesses/:id/licence` | ✅ | S2, S5, S6 |
+| Usage per limit (used, max, 80% and 100%) and per event; attendees across the licence year on all events, a cancellation freeing the place | `GET /businesses/:id/licence`, `GET /businesses/:id/licence/usage` | ✅ | S2, S3, D-78 |
+| Refusals at 100% (register, invite an exhibitor, accept an invitation, create an event), each its own error | `POST /events/:id/registrations`, `POST /businesses/:id/event-invitations/:eventId/accept` | ✅ register, accept; ❌ invite, create an event | S3 |
+| In-app notices to the owner: 80%, 100%, 30 days before the end, granted, verified, more details asked, declined, suspended, restored | — | ❌ (written, no route reads them) | S3, S5, S6, S8, S9, S11 |
+| Renew or upgrade choices; send a renewal or upgrade request | `GET /businesses/:id/licence`, `POST /businesses/:id/licence/renewals` | ✅ | S4 |
+| Update business details (a new check on legal name or registration number) | `PATCH /businesses/:id/licence/business-details` | ✅ | S5 |
+| Publishing refused until verified; nothing new published after the end or while suspended | `POST /organizer/events/:eventId/publish` | ✅ | S5, S6, [[FR-46 Event Setup & Publishing Frontend Requirements\|FR-46]] |
+| All licences and requests, filtered, with tile counts (staff) | `GET /admin/licences`, `GET /admin/licences/counts` | ✅ | S7 |
+| One licence or request with the business details (staff) | `GET /admin/licences/:businessId` | ✅ | S7, S8 |
+| Verify a business (super admin) | `POST /admin/licences/:businessId/verify` | ✅ | S8 |
+| Ask for more details, with a message (super admin) | `POST /admin/licences/:businessId/ask` | ✅ | S8 |
+| Grant a licence, on a request or directly, with reason, the verified switch and the outside payment (amount with currency, reference; optional) (super admin) | `POST /admin/licences/:businessId/grant` | ✅ | S9, D-78 |
+| Decline a request with a staff-only reason (super admin) | `POST /admin/licences/:businessId/decline` | ✅ | S9 |
+| Search companies by Pin name for a grant | `GET /admin/companies` | ✅ | S9 |
+| Change limits and end date with a reason (super admin) | `PATCH /admin/licences/:businessId` | ✅ | S10 |
+| Suspend with a reason, restore (super admin) | `POST /admin/licences/:businessId/suspend`, `POST /admin/licences/:businessId/restore` | ✅ | S11, D-78 |
+| `licence.*` actions in the audit trail (grant, verify, ask, decline, change, suspend, restore) | `GET /admin/audit-logs` | ✅ | S8–S11, [[FR-43 Operator Panel Frontend Requirements\|FR-43]] |
 
 ## Behaviour expectations
 
