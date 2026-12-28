@@ -10,7 +10,7 @@ depends: ["F-46 Event Setup & Publishing", "F-27 Payments & Orders"]
 affects: ["F-48 Attendees"]
 related: ["F-22 Events Before"]
 created: 2026-11-30
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [feature, module/dashboard, release/mvp]
 ---
 
@@ -18,9 +18,9 @@ tags: [feature, module/dashboard, release/mvp]
 
 > ⚠ Affected by [[D-54 The organizer refunds in full until the event starts]] (2026-12-04): a refunded order's seats go back to the level's capacity; Orders shows Refunded. For /pm: the Decisions list
 
-**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** S1–S6, S10, S12, S16 on `main` 2026-12-28, with gaps ([[BD-47 Tickets & Registration Backend Delivery|BD-47]], [[BI-32 Tickets & Registration Backend Integration|BI-32]]) · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-121 Tickets & Registration Story|Story]] · [[FR-47 Tickets & Registration Frontend Requirements|Frontend Requirements]] · [[BD-47 Tickets & Registration Backend Delivery|Backend Delivery]] · [[Tickets & Registration Backend Integration|Backend Integration]] · [[Tickets & Registration Frontend Delivery|Frontend Delivery]] · [[Tickets & Registration QA Backend|QA Backend]] · [[Tickets & Registration QA Frontend|QA Frontend]]
+**Layers:** [[S-121 Tickets & Registration Story|Story]] · [[FR-47 Tickets & Registration Frontend Requirements|Frontend Requirements]] · [[BD-47 Tickets & Registration Backend Delivery|Backend Delivery]] · [[BI-32 Tickets & Registration Backend Integration|Backend Integration]] · [[Tickets & Registration Frontend Delivery|Frontend Delivery]] · [[Tickets & Registration QA Backend|QA Backend]] · [[Tickets & Registration QA Frontend|QA Frontend]]
 
 The organizer decides how people get into an event: free tickets (RSVP) and paid levels and packages, their prices, the capacity of each and when it is sold out, and the questions people answer when they register. The app's ticket and payment screens ([[F-22 Events Before]], s50, s51) show and sell what is set up here; payment itself is [[F-27 Payments & Orders]].
 
