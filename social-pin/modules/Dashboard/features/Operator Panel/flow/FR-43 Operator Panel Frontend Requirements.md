@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "S-74 Audit Log Story", "D-78 Licences in the first release", "FR-55 Licences Frontend Requirements", "S-129 Licences Story", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -22,9 +22,9 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 > Blocked by default until [[S-117 Operator Panel Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-117 and D-75 (approved 2026-12-22 by Omar Fostok with the licence model of D-78; first approved 2026-12-04 by khaled) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[Operator Panel Backend Integration]]
+**Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-117 and D-75 (approved 2026-12-22 by Omar Fostok with the licence model of D-78; first approved 2026-12-04 by khaled) · **Story:** [[S-117 Operator Panel Story]] · **Backend Integration:** [[BI-30 Operator Panel Backend Integration]]
 
-Written by the **frontend** team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The admin routes below are the ones [[S-117 Operator Panel Story|S-117]] S3–S7 records as built; **no Backend Integration note documents them yet**, so they are marked ✅ on the story's word and the backend confirms each one (shape, filters, role) in [[Operator Panel Backend Integration]].
+Written by the **frontend** team, read by the backend: what the client needs to build the Admin Console screens of the story, and whether each need is met today. The screens are the Admin Console page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-admin); they have no ids in [[Screen Index]], so each section links its artboard. The admin routes below are the ones [[S-117 Operator Panel Story|S-117]] S3–S7 records as built; **no Backend Integration note documents them yet**, so they are marked ✅ on the story's word and the backend confirms each one (shape, filters, role) in [[BI-30 Operator Panel Backend Integration]].
 
 ## Per screen
 
@@ -77,7 +77,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 |---|---|---|---|
 | Platform totals, lifecycle counts, audit events in 24 h, `generatedAt` | `GET /admin/stats` | ✅ (per S-117; no Backend Integration note yet) | [[S-117 Operator Panel Story\|S-117]] S7 |
 | "Signed in, last 30 days" and "Pro accounts" in the totals | `GET /admin/stats` | ✅ `activeLast30Days` and the Pro count are returned ([[BD-43 Operator Panel Backend Delivery\|BD-43]], 2026-12-04) | [[S-117 Operator Panel Story\|S-117]] S1 |
-| Organizers and published events counts | — | ❌ | [[S-118 Organizers & Events Oversight Story\|S-118]] S5 |
+| Organizers and published events counts | `GET /admin/stats` | ✅ | [[S-118 Organizers & Events Oversight Story\|S-118]] S5 |
 | Waiting on staff: licence requests to grant, businesses to verify, events paused by staff, each with company, date and tag | — | ❌ | [[S-117 Operator Panel Story\|S-117]] S1, [[S-129 Licences Story\|S-129]] S7–S8, [[S-118 Organizers & Events Oversight Story\|S-118]] S4 |
 | Accounts, searched and filtered, with per-status counts | `GET /admin/users` | ✅ (per S-117; the plan filter and the per-status counts to confirm) | [[S-117 Operator Panel Story\|S-117]] S3 |
 | One account, counts only, with its grants | `GET /admin/users/:id` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S3 |
@@ -88,7 +88,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 | The whole permission catalogue, unpaged | `GET /admin/roles/permissions` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S5 |
 | Audit entries, filtered by who, action, resource, window | `GET /admin/audit-logs` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S6 |
 | One audit entry with `metadata`, super admin only | `GET /admin/audit-logs/:id` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S6 |
-| `licence.*` (suspend and restore included) and `event.*` audit actions | — | ❌ | [[S-129 Licences Story\|S-129]] S8–S11, [[S-118 Organizers & Events Oversight Story\|S-118]] S4 |
+| `licence.*` (suspend and restore included) and `event.*` audit actions | `GET /admin/audit-logs` | ✅ | [[S-129 Licences Story\|S-129]] S8–S11, [[S-118 Organizers & Events Oversight Story\|S-118]] S4 |
 
 ## Behaviour expectations
 
@@ -116,7 +116,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 ## Blocked by
 
 - No decision card. Rows waiting on other work: the organizers and events counts, the waiting-on-staff list and the `licence.*` ([[FR-55 Licences Frontend Requirements|FR-55]]) / `event.*` audit actions on [[S-118 Organizers & Events Oversight Story|S-118]] ([[FR-44 Organizers & Events Oversight Frontend Requirements|FR-44]]).
-- Every ✅ row waits on the backend confirming it in [[Operator Panel Backend Integration]].
+- Every ✅ row waits on the backend confirming it in [[BI-30 Operator Panel Backend Integration]].
 
 ## Sign-off
 
