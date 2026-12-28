@@ -3,26 +3,26 @@ id: FR-52
 type: frontend-requirements
 module: dashboard
 feature: event-settings
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedBy: "khaled"
+approvedAt: 2026-12-28
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
 related: ["S-126 Event Settings & Templates Story", "D-77 Sub-events come later", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-74 Exhibitors publish vouchers, staff scan them", "D-71 Event messages go by email only", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract", "FR-59 Meeting Settings Frontend Requirements", "FR-26 Meetings Frontend Requirements", "S-133 Meeting Settings Story", "S-124 Check-in Story"]
 pending: []
 created: 2026-12-22
-updated: 2026-12-27
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+updated: 2026-12-28
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Settings & Templates · Frontend Requirements
 
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** 📨 Ready 2026-12-27, brought to the approved S-126 of 2026-12-27 (Meetings and Exit scan modules, the headcount when Entry is None); before that, 2026-12-22, to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-126 of 2026-12-27 (Meetings and Exit scan modules, the headcount when Entry is None); before that, 2026-12-22, to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. Every event starts as the one standard event ([[D-67 One standard event, templates later]]). What is set here decides which screens every other Dashboard feature shows, so the event's settings and modules are read by every organizer screen. Nothing here exists yet: an event has no settings and no modules today.
 
@@ -127,3 +127,4 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-126, D-67 and D-79: Online, Hybrid and Self check-in hidden; Private by link only, no password; Free RSVP confirms and emails the people waiting; Entry · None keeps the door scanners' role; Sub-events a switch again; Vouchers off hides them, counts stay; the open questions answered; the S-126, D-67 and D-79 flags cleared; waiting on the backend's review
 - 2026-12-22 · approved by khaled after the backend's review against S-126 · the starting modules wait on an answer: a new event starts as Free RSVP with Tickets on (S1, S4), while Free RSVP switches Tickets off (S2); flagged on S-126 · `/backend`
 - 2026-12-27 · set 📨 ready again by the frontend, to the approved S-126 of 2026-12-27 (decided by Omar Fostok): meetings and exit scan switch modules, off on a new event; meetings needs exhibitors and booths and registration; exit scan needs QR scan; Entry · None keeps Check-in as the headcount; the effects name exit scan and meetings switching off; exhibitors and booths takes meetings; exit scan no longer among the options not offered; the S-126 flag cleared; waiting on the backend's review
+- 2026-12-28 · approved by khaled after the backend's review against S-126 of 2026-12-27 · Tickets on a new event stays held: S1 starts it as Free RSVP and S4 with Tickets on, while S2 says Free RSVP switches Tickets off (flagged on S-126). Walk-in and the waitlist are offered as options once the features behind them are built · `/backend`

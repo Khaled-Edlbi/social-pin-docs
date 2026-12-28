@@ -135,6 +135,7 @@
     "BD-56 Exhibitor Workspace Backend Delivery": "backend-delivery:exhibitor-workspace",
     "BD-57 Vouchers Backend Delivery": "backend-delivery:vouchers",
     "BD-58 Sub-events Backend Delivery": "backend-delivery:sub-events",
+    "BD-59 Meeting Settings Backend Delivery": "backend-delivery:meeting-settings",
     "BI-01 Account Backend Integration": "backend-integration:account",
     "BI-02 Auth & Sign-up Backend Integration": "backend-integration:auth",
     "BI-03 Files Upload Backend Integration": "backend-integration:files",
@@ -683,6 +684,7 @@
     "BD-56": "backend-delivery:exhibitor-workspace",
     "BD-57": "backend-delivery:vouchers",
     "BD-58": "backend-delivery:sub-events",
+    "BD-59": "backend-delivery:meeting-settings",
     "BI-01": "backend-integration:account",
     "BI-02": "backend-integration:auth",
     "BI-03": "backend-integration:files",
@@ -4326,6 +4328,16 @@
       ],
       "owner": null
     },
+    "GET /events/:id/check-in/attendees?q=": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
     "GET /events/:id/check-in/counts": {
       "containers": [
         "feature:check-in"
@@ -5389,15 +5401,13 @@
     },
     "GET /rings/:eventRingId/pass": {
       "containers": [
-        "feature:check-in",
         "feature:events-during"
       ],
       "kind": "endpoint",
       "notes": [
-        "backend-delivery:check-in",
         "frontend-requirements:events-during"
       ],
-      "owner": "feature:check-in"
+      "owner": null
     },
     "GET /rings/:id": {
       "containers": [
@@ -8018,7 +8028,37 @@
       ],
       "owner": null
     },
+    "POST /events/:id/badge": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
+    "POST /events/:id/check-in/attendees/:attendeeId": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
     "POST /events/:id/check-in/scans": {
+      "containers": [
+        "feature:check-in"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:check-in"
+      ],
+      "owner": "feature:check-in"
+    },
+    "POST /events/:id/check-in/scans/:scanId/undo": {
       "containers": [
         "feature:check-in"
       ],
@@ -8417,11 +8457,13 @@
     },
     "POST /rings/:eventRingId/pass": {
       "containers": [
+        "feature:check-in",
         "feature:events-during",
         "feature:exhibitor"
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:check-in",
         "backend-delivery:events-during",
         "backend-delivery:exhibitor",
         "backend-integration:events-during",
@@ -11330,10 +11372,10 @@
     }
   },
   "counts": {
-    "blocked": 25,
+    "blocked": 21,
     "bugs": 36,
     "byKind": {
-      "backend-delivery": 55,
+      "backend-delivery": 56,
       "backend-integration": 25,
       "decision": 76,
       "feature": 60,
@@ -11348,21 +11390,21 @@
       "task": 36
     },
     "byLayer": {
-      "backend": 88,
+      "backend": 89,
       "business": 311,
       "frontend": 87,
       "qa": 32,
       "shared": 10
     },
-    "concepts": 533,
+    "concepts": 537,
     "decisions": 77,
-    "edges": 17539,
+    "edges": 17550,
     "features": 60,
-    "layerNotes": 251,
+    "layerNotes": 252,
     "modules": 9,
-    "notes": 560,
+    "notes": 561,
     "partial": 27,
-    "placeholders": 167,
+    "placeholders": 166,
     "records": 76
   },
   "deadlines": {
@@ -11664,6 +11706,11 @@
       "from": "backend-delivery:licences",
       "kind": "affects",
       "to": "backend-integration:licences"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "affects",
+      "to": "backend-integration:meeting-settings"
     },
     {
       "from": "backend-delivery:messages",
@@ -16026,11 +16073,6 @@
       "to": "backend-delivery:audit-log"
     },
     {
-      "from": "frontend-requirements:check-in",
-      "kind": "blocks",
-      "to": "backend-delivery:check-in"
-    },
-    {
       "from": "frontend-requirements:cleanup-jobs",
       "kind": "blocks",
       "to": "backend-delivery:cleanup-jobs"
@@ -16049,21 +16091,6 @@
       "from": "frontend-requirements:e2e-tests",
       "kind": "blocks",
       "to": "backend-delivery:e2e-tests"
-    },
-    {
-      "from": "frontend-requirements:event-analytics",
-      "kind": "blocks",
-      "to": "backend-delivery:event-analytics"
-    },
-    {
-      "from": "frontend-requirements:event-settings",
-      "kind": "blocks",
-      "to": "backend-delivery:event-settings"
-    },
-    {
-      "from": "frontend-requirements:exhibitor-workspace",
-      "kind": "blocks",
-      "to": "backend-delivery:exhibitor-workspace"
     },
     {
       "from": "frontend-requirements:exhibitors-booths",
@@ -16089,11 +16116,6 @@
       "from": "frontend-requirements:linked-accounts",
       "kind": "blocks",
       "to": "backend-delivery:linked-accounts"
-    },
-    {
-      "from": "frontend-requirements:meeting-settings",
-      "kind": "blocks",
-      "to": "backend-delivery:meeting-settings"
     },
     {
       "from": "frontend-requirements:meetings",
@@ -17279,6 +17301,11 @@
       "from": "backend-delivery:licences",
       "kind": "depends",
       "to": "frontend-requirements:licences"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "depends",
+      "to": "frontend-requirements:meeting-settings"
     },
     {
       "from": "backend-delivery:messages",
@@ -18944,6 +18971,11 @@
       "from": "frontend-requirements:linked-accounts",
       "kind": "flow",
       "to": "backend-delivery:linked-accounts"
+    },
+    {
+      "from": "frontend-requirements:meeting-settings",
+      "kind": "flow",
+      "to": "backend-delivery:meeting-settings"
     },
     {
       "from": "frontend-requirements:meetings",
@@ -21628,7 +21660,10 @@
     {
       "from": "backend-delivery:check-in",
       "kind": "related",
-      "to": "backend-delivery:events-during"
+      "to": "backend-delivery:events-during",
+      "via": [
+        "POST /rings/:eventRingId/pass"
+      ]
     },
     {
       "from": "backend-delivery:check-in",
@@ -28878,6 +28913,31 @@
       "from": "backend-delivery:licences",
       "kind": "related",
       "to": "story:licences"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "related",
+      "to": "backend-delivery:event-analytics"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "related",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "related",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "related",
+      "to": "frontend-requirements:meetings"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "related",
+      "to": "story:meeting-settings"
     },
     {
       "from": "backend-delivery:messages",
@@ -42658,6 +42718,14 @@
       "to": "backend-delivery:auth",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "backend-delivery:check-in",
+      "via": [
+        "POST /rings/:eventRingId/pass"
       ]
     },
     {
@@ -56509,6 +56577,14 @@
       "from": "frontend-delivery:events-before",
       "kind": "related",
       "to": "story:gemma"
+    },
+    {
+      "from": "frontend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-delivery:check-in",
+      "via": [
+        "POST /rings/:eventRingId/pass"
+      ]
     },
     {
       "from": "frontend-delivery:events-during",
@@ -83267,6 +83343,14 @@
       "to": "story:events-before",
       "via": [
         "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "related",
+      "to": "backend-delivery:check-in",
+      "via": [
+        "POST /rings/:eventRingId/pass"
       ]
     },
     {
@@ -115919,7 +116003,7 @@
       "to": "feature:events-during",
       "via": [
         "E_AUTH_04",
-        "GET /rings/:eventRingId/pass"
+        "POST /rings/:eventRingId/pass"
       ]
     },
     {
@@ -115927,7 +116011,8 @@
       "kind": "shares",
       "to": "feature:exhibitor",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /rings/:eventRingId/pass"
       ]
     },
     {
@@ -136983,16 +137068,6 @@
       "to": "decision:D-73"
     },
     {
-      "from": "backend-delivery:check-in",
-      "kind": "wikilink",
-      "to": "decision:D-75"
-    },
-    {
-      "from": "backend-delivery:check-in",
-      "kind": "wikilink",
-      "to": "feature:event-settings"
-    },
-    {
       "from": "backend-delivery:cleanup-jobs",
       "kind": "wikilink",
       "to": "frontend-requirements:cleanup-jobs"
@@ -137088,9 +137163,19 @@
       "to": "feature:event-settings"
     },
     {
+      "from": "backend-delivery:event-analytics",
+      "kind": "wikilink",
+      "to": "feature:meetings"
+    },
+    {
       "from": "backend-delivery:event-settings",
       "kind": "wikilink",
       "to": "feature:attendees"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "wikilink",
+      "to": "feature:check-in"
     },
     {
       "from": "backend-delivery:events-before",
@@ -137163,6 +137248,16 @@
       "to": "feature:exhibitors-booths"
     },
     {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "feature:meetings"
+    },
+    {
+      "from": "backend-delivery:exhibitor-workspace",
+      "kind": "wikilink",
+      "to": "frontend-requirements:meetings"
+    },
+    {
       "from": "backend-delivery:gemma",
       "kind": "wikilink",
       "to": "feature:ring-access"
@@ -137196,6 +137291,16 @@
       "from": "backend-delivery:linked-accounts",
       "kind": "wikilink",
       "to": "needs-decision:ND-01"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "wikilink",
+      "to": "frontend-requirements:meeting-settings"
+    },
+    {
+      "from": "backend-delivery:meeting-settings",
+      "kind": "wikilink",
+      "to": "story:event-analytics"
     },
     {
       "from": "backend-delivery:meetings",
@@ -140726,6 +140831,11 @@
       "from": "module:dashboard",
       "kind": "wikilink",
       "to": "backend-delivery:licences"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
+      "to": "backend-delivery:meeting-settings"
     },
     {
       "from": "module:dashboard",
@@ -145961,6 +146071,10 @@
       "name": "S-133 Meeting Settings Story",
       "type": "story"
     },
+    "social-pin/modules/Dashboard/features/Meeting Settings/flow/BD-59 Meeting Settings Backend Delivery.md": {
+      "name": "BD-59 Meeting Settings Backend Delivery",
+      "type": "backend-delivery"
+    },
     "social-pin/modules/Dashboard/features/Meeting Settings/flow/FR-59 Meeting Settings Frontend Requirements.md": {
       "name": "FR-59 Meeting Settings Frontend Requirements",
       "type": "frontend-requirements"
@@ -148338,13 +148452,7 @@
       "affects": [
         "backend-integration:check-in"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:check-in",
-          "title": "FR-50 Check-in Frontend Requirements",
-          "why": "FR-50 Check-in Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-50",
       "children": [],
       "code": "check-in",
@@ -148354,7 +148462,7 @@
         "frontend-requirements:check-in"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -148386,7 +148494,10 @@
         "decision:D-43",
         "decision:D-52",
         "backend-delivery:event-analytics",
-        "backend-delivery:event-settings"
+        "backend-delivery:event-settings",
+        "backend-integration:events-during",
+        "frontend-delivery:events-during",
+        "qa-backend:events-during"
       ],
       "release": "mvp",
       "resolution": null,
@@ -148403,7 +148514,7 @@
       "task": null,
       "title": "BD-50 Check-in Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     "backend-delivery:cleanup-jobs": {
       "affects": [],
@@ -149744,13 +149855,7 @@
       "affects": [
         "backend-integration:event-analytics"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-analytics",
-          "title": "FR-51 Event Analytics & Reports Frontend Requirements",
-          "why": "FR-51 Event Analytics & Reports Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-51",
       "children": [],
       "code": "event-analytics",
@@ -149760,7 +149865,7 @@
         "frontend-requirements:event-analytics"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -149794,6 +149899,7 @@
         "decision:D-44",
         "backend-delivery:exhibitor",
         "backend-delivery:post-event",
+        "backend-delivery:meeting-settings",
         "backend-delivery:vouchers",
         "backend-integration:exhibitor",
         "qa-backend:exhibitor",
@@ -149816,7 +149922,7 @@
       "task": null,
       "title": "BD-51 Event Analytics & Reports Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     "backend-delivery:event-page": {
       "affects": [
@@ -150061,13 +150167,7 @@
       "affects": [
         "backend-integration:event-settings"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:event-settings",
-          "title": "FR-52 Event Settings & Templates Frontend Requirements",
-          "why": "FR-52 Event Settings & Templates Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-53",
       "children": [],
       "code": "event-settings",
@@ -150077,7 +150177,7 @@
         "frontend-requirements:event-settings"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -150109,6 +150209,7 @@
         "backend-delivery:event-setup",
         "backend-delivery:tickets-registration",
         "backend-delivery:check-in",
+        "backend-delivery:meeting-settings",
         "backend-delivery:messages",
         "backend-delivery:sub-events",
         "backend-delivery:vouchers"
@@ -150128,7 +150229,7 @@
       "task": null,
       "title": "BD-53 Event Settings & Templates Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     "backend-delivery:event-setup": {
       "affects": [
@@ -150736,13 +150837,7 @@
       "affects": [
         "backend-integration:exhibitor-workspace"
       ],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:exhibitor-workspace",
-          "title": "FR-57 Exhibitor Workspace Frontend Requirements",
-          "why": "FR-57 Exhibitor Workspace Frontend Requirements is ready"
-        }
-      ],
+      "blockedBy": [],
       "card": "BD-56",
       "children": [],
       "code": "exhibitor-workspace",
@@ -150752,7 +150847,7 @@
         "frontend-requirements:exhibitor-workspace"
       ],
       "deployedTo": [],
-      "effectiveStatus": "blocked",
+      "effectiveStatus": "in-progress",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
@@ -150807,7 +150902,7 @@
       "task": null,
       "title": "BD-56 Exhibitor Workspace Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     "backend-delivery:exhibitors-booths": {
       "affects": [
@@ -151294,27 +151389,28 @@
       "updated": "2026-10-29"
     },
     "backend-delivery:meeting-settings": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "frontend-requirements:meeting-settings",
-          "title": "FR-59 Meeting Settings Frontend Requirements",
-          "why": "FR-59 Meeting Settings Frontend Requirements is ready"
-        }
+      "affects": [
+        "backend-integration:meeting-settings"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BD-59",
       "children": [],
       "code": "meeting-settings",
-      "created": null,
+      "created": "2026-12-28",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "frontend-requirements:meeting-settings"
+      ],
+      "deployedTo": [],
+      "effectiveStatus": "todo",
       "effort": null,
       "feature": "meeting-settings",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-delivery:meeting-settings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:meeting-settings"
+      },
       "kind": "backend-delivery",
       "label": "Backend Delivery",
       "labels": [],
@@ -151325,21 +151421,32 @@
       "parents": [
         "feature:meeting-settings"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Meeting Settings/flow/BD-59 Meeting Settings Backend Delivery.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:meeting-settings",
+        "backend-delivery:event-settings",
+        "backend-delivery:event-analytics",
+        "feature:meetings",
+        "frontend-requirements:meetings"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-delivery meeting-settings",
-      "tags": [],
+      "status": "todo",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. FR-59 was approved on 2026-12-28; no code is written yet.",
+      "tags": [
+        "backend-delivery",
+        "backend-delivery/todo",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Delivery Template.md",
-      "title": "Meeting Settings Backend Delivery",
+      "title": "BD-59 Meeting Settings Backend Delivery",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-28"
     },
     "backend-delivery:meetings": {
       "affects": [],
@@ -154535,7 +154642,7 @@
         {
           "id": "backend-delivery:check-in",
           "title": "BD-50 Check-in Backend Delivery",
-          "why": "BD-50 Check-in Backend Delivery is blocked"
+          "why": "BD-50 Check-in Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -155908,7 +156015,7 @@
         {
           "id": "backend-delivery:event-analytics",
           "title": "BD-51 Event Analytics & Reports Backend Delivery",
-          "why": "BD-51 Event Analytics & Reports Backend Delivery is blocked"
+          "why": "BD-51 Event Analytics & Reports Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -156203,7 +156310,7 @@
         {
           "id": "backend-delivery:event-settings",
           "title": "BD-53 Event Settings & Templates Backend Delivery",
-          "why": "BD-53 Event Settings & Templates Backend Delivery is blocked"
+          "why": "BD-53 Event Settings & Templates Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -156532,6 +156639,7 @@
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "project:frontend-api-guide",
+        "backend-delivery:check-in",
         "backend-integration:exhibitor",
         "backend-delivery:exhibitors-booths",
         "qa-backend:exhibitor",
@@ -156816,7 +156924,7 @@
         {
           "id": "backend-delivery:exhibitor-workspace",
           "title": "BD-56 Exhibitor Workspace Backend Delivery",
-          "why": "BD-56 Exhibitor Workspace Backend Delivery is blocked"
+          "why": "BD-56 Exhibitor Workspace Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -157262,8 +157370,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:meeting-settings",
-          "title": "Meeting Settings Backend Delivery",
-          "why": "Meeting Settings Backend Delivery is not written yet"
+          "title": "BD-59 Meeting Settings Backend Delivery",
+          "why": "BD-59 Meeting Settings Backend Delivery is to do"
         }
       ],
       "card": null,
@@ -166342,11 +166450,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 2,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 2
       },
       "scope": null,
@@ -166361,7 +166468,7 @@
       "task": null,
       "title": "F-50 Check-in",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     "feature:cleanup-jobs": {
       "affects": [],
@@ -167299,11 +167406,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 3,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 3
       },
       "scope": null,
@@ -167318,7 +167424,7 @@
       "task": null,
       "title": "F-51 Event Analytics & Reports",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     "feature:event-page": {
       "affects": [
@@ -167581,11 +167687,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 5,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 5
       },
       "scope": null,
@@ -168066,11 +168171,10 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "blocked": 1,
+        "approved": 2,
         "decided": 1,
+        "in-progress": 1,
         "missing": 4,
-        "ready": 1,
         "verified": 1
       },
       "scope": null,
@@ -168752,9 +168856,9 @@
       "release": "mvp",
       "resolution": null,
       "rollup": {
-        "approved": 1,
-        "missing": 5,
-        "ready": 1
+        "approved": 2,
+        "missing": 4,
+        "todo": 1
       },
       "scope": null,
       "screens": [],
@@ -168828,6 +168932,7 @@
         "frontend-requirements:event-analytics",
         "story:event-analytics",
         "story:exhibitor-workspace",
+        "backend-delivery:meeting-settings",
         "frontend-requirements:widgets",
         "story:widgets"
       ],
@@ -173193,6 +173298,7 @@
         "qa-backend:events-during",
         "backend-delivery:exhibitor",
         "project:frontend-api-guide",
+        "backend-delivery:check-in",
         "backend-integration:exhibitor",
         "backend-delivery:exhibitors-booths",
         "qa-backend:exhibitor",
@@ -176660,7 +176766,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "check-in",
       "foundOn": null,
@@ -176715,18 +176821,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the door needs (scan a pass or a badge, tick off a name, register a walk-in, count heads, the result, live counts), on a laptop and on a…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-50 Check-in Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     "frontend-requirements:cleanup-jobs": {
       "affects": [],
@@ -178228,7 +178334,7 @@
       "created": "2026-12-04",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-analytics",
       "foundOn": null,
@@ -178286,18 +178392,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the organizer's analytics, leads per exhibitor, the PDF and the final report need, and whether each need is met today. The screens are…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-51 Event Analytics & Reports Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     "frontend-requirements:event-page": {
       "affects": [
@@ -178519,7 +178625,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -178580,18 +178686,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-52 Event Settings & Templates Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     "frontend-requirements:event-setup": {
       "affects": [
@@ -179084,7 +179190,7 @@
       "created": "2026-12-22",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "exhibitor-workspace",
       "foundOn": null,
@@ -179163,18 +179269,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup,…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-57 Exhibitor Workspace Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     "frontend-requirements:exhibitors-booths": {
       "affects": [
@@ -179772,7 +179878,7 @@
       "created": "2026-12-27",
       "deadline": null,
       "depends": [],
-      "effectiveStatus": "ready",
+      "effectiveStatus": "approved",
       "effort": null,
       "feature": "meeting-settings",
       "foundOn": null,
@@ -179818,18 +179924,18 @@
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "ready",
+      "status": "approved",
       "summary": "Written by the frontend team, read by the backend: what the organizer's side of meetings needs in the first release, and whether each need is met today. It is small (S-133, decided by Omar Fostok…",
       "tags": [
         "frontend-requirements",
-        "frontend-requirements/ready",
+        "frontend-requirements/approved",
         "module/dashboard",
         "layer/frontend"
       ],
       "task": null,
       "title": "FR-59 Meeting Settings Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     "frontend-requirements:meetings": {
       "affects": [
@@ -179876,6 +179982,7 @@
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-settings",
         "frontend-requirements:exhibitor-workspace",
+        "backend-delivery:meeting-settings",
         "frontend-requirements:meeting-settings",
         "backend-delivery:badge-qr",
         "backend-integration:badge-qr",
@@ -183341,16 +183448,15 @@
       "release": null,
       "resolution": null,
       "rollup": {
-        "approved": 26,
-        "blocked": 7,
+        "approved": 31,
+        "blocked": 3,
         "current": 1,
         "decided": 21,
         "draft": 3,
-        "in-progress": 25,
-        "missing": 96,
+        "in-progress": 29,
+        "missing": 95,
         "partial": 1,
-        "ready": 5,
-        "todo": 4,
+        "todo": 5,
         "verified": 21
       },
       "scope": null,
@@ -192329,7 +192435,7 @@
         {
           "id": "backend-delivery:check-in",
           "title": "BD-50 Check-in Backend Delivery",
-          "why": "BD-50 Check-in Backend Delivery is blocked"
+          "why": "BD-50 Check-in Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -193613,7 +193719,7 @@
         {
           "id": "backend-delivery:event-analytics",
           "title": "BD-51 Event Analytics & Reports Backend Delivery",
-          "why": "BD-51 Event Analytics & Reports Backend Delivery is blocked"
+          "why": "BD-51 Event Analytics & Reports Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -193914,7 +194020,7 @@
         {
           "id": "backend-delivery:event-settings",
           "title": "BD-53 Event Settings & Templates Backend Delivery",
-          "why": "BD-53 Event Settings & Templates Backend Delivery is blocked"
+          "why": "BD-53 Event Settings & Templates Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -194206,6 +194312,7 @@
         "project:ring-access-model",
         "backend-delivery:exhibitor",
         "project:frontend-api-guide",
+        "backend-delivery:check-in",
         "backend-integration:exhibitor",
         "backend-delivery:exhibitors-booths",
         "qa-backend:exhibitor",
@@ -194440,7 +194547,7 @@
         {
           "id": "backend-delivery:exhibitor-workspace",
           "title": "BD-56 Exhibitor Workspace Backend Delivery",
-          "why": "BD-56 Exhibitor Workspace Backend Delivery is blocked"
+          "why": "BD-56 Exhibitor Workspace Backend Delivery is in progress"
         }
       ],
       "card": null,
@@ -194966,8 +195073,8 @@
       "blockedBy": [
         {
           "id": "backend-delivery:meeting-settings",
-          "title": "Meeting Settings Backend Delivery",
-          "why": "Meeting Settings Backend Delivery is not written yet"
+          "title": "BD-59 Meeting Settings Backend Delivery",
+          "why": "BD-59 Meeting Settings Backend Delivery is to do"
         }
       ],
       "card": null,
@@ -201564,22 +201671,22 @@
         }
       ],
       "rollup": {
-        "approved": 75,
-        "blocked": 25,
+        "approved": 80,
+        "blocked": 21,
         "current": 13,
         "decided": 76,
         "delivered": 24,
         "done": 62,
         "draft": 18,
         "failing": 3,
-        "in-progress": 73,
-        "missing": 167,
+        "in-progress": 77,
+        "missing": 166,
         "needs-decision": 1,
         "partial": 27,
         "passing": 23,
-        "ready": 6,
+        "ready": 1,
         "reference": 32,
-        "todo": 6,
+        "todo": 7,
         "verified": 77
       },
       "scope": null,
@@ -204659,6 +204766,7 @@
         "frontend-requirements:event-settings",
         "story:event-settings",
         "story:exhibitor-workspace",
+        "backend-delivery:meeting-settings",
         "frontend-requirements:meeting-settings",
         "story:meetings",
         "feature:exhibitors-booths",

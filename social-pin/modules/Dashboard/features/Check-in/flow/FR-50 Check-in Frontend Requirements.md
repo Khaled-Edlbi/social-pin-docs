@@ -3,26 +3,26 @@ id: FR-50
 type: frontend-requirements
 module: dashboard
 feature: check-in
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedBy: "khaled"
+approvedAt: 2026-12-28
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
 related: ["S-124 Check-in Story", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-23 Events During", "F-22 Events Before", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "FR-45 Organizer Account & Team Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-43 Operator Panel Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "Frontend Contract", "D-45 Each attendee owns their own Event Ring"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-27
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+updated: 2026-12-28
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Check-in · Frontend Requirements
 
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-50 Check-in]] · **Status:** 📨 Ready 2026-12-27, brought to the approved S-124 of 2026-12-27 (S13 Exit scan, inside now, the headcount kept when Entry is None); before that, 2026-12-22, to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-124 of 2026-12-27 (S13 Exit scan, inside now, the headcount kept when Entry is None); before that, 2026-12-22, to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the door needs (scan a pass or a badge, tick off a name, register a walk-in, count heads, the result, live counts), on a laptop and on a door scanner's phone, and whether each need is met today. The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S7, S8 and S11 have no screen drawn yet, so their sections follow the story. The pass and its 60-second code are [[F-23 Events During]]'s; checking it is not built.
 
@@ -157,3 +157,4 @@ In the MVP, at the client's request (2026-12-23, decided by Omar Fostok), only w
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-124 and D-75: S3 the door's name typed on the scan screen, kept per device, sent with each scan; the No scanning line when entry control is None or tick-off; S2 the Event Ring given at an open event's scan; the open questions answered; the S-124 and D-75 flags cleared; waiting on the backend's review
 - 2026-12-22 · approved by khaled after the backend's review against S-124 · one row is held, not built yet: the scan at an open event with no registration, since the story does not name the code the person shows (the pass needs a registration, the Pin badge is never used at the door); flagged on S-124 · `/backend`
 - 2026-12-27 · set 📨 ready again by the frontend, to the approved S-124 of 2026-12-27 (decided by Omar Fostok): S13 Exit scan, only while the module is on with QR scan: the Entry / Exit switch kept per device and sent with each scan, an exit recorded with name and ticket only, back in with the same pass or badge, the Event Ring and event mode untouched, Inside now and Latest to leave; S8 Check-in kept with Entry · None; rows and errors added; the S-124 flag cleared; waiting on the backend's review
+- 2026-12-28 · approved by khaled after the backend's review against S-124 of 2026-12-27 · the scan at an open event with no registration stays held: S-124 S2 still does not name the code the person shows (flagged on S-124). The headcount is read as the Owner's and Staff's: a Door scanner has nothing to do at an event with Entry · None (S3) · `/backend`

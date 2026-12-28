@@ -10,13 +10,13 @@ depends: ["F-48 Attendees", "F-50 Check-in", "F-25 Post-Event"]
 affects: []
 related: ["F-49 Exhibitors & Booths", "F-24 Exhibitor"]
 created: 2026-11-30
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [feature, module/dashboard, release/mvp]
 ---
 
 # Event Analytics & Reports
 
-**Backend:** not started · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
+**Backend:** in progress · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
 **Layers:** [[S-125 Event Analytics & Reports Story|Story]] · [[FR-51 Event Analytics & Reports Frontend Requirements|Frontend Requirements]] · [[BD-51 Event Analytics & Reports Backend Delivery|Backend Delivery]] · [[Event Analytics & Reports Backend Integration|Backend Integration]] · [[Event Analytics & Reports Frontend Delivery|Frontend Delivery]] · [[Event Analytics & Reports QA Backend|QA Backend]] · [[Event Analytics & Reports QA Frontend|QA Frontend]]
 
