@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-121 Tickets & Registration Story", "D-69 One registration form for every event", "F-36 Gemma AI", "F-27 Payments & Orders", "FR-27 Payments & Orders Frontend Requirements", "F-22 Events Before", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "D-43 An organizer sees only what the attendee gave at registration", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -22,7 +22,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 > Blocked by default until [[S-121 Tickets & Registration Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-121 and D-79 (the licence's attendee limit, Cancel the event offered once someone registered, no ticket for a sub-event; approved 2026-12-22 by Omar Fostok; S1–S6 first approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[Tickets & Registration Backend Integration]]
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-121 and D-79 (the licence's attendee limit, Cancel the event offered once someone registered, no ticket for a sub-event; approved 2026-12-22 by Omar Fostok; S1–S6 first approved 2026-12-04 by khaled; S3 rewritten as the fixed form, S10, S12 and S16 added) · **Story:** [[S-121 Tickets & Registration Story]] · **Backend Integration:** [[BI-32 Tickets & Registration Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's ticket levels, registration form and orders need, and whether each need is met today. The screens are Organizer · Tickets & registration, Registration form, Orders and Ticket dialogs on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. The app's tickets screen and its form ([[F-22 Events Before]]) read what is set here; the checkout and the order are [[FR-27 Payments & Orders Frontend Requirements|FR-27]]'s. Nothing here exists yet.
 
@@ -69,18 +69,18 @@ Written by the **frontend** team, read by the backend: what the organizer's tick
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The event's levels with prices, capacity, counts, includes, sale state | — | ❌ | [[S-121 Tickets & Registration Story\|S-121]] S1 |
-| The event's parts to include in a level | — | ❌ | S2 |
-| Create a level | — | ❌ | S2 |
-| Environment and whether Stripe is connected (for the S4 notice and the "In the app" column) | — | ❌ | S4, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] |
-| The industry list (ten, one choice) and the goal choices (five, several) of the fixed form, shared with the app and Smart Match | — | ❌ | S3, [[D-69 One registration form for every event\|D-69]] |
-| The registration window, total capacity and limit per person: read, save | — | ❌ | S10 |
-| The licence's attendee limit: registrations across the licence year on all the company's events (a cancellation frees the place), reached or not; registration refused at the limit | — | ❌ | S10, [[D-78 Licences in the first release\|D-78]] |
-| Attendees may edit their own answers, and the cut-off: read, save | — | ❌ | S12 |
-| Cancel the event: refund every paid order, email everyone, make it Cancelled; the counts for the confirm | — | ❌ | S16, [[D-54 The organizer refunds in full until the event starts]] |
-| The event's paid orders, filtered single or team, with tiles | — | ❌ | S5 |
-| One order with its seats and their states | — | ❌ | S5, S6, [[D-53 A freed team seat is reassigned or released and refunded]] |
-| Refunded orders and seats, marked simulated until Stripe | — | ❌ | S5, [[D-54 The organizer refunds in full until the event starts]] |
+| The event's levels with prices, capacity, counts, includes, sale state | `GET /organizer/events/:eventId/levels` | ✅ | [[S-121 Tickets & Registration Story\|S-121]] S1 |
+| The event's parts to include in a level | `GET /organizer/events/:eventId/level-parts` | ✅ | S2 |
+| Create a level | `POST /organizer/events/:eventId/levels` | ✅ | S2 |
+| Environment and whether Stripe is connected (for the S4 notice and the "In the app" column) | `GET /organizer/payments` | ✅ | S4, [[D-44 Paid tickets use a simulated checkout until Stripe is connected]] |
+| The industry list (ten, one choice) and the goal choices (five, several) of the fixed form, shared with the app and Smart Match | `GET /events/registration-form` | ✅ | S3, [[D-69 One registration form for every event\|D-69]] |
+| The registration window, total capacity and limit per person: read, save | `GET`, `PATCH /organizer/events/:eventId/registration-settings` | ✅ | S10 |
+| The licence's attendee limit: registrations across the licence year on all the company's events (a cancellation frees the place), reached or not; registration refused at the limit | `GET /businesses/:id/licence` | ✅ | S10, [[D-78 Licences in the first release\|D-78]] |
+| Attendees may edit their own answers, and the cut-off: read, save | `GET`, `PATCH /organizer/events/:eventId/registration-settings` | ✅ | S12 |
+| Cancel the event: refund every paid order, email everyone, make it Cancelled; the counts for the confirm | `POST /organizer/events/:eventId/cancel` | ✅ | S16, [[D-54 The organizer refunds in full until the event starts]] |
+| The event's paid orders, filtered single or team, with tiles | `GET /organizer/events/:eventId/orders`, `GET /organizer/events/:eventId/orders/summary` | ✅ | S5 |
+| One order with its seats and their states | `GET /organizer/events/:eventId/orders/:orderId` | ✅ | S5, S6, [[D-53 A freed team seat is reassigned or released and refunded]] |
+| Refunded orders and seats, marked simulated until Stripe | `GET /organizer/events/:eventId/orders`, `GET /organizer/events/:eventId/orders/:orderId` | ✅ | S5, [[D-54 The organizer refunds in full until the event starts]] |
 
 The old "Registration questions: list, add" row is gone: there are no organizer questions until the later parts (D-69).
 

@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BI-30 Operator Panel Backend Integration]] (2026-12-28): errorCode is on the wire since BI-18; the line that says it is not yet is out of date. It is absent on validation errors, a plain 401 and the role refusal's 403. For /frontend
+
 > ⚠ Affected by [[BD-11 Rings Backend Delivery]] (2026-12-21): Contract moved on backend local main 312cff2: meta.ringLimit and E_RING_12 (Rings), userId and inMyRings on Shared with me, primaryAction and E_RING_PROFILE_07 (projection, views), coreRingOpenToStrangers on users/me, canOpenCard for strangers (Frontend API Guide)
 
 > ⚠ Affected by [[BD-18 Badge & QR Backend Delivery]] (2026-12-21): Badge contract moved on backend local main b9cdcfa: 60 s codes, autoAccept, PATCH /rings/:ringId/qr, /qr/static routes, E_BADGE_02, E_BADGE_03, expiresAt nullable on GET /views/qr/:token; accept takes rings[]/ringIds[] and answers memberships[] (Frontend API Guide)

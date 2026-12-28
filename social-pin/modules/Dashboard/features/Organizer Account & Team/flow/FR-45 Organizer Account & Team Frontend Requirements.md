@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["D-75 Three team roles across all company events", "S-119 Organizer Account & Team Story", "F-02 Auth & Sign-up", "S-02 Auth & Sign-up Story", "D-01 Code-only login", "D-42 An organizer is an approved company", "F-15 Companies", "FR-43 Operator Panel Frontend Requirements", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-50 Check-in Frontend Requirements", "D-78 Licences in the first release", "FR-55 Licences Frontend Requirements", "FR-46 Event Setup & Publishing Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -78,14 +78,14 @@ Written by the **frontend** team, read by the backend: what the Dashboard's way 
 | Verify the code, get the session | `POST /auth/login/verify` | ✅ | S1 |
 | Refresh and sign out | the app's refresh and logout routes ([[Frontend Contract]]) | ✅ | S1 |
 | The person and platform role | the app's current-user route ([[Frontend Contract]]) | ✅ | S3 |
-| My organizer workspaces: company, state, events count, my team role | `GET /organizer/workspaces` | ✅ ([[BI-29 Organizer Account & Team Backend Integration\|BI-29]]); `eventsCount` reads 0 until Event Setup | S3 |
-| My workspaces with the licence and verification state in place of "approved" | `GET /organizer/workspaces` | ❌ (returns approved organizers only; a company with a waiting request must be listed for drafts) | S3, [[D-78 Licences in the first release\|D-78]] |
-| My company, if I own one, with its licence state (for **Get a licence**) | `ownedCompany` on `GET /organizer/workspaces` | ✅ the company; ❌ the licence state (today the organize-request state, `GET /businesses/:id/organizer-request`) | S4, S5 |
-| Send (or send again) a licence request: plan and business details | see [[FR-55 Licences Frontend Requirements\|FR-55]] S1 | ❌ (`POST /businesses/:id/organizer-request { note }` is the old model; replaced) | S5, D-78 |
+| My organizer workspaces: company, state, events count, my team role | `GET /organizer/workspaces` | ✅ ([[BI-29 Organizer Account & Team Backend Integration\|BI-29]]) | S3 |
+| My workspaces with the licence and verification state in place of "approved" | `GET /organizer/workspaces` | ✅ `licence` on each workspace; a company with a waiting request is listed | S3, [[D-78 Licences in the first release\|D-78]] |
+| My company, if I own one, with its licence state (for **Get a licence**) | `ownedCompany` on `GET /organizer/workspaces` | ✅ | S4, S5 |
+| Send (or send again) a licence request: plan and business details | `POST /businesses/:id/licence/requests`, see [[FR-55 Licences Frontend Requirements\|FR-55]] S1 | ✅ ([[BI-34 Licences Backend Integration\|BI-34]]) | S5, D-78 |
 | The events team of a company | `GET /businesses/:id/events-team` | ✅ | S6 |
 | Members of the company not on the team | `GET /businesses/:id/events-team/candidates` | ✅ | S6 |
-| Add a member to the team with a role; change a role; remove | `POST /businesses/:id/events-team`, `PATCH` / `DELETE /businesses/:id/events-team/:userId` | ✅ staff only; ❌ the **door scanner** role, now decided as a team role across all the company's events ([[D-75 Three team roles across all company events\|D-75]]) | S6 |
-| "Last here" per team member (and the door for a scanner) | `lastHereAt` on the team members | ❌ returned but always null until check-in writes it; the door is not returned | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
+| Add a member to the team with a role; change a role; remove | `POST /businesses/:id/events-team`, `PATCH` / `DELETE /businesses/:id/events-team/:userId` | ✅ `STAFF` and `DOOR_SCANNER` ([[D-75 Three team roles across all company events\|D-75]]) | S6 |
+| "Last here" per team member (and the door for a scanner) | `lastHereAt`, `lastDoor` on the team members | ✅ | S6, [[FR-50 Check-in Frontend Requirements\|FR-50]] |
 
 ## Behaviour expectations
 

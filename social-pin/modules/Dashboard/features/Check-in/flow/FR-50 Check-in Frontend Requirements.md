@@ -22,7 +22,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 > Blocked by default until [[S-124 Check-in Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-124 of 2026-12-27 (S13 Exit scan, inside now, the headcount kept when Entry is None); before that, 2026-12-22, to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[Check-in Backend Integration]]
+**Feature:** [[F-50 Check-in]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-124 of 2026-12-27 (S13 Exit scan, inside now, the headcount kept when Entry is None); before that, 2026-12-22, to the approved S-124 and D-75 (the door typed on the scan screen, the role kept when entry control is off, the Event Ring at an open event; approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S5, S7, S8, S10 and S11 added) · **Story:** [[S-124 Check-in Story]] · **Backend Integration:** [[BI-33 Check-in Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the door needs (scan a pass or a badge, tick off a name, register a walk-in, count heads, the result, live counts), on a laptop and on a door scanner's phone, and whether each need is met today. The screens are Organizer · Check-in, Door scanner · phone and the camera-blocked state on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S7, S8 and S11 have no screen drawn yet, so their sections follow the story. The pass and its 60-second code are [[F-23 Events During]]'s; checking it is not built.
 
@@ -92,19 +92,19 @@ In the MVP, at the client's request (2026-12-23, decided by Omar Fostok), only w
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| Check in from the code a pass or a badge shows; the result and only the name and ticket | — | ❌ | [[S-124 Check-in Story\|S-124]] S2, S10 |
-| A fixed ticket code per registration, accepted at the door once, refused when the registration is cancelled | — | ❌ | S10, [[D-73 One downloadable event badge per registration\|D-73]] |
-| The event's check-in counts (in, to come, last 15 minutes, doors and scanners) | — | ❌ | S1 |
-| The latest scans at every door | — | ❌ | S1 |
-| A way to hear new scans and counts without reloading (push, or a poll interval the backend sets) | — | ❌ | S1, S8 |
-| The scanner's events on today, each with its Entry control | — | ❌ | S3, [[FR-45 Organizer Account & Team Frontend Requirements\|FR-45]] |
-| The door's name taken with each scan, returned on the result and the latest scans | — | ❌ | S1, S3, [[D-75 Three team roles across all company events\|D-75]] |
+| Check in from the code a pass or a badge shows; the result and only the name and ticket | `POST /events/:id/check-in/scans` | ✅ | [[S-124 Check-in Story\|S-124]] S2, S10 |
+| A fixed ticket code per registration, accepted at the door once, refused when the registration is cancelled | `POST /events/:id/badge`, `POST /events/:id/check-in/scans` | ✅ | S10, [[D-73 One downloadable event badge per registration\|D-73]] |
+| The event's check-in counts (in, to come, last 15 minutes, doors and scanners) | `GET /events/:id/check-in/counts` | ✅ | S1 |
+| The latest scans at every door | `GET /events/:id/check-in/scans` | ✅ | S1 |
+| A way to hear new scans and counts without reloading (push, or a poll interval the backend sets) | `GET /events/:id/check-in/counts` (`pollIntervalMs`) | ✅ | S1, S8 |
+| The scanner's events on today, each with its Entry control | `GET /organizer/check-in/today` | ❌ | S3, [[FR-45 Organizer Account & Team Frontend Requirements\|FR-45]] |
+| The door's name taken with each scan, returned on the result and the latest scans | `POST /events/:id/check-in/scans`, `GET /events/:id/check-in/scans` | ✅ | S1, S3, [[D-75 Three team roles across all company events\|D-75]] |
 | At an open event with no registration, a scan checks the person in and gives their Event Ring | — | ❌ | S2, [[D-45 Each attendee owns their own Event Ring\|D-45]] |
-| Tick-off: attendees searched by name with arrived or not; mark arrived | — | ❌ | S5 |
+| Tick-off: attendees searched by name with arrived or not; mark arrived | `GET /events/:id/check-in/attendees`, `POST /events/:id/check-in/attendees/:attendeeId` | ✅ | S5 |
 | Register a walk-in and check them in, with payment on a paid level | — | ❌ | S7 |
 | Headcount: +1, −1, and the total inside, across doors | — | ❌ | S8 |
-| Undo a check-in | — | ❌ | S11 |
-| Check a person in by name: search attendees by name, check in, under any Entry control | — | ❌ | S11, [[D-73 One downloadable event badge per registration\|D-73]] |
+| Undo a check-in | `POST /events/:id/check-in/scans/:scanId/undo`, `POST /events/:id/check-in/attendees/:attendeeId/undo` | ✅ | S11 |
+| Check a person in by name: search attendees by name, check in, under any Entry control | `GET /events/:id/check-in/attendees`, `POST /events/:id/check-in/attendees/:attendeeId` | ✅ | S11, [[D-73 One downloadable event badge per registration\|D-73]] |
 | Whether Exit scan is on for the event, with the event | — | ❌ | S13, [[FR-52 Event Settings & Templates Frontend Requirements\|FR-52]] S4 |
 | Scan with a mode (entry or exit) and the door; an exit records the person as left, name and ticket only | — | ❌ | S13 |
 | Let a person scanned out back in with the same pass or badge | — | ❌ | S13 |
