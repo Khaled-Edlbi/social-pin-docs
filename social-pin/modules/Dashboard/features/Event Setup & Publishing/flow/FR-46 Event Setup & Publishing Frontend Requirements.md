@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-120 Event Setup & Publishing Story", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-70 Speakers without a Pin get a private invitation", "D-71 Event messages go by email only", "F-22 Events Before", "F-25 Post-Event", "D-45 Each attendee owns their own Event Ring", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-49 Exhibitors & Booths Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "FR-53 Event Page & Sharing Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-28
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -22,7 +22,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 > Blocked by default until [[S-120 Event Setup & Publishing Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-120 (the licence, Unpublish or Cancel event, a paused event, a closed one; approved 2026-12-22 by Omar Fostok; S1–S8 first approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[Event Setup & Publishing Backend Integration]]
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Approved 2026-12-22 by khaled, brought to the approved S-120 (the licence, Unpublish or Cancel event, a paused event, a closed one; approved 2026-12-22 by Omar Fostok; S1–S8 first approved 2026-12-04 by khaled; the 22 Dec changes to S2, S3, S5, S6, S8 and the new S16 added) · **Story:** [[S-120 Event Setup & Publishing Story]] · **Backend Integration:** [[BI-31 Event Setup & Publishing Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's events list and event setup need, and whether each need is met today. The screens are Organizer · Events, Event setup, Event dialogs, Speakers, Event with no end date and Event states on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. What is saved here is what the app's events list and event page read ([[F-22 Events Before]]). Nothing here exists yet for the organizer.
 
@@ -77,24 +77,24 @@ Written by the **frontend** team, read by the backend: what the organizer's even
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The company's events with state, dates or no end date, venue, registrations, capacity, counts per state | — | ❌ | [[S-120 Event Setup & Publishing Story\|S-120]] S1 |
-| Create a draft (name, dates or no end date, venue, city, optional cover) | — | ❌ | S2, [[D-68 An event may have no end date\|D-68]] |
-| One event for setup, with no end date, its staff state and reason | — | ❌ | S3, S7 |
-| Save details, dates and venue, no end date; change the cover | — | ❌ | S3, D-68 |
-| Sessions: list, add (title, day, from, room, levels) | — | ❌ | S4 |
-| Speakers: list with state and counts; find by Pin name; invite | — | ❌ | S5 |
-| Add a speaker by hand (name, title and company, email, bio, photo); listed at once; the private invitation emailed | — | ❌ | S5, [[D-70 Speakers without a Pin get a private invitation\|D-70]] |
-| A hand-added speaker's invitation: state (expired after 30 days included) and expiry date; send again (a new link and code, the old ones cancelled); cancel | — | ❌ | S5, D-70 |
-| An invitation used with another email: the email; link or cancel | — | ❌ | S5, D-70 |
+| The company's events with state, dates or no end date, venue, registrations, capacity, counts per state | `GET /organizer/workspaces/:businessId/events` | ✅ | [[S-120 Event Setup & Publishing Story\|S-120]] S1 |
+| Create a draft (name, dates or no end date, venue, city, optional cover) | `POST /organizer/workspaces/:businessId/events` | ✅ | S2, [[D-68 An event may have no end date\|D-68]] |
+| One event for setup, with no end date, its staff state and reason | `GET /organizer/events/:eventId` | ✅ | S3, S7 |
+| Save details, dates and venue, no end date; change the cover | `PATCH /organizer/events/:eventId` | ✅ | S3, D-68 |
+| Sessions: list, add (title, day, from, room, levels) | `GET` / `POST /organizer/events/:eventId/sessions` | ✅ | S4 |
+| Speakers: list with state and counts; find by Pin name; invite | `GET` / `POST /organizer/events/:eventId/speakers`, `GET /organizer/events/:eventId/speakers/lookup` | ✅ | S5 |
+| Add a speaker by hand (name, title and company, email, bio, photo); listed at once; the private invitation emailed | `POST /organizer/events/:eventId/speakers/by-hand` | ✅ | S5, [[D-70 Speakers without a Pin get a private invitation\|D-70]] |
+| A hand-added speaker's invitation: state (expired after 30 days included) and expiry date; send again (a new link and code, the old ones cancelled); cancel | `GET /organizer/events/:eventId/speakers/:speakerId`, `POST …/invitation/send-again`, `POST …/invitation/cancel` | ✅ | S5, D-70 |
+| An invitation used with another email: the email; link or cancel | `GET /organizer/events/:eventId/speakers/:speakerId`, `POST …/invitation/link`, `POST …/invitation/decline` | ✅ | S5, D-70 |
 | A linked speaker returned with their own shared profile, the talk title kept | — | ❌ | S5, D-70 |
-| The publish checklist, one line per module that is on, and the Licence line (plan, events used of the limit, verified) | — | ❌ | S6, [[D-78 Licences in the first release\|D-78]] |
-| Publish (refused without a granted licence or a verified business, at the event limit, while the licence is suspended or ended, or while paused) | — | ❌ | S6, S7, D-78 |
-| Unpublish, only while nobody is registered (refused otherwise, and while paused) | — | ❌ | S6, S7, [[D-67 One standard event, templates later\|D-67]] |
-| Cancel event: refunds every paid order in full, emails everyone registered; can't be published again | — | ❌ | S6, [[FR-47 Tickets & Registration Frontend Requirements\|FR-47]] S16 |
-| Preview: the event as the app shows it | — | ❌ | S6, [[FR-53 Event Page & Sharing Frontend Requirements]] |
-| Ended or closed events are read-only (refused on save) | — | ❌ | S8 |
+| The publish checklist, one line per module that is on, and the Licence line (plan, events used of the limit, verified) | `GET /organizer/events/:eventId/checklist` | ✅ | S6, [[D-78 Licences in the first release\|D-78]] |
+| Publish (refused without a granted licence or a verified business, at the event limit, while the licence is suspended or ended, or while paused) | `POST /organizer/events/:eventId/publish` | ✅ | S6, S7, D-78 |
+| Unpublish, only while nobody is registered (refused otherwise, and while paused) | `POST /organizer/events/:eventId/unpublish` | ✅ | S6, S7, [[D-67 One standard event, templates later\|D-67]] |
+| Cancel event: refunds every paid order in full, emails everyone registered; can't be published again | `POST /organizer/events/:eventId/cancel` | ✅ | S6, [[FR-47 Tickets & Registration Frontend Requirements\|FR-47]] S16 |
+| Preview: the event as the app shows it | `GET /organizer/events/:eventId/preview` | ✅ | S6, [[FR-53 Event Page & Sharing Frontend Requirements]] |
+| Ended or closed events are read-only (refused on save) | `readOnly` on `GET /organizer/events/:eventId` | ✅ | S8 |
 | An open event's live figures: in the event now, joined since opening, left | — | ❌ | S16, D-68 |
-| Close an event with no end date; its people count for the confirm | — | ❌ | S16, D-68 |
+| Close an event with no end date; its people count for the confirm | `POST /organizer/events/:eventId/close` | ✅ | S16, D-68 |
 
 ## Behaviour expectations
 
