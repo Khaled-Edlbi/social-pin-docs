@@ -3,9 +3,11 @@ id: FR-59
 type: frontend-requirements
 module: dashboard
 feature: meeting-settings
-status: ready
+status: approved
 scope: feature
 screens: []
+approvedBy: "khaled"
+approvedAt: 2026-12-28
 owner: "Omar Fostok"
 blockedBy: []
 depends: []
@@ -13,15 +15,15 @@ affects: ["backend-delivery"]
 related: ["S-133 Meeting Settings Story", "S-64 Meetings Story", "S-126 Event Settings & Templates Story", "S-125 Event Analytics & Reports Story", "FR-26 Meetings Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-57 Exhibitor Workspace Frontend Requirements", "Frontend Contract"]
 pending: []
 created: 2026-12-27
-updated: 2026-12-27
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+updated: 2026-12-28
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Meeting Settings · Frontend Requirements
 
 > Blocked by default until [[S-133 Meeting Settings Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-58 Meeting Settings]] · **Status:** 📨 Ready 2026-12-27, written from the approved S-133, for the backend's review · **Story:** [[S-133 Meeting Settings Story]] · **Backend Integration:** [[Meeting Settings Backend Integration]]
+**Feature:** [[F-58 Meeting Settings]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; written 2026-12-27 from the approved S-133 · **Story:** [[S-133 Meeting Settings Story]] · **Backend Integration:** [[Meeting Settings Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's side of meetings needs in the first release, and whether each need is met today. It is small ([[S-133 Meeting Settings Story|S-133]], decided by Omar Fostok 2026-12-27): **one switch that turns meetings on for an event**, off by default, and **the meeting counts**. No screen is designed for either; both sit on screens other lists already ask for, so this list names what Meetings adds to them and does not repeat their rows: the switch is a row on **Organizer · Modules** ([[FR-52 Event Settings & Templates Frontend Requirements|FR-52]], S4–S6), the counts a block on **Organizer · Analytics & report** ([[FR-51 Event Analytics & Reports Frontend Requirements|FR-51]], S6). The meetings themselves, in the app and in the exhibitor's workspace, are [[FR-26 Meetings Frontend Requirements|FR-26]] and [[FR-57 Exhibitor Workspace Frontend Requirements|FR-57]] S12. **Not asked for here:** S3, the organizer's meeting settings (hours, slot length, tables, zones, requests per ticket level, breaks, proposed schedules), later.
 
@@ -79,3 +81,4 @@ Written by the **frontend** team, read by the backend: what the organizer's side
 
 - Approved by: — · on: —
 - 2026-12-27 · written and set 📨 ready by the frontend from the approved [[S-133 Meeting Settings Story|S-133]] (S1 the Meetings switch, S2 the meeting counts; S3 later, no rows); waiting on the backend's review
+- 2026-12-28 · approved by khaled after the backend's review against S-133 · the modules answer names every missing need, not one, since Meetings has two. What Meetings holds and its counts read 0 until meetings themselves are built ([[FR-26 Meetings Frontend Requirements|FR-26]], still waiting for the backend's review) · `/backend`

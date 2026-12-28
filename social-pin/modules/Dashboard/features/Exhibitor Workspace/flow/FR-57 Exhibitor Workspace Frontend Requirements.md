@@ -3,26 +3,26 @@ id: FR-57
 type: frontend-requirements
 module: dashboard
 feature: exhibitor-workspace
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedBy: "khaled"
+approvedAt: 2026-12-28
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
 related: ["S-131 Exhibitor Workspace Story", "D-75 Three team roles across all company events", "D-78 Licences in the first release", "D-51 A lead is someone who connected or met", "D-52 Each stand team member gets their own Event Ring and pass", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "BI-27 Exhibitor Backend Integration", "FR-24 Exhibitor Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "FR-49 Exhibitors & Booths Frontend Requirements", "FR-55 Licences Frontend Requirements", "FR-58 Vouchers Frontend Requirements", "F-51 Event Analytics & Reports", "F-24 Exhibitor", "Frontend Contract", "FR-26 Meetings Frontend Requirements", "FR-59 Meeting Settings Frontend Requirements", "S-64 Meetings Story"]
 pending: []
 created: 2026-12-22
-updated: 2026-12-27
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+updated: 2026-12-28
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Exhibitor Workspace · Frontend Requirements
 
 > Blocked by default until [[S-131 Exhibitor Workspace Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** 📨 Ready 2026-12-27, brought to the approved S-131 of 2026-12-27 (meetings in the MVP, a scan counted, not a lead); before that, 2026-12-22, to the approved S-131, D-51 and D-78 (the accept refused at the limit, the stand roles, the leads CSV, the average from 5 exhibitors, S13 later; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
+**Feature:** [[F-60 Exhibitor Workspace]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-131 of 2026-12-27 (meetings in the MVP, a scan counted, not a lead); before that, 2026-12-22, to the approved S-131, D-51 and D-78 (the accept refused at the limit, the stand roles, the leads CSV, the average from 5 exhibitors, S13 later; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-131 Exhibitor Workspace Story]] · **Backend Integration:** [[Exhibitor Workspace Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the exhibiting company's workspace in the Dashboard needs (the chooser entry, Exhibiting, answering an invitation, the event setup, requested files, products for the event, stand team, guest passes, profile and catalogue, picking a booth, scanning visitors, leads and the booth report) and whether each need is met today. The screens are in the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]], so each section links its artboard. **Part of it exists for the app** ([[BI-27 Exhibitor Backend Integration|BI-27]], `/businesses/:id/...`): the invitations with accept and decline, the file requests, the stand team, the leads and the analytics. The web uses the same routes where they fit; the rows say which. Everything else is new.
 
@@ -162,3 +162,4 @@ In the MVP (decided by Omar Fostok 2026-12-27), only while the organizer has Mee
 - 2026-12-22 · set 📨 ready again by the frontend, to the approved S-131, D-51 and D-78: S3 Accept refused at the organizer's exhibitor limit, the organizer told, the invitation open; S7 each person's team role read-only; S9 company-level products; S11 the leads CSV in the first release (default-Ring fields only), the average from 5 exhibitors, an enquiry never a lead; S13 later; the open questions answered; the S-131, D-51 and D-78 flags cleared; waiting on the backend's review
 - 2026-12-22 · approved by khaled after the backend's review against S-131 · the leads CSV is in the first release, as S11 and its row say. The rows were checked against `main`: the floor map does not exist yet, and the invitation, file, leads and analytics routes answer the owner only. The company's side of an application waits on FR-49, sent back · `/backend`
 - 2026-12-27 · set 📨 ready again by the frontend, to the approved S-131 of 2026-12-27 (decided by Omar Fostok): S4 Meeting availability, S7 Takes meetings and S12 meetings in the MVP, on FR-26's calls, only while Meetings is on; S11 a scan adds one to Visitors scanned and no lead, the design's Add a lead not built, leads only connected or met with how and when; rows and errors added; Takes meetings' effect left as a question for the PM; the S-131 flag cleared; waiting on the backend's review
+- 2026-12-28 · approved by khaled after the backend's review against S-131 of 2026-12-27 · Takes meetings (S7) is held until S-131 says what it changes (flagged on S-131). The S12 rows follow FR-26's calls and are built with them, once FR-26 is reviewed. Visitors scanned counts a visitor once per day: a second scan the same day answers the same count. The rows that need packages still wait on FR-49, sent back · `/backend`

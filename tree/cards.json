@@ -32,6 +32,7 @@
     "backend-delivery:interests": "BD-37",
     "backend-delivery:licences": "BD-52",
     "backend-delivery:linked-accounts": "BD-38",
+    "backend-delivery:meeting-settings": "BD-59",
     "backend-delivery:meetings": "BD-26",
     "backend-delivery:messages": "BD-55",
     "backend-delivery:notifications": "BD-39",

@@ -3,26 +3,26 @@ id: FR-51
 type: frontend-requirements
 module: dashboard
 feature: event-analytics
-status: ready
+status: approved
 scope: feature
 screens: []
-approvedBy: "Omar Fostok"
-approvedAt: 2026-12-22
+approvedBy: "khaled"
+approvedAt: 2026-12-28
 blockedBy: []
 depends: []
 affects: ["backend-delivery"]
 related: ["S-125 Event Analytics & Reports Story", "D-68 An event may have no end date", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-45 Each attendee owns their own Event Ring", "D-51 A lead is someone who connected or met", "F-24 Exhibitor", "F-25 Post-Event", "F-26 Meetings", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-49 Exhibitors & Booths Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "Frontend Contract", "FR-26 Meetings Frontend Requirements", "FR-59 Meeting Settings Frontend Requirements", "S-133 Meeting Settings Story", "S-124 Check-in Story"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-27
-tags: [frontend-requirements, frontend-requirements/ready, module/dashboard, layer/frontend]
+updated: 2026-12-28
+tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
 # Event Analytics & Reports · Frontend Requirements
 
 > Blocked by default until [[S-125 Event Analytics & Reports Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** 📨 Ready 2026-12-27, brought to the approved S-125 of 2026-12-27 (held meetings without a meeting check-in, departures and inside-now with Exit scan), for the backend's review (approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
+**Feature:** [[F-51 Event Analytics & Reports]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-125 of 2026-12-27 (held meetings without a meeting check-in, departures and inside-now with Exit scan) (earlier approved 2026-12-22 by Omar Fostok; S1–S4 first approved 2026-12-04 by khaled; S4's event with no end date, S5, S6 and S8 added) · **Story:** [[S-125 Event Analytics & Reports Story]] · **Backend Integration:** [[Event Analytics & Reports Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the organizer's analytics, leads per exhibitor, the PDF and the final report need, and whether each need is met today. The screens are Organizer · Analytics & report, Report of an ended event and Event with no end date on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard; S5, S6 and S8 have no screen drawn yet, so their sections follow the story. **Everything is a count**: no figure can be narrowed down to one person ([[D-43 An organizer sees only what the attendee gave at registration]], [[D-51 A lead is someone who connected or met]]). Nothing here exists yet.
 
@@ -116,3 +116,4 @@ Written by the **frontend** team, read by the backend: what the organizer's anal
 - 2026-12-22 · set 📨 ready again by the frontend, on Omar Fostok's word: the Dashboard's lists go to the backend, which approves them after reading; nothing in the list changed
 - 2026-12-22 · approved by khaled after the backend's review against S-125 · `/backend`
 - 2026-12-27 · set 📨 ready again by the frontend, to the approved S-125 of 2026-12-27 (decided by Omar Fostok): S6 held is a confirmed meeting whose time passed without being cancelled, no meeting check-in, shown only while Meetings is on; S8 departures by hour and inside now only while Exit scan is on, counts only; rows added; the S-125 flag cleared; waiting on the backend's review
+- 2026-12-28 · approved by khaled after the backend's review against S-125 of 2026-12-27 · the meeting counts read 0 until meetings themselves are built ([[FR-26 Meetings Frontend Requirements|FR-26]], still waiting for the backend's review) · `/backend`
