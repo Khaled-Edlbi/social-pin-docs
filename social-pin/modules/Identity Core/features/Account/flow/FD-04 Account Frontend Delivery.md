@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ Account · Frontend Delivery
 
+> ⚠ Affected by [[QF-04 Account QA Frontend]] (2026-12-29): AC-42 passes on social_pin main 1919857 against S7's new words (D-62): the find-me text and the 'Strangers can see my Core Ring' row under it; QF-04's unmet line cleared. Your AC-42 flag of 2026-12-27 and the copy deviation can be closed. For /frontend
+
 > ⚠ Affected by [[QF-04 Account QA Frontend]] (2026-12-27): AC-42 on social_pin 1b49032: the text under the find-me switch ('People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you.') lacks S7's 'only' name and photo and 'never anything I share in my Rings'; QF-04 has it in unmet. Change the text, or the PM changes S7; then /qa re-runs AC-42 (/frontend)
 
 **Feature:** [[F-01 Account]] · **Status:** Done · **Built from:** [[BI-01 Account Backend Integration]] · **Against:** [[S-01 Account Story]] · **Requirements:** [[FR-01 Account Frontend Requirements]] · **QA:** [[QF-04 Account QA Frontend]]
