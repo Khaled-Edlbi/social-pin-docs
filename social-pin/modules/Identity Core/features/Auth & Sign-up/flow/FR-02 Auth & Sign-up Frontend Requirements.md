@@ -11,36 +11,36 @@ approvedAt: 2026-11-05
 owner: "Omar Fostok"
 depends: []
 affects: []
-related: ["ND-01 Passwordless login", "D-06 Yearly rename, old name freed, case-insensitive", "FR-05 Onboarding Imports Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-37 Interests Frontend Requirements", "F-11 Rings", "S-14 Profiles & Pin Name Story", "S-87 Error Contract Story"]
+related: ["ND-01 Passwordless login", "D-06 Yearly rename, old name freed, case-insensitive", "FR-05 Onboarding Imports Frontend Requirements", "FR-07 Profiles & Pin Name Frontend Requirements", "FR-37 Interests Frontend Requirements", "F-11 Rings", "S-14 Profiles & Pin Name Story", "S-87 Error Contract Story", "S-08 Onboarding Imports Story", "S-18 Rings Story", "S-92 Interests Story", "POST /files", "PATCH /profiles/:id"]
 created: 2026-10-18
-updated: 2026-11-15
+updated: 2026-12-29
 tags: [frontend-requirements, frontend-requirements/approved, module/identity, layer/frontend]
 ---
 
 # Auth & Sign-up · Frontend Requirements
 
-> ⚠ Affected by [[S-02 Auth & Sign-up Story]] (2026-12-21): S7 One question per step (new order, Name and Pin name before the account, Step n of 9, later steps skippable, resume once then Home, View As out of sign-up) and S8 Your Pin has been created (the Pin moment during complete-registration, contact tag by sign-up method, failures back to Pin name) written; new scope, waiting on product approval; no backend change
+**Feature:** [[F-02 Auth & Sign-up]] · **Status:** Approved (accepted by the backend 2026-11-05; S7 and S8 added 2026-12-29 with no new endpoint, every row ✅) · **Story:** [[S-02 Auth & Sign-up Story]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
 
-**Feature:** [[F-02 Auth & Sign-up]] · **Status:** Approved (accepted by the backend 2026-11-05) · **Story:** [[S-02 Auth & Sign-up Story]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
-
-What the client needs from the backend for the welcome, code, Pin-name and session screens, and whether each need is met today, checked against the client's sign-up as built (2026-10-26). Everything this feature asks for exists; the one thing missing is the delivery of the code itself, which the backend papers over with `devCode` for now. Passwordless since 2026-10-15 ([[ND-01 Passwordless login]]); the client-side migration is in [[Frontend Passwordless Migration]].
+What the client needs from the backend for the welcome, code, Pin-name and session screens, and whether each need is met today, checked against the client's sign-up as built (2026-10-26; the one-question-per-step order and the Pin moment of [[S-02 Auth & Sign-up Story|S7 and S8]] since 2026-12-29). Everything this feature asks for exists; the one thing missing is the delivery of the code itself, which the backend papers over with `devCode` for now. Passwordless since 2026-10-15 ([[ND-01 Passwordless login]]); the client-side migration is in [[Frontend Passwordless Migration]].
 
 ## The sign-up flow in the client
 
-The design's sign-up is longer than this feature's screens. Each step, and the note that asks for what it needs:
+The design's sign-up is longer than this feature's screens. Since [[S-02 Auth & Sign-up Story|S7]] it asks one thing per step, counted "Step {n} of 9" after Verify. Each step, and the note that asks for what it needs:
 
 | # | Step | Calls | Asked for in |
 |---|---|---|---|
-| 1 | [[Screen Index#s01|s01]] Welcome | `POST /auth/sign-up`, or `POST /auth/login` for an existing address | this note |
-| 2 | [[Screen Index#s02|s02]] Verify | `POST /auth/verify-code` (sign-up) · `POST /auth/login/verify` (sign-in) · `POST /auth/request-code` | this note |
-| 3 | [[Screen Index#s03|s03]] Start from → an import ([[Screen Index#s03a|s03a]], [[Screen Index#s03b|s03b]], [[Screen Index#s04|s04]] → [[Screen Index#s05|s05]]) or *Fill it in myself* | none yet | [[FR-05 Onboarding Imports Frontend Requirements]] |
-| 4 | *Profile basics* (no screen id yet): full name, photo, headline, company, location | the name goes into step 5; the rest is written after it | [[FR-07 Profiles & Pin Name Frontend Requirements]] |
-| 5 | [[Screen Index#s06|s06]] Claim your Pin | `GET /profiles/pin-name/:pinName/availability` · `POST /auth/complete-registration` (creates the account) | this note |
-| 6 | [[Screen Index#s07|s07]] Interests | none yet | [[FR-37 Interests Frontend Requirements]] |
-| 7 | [[Screen Index#s08|s08]] First Ring | `GET /rings` | this note · [[F-11 Rings]] |
-| 8 | [[Screen Index#s09|s09]] Create first Ring, [[Screen Index#s10|s10]] View-as teaser | `POST /rings`, then what the Ring shows | [[F-11 Rings]], [[F-10 Ring Projection]], [[F-12 View As & Pin Views]] |
+| — | [[Screen Index#s01|s01]] Welcome | `POST /auth/sign-up`, or `POST /auth/login` for an existing address | this note |
+| — | [[Screen Index#s02|s02]] Verify | `POST /auth/verify-code` (sign-up) · `POST /auth/login/verify` (sign-in) · `POST /auth/request-code` | this note |
+| 1 | [[Screen Index#s03|s03]] How to fill your profile → an import or *Type it myself* | none yet | [[FR-05 Onboarding Imports Frontend Requirements]] ([[S-08 Onboarding Imports Story|Onboarding Imports · S9]]) |
+| 2 | Name: "What's your name?", required | none: kept on the phone for step 3 | this note (S7) |
+| 3 | [[Screen Index#s06|s06]] Pin name: "Choose your Pin name", **Create my Pin** | `GET /profiles/pin-name/:pinName/availability` · `POST /auth/complete-registration` (creates the account) | this note (S3, S7) |
+| — | Your Pin has been created (the Pin moment, no counter) | the same `complete-registration`, while it plays | this note (S8) |
+| 4–7 | Photo, Job title, Company, City: each skippable | `POST /files` (the photo), then one `PATCH /profiles/:id`; nothing for a field left empty | [[FR-07 Profiles & Pin Name Frontend Requirements]] ([[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S9]]) |
+| 8 | [[Screen Index#s07|s07]] Interests | none yet | [[FR-37 Interests Frontend Requirements]] ([[S-92 Interests Story|Interests · S1]]) |
+| 9 | First Ring: Work or Personal, one tap, or Later | `POST /rings` | [[F-11 Rings]] ([[S-18 Rings Story|Rings · S1]]) |
+| — | You're all set | none | [[F-11 Rings]] ([[S-18 Rings Story|Rings · S1]]) |
 
-Sign-in is steps 1 and 2 only, then Home.
+Nothing before **Create my Pin** writes to the server. The View-as teaser ([[Screen Index#s10|s10]]) is no longer part of sign-up; it stays on each Ring ([[F-12 View As & Pin Views]]). Birth date and the second contact are not asked at sign-up (S7). Sign-in is Welcome and Verify only, then Home.
 
 ## Per screen
 
@@ -62,9 +62,15 @@ Sign-in is steps 1 and 2 only, then Home.
 - `devCode` fills the boxes in debug and staging builds only; never kept beyond this screen.
 - Source today: `POST /auth/verify-code { destination, code, purpose: "SIGN_UP" }` → onboarding token; `POST /auth/login/verify { identifier, code }` → session; `POST /auth/request-code { destination, purpose: "SIGN_UP" | "LOGIN" }`.
 
-### [[Screen Index#s06|s06]] Claim your Pin
+### Name (step 2 of 9, S7)
 
-- The handle only: the full name is collected **before**, on *Profile basics*, and is required there; it reaches the backend as `fullName` in `complete-registration`.
+- "What's your name?" · "This is the name people will see." · FULL NAME, required, up to 120 characters · **Continue**. A name imported on step 1 is already in the field.
+- No call: the name stays on the phone and goes as `fullName` with the handle on step 3.
+
+### [[Screen Index#s06|s06]] Pin name (step 3 of 9; it was *Claim your Pin*)
+
+- "Choose your Pin name" · "People type or scan it to find you. You can change it once a year." · the field, its availability line and the "Also free:" chips · **Create my Pin**.
+- The handle only: the full name is collected **before**, on the Name step (S7), and is required there; it reaches the backend as `fullName` in `complete-registration`.
 - The `!` is a prefix, never sent; 3–30 letters, digits, `.`, `_`, checked on the client first; availability is asked 300 ms after typing stops.
 - **Suggestions are built on the client** from the person's own name and shown as chips, as [[D-06 Yearly rename, old name freed, case-insensitive]] decided; no endpoint needed. Capitals don't matter: the backend already compares names lower-cased.
 - The copy "You can change it once a year." is enforced by [[S-14 Profiles & Pin Name Story|Profiles & Pin Name · S12–S13]], not yet.
@@ -72,10 +78,26 @@ Sign-in is steps 1 and 2 only, then Home.
 - An expired onboarding token sends a new code and goes back to Verify, keeping what was typed; 409 `E_AUTH_08` (already registered) asks for a sign-in code instead.
 - Source today: `GET /profiles/pin-name/:pinName/availability` (public) → `{ pinName, available }`; `POST /auth/complete-registration { onboardingToken, pinName, fullName? }` → session, 409 `E_AUTH_08` / `E_PROFILE_02`.
 
-### [[Screen Index#s08|s08]] First Ring
+### Your Pin has been created (the Pin moment, S8)
 
-- The Pin is live; the default Ring already exists, created in the same transaction as the account. Then s09 creates a first Ring of the person's own.
-- Source today: `GET /rings` ([[BI-08 Rings Backend Integration]]); s09 uses `POST /rings` ([[F-11 Rings]]).
+- **Create my Pin** starts the moment and sends `complete-registration` while it plays (about 4 seconds): the tags of the name, `!pinname` and the address signed up with (the phone when by phone, the email when by email) drift in, sparks, the core lights with the initials, three rings form, `!pinname` types out.
+- No step counter and no back while it plays. A slow server keeps the sparks turning until the answer comes; the moment never ends before the account exists.
+- It settles on "Your Pin has been created" · "!{pinname} is yours. It's the centre of your account: everything you add is saved to it, and you choose who sees what." · **Continue** → Photo. The steps before can no longer be gone back to.
+- A failure scatters the sparks and goes back to Pin name with the reason: 409 `E_PROFILE_02` (focus on the field, "Also free:" asked again); 400 `E_AUTH_05` (the onboarding token's 15 minutes are over: a new code, back to Verify, what was typed kept); 409 `E_AUTH_08` (sign in instead). No account is half made.
+- Reduce Motion shows the final state at once, with the same words and Continue.
+- From here the Pin, with a ring filling a ninth per step, sits at the top of every step; each answer goes into it.
+- Source today: the `complete-registration` call above; no other route.
+
+### Photo, Job title, Company, City (steps 4–7 of 9, S7)
+
+- One question each, with the S7 copy; each can be skipped; Continue once something is typed or picked. A value imported on step 1 is already in its field.
+- Sent after registration, as *Profile basics* was: `POST /files` for the photo, then `PATCH /profiles/:id` (`headline` for the job title, `company`, `location`); a field left empty is not sent. A failure never undoes the account: the values stay on the phone and are sent again.
+- Source today: `POST /files`, `PATCH /profiles/:id` ([[FR-07 Profiles & Pin Name Frontend Requirements]]).
+
+### First Ring and You're all set (step 9 and the end)
+
+- The default Ring already exists, created in the same transaction as the account. Step 9 makes a first Ring of the person's own (Work or Personal, one tap, or Later), then **You're all set**; both are asked for under [[F-11 Rings]] ([[S-18 Rings Story|Rings · S1]]).
+- Source today: `POST /rings` ([[BI-08 Rings Backend Integration]]).
 
 ### [[Screen Index#s68|s68]] Me · [[Screen Index#s75|s75]] My devices
 
@@ -120,6 +142,8 @@ Removed on 2026-10-15 and not coming back: `POST /auth/reset-password`, `POST /a
 - **Refresh is serialised.** One in-flight refresh; 401 callers wait and retry once; a refused refresh (401 `E_AUTH_04`) ends the session: Welcome with "Your session has expired. Please sign in again."
 - **The identifier is sent byte-identical** to `login` and `login/verify`.
 - **Caching keys.** The session pair per device (secure storage); the onboarding token in memory only, dropped after `complete-registration`.
+- **Nothing is written before Create my Pin** (S7): Name and Pin name stay on the phone until `complete-registration`.
+- **Resume once** (S7): when the app closes after the Pin is created, the step left and what was typed are kept on the phone; the next launch opens sign-up there **once**; closed again, or past the last step, it opens Home. What was typed is sent, as above.
 
 ## Error states the UI must handle
 
@@ -131,8 +155,9 @@ Removed on 2026-10-15 and not coming back: `POST /auth/reset-password`, `POST /a
 | 429 | `E_AUTH_06` | boxes locked, "Send a new code" |
 | 403 | `E_AUTH_03` | on `login/verify`: "This account isn't active" + Start sign-up again |
 | 401 | `E_AUTH_03` | on any other call: signed out to Welcome with "This account can't sign in right now…" (lights up with [[S-87 Error Contract Story|Error Contract · S4–S8]]; until then the refused refresh ends the session) |
-| 409 | `E_AUTH_08` | "Sign-up already completed": a sign-in code is sent instead |
-| 409 | `E_PROFILE_02` | the handle shows as taken |
+| 400 | `E_AUTH_05` | on `complete-registration` (the Pin moment): the sparks scatter, a new code is sent, Verify, what was typed kept |
+| 409 | `E_AUTH_08` | "Sign-up already completed": the sparks scatter, a sign-in code is sent instead |
+| 409 | `E_PROFILE_02` | the sparks scatter, back to Pin name: "That Pin name was just taken", focus on the field, "Also free:" asked again |
 | 401 | `E_AUTH_04` | Welcome, "Your session has expired. Please sign in again." |
 
 `E_AUTH_02` and `E_USER_04` are retired and never returned. Until [[S-87 Error Contract Story|Error Contract · S4–S8]] ships the body carries no `ErrorCode`; the client branches on status and endpoint.
@@ -145,3 +170,4 @@ Removed on 2026-10-15 and not coming back: `POST /auth/reset-password`, `POST /a
 ## Log
 
 - 2026-11-15 · s06 availability debounce corrected to 300 ms, as the app has asked it since `f9c19e3` ([[FD-05 Auth & Sign-up Frontend Delivery]]); no endpoint changed
+- 2026-12-29 · `tickets/frontend/M-01-identity/F-02-auth/FR-02-s7-s8` · [[S-02 Auth & Sign-up Story|S-02 S7 and S8]]: the sign-up flow table in the one-question-per-step order (Step n of 9, Name before Pin name, Photo to City skippable, View As out); new sections Name, Pin name, the Pin moment, Photo to City, First Ring and You're all set; behaviour (nothing written before Create my Pin, resume once); the moment's three failures in the error table. No new endpoint, every row ✅, so the list stays approved. The S-02 flag of 2026-12-21 cleared

@@ -17,6 +17,8 @@ tags: [story, story/approved, module/identity, layer/business]
 
 # Auth & Sign-up · User Story
 
+> ⚠ Affected by [[FD-05 Auth & Sign-up Frontend Delivery]] (2026-12-29): social_pin main 63f37ff shipped S7 and S8, with two differences: the Pin sits at the top from the Name step (S7 says after it is created), and 'Also free:' is not asked again after a 409 E_PROFILE_02 during the Pin moment (S8 says refreshed; pending on FD-05). Keep S7's wording, or take the Pin from Name? For /pm
+
 **Feature:** [[F-02 Auth & Sign-up]] · **Status:** Approved 2026-12-21 by Omar Fostok (S7, S8 added; S1–S6 fulfilled 2026-11-23, approved 2026-10-25 by khaled, QB-05 and QF-05 passing) · **Frontend Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
 
 A person arrives with nothing but an email address or a phone number and leaves with a working identity: an active account, a Pin name, a default Ring and its projection. Coming back later costs them one code, never a password. The welcome screen's promise, *"We send a one-time code. No password to remember"*, is the whole contract ([[ND-01 Passwordless login]], decided 2026-10-15).

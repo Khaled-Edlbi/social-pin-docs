@@ -19,6 +19,8 @@ tags: [qa-frontend, qa-frontend/passing, module/identity, layer/qa]
 
 # 🧪 Auth & Sign-up · QA Frontend
 
+> ⚠ Affected by [[FD-05 Auth & Sign-up Frontend Delivery]] (2026-12-29): social_pin main 63f37ff shipped S-02 S7 (one question per step, Step n of 9, Name before Pin name, Photo to City skippable and sent together when City is left, resume once then Home, View As out of sign-up) and S8 (the Pin moment during complete-registration, the contact tag by sign-up method, the three failures back to the form, Reduce Motion). Deviations in FD-05: the Pin shows from the Name step; 'Also free:' is not asked again after E_PROFILE_02 (pending). Rows to add and run. For /qa
+
 **Feature:** [[F-02 Auth & Sign-up]] · **Verifies:** [[FD-05 Auth & Sign-up Frontend Delivery]] against [[S-02 Auth & Sign-up Story]] · **Verdict:** ✅ Passing · 2026-11-23 · `social_pin` `778d9b4` · all 85 rows pass; B-18 to B-22 closed
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Frontend Delivery and goes in `pending`, and leaves the story alone.
