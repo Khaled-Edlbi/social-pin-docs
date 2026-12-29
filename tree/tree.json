@@ -21027,11 +21027,6 @@
       "to": "backend-delivery:view-as"
     },
     {
-      "from": "qa-frontend:account",
-      "kind": "pending",
-      "to": "frontend-delivery:account"
-    },
-    {
       "from": "qa-frontend:discover-hub",
       "kind": "pending",
       "to": "task:B-30"
@@ -149076,6 +149071,11 @@
       "to": "feature:badge-qr"
     },
     {
+      "from": "qa-frontend:account",
+      "kind": "wikilink",
+      "to": "decision:D-62"
+    },
+    {
       "from": "qa-frontend:companies",
       "kind": "wikilink",
       "to": "feature:exhibitor"
@@ -171396,8 +171396,7 @@
         "decided": 1,
         "delivered": 2,
         "done": 9,
-        "failing": 1,
-        "passing": 1,
+        "passing": 2,
         "verified": 1
       },
       "scope": null,
@@ -189237,12 +189236,11 @@
         "delivered": 16,
         "done": 45,
         "draft": 2,
-        "failing": 1,
         "in-progress": 12,
         "missing": 14,
         "needs-decision": 1,
         "partial": 7,
-        "passing": 12,
+        "passing": 13,
         "verified": 16
       },
       "scope": null,
@@ -203488,7 +203486,7 @@
       "depends": [
         "frontend-delivery:account"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "account",
       "foundOn": null,
@@ -203655,24 +203653,18 @@
         "s11",
         "s70"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, not test code. status: passing or failing after a run; the verdict tells the PM whether the…",
       "tags": [
         "qa-frontend",
-        "qa-frontend/failing",
+        "qa-frontend/passing",
         "module/identity",
         "layer/qa"
       ],
       "task": null,
       "title": "QF-04 Account QA Frontend",
-      "unmet": [
-        {
-          "person": null,
-          "text": "S7 · the story says the text under the find-me switch tells that a stranger sees only my account name and photo and a Connect button, never anything I share in my Rings; the build (social_pin 1b49032) says 'People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you.', without 'only' and without 'never anything I share in my Rings' (AC-42)",
-          "to": "frontend-delivery:account"
-        }
-      ],
-      "updated": "2026-12-27"
+      "unmet": [],
+      "updated": "2026-12-29"
     },
     "qa-frontend:activities": {
       "affects": [],
@@ -207334,12 +207326,12 @@
         "delivered": 25,
         "done": 63,
         "draft": 18,
-        "failing": 3,
+        "failing": 2,
         "in-progress": 72,
         "missing": 161,
         "needs-decision": 1,
         "partial": 31,
-        "passing": 23,
+        "passing": 24,
         "ready": 1,
         "reference": 32,
         "todo": 7,

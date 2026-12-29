@@ -3,7 +3,7 @@ id: QF-04
 type: qa-frontend
 module: identity
 feature: account
-status: failing
+status: passing
 scope: feature
 screens: [s68, s01, s11, s70]
 owner: "Omar Fostok"
@@ -11,17 +11,15 @@ depends: ["FD-04 Account Frontend Delivery"]
 affects: []
 related: ["S-01 Account Story", "BI-01 Account Backend Integration", "FR-01 Account Frontend Requirements", "QB-04 Account QA Backend", "BI-02 Auth & Sign-up Backend Integration", "S-87 Error Contract Story", "S-117 Operator Panel Story", "D-20 The changed address still signs in, the words are corrected", "B-01 An unverified changed email still signs in", "B-02 Deleted account answers 401, not the documented 404 E_USER_01", "B-23 A deleted account opened cold lands on Home, not Welcome", "B-24 A suspended account stays signed in when the account read says SUSPENDED", "B-25 The change sheet doesn't focus the field after a taken error", "B-26 The delete sheet doesn't say every Ring, projection and session goes", "B-27 Opening the phone sheet throws an invisible semantics node error", "GET /users/me", "PATCH /users/me", "DELETE /users/me", "GET /profiles", "PATCH /profiles/:id", E_USER_01, E_USER_02, E_USER_03, E_AUTH_03, E_AUTH_04]
 pending: []
-unmet: ["[[FD-04 Account Frontend Delivery]]: S7 · the story says the text under the find-me switch tells that a stranger sees only my account name and photo and a Connect button, never anything I share in my Rings; the build (social_pin 1b49032) says 'People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you.', without 'only' and without 'never anything I share in my Rings' (AC-42)"]
+unmet: []
 created: 2026-10-26
-updated: 2026-12-27
-tags: [qa-frontend, qa-frontend/failing, module/identity, layer/qa]
+updated: 2026-12-29
+tags: [qa-frontend, qa-frontend/passing, module/identity, layer/qa]
 ---
 
 # 🧪 Account · QA Frontend
 
-> ⚠ Affected by [[S-01 Account Story]] (2026-12-29): S7's second criterion now follows D-62: under the find-me switch, a stranger sees my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring'. Re-check AC-42 against the new words; its unmet line was written against the old ones. For /qa
-
-**Feature:** [[F-01 Account]] · **Verifies:** [[FD-04 Account Frontend Delivery]] against [[S-01 Account Story]] · **Verdict:** ❌ Failing · 2026-12-27 · `social_pin` `1b49032` · AC-41 to AC-48 all run and every case passes; AC-42's text under the find-me switch differs from S7 (`unmet`). Earlier that day on `036ce8e`: 4 of 8 run. Before: 2026-11-09 · `0aaca9e` · 36 of 36 tests, every row run (the first run that day, on `b646053`, was 31 of 36: B-23 to B-27, all closed)
+**Feature:** [[F-01 Account]] · **Verifies:** [[FD-04 Account Frontend Delivery]] against [[S-01 Account Story]] · **Verdict:** ✅ Passing · 2026-12-29 · `social_pin` `1919857` · AC-42 re-checked against S7's new words ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]): the Patrol case and the screen both match; nothing pending or unmet. 2026-12-27 on `1b49032`: AC-41 to AC-48 all run, AC-42 failing against S7's old words. Earlier that day on `036ce8e`: 4 of 8 run. Before: 2026-11-09 · `0aaca9e` · 36 of 36 tests, every row run (the first run that day, on `b646053`, was 31 of 36: B-23 to B-27, all closed)
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil goes in `unmet`; a part built as asked that breaks is a bug, named in `pending`.
 
@@ -116,7 +114,7 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 | # | Story | Steps | Expected | Run | Was | Checked |
 |---|---|---|---|---|---|---|
 | AC-41 | S7 | An account that never set it → Me → Privacy | The switch is **on** | F | — | ✅ through DS-11: the first move sends `findableByPinName: false` |
-| AC-42 | S7 | Privacy → scroll to PEOPLE | Under **PEOPLE**, "Let people find me by Pin name"; under it, that a stranger sees only my name and photo and a Connect button, never anything I share in my Rings | F | — | ❌ on `1b49032`, the text only: **PEOPLE** sits above the switch and the label reads "Let people find me by Pin name" ✅; the text under it reads "People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you." "Can send a request" stands for the Connect button, but it never says **only** name and photo, nor **never anything I share in my Rings** (in `unmet`). The case passes because it checks the app's own copy, not the story's words |
+| AC-42 | S7 | Privacy → scroll to PEOPLE | Under **PEOPLE**, "Let people find me by Pin name"; under it, what a stranger sees: my name and photo and a Connect button, and my Core Ring too unless I turn off "Strangers can see my Core Ring" ([[D-62 Signed-in people may open a stranger's Core Ring\|D-62]]) | F | — | ✅ on `1919857` (2026-12-29): the Patrol case passes (**PEOPLE** above the switch, the label, and "People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you."; "can send a request" stands for the Connect button); on screen, signed in as the QA account on the dev API, the next row is "Strangers can see my Core Ring" with "Signed-in people you're not connected with can open your Core Ring from search. Turned off, they see only your name and photo.", on by default. The Patrol case does not check that row yet. Before: ❌ on `1b49032` against S7's old words (the Core Ring switch came in `62d659e`) |
 | AC-43 | S7 | Move the switch off | Saves at once: one `PATCH /users/me { findableByPinName: false }`, the server's value is off | F | — | ✅ DS-11 |
 | AC-44 | S7 | Move it back on; the save answers 500 | "Couldn't save that. Try again."; the server's value stays off | F | — | ✅ DS-11 (the message and the request are checked; the switch's own position is not read by the test) |
 | AC-45 | S7 | Account A turns it off; account B, not in A's Rings, searches part of A's Pin name in Discover | A is not in B's results, at once; with it on, A is | R | — | ✅ on `1b49032` (dev API): found with it on; not found searched straight after it went off; found again when back on |
@@ -184,6 +182,11 @@ flowchart LR
 
 ## Verdict
 
+- **Run on: 2026-12-29** · build: `social_pin` `main` @ `1919857` (has `62d659e`, the "Strangers can see my Core Ring" switch; only `devtools_options.yaml` untracked), Android emulator `emulator-5554`, flavor `development` · result: ✅ **passing**: AC-42 matches S7's new words (D-62); the `unmet` line to FD-04 cleared.
+  - `patrol_test/fake/account_test.dart` with `ONLY=AC-42`: ✅ 1 of 1 (7 m 28 s with the build; the other 28 skipped).
+  - On screen: the development app (`flutter run --flavor development --dart-define-from-file=config/development.json`), signed in as the QA account on the dev API, Me › Privacy: under **PEOPLE**, "Let people find me by Pin name" with the text above, then "Strangers can see my Core Ring" with "Signed-in people you're not connected with can open your Core Ring from search. Turned off, they see only your name and photo.", both on by default, then Blocked people.
+  - The Patrol case checks the find-me row only; the Core Ring row was checked on screen, not by a case.
+  - Not re-checked against `1b49032`, as first asked: that build has no Core Ring switch (it came in `62d659e`), so the run moved to main on Omar Fostok's word.
 - **Run on: 2026-12-27 (second run)** · build: `social_pin` `main` @ `1b49032` (the new Patrol cases on top of `036ce8e`; the uncommitted Photo library work still in the tree, it doesn't touch Account), Android emulator `emulator-5554`, flavor `development`, `ONLY=AC-42+AC-45+AC-46+AC-47+AC-48` · result: ❌ **failing on one story part**: all 5 cases pass, but AC-42's text differs from S7 (in `unmet`).
   - `patrol_test/fake/account_test.dart`: AC-42, AC-47, AC-48 ✅, 3 of 3 (3 m 42 s; the other 26 skipped by `ONLY`).
   - `patrol_test/real/account_test.dart` (dev API, `--dart-define-from-file=config/development.json`): AC-45, AC-46 ✅, 2 of 2 (2 m 34 s). A first try without that file stopped before the app at "No host specified in URI /auth/login", a fault of the run's command, not the app; re-run at once with it.
@@ -218,3 +221,5 @@ flowchart LR
 - 2026-12-27 · AC-41 to AC-48 added (S7 find-me switch; S4 a 404 E_USER_01 on any route) and run on social_pin main 036ce8e, emulator-5554: DS-11 ✅ (AC-41, AC-43, AC-44), token_refresh_test 21 of 21 (unit, backs AC-47 and AC-48); AC-42, AC-45 to AC-48 not run, no test case yet, in `pending` for /frontend; no row failed, no bug filed; stays passing, Partial · `/qa`
 - 2026-12-27 · AC-42, AC-45 to AC-48 run on social_pin main 1b49032 (the new Patrol cases), emulator-5554: 5 of 5 cases pass (fake 3, dev API 2); `pending` cleared; AC-42's text under the find-me switch lacks S7's 'only' and 'never anything I share in my Rings', so one `unmet` line to FD-04 and the note set failing; flagged [[FD-04 Account Frontend Delivery]] · `/qa`
 - 2026-12-27 · flagged [[FD-04 Account Frontend Delivery]]: AC-42 on social_pin 1b49032: the text under the find-me switch ('People who aren't connected with you see your name and photo in Discover, and can send a request. Off: only people in your Rings find you.') lacks S7's 'only' name and photo and 'never anything I share in my Rings'; QF-04 has it in unmet. Change the text, or the PM changes S7; then /qa re-runs AC-42 (/frontend)
+- 2026-12-29 · AC-42's expected brought to S7's new words (D-62) and re-checked on social_pin main 1919857, emulator-5554: the Patrol case passes, and on screen the 'Strangers can see my Core Ring' row sits right under the find-me switch with its text; the `unmet` line to FD-04 cleared, the note set passing, nothing pending; the S-01 flag of 2026-12-29 cleared. Run on 1919857, not 1b49032, which has no Core Ring switch · `/qa`
+- 2026-12-29 · flagged [[FD-04 Account Frontend Delivery]]: AC-42 passes on social_pin main 1919857 against S7's new words (D-62): the find-me text and the 'Strangers can see my Core Ring' row under it; QF-04's unmet line cleared. Your AC-42 flag of 2026-12-27 and the copy deviation can be closed. For /frontend
