@@ -11,7 +11,7 @@ approvedAt: 2026-11-09
 owner: "Omar Fostok"
 related: ["ND-20 Whether an unverified new address may sign in", "D-20 The changed address still signs in, the words are corrected", "B-01 An unverified changed email still signs in", "FD-04 Account Frontend Delivery", "QF-04 Account QA Frontend", "F-07 Profiles & Pin Name", "D-41 Discover searches people by part of their Pin name", "S-42 Discover Hub & Search Story"]
 created: 2026-10-18
-updated: 2026-12-27
+updated: 2026-12-29
 tags: [story, story/approved, module/identity, layer/business]
 ---
 
@@ -106,7 +106,7 @@ Acceptance criteria:
 
 Acceptance criteria:
 - [ ] On the Privacy screen, under **PEOPLE**, a switch "Let people find me by Pin name", **on by default**.
-- [ ] Under it, what a stranger sees: only my account name and photo from sign-up, and a Connect button; never anything I share in my Rings.
+- [ ] Under it, what a stranger sees: my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring' ([[D-62 Signed-in people may open a stranger's Core Ring|D-62]]).
 - [ ] **Off:** only people already in my Rings find me in Discover, and I disappear from new searches at once. Blocked people never find me, whichever way it is set.
 - [ ] Moving the switch saves at once; if the save fails, it goes back and says so.
 - [ ] Not available yet: the account has no such setting. The route to read and save it is proposed in [[FR-19 Discover Hub & Search Frontend Requirements|FR-19]] (`findableByPinName` on `GET` / `PATCH /users/me`).
@@ -136,3 +136,5 @@ Acceptance criteria:
 - 2026-11-12 · flagged [[FD-04 Account Frontend Delivery]] and [[FR-01 Account Frontend Requirements]]: the slim Me layout (S1, S5)
 - 2026-11-17 · `tickets/pm/M-04-discovery/F-19-discover-hub/S-42-open-questions` · S7 added: "Let people find me by Pin name" under PEOPLE on the Privacy screen, on by default, with what a stranger sees; off, only people in my Rings find me, at once (D-41, decided by Omar Fostok 2026-11-17; S-42 Q3). S1's Privacy line and "no user search" brought to it. New scope on a fulfilled story; status kept until Omar Fostok says. Cleared the D-41 and S-42 flags
 - 2026-12-27 · `docs/qa/M-01-identity/F-01-account/QF-04-s7-s4-rows` · moved from verified back to approved on Omar Fostok's word: S7 (new scope since 2026-11-17) and the S4 404 on any route are not fully checked; QF-04's run on social_pin 036ce8e left AC-42 and AC-45 to AC-48 not run (pending). approvedBy / approvedAt kept (2026-11-09). The two FD-04 flags of 2026-12-27 stay for the S7 and S4 update · `/pm`
+- 2026-12-29 · `tickets/pm/M-01-identity/F-01-account/S-01-s7-d62` · S7's second criterion follows [[D-62 Signed-in people may open a stranger's Core Ring|D-62]] (decided by Omar Fostok 2026-12-21), on Omar Fostok's word: a stranger sees my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring'; "only … never anything I share in my Rings" removed. Status kept (approved). Flagged [[QF-04 Account QA Frontend]] to re-check AC-42 · `/pm`
+- 2026-12-29 · flagged [[QF-04 Account QA Frontend]]: S7's second criterion now follows D-62: under the find-me switch, a stranger sees my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring'. Re-check AC-42 against the new words; its unmet line was written against the old ones. For /qa

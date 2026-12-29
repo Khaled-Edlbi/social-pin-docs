@@ -19,6 +19,8 @@ tags: [qa-frontend, qa-frontend/failing, module/identity, layer/qa]
 
 # 🧪 Account · QA Frontend
 
+> ⚠ Affected by [[S-01 Account Story]] (2026-12-29): S7's second criterion now follows D-62: under the find-me switch, a stranger sees my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring'. Re-check AC-42 against the new words; its unmet line was written against the old ones. For /qa
+
 **Feature:** [[F-01 Account]] · **Verifies:** [[FD-04 Account Frontend Delivery]] against [[S-01 Account Story]] · **Verdict:** ❌ Failing · 2026-12-27 · `social_pin` `1b49032` · AC-41 to AC-48 all run and every case passes; AC-42's text under the find-me switch differs from S7 (`unmet`). Earlier that day on `036ce8e`: 4 of 8 run. Before: 2026-11-09 · `0aaca9e` · 36 of 36 tests, every row run (the first run that day, on `b646053`, was 31 of 36: B-23 to B-27, all closed)
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil goes in `unmet`; a part built as asked that breaks is a bug, named in `pending`.
