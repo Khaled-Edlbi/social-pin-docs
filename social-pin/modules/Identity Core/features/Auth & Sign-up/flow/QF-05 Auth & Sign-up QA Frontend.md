@@ -19,6 +19,8 @@ tags: [qa-frontend, qa-frontend/failing, module/identity, layer/qa]
 
 # 🧪 Auth & Sign-up · QA Frontend
 
+> ⚠ Affected by [[FD-05 Auth & Sign-up Frontend Delivery]] (2026-12-29): social_pin main ddfa2b2 (not pushed yet) fixes what the 1919857 run found: AU-94 the launch after the resume sends what was typed; AU-96 the Pin shows from Photo; AU-101 'Also free:' asked again after E_PROFILE_02; B-37 Sign out clears the tab bar (ready). The Patrol cases AU-27, AU-29, AU-36, AU-48/51 and AU-79 now walk the S7/S8 flow. Re-run these, the six sign-out rows, and B-37. For /qa
+
 **Feature:** [[F-02 Auth & Sign-up]] · **Verifies:** [[FD-05 Auth & Sign-up Frontend Delivery]] against [[S-02 Auth & Sign-up Story]] · **Verdict:** ❌ Failing · 2026-12-29 · `social_pin` `main` @ `1919857` · S7 and S8 added (AU-86 to AU-106): three story parts unmet (AU-94, AU-96, AU-101); of the 85 earlier rows re-run, six fail on [[B-37 Sign out on Me sits under the tab bar|B-37]] and four Patrol cases are out of date with the new flow (pending). Before: 2026-11-23 · `778d9b4` · all 85 rows pass
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Frontend Delivery and goes in `pending`, and leaves the story alone.

@@ -3,7 +3,7 @@ id: B-37
 type: bug
 module: identity
 feature: auth
-status: todo
+status: ready
 priority: high
 effort: S
 foundOn: "FD-05 Auth & Sign-up Frontend Delivery"
@@ -14,12 +14,12 @@ related: ["FD-05 Auth & Sign-up Frontend Delivery", "QF-05 Auth & Sign-up QA Fro
 pending: []
 created: 2026-12-29
 updated: 2026-12-29
-tags: [bug, bug/todo, module/identity, priority/high]
+tags: [bug, bug/ready, module/identity, priority/high]
 ---
 
-# ⬜ B-37 · Sign out on Me sits under the tab bar
+# 📨 B-37 · Sign out on Me sits under the tab bar
 
-**Found against:** [[FD-05 Auth & Sign-up Frontend Delivery]] · **Feature:** [[F-02 Auth & Sign-up]] · **Status:** To do · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[FD-05 Auth & Sign-up Frontend Delivery]] · **Feature:** [[F-02 Auth & Sign-up]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QF-05 Auth & Sign-up QA Frontend]] AU-42, AU-43, AU-46, AU-47, AU-83 and AU-84, on build `social_pin` `main` @ `1919857` (2026-12-29), emulator Medium_Phone, `development` flavor.
 
