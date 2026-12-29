@@ -3,7 +3,7 @@ id: S-01
 type: story
 module: identity
 feature: account
-status: approved
+status: verified
 scope: feature
 screens: [s68]
 approvedBy: "Omar Fostok"
@@ -12,7 +12,7 @@ owner: "Omar Fostok"
 related: ["ND-20 Whether an unverified new address may sign in", "D-20 The changed address still signs in, the words are corrected", "B-01 An unverified changed email still signs in", "FD-04 Account Frontend Delivery", "QF-04 Account QA Frontend", "F-07 Profiles & Pin Name", "D-41 Discover searches people by part of their Pin name", "S-42 Discover Hub & Search Story"]
 created: 2026-10-18
 updated: 2026-12-29
-tags: [story, story/approved, module/identity, layer/business]
+tags: [story, story/verified, module/identity, layer/business]
 ---
 
 # Account · User Story
@@ -23,7 +23,7 @@ tags: [story, story/approved, module/identity, layer/business]
 
 > ⚠ Affected by [[BD-01 Account Backend Delivery]] (2026-11-09): S4 says deleting an account makes every Ring, projection and session go; DELETE /users/me (backend local main ebdca36) ends the sessions and, since D-25, the connections, requests and blocks, but leaves the account's Rings, memberships and badge codes untouched: a badge code issued before the deletion still opens the card (GET /views/qr/:token) until it expires. Written down as a gap in BD-01 and BD-18; nothing decided
 
-**Feature:** [[F-01 Account]] · **Status:** Approved, back from fulfilled 2026-12-27 on Omar Fostok's word: S7 (new scope since 2026-11-17) and the S4 404 rows (AC-41 to AC-48) are not fully checked in [[QF-04 Account QA Frontend|QF-04]]; S1–S6 were fulfilled 2026-11-09 (approved 2026-11-09 by Omar Fostok; QB-04 and QF-04 passing then) · **Frontend Requirements:** [[FR-01 Account Frontend Requirements]] · **Backend Integration:** [[BI-01 Account Backend Integration]]
+**Feature:** [[F-01 Account]] · **Status:** Fulfilled 2026-12-29 on Omar Fostok's word: [[QB-04 Account QA Backend|QB-04]] and [[QF-04 Account QA Frontend|QF-04]] passing (QF-04 on social_pin 1919857, S7 and the S4 404 rows AC-41 to AC-48 included), nothing pending or unmet, no bug open on F-01 (approved 2026-11-09 by Omar Fostok; first fulfilled 2026-11-09, back to approved 2026-12-27 for S7 and the S4 404 rows) · **Frontend Requirements:** [[FR-01 Account Frontend Requirements]] · **Backend Integration:** [[BI-01 Account Backend Integration]]
 
 A signed-in person opens Me to check which email and phone their account is on, to change one of them, and, rarely, to leave. The account is the thin layer under the profile: it holds the sign-in identity, the verified state of each destination and the Free / Pro type. Everything that describes the person (name, photo, bio) lives on the profile and on Ring projections, so the Me header is composed from three sources, never fetched from one.
 
@@ -138,3 +138,4 @@ Acceptance criteria:
 - 2026-12-27 · `docs/qa/M-01-identity/F-01-account/QF-04-s7-s4-rows` · moved from verified back to approved on Omar Fostok's word: S7 (new scope since 2026-11-17) and the S4 404 on any route are not fully checked; QF-04's run on social_pin 036ce8e left AC-42 and AC-45 to AC-48 not run (pending). approvedBy / approvedAt kept (2026-11-09). The two FD-04 flags of 2026-12-27 stay for the S7 and S4 update · `/pm`
 - 2026-12-29 · `tickets/pm/M-01-identity/F-01-account/S-01-s7-d62` · S7's second criterion follows [[D-62 Signed-in people may open a stranger's Core Ring|D-62]] (decided by Omar Fostok 2026-12-21), on Omar Fostok's word: a stranger sees my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring'; "only … never anything I share in my Rings" removed. Status kept (approved). Flagged [[QF-04 Account QA Frontend]] to re-check AC-42 · `/pm`
 - 2026-12-29 · flagged [[QF-04 Account QA Frontend]]: S7's second criterion now follows D-62: under the find-me switch, a stranger sees my name and photo and a Connect button, and my Core Ring too unless I turn off 'Strangers can see my Core Ring'. Re-check AC-42 against the new words; its unmet line was written against the old ones. For /qa
+- 2026-12-29 · `tickets/pm/M-01-identity/F-01-account/S-01-fulfil` · fulfilled (verified) on Omar Fostok's word: QB-04 passing; QF-04 passing on social_pin main 1919857 (AC-42 re-checked against S7's new words, the Patrol case and the screen); both with nothing pending or unmet; no bug open on F-01. The two FD-04 flags of 2026-12-27 (S7's 'Not available yet' line, the S4 404 rule) still stand for a later edit · `/pm`
