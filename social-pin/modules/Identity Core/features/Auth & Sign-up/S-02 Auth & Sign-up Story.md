@@ -3,7 +3,7 @@ id: S-02
 type: story
 module: identity
 feature: auth
-status: approved
+status: verified
 scope: feature
 screens: [s01, s02, s03, s06, s07, s08, s68, s75]
 approvedBy: "Omar Fostok"
@@ -11,19 +11,13 @@ approvedAt: 2026-12-21
 owner: "Omar Fostok"
 related: ["D-06 Yearly rename, old name freed, case-insensitive", "D-01 Code-only login", "FR-02 Auth & Sign-up Frontend Requirements", "F-05 Onboarding Imports", "F-37 Interests", "S-14 Profiles & Pin Name Story", "S-08 Onboarding Imports Story", "S-18 Rings Story", "S-92 Interests Story", "S-19 View As & Pin Views Story"]
 created: 2026-10-18
-updated: 2026-12-21
-tags: [story, story/approved, module/identity, layer/business]
+updated: 2026-12-29
+tags: [story, story/verified, module/identity, layer/business]
 ---
 
 # Auth & Sign-up · User Story
 
-> ⚠ Affected by [[QF-05 Auth & Sign-up QA Frontend]] (2026-12-29): QF-05 passes on social_pin main ddfa2b2 (local), all 106 rows, AU-86 to AU-106 for S7 and S8 included; nothing pending or unmet; B-37 closed (fixed). On the frontend side S-02 is ready to fulfil once ddfa2b2 is on origin; check QB-05 and the open bugs on F-02 too. For /pm
-
-> ⚠ Affected by [[QF-05 Auth & Sign-up QA Frontend]] (2026-12-29): QF-05 checked S7 and S8 on social_pin main 1919857 (AU-86 to AU-106). Three parts are unmet to FD-05 (AU-94, AU-96, AU-101) and B-37 is open, so S-02 can't be fulfilled yet. For /pm
-
-> ⚠ Affected by [[FD-05 Auth & Sign-up Frontend Delivery]] (2026-12-29): social_pin main 63f37ff shipped S7 and S8, with two differences: the Pin sits at the top from the Name step (S7 says after it is created), and 'Also free:' is not asked again after a 409 E_PROFILE_02 during the Pin moment (S8 says refreshed; pending on FD-05). Keep S7's wording, or take the Pin from Name? For /pm
-
-**Feature:** [[F-02 Auth & Sign-up]] · **Status:** Approved 2026-12-21 by Omar Fostok (S7, S8 added; S1–S6 fulfilled 2026-11-23, approved 2026-10-25 by khaled, QB-05 and QF-05 passing) · **Frontend Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
+**Feature:** [[F-02 Auth & Sign-up]] · **Status:** Fulfilled 2026-12-29 on Omar Fostok's word (S1–S8; [[QF-05 Auth & Sign-up QA Frontend|QF-05]] passing on `social_pin` `main` @ `ddfa2b2`, all 106 rows, and [[QB-05 Auth & Sign-up QA Backend|QB-05]] passing, nothing pending or unmet, no open bug on F-02; `ddfa2b2` was on the local `main` only that day, origin at `1919857`. S7, S8 approved 2026-12-21 by Omar Fostok; S1–S6 fulfilled 2026-11-23, approved 2026-10-25 by khaled) · **Frontend Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
 
 A person arrives with nothing but an email address or a phone number and leaves with a working identity: an active account, a Pin name, a default Ring and its projection. Coming back later costs them one code, never a password. The welcome screen's promise, *"We send a one-time code. No password to remember"*, is the whole contract ([[ND-01 Passwordless login]], decided 2026-10-15).
 
@@ -169,3 +163,7 @@ Acceptance criteria:
   - QB-05's (2026-10-27): settled by [[D-30 The fifth wrong code try locks the code|D-30]], where the fifth wrong try itself answers 429 `E_AUTH_06`, as S2 says (QF-05 AU-16).
 - 2026-12-21 · `tickets/pm/M-01-identity/F-02-auth/S-02-sign-up-round` · the sign-up round (APP_READY_PLAN "Sign-up round", design v2): **S7 One question per step** (the new order, Name and Pin name before the account, "Step n of 9", every later step skippable, resume once then Home, no birth date or second contact, View As out of sign-up) and **S8 Your Pin has been created** (the Pin moment during `complete-registration`, the contact tag by sign-up method, failures back to Pin name, Reduce Motion). S3, S4, the persona line and States and motion follow. New scope, waiting on product approval; no backend change
 - 2026-12-21 · flagged [[FR-02 Auth & Sign-up Frontend Requirements]]: S7 One question per step (new order, Name and Pin name before the account, Step n of 9, later steps skippable, resume once then Home, View As out of sign-up) and S8 Your Pin has been created (the Pin moment during complete-registration, contact tag by sign-up method, failures back to Pin name) written; new scope, waiting on product approval; no backend change
+- 2026-12-29 · `tickets/pm/M-01-identity/F-02-auth/S-02-fulfil` · **fulfilled** on Omar Fostok's word: [[QF-05 Auth & Sign-up QA Frontend]] passing on `social_pin` `main` @ `ddfa2b2` (all 106 rows, AU-86 to AU-106 for S7 and S8; local commit, origin at `1919857` that day) and [[QB-05 Auth & Sign-up QA Backend]] passing, nothing pending or unmet; [[B-37 Sign out on Me sits under the tab bar|B-37]] closed (fixed), no F-02 bug open. Three flags cleared:
+  - QF-05's (2026-12-29, the `1919857` run): AU-94, AU-96, AU-101 fulfilled on `ddfa2b2`, B-37 closed;
+  - FD-05's (2026-12-29, "keep S7's wording, or take the Pin from Name?"): S7's wording kept; `ddfa2b2` shows the Pin from Photo and asks "Also free:" again after `E_PROFILE_02`, as S7 and S8 say;
+  - QF-05's (2026-12-29, the `ddfa2b2` run): the report this fulfilment acts on.
