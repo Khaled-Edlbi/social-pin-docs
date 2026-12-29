@@ -12632,7 +12632,7 @@
     },
     "concepts": 624,
     "decisions": 77,
-    "edges": 18051,
+    "edges": 18049,
     "features": 60,
     "layerNotes": 257,
     "modules": 9,
@@ -21035,16 +21035,6 @@
       "from": "qa-backend:view-as",
       "kind": "pending",
       "to": "backend-delivery:view-as"
-    },
-    {
-      "from": "qa-frontend:auth",
-      "kind": "pending",
-      "to": "frontend-delivery:auth"
-    },
-    {
-      "from": "qa-frontend:auth",
-      "kind": "pending",
-      "to": "task:B-37"
     },
     {
       "from": "qa-frontend:discover-hub",
@@ -172477,10 +172467,8 @@
         "approved": 1,
         "decided": 2,
         "delivered": 2,
-        "done": 11,
-        "failing": 1,
-        "passing": 1,
-        "ready": 1,
+        "done": 12,
+        "passing": 2,
         "verified": 2
       },
       "scope": null,
@@ -177696,9 +177684,7 @@
       "labels": [],
       "layer": "frontend",
       "module": "identity",
-      "openBugs": [
-        "task:B-37"
-      ],
+      "openBugs": [],
       "parentTask": null,
       "parents": [
         "feature:auth"
@@ -189977,15 +189963,13 @@
         "current": 2,
         "decided": 15,
         "delivered": 16,
-        "done": 46,
+        "done": 47,
         "draft": 2,
-        "failing": 1,
         "in-progress": 11,
         "missing": 14,
         "needs-decision": 1,
         "partial": 7,
-        "passing": 12,
-        "ready": 1,
+        "passing": 13,
         "verified": 17
       },
       "scope": null,
@@ -204625,7 +204609,7 @@
       "depends": [
         "frontend-delivery:auth"
       ],
-      "effectiveStatus": "failing",
+      "effectiveStatus": "passing",
       "effort": null,
       "feature": "auth",
       "foundOn": null,
@@ -204646,18 +204630,7 @@
         "feature:auth"
       ],
       "path": "social-pin/modules/Identity Core/features/Auth & Sign-up/flow/QF-05 Auth & Sign-up QA Frontend.md",
-      "pending": [
-        {
-          "person": null,
-          "text": "AU-42, AU-43, AU-46, AU-47, AU-83, AU-84 can't tap Sign out on Me (social_pin 1919857)",
-          "to": "task:B-37"
-        },
-        {
-          "person": "frontend",
-          "text": "the Patrol cases AU-27, AU-36, AU-48/AU-51 and AU-79 still walk the flow as it was before 63f37ff (Interests after the Pin, Continue on Pin name, the typing pace); bring them to S7 and S8, then /qa re-runs them",
-          "to": null
-        }
-      ],
+      "pending": [],
       "priority": "critical",
       "related": [
         "task:B-03",
@@ -204860,33 +204833,17 @@
         "s68",
         "s75"
       ],
-      "status": "failing",
+      "status": "passing",
       "summary": "Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, not test code. status: passing or failing after a run; the verdict tells the PM whether the…",
       "tags": [
         "qa-frontend",
-        "qa-frontend/failing",
+        "qa-frontend/passing",
         "module/identity",
         "layer/qa"
       ],
       "task": null,
       "title": "QF-05 Auth & Sign-up QA Frontend",
-      "unmet": [
-        {
-          "person": null,
-          "text": "S7 · the story says the Pin sits at the top of every step after it is created; the build (social_pin 1919857) shows it from the Name step, with the initials, before the Pin exists (AU-96)",
-          "to": "frontend-delivery:auth"
-        },
-        {
-          "person": null,
-          "text": "S8 · the story says a 409 E_PROFILE_02 during the Pin moment goes back to Pin name with 'Also free:' refreshed; the build asks the chips once when Pin name opens and not again (AU-101)",
-          "to": "frontend-delivery:auth"
-        },
-        {
-          "person": null,
-          "text": "S7 · the story says that when the app opens Home after the one resume, what was typed is sent; the build forgets it unsent: a job title typed, kept through the resume, then the app closed again, never reaches the profile (AU-94)",
-          "to": "frontend-delivery:auth"
-        }
-      ],
+      "unmet": [],
       "updated": "2026-12-29"
     },
     "qa-frontend:badge-qr": {
@@ -208138,15 +208095,15 @@
         "current": 18,
         "decided": 76,
         "delivered": 25,
-        "done": 64,
+        "done": 65,
         "draft": 18,
-        "failing": 3,
+        "failing": 2,
         "in-progress": 71,
         "missing": 161,
         "needs-decision": 1,
         "partial": 31,
-        "passing": 23,
-        "ready": 2,
+        "passing": 24,
+        "ready": 1,
         "reference": 32,
         "todo": 7,
         "verified": 78
@@ -216980,7 +216937,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "ready",
+      "effectiveStatus": "done",
       "effort": "S",
       "feature": "auth",
       "foundOn": "FD-05 Auth & Sign-up Frontend Delivery",
@@ -217010,19 +216967,20 @@
         "story:auth"
       ],
       "release": "mvp",
-      "resolution": null,
+      "resolution": "fixed",
       "rollup": {},
       "scope": null,
       "screens": [
         "s68"
       ],
-      "status": "ready",
+      "status": "done",
       "summary": "The fix is /frontend's. That agent sets in-progress when it starts and ready when the fix ships (status, tag, H1 and the Status segment only; the fix itself is recorded in its own delivery note,…",
       "tags": [
         "bug",
-        "bug/ready",
+        "bug/done",
         "module/identity",
-        "priority/high"
+        "priority/high",
+        "resolution/fixed"
       ],
       "task": null,
       "title": "B-37 Sign out on Me sits under the tab bar",
