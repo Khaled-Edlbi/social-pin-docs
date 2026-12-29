@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/identity, layer/fronten
 
 # ✅ Auth & Sign-up · Frontend Delivery
 
+> ⚠ Affected by [[QF-05 Auth & Sign-up QA Frontend]] (2026-12-29): QF-05 re-run on social_pin main 1919857 is failing. Three S7/S8 parts are unmet to FD-05: AU-94 the second launch opens Home without sending what was typed (S7, not recorded as a deviation); AU-96 the Pin shows from Name; AU-101 'Also free:' not asked again after E_PROFILE_02. B-37 Sign out on Me sits under the tab bar (six sign-out rows) is filed against FD-05: put it in pending. Four Patrol cases (AU-27, AU-36, AU-48/51, AU-79) still walk the flow from before 63f37ff. For /frontend
+
 **Feature:** [[F-02 Auth & Sign-up]] · **Status:** Done · **Built from:** [[BI-02 Auth & Sign-up Backend Integration]] · **Against:** [[S-02 Auth & Sign-up Story]] · **Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **QA:** [[QF-05 Auth & Sign-up QA Frontend]]
 
 What the client shipped for sign-up, sign-in and the session. The flow is on `social_pin` `main` @ `839e74f` (the real API in `68085f3`, passwordless from one Welcome screen in `4231492`, Maestro flows in `157d303`); the registration-error fix, the retired `PASSWORD_RESET` and pre-filling the code in production are on `rings/F-11/honest-rings` @ `76e5f6b` (2026-11-05), on `main` since 2026-11-24 at `866240a`. The QA checklist is PL-01…PL-22 in the client's `.maestro/auth/`. Checked against [[BI-02 Auth & Sign-up Backend Integration#Checklist]] in the client's `docs/BI-02 Auth gap review.md` (2026-11-05).

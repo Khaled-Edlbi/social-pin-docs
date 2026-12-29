@@ -17,6 +17,8 @@ tags: [story, story/approved, module/identity, layer/business]
 
 # Auth & Sign-up · User Story
 
+> ⚠ Affected by [[QF-05 Auth & Sign-up QA Frontend]] (2026-12-29): QF-05 checked S7 and S8 on social_pin main 1919857 (AU-86 to AU-106). Three parts are unmet to FD-05 (AU-94, AU-96, AU-101) and B-37 is open, so S-02 can't be fulfilled yet. For /pm
+
 > ⚠ Affected by [[FD-05 Auth & Sign-up Frontend Delivery]] (2026-12-29): social_pin main 63f37ff shipped S7 and S8, with two differences: the Pin sits at the top from the Name step (S7 says after it is created), and 'Also free:' is not asked again after a 409 E_PROFILE_02 during the Pin moment (S8 says refreshed; pending on FD-05). Keep S7's wording, or take the Pin from Name? For /pm
 
 **Feature:** [[F-02 Auth & Sign-up]] · **Status:** Approved 2026-12-21 by Omar Fostok (S7, S8 added; S1–S6 fulfilled 2026-11-23, approved 2026-10-25 by khaled, QB-05 and QF-05 passing) · **Frontend Requirements:** [[FR-02 Auth & Sign-up Frontend Requirements]] · **Backend Integration:** [[BI-02 Auth & Sign-up Backend Integration]]
