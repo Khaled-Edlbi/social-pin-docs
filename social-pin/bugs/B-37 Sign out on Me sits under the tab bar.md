@@ -3,7 +3,8 @@ id: B-37
 type: bug
 module: identity
 feature: auth
-status: ready
+status: done
+resolution: fixed
 priority: high
 effort: S
 foundOn: "FD-05 Auth & Sign-up Frontend Delivery"
@@ -14,12 +15,12 @@ related: ["FD-05 Auth & Sign-up Frontend Delivery", "QF-05 Auth & Sign-up QA Fro
 pending: []
 created: 2026-12-29
 updated: 2026-12-29
-tags: [bug, bug/ready, module/identity, priority/high]
+tags: [bug, bug/done, module/identity, priority/high, resolution/fixed]
 ---
 
-# 📨 B-37 · Sign out on Me sits under the tab bar
+# ✅ B-37 · Sign out on Me sits under the tab bar
 
-**Found against:** [[FD-05 Auth & Sign-up Frontend Delivery]] · **Feature:** [[F-02 Auth & Sign-up]] · **Status:** Ready · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
+**Found against:** [[FD-05 Auth & Sign-up Frontend Delivery]] · **Feature:** [[F-02 Auth & Sign-up]] · **Status:** Done · **Priority:** High (`critical | high | medium | low`, from `docs.config.json`) · **Deadline:** — · **Effort:** S (S < 1 day, M 1–3 days, L > 3 days)
 
 **Found by:** [[QF-05 Auth & Sign-up QA Frontend]] AU-42, AU-43, AU-46, AU-47, AU-83 and AU-84, on build `social_pin` `main` @ `1919857` (2026-12-29), emulator Medium_Phone, `development` flavor.
 
@@ -48,11 +49,13 @@ Output of `node scripts/build-tree.mjs --impact B-37` when the bug was filed: th
 
 ## Definition of done
 
-- [ ] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
-- [ ] AU-42, AU-43, AU-46, AU-47, AU-83 and AU-84 re-run against the fix, on a named build
-- [ ] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
-- [ ] `node scripts/build-tree.mjs` run; tree, board and backlog committed
+- [x] The behaviour is fixed, or the notes are corrected, as the decision says (`resolution:` set, the tag `resolution/<id>` with it)
+- [x] AU-42, AU-43, AU-46, AU-47, AU-83 and AU-84 re-run against the fix, on a named build
+- [x] `depends` / `affects` / `related` declared; notes listed by `--impact` updated or flagged
+- [x] `node scripts/build-tree.mjs` run; tree, board and backlog committed
 
 ## Log
 
 - 2026-12-29 · filed with --scaffold bug, found against FD-05 Auth & Sign-up Frontend Delivery: QF-05's re-run on social_pin main 1919857 (six sign-out cases fail on it) and seen by hand on the emulator · `/qa`
+- 2026-12-29 · set `ready` by /frontend: fixed in social_pin `ddfa2b2` (Me pads by the Scaffold's full bottom padding), recorded in [[FD-05 Auth & Sign-up Frontend Delivery]]
+- 2026-12-29 · re-tested on social_pin main `ddfa2b2` (local), emulator Medium_Phone: AU-42, AU-43, AU-46, AU-47, AU-83 and AU-84 pass in Patrol; by hand Sign out sits whole above the tab bar, its sheet opens and signing out lands on Welcome. Closed `done`, `resolution: fixed` · `/qa`
