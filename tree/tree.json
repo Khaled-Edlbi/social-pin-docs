@@ -12622,7 +12622,7 @@
     },
     "concepts": 624,
     "decisions": 77,
-    "edges": 17979,
+    "edges": 17980,
     "features": 60,
     "layerNotes": 257,
     "modules": 9,
@@ -149108,6 +149108,11 @@
     {
       "from": "story:account",
       "kind": "wikilink",
+      "to": "decision:D-62"
+    },
+    {
+      "from": "story:account",
+      "kind": "wikilink",
       "to": "feature:counts"
     },
     {
@@ -207457,7 +207462,7 @@
       "task": null,
       "title": "S-01 Account Story",
       "unmet": [],
-      "updated": "2026-12-27"
+      "updated": "2026-12-29"
     },
     "story:activities": {
       "affects": [],
