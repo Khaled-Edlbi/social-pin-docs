@@ -80,6 +80,7 @@
     "B-34 Discoverable switch turns on for any string": "task:B-34",
     "B-35 Badge and static code switches turn on for any value": "task:B-35",
     "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card": "task:B-36",
+    "B-37 Sign out on Me sits under the tab bar": "task:B-37",
     "BD-01 Account Backend Delivery": "backend-delivery:account",
     "BD-02 Auth & Sign-up Backend Delivery": "backend-delivery:auth",
     "BD-03 Counts Backend Delivery": "backend-delivery:counts",
@@ -634,6 +635,7 @@
     "B-34": "task:B-34",
     "B-35": "task:B-35",
     "B-36": "task:B-36",
+    "B-37": "task:B-37",
     "BD-01": "backend-delivery:account",
     "BD-02": "backend-delivery:auth",
     "BD-03": "backend-delivery:counts",
@@ -8040,6 +8042,7 @@
         "qa-backend:photo-library",
         "qa-backend:ring-projection",
         "qa-backend:view-as",
+        "qa-frontend:auth",
         "qa-frontend:photo-library",
         "story:account",
         "story:auth",
@@ -9278,6 +9281,7 @@
         "qa-backend:files",
         "qa-backend:photo-library",
         "qa-backend:profiles",
+        "qa-frontend:auth",
         "qa-frontend:exhibitor",
         "qa-frontend:photo-library",
         "story:auth",
@@ -12326,7 +12330,8 @@
         "task:B-25",
         "task:B-26",
         "task:B-27",
-        "task:B-29"
+        "task:B-29",
+        "task:B-37"
       ],
       "kind": "screen",
       "notes": [
@@ -12414,7 +12419,8 @@
         "task:B-25",
         "task:B-26",
         "task:B-27",
-        "task:B-29"
+        "task:B-29",
+        "task:B-37"
       ],
       "owner": null
     },
@@ -12601,7 +12607,7 @@
   },
   "counts": {
     "blocked": 21,
-    "bugs": 36,
+    "bugs": 37,
     "byKind": {
       "backend-delivery": 56,
       "backend-integration": 30,
@@ -12615,22 +12621,22 @@
       "qa-backend": 23,
       "qa-frontend": 9,
       "story": 56,
-      "task": 36
+      "task": 37
     },
     "byLayer": {
       "backend": 94,
-      "business": 311,
+      "business": 312,
       "frontend": 87,
       "qa": 32,
       "shared": 10
     },
     "concepts": 624,
     "decisions": 77,
-    "edges": 18025,
+    "edges": 18051,
     "features": 60,
     "layerNotes": 257,
     "modules": 9,
-    "notes": 566,
+    "notes": 567,
     "partial": 32,
     "placeholders": 161,
     "records": 76
@@ -21031,6 +21037,16 @@
       "to": "backend-delivery:view-as"
     },
     {
+      "from": "qa-frontend:auth",
+      "kind": "pending",
+      "to": "frontend-delivery:auth"
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "pending",
+      "to": "task:B-37"
+    },
+    {
       "from": "qa-frontend:discover-hub",
       "kind": "pending",
       "to": "task:B-30"
@@ -21855,6 +21871,7 @@
         "E_PROFILE_02",
         "E_USER_01",
         "GET /users/me",
+        "PATCH /profiles/:id",
         "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/login/verify",
@@ -63470,6 +63487,33 @@
     {
       "from": "frontend-requirements:auth",
       "kind": "related",
+      "to": "qa-frontend:auth",
+      "via": [
+        "E_AUTH_01",
+        "E_AUTH_03",
+        "E_AUTH_04",
+        "E_AUTH_05",
+        "E_AUTH_06",
+        "E_AUTH_08",
+        "E_PROFILE_02",
+        "GET /profiles/pin-name/:pinName/availability",
+        "GET /rings",
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /auth/login",
+        "POST /auth/login/verify",
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere",
+        "POST /auth/refresh",
+        "POST /auth/request-code",
+        "POST /auth/sign-up",
+        "POST /auth/verify-code",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "frontend-requirements:auth",
+      "kind": "related",
       "to": "qa-frontend:exhibitor",
       "via": [
         "POST /files"
@@ -85382,7 +85426,9 @@
       "to": "qa-frontend:auth",
       "via": [
         "E_AUTH_03",
-        "GET /users/me"
+        "GET /users/me",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -98120,6 +98166,7 @@
         "E_AUTH_04",
         "E_USER_01",
         "GET /users/me",
+        "PATCH /profiles/:id",
         "POST /auth/logout",
         "POST /auth/refresh"
       ]
@@ -98265,7 +98312,16 @@
       "kind": "related",
       "to": "backend-delivery:exhibitor",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "backend-delivery:files",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -98297,11 +98353,22 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "backend-delivery:photo-library",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
-        "GET /rings"
+        "GET /rings",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -98368,7 +98435,8 @@
       "to": "backend-integration:event-setup",
       "via": [
         "E_AUTH_03",
-        "E_USER_01"
+        "E_USER_01",
+        "POST /files"
       ]
     },
     {
@@ -98376,7 +98444,17 @@
       "kind": "related",
       "to": "backend-integration:exhibitor",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "backend-integration:files",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -98414,12 +98492,23 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "backend-integration:photo-library",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "backend-integration:profiles",
       "via": [
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
-        "POST /auth/complete-registration"
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -98436,6 +98525,14 @@
       "to": "backend-integration:ring-invitations",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "backend-integration:ring-projection",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -98487,6 +98584,7 @@
         "E_AUTH_03",
         "E_USER_01",
         "GET /users/me",
+        "PATCH /profiles/:id",
         "POST /auth/logout",
         "POST /auth/logout-everywhere"
       ]
@@ -98513,6 +98611,7 @@
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "GET /users/me",
+        "PATCH /profiles/:id",
         "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/login/verify",
@@ -98521,7 +98620,8 @@
         "POST /auth/refresh",
         "POST /auth/request-code",
         "POST /auth/sign-up",
-        "POST /auth/verify-code"
+        "POST /auth/verify-code",
+        "POST /files"
       ]
     },
     {
@@ -98552,6 +98652,14 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "frontend-delivery:delegated-admins",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "frontend-delivery:event-ring-auto",
       "via": [
         "GET /rings"
@@ -98562,7 +98670,24 @@
       "kind": "related",
       "to": "frontend-delivery:exhibitor",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "frontend-delivery:files",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "frontend-delivery:photo-library",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -98579,7 +98704,9 @@
       "to": "frontend-delivery:profiles",
       "via": [
         "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability"
+        "GET /profiles/pin-name/:pinName/availability",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -98657,31 +98784,6 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
-      "to": "frontend-requirements:auth",
-      "via": [
-        "E_AUTH_01",
-        "E_AUTH_03",
-        "E_AUTH_04",
-        "E_AUTH_05",
-        "E_AUTH_06",
-        "E_AUTH_08",
-        "E_PROFILE_02",
-        "GET /profiles/pin-name/:pinName/availability",
-        "GET /rings",
-        "POST /auth/complete-registration",
-        "POST /auth/login",
-        "POST /auth/login/verify",
-        "POST /auth/logout",
-        "POST /auth/logout-everywhere",
-        "POST /auth/refresh",
-        "POST /auth/request-code",
-        "POST /auth/sign-up",
-        "POST /auth/verify-code"
-      ]
-    },
-    {
-      "from": "qa-frontend:auth",
-      "kind": "related",
       "to": "frontend-requirements:badge-qr",
       "via": [
         "E_AUTH_04",
@@ -98725,7 +98827,8 @@
       "to": "frontend-requirements:companies",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "PATCH /profiles/:id"
       ]
     },
     {
@@ -98845,7 +98948,8 @@
       "to": "frontend-requirements:exhibitor",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
       ]
     },
     {
@@ -98853,7 +98957,8 @@
       "kind": "related",
       "to": "frontend-requirements:exhibitor-workspace",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /files"
       ]
     },
     {
@@ -98862,6 +98967,14 @@
       "to": "frontend-requirements:exhibitors-booths",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "frontend-requirements:files",
+      "via": [
+        "POST /files"
       ]
     },
     {
@@ -98938,7 +99051,9 @@
       "via": [
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
-        "POST /auth/complete-registration"
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -98984,7 +99099,9 @@
       "kind": "related",
       "to": "frontend-requirements:photo-library",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -99003,7 +99120,9 @@
       "via": [
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
-        "POST /auth/complete-registration"
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -99037,7 +99156,8 @@
       "to": "frontend-requirements:ring-projection",
       "via": [
         "GET /rings",
-        "GET /users/me"
+        "GET /users/me",
+        "POST /files"
       ]
     },
     {
@@ -99105,6 +99225,22 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "needs-decision:ND-21",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "needs-decision:ND-58",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "project:auth-model",
       "via": [
         "E_AUTH_03",
@@ -99148,7 +99284,8 @@
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "POST /auth/logout-everywhere",
-        "POST /auth/refresh"
+        "POST /auth/refresh",
+        "POST /files"
       ]
     },
     {
@@ -99159,7 +99296,8 @@
         "E_AUTH_04",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
-        "POST /auth/sign-up"
+        "POST /auth/sign-up",
+        "POST /files"
       ]
     },
     {
@@ -99204,7 +99342,8 @@
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
         "POST /auth/complete-registration",
-        "POST /auth/sign-up"
+        "POST /auth/sign-up",
+        "POST /files"
       ]
     },
     {
@@ -99259,10 +99398,37 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "qa-backend:exhibitor",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "qa-backend:files",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "qa-backend:photo-library",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "qa-backend:profiles",
       "via": [
         "E_PROFILE_02",
-        "GET /rings"
+        "GET /rings",
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -99272,6 +99438,15 @@
       "via": [
         "GET /rings",
         "GET /users/me"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "qa-backend:ring-projection",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -99289,7 +99464,8 @@
       "to": "qa-backend:view-as",
       "via": [
         "E_AUTH_03",
-        "E_USER_01"
+        "E_USER_01",
+        "PATCH /profiles/:id"
       ]
     },
     {
@@ -99298,6 +99474,23 @@
       "to": "qa-frontend:counts",
       "via": [
         "GET /rings"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "qa-frontend:exhibitor",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "qa-frontend:photo-library",
+      "via": [
+        "PATCH /profiles/:id",
+        "POST /files"
       ]
     },
     {
@@ -99316,6 +99509,7 @@
         "E_AUTH_03",
         "E_USER_01",
         "GET /users/me",
+        "PATCH /profiles/:id",
         "POST /auth/login",
         "POST /auth/login/verify"
       ]
@@ -99334,13 +99528,15 @@
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
         "GET /rings",
+        "PATCH /profiles/:id",
         "POST /auth/complete-registration",
         "POST /auth/login",
         "POST /auth/logout",
         "POST /auth/logout-everywhere",
         "POST /auth/refresh",
         "POST /auth/sign-up",
-        "POST /auth/verify-code"
+        "POST /auth/verify-code",
+        "POST /files"
       ]
     },
     {
@@ -99412,6 +99608,14 @@
     {
       "from": "qa-frontend:auth",
       "kind": "related",
+      "to": "story:files",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
       "to": "story:linked-accounts",
       "via": [
         "POST /auth/login/verify"
@@ -99440,7 +99644,8 @@
       "kind": "related",
       "to": "story:photo-library",
       "via": [
-        "GET /rings"
+        "GET /rings",
+        "POST /files"
       ]
     },
     {
@@ -99450,7 +99655,9 @@
       "via": [
         "E_PROFILE_02",
         "GET /profiles/pin-name/:pinName/availability",
-        "POST /auth/complete-registration"
+        "PATCH /profiles/:id",
+        "POST /auth/complete-registration",
+        "POST /files"
       ]
     },
     {
@@ -107732,6 +107939,14 @@
     {
       "from": "task:B-07",
       "kind": "related",
+      "to": "qa-frontend:auth",
+      "via": [
+        "POST /files"
+      ]
+    },
+    {
+      "from": "task:B-07",
+      "kind": "related",
       "to": "qa-frontend:exhibitor",
       "via": [
         "POST /files"
@@ -114672,6 +114887,21 @@
       "from": "task:B-36",
       "kind": "related",
       "to": "story:connections"
+    },
+    {
+      "from": "task:B-37",
+      "kind": "related",
+      "to": "frontend-delivery:auth"
+    },
+    {
+      "from": "task:B-37",
+      "kind": "related",
+      "to": "qa-frontend:auth"
+    },
+    {
+      "from": "task:B-37",
+      "kind": "related",
+      "to": "story:auth"
     },
     {
       "from": "decision:D-10",
@@ -141060,6 +141290,11 @@
       "to": "task:B-22"
     },
     {
+      "from": "frontend-delivery:auth",
+      "kind": "tree",
+      "to": "task:B-37"
+    },
+    {
       "from": "group:backend",
       "kind": "tree",
       "to": "project:api-conventions"
@@ -150483,6 +150718,11 @@
       "from": "task:B-36",
       "kind": "wikilink",
       "to": "feature:connections"
+    },
+    {
+      "from": "task:B-37",
+      "kind": "wikilink",
+      "to": "feature:auth"
     }
   ],
   "emoji": {
@@ -150761,6 +151001,10 @@
     },
     "social-pin/bugs/B-36 Relationship and block by Pin name refuse a stranger who can open the Core card.md": {
       "name": "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card",
+      "type": "bug"
+    },
+    "social-pin/bugs/B-37 Sign out on Me sits under the tab bar.md": {
+      "name": "B-37 Sign out on Me sits under the tab bar",
       "type": "bug"
     },
     "social-pin/business/Feature Graph.md": {
@@ -156523,6 +156767,7 @@
         "task:B-07",
         "decision:D-16",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "decision:D-02",
         "decision:D-05",
         "backend-delivery:photo-library",
@@ -157557,6 +157802,7 @@
         "qa-backend:discover-hub",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -162866,6 +163112,7 @@
         "qa-frontend:exhibitor",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "decision:D-02",
         "backend-integration:photo-library",
@@ -163738,6 +163985,7 @@
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -164918,6 +165166,7 @@
         "qa-backend:account",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -172229,8 +172478,10 @@
         "decided": 2,
         "delivered": 1,
         "done": 10,
+        "failing": 1,
         "partial": 1,
-        "passing": 2,
+        "passing": 1,
+        "todo": 1,
         "verified": 2
       },
       "scope": null,
@@ -177421,7 +177672,8 @@
         "task:B-19",
         "task:B-20",
         "task:B-21",
-        "task:B-22"
+        "task:B-22",
+        "task:B-37"
       ],
       "code": "auth",
       "created": "2026-11-05",
@@ -177445,7 +177697,9 @@
       "labels": [],
       "layer": "frontend",
       "module": "identity",
-      "openBugs": [],
+      "openBugs": [
+        "task:B-37"
+      ],
       "parentTask": null,
       "parents": [
         "feature:auth"
@@ -177472,6 +177726,7 @@
         "task:B-22",
         "task:B-23",
         "task:B-24",
+        "task:B-37",
         "needs-decision:ND-30",
         "decision:D-30",
         "backend-integration:connections",
@@ -178396,6 +178651,7 @@
         "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -179653,6 +179909,7 @@
         "frontend-requirements:connections",
         "qa-backend:event-ring-auto",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -180397,6 +180654,7 @@
         "qa-frontend:exhibitor",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -182550,6 +182808,7 @@
         "frontend-requirements:exhibitor",
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
+        "qa-frontend:auth",
         "story:auth",
         "backend-delivery:files",
         "backend-integration:files",
@@ -182581,7 +182840,6 @@
         "qa-backend:view-as",
         "frontend-requirements:companies",
         "qa-backend:auth",
-        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -185509,6 +185767,7 @@
         "qa-backend:exhibitor",
         "qa-frontend:exhibitor",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-delivery:files",
@@ -189727,11 +189986,13 @@
         "delivered": 15,
         "done": 45,
         "draft": 2,
+        "failing": 1,
         "in-progress": 11,
         "missing": 14,
         "needs-decision": 1,
         "partial": 8,
-        "passing": 13,
+        "passing": 12,
+        "todo": 1,
         "verified": 17
       },
       "scope": null,
@@ -191328,6 +191589,7 @@
         "story:onboarding-imports",
         "feature:files",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -193924,6 +194186,7 @@
         "backend-delivery:photo-library",
         "backend-delivery:ring-projection",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-requirements:files",
@@ -200634,6 +200897,7 @@
         "story:ring-projection",
         "qa-frontend:delegated-admins",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "frontend-requirements:profiles"
       ],
@@ -200879,6 +201143,7 @@
         "qa-frontend:exhibitor",
         "backend-integration:post-event",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -201672,6 +201937,7 @@
         "backend-integration:post-event",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -203085,6 +203351,7 @@
         "backend-integration:post-event",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -204365,7 +204632,7 @@
       "depends": [
         "frontend-delivery:auth"
       ],
-      "effectiveStatus": "passing",
+      "effectiveStatus": "failing",
       "effort": null,
       "feature": "auth",
       "foundOn": null,
@@ -204386,11 +204653,23 @@
         "feature:auth"
       ],
       "path": "social-pin/modules/Identity Core/features/Auth & Sign-up/flow/QF-05 Auth & Sign-up QA Frontend.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "AU-42, AU-43, AU-46, AU-47, AU-83, AU-84 can't tap Sign out on Me (social_pin 1919857)",
+          "to": "task:B-37"
+        },
+        {
+          "person": "frontend",
+          "text": "the Patrol cases AU-27, AU-36, AU-48/AU-51 and AU-79 still walk the flow as it was before 63f37ff (Interests after the Pin, Continue on Pin name, the typing pace); bring them to S7 and S8, then /qa re-runs them",
+          "to": null
+        }
+      ],
       "priority": "critical",
       "related": [
         "task:B-03",
         "task:B-05",
+        "task:B-07",
         "task:B-13",
         "task:B-18",
         "task:B-19",
@@ -204399,6 +204678,7 @@
         "task:B-22",
         "task:B-23",
         "task:B-24",
+        "task:B-37",
         "needs-decision:ND-30",
         "decision:D-30",
         "backend-integration:connections",
@@ -204421,6 +204701,7 @@
         "qa-frontend:account",
         "backend-delivery:auth",
         "backend-integration:auth",
+        "frontend-requirements:auth",
         "qa-backend:auth",
         "story:auth",
         "decision:D-06",
@@ -204429,7 +204710,6 @@
         "task:B-04",
         "qa-backend:account",
         "frontend-delivery:auth",
-        "frontend-requirements:auth",
         "frontend-requirements:code-delivery",
         "frontend-requirements:linked-accounts",
         "project:spec-map",
@@ -204556,7 +204836,25 @@
         "frontend-requirements:meetings",
         "frontend-requirements:interests",
         "frontend-requirements:notifications",
-        "feature:account"
+        "feature:account",
+        "needs-decision:ND-21",
+        "needs-decision:ND-58",
+        "qa-backend:exhibitor",
+        "qa-frontend:exhibitor",
+        "backend-delivery:files",
+        "backend-integration:files",
+        "frontend-delivery:files",
+        "frontend-requirements:files",
+        "qa-backend:files",
+        "story:files",
+        "backend-delivery:photo-library",
+        "backend-integration:photo-library",
+        "frontend-delivery:photo-library",
+        "qa-backend:photo-library",
+        "qa-frontend:photo-library",
+        "backend-integration:ring-projection",
+        "frontend-delivery:delegated-admins",
+        "qa-backend:ring-projection"
       ],
       "release": "mvp",
       "resolution": null,
@@ -204569,18 +204867,34 @@
         "s68",
         "s75"
       ],
-      "status": "passing",
+      "status": "failing",
       "summary": "Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, not test code. status: passing or failing after a run; the verdict tells the PM whether the…",
       "tags": [
         "qa-frontend",
-        "qa-frontend/passing",
+        "qa-frontend/failing",
         "module/identity",
         "layer/qa"
       ],
       "task": null,
       "title": "QF-05 Auth & Sign-up QA Frontend",
-      "unmet": [],
-      "updated": "2026-11-23"
+      "unmet": [
+        {
+          "person": null,
+          "text": "S7 · the story says the Pin sits at the top of every step after it is created; the build (social_pin 1919857) shows it from the Name step, with the initials, before the Pin exists (AU-96)",
+          "to": "frontend-delivery:auth"
+        },
+        {
+          "person": null,
+          "text": "S8 · the story says a 409 E_PROFILE_02 during the Pin moment goes back to Pin name with 'Also free:' refreshed; the build asks the chips once when Pin name opens and not again (AU-101)",
+          "to": "frontend-delivery:auth"
+        },
+        {
+          "person": null,
+          "text": "S7 · the story says that when the app opens Home after the one resume, what was typed is sent; the build forgets it unsent: a job title typed, kept through the resume, then the app closed again, never reaches the profile (AU-94)",
+          "to": "frontend-delivery:auth"
+        }
+      ],
+      "updated": "2026-12-29"
     },
     "qa-frontend:badge-qr": {
       "affects": [],
@@ -205945,6 +206259,7 @@
         "frontend-requirements:delegated-admins",
         "qa-frontend:delegated-admins",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "frontend-requirements:profiles"
       ],
@@ -206851,6 +207166,7 @@
         "backend-integration:post-event",
         "qa-frontend:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:counts",
         "backend-integration:counts",
         "qa-backend:counts",
@@ -207831,15 +208147,15 @@
         "delivered": 24,
         "done": 63,
         "draft": 18,
-        "failing": 2,
+        "failing": 3,
         "in-progress": 71,
         "missing": 161,
         "needs-decision": 1,
         "partial": 32,
-        "passing": 24,
+        "passing": 23,
         "ready": 1,
         "reference": 32,
-        "todo": 7,
+        "todo": 8,
         "verified": 78
       },
       "scope": null,
@@ -208238,6 +208554,7 @@
         "task:B-21",
         "task:B-22",
         "task:B-24",
+        "task:B-37",
         "needs-decision:ND-30",
         "decision:D-30",
         "backend-integration:connections",
@@ -210562,6 +210879,7 @@
         "qa-frontend:exhibitor",
         "frontend-delivery:account",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "backend-delivery:files",
         "backend-integration:files",
         "frontend-delivery:files",
@@ -213846,6 +214164,7 @@
         "qa-frontend:exhibitor",
         "frontend-delivery:auth",
         "frontend-requirements:auth",
+        "qa-frontend:auth",
         "story:auth",
         "frontend-delivery:files",
         "frontend-requirements:files",
@@ -216656,6 +216975,66 @@
       "title": "B-36 Relationship and block by Pin name refuse a stranger who can open the Core card",
       "unmet": [],
       "updated": "2026-12-21"
+    },
+    "task:B-37": {
+      "affects": [],
+      "blockedBy": [],
+      "card": "B-37",
+      "children": [],
+      "code": "B-37",
+      "created": "2026-12-29",
+      "deadline": null,
+      "decision": null,
+      "depends": [],
+      "dir": null,
+      "effectiveStatus": "todo",
+      "effort": "S",
+      "feature": "auth",
+      "foundOn": "FD-05 Auth & Sign-up Frontend Delivery",
+      "frontendOnly": false,
+      "id": "task:B-37",
+      "inherits": {
+        "release": "feature:auth"
+      },
+      "kind": "task",
+      "label": "Bug",
+      "labels": [
+        "bug"
+      ],
+      "layer": "business",
+      "module": "identity",
+      "openBugs": [],
+      "parentTask": null,
+      "parents": [
+        "frontend-delivery:auth"
+      ],
+      "path": "social-pin/bugs/B-37 Sign out on Me sits under the tab bar.md",
+      "pending": [],
+      "priority": "high",
+      "related": [
+        "frontend-delivery:auth",
+        "qa-frontend:auth",
+        "story:auth"
+      ],
+      "release": "mvp",
+      "resolution": null,
+      "rollup": {},
+      "scope": null,
+      "screens": [
+        "s68"
+      ],
+      "status": "todo",
+      "summary": "The fix is /frontend's. That agent sets in-progress when it starts and ready when the fix ships (status, tag, H1 and the Status segment only; the fix itself is recorded in its own delivery note,…",
+      "tags": [
+        "bug",
+        "bug/todo",
+        "module/identity",
+        "priority/high"
+      ],
+      "task": null,
+      "title": "B-37 Sign out on Me sits under the tab bar",
+      "unmet": [],
+      "updated": "2026-12-29"
     }
   },
   "priorities": [

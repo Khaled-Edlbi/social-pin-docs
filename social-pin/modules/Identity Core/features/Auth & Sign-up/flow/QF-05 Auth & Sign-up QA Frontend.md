@@ -3,31 +3,33 @@ id: QF-05
 type: qa-frontend
 module: identity
 feature: auth
-status: passing
+status: failing
 scope: feature
 screens: [s01, s02, s06, s08, s68, s75]
 owner: "Omar Fostok"
 depends: ["FD-05 Auth & Sign-up Frontend Delivery"]
 affects: []
-related: ["S-02 Auth & Sign-up Story", "BI-02 Auth & Sign-up Backend Integration", "QB-05 Auth & Sign-up QA Backend", "D-30 The fifth wrong code try locks the code", "D-06 Yearly rename, old name freed, case-insensitive", "S-87 Error Contract Story", "S-78 Code Delivery Story", "B-03 Two refreshes at once both succeed and fork the session", "B-04 Sign-up accepts an email and a phone together", "B-05 Expired onboarding token answers 401, not the documented 400", "B-18 Sign-in Verify overflows when the not-active message shows", "B-19 Claim your Pin shows the prefix @ instead of !", "B-20 In Arabic the code boxes fill right to left", "B-21 A failed resend restarts the countdown", "B-22 The code's expiry counts with the phone clock", "POST /auth/sign-up", "POST /auth/login", "POST /auth/verify-code", "POST /auth/login/verify", "POST /auth/request-code", "POST /auth/complete-registration", "POST /auth/refresh", "POST /auth/logout", "POST /auth/logout-everywhere", "GET /profiles/pin-name/:pinName/availability", "GET /rings", "GET /users/me", E_AUTH_01, E_AUTH_03, E_AUTH_04, E_AUTH_05, E_AUTH_06, E_AUTH_08, E_PROFILE_02, E_USER_01]
-pending: []
-unmet: []
+related: ["S-02 Auth & Sign-up Story", "BI-02 Auth & Sign-up Backend Integration", "QB-05 Auth & Sign-up QA Backend", "D-30 The fifth wrong code try locks the code", "D-06 Yearly rename, old name freed, case-insensitive", "S-87 Error Contract Story", "S-78 Code Delivery Story", "B-03 Two refreshes at once both succeed and fork the session", "B-04 Sign-up accepts an email and a phone together", "B-05 Expired onboarding token answers 401, not the documented 400", "B-18 Sign-in Verify overflows when the not-active message shows", "B-19 Claim your Pin shows the prefix @ instead of !", "B-20 In Arabic the code boxes fill right to left", "B-21 A failed resend restarts the countdown", "B-22 The code's expiry counts with the phone clock", "POST /auth/sign-up", "POST /auth/login", "POST /auth/verify-code", "POST /auth/login/verify", "POST /auth/request-code", "POST /auth/complete-registration", "POST /auth/refresh", "POST /auth/logout", "POST /auth/logout-everywhere", "GET /profiles/pin-name/:pinName/availability", "GET /rings", "GET /users/me", E_AUTH_01, E_AUTH_03, E_AUTH_04, E_AUTH_05, E_AUTH_06, E_AUTH_08, E_PROFILE_02, E_USER_01, "B-37 Sign out on Me sits under the tab bar", "S-08 Onboarding Imports Story", "S-18 Rings Story", "POST /files", "PATCH /profiles/:id"]
+pending: ["[[B-37 Sign out on Me sits under the tab bar]]: AU-42, AU-43, AU-46, AU-47, AU-83, AU-84 can't tap Sign out on Me (social_pin 1919857)", "@frontend: the Patrol cases AU-27, AU-36, AU-48/AU-51 and AU-79 still walk the flow as it was before 63f37ff (Interests after the Pin, Continue on Pin name, the typing pace); bring them to S7 and S8, then /qa re-runs them"]
+unmet: ["[[FD-05 Auth & Sign-up Frontend Delivery]]: S7 · the story says the Pin sits at the top of every step after it is created; the build (social_pin 1919857) shows it from the Name step, with the initials, before the Pin exists (AU-96)", "[[FD-05 Auth & Sign-up Frontend Delivery]]: S8 · the story says a 409 E_PROFILE_02 during the Pin moment goes back to Pin name with 'Also free:' refreshed; the build asks the chips once when Pin name opens and not again (AU-101)", "[[FD-05 Auth & Sign-up Frontend Delivery]]: S7 · the story says that when the app opens Home after the one resume, what was typed is sent; the build forgets it unsent: a job title typed, kept through the resume, then the app closed again, never reaches the profile (AU-94)"]
 created: 2026-11-08
-updated: 2026-11-23
-tags: [qa-frontend, qa-frontend/passing, module/identity, layer/qa]
+updated: 2026-12-29
+tags: [qa-frontend, qa-frontend/failing, module/identity, layer/qa]
 ---
 
 # 🧪 Auth & Sign-up · QA Frontend
 
-> ⚠ Affected by [[FD-05 Auth & Sign-up Frontend Delivery]] (2026-12-29): social_pin main 63f37ff shipped S-02 S7 (one question per step, Step n of 9, Name before Pin name, Photo to City skippable and sent together when City is left, resume once then Home, View As out of sign-up) and S8 (the Pin moment during complete-registration, the contact tag by sign-up method, the three failures back to the form, Reduce Motion). Deviations in FD-05: the Pin shows from the Name step; 'Also free:' is not asked again after E_PROFILE_02 (pending). Rows to add and run. For /qa
-
-**Feature:** [[F-02 Auth & Sign-up]] · **Verifies:** [[FD-05 Auth & Sign-up Frontend Delivery]] against [[S-02 Auth & Sign-up Story]] · **Verdict:** ✅ Passing · 2026-11-23 · `social_pin` `778d9b4` · all 85 rows pass; B-18 to B-22 closed
+**Feature:** [[F-02 Auth & Sign-up]] · **Verifies:** [[FD-05 Auth & Sign-up Frontend Delivery]] against [[S-02 Auth & Sign-up Story]] · **Verdict:** ❌ Failing · 2026-12-29 · `social_pin` `main` @ `1919857` · S7 and S8 added (AU-86 to AU-106): three story parts unmet (AU-94, AU-96, AU-101); of the 85 earlier rows re-run, six fail on [[B-37 Sign out on Me sits under the tab bar|B-37]] and four Patrol cases are out of date with the new flow (pending). Before: 2026-11-23 · `778d9b4` · all 85 rows pass
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Frontend Delivery and goes in `pending`, and leaves the story alone.
 
 ## Scope
 
-- **Screens:** s01 Welcome, s02 Verify (sign-up and sign-in), s06 Claim your Pin, s08 Your Pin is live, s68 Me · Sign out, s75 My devices · Sign out everywhere. The steps between them (Start from, imports, *Profile basics*, Interests, Create first Ring) belong to F-05, F-07, F-37 and F-11 and are only walked through.
+- **Screens:** s01 Welcome, s02 Verify (sign-up and sign-in), Name, s06 Pin name, the Pin moment, Photo to City, s68 Me · Sign out, s75 My devices · Sign out everywhere. Since `social_pin` `63f37ff` ([[S-02 Auth & Sign-up Story|S7 and S8]]) the sign-up asks one thing per step; How to fill your profile, Interests, First Ring and You're all set belong to F-05, F-37 and F-11 and are only walked through.
+- **AU-86 to AU-106** (2026-12-29) cover S7 and S8, in section F.
+- **How the S7 and S8 rows run:** no Patrol case covers them yet, so each is checked two other ways:
+  - **W**: the app's own widget and unit tests (`flutter test`: `test/features/auth/`, `test/app/launch_startup_test.dart`, `test/features/profile/profile_basics_sender_test.dart`), named in the row;
+  - **H**: by hand on the emulator, the `development` app (`flutter run --flavor development`) on the development API, a fresh sign-up by email and one by phone, screen by screen.
 - **85 rows, AU-01 to AU-85**, from the client's case list `social_pin/docs/testing/patrol/F-02 Auth test cases.md` (2026-11-08, extended 2026-11-23), which replaces the Maestro checklist PL-01 to PL-22. Rows AU-49 to AU-62 were added after a second check (2026-11-08), and AU-63 to AU-85 (2026-11-23, all faked) cover the S-02 criteria and edge cases the first 62 left out. They sit in their sections, so the numbers aren't in order.
 - **How a row runs** (Patrol, Android emulator or phone, `development` flavor):
   - **R**: against the development API; the code comes from `devCode`, which the app pre-fills;
@@ -62,7 +64,7 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 
 | # | Story | Steps | Expected | Run | Checked |
 |---|---|---|---|---|---|
-| AU-12 | S2 | AU-05 → Verify and continue | `verify-code` `SIGN_UP` → Start from; no password step | R | ✅ |
+| AU-12 | S2 | AU-05 → Verify and continue | `verify-code` `SIGN_UP` → How to fill your profile, "Step 1 of 9" (Start from before `63f37ff`); no password step | R | ✅ |
 | AU-13 | S2 | Type, paste `123456`, delete | Auto-advance; paste fills six; delete moves back; numeric keyboard | F | ✅ |
 | AU-14 | S2 | Challenge without `devCode` | Boxes empty; typing by hand works | F | ✅ |
 | AU-15 | S2 | Wrong code → Verify | Boxes shake and empty; "That code is wrong or has expired." | R + F | ✅ |
@@ -95,25 +97,25 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 | # | Story | Steps | Expected | Run | Checked |
 |---|---|---|---|---|---|
 | AU-26 | S3 | `ab`, 31 chars, `sam-k`, `sam.k_1` | First three refused on the phone; `sam.k_1` accepted; `!` prefix never sent; "You can change it once a year." shown | F | ✅ (failed 2026-11-08 on the `@` prefix → [[B-19 Claim your Pin shows the prefix @ instead of !|B-19]], fixed) |
-| AU-27 | S3 | Type `samk` quickly | One availability call, 400 ms after the last key | F | ✅ |
+| AU-27 | S3 | Type `samk` quickly | One availability call, 300 ms after the last key | F | ⬜ on `1919857`: the case types four names back to back and `samk` is asked too, twice in a row; the debounce restarts its timer on every change, so the case's typing is slower than 300 ms on this emulator: the case to fix (pending), then re-run |
 | AU-28 | S3 | A taken name in other capitals | "Taken"; never who holds it ([[D-06 Yearly rename, old name freed, case-insensitive|D-06]]) | R + F | ✅ |
-| AU-29 | S3 | Full name "Sam Khoury" → s06 | Chips from that name only; tap fills; no request | F | ✅ |
-| AU-30 | S3, S4 | Profile basics → Claim pin → Continue | `complete-registration { onboardingToken, pinName, fullName }` 201 → Interests → s08; no password anywhere | R | ✅ |
-| AU-31 | S4 | On s08, Back | Can't reach any step before registration | R | ✅ |
+| AU-29 | S3 | Full name "Sam Khoury" on Name → Pin name | Chips from that name only; tap fills; no request | F | ✅ |
+| AU-30 | S3, S4 | Name → Pin name → Create my Pin | `complete-registration { onboardingToken, pinName, fullName }` 201 → the Pin moment → Photo … First Ring → You're all set (Interests → s08 before `63f37ff`); no password anywhere | R | ✅ |
+| AU-31 | S4 | After the Pin is created, Back | Can't reach any step before registration | R | ✅ |
 | AU-32 | S4 | After AU-30 | `GET /rings` has the default Ring | R | ✅ |
 | AU-33 | S3 | Bare 409, then `sign-up` 201 | The *just taken* state on s06, focus on the handle | F | ✅ |
 | AU-34 | S3 | Bare 409, then `sign-up` 409 | Sign-in code; sign-in Verify, "already set up" | F | ✅ |
 | AU-35 | S3 | `complete-registration` 400 (token expired) | "Your verification expired. We've sent you a new code."; Verify with a new code; Claim pin input kept ([[B-05 Expired onboarding token answers 401, not the documented 400|B-05]]) | F | ✅ |
-| AU-36 | — | Continue offline | Connection toast; Continue again | F | ✅ |
-| AU-50 | S3 | 121 characters on Profile basics | Stops at 120; `fullName` ≤ 120 | F | ✅ |
-| AU-51 | S4 | AU-30 with animations on | "New ring forming" plays once; the Ring named and themed | F | ✅ |
+| AU-36 | — | Create my Pin offline | Connection toast; the sparks scatter and the form comes back; Create my Pin again | F | ⬜ on `1919857`: the case looks for `claimPin.continue` right after the toast, while the Pin moment still covers the form; the widget test "a failure scatters the sparks, then hands back" shows the form returns: the case to fix (pending), then re-run |
+| AU-50 | S3 | 121 characters on Name | Stops at 120; `fullName` ≤ 120 | F | ✅ |
+| AU-51 | S4 | AU-30 with animations on | Replaced by the Pin moment (S8, AU-98): "new ring forming" is gone since `63f37ff` | F | ⬜ on `1919857`: the case (with AU-48) still waits for Interests after the Pin: the case to fix (pending) |
 | AU-56 | S3 | Availability 500 or offline | Never "free"; can't-check state; Continue waits | F | ✅ |
 | AU-57 | S4 | Kill the app at Claim pin, reopen | Welcome; the same address continues as an unfinished sign-up | R | ✅ |
-| AU-75 | S3 | Profile basics: Continue empty, then with spaces only | "Enter your full name"; Claim pin doesn't open until a real name is typed | F | ✅ |
+| AU-75 | S3 | Name: Continue empty, then with spaces only | "Enter your full name"; Pin name doesn't open until a real name is typed | F | ✅ |
 | AU-76 | S3 | Half the suggested names are taken | Every chip shown was answered free; none of the taken ones shows | F | ✅ |
 | AU-77 | S3 | The name reads Taken → Continue | No `complete-registration`; still on Claim pin | F | ✅ |
 | AU-78 | S3 | `complete-registration` 409 `E_PROFILE_02` | The *just taken* state; focus on the handle; no extra `sign-up` probe | F | ✅ |
-| AU-79 | S3, S4 | Full name `  Sam Khoury  `, Pin `Sam.K` → Continue → Interests → s08 → the app | `onboardingToken` from Verify, `pinName` without `!`, `fullName` trimmed; afterwards no `/auth/*` call, `GET /rings` read, every call with the new access token | F | ✅ |
+| AU-79 | S3, S4 | Full name `  Sam Khoury  `, Pin `Sam.K` → Create my Pin → the steps after it → the app | `onboardingToken` from Verify, `pinName` without `!`, `fullName` trimmed; afterwards no `/auth/*` call, `GET /rings` read, every call with the new access token | F | ⬜ on `1919857`: the case waits for Interests right after Continue, as before `63f37ff`; now Photo comes first: the case to fix (pending), then re-run |
 
 ### D · Staying signed in, signing out (s68, s75) · S6
 
@@ -124,28 +126,56 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 | AU-39 | S6 | Two calls answer 401 together | One refresh; both retried once ([[B-03 Two refreshes at once both succeed and fork the session|B-03]]) | F | ✅ |
 | AU-40 | S6 | `refresh` 401 `E_AUTH_04` | Welcome, "Please sign in again" | F | ✅ |
 | AU-41 | S6 | Any call 401 `E_AUTH_03` | Signed out at once (copy per FD-05 until S-87) | F | ✅ |
-| AU-42 | S6 | Me → Sign out → confirm | Confirmation mentions a code; `logout` with the refresh token; Welcome; restart stays there | R | ✅ |
-| AU-43 | S6 | Sign out offline | Still signed out here | F | ✅ |
+| AU-42 | S6 | Me → Sign out → confirm | Confirmation mentions a code; `logout` with the refresh token; Welcome; restart stays there | R | ❌ on `1919857` → [[B-37 Sign out on Me sits under the tab bar\|B-37]]: Sign out stays under the tab bar. By hand the sheet's words are right: "To sign in again, we'll send a code to your email or phone." |
+| AU-43 | S6 | Sign out offline | Still signed out here | F | ❌ on `1919857` → [[B-37 Sign out on Me sits under the tab bar\|B-37]] |
 | AU-44 | S6 | My devices → Sign out of all devices | `logout-everywhere`; Welcome, "Signed out everywhere"; a second session refused on its next refresh | R | ✅ |
 | AU-45 | S6 | Sign out everywhere offline | Error toast; still signed in | F | ✅ |
-| AU-46 | S6 | Me; My devices → Security | No "Change password" on either | R | ✅ |
+| AU-46 | S6 | Me; My devices → Security | No "Change password" on either | R | ❌ on `1919857` → [[B-37 Sign out on Me sits under the tab bar\|B-37]]: the case scrolls to Sign out first and stops there (the first try that day stopped earlier, Verify not reached, not seen again) |
 | AU-58 | S6 | Session revoked elsewhere, open the app | Welcome, "Please sign in again"; never a broken Home | R | ✅ |
 | AU-59 | S6 | `GET /users/me` 404 `E_USER_01` | Signed out (FD-05) | F | ✅ |
 | AU-80 | S6 | A call answers 401, then `refresh` 401 `E_AUTH_03` | Signed out, on Welcome | F | ✅ |
 | AU-81 | S6 | A call answers 401, `refresh` gets no answer | Still signed in (no connection is not a rejection); after a restart online, Home | F | ✅ |
 | AU-82 | S6 | Two expiries, each found after a restart | The second `refresh` sends the refresh token the first returned: the rotation is stored | F | ✅ |
-| AU-83 | S6 | Me → Sign out | `logout` carries `Bearer <refresh token>`; a restart stays signed out | F | ✅ |
-| AU-84 | S6 | `logout` answers 500 | Still signed out here; a restart stays signed out | F | ✅ |
+| AU-83 | S6 | Me → Sign out | `logout` carries `Bearer <refresh token>`; a restart stays signed out | F | ❌ on `1919857` → [[B-37 Sign out on Me sits under the tab bar\|B-37]] |
+| AU-84 | S6 | `logout` answers 500 | Still signed out here; a restart stays signed out | F | ❌ on `1919857` → [[B-37 Sign out on Me sits under the tab bar\|B-37]] |
 | AU-85 | S6 | My devices → Sign out of all devices | `logout-everywhere` carries `Bearer <access token>`; Welcome; a restart stays signed out | F | ✅ |
 
 ### E · Across the flow
 
 | # | Story | Steps | Expected | Run | Checked |
 |---|---|---|---|---|---|
-| AU-47 | — | Arabic → AU-05, AU-06, a wrong code, Sign out | Arabic, right-to-left on s01, s02, s06, the errors and the sign-out sheets; boxes and digits left-to-right | R | ✅ (failed 2026-11-08 on the code boxes → [[B-20 In Arabic the code boxes fill right to left|B-20]], fixed) |
-| AU-48 | — | Animations off → AU-30 | Same states; no ring animation | F | ✅ |
+| AU-47 | — | Arabic → AU-05, AU-06, a wrong code, Sign out | Arabic, right-to-left on s01, s02, s06, the errors and the sign-out sheets; boxes and digits left-to-right | R | ❌ on `1919857` → [[B-37 Sign out on Me sits under the tab bar\|B-37]]: stops at Sign out; the parts before it not re-checked (failed 2026-11-08 on the code boxes → [[B-20 In Arabic the code boxes fill right to left\|B-20]], fixed) |
+| AU-48 | — | Animations off → AU-30 | Same states; no ring animation; the Pin moment shows its final state at once (AU-105) | F | ⬜ on `1919857`: the case (with AU-51) waits for Interests after the Pin, as before `63f37ff`: the case to fix (pending); Reduce Motion itself passes in AU-105 |
 | AU-53 | S4 | System Back on each screen | Welcome leaves; sign-in Verify → Welcome; sign-up goes back up to Claim pin, never past registration | R | ✅ |
 | AU-62 | — | TalkBack on s01, s02, s06 | Field, switch, Send, six boxes ("digit 1 of 6"…), Resend, Verify all labelled | F | ✅ |
+
+### F · One question per step and the Pin moment · S7, S8
+
+Checked on `social_pin` `main` @ `1919857` (2026-12-29). **W** names the app's test; **H** is the walk by hand (a sign-up by email as `qa.s7.1229a@…`, `!qa.seven`, and one by phone, `+1 202 555 0129`, `!qa.phone1229`).
+
+| # | Story | Steps | Expected | Run | Checked |
+|---|---|---|---|---|---|
+| AU-86 | S7 | Sign up by email and by phone, Verify → the end | How to fill your profile (1) → Name (2) → Pin name (3) → the Pin moment (no counter) → Photo (4) → Job title (5) → Company (6) → City (7) → Interests (8) → First Ring (9) → You're all set; "Step {n} of 9" on each counted step | H + W | ✅ by hand, both walks, every counter as listed; W `sign_up_flow_test` "the steps are counted 1 to 9, the Pin a ninth each" |
+| AU-87 | S7 | Read each step | Name: "What's your name?" · "This is the name people will see." · FULL NAME · Continue; Pin name: "Choose your Pin name" · "People type or scan it to find you. You can change it once a year." · "Also free:" · Create my Pin; Photo: "Add a profile photo" · "So people can recognise you at events. You can skip this." · Add a photo · Skip; Job title, Company, City with S7's words, Continue and Skip | H + W | ✅ word for word on screen; W `sign_up_steps_render_test` "each step lays out" (English and Arabic) |
+| AU-88 | S7 | Name: empty, spaces, `  Sam  ` | Required; Continue goes on only with a real name, trimmed; the counter reads 0/120 | W + H | ✅ W "requires a name", "with one, on to the Pin name, trimmed"; AU-75 and AU-50 in Patrol |
+| AU-89 | S7 | Verify → Name → Pin name, watching the calls | Nothing is written before Create my Pin; Create my Pin sends `complete-registration { onboardingToken, pinName, fullName }` and nothing about the profile | W | ✅ W "Continue registers with everything collected so far", "registering sends no profile details: they come after"; `sign_up_resume_test` "nothing before the account exists" |
+| AU-90 | S7 | Photo, Job title, Company, City: Skip each; type in one | Each can be skipped; Continue once something is typed or picked; Skip drops what was there | H + W | ✅ by hand (Skip on Photo, Job title, Company, City); W "Photo skipped: nothing kept, on to Job title", "Continue is offered once something is typed", "Skip drops what was there, imported or typed" |
+| AU-91 | S7 | An import that found a name, then the steps | The imported value is already in its field, to check | W | ✅ W "an imported name is already in the field", "a finished import goes on to it"; the imports themselves say *Coming soon* (F-05) |
+| AU-92 | S7 | Answer Photo to City; the PATCH fails | After registration: `POST /files` for the photo, then one `PATCH /profiles/:id`; an empty field not sent; a failure keeps them on the phone and sends them again; the account stays | W | ✅ W "leaving City sends them all, kept on the phone first", "Job title and Company send nothing yet"; `profile_basics_sender_test` "uploads the photo, then one PATCH with what was typed", "nothing typed and no photo: nothing is kept or sent", "a failed PATCH keeps them; the next session start sends them" |
+| AU-93 | S7 | Type a job title on step 5, close the app, open it | Sign-up opens again at Job title, "QA engineer" still in the field | H + W | ✅ by hand; W `sign_up_resume_test` "resumes once at the step left, with what was typed", `launch_startup_test` "signed in, sign-up closed partway: sign-up, at that step" |
+| AU-94 | S7 | After AU-93, close the app again, open it; read Me | Home; what was typed is sent | H + W | ❌ on `1919857`: Home ✅, but Me reads "Add a headline": the job title never reached the profile. The second launch clears what was kept without sending it (`sign_up_resume.dart`); W "closed again after resuming, opens Home and forgets it". A story part delivered differently (in `unmet`) |
+| AU-95 | S7 | Finish sign-up | Ends on **You're all set**; no View As step | H + W | ✅ by hand: First Ring → Later → "You're all set" · "People who scan your Pin see your Core card. You can make Rings any time." · Go to the app; W "You're all set has no header and nothing to step back to" |
+| AU-96 | S7, S8 | Watch the top of each step | The Pin sits at the top of every step **after it is created**, its ring filling a segment per step, answered or skipped; each answer goes into it | H + W | ❌ on `1919857`: the ring fills a ninth per step and answers go in ✅ (W "counts the step and takes the initials as they come", "each answer after the Pin adds an orbit"), but the Pin already shows on Name and Pin name, with the initials, before it exists (FD-05 deviation; in `unmet`) |
+| AU-97 | S7 | Both walks | No birth date and no second contact asked (no phone after an email sign-up, no email after a phone one) | H | ✅ |
+| AU-98 | S8 | Create my Pin | The moment plays while `complete-registration` runs, about 4 s: the tags (name, `!pinname`, the address) drift in → sparks → the core lights with the initials → three rings → `!pinname` types out; no header, no Back | H + W | ✅ by hand (tags at 1 s, the settled screen by 6 s); W `pin_moment_test` "the tags gather, then the server answers: it lights up", "Create my Pin plays it, full screen, Back held" |
+| AU-99 | S8 | Sign up by email; by phone | The contact tag is the address signed up with: the email, or the phone | H + W | ✅ by hand: `qa.s7.1229a@socialpin.test`, then `+12025550129`; W "the contact tag is the address signed up with" |
+| AU-100 | S8 | Let it settle; Continue | "Your Pin has been created" · "!{pinname} is yours. It's the centre of your account: everything you add is saved to it, and you choose who sees what." · Continue → Photo; nothing before can be gone back to | H + W | ✅ by hand (`!qa.seven`); W "registered: lit, and Continue goes on to Photo", "once registered there is no going back" |
+| AU-101 | S8 | `complete-registration` 409 `E_PROFILE_02` | The sparks scatter; Pin name: "That Pin name was just taken", focus on the field, **"Also free:" refreshed** | W | ❌ on `1919857`: scatter, the *just taken* state and the focus ✅ (W "name taken meanwhile: the sparks scatter, then the form…"), but the chips are asked once when Pin name opens and not again (FD-05 deviation; in `unmet`) |
+| AU-102 | S8 | `complete-registration` 400 `E_AUTH_05` | The sparks scatter; a new code; Verify; what was typed kept | W | ✅ W "an expired sign-up leaves the moment for Verify", "an expired token is caught before calling the API"; AU-35 in Patrol |
+| AU-103 | S8 | `complete-registration` 409 `E_AUTH_08` | A sign-in code; sign-in Verify, "already set up" | W | ✅ W "an account already set up gets a sign-in code", "sign-up already finished: a sign-in code instead"; AU-34 in Patrol |
+| AU-104 | S8 | The server answers late | The sparks keep circling; the moment never lights before the account exists | W | ✅ W `pin_moment_test` "a slow server: it keeps circling, and never lights up first" |
+| AU-105 | S8 | Reduce Motion on → Create my Pin | The final state at once, same words, Continue | W | ✅ W `pin_moment_test` "Reduce Motion: the final state at once" |
+| AU-106 | S8 | A small phone | The words and Continue fit; nothing overflows | W | ✅ W `pin_moment_test` "a small phone still fits the words and Continue" |
 
 ## Screen states
 
@@ -161,7 +191,9 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 | [[Screen Index#s02\|s02]] | expired | Boxes disabled, expired copy, resend |
 | [[Screen Index#s02\|s02]] | not active | Not-active copy, *Start sign-up again* |
 | [[Screen Index#s06\|s06]] | typing / checking / free / taken / can't check | `!` prefix, the rule line, "once a year", suggestion chips |
-| [[Screen Index#s08\|s08]] | live | "Your Pin is live", the new ring forming once (none with reduced motion) |
+| Name, Photo to City | one question | "Step {n} of 9", the Pin at the top with its ring, the question, its field, Continue (and Skip after the Pin exists) |
+| the Pin moment | creating / waiting / created / failed | tags gather into sparks; sparks circle while the server answers; the core lights, three rings, "Your Pin has been created", Continue; on failure the sparks scatter and the form comes back (Reduce Motion: the final state at once) |
+| You're all set | done | The Pin with its Rings, "You're all set", Go to the app; no header |
 | [[Screen Index#s68\|s68]] | sign-out sheet | Mentions a code, not a password |
 | [[Screen Index#s75\|s75]] | sign-out-everywhere sheet; done | Confirmation; on Welcome, "Signed out everywhere" |
 
@@ -171,8 +203,10 @@ Expected behaviour of the screens, as artefacts: journeys, states and copy to ch
 flowchart LR
   s01[s01 Welcome] -->|new or unfinished| s02u[s02 Verify · sign-up]
   s01 -->|409 E_AUTH_01| s02i[s02 Verify · sign-in]
-  s02u --> mid[Start from … Profile basics] --> s06[s06 Claim your Pin]
-  s06 -->|201| s08[s08 Your Pin is live] --> home[Home]
+  s02u --> fill[1 How to fill your profile] --> name[2 Name] --> s06[3 s06 Pin name]
+  s06 -->|Create my Pin| moment[The Pin moment]
+  moment -->|201| rest[4–7 Photo · Job title · Company · City] --> rest2[8 Interests · 9 First Ring] --> done[You're all set] --> home[Home]
+  moment -->|409 E_PROFILE_02| s06
   s06 -->|400 token expired| s02u
   s06 -->|409 finished elsewhere| s02i
   s02i -->|login/verify| home
@@ -207,6 +241,12 @@ Accepted wording (2026-11-05, Omar Fostok): the story's "That code is invalid or
 
 ## Verdict
 
+- **Run on: 2026-12-29** · build: `social_pin` `main` @ `1919857` (has `63f37ff`, S7 and S8; only `devtools_options.yaml` untracked), emulator Medium_Phone (Android 16, started for the run), `development` flavor, the development API and the fake backend · result: ❌ **failing**: three story parts unmet, one bug, four Patrol cases out of date.
+  - **Patrol, the ten sign-up files** (`fake/` and `real/` `a`–`e`): 74 of 84 cases pass (42 m 55 s). The ten that fail: AU-42, AU-43, AU-46, AU-47, AU-83, AU-84 on [[B-37 Sign out on Me sits under the tab bar|B-37]] (filed, in `pending`, seen by hand too); AU-27, AU-36, AU-48/AU-51 and AU-79, cases written for the flow before `63f37ff` (in `pending` for `/frontend`, rows ⬜). Re-run of AU-27, AU-46, AU-47: the same, AU-46 and AU-47 now on B-37 (their first stop, Verify not reached, did not come back).
+  - **Widget and unit tests:** `flutter test test/features/auth test/app/launch_startup_test.dart` 208 of 208; `test/features/profile/profile_basics_sender_test.dart test/app/startup_test.dart` 55 of 55.
+  - **By hand:** a sign-up by email and one by phone, Welcome to You're all set (AU-86 to AU-100), resume once (AU-93, AU-94), Me scrolled to the end (B-37).
+  - **Story parts unmet** (to [[FD-05 Auth & Sign-up Frontend Delivery]]): AU-94 what was typed is lost when the app opens Home after the resume (S7); AU-96 the Pin shows from Name, before it exists (S7, S8); AU-101 "Also free:" not refreshed after `E_PROFILE_02` (S8). The last two FD-05 records as deviations; the first it doesn't.
+  - Rows AU-12, AU-29 to AU-31, AU-50, AU-75 reworded to the new flow; they pass as Patrol walks it now. AU-51 is replaced by AU-98.
 - Run on: 2026-11-23 · build: `social_pin` `rings/F-11/honest-rings` @ `778d9b4` plus the Patrol suite's changes (not committed yet), `development` flavor, emulator Medium_Phone (Android 16), the development API and the fake backend · result: ✅ **passing** · **all 85 rows ✅** (AU-01 to AU-85): 63 faked, 21 against the development API (one real test covers AU-30, AU-31 and AU-32 together).
 - The five bugs of the 2026-11-08 run re-tested on this build and passing, each closed `done`, `resolution: fixed`: AU-23 → [[B-18 Sign-in Verify overflows when the not-active message shows|B-18]]; AU-26 → [[B-19 Claim your Pin shows the prefix @ instead of !|B-19]]; AU-47 → [[B-20 In Arabic the code boxes fill right to left|B-20]]; AU-55 → [[B-21 A failed resend restarts the countdown|B-21]]; AU-60 → [[B-22 The code's expiry counts with the phone clock|B-22]]. Nothing is pending.
 - Fixed in the tests, not the app: AU-13, AU-14 and AU-62 waited for the code boxes; AU-40, AU-41 and AU-59 no longer lean on Me's account read (gone since `social_pin` `776e6ca`); AU-33 checks the *just taken* state the app shows; AU-45 waits for Me's list; AU-30/32 reads Me's count and label apart.
@@ -220,3 +260,6 @@ Accepted wording (2026-11-05, Omar Fostok): the story's "That code is invalid or
 - 2026-11-08 · `docs/qa/M-01-identity/F-02-auth/QF-05-written` · written from the client's case list (62 rows, AU-01 to AU-62) to be run with Patrol, real API and faked, against FD-05; the lock per D-30; replaces the Maestro checklist PL-01 to PL-22 and the uncommitted 2026-11-05 draft; stays draft until the suite runs
 - 2026-11-08 · `docs/qa/M-01-identity/F-02-auth/QF-05-run-28d4ee7` · run on `social_pin` `28d4ee7`, Medium_Phone (Android 16): 57 of 62 rows pass; failing AU-23, AU-26, AU-47, AU-55, AU-60, filed as B-18 to B-22 against FD-05 and in `pending`; status failing
 - 2026-11-23 · `docs/qa/M-01-identity/F-02-auth/QF-05-passing` · rows AU-63 to AU-85 added from the extended case list (all faked); run on `social_pin` `778d9b4` with the uncommitted suite, Medium_Phone (Android 16): all 85 rows pass; B-18 to B-22 re-tested, passed and closed (`resolution: fixed`); `pending` cleared; status passing, on Omar Fostok's word
+- 2026-12-29 · `docs/qa/M-01-identity/F-02-auth/QF-05-s7-s8` · AU-86 to AU-106 added for S-02 S7 and S8 (W: the app's widget tests; H: by hand), and the earlier rows re-run, on social_pin main 1919857, emulator Medium_Phone: Patrol 74 of 84, widget and unit 263 of 263, two hand walks. Filed [[B-37 Sign out on Me sits under the tab bar|B-37]] (six sign-out rows); four Patrol cases out of date with 63f37ff in `pending` for /frontend; three story parts in `unmet` to FD-05 (AU-94, AU-96, AU-101); status failing; the FD-05 flag of 2026-12-29 cleared; flagged FD-05 and S-02 · `/qa`
+- 2026-12-29 · flagged [[FD-05 Auth & Sign-up Frontend Delivery]]: QF-05 re-run on social_pin main 1919857 is failing. Three S7/S8 parts are unmet to FD-05: AU-94 the second launch opens Home without sending what was typed (S7, not recorded as a deviation); AU-96 the Pin shows from Name; AU-101 'Also free:' not asked again after E_PROFILE_02. B-37 Sign out on Me sits under the tab bar (six sign-out rows) is filed against FD-05: put it in pending. Four Patrol cases (AU-27, AU-36, AU-48/51, AU-79) still walk the flow from before 63f37ff. For /frontend
+- 2026-12-29 · flagged [[S-02 Auth & Sign-up Story]]: QF-05 checked S7 and S8 on social_pin main 1919857 (AU-86 to AU-106). Three parts are unmet to FD-05 (AU-94, AU-96, AU-101) and B-37 is open, so S-02 can't be fulfilled yet. For /pm
