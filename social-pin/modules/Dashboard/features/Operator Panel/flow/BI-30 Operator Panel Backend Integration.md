@@ -72,7 +72,7 @@ A date without a time is read as midnight UTC, so send full instants for "to the
 
 ### Enums
 
-- `status`: `PENDING | ACTIVE | SUSPENDED | DELETED`. `PATCH …/status` takes only `ACTIVE` and `SUSPENDED`.
+- `status`: `PENDING | ACTIVE | SUSPENDED | DELETED`. `PATCH …/status` takes only `ACTIVE` and `SUSPENDED`. Suspending ends the account's sessions and, since `dd01990`, its live PinCast; reactivating brings neither back.
 - `accountType` (the plan): `FREE | PRO`.
 - `role` on an account (the platform role): `SUPER_ADMIN | ADMIN | ORGANIZER | EXHIBITOR | USER`.
 - `scope` and `scopeType`: `GLOBAL | EVENT | BUSINESS | RING`.

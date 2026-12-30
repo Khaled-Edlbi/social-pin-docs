@@ -199,7 +199,7 @@ one gated on the `USER_ROLE` enum.
 | `GET /admin/stats` | SUPER_ADMIN, ADMIN | Aggregate counts only. |
 | `GET /admin/users` | SUPER_ADMIN, ADMIN | Soft-deleted hidden unless `includeDeleted=true`. |
 | `GET /admin/users/:id` | SUPER_ADMIN, ADMIN | Counts of profiles/rings, never the rows. |
-| `PATCH /admin/users/:id/status` | SUPER_ADMIN, ADMIN | ACTIVE/SUSPENDED; suspending revokes live refresh tokens. |
+| `PATCH /admin/users/:id/status` | SUPER_ADMIN, ADMIN | ACTIVE/SUSPENDED; suspending revokes live refresh tokens and ends the live PinCast. |
 | `PATCH /admin/users/:id/role` | **SUPER_ADMIN** | `users.role` is a string `RolesGuard` matches. |
 | `GET /admin/users/:userId/roles` | SUPER_ADMIN, ADMIN | Scoped grants. |
 | `POST /admin/users/:userId/roles` | SUPER_ADMIN, ADMIN | A **GLOBAL**-scope grant is SUPER_ADMIN-only (`E_ADMIN_07`). |

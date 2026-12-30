@@ -1237,12 +1237,15 @@
     "DELETE /connections/requests/:id": {
       "containers": [
         "feature:connections",
+        "feature:pincast",
         "needs-decision:ND-64"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:connections",
+        "backend-delivery:pincast",
         "backend-integration:connections",
+        "backend-integration:pincast",
         "frontend-delivery:connections",
         "frontend-requirements:connections",
         "needs-decision:ND-64",
@@ -1253,10 +1256,12 @@
     },
     "DELETE /connections/requests/:requestId": {
       "containers": [
-        "feature:connections"
+        "feature:connections",
+        "feature:pincast"
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-integration:pincast",
         "frontend-requirements:connections"
       ],
       "owner": null
@@ -1516,6 +1521,7 @@
         "feature:counts",
         "feature:delegated-admins",
         "feature:discover-hub",
+        "feature:pincast",
         "feature:ring-members",
         "project:frontend-api-guide",
         "task:B-02",
@@ -1525,8 +1531,10 @@
       "notes": [
         "backend-delivery:account",
         "backend-delivery:connections",
+        "backend-delivery:pincast",
         "backend-integration:account",
         "backend-integration:connections",
+        "backend-integration:pincast",
         "frontend-delivery:account",
         "frontend-requirements:account",
         "frontend-requirements:connections",
@@ -5866,13 +5874,16 @@
     "GET /pincasts/:id/results": {
       "containers": [
         "feature:pincast",
+        "project:frontend-api-guide",
         "task:B-31"
       ],
       "kind": "endpoint",
       "notes": [
+        "backend-delivery:pincast",
         "backend-integration:pincast",
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
+        "project:frontend-api-guide",
         "qa-backend:pincast",
         "task:B-31"
       ],
@@ -7908,11 +7919,13 @@
     "PATCH /admin/users/:id/status": {
       "containers": [
         "feature:operator-panel",
+        "feature:pincast",
         "project:spec-map"
       ],
       "kind": "endpoint",
       "notes": [
         "backend-delivery:operator-panel",
+        "backend-delivery:pincast",
         "backend-integration:operator-panel",
         "frontend-requirements:operator-panel",
         "project:spec-map",
@@ -8637,7 +8650,9 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:auth",
+        "backend-delivery:pincast",
         "backend-integration:auth",
+        "backend-integration:pincast",
         "frontend-delivery:account",
         "frontend-delivery:auth",
         "frontend-requirements:account",
@@ -8657,6 +8672,7 @@
         "feature:audit-log",
         "feature:auth",
         "feature:devices",
+        "feature:pincast",
         "project:frontend-api-guide",
         "project:frontend-passwordless-migration"
       ],
@@ -8664,7 +8680,9 @@
       "notes": [
         "backend-delivery:auth",
         "backend-delivery:devices",
+        "backend-delivery:pincast",
         "backend-integration:auth",
+        "backend-integration:pincast",
         "frontend-delivery:account",
         "frontend-delivery:auth",
         "frontend-requirements:audit-log",
@@ -12725,7 +12743,7 @@
     },
     "concepts": 632,
     "decisions": 77,
-    "edges": 18111,
+    "edges": 18131,
     "features": 60,
     "layerNotes": 258,
     "modules": 9,
@@ -21209,6 +21227,14 @@
     {
       "from": "backend-delivery:account",
       "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "DELETE /users/me"
+      ]
+    },
+    {
+      "from": "backend-delivery:account",
+      "kind": "related",
       "to": "backend-delivery:ring-access",
       "via": [
         "PATCH /users/me"
@@ -21300,6 +21326,14 @@
         "E_AUTH_03",
         "POST /auth/login",
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "backend-delivery:account",
+      "kind": "related",
+      "to": "backend-integration:pincast",
+      "via": [
+        "DELETE /users/me"
       ]
     },
     {
@@ -22064,6 +22098,7 @@
       "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
+        "DELETE /users/me",
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
@@ -22220,6 +22255,7 @@
       "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
+        "DELETE /users/me",
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
@@ -23652,6 +23688,8 @@
       "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_RING_02",
         "GET /connections/relationship",
         "POST /blocks",
@@ -23848,6 +23886,8 @@
       "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_CONNECTION_01",
         "E_RING_02",
         "GET /connections/relationship",
@@ -31800,6 +31840,7 @@
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /pincasts/:id/results",
         "GET /views/pincast/:token",
         "GET /views/ring/:ringId",
         "POST /blocks",
@@ -31850,6 +31891,8 @@
       "kind": "related",
       "to": "qa-backend:counts",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_RING_02"
       ]
     },
@@ -32021,6 +32064,7 @@
       "kind": "related",
       "to": "qa-frontend:pincast",
       "via": [
+        "GET /pincasts/:id/results",
         "GET /pincasts/current",
         "GET /views/pincast/:token",
         "POST /pincasts",
@@ -36207,6 +36251,14 @@
     {
       "from": "backend-integration:account",
       "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "DELETE /users/me"
+      ]
+    },
+    {
+      "from": "backend-integration:account",
+      "kind": "related",
       "to": "backend-delivery:ring-access",
       "via": [
         "PATCH /users/me"
@@ -36286,6 +36338,14 @@
         "E_AUTH_03",
         "POST /auth/login",
         "POST /auth/login/verify"
+      ]
+    },
+    {
+      "from": "backend-integration:account",
+      "kind": "related",
+      "to": "backend-integration:pincast",
+      "via": [
+        "DELETE /users/me"
       ]
     },
     {
@@ -38838,6 +38898,8 @@
       "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_RING_02",
         "GET /connections/relationship",
         "POST /blocks",
@@ -39032,6 +39094,8 @@
       "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_CONNECTION_01",
         "E_RING_02",
         "GET /connections/relationship",
@@ -48728,6 +48792,7 @@
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /pincasts/:id/results",
         "GET /rings",
         "GET /views/pincast/:token",
         "POST /blocks",
@@ -48788,7 +48853,9 @@
       "to": "qa-backend:auth",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -48804,6 +48871,8 @@
       "kind": "related",
       "to": "qa-backend:counts",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_RING_02",
         "GET /rings"
       ]
@@ -48965,7 +49034,9 @@
       "to": "qa-frontend:auth",
       "via": [
         "E_AUTH_04",
-        "GET /rings"
+        "GET /rings",
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -60649,6 +60720,7 @@
       "to": "project:frontend-api-guide",
       "via": [
         "GET /connections/relationship",
+        "GET /pincasts/:id/results",
         "GET /rings",
         "GET /views/pincast/:token",
         "POST /blocks",
@@ -79442,6 +79514,15 @@
     {
       "from": "qa-backend:auth",
       "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
+      ]
+    },
+    {
+      "from": "qa-backend:auth",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "E_PROFILE_02",
@@ -81925,6 +82006,8 @@
       "kind": "related",
       "to": "backend-delivery:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_RING_02",
         "POST /connections/requests"
       ]
@@ -82120,6 +82203,8 @@
       "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /users/me",
         "E_CONNECTION_01",
         "E_RING_02",
         "GET /rings",
@@ -91514,6 +91599,7 @@
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /pincasts/:id/results",
         "GET /views/pincast/:token",
         "GET /views/ring/:ringId",
         "POST /blocks",
@@ -97794,6 +97880,14 @@
     {
       "from": "qa-frontend:account",
       "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "DELETE /users/me"
+      ]
+    },
+    {
+      "from": "qa-frontend:account",
+      "kind": "related",
       "to": "backend-delivery:profiles",
       "via": [
         "GET /profiles",
@@ -97915,6 +98009,7 @@
       "kind": "related",
       "to": "backend-integration:pincast",
       "via": [
+        "DELETE /users/me",
         "E_AUTH_04"
       ]
     },
@@ -98796,6 +98891,15 @@
       "via": [
         "PATCH /profiles/:id",
         "POST /files"
+      ]
+    },
+    {
+      "from": "qa-frontend:auth",
+      "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -103463,6 +103567,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "GET /pincasts/:id/results",
         "GET /views/pincast/:token",
         "POST /connections/requests"
       ]
@@ -113302,6 +113407,14 @@
     {
       "from": "task:B-26",
       "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "DELETE /users/me"
+      ]
+    },
+    {
+      "from": "task:B-26",
+      "kind": "related",
       "to": "backend-integration:account",
       "via": [
         "DELETE /users/me"
@@ -113311,6 +113424,14 @@
       "from": "task:B-26",
       "kind": "related",
       "to": "backend-integration:connections",
+      "via": [
+        "DELETE /users/me"
+      ]
+    },
+    {
+      "from": "task:B-26",
+      "kind": "related",
+      "to": "backend-integration:pincast",
       "via": [
         "DELETE /users/me"
       ]
@@ -113487,6 +113608,14 @@
     {
       "from": "task:B-28",
       "kind": "related",
+      "to": "backend-delivery:pincast",
+      "via": [
+        "DELETE /users/me"
+      ]
+    },
+    {
+      "from": "task:B-28",
+      "kind": "related",
       "to": "backend-delivery:ring-access",
       "via": [
         "GET /views/pin/:pinName"
@@ -113539,6 +113668,14 @@
       "to": "backend-integration:discover-hub",
       "via": [
         "GET /views/pin/:pinName"
+      ]
+    },
+    {
+      "from": "task:B-28",
+      "kind": "related",
+      "to": "backend-integration:pincast",
+      "via": [
+        "DELETE /users/me"
       ]
     },
     {
@@ -114594,6 +114731,7 @@
       "kind": "related",
       "to": "project:frontend-api-guide",
       "via": [
+        "GET /pincasts/:id/results",
         "POST /connections/requests"
       ]
     },
@@ -118228,9 +118366,11 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
+        "DELETE /users/me",
         "E_AUTH_04",
         "GET /rings",
-        "POST /auth/logout"
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -119471,6 +119611,14 @@
     {
       "from": "feature:audit-log",
       "kind": "shares",
+      "to": "feature:pincast",
+      "via": [
+        "POST /auth/logout-everywhere"
+      ]
+    },
+    {
+      "from": "feature:audit-log",
+      "kind": "shares",
       "to": "needs-decision:ND-20",
       "via": [
         "POST /auth/login/verify"
@@ -119898,7 +120046,8 @@
       "via": [
         "E_AUTH_04",
         "GET /rings",
-        "POST /auth/logout"
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -122325,6 +122474,7 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
+        "DELETE /users/me",
         "E_AUTH_04",
         "GET /rings",
         "GET /views/ring/:ringId"
@@ -123027,6 +123177,9 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
+        "DELETE /connections/requests/:id",
+        "DELETE /connections/requests/:requestId",
+        "DELETE /users/me",
         "E_AUTH_04",
         "E_CONNECTION_01",
         "E_RING_02",
@@ -123761,6 +123914,7 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
+        "DELETE /users/me",
         "E_RING_02",
         "GET /rings"
       ]
@@ -124315,6 +124469,7 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
+        "DELETE /users/me",
         "E_AUTH_04",
         "E_RING_02",
         "GET /rings",
@@ -125000,7 +125155,8 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -125392,6 +125548,7 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
+        "DELETE /users/me",
         "E_AUTH_04",
         "E_CONNECTION_01",
         "GET /connections/relationship",
@@ -132293,7 +132450,8 @@
       "kind": "shares",
       "to": "feature:pincast",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "PATCH /admin/users/:id/status"
       ]
     },
     {
@@ -133306,6 +133464,7 @@
       "kind": "shares",
       "to": "feature:ring-members",
       "via": [
+        "DELETE /users/me",
         "E_RING_02",
         "GET /rings",
         "GET /views/pin/:pinName"
@@ -133439,6 +133598,14 @@
     {
       "from": "feature:pincast",
       "kind": "shares",
+      "to": "needs-decision:ND-64",
+      "via": [
+        "DELETE /connections/requests/:id"
+      ]
+    },
+    {
+      "from": "feature:pincast",
+      "kind": "shares",
       "to": "project:agent-rules",
       "via": [
         "E_RING_02"
@@ -133481,6 +133648,7 @@
       "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
+        "DELETE /users/me",
         "E_AUTH_04",
         "E_PINCAST_01",
         "E_PINCAST_02",
@@ -133489,10 +133657,12 @@
         "E_RING_02",
         "E_RING_03",
         "GET /connections/relationship",
+        "GET /pincasts/:id/results",
         "GET /rings",
         "GET /views/pin/:pinName",
         "GET /views/pincast/:token",
         "GET /views/ring/:ringId",
+        "POST /auth/logout-everywhere",
         "POST /blocks",
         "POST /connections/requests"
       ]
@@ -133518,7 +133688,8 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04",
-        "POST /auth/logout"
+        "POST /auth/logout",
+        "POST /auth/logout-everywhere"
       ]
     },
     {
@@ -133537,6 +133708,7 @@
         "GET /rings",
         "GET /views/pincast/:token",
         "GET /views/ring/:ringId",
+        "PATCH /admin/users/:id/status",
         "POST /blocks",
         "POST /connections/requests",
         "POST /connections/requests/:id/accept"
@@ -133557,6 +133729,7 @@
       "kind": "shares",
       "to": "task:B-02",
       "via": [
+        "DELETE /users/me",
         "GET /rings"
       ]
     },
@@ -133613,6 +133786,7 @@
       "kind": "shares",
       "to": "task:B-28",
       "via": [
+        "DELETE /users/me",
         "GET /views/pin/:pinName"
       ]
     },
@@ -138573,6 +138747,14 @@
     {
       "from": "project:frontend-api-guide",
       "kind": "shares",
+      "to": "task:B-31",
+      "via": [
+        "GET /pincasts/:id/results"
+      ]
+    },
+    {
+      "from": "project:frontend-api-guide",
+      "kind": "shares",
       "to": "task:B-33",
       "via": [
         "POST /connections/requests"
@@ -142923,6 +143105,11 @@
       "to": "feature:linked-accounts"
     },
     {
+      "from": "backend-delivery:account",
+      "kind": "wikilink",
+      "to": "task:B-32"
+    },
+    {
       "from": "backend-delivery:app-shell",
       "kind": "wikilink",
       "to": "frontend-requirements:app-shell"
@@ -142941,6 +143128,11 @@
       "from": "backend-delivery:auth",
       "kind": "wikilink",
       "to": "needs-decision:ND-01"
+    },
+    {
+      "from": "backend-delivery:auth",
+      "kind": "wikilink",
+      "to": "task:B-32"
     },
     {
       "from": "backend-delivery:badge-qr",
@@ -143258,6 +143450,16 @@
       "to": "needs-decision:ND-02"
     },
     {
+      "from": "backend-delivery:operator-panel",
+      "kind": "wikilink",
+      "to": "backend-delivery:pincast"
+    },
+    {
+      "from": "backend-delivery:operator-panel",
+      "kind": "wikilink",
+      "to": "task:B-32"
+    },
+    {
       "from": "backend-delivery:payments",
       "kind": "wikilink",
       "to": "decision:D-07"
@@ -143286,6 +143488,11 @@
       "from": "backend-delivery:photo-library",
       "kind": "wikilink",
       "to": "frontend-delivery:photo-library"
+    },
+    {
+      "from": "backend-delivery:pincast",
+      "kind": "wikilink",
+      "to": "backend-delivery:auth"
     },
     {
       "from": "backend-delivery:pincast",
@@ -143521,6 +143728,11 @@
       "from": "backend-integration:account",
       "kind": "wikilink",
       "to": "story:subscription"
+    },
+    {
+      "from": "backend-integration:auth",
+      "kind": "wikilink",
+      "to": "backend-integration:pincast"
     },
     {
       "from": "backend-integration:auth",
@@ -153902,6 +154114,8 @@
         "decision:D-20",
         "story:code-delivery",
         "frontend-requirements:connections",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "backend-integration:account",
         "frontend-delivery:account",
         "frontend-requirements:account",
@@ -153986,7 +154200,7 @@
       "task": null,
       "title": "BD-01 Account Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-09"
+      "updated": "2026-12-30"
     },
     "backend-delivery:activities": {
       "affects": [],
@@ -155023,6 +155237,8 @@
         "qa-backend:post-event",
         "project:spec-map",
         "project:frontend-api-guide",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "frontend-requirements:pincast",
         "backend-delivery:ring-projection",
         "backend-integration:view-as",
@@ -155097,9 +155313,7 @@
         "decision:D-34",
         "decision:D-59",
         "frontend-requirements:error-contract",
-        "backend-integration:pincast",
         "task:B-15",
-        "backend-delivery:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-requirements:event-ring-auto",
@@ -158488,6 +158702,8 @@
       "priority": "critical",
       "related": [
         "task:B-17",
+        "task:B-26",
+        "task:B-28",
         "task:B-31",
         "task:B-32",
         "backend-delivery:connections",
@@ -158503,9 +158719,9 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "qa-frontend:pincast",
+        "project:frontend-api-guide",
         "project:architecture",
         "project:spec-map",
-        "project:frontend-api-guide",
         "task:B-11",
         "needs-decision:ND-10",
         "story:connections",
@@ -158601,6 +158817,11 @@
         "feature:cleanup-jobs",
         "feature:notifications",
         "feature:ring-access",
+        "backend-delivery:account",
+        "backend-integration:account",
+        "qa-frontend:account",
+        "qa-backend:auth",
+        "qa-frontend:auth",
         "qa-frontend:counts",
         "backend-delivery:ring-members"
       ],
@@ -158626,7 +158847,7 @@
       "task": null,
       "title": "BD-20 PinCast & Nearby Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-24"
+      "updated": "2026-12-30"
     },
     "backend-delivery:post-event": {
       "affects": [
@@ -160538,6 +160759,8 @@
         "story:counts",
         "frontend-requirements:ring-projection",
         "frontend-requirements:connections",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "qa-backend:counts",
         "qa-backend:ring-members",
         "qa-backend:companies",
@@ -160582,7 +160805,7 @@
       "task": null,
       "title": "BI-01 Account Backend Integration",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-30"
     },
     "backend-integration:activities": {
       "affects": [],
@@ -160834,7 +161057,7 @@
       "task": null,
       "title": "BI-02 Auth & Sign-up Backend Integration",
       "unmet": [],
-      "updated": "2026-11-05"
+      "updated": "2026-12-30"
     },
     "backend-integration:badge-qr": {
       "affects": [
@@ -161502,6 +161725,8 @@
         "project:frontend-api-guide",
         "task:B-02",
         "qa-backend:discover-hub",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "backend-integration:account",
         "frontend-delivery:account",
         "frontend-requirements:account",
@@ -161563,7 +161788,6 @@
         "story:view-as",
         "frontend-requirements:e2e-tests",
         "project:status-report-2026-10-15",
-        "backend-integration:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-delivery:event-ring-auto",
@@ -161605,7 +161829,6 @@
         "needs-decision:ND-65",
         "decision:D-65",
         "task:B-15",
-        "backend-delivery:pincast",
         "frontend-requirements:events-during",
         "story:post-event",
         "qa-backend:photo-library",
@@ -164717,6 +164940,8 @@
         "task:B-03",
         "task:B-13",
         "task:B-17",
+        "task:B-26",
+        "task:B-28",
         "task:B-31",
         "task:B-32",
         "backend-delivery:connections",
@@ -164732,9 +164957,9 @@
         "frontend-requirements:pincast",
         "qa-backend:pincast",
         "qa-frontend:pincast",
+        "project:frontend-api-guide",
         "project:architecture",
         "project:spec-map",
-        "project:frontend-api-guide",
         "task:B-02",
         "frontend-delivery:connections",
         "story:connections",
@@ -164852,6 +165077,8 @@
         "project:frontend-agent-prompt",
         "story:notifications",
         "feature:cleanup-jobs",
+        "backend-delivery:account",
+        "backend-integration:account",
         "qa-frontend:account",
         "backend-delivery:ring-members",
         "qa-backend:view-as",
@@ -164871,7 +165098,7 @@
         "s44"
       ],
       "status": "current",
-      "summary": "Written by the backend team for the frontend: how to call what BD-20 delivered, on backend main ecd93c0 (2026-11-23). It answers FR-20 row by row; where the shipped shape differs from FR-20's…",
+      "summary": "Written by the backend team for the frontend: how to call what BD-20 delivered, on backend main ecd93c0 (2026-11-23), with the REQUESTED state and the end at sign-out since dd01990 (2026-12-30).…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -164881,7 +165108,7 @@
       "task": null,
       "title": "BI-20 PinCast & Nearby Backend Integration",
       "unmet": [],
-      "updated": "2026-11-23"
+      "updated": "2026-12-30"
     },
     "backend-integration:post-event": {
       "affects": [
@@ -176545,7 +176772,7 @@
         "done": 2,
         "partial": 1,
         "passing": 1,
-        "todo": 2
+        "ready": 2
       },
       "scope": null,
       "screens": [
@@ -181367,9 +181594,9 @@
         "story:notifications",
         "qa-backend:pincast",
         "qa-frontend:pincast",
+        "project:frontend-api-guide",
         "project:architecture",
         "project:spec-map",
-        "project:frontend-api-guide",
         "task:B-02",
         "frontend-delivery:connections",
         "frontend-requirements:badge-qr",
@@ -190450,7 +190677,7 @@
         "missing": 1,
         "partial": 3,
         "passing": 3,
-        "todo": 2,
+        "ready": 2,
         "verified": 9
       },
       "scope": null,
@@ -196755,7 +196982,7 @@
       "task": null,
       "title": "Architecture",
       "unmet": [],
-      "updated": "2026-11-30"
+      "updated": "2026-12-30"
     },
     "project:auth-model": {
       "affects": [],
@@ -199099,6 +199326,7 @@
         "project:frontend-agent-prompt",
         "project:frontend-api-guide",
         "task:B-32",
+        "backend-delivery:pincast",
         "qa-frontend:pincast",
         "frontend-delivery:account",
         "frontend-requirements:account",
@@ -199782,6 +200010,8 @@
         "qa-backend:post-event",
         "project:frontend-api-guide",
         "needs-decision:ND-64",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "frontend-requirements:pincast",
         "backend-delivery:ring-projection",
         "backend-delivery:view-as",
@@ -199829,7 +200059,6 @@
         "frontend-delivery:ring-access",
         "project:ring-access-model",
         "task:B-02",
-        "backend-integration:pincast",
         "backend-delivery:event-ring-auto",
         "backend-integration:event-ring-auto",
         "frontend-delivery:event-ring-auto",
@@ -199882,7 +200111,6 @@
         "decision:D-59",
         "frontend-requirements:error-contract",
         "task:B-15",
-        "backend-delivery:pincast",
         "frontend-requirements:events-during",
         "story:post-event",
         "qa-backend:photo-library",
@@ -202781,9 +203009,9 @@
         "story:error-contract",
         "feature:cleanup-jobs",
         "qa-frontend:pincast",
+        "project:frontend-api-guide",
         "project:architecture",
         "project:spec-map",
-        "project:frontend-api-guide",
         "task:B-11",
         "task:B-17",
         "needs-decision:ND-10",
@@ -204939,6 +205167,8 @@
         "project:spec-map",
         "project:frontend-api-guide",
         "frontend-requirements:connections",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "qa-backend:counts",
         "qa-backend:ring-members",
         "qa-backend:companies",
@@ -205002,7 +205232,6 @@
         "frontend-requirements:vouchers",
         "backend-integration:badge-qr",
         "qa-backend:badge-qr",
-        "backend-integration:pincast",
         "frontend-requirements:pincast",
         "qa-backend:events-before",
         "frontend-requirements:events-during",
@@ -205339,6 +205568,7 @@
         "project:frontend-agent-prompt",
         "project:frontend-api-guide",
         "task:B-32",
+        "backend-delivery:pincast",
         "qa-frontend:pincast",
         "frontend-delivery:account",
         "frontend-requirements:account",
@@ -207920,10 +208150,10 @@
         "story:pincast",
         "task:B-31",
         "frontend-requirements:pincast",
+        "project:frontend-api-guide",
         "frontend-requirements:connections",
         "project:architecture",
         "project:spec-map",
-        "project:frontend-api-guide",
         "task:B-30",
         "task:B-33",
         "needs-decision:ND-10",
@@ -208732,9 +208962,9 @@
         "needs-decision": 1,
         "partial": 32,
         "passing": 24,
-        "ready": 1,
+        "ready": 3,
         "reference": 32,
-        "todo": 7,
+        "todo": 5,
         "verified": 79
       },
       "scope": null,
@@ -216626,6 +216856,8 @@
         "frontend-requirements:connections",
         "qa-backend:connections",
         "qa-backend:discover-hub",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "backend-delivery:account",
         "backend-integration:account",
         "frontend-requirements:account",
@@ -216807,6 +217039,8 @@
         "project:frontend-api-guide",
         "project:frontend-contract",
         "task:B-02",
+        "backend-delivery:pincast",
+        "backend-integration:pincast",
         "backend-delivery:account",
         "backend-integration:account",
         "frontend-delivery:account",
@@ -217050,7 +217284,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "todo",
+      "effectiveStatus": "ready",
       "effort": "S",
       "feature": "pincast",
       "foundOn": "BD-20 PinCast & Nearby Backend Delivery",
@@ -217081,6 +217315,7 @@
         "frontend-delivery:pincast",
         "frontend-requirements:pincast",
         "qa-backend:pincast",
+        "project:frontend-api-guide",
         "task:B-30",
         "task:B-33",
         "needs-decision:ND-10",
@@ -217108,7 +217343,6 @@
         "frontend-delivery:post-event",
         "qa-backend:post-event",
         "project:spec-map",
-        "project:frontend-api-guide",
         "qa-frontend:pincast"
       ],
       "release": "mvp",
@@ -217118,18 +217352,18 @@
       "screens": [
         "s42"
       ],
-      "status": "todo",
+      "status": "ready",
       "summary": "The fix is the backend's work (/backend). Once it ships, BI-20 lists the new state and the frontend shows it on the row.",
       "tags": [
         "bug",
-        "bug/todo",
+        "bug/ready",
         "module/discovery",
         "priority/high"
       ],
       "task": null,
       "title": "B-31 PinCast results offer Connect again for a person I already asked",
       "unmet": [],
-      "updated": "2026-11-24"
+      "updated": "2026-12-30"
     },
     "task:B-32": {
       "affects": [
@@ -217144,7 +217378,7 @@
       "decision": null,
       "depends": [],
       "dir": null,
-      "effectiveStatus": "todo",
+      "effectiveStatus": "ready",
       "effort": "S",
       "feature": "pincast",
       "foundOn": "BD-20 PinCast & Nearby Backend Delivery",
@@ -217186,18 +217420,18 @@
       "screens": [
         "s40"
       ],
-      "status": "todo",
+      "status": "ready",
       "summary": "Nobody finds a person who is no longer signed in or whose account is gone.",
       "tags": [
         "bug",
-        "bug/todo",
+        "bug/ready",
         "module/discovery",
         "priority/high"
       ],
       "task": null,
       "title": "B-32 A live PinCast outlives its session",
       "unmet": [],
-      "updated": "2026-11-24"
+      "updated": "2026-12-30"
     },
     "task:B-33": {
       "affects": [

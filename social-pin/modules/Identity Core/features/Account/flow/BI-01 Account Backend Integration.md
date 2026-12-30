@@ -10,7 +10,7 @@ depends: []
 affects: ["FD-04 Account Frontend Delivery", "QF-04 Account QA Frontend"]
 related: ["B-02 Deleted account answers 401, not the documented 404 E_USER_01", "B-01 An unverified changed email still signs in", "D-20 The changed address still signs in, the words are corrected", "PATCH /users/me", "POST /auth/login", "POST /auth/login/verify", "GET /users/me", "DELETE /users/me", "E_USER_01", "E_AUTH_03", "S-87 Error Contract Story"]
 created: 2026-10-15
-updated: 2026-10-29
+updated: 2026-12-30
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -33,7 +33,7 @@ What the client builds: the Me / Account screen's account section: who is signed
 1. **`GET /users/me`** → `AccountEntity`:
    `id`, `email`, `phone`, `status` (`PENDING` / `ACTIVE` / `SUSPENDED` / `DELETED`), `accountType` (`FREE` / `PRO`), `role` (platform role), `emailVerifiedAt`, `phoneVerifiedAt`, `lastLoginAt`, `createdAt`, `updatedAt`. There is no password on the account at all: sign-in is passwordless ([[BI-02 Auth & Sign-up Backend Integration]]).
 2. **`PATCH /users/me`** with `{ email? }` and / or `{ phone? }`. Changing a value clears its `…VerifiedAt`, so render the new address as *unverified* straight away. **Unverified does not mean locked out:** the new address signs in at once through `POST /auth/login` and `POST /auth/login/verify`, and no 403 is coming for it ([[D-20 The changed address still signs in, the words are corrected]]). 409 `E_USER_02` (email in use) or `E_USER_03` (phone in use).
-3. **`DELETE /users/me`** → 200, no body. The account is soft-deleted, its email and phone released, and every session revoked. Clear the token store and return to Welcome. Any access token the account still holds elsewhere now answers **404 `E_USER_01`** on every route until it expires, and its refresh token 401 `E_AUTH_04`.
+3. **`DELETE /users/me`** → 200, no body. The account is soft-deleted, its email and phone released, and every session revoked; a live PinCast ends with it (since `dd01990`, [[BI-20 PinCast & Nearby Backend Integration|BI-20]]). Clear the token store and return to Welcome. Any access token the account still holds elsewhere now answers **404 `E_USER_01`** on every route until it expires, and its refresh token 401 `E_AUTH_04`.
 
 ## Shapes that matter
 

@@ -54,7 +54,7 @@ Every route names its roles explicitly; `RolesGuard` knows no hierarchy. It matc
 
 Every write on an account passes the same two checks: never your own account (`E_ADMIN_01`), and an operator never on an account whose platform role is `ADMIN` or `SUPER_ADMIN` (`E_ADMIN_02`). A super admin may act on another super admin. A GLOBAL grant or revoke is the super admin's, checked in the service (`E_ADMIN_07`).
 
-A suspension revokes the account's live refresh tokens in the same transaction, and its access token stops working on the next request (401 `E_AUTH_03`). The scope of a grant comes from the role: GLOBAL takes no `scopeId`, every other scope needs one (`E_ADMIN_06`). The id is stored as sent; the server does not check that such a Ring, business or event exists.
+A suspension revokes the account's live refresh tokens in the same transaction, and its access token stops working on the next request (401 `E_AUTH_03`). It ends the account's live PinCast there too, since `dd01990` ([[B-32 A live PinCast outlives its session|B-32]], [[BD-20 PinCast & Nearby Backend Delivery]]); reactivating does not bring it back. The scope of a grant comes from the role: GLOBAL takes no `scopeId`, every other scope needs one (`E_ADMIN_06`). The id is stored as sent; the server does not check that such a Ring, business or event exists.
 
 A deleted account takes no status change, no role change and no grant: 404 `E_USER_01`. A grant it already has can still be revoked.
 
@@ -92,4 +92,5 @@ Errors carry `errorCode` in the body, except validation errors, the role refusal
 - 2026-12-22 · the licences merged to the backend's `main` (`929242b`, not pushed): the live-licence tile, the two counts and the `licence.*` actions recorded; the waiting-on-staff list started on branch `dashboard/F-42/waiting-on-staff` · `/backend`
 - 2026-12-28 · the backend's `main` pushed (`929242b`) · BI-30 written · `/backend`
 - 2026-12-28 · merged to the backend's `main` (`997fe14`; branch `dashboard/F-42/waiting-on-staff` and `2cc5105`, no migration) · S1 the waiting-on-staff list; S10 the trail holds staff actions only, decided by khaled 2026-12-22, with the names S10 filters on; S2 a deleted account refuses a status, a role or a grant. Written up 2026-12-30 · `/backend`
+- 2026-12-30 · merged to the backend's `main` (`dd01990`, pushed; branch `B-32/pincast/end-with-session`) · a suspension ends the account's live PinCast ([[B-32 A live PinCast outlives its session|B-32]]); the route's answer is unchanged · `/backend`
 - 2026-12-30 · flagged [[S-117 Operator Panel Story]]: On main at ca2d955: the waiting-on-staff list, the audit trail showing staff changes only, and a deleted account can no longer be changed, which closes that open point of the 2026-12-28 flag. For /pm
