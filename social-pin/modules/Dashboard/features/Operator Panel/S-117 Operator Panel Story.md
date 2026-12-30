@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Operator Panel · User Story
 
+> ⚠ Affected by [[BD-43 Operator Panel Backend Delivery]] (2026-12-30): On main at ca2d955: the waiting-on-staff list, the audit trail showing staff changes only, and a deleted account can no longer be changed, which closes that open point of the 2026-12-28 flag. For /pm
+
 > ⚠ Affected by [[BI-30 Operator Panel Backend Integration]] (2026-12-28): the admin routes are on main. Open: a Ring, business or event grant is stored but gives nothing; super admins can act on each other; a deleted account can still be changed. For /pm
 
 **Feature:** [[F-42 Operator Panel]] · **Status:** Approved 2026-12-22 by Omar Fostok (first approved 2026-12-04 by khaled; S1, S8–S10 brought 2026-12-22 to the licence model and the owner's answers) · **Frontend Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **Backend Integration:** [[BI-30 Operator Panel Backend Integration]] · **Verified by:** [[Operator Panel QA Backend]], [[Operator Panel QA Frontend]]

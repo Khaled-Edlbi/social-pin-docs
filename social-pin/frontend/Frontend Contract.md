@@ -9,6 +9,8 @@ tags: [project]
 
 # Frontend Contract
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: seven new routes under /organizer/events/:eventId (settings, modules) and GET /admin/waiting-on-staff; new codes E_EVENT_SETTINGS_01 to _03, E_EVENT_MODULE_01 to _04, E_EVENT_REGISTRATION_06, E_CHECK_IN_05 (BI-35, Frontend API Guide). For /frontend
+
 > ⚠ Affected by [[BI-30 Operator Panel Backend Integration]] (2026-12-28): errorCode is on the wire since BI-18; the line that says it is not yet is out of date. It is absent on validation errors, a plain 401 and the role refusal's 403. For /frontend
 
 > ⚠ Affected by [[BD-11 Rings Backend Delivery]] (2026-12-21): Contract moved on backend local main 312cff2: meta.ringLimit and E_RING_12 (Rings), userId and inMyRings on Shared with me, primaryAction and E_RING_PROFILE_07 (projection, views), coreRingOpenToStrangers on users/me, canOpenCard for strangers (Frontend API Guide)

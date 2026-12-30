@@ -67,6 +67,7 @@
     "backend-integration:discover-hub": "BI-19",
     "backend-integration:error-contract": "BI-18",
     "backend-integration:event-ring-auto": "BI-25",
+    "backend-integration:event-settings": "BI-35",
     "backend-integration:event-setup": "BI-31",
     "backend-integration:events-before": "BI-22",
     "backend-integration:events-during": "BI-26",

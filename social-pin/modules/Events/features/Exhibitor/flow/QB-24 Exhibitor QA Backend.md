@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/failing, module/events, layer/qa]
 
 # 🧪 Exhibitor · QA Backend
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: an event's settings switch its parts on and off (access, levels, speakers, stands, door, badge), which this run predates; no row covers a part that is off. For /qa
+
 
 **Feature:** [[F-24 Exhibitor]] · **Verifies:** [[BD-24 Exhibitor Backend Delivery]] against [[S-59 Exhibitor Story]] and [[FR-24 Exhibitor Frontend Requirements]], with the shapes and codes of [[BI-27 Exhibitor Backend Integration]] · **Verdict:** Failing on 2026-12-04, on one story part unmet: S3's paid booth (B35, until F-27). Full re-run of B1–B70 on backend `main` `6dfabe5`: every row as written, no bug; B57–B59 re-run on `7b1af11`: deck and video views now counted, S6 met. The one bug, [[B-34 Discoverable switch turns on for any string|B-34]] (B51), fixed and closed
 

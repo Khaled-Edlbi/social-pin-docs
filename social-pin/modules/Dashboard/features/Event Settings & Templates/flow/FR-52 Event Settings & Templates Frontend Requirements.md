@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-126 Event Settings & Templates Story", "D-77 Sub-events come later", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-55 One level of events only", "D-69 One registration form for every event", "D-73 One downloadable event badge per registration", "D-74 Exhibitors publish vouchers, staff scan them", "D-71 Event messages go by email only", "FR-46 Event Setup & Publishing Frontend Requirements", "FR-47 Tickets & Registration Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-50 Check-in Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-54 Messages Frontend Requirements", "Frontend Contract", "FR-59 Meeting Settings Frontend Requirements", "FR-26 Meetings Frontend Requirements", "S-133 Meeting Settings Story", "S-124 Check-in Story"]
 pending: []
 created: 2026-12-22
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -22,7 +22,7 @@ tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, 
 
 > Blocked by default until [[S-126 Event Settings & Templates Story]] is `approved` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-126 of 2026-12-27 (Meetings and Exit scan modules, the headcount when Entry is None); before that, 2026-12-22, to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[Event Settings & Templates Backend Integration]]
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Approved 2026-12-28 by khaled after the backend's review; 📨 ready 2026-12-27, brought to the approved S-126 of 2026-12-27 (Meetings and Exit scan modules, the headcount when Entry is None); before that, 2026-12-22, to the approved S-126, D-67 and D-79 (Online, Hybrid and Self check-in hidden, Private by link only, Free RSVP confirms the people waiting, Entry · None keeps the scanners, Sub-events a switch, Vouchers off; approved 2026-12-22 by Omar Fostok) · **Story:** [[S-126 Event Settings & Templates Story]] · **Backend Integration:** [[BI-35 Event Settings & Templates Backend Integration]]
 
 Written by the **frontend** team, read by the backend: what the event's five settings and its modules need, and whether each need is met today. The screens are Organizer · Event settings and Organizer · Modules on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer). They have no ids in [[Screen Index]], so each section links its artboard. Every event starts as the one standard event ([[D-67 One standard event, templates later]]). What is set here decides which screens every other Dashboard feature shows, so the event's settings and modules are read by every organizer screen. Nothing here exists yet: an event has no settings and no modules today.
 
@@ -80,15 +80,15 @@ S1 to S6 are asked for. S7 (templates) and S8 (copy, repeat and reuse) are **lat
 
 | Need | Endpoint | Available | Story part / decision |
 |---|---|---|---|
-| The event's five settings (Online, Hybrid and Self check-in refused in the first release; no private password) | — | ❌ | [[S-126 Event Settings & Templates Story\|S-126]] S1, [[D-67 One standard event, templates later\|D-67]] |
-| What a set of changed answers would do: effects, tone, counts | — | ❌ | S2 |
-| Save the settings: modules switched and archived, the notice sent, the people waiting confirmed and emailed on Free RSVP; returns settings and modules | — | ❌ | S2, S3, D-67 |
-| The registered count and whether a change tightens access or entry (in the effects) | — | ❌ | S3 |
-| The event's modules: kind, on or off, follows, needs, offered; meetings and exit scan among the switches, off on a new event | — | ❌ | S4 |
+| The event's five settings (Online, Hybrid and Self check-in refused in the first release; no private password) | `GET /organizer/events/:eventId/settings` | ✅ | [[S-126 Event Settings & Templates Story\|S-126]] S1, [[D-67 One standard event, templates later\|D-67]] |
+| What a set of changed answers would do: effects, tone, counts | `POST /organizer/events/:eventId/settings/effects` | ✅ | S2 |
+| Save the settings: modules switched and archived, the notice sent, the people waiting confirmed and emailed on Free RSVP; returns settings and modules | `PATCH /organizer/events/:eventId/settings` | 🟡 saved, and the modules follow; no notice is sent and nobody waiting is confirmed or emailed | S2, S3, D-67 |
+| The registered count and whether a change tightens access or entry (in the effects) | `POST /organizer/events/:eventId/settings/effects` | ✅ | S3 |
+| The event's modules: kind, on or off, follows, needs, offered; meetings and exit scan among the switches, off on a new event | `GET /organizer/events/:eventId/modules` | 🟡 no exit scan yet | S4 |
 | Check-in kept with Entry · None (the headcount) | — | ❌ | S1, S2 ([[FR-50 Check-in Frontend Requirements\|FR-50]] S8) |
-| What a module holds, and its dependants that are on | — | ❌ | S5 |
-| Switch a module on or off (archive, restore) | — | ❌ | S5 |
-| A module's options; switch an option | — | ❌ | S6 |
+| What a module holds, and its dependants that are on | `GET /organizer/events/:eventId/modules/:module` | ✅ | S5 |
+| Switch a module on or off (archive, restore) | `PATCH /organizer/events/:eventId/modules/:module` | ✅ | S5 |
+| A module's options; switch an option | `PATCH /organizer/events/:eventId/modules/:module/options/:option` | 🟡 Badge only | S6 |
 
 ## Behaviour expectations
 

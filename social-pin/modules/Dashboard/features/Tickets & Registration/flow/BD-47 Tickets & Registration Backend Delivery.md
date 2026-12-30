@@ -10,9 +10,9 @@ screens: []
 depends: ["FR-47 Tickets & Registration Frontend Requirements"]
 affects: ["backend-integration"]
 related: ["BD-46 Event Setup & Publishing Backend Delivery", "S-121 Tickets & Registration Story", "FR-47 Tickets & Registration Frontend Requirements", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "D-69 One registration form for every event", "D-71 Event messages go by email only", "D-75 Three team roles across all company events", "D-78 Licences in the first release", "BD-27 Payments & Orders Backend Delivery", "BD-22 Events Before Backend Delivery", "BD-48 Attendees Backend Delivery"]
-pending: ["[[S-121 Tickets & Registration Story]]: S2 the full price returns when the early bird ends; today the lower price is still shown and charged", "[[FR-47 Tickets & Registration Frontend Requirements]]: S1 a level's own on-sale window, and a level given by the team only", "[[FR-47 Tickets & Registration Frontend Requirements]]: S6 waiting and freed seats with their dates, once team invitations exist", "[[FR-47 Tickets & Registration Frontend Requirements]]: S16 the email and notice of a cancelled event, the exact counts for the confirm, and the refusals once started or with nobody registered", "[[S-121 Tickets & Registration Story]]: S10 the event reads full in the app at the licence's attendee limit", "[[D-54 The organizer refunds in full until the event starts]]: a refund removes the person from the Event Ring and tells them", "[[S-120 Event Setup & Publishing Story]]: S7 a taken-down event refuses a new level and changed registration settings"]
+pending: ["[[FR-47 Tickets & Registration Frontend Requirements]]: S1 a level's own on-sale window, and a level given by the team only", "[[FR-47 Tickets & Registration Frontend Requirements]]: S6 waiting and freed seats with their dates, once team invitations exist", "[[FR-47 Tickets & Registration Frontend Requirements]]: S16 the email and notice of a cancelled event, the exact counts for the confirm, and the refusals once started or with nobody registered", "[[S-121 Tickets & Registration Story]]: S10 the event reads full in the app at the licence's attendee limit", "[[D-54 The organizer refunds in full until the event starts]]: a refund removes the person from the Event Ring and tells them", "[[S-120 Event Setup & Publishing Story]]: S7 a taken-down event refuses a new level and changed registration settings"]
 created: 2026-12-04
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 ---
 
@@ -20,7 +20,7 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** Done · **Integration guide:** [[BI-32 Tickets & Registration Backend Integration]] · **Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **QA:** [[Tickets & Registration QA Backend]]
 
-Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] was approved; the first part, built to the story of that day, is on `main` since 2026-12-22 (merge `cbcdb91`). The fixed form, the window and the limits, editing answers, team orders and the refunds followed. This note describes `main` at `929242b`, pushed 2026-12-28.
+Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] was approved; the first part, built to the story of that day, is on `main` since 2026-12-22 (merge `cbcdb91`). The fixed form, the window and the limits, editing answers, team orders and the refunds followed. This note describes `main` at `ca2d955`, pushed 2026-12-30.
 
 ## Endpoints, tables and code
 
@@ -75,7 +75,7 @@ The visitor's screens are [[BD-22 Events Before Backend Delivery|BD-22]]'s and t
 ## How it works
 
 - **Who may.** One question for every organizer route: is the caller on the events team of the company the event belongs to? The access engine answers it; a door scanner is not ([[D-75 Three team roles across all company events]]). Reads work on a draft or an ended event; a change to one that is over is refused.
-- **A level.** Prices are decimal strings, one currency per event. An early bird is a lower price with an end that is ahead and no later than the event's. What a level includes is chosen among the event's own parts: the talks of each day, the exhibitor floor, the workshops, each lounge, each other session. The choice opens the sessions that exist at that moment.
+- **A level.** Prices are decimal strings, one currency per event. An early bird is a lower price with an end that is ahead and no later than the event's. From that end on, the full price is shown, sorted by and charged everywhere in the app; an order already placed keeps its price, and an upgrade costs the difference of the two prices of the moment. What a level includes is chosen among the event's own parts: the talks of each day, the exhibitor floor, the workshops, each lounge, each other session. The choice opens the sessions that exist at that moment.
 - **A place** is taken by a registration, or by a paid team seat nobody is on yet. A cancelled registration and a refunded order give theirs back. A level is sold out when marked so or full; with a total capacity, every level also reads sold out once the event is full.
 - **The form** is fixed: full name and email are asked, company, role, industry and goals are optional. It is stored as sent; nothing is read from the profile. Only the attendee and the organizer's team read it ([[D-43 An organizer sees only what the attendee gave at registration]]).
 - **The window** is asked on a free registration, on an order for a ticket and again when it is paid. With no opening it is open since the event was published; with no closing, until the event ends.
@@ -84,6 +84,8 @@ The visitor's screens are [[BD-22 Events Before Backend Delivery|BD-22]]'s and t
 - **Orders.** The Orders tab lists what was paid, for at least one ticket level or an upgrade. A second seat makes it a team booking. The buyer is shown by the name and email they registered with; a teammate only once on a seat.
 - **Payments.** Every order is simulated until a provider is connected; paid levels are off sale in production ([[D-44 Paid tickets use a simulated checkout until Stripe is connected]]).
 - **A refund** is always in full. The order reads Refunded, its registrations are cancelled, its places go back on sale, and an audit line is written. The organizer's stops when the event starts ([[D-54 The organizer refunds in full until the event starts]]); a cancelled event and a take-down have no such limit.
+- **The pass** shows what was paid for the level held: the ticket and its upgrades, one seat's price in a team booking, in the order's currency. With no paid order it shows the level's price of the moment; a stand's team member has none.
+- **The event's settings decide what exists** ([[BD-53 Event Settings & Templates Backend Delivery|BD-53]]). The levels, their parts and the orders need the Tickets module, the registration settings need Registration form: while it is off they answer 404 `E_EVENT_MODULE_01`. A new event is Free RSVP, so **it has no Tickets until its access is changed**. Registering and ordering are refused with 409 `E_EVENT_REGISTRATION_06` where the access takes no registration. A free event with no levels takes registrations without a `levelId`, up to its total capacity.
 - **An event staff paused or took down** answers 404 `E_EVENT_01` to the app: nobody registers, orders or pays. After a resume the same order can be paid.
 
 ### What exists
@@ -102,7 +104,7 @@ Against [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] as approved
 
 - S1 · a level has no on-sale window of its own; only its status and whether this build sells it.
 - S1 · a level "given by your team only" cannot be made or stored; the kind `TEAM_ONLY` is declared and never sent.
-- S2 · when an early bird ends, the app keeps showing and charging the early-bird price: the pill goes, and nothing puts the full price back.
+- S2 · Analytics and the event's report still show the early-bird price after its end ([[F-51 Event Analytics & Reports]]).
 - S3 · Smart Match does not read industry or goal ([[F-36 Gemma AI]]).
 - S6 · team invitations do not exist, so a seat nobody is on is only `NOT_ACCEPTED`: no waiting or freed state, no sent, freed-on or booker's deadline date. No route puts a teammate on a seat or releases one ([[D-53 A freed team seat is reassigned or released and refunded]]).
 - S10 · at the licence's attendee limit the app's tickets screen does not show the event as full; registering and ordering are refused with `E_LICENCE_06`.
@@ -117,3 +119,5 @@ Against [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] as approved
 - 2026-12-04 · `in-progress`: [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] approved by khaled; gaps listed against S-121 · `/backend`
 - 2026-12-22 · the first part merged to the backend's `main` (`cbcdb91`, branch `BD-47/event/tickets-registration`); [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] approved again by khaled with the fixed form, the limits and Cancel event; the note stays `in-progress` for them · `/backend`
 - 2026-12-28 · merged to the backend's `main` (`929242b`, pushed) · S-121 S3 the fixed form, S5 and S6 team orders and refunds, S10 the window and the limits, S12 editing answers, S16 the refunds of Cancel the event · BI-32 written · `/backend`
+- 2026-12-28 · merged to the backend's `main` (`997fe14`; `4ef4918`, `c786c39`, no migration) · S2 the full price is back once an early bird ends, shown and charged; the pass shows what was paid; the levels, orders and registration follow the event's settings ([[BD-53 Event Settings & Templates Backend Delivery|BD-53]]). Written up 2026-12-30 · `/backend`
+- 2026-12-30 · flagged [[S-121 Tickets & Registration Story]]: S2 the full price is back, shown and charged, once an early bird ends (main ca2d955), which closes that open point of the 2026-12-28 flag; a new event is Free RSVP, so it has no ticket levels until its access is changed. For /pm

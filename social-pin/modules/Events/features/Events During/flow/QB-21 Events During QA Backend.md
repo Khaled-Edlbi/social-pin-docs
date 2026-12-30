@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/events, layer/qa]
 
 # 🧪 Events During · QA Backend
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: an event's settings switch its parts on and off (access, levels, speakers, stands, door, badge), which this run predates; no row covers a part that is off. For /qa
+
 > ⚠ Affected by [[BD-24 Exhibitor Backend Delivery]] (2026-12-04): Since backend main 7b1af11, opening a stand in event mode no longer counts for the company's open count when the opener is on the company's team (before, only the owner was left out); the new POST /events/:id/exhibitors/:exhibitorId/views records deck and video views. Rows on the open count (B39-B41) may need a team member's open. For /qa
 
 **Feature:** [[F-23 Events During]] · **Verifies:** [[BD-23 Events During Backend Delivery]] against [[S-53 Events During Story]] and [[FR-23 Events During Frontend Requirements]], with the shapes, errors and rules of [[BI-26 Events During Backend Integration]] · **Verdict:** Passing, 2026-12-03: B1–B63 on backend `main` `f8b2e2f`, all as expected; B11, B17, B31, B61 (changed) and B64–B67 (new) for F-24's `levelLabel` and *Discoverable* on backend `main` `6dfabe5`, all as expected

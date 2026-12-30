@@ -3,7 +3,7 @@ id: P-17
 type: project
 layer: backend
 created: 2026-10-15
-updated: 2026-12-01
+updated: 2026-12-30
 tags: [project]
 ---
 # Spec → code map
@@ -40,7 +40,7 @@ database/business concept."*
 | `connection_requests` | Critical | `ConnectionRequest` | `connection.prisma` | **schema + API** | `modules/connection/connection-request.service.ts`; addressed by `qrToken`, `pinName` or `againFor`, never a user id (D-10); one pending per pair (D-24, partial unique index) |
 | `businesses` | High | `Business` | `business.prisma` | **schema + API** (read, leave, organizer request; nothing creates one yet) | `modules/business/` ([[BD-15 Companies Backend Delivery]]); who is part of a company is `RingAccessService.companyMemberFilter`; every company Ring carries `businessId` |
 | `business_members` | High | `BusinessMember` | `business.prisma` | **schema + API** (read, and `LEFT` on leave; nothing invites or admits yet) | `modules/business/`; `joinedAt`; an `ACTIVE` row is a place on the team (S-29 P12) |
-| `events` | Critical | `Event` | `event.prisma` | **schema + API** (read: published events; nothing writes one yet, the demo event is seeded) | `modules/event/` ([[BD-22 Events Before Backend Delivery]]); `category`, `topics`; `ring_id` is **superseded** by D-45 (one Ring per event ruled out), never read or written, to be dropped |
+| `events` | Critical | `Event` | `event.prisma` | **schema + API** (read in the app; created, set up and published by its organizer) | `modules/event/` ([[BD-22 Events Before Backend Delivery]]), `modules/event-setup/` ([[BD-46 Event Setup & Publishing Backend Delivery]]), `modules/event-settings/` ([[BD-53 Event Settings & Templates Backend Delivery]]: `access`, `format`, `visibility`, `entryControl`, `switchedModules`, `moduleOptions`); `category`, `topics`; `ring_id` is **superseded** by D-45 (one Ring per event ruled out), never read or written, to be dropped |
 | `event_participants` | Critical | `EventParticipant` | `event.prisma` | **schema + API** (the free RSVP) | `modules/event/event-registration.service.ts`; `idempotencyKey`; `eventRingId` the attendee's own Event Ring (unique, `SET NULL`, [[BD-21 Event Ring Auto-creation Backend Delivery]], D-45) |
 | `event_packages` | High | `EventPackage` | `event.prisma` | **schema + API** (read) | `modules/event/event-levels.ts`; `includes`, `wasPrice`, `earlyBirdEndsAt`, `isPopular`, `taxIncluded`, `isBuyable` |
 | `package_entitlements` | High | `PackageEntitlement` | `event.prisma` | **schema + API** (read: what a pass includes) | `modules/event/event-levels.ts` |

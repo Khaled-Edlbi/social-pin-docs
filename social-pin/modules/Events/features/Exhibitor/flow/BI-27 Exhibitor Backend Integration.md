@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 # 🔌 Exhibitor · Backend Integration
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: an event carries its access, and a part the organizer switched off is absent (levels, sessions, speakers, stands); registering, ordering and the event badge can answer E_EVENT_REGISTRATION_06 or E_EVENT_MODULE_01. The shapes are in BI-35, In the app, and BI-32
+
 **Feature:** [[F-24 Exhibitor]] · **Backend:** [[BD-24 Exhibitor Backend Delivery]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 How the app calls the business account setup (s63, [[S-59 Exhibitor Story|S-59 S1]], since backend `main` `490c16c`), the team on the stand (s63, S2, since `5ba81b1`), the booth (s64, s65, S3, since `056bbe7`; all three pushed 2026-12-03), *Discoverable via Gemma* (s64, S5, since `86a4826`, a JSON boolean only since `6dfabe5`) and booth analytics and leads (s65, S6, since `3f453a7`; the deck and video views, reported from the attendee's stand in event mode, s55, since `7b1af11`; S5, S6, the fix and the views on local `main`, not pushed yet). Not built: a paid booth's checkout: *Not available yet*. The company's reads (My companies, Company detail) are [[BI-21 Companies Backend Integration|BI-21]]'s.

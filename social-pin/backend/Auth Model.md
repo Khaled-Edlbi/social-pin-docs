@@ -4,7 +4,7 @@ type: project
 layer: backend
 related: ["B-02 Deleted account answers 401, not the documented 404 E_USER_01", E_USER_01, E_AUTH_03]
 created: 2026-10-15
-updated: 2026-10-29
+updated: 2026-12-30
 tags: [project]
 ---
 
@@ -32,6 +32,8 @@ As implemented. Feature note: [[F-02 Auth & Sign-up]]. Decided: [[ND-01 Password
 `JwtStrategy` rejects anything whose scope is not exactly `access`, and **re-reads the user on every request**, so a SUSPENDED account loses access at once (401 `E_AUTH_03`). A DELETED account, or a `sub` with no row, answers **404 `E_USER_01`** on every route instead, so the client can tell "deleted" from "suspended" ([[B-02 Deleted account answers 401, not the documented 404 E_USER_01]]).
 
 **What is hashed is the refresh JWT's `jti`, never the JWT.** bcrypt ignores input past 72 bytes, and the first 72 bytes of a refresh JWT are identical for every token a user holds. Hashing the JWT made every live row match every token, so rotation and revocation silently did nothing. Fixed and regression-tested 2026-10-07; `REFRESH_TOKEN_BYTES = 48` keeps the `jti` under the limit.
+
+**A refresh token names its own row.** It carries a signed `sid` claim, the id of its row, so refresh and logout read that one row and do one bcrypt compare. Never compare a token against all of a user's live rows: with some 25 live sessions that ran past the 5 s transaction and refresh answered 500. A token issued before `sid` existed is found by its expiry ([[BD-02 Auth & Sign-up Backend Delivery]], `main @ ca2d955`).
 
 ## Sign-up (three calls, in order)
 

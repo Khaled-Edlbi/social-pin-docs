@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Tickets & Registration · User Story
 
+> ⚠ Affected by [[BD-47 Tickets & Registration Backend Delivery]] (2026-12-30): S2 the full price is back, shown and charged, once an early bird ends (main ca2d955), which closes that open point of the 2026-12-28 flag; a new event is Free RSVP, so it has no ticket levels until its access is changed. For /pm
+
 > ⚠ Affected by [[BI-32 Tickets & Registration Backend Integration]] (2026-12-28): S1-S6, S10, S12 and S16 are on main, so Not available yet is out of date. Open: S2 the early-bird price is still charged after it ends; S16 the server accepts a cancel once started or with nobody registered. For /pm
 
 **Feature:** [[F-47 Tickets & Registration]] · **Status:** Approved 2026-12-22 by Omar Fostok (S1–S6 first approved 2026-12-04 by khaled; S3 the fixed form, S10, S12 and S16 in; S10's licence limit and S16's email 2026-12-22; S7–S9, S11, S13–S15, S17, S18 later) · **Frontend Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Backend Integration:** [[BI-32 Tickets & Registration Backend Integration]] · **Verified by:** [[Tickets & Registration QA Backend]], [[Tickets & Registration QA Frontend]]

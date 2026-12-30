@@ -16,6 +16,8 @@ tags: [qa-backend, qa-backend/passing, module/identity, layer/qa]
 
 # 🧪 Auth & Sign-up · QA Backend
 
+> ⚠ Affected by [[BD-02 Auth & Sign-up Backend Delivery]] (2026-12-30): refresh and logout find the token's row by its sid claim (main ca2d955); no row covers refresh, replay and logout on an account with 30 live sessions, which answered 500 before. For /qa
+
 > Blocked by default until [[BD-02 Auth & Sign-up Backend Delivery]] is `done` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-02 Auth & Sign-up]] · **Verifies:** [[BD-02 Auth & Sign-up Backend Delivery]] against [[S-02 Auth & Sign-up Story]] and [[FR-02 Auth & Sign-up Frontend Requirements]], with the shapes and errors of [[BI-02 Auth & Sign-up Backend Integration]] · **Verdict:** 🟢 Passing · 2026-11-05 · `main @ ce2a2e8 · localhost:3000, Node 22.22.2` · 50 of 50 as expected, nothing pending (B14 and B36 re-run on this build; B49, B50 last run on `8997be1`; B5, B15, B30, B42 on `504cb21`; the other 42 on `b4984d6`)
