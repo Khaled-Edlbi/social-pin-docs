@@ -18,7 +18,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** S1–S8 and S16 on `main` 2026-12-28, with gaps: no email sent, speakers cannot answer and are not on the event page, no live figures ([[BD-46 Event Setup & Publishing Backend Delivery|BD-46]], [[BI-31 Event Setup & Publishing Backend Integration|BI-31]]) · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-120 Event Setup & Publishing Story|Story]] · [[FR-46 Event Setup & Publishing Frontend Requirements|Frontend Requirements]] · [[BD-46 Event Setup & Publishing Backend Delivery|Backend Delivery]] · [[BI-31 Event Setup & Publishing Backend Integration|Backend Integration]] · [[Event Setup & Publishing Frontend Delivery|Frontend Delivery]] · [[Event Setup & Publishing QA Backend|QA Backend]] · [[Event Setup & Publishing QA Frontend|QA Frontend]]
+**Layers:** [[S-120 Event Setup & Publishing Story|Story]] · [[FR-46 Event Setup & Publishing Frontend Requirements|Frontend Requirements]] · [[BD-46 Event Setup & Publishing Backend Delivery|Backend Delivery]] · [[BI-31 Event Setup & Publishing Backend Integration|Backend Integration]] · [[Event Setup & Publishing Frontend Delivery|Frontend Delivery]] · [[QB-29 Event Setup & Publishing QA Backend|QA Backend]] · [[Event Setup & Publishing QA Frontend|QA Frontend]]
 
 An approved organizer's team creates an event: its details, venue, dates, agenda and speakers. The event moves through **draft**, **published** and **ended**; only a published event is seen by people in the app, where [[F-22 Events Before]] shows it. This is the organizer's side of what the app's event pages display.
 

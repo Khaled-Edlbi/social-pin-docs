@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Tickets & Registration · Backend Delivery
 
-**Feature:** [[F-47 Tickets & Registration]] · **Status:** Done · **Integration guide:** [[BI-32 Tickets & Registration Backend Integration]] · **Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **QA:** [[Tickets & Registration QA Backend]]
+> ⚠ Affected by [[QB-31 Tickets & Registration QA Backend]] (2026-12-30): QA on main dd01990, failing: B11, B12, B24, B42, B47, B50 unmet. B-44 open: the organizer's levels list does not read sold out when the event is full, as this note says. B-38 and B-39 fixed (e864d89, 0605466), to record: a session added on the agenda now counts as a talk. For /backend
+
+**Feature:** [[F-47 Tickets & Registration]] · **Status:** Done · **Integration guide:** [[BI-32 Tickets & Registration Backend Integration]] · **Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **QA:** [[QB-31 Tickets & Registration QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-47 Tickets & Registration Frontend Requirements|FR-47]] was approved; the first part, built to the story of that day, is on `main` since 2026-12-22 (merge `cbcdb91`). The fixed form, the window and the limits, editing answers, team orders and the refunds followed. This note describes `main` at `ca2d955`, pushed 2026-12-30.
 

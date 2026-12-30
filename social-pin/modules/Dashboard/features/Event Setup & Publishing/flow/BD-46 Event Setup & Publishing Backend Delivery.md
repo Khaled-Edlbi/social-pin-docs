@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Event Setup & Publishing · Backend Delivery
 
-**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Done · **Integration guide:** [[BI-31 Event Setup & Publishing Backend Integration]] · **Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **QA:** [[Event Setup & Publishing QA Backend]]
+> ⚠ Affected by [[QB-29 Event Setup & Publishing QA Backend]] (2026-12-30): QA on main dd01990, failing: S5 the invitation email, accepting, using an invitation and the event's speakers (B27, B28, B29, B39), S6 the cancellation email (B45), S16 the live figures (B49). B-38 fixed (e864d89). For /backend
+
+**Feature:** [[F-46 Event Setup & Publishing]] · **Status:** Done · **Integration guide:** [[BI-31 Event Setup & Publishing Backend Integration]] · **Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **QA:** [[QB-29 Event Setup & Publishing QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-46 Event Setup & Publishing Frontend Requirements|FR-46]] was approved. It stands on the workspaces and team roles of [[BD-45 Organizer Account & Team Backend Delivery|BD-45]] and the licence of [[BD-52 Licences Backend Delivery|BD-52]].
 

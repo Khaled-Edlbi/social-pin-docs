@@ -19,7 +19,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** on `main` 2026-12-30, the waiting-on-staff list included, with gaps ([[BD-43 Operator Panel Backend Delivery|BD-43]], [[BI-30 Operator Panel Backend Integration|BI-30]]) · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (the Admin Console)
 
-**Layers:** [[S-117 Operator Panel Story|Story]] · [[FR-43 Operator Panel Frontend Requirements|Frontend Requirements]] · [[BD-43 Operator Panel Backend Delivery|Backend Delivery]] · [[BI-30 Operator Panel Backend Integration|Backend Integration]] · [[Operator Panel Frontend Delivery|Frontend Delivery]] · [[Operator Panel QA Backend|QA Backend]] · [[Operator Panel QA Frontend|QA Frontend]]
+**Layers:** [[S-117 Operator Panel Story|Story]] · [[FR-43 Operator Panel Frontend Requirements|Frontend Requirements]] · [[BD-43 Operator Panel Backend Delivery|Backend Delivery]] · [[BI-30 Operator Panel Backend Integration|Backend Integration]] · [[Operator Panel Frontend Delivery|Frontend Delivery]] · [[QB-33 Operator Panel QA Backend|QA Backend]] · [[Operator Panel QA Frontend|QA Frontend]]
 
 How the team that runs Social Pin operates it: find an account, see its state,
 suspend or reactivate it, say what an operator may do (the platform role and

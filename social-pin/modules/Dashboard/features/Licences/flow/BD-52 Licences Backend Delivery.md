@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Licences · Backend Delivery
 
-**Feature:** [[F-62 Licences]] · **Status:** Done · **Integration guide:** [[BI-34 Licences Backend Integration]] · **Requirements:** [[FR-55 Licences Frontend Requirements]] · **QA:** [[Licences QA Backend]]
+> ⚠ Affected by [[QB-27 Licences QA Backend]] (2026-12-30): QA on main dd01990, failing: S3 the event does not read full at the attendee limit, the owner cannot read their notices, no exhibitor invite (B29, B30, B31); S7 an open request is not tagged Requested (B34). For /backend
+
+**Feature:** [[F-62 Licences]] · **Status:** Done · **Integration guide:** [[BI-34 Licences Backend Integration]] · **Requirements:** [[FR-55 Licences Frontend Requirements]] · **QA:** [[QB-27 Licences QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, when [[FR-55 Licences Frontend Requirements|FR-55]] was approved.
 
