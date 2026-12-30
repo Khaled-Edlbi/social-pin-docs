@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Event Setup & Publishing · User Story
 
+> ⚠ Affected by [[BD-46 Event Setup & Publishing Backend Delivery]] (2026-12-30): S6 the publish checklist lists only the modules that are on (main ca2d955): a Free RSVP event is published with no ticket level, and there is no Messages line until Messages is built. For /pm
+
 > ⚠ Affected by [[BI-31 Event Setup & Publishing Backend Integration]] (2026-12-28): S1-S8 and S16 are on main. The code chose what the story leaves open: Details, Tickets and Licence block Publish; drafts count on the Licence line but not in the limit at Publish; each event stores a timezone the design has no field for. A session takes no speaker, though the flag of 2026-12-22 said it would. For /pm
 
 > ⚠ Affected by [[BD-46 Event Setup & Publishing Backend Delivery]] (2026-12-22): S4 and S5: the agenda shows a session's speaker and a linked speaker keeps their talk title, but no screen sets either; the backend will take optional speakers on a session, its title being the talk title, unless the story says otherwise. For /pm

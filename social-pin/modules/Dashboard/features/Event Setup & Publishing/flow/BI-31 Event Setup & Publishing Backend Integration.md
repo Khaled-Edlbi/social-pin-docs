@@ -11,7 +11,7 @@ affects: ["frontend-delivery"]
 related: ["FR-46 Event Setup & Publishing Frontend Requirements", "S-120 Event Setup & Publishing Story", "D-54 The organizer refunds in full until the event starts", "D-67 One standard event, templates later", "D-68 An event may have no end date", "D-70 Speakers without a Pin get a private invitation", "D-71 Event messages go by email only", "D-78 Licences in the first release", "BI-18 Error Contract Backend Integration", "BI-22 Events Before Backend Integration", "BI-29 Organizer Account & Team Backend Integration", "BI-32 Tickets & Registration Backend Integration", "BI-34 Licences Backend Integration", "Frontend Contract", "Frontend API Guide"]
 pending: []
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-integration, backend-integration/current, module/dashboard, layer/backend]
 ---
 
@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/dashboard, layer
 
 **Feature:** [[F-46 Event Setup & Publishing]] · **Backend:** [[BD-46 Event Setup & Publishing Backend Delivery]] · **Requirements:** [[FR-46 Event Setup & Publishing Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-120 Event Setup & Publishing Story|S-120]] S1–S8 and S16. It matches the backend's `main` at `929242b` (pushed 2026-12-28). The screens are on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.
+Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-120 Event Setup & Publishing Story|S-120]] S1–S8 and S16. It matches the backend's `main` at `ca2d955` (pushed 2026-12-30). The screens are on the Organizer Workspace page of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.
 
 Every route is for the **owner** of the company and the **`STAFF`** of its events team. A door scanner is refused on all of them.
 
@@ -49,7 +49,7 @@ Every route is for the **owner** of the company and the **`STAFF`** of its event
 
 1. The workspace gives the `businessId` ([[BI-29 Organizer Account & Team Backend Integration|BI-29]]). `GET …/workspaces/:businessId/events` fills the cards and the chips in one call. `counts.all` 0 is "No events yet".
 2. **Create draft** answers the event as its setup reads it: open the setup with its `id`, with no second read. It works whatever the licence's state.
-3. In the setup, read the event, the checklist, the sessions and the speakers. After a `PATCH`, replace the event with the answer and refetch the checklist.
+3. In the setup, read the event's modules first ([[BI-35 Event Settings & Templates Backend Integration|BI-35]]): on a new event the agenda and the speakers are switched off, and their routes answer 404 `E_EVENT_MODULE_01` until they are switched on. Then read the event, the checklist, and the sessions and speakers whose module is on. After a `PATCH`, replace the event with the answer and refetch the checklist.
 4. **Publish** when `ready` is true. The answer is the event: replace it, then refetch the events list and its counts. On a refusal, refetch the checklist: its Licence line says which.
 5. Once published, `registrations` chooses the button: 0 offers **Unpublish**, more offers **Cancel event**. The server counts again when you call.
 6. **Cancel the event** answers `{ event, refunds }`: show how many orders were refunded and how much, then refetch the list.
@@ -92,7 +92,6 @@ Every route is for the **owner** of the company and the **`STAFF`** of its event
     { "key": "DETAILS", "done": true, "required": true, "line": "Done" },
     { "key": "TICKETS", "done": true, "required": true, "line": "3 levels, 1 free" },
     { "key": "REGISTRATION_FORM", "done": true, "required": false, "line": "The same for every event" },
-    { "key": "MESSAGES", "done": false, "required": false, "line": "Not set up yet" },
     { "key": "EXHIBITORS", "done": true, "required": false, "line": "4 of 12 booths assigned (optional)" },
     { "key": "DOOR_SCANNERS", "done": true, "required": false, "line": "3 team members can scan" },
     { "key": "LICENCE", "done": false, "required": true, "line": "Starter · 2 of 3 events" }
@@ -148,14 +147,14 @@ Every speaker write answers the one speaker, in the list's shape.
 | `description`, `coverFileId`, `coverUrl`, `venueName`, `city` | may be null. `coverUrl` is a signed link, valid 15 minutes ([[D-16 Files load from signed links that expire in 15 minutes\|D-16]]) |
 | `registrations` on a card | registrations on a ticket level; null for a draft |
 | `registrations` in the setup | everyone who holds a registration, exhibitors' stand teams included, so it can be higher than the card's; null for a draft |
-| `capacity` | on the card only: the places of the levels on sale or sold out, added up. Null for a draft, with no level, or when one level has no limit |
+| `capacity` | on the card only: the places of the levels on sale or sold out, added up. Null for a draft, with no level, or when one level has no limit. While Tickets is off it is the event's total capacity |
 
 **The checklist**
 
 | Field | Values |
 |---|---|
-| `key` | `DETAILS`, `TICKETS`, `REGISTRATION_FORM`, `MESSAGES`, `EXHIBITORS`, `DOOR_SCANNERS`, `LICENCE`; always these seven, in this order |
-| `required` | true for `DETAILS`, `TICKETS` and `LICENCE`: Publish is refused while one is not done |
+| `key` | `DETAILS`, `TICKETS`, `REGISTRATION_FORM`, `MESSAGES`, `EXHIBITORS`, `DOOR_SCANNERS`, `LICENCE`, in this order. `DETAILS` and `LICENCE` are always there; the others only while their module is on (`DOOR_SCANNERS` with Check-in). `MESSAGES` is never sent today |
+| `required` | true for `DETAILS`, `TICKETS` and `LICENCE`: Publish is refused while one of them is listed and not done. A Free RSVP event has no `TICKETS` line and needs no level |
 | `ready` | every required line is done. It says nothing of the event's state: a published event can read `ready` too |
 | `licence.blockedBy` | `NO_LICENCE`, `NOT_VERIFIED`, `EVENT_LIMIT`, `SUSPENDED`, `ENDED`, or null when the licence stops nothing |
 | `licence.plan`, `eventsUsed`, `eventsLimit` | null until a licence is granted. `plan` is a display name (`Starter`, `Standard`, `Limits made for you`), not a code |
@@ -208,6 +207,7 @@ Every speaker write answers the one speaker, in the list's shape.
 | 403 | `E_EVENT_MANAGE_01` | not on the team of the event's company | back to the workspace chooser |
 | 404 | `E_EVENT_01` | no such event | back to Events |
 | 409 | `E_EVENT_MANAGE_02` | the event is over: ended, closed or cancelled | refetch the event, show it read-only |
+| 404 | `E_EVENT_MODULE_01` | the sessions or the speakers: that module is switched off; `module` is `AGENDA` or `SPEAKERS` | refetch the modules, back to Setup |
 | 409 | `E_EVENT_SETUP_03` | staff took the event down | refetch the event, show it read-only with its banner |
 | 409 | `E_EVENT_SETUP_08` | staff paused the event: no publish, unpublish, cancel or close | refetch the event, hide the four actions |
 | 400 | `E_EVENT_SETUP_01` | the end is not after the start | the error under Ends |
@@ -235,7 +235,7 @@ Every speaker write answers the one speaker, in the list's shape.
 | 401 | `E_AUTH_03`, or none | account suspended; or the access token is missing or expired | as [[Frontend Contract]]: refresh, else sign in again |
 | 404 | `E_USER_01` | the signed-in account was deleted | sign out |
 
-**By route.** Every route can answer 400 (validation), 401 and 404 `E_USER_01`. Every route under `/organizer/events/:eventId` can also answer 403 `E_EVENT_MANAGE_01` and 404 `E_EVENT_01`; "read-only" below is 409 `E_EVENT_MANAGE_02` and `E_EVENT_SETUP_03`.
+**By route.** Every route can answer 400 (validation), 401 and 404 `E_USER_01`. Every route under `/organizer/events/:eventId` can also answer 403 `E_EVENT_MANAGE_01` and 404 `E_EVENT_01`; "read-only" below is 409 `E_EVENT_MANAGE_02` and `E_EVENT_SETUP_03`. Every sessions and speakers route can also answer 404 `E_EVENT_MODULE_01`.
 
 | Route | Its other codes |
 |---|---|
@@ -281,7 +281,7 @@ Every speaker write answers the one speaker, in the list's shape.
 - **A session's speaker and a speaker's talk title**: `speakers` on a session is returned, but no Dashboard route sets it, and a speaker has no talk title → S4, S5.
 - Editing or removing a session or a speaker, and deleting a draft: no route.
 - **An open event's live figures** (in the event now, joined since opening, how many left): no route. For the close confirm use `registrations`, everyone who holds a registration → S16.
-- The checklist does not follow modules switched on and off; every line is always there ([[BD-53 Event Settings & Templates Backend Delivery|BD-53]]). The Messages line is always "Not set up yet" → S6.
+- The checklist's Messages line: none is sent until Messages is built → S6.
 
 ## Checklist
 
