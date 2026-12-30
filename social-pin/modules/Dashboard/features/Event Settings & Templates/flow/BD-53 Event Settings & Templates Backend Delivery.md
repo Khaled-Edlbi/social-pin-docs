@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Event Settings & Templates · Backend Delivery
 
-**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Done · **Integration guide:** [[BI-35 Event Settings & Templates Backend Integration]] · **Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **QA:** [[Event Settings & Templates QA Backend]]
+> ⚠ Affected by [[QB-30 Event Settings & Templates QA Backend]] (2026-12-30): QA on main dd01990, failing: B15, B24, B29, B30, B34, B35 unmet, all among this note's gaps; no bug. For /backend
+
+**Feature:** [[F-52 Event Settings & Templates]] · **Status:** Done · **Integration guide:** [[BI-35 Event Settings & Templates Backend Integration]] · **Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **QA:** [[QB-30 Event Settings & Templates QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. This note describes `main` at `ca2d955`, pushed 2026-12-30. What the story asks and the code does not do is under *Gaps*.
 

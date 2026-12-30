@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Operator Panel · Backend Delivery
 
-**Feature:** [[F-42 Operator Panel]] · **Status:** Done · **Integration guide:** [[BI-30 Operator Panel Backend Integration]] · **Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **QA:** [[Operator Panel QA Backend]]
+> ⚠ Affected by [[QB-33 Operator Panel QA Backend]] (2026-12-30): QA on main dd01990, failing. First: an ADMIN can suspend someone who is staff by a GLOBAL grant, a super admin by grant included (S8, B32). Also unmet: B17, B31, B37, B40, B46, B47, B49. B-40 and B-42 fixed (613c37e, 7a8d59e), to record in the Log; B-43 open. For /backend
+
+**Feature:** [[F-42 Operator Panel]] · **Status:** Done · **Integration guide:** [[BI-30 Operator Panel Backend Integration]] · **Requirements:** [[FR-43 Operator Panel Frontend Requirements]] · **QA:** [[QB-33 Operator Panel QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-43 Operator Panel Frontend Requirements|FR-43]] was approved. The admin routes below are on `main` in the backend repository, as of `ca2d955` (pushed 2026-12-30); [[BI-30 Operator Panel Backend Integration|BI-30]] says how to call them.
 

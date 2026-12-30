@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/dashboard, layer
 
 # 🔌 Event Settings & Templates · Backend Integration
 
+> ⚠ Affected by [[QB-30 Event Settings & Templates QA Backend]] (2026-12-30): The modules table puts GUEST_LIST before TICKETS; the API sends REGISTRATION_FORM, TICKETS, GUEST_LIST, as S-126 S4 (main dd01990, B3). For /backend
+
 **Feature:** [[F-52 Event Settings & Templates]] · **Backend:** [[BD-53 Event Settings & Templates Backend Delivery]] · **Requirements:** [[FR-52 Event Settings & Templates Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-126 Event Settings & Templates Story|S-126]] S1 to S6. It matches the backend's `main` at `ca2d955` (pushed 2026-12-30). The screens are Organizer · Event settings and Organizer · Modules of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]].

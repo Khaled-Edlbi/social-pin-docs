@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Check-in · Backend Delivery
 
-**Feature:** [[F-50 Check-in]] · **Status:** Done · **Integration guide:** [[BI-33 Check-in Backend Integration]] · **Requirements:** [[FR-50 Check-in Frontend Requirements]] · **QA:** [[Check-in QA Backend]]
+> ⚠ Affected by [[QB-32 Check-in QA Backend]] (2026-12-30): QA on main dd01990, failing. Other than the story: the door and the badge show the card's name, not the registered one (B16, B24); the check-in time on Attendees is always null (B17). Not built: B3, B40, B41 to B48. For /backend
+
+**Feature:** [[F-50 Check-in]] · **Status:** Done · **Integration guide:** [[BI-33 Check-in Backend Integration]] · **Requirements:** [[FR-50 Check-in Frontend Requirements]] · **QA:** [[QB-32 Check-in QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-50 Check-in Frontend Requirements|FR-50]] was approved; the first part, built to the story of that day, is on `main` since 2026-12-22 (merge `e8bb219`); the door's name, the badge, undo and check-in by name followed (merge `4801101`). This note describes the backend's `main` at `ca2d955`, pushed 2026-12-30.
 

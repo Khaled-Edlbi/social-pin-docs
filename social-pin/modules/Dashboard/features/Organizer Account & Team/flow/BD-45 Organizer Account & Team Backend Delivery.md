@@ -18,7 +18,9 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 # ✅ Organizer Account & Team · Backend Delivery
 
-**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Done · **Integration guide:** [[BI-29 Organizer Account & Team Backend Integration]] · **Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **QA:** [[Organizer Account & Team QA Backend]]
+> ⚠ Affected by [[QB-28 Organizer Account & Team QA Backend]] (2026-12-30): QA passing: run on main dd01990, B42 re-run on 068654e. B-41 fixed (ec5de2c), to record in the Log. For /backend
+
+**Feature:** [[F-45 Organizer Account & Team]] · **Status:** Done · **Integration guide:** [[BI-29 Organizer Account & Team Backend Integration]] · **Requirements:** [[FR-45 Organizer Account & Team Frontend Requirements]] · **QA:** [[QB-28 Organizer Account & Team QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-45 Organizer Account & Team Frontend Requirements|FR-45]] was approved. This is the first Dashboard feature the code took up: the other organizer features stand on its workspaces and team roles.
 

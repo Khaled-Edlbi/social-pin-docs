@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/dashboard, layer
 
 # 🔌 Tickets & Registration · Backend Integration
 
+> ⚠ Affected by [[B-39 A session added on the agenda is not counted as a talk]] (2026-12-30): main 068654e: a session added on the agenda counts in TALKS_DAY of its day, whatever it is; the part's description does not say it. For /backend
+
 **Feature:** [[F-47 Tickets & Registration]] · **Backend:** [[BD-47 Tickets & Registration Backend Delivery]] · **Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-121 Tickets & Registration Story|S-121]] S1–S6, S10, S12 and S16. It matches the backend's `main` at `ca2d955` (pushed 2026-12-30). The screens are Organizer · Tickets & registration, Registration form, Orders and Ticket dialogs of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.

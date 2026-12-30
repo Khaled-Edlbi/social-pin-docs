@@ -18,7 +18,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 **Backend:** S3–S7 on `main` 2026-12-28 ([[BD-45 Organizer Account & Team Backend Delivery|BD-45]], [[BI-29 Organizer Account & Team Backend Integration|BI-29]]) · **Priority:** — · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (Organizer Workspace)
 
-**Layers:** [[S-119 Organizer Account & Team Story|Story]] · [[FR-45 Organizer Account & Team Frontend Requirements|Frontend Requirements]] · [[BD-45 Organizer Account & Team Backend Delivery|Backend Delivery]] · [[BI-29 Organizer Account & Team Backend Integration|Backend Integration]] · [[Organizer Account & Team Frontend Delivery|Frontend Delivery]] · [[Organizer Account & Team QA Backend|QA Backend]] · [[Organizer Account & Team QA Frontend|QA Frontend]]
+**Layers:** [[S-119 Organizer Account & Team Story|Story]] · [[FR-45 Organizer Account & Team Frontend Requirements|Frontend Requirements]] · [[BD-45 Organizer Account & Team Backend Delivery|Backend Delivery]] · [[BI-29 Organizer Account & Team Backend Integration|Backend Integration]] · [[Organizer Account & Team Frontend Delivery|Frontend Delivery]] · [[QB-28 Organizer Account & Team QA Backend|QA Backend]] · [[Organizer Account & Team QA Frontend|QA Frontend]]
 
 The way into the Organizer Workspace. A company owner turns on "Organize events" for their company and signs in to the Dashboard with the same Social Pin account they use in the app; there is no second account. The company's team is then given roles for its events: **owner**, **staff** and **door scanner**. Every other Organizer Workspace feature works inside this company and these roles.
 
