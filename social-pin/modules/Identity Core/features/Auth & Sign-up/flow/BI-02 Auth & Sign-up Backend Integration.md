@@ -8,7 +8,7 @@ scope: feature
 screens: [s01, s02, s06, s08, s68]
 related: ["B-02 Deleted account answers 401, not the documented 404 E_USER_01", E_USER_01, "B-03 Two refreshes at once both succeed and fork the session", "B-04 Sign-up accepts an email and a phone together", "B-05 Expired onboarding token answers 401, not the documented 400"]
 created: 2026-10-15
-updated: 2026-11-05
+updated: 2026-12-30
 tags: [backend-integration, backend-integration/current, module/identity, layer/backend]
 ---
 
@@ -73,7 +73,7 @@ OTP delivery is not wired ([[F-32 Code Delivery]]). Until it is, **every respons
 - 401 `E_AUTH_04` from `/auth/refresh` means sign in again. Rotated, revoked, expired and forged tokens all give that one answer.
 - A SUSPENDED account gets 401 `E_AUTH_03` on its next call, not after the access token expires: treat it as a sign-out, do not refresh. `POST /auth/refresh` answers it the same 401 `E_AUTH_03`, so a client that refreshes anyway still ends the session.
 - A DELETED account (deleted on another device) gets **404 `E_USER_01`** on its next call, on any route: also a sign-out, with the "account deleted" copy ([[BI-01 Account Backend Integration]]).
-- `POST /auth/logout` takes the **refresh** token as bearer; `POST /auth/logout-everywhere` takes the access token and revokes every session, the caller's included. It is the only "sign me out of every device" action; there is no change-password to do it any more.
+- `POST /auth/logout` takes the **refresh** token as bearer; `POST /auth/logout-everywhere` takes the access token and revokes every session, the caller's included. It is the only "sign me out of every device" action; there is no change-password to do it any more. Both also end the person's live PinCast on the server (since `dd01990`), a logout from one device included ([[BI-20 PinCast & Nearby Backend Integration|BI-20]]).
 - Sending the access token to `/auth/refresh`, or the refresh token to any other route, is a 401 `E_AUTH_04`: the scopes are checked.
 
 ## Errors to handle

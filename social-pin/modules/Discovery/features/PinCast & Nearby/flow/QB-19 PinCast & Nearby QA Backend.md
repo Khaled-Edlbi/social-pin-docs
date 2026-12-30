@@ -18,6 +18,8 @@ tags: [qa-backend, qa-backend/passing, module/discovery, layer/qa]
 
 # 🧪 PinCast & Nearby · QA Backend
 
+> ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-12-30): backend main dd01990: rows B42 and B44 list three result states, REQUESTED is a fourth (B-31). No row covers the PinCast ending on logout, logout everywhere, a suspension and an account deletion (B-32). For /qa
+
 **Feature:** [[F-20 PinCast & Nearby]] · **Verifies:** [[BD-20 PinCast & Nearby Backend Delivery]] against [[S-45 PinCast & Nearby Story]] and [[FR-20 PinCast & Nearby Frontend Requirements]], with the shapes and errors of [[BI-20 PinCast & Nearby Backend Integration]] · **Verdict:** ✅ Passing · run 2026-11-23 · `main @ ecd93c0 · localhost:3123, Node 22.23.5, PostgreSQL 16.15 + PostGIS 3.4.2`
 
 Expected behaviour of the API, as artefacts a person can check a build against: tables and diagrams, **not test code** (the specs live in the backend repo). `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil (not built, or built other than the story says) goes in `unmet` and turns the story's badge ✕; a bug (built as asked, but it breaks) is filed against the Backend Integration and goes in `pending`, and leaves the story alone.

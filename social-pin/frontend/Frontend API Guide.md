@@ -211,8 +211,8 @@ it.
 | POST | `/auth/login` | public | Email or phone → issues a code |
 | POST | `/auth/login/verify` | public | Answer the login code → session |
 | POST | `/auth/refresh` | **refresh** | Rotates the pair |
-| POST | `/auth/logout` | **refresh** | Revokes the presented token |
-| POST | `/auth/logout-everywhere` | access | Revokes all sessions |
+| POST | `/auth/logout` | **refresh** | Revokes the presented token and ends your live PinCast |
+| POST | `/auth/logout-everywhere` | access | Revokes all sessions and ends your live PinCast |
 
 ### Account — `/users`
 
@@ -220,7 +220,7 @@ it.
 |---|---|---|
 | GET | `/users/me` | The authenticated account |
 | PATCH | `/users/me` | Email / phone (changing either clears its verified flag), `findableByPinName` (the Discover switch, see *Search*) and `coreRingOpenToStrangers` ("Strangers can see my Core Ring", on by default, D-62) |
-| DELETE | `/users/me` | Soft-deletes and revokes every session; ends the account's connections, closes its pending requests both ways and removes its blocks, silently (D-25) |
+| DELETE | `/users/me` | Soft-deletes and revokes every session; ends the account's connections, closes its pending requests both ways and removes its blocks, silently (D-25), and ends its live PinCast |
 
 There is no `GET /users/:id`. Another person is reachable by Pin name through
 the search (*Search* below), which hands out a Pin name and a button, and is
@@ -494,10 +494,12 @@ for that ring specifically.
 | POST | `/pincasts/current/stop` | End now → 200 `{ id, endedAt }` |
 | POST | `/pincasts/current/position` | `{ lat, lng }` while the app is open, every `positionRefreshSeconds` (204) |
 | GET | `/pincasts/current/people` | The people reached so far, newest first, `?filter=ALL\|NEW`, paginated: `displayName`, `avatarUrl`, `isConnection`, `token`, `detectedAt` |
-| GET | `/pincasts/:id/results` | One of your PinCasts: `{ pincast, count, data: rows with state NONE \| REQUESTED_ME (with requestId) \| CONNECTED, meta }`; `data` is null once 30 days have passed |
+| GET | `/pincasts/:id/results` | One of your PinCasts: `{ pincast, count, data: rows with state NONE \| REQUESTED (I asked, with my requestId) \| REQUESTED_ME (with their requestId) \| CONNECTED, meta }`; `data` is null once 30 days have passed |
 
 One live PinCast per user; it runs on the server until `endsAt`, and the
-countdown is `endsAt` against `serverNow`, never the device clock alone. Reach
+countdown is `endsAt` against `serverNow`, never the device clock alone. It ends
+earlier on *Stop*, a logout (from any one device), a logout everywhere, a
+suspension or an account deletion. Reach
 is mutual: the people listed are those in range who are also broadcasting and
 whom the access engine lets you see (their ring live, no block), and only they
 see you. **Nothing says where**: no coordinate, distance or direction is in any
@@ -615,7 +617,7 @@ their own data.
 | GET | `/admin/waiting-on-staff` | SUPER_ADMIN, ADMIN | Paged, longest waiting first: licences to grant, businesses to verify, events staff paused, by `tag` |
 | GET | `/admin/users` | SUPER_ADMIN, ADMIN | `search` matches email or phone; `status`, `accountType`, `role`, `createdFrom`/`createdTo`, `includeDeleted` |
 | GET | `/admin/users/:id` | SUPER_ADMIN, ADMIN | Account, scoped grants, and `counts` of profiles/rings |
-| PATCH | `/admin/users/:id/status` | SUPER_ADMIN, ADMIN | `ACTIVE` or `SUSPENDED` only, plus an optional `reason` |
+| PATCH | `/admin/users/:id/status` | SUPER_ADMIN, ADMIN | `ACTIVE` or `SUSPENDED` only, plus an optional `reason`; suspending ends the account's sessions and its live PinCast |
 | PATCH | `/admin/users/:id/role` | **SUPER_ADMIN** | The platform role on the JWT |
 | GET | `/admin/users/:userId/roles` | SUPER_ADMIN, ADMIN | Scoped grants, unpaged |
 | POST | `/admin/users/:userId/roles` | SUPER_ADMIN, ADMIN | `{ roleId, scopeId? }` — scope type comes from the role |
@@ -701,6 +703,7 @@ available yet) live in the `social-pin-docs` vault under `frontend/`.
 
 ## Log
 
+- 2026-12-30 · backend `main` `dd01990` (pushed) ([[BD-20 PinCast & Nearby Backend Delivery]], [[BI-20 PinCast & Nearby Backend Integration]]) · *PinCast*: `REQUESTED` (with `requestId`) on `GET /pincasts/:id/results`, so a client with a fixed list of states must add it; logout, logout everywhere, a suspension and an account deletion end the live PinCast. No route and no error code added.
 - 2026-12-30 · backend `main` `ca2d955` (pushed) ([[BI-35 Event Settings & Templates Backend Integration]], [[BI-30 Operator Panel Backend Integration]], [[BI-32 Tickets & Registration Backend Integration]], [[BI-33 Check-in Backend Integration]]) · *Dashboard*: the event's settings and modules; *Events*: `access`, the parts that can be off, `levelId`, the early-bird price; *Admin panel*: `GET /admin/waiting-on-staff`; the codes `E_EVENT_REGISTRATION_06`, `E_EVENT_MODULE_01`, `E_CHECK_IN_05`. Refresh with many sessions no longer answers 500; nothing changes for the client.
 - 2026-12-28 · backend `main` `929242b` (pushed), the first round of the Dashboard ([[BI-29 Organizer Account & Team Backend Integration]], [[BI-30 Operator Panel Backend Integration]], [[BI-31 Event Setup & Publishing Backend Integration]], [[BI-32 Tickets & Registration Backend Integration]], [[BI-33 Check-in Backend Integration]], [[BI-34 Licences Backend Integration]]) · new *Dashboard* section; *Events*: the fixed registration form in place of the questions, orders with a simulated checkout; *Companies*: `licenceState` in place of `organizerStatus`, the organizer request removed; *Admin panel*: the new totals.
 - 2026-12-03 · backend local `main` `60a52c3` (not pushed), the merge of `B-33/connection/event-tag-both-present` ([[BD-25 Post-Event Backend Delivery]], [[BI-28 Post-Event Backend Integration]], [[BI-16 Connections Backend Integration]]) · *Connections*: `eventId` on `POST /connections/requests` (since `b0a41db`) tags only when both are at the event; `source` on the sender's side never reads `EVENT`; `eventId` on `GET /connections/requests` with `incoming` only, a 400 with `sent`.
