@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-117 Operator Panel Story", "F-44 Organizers & Events Oversight", "FR-44 Organizers & Events Oversight Frontend Requirements", "FR-45 Organizer Account & Team Frontend Requirements", "S-74 Audit Log Story", "D-78 Licences in the first release", "FR-55 Licences Frontend Requirements", "S-129 Licences Story", "Frontend Contract"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -78,7 +78,7 @@ Written by the **frontend** team, read by the backend: what the client needs to 
 | Platform totals, lifecycle counts, audit events in 24 h, `generatedAt` | `GET /admin/stats` | ✅ (per S-117; no Backend Integration note yet) | [[S-117 Operator Panel Story\|S-117]] S7 |
 | "Signed in, last 30 days" and "Pro accounts" in the totals | `GET /admin/stats` | ✅ `activeLast30Days` and the Pro count are returned ([[BD-43 Operator Panel Backend Delivery\|BD-43]], 2026-12-04) | [[S-117 Operator Panel Story\|S-117]] S1 |
 | Organizers and published events counts | `GET /admin/stats` | ✅ | [[S-118 Organizers & Events Oversight Story\|S-118]] S5 |
-| Waiting on staff: licence requests to grant, businesses to verify, events paused by staff, each with company, date and tag | — | ❌ | [[S-117 Operator Panel Story\|S-117]] S1, [[S-129 Licences Story\|S-129]] S7–S8, [[S-118 Organizers & Events Oversight Story\|S-118]] S4 |
+| Waiting on staff: licence requests to grant, businesses to verify, events paused by staff, each with company, date and tag | `GET /admin/waiting-on-staff` | ✅ | [[S-117 Operator Panel Story\|S-117]] S1, [[S-129 Licences Story\|S-129]] S7–S8, [[S-118 Organizers & Events Oversight Story\|S-118]] S4 |
 | Accounts, searched and filtered, with per-status counts | `GET /admin/users` | ✅ (per S-117; the plan filter and the per-status counts to confirm) | [[S-117 Operator Panel Story\|S-117]] S3 |
 | One account, counts only, with its grants | `GET /admin/users/:id` | ✅ (per S-117) | [[S-117 Operator Panel Story\|S-117]] S3 |
 | Set the platform role, with a reason | `PATCH /admin/users/:id/role` | ✅ (per S-117; the reason field to confirm) | [[S-117 Operator Panel Story\|S-117]] S3 |

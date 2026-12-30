@@ -9,7 +9,7 @@ depends: []
 affects: []
 related: ["F-30 Audit Log", "F-01 Account", "F-02 Auth & Sign-up", "F-16 Delegated Admins"]
 created: 2026-10-26
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [feature, module/dashboard, release/mvp]
 ---
 
@@ -17,7 +17,7 @@ tags: [feature, module/dashboard, release/mvp]
 
 > ⚠ Affected by [[S-31 Delegated Admins Story]] (2026-11-05): S-31 was rewritten (2026-11-05) to match the app's one Edit Ring screen, with rules A1–A7 decided inside the story (no decision cards): company Rings only; an admin must be a member of the Ring; two levels (edit what it shows / also manage who's in it), owner-only appointing; member-managers change the joining settings, who it's for, delete and default stay owner-only; Rings you manage on My Rings and Company detail; rights end on removal, leaving the Ring or the company, silently. The old Delegated Admins · S6 (T-006, the admin routes) is now its 'What the backend has to build'; the levels are S3/A3. Repoint the links that name Delegated Admins · S6.
 
-**Backend:** 🟡 In progress (the admin routes are on `main`, `929242b`; the waiting-on-staff list is not) · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (the Admin Console)
+**Backend:** on `main` 2026-12-30, the waiting-on-staff list included, with gaps ([[BD-43 Operator Panel Backend Delivery|BD-43]], [[BI-30 Operator Panel Backend Integration|BI-30]]) · **Release:** MVP · **Deadline:** — · **Module:** [[M-10 Dashboard Module|Dashboard]] (the Admin Console)
 
 **Layers:** [[S-117 Operator Panel Story|Story]] · [[FR-43 Operator Panel Frontend Requirements|Frontend Requirements]] · [[BD-43 Operator Panel Backend Delivery|Backend Delivery]] · [[BI-30 Operator Panel Backend Integration|Backend Integration]] · [[Operator Panel Frontend Delivery|Frontend Delivery]] · [[Operator Panel QA Backend|QA Backend]] · [[Operator Panel QA Frontend|QA Frontend]]
 
