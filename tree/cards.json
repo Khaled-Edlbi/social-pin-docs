@@ -238,6 +238,7 @@
     "frontend-delivery:files": "FD-07",
     "frontend-delivery:interests": "FD-22",
     "frontend-delivery:notifications": "FD-23",
+    "frontend-delivery:organizer-account": "FD-31",
     "frontend-delivery:photo-library": "FD-08",
     "frontend-delivery:pincast": "FD-24",
     "frontend-delivery:post-event": "FD-29",
