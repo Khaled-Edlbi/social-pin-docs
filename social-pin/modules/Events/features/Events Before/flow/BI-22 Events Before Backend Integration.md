@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 # 🔌 Events Before · Backend Integration
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: an event carries its access, and a part the organizer switched off is absent (levels, sessions, speakers, stands); registering, ordering and the event badge can answer E_EVENT_REGISTRATION_06 or E_EVENT_MODULE_01. The shapes are in BI-35, In the app, and BI-32
+
 > ⚠ Affected by [[BI-32 Tickets & Registration Backend Integration]] (2026-12-28): main at 929242b replaced the event's questions with the fixed form: GET /events/:id/questions is gone, POST /events/:id/registrations takes form and not answers, registration is on the event and its levels, paying is live through /orders, and E_EVENT_REGISTRATION_02 and E_LICENCE_06 are new refusals; BI-32 has the shapes. For /backend
 
 > ⚠ Affected by [[QB-22 Events Before QA Backend]] (2026-12-03): QB-22 ran on backend main f8b2e2f: B1-B37 passing, no bug, nothing unmet. One line differs: Errors to handle gives 401 E_AUTH_04 for every route, but a missing or bad access token gets Nest's plain 401 with no errorCode (E_AUTH_04 is the refresh token's code). For /backend

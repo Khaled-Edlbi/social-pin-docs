@@ -167,6 +167,7 @@
     "BI-32 Tickets & Registration Backend Integration": "backend-integration:tickets-registration",
     "BI-33 Check-in Backend Integration": "backend-integration:check-in",
     "BI-34 Licences Backend Integration": "backend-integration:licences",
+    "BI-35 Event Settings & Templates Backend Integration": "backend-integration:event-settings",
     "Backend Agent": "project:backend-agent",
     "D-01 Code-only login": "decision:D-01",
     "D-02 One main profile every Ring starts from": "decision:D-02",
@@ -722,6 +723,7 @@
     "BI-32": "backend-integration:tickets-registration",
     "BI-33": "backend-integration:check-in",
     "BI-34": "backend-integration:licences",
+    "BI-35": "backend-integration:event-settings",
     "D-01": "decision:D-01",
     "D-02": "decision:D-02",
     "D-03": "decision:D-03",
@@ -2348,6 +2350,7 @@
       "containers": [
         "feature:check-in",
         "feature:event-ring-auto",
+        "feature:event-settings",
         "feature:event-setup",
         "feature:events-before",
         "feature:events-during",
@@ -2361,6 +2364,7 @@
       "kind": "error",
       "notes": [
         "backend-delivery:check-in",
+        "backend-delivery:event-settings",
         "backend-delivery:event-setup",
         "backend-delivery:events-before",
         "backend-delivery:events-during",
@@ -2369,6 +2373,7 @@
         "backend-delivery:tickets-registration",
         "backend-integration:check-in",
         "backend-integration:event-ring-auto",
+        "backend-integration:event-settings",
         "backend-integration:event-setup",
         "backend-integration:events-before",
         "backend-integration:events-during",
@@ -3924,6 +3929,20 @@
         "backend-integration:operator-panel"
       ],
       "owner": null
+    },
+    "GET /admin/waiting-on-staff": {
+      "containers": [
+        "feature:operator-panel",
+        "project:frontend-api-guide"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-delivery:operator-panel",
+        "backend-integration:operator-panel",
+        "frontend-requirements:operator-panel",
+        "project:frontend-api-guide"
+      ],
+      "owner": "feature:operator-panel"
     },
     "GET /api/v1/connections/relationship?pinName=": {
       "containers": [
@@ -5616,6 +5635,28 @@
       ],
       "owner": "feature:tickets-registration"
     },
+    "GET /organizer/events/:eventId/modules": {
+      "containers": [
+        "feature:event-settings",
+        "feature:tickets-registration"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "backend-integration:tickets-registration",
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
+    },
+    "GET /organizer/events/:eventId/modules/:module": {
+      "containers": [
+        "feature:event-settings"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
+    },
     "GET /organizer/events/:eventId/orders": {
       "containers": [
         "feature:tickets-registration"
@@ -5695,6 +5736,16 @@
         "backend-integration:event-setup"
       ],
       "owner": "feature:event-setup"
+    },
+    "GET /organizer/events/:eventId/settings": {
+      "containers": [
+        "feature:event-settings"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
     },
     "GET /organizer/events/:eventId/speakers": {
       "containers": [
@@ -7987,6 +8038,26 @@
       ],
       "owner": "feature:event-setup"
     },
+    "PATCH /organizer/events/:eventId/modules/:module": {
+      "containers": [
+        "feature:event-settings"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
+    },
+    "PATCH /organizer/events/:eventId/modules/:module/options/:option": {
+      "containers": [
+        "feature:event-settings"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
+    },
     "PATCH /organizer/events/:eventId/registration-settings": {
       "containers": [
         "feature:tickets-registration"
@@ -7998,6 +8069,16 @@
         "frontend-requirements:tickets-registration"
       ],
       "owner": "feature:tickets-registration"
+    },
+    "PATCH /organizer/events/:eventId/settings": {
+      "containers": [
+        "feature:event-settings"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
     },
     "PATCH /pincasts/current": {
       "containers": [
@@ -9126,6 +9207,7 @@
     "POST /events/:id/registrations": {
       "containers": [
         "feature:event-ring-auto",
+        "feature:event-settings",
         "feature:events-before",
         "feature:events-during",
         "feature:licences",
@@ -9136,6 +9218,7 @@
       "kind": "endpoint",
       "notes": [
         "backend-delivery:event-ring-auto",
+        "backend-delivery:event-settings",
         "backend-delivery:events-before",
         "backend-delivery:licences",
         "backend-delivery:tickets-registration",
@@ -9414,6 +9497,16 @@
         "frontend-requirements:event-setup"
       ],
       "owner": "feature:event-setup"
+    },
+    "POST /organizer/events/:eventId/settings/effects": {
+      "containers": [
+        "feature:event-settings"
+      ],
+      "kind": "endpoint",
+      "notes": [
+        "frontend-requirements:event-settings"
+      ],
+      "owner": null
     },
     "POST /organizer/events/:eventId/speakers": {
       "containers": [
@@ -12610,7 +12703,7 @@
     "bugs": 37,
     "byKind": {
       "backend-delivery": 56,
-      "backend-integration": 30,
+      "backend-integration": 31,
       "decision": 76,
       "feature": 60,
       "frontend-delivery": 27,
@@ -12624,21 +12717,21 @@
       "task": 37
     },
     "byLayer": {
-      "backend": 94,
+      "backend": 95,
       "business": 312,
       "frontend": 87,
       "qa": 32,
       "shared": 10
     },
-    "concepts": 624,
+    "concepts": 632,
     "decisions": 77,
-    "edges": 18049,
+    "edges": 18111,
     "features": 60,
-    "layerNotes": 257,
+    "layerNotes": 258,
     "modules": 9,
-    "notes": 567,
-    "partial": 31,
-    "placeholders": 161,
+    "notes": 568,
+    "partial": 32,
+    "placeholders": 160,
     "records": 76
   },
   "deadlines": {
@@ -13115,6 +13208,11 @@
       "from": "backend-integration:event-ring-auto",
       "kind": "affects",
       "to": "frontend-requirements:event-ring-auto"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "affects",
+      "to": "frontend-delivery:event-settings"
     },
     {
       "from": "backend-integration:event-setup",
@@ -16717,16 +16815,6 @@
       "to": "qa-backend:event-page"
     },
     {
-      "from": "backend-delivery:event-settings",
-      "kind": "blocks",
-      "to": "backend-integration:event-settings"
-    },
-    {
-      "from": "backend-delivery:event-settings",
-      "kind": "blocks",
-      "to": "qa-backend:event-settings"
-    },
-    {
       "from": "backend-delivery:exhibitor-workspace",
       "kind": "blocks",
       "to": "backend-integration:exhibitor-workspace"
@@ -16960,11 +17048,6 @@
       "from": "backend-integration:event-page",
       "kind": "blocks",
       "to": "frontend-delivery:event-page"
-    },
-    {
-      "from": "backend-integration:event-settings",
-      "kind": "blocks",
-      "to": "frontend-delivery:event-settings"
     },
     {
       "from": "backend-integration:exhibitor-workspace",
@@ -18702,6 +18785,11 @@
       "to": "backend-delivery:event-ring-auto"
     },
     {
+      "from": "backend-integration:event-settings",
+      "kind": "depends",
+      "to": "backend-delivery:event-settings"
+    },
+    {
       "from": "backend-integration:event-setup",
       "kind": "depends",
       "to": "backend-delivery:event-setup"
@@ -19720,6 +19808,11 @@
       "from": "backend-delivery:event-ring-auto",
       "kind": "flow",
       "to": "qa-backend:event-ring-auto"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "flow",
+      "to": "backend-integration:event-settings"
     },
     {
       "from": "backend-delivery:event-setup",
@@ -20802,9 +20895,14 @@
       "to": "frontend-requirements:event-ring-auto"
     },
     {
-      "from": "backend-delivery:event-setup",
+      "from": "backend-delivery:event-settings",
       "kind": "pending",
-      "to": "backend-delivery:event-settings"
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "pending",
+      "to": "story:event-settings"
     },
     {
       "from": "backend-delivery:event-setup",
@@ -27529,6 +27627,14 @@
     {
       "from": "backend-delivery:event-ring-auto",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "backend-delivery:event-ring-auto",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "GET /events/:id"
@@ -28269,6 +28375,11 @@
     {
       "from": "backend-delivery:event-settings",
       "kind": "related",
+      "to": "decision:D-79"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "related",
       "to": "frontend-requirements:event-settings"
     },
     {
@@ -28352,6 +28463,15 @@
     {
       "from": "backend-delivery:events-before",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-before",
+      "kind": "related",
       "to": "backend-delivery:events-during",
       "via": [
         "E_EVENT_01",
@@ -28392,6 +28512,14 @@
       "from": "backend-delivery:events-before",
       "kind": "related",
       "to": "backend-integration:check-in",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-before",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
       "via": [
         "E_EVENT_01"
       ]
@@ -28719,6 +28847,14 @@
     {
       "from": "backend-delivery:events-during",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -28813,6 +28949,14 @@
       "via": [
         "E_RING_02",
         "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:events-during",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -29370,6 +29514,14 @@
     {
       "from": "backend-delivery:exhibitor",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_BUSINESS_01",
@@ -29458,6 +29610,14 @@
       "to": "backend-integration:delegated-admins",
       "via": [
         "GET /businesses/:id"
+      ]
+    },
+    {
+      "from": "backend-delivery:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -31988,6 +32148,14 @@
     {
       "from": "backend-delivery:post-event",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-delivery:post-event",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -32034,6 +32202,14 @@
       "via": [
         "E_EVENT_01",
         "POST /rings/:id/disposition"
+      ]
+    },
+    {
+      "from": "backend-delivery:post-event",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -43080,6 +43256,14 @@
     {
       "from": "backend-integration:event-ring-auto",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "backend-integration:event-ring-auto",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "GET /events/:id"
@@ -44198,6 +44382,56 @@
       ]
     },
     {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "backend-integration:check-in"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "backend-integration:event-setup"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "backend-integration:tickets-registration"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "decision:D-67"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "decision:D-68"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "decision:D-75"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "frontend-requirements:event-settings"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "project:frontend-api-guide"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "related",
+      "to": "story:event-settings"
+    },
+    {
       "from": "backend-integration:event-setup",
       "kind": "related",
       "to": "backend-integration:error-contract",
@@ -44299,6 +44533,15 @@
     {
       "from": "backend-integration:events-before",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01",
@@ -44394,6 +44637,14 @@
       "to": "backend-integration:error-contract",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-before",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -45028,6 +45279,14 @@
     {
       "from": "backend-integration:events-during",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -45134,6 +45393,14 @@
       "to": "backend-integration:error-contract",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "backend-integration:events-during",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -45997,6 +46264,14 @@
     {
       "from": "backend-integration:exhibitor",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_BUSINESS_01",
@@ -46102,6 +46377,14 @@
       "to": "backend-integration:delegated-admins",
       "via": [
         "GET /businesses/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -48898,6 +49181,14 @@
     {
       "from": "backend-integration:post-event",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "backend-integration:post-event",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -48975,6 +49266,14 @@
       "via": [
         "E_RING_02",
         "GET /rings/:id"
+      ]
+    },
+    {
+      "from": "backend-integration:post-event",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -58677,6 +58976,14 @@
     {
       "from": "frontend-delivery:event-ring-auto",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "frontend-delivery:event-ring-auto",
+      "kind": "related",
       "to": "backend-delivery:events-before",
       "via": [
         "POST /events/:id/registrations"
@@ -59092,6 +59399,15 @@
     {
       "from": "frontend-delivery:events-before",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-before",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01",
@@ -59150,6 +59466,14 @@
       "from": "frontend-delivery:events-before",
       "kind": "related",
       "to": "backend-integration:check-in",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "frontend-delivery:events-before",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
       "via": [
         "E_EVENT_01"
       ]
@@ -60600,6 +60924,14 @@
     {
       "from": "frontend-delivery:post-event",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "frontend-delivery:post-event",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -60626,6 +60958,14 @@
       "from": "frontend-delivery:post-event",
       "kind": "related",
       "to": "backend-integration:check-in",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "frontend-delivery:post-event",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
       "via": [
         "E_EVENT_01"
       ]
@@ -85644,6 +85984,15 @@
     {
       "from": "qa-backend:event-ring-auto",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01",
@@ -85802,6 +86151,14 @@
       "via": [
         "E_RING_11",
         "POST /rings"
+      ]
+    },
+    {
+      "from": "qa-backend:event-ring-auto",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -86895,6 +87252,15 @@
     {
       "from": "qa-backend:events-before",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "qa-backend:events-before",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01",
@@ -86955,6 +87321,14 @@
       "from": "qa-backend:events-before",
       "kind": "related",
       "to": "backend-integration:check-in",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:events-before",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
       "via": [
         "E_EVENT_01"
       ]
@@ -87224,6 +87598,14 @@
     {
       "from": "qa-backend:events-during",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -87315,6 +87697,14 @@
       "to": "backend-integration:delegated-admins",
       "via": [
         "E_RING_02"
+      ]
+    },
+    {
+      "from": "qa-backend:events-during",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -87829,6 +88219,14 @@
     {
       "from": "qa-backend:exhibitor",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_BUSINESS_01",
@@ -87939,6 +88337,14 @@
       "from": "qa-backend:exhibitor",
       "kind": "related",
       "to": "backend-integration:event-ring-auto",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:exhibitor",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
       "via": [
         "E_EVENT_01"
       ]
@@ -91423,6 +91829,14 @@
     {
       "from": "qa-backend:post-event",
       "kind": "related",
+      "to": "backend-delivery:event-settings",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:post-event",
+      "kind": "related",
       "to": "backend-delivery:event-setup",
       "via": [
         "E_EVENT_01"
@@ -91440,6 +91854,14 @@
       "from": "qa-backend:post-event",
       "kind": "related",
       "to": "backend-integration:check-in",
+      "via": [
+        "E_EVENT_01"
+      ]
+    },
+    {
+      "from": "qa-backend:post-event",
+      "kind": "related",
+      "to": "backend-integration:event-settings",
       "via": [
         "E_EVENT_01"
       ]
@@ -120777,7 +121199,8 @@
       "kind": "shares",
       "to": "feature:event-settings",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01"
       ]
     },
     {
@@ -126628,6 +127051,15 @@
     {
       "from": "feature:event-ring-auto",
       "kind": "shares",
+      "to": "feature:event-settings",
+      "via": [
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "feature:event-ring-auto",
+      "kind": "shares",
       "to": "feature:event-setup",
       "via": [
         "E_EVENT_01",
@@ -127039,7 +127471,8 @@
       "kind": "shares",
       "to": "feature:event-setup",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01"
       ]
     },
     {
@@ -127047,7 +127480,9 @@
       "kind": "shares",
       "to": "feature:events-before",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -127055,7 +127490,9 @@
       "kind": "shares",
       "to": "feature:events-during",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -127063,7 +127500,8 @@
       "kind": "shares",
       "to": "feature:exhibitor",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01"
       ]
     },
     {
@@ -127095,7 +127533,8 @@
       "kind": "shares",
       "to": "feature:licences",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -127183,7 +127622,8 @@
       "kind": "shares",
       "to": "feature:post-event",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01"
       ]
     },
     {
@@ -127215,7 +127655,10 @@
       "kind": "shares",
       "to": "feature:tickets-registration",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "GET /organizer/events/:eventId/modules",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -127237,9 +127680,19 @@
     {
       "from": "feature:event-settings",
       "kind": "shares",
+      "to": "project:api-conventions",
+      "via": [
+        "POST /events/:id/registrations"
+      ]
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "shares",
       "to": "project:frontend-api-guide",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01",
+        "POST /events/:id/registrations"
       ]
     },
     {
@@ -127247,7 +127700,8 @@
       "kind": "shares",
       "to": "project:frontend-contract",
       "via": [
-        "E_AUTH_04"
+        "E_AUTH_04",
+        "E_EVENT_01"
       ]
     },
     {
@@ -127256,6 +127710,14 @@
       "to": "project:frontend-passwordless-migration",
       "via": [
         "E_AUTH_04"
+      ]
+    },
+    {
+      "from": "feature:event-settings",
+      "kind": "shares",
+      "to": "project:ring-access-model",
+      "via": [
+        "E_EVENT_01"
       ]
     },
     {
@@ -131945,6 +132407,7 @@
         "E_ADMIN_07",
         "E_AUTH_03",
         "E_AUTH_04",
+        "GET /admin/waiting-on-staff",
         "GET /organizer/workspaces",
         "POST /auth/refresh"
       ]
@@ -142592,12 +143055,22 @@
     {
       "from": "backend-delivery:event-settings",
       "kind": "wikilink",
-      "to": "feature:attendees"
+      "to": "backend-integration:event-settings"
     },
     {
       "from": "backend-delivery:event-settings",
       "kind": "wikilink",
-      "to": "feature:check-in"
+      "to": "feature:event-page"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "wikilink",
+      "to": "project:frontend-contract"
+    },
+    {
+      "from": "backend-delivery:event-settings",
+      "kind": "wikilink",
+      "to": "story:event-page"
     },
     {
       "from": "backend-delivery:events-before",
@@ -142977,6 +143450,11 @@
     {
       "from": "backend-delivery:tickets-registration",
       "kind": "wikilink",
+      "to": "feature:event-analytics"
+    },
+    {
+      "from": "backend-delivery:tickets-registration",
+      "kind": "wikilink",
       "to": "feature:gemma"
     },
     {
@@ -143160,9 +143638,44 @@
       "to": "backend-delivery:payments"
     },
     {
-      "from": "backend-integration:event-setup",
+      "from": "backend-integration:event-settings",
       "kind": "wikilink",
-      "to": "backend-delivery:event-settings"
+      "to": "feature:attendees"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:check-in"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:event-page"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:exhibitor-workspace"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:meeting-settings"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:messages"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:sub-events"
+    },
+    {
+      "from": "backend-integration:event-settings",
+      "kind": "wikilink",
+      "to": "feature:vouchers"
     },
     {
       "from": "backend-integration:event-setup",
@@ -146357,6 +146870,11 @@
     {
       "from": "module:dashboard",
       "kind": "wikilink",
+      "to": "backend-integration:event-settings"
+    },
+    {
+      "from": "module:dashboard",
+      "kind": "wikilink",
       "to": "backend-integration:event-setup"
     },
     {
@@ -148137,6 +148655,11 @@
     {
       "from": "project:database-migrations",
       "kind": "wikilink",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "project:database-migrations",
+      "kind": "wikilink",
       "to": "backend-delivery:events-before"
     },
     {
@@ -149293,6 +149816,16 @@
       "from": "project:spec-map",
       "kind": "wikilink",
       "to": "backend-delivery:event-ring-auto"
+    },
+    {
+      "from": "project:spec-map",
+      "kind": "wikilink",
+      "to": "backend-delivery:event-settings"
+    },
+    {
+      "from": "project:spec-map",
+      "kind": "wikilink",
+      "to": "backend-delivery:event-setup"
     },
     {
       "from": "project:spec-map",
@@ -151520,6 +152053,10 @@
     "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/BD-53 Event Settings & Templates Backend Delivery.md": {
       "name": "BD-53 Event Settings & Templates Backend Delivery",
       "type": "backend-delivery"
+    },
+    "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/BI-35 Event Settings & Templates Backend Integration.md": {
+      "name": "BI-35 Event Settings & Templates Backend Integration",
+      "type": "backend-integration"
     },
     "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/FR-52 Event Settings & Templates Frontend Requirements.md": {
       "name": "FR-52 Event Settings & Templates Frontend Requirements",
@@ -153793,7 +154330,7 @@
       "task": null,
       "title": "BD-02 Auth & Sign-up Backend Delivery",
       "unmet": [],
-      "updated": "2026-11-05"
+      "updated": "2026-12-30"
     },
     "backend-delivery:badge-qr": {
       "affects": [
@@ -154048,17 +154585,12 @@
         },
         {
           "person": null,
-          "text": "S3, S5 the event's Entry control on the scanner's events, and the actions it refuses",
-          "to": "frontend-requirements:check-in"
-        },
-        {
-          "person": null,
           "text": "S7 walk-in registration, with payment on a paid level",
           "to": "frontend-requirements:check-in"
         },
         {
           "person": null,
-          "text": "S8 the headcount",
+          "text": "S8 the headcount, and the door kept open for it at Entry None",
           "to": "frontend-requirements:check-in"
         },
         {
@@ -154113,7 +154645,7 @@
       "task": null,
       "title": "BD-50 Check-in Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-delivery:cleanup-jobs": {
       "affects": [],
@@ -155667,6 +156199,7 @@
         "project:ring-access-model",
         "project:database-migrations",
         "feature:event-ring-auto",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -155786,7 +156319,7 @@
         "frontend-requirements:event-settings"
       ],
       "deployedTo": [],
-      "effectiveStatus": "in-progress",
+      "effectiveStatus": "partial",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
@@ -155806,7 +156339,48 @@
         "feature:event-settings"
       ],
       "path": "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/BD-53 Event Settings & Templates Backend Delivery.md",
-      "pending": [],
+      "pending": [
+        {
+          "person": null,
+          "text": "S1, S4 whether Tickets is on or off on a new event; built as off until the PM answers",
+          "to": "story:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S4 Meetings offered as a switch that needs exhibitors and booths and registration",
+          "to": "frontend-requirements:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S4 the Exit scan switch, which needs QR scan",
+          "to": "frontend-requirements:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S1, S2 Check-in kept on with Entry None as the headcount",
+          "to": "frontend-requirements:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S4 Messages, Sub-events, Products and Vouchers offered, once their features are on main",
+          "to": "frontend-requirements:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S3 the change notice sent by email",
+          "to": "frontend-requirements:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S2 the people waiting confirmed on Free RSVP, once a waitlist or an approval queue exists",
+          "to": "frontend-requirements:event-settings"
+        },
+        {
+          "person": null,
+          "text": "S6 walk-in registration and the waitlist as options",
+          "to": "frontend-requirements:event-settings"
+        }
+      ],
       "priority": null,
       "related": [
         "backend-delivery:event-page",
@@ -155815,30 +156389,49 @@
         "decision:D-67",
         "decision:D-68",
         "decision:D-75",
+        "decision:D-79",
         "backend-delivery:event-setup",
         "backend-delivery:tickets-registration",
         "backend-delivery:check-in",
         "backend-delivery:meeting-settings",
         "backend-delivery:messages",
         "backend-delivery:sub-events",
-        "backend-delivery:vouchers"
+        "backend-delivery:vouchers",
+        "backend-delivery:event-ring-auto",
+        "backend-integration:event-ring-auto",
+        "frontend-delivery:event-ring-auto",
+        "qa-backend:event-ring-auto",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
+        "frontend-delivery:events-before",
+        "qa-backend:events-before",
+        "backend-delivery:events-during",
+        "backend-integration:events-during",
+        "qa-backend:events-during",
+        "backend-delivery:exhibitor",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
+        "backend-delivery:post-event",
+        "backend-integration:post-event",
+        "frontend-delivery:post-event",
+        "qa-backend:post-event"
       ],
       "release": "mvp",
       "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": "in-progress",
-      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, after FR-52 was approved; nothing…",
+      "status": "done",
+      "summary": "Written by the backend team: what shipped and how it works, as it is. One note per feature: a new part of the story adds its rows here. This note describes main at ca2d955, pushed 2026-12-30. What…",
       "tags": [
         "backend-delivery",
-        "backend-delivery/in-progress",
+        "backend-delivery/done",
         "module/dashboard",
         "layer/backend"
       ],
       "task": null,
       "title": "BD-53 Event Settings & Templates Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-delivery:event-setup": {
       "affects": [
@@ -155889,11 +156482,6 @@
           "person": null,
           "text": "S4, S5 the speakers on the event page and the preview, a session's speaker, a speaker's talk title",
           "to": "frontend-requirements:event-setup"
-        },
-        {
-          "person": null,
-          "text": "S6 the checklist follows the modules that are on",
-          "to": "backend-delivery:event-settings"
         },
         {
           "person": null,
@@ -155973,7 +156561,7 @@
       "task": null,
       "title": "BD-46 Event Setup & Publishing Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-delivery:events-before": {
       "affects": [
@@ -156069,12 +156657,14 @@
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
         "qa-backend:exhibitor",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
         "qa-backend:events-during",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-integration:event-settings",
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -156245,6 +156835,8 @@
         "backend-delivery:exhibitors-booths",
         "qa-backend:exhibitor",
         "frontend-requirements:exhibitor",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -156456,6 +157048,8 @@
         "project:frontend-contract",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:tickets-registration",
         "backend-integration:tickets-registration",
         "frontend-requirements:events-before",
@@ -156999,11 +157593,6 @@
           "to": "story:licences"
         },
         {
-          "person": null,
-          "text": "S9 the verified switch reads the text false as true and verifies the business",
-          "to": "story:licences"
-        },
-        {
           "person": "pm",
           "text": "S3 refuse creating an event at the event limit, or not; S-129 and S-120 disagree",
           "to": null
@@ -157051,7 +157640,7 @@
       "task": null,
       "title": "BD-52 Licences Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-delivery:linked-accounts": {
       "affects": [],
@@ -157465,22 +158054,12 @@
       "pending": [
         {
           "person": null,
-          "text": "S1 the waiting-on-staff list, with company, date and tag",
-          "to": "frontend-requirements:operator-panel"
-        },
-        {
-          "person": null,
-          "text": "S10 a staff-only audit list, suspend and reactivate as actions of their own, and the name of what an entry is on",
+          "text": "S10 the name of what an audit entry is on",
           "to": "frontend-requirements:operator-panel"
         },
         {
           "person": null,
           "text": "S2, S4 what a Ring, business or event grant gives; it is stored and nothing reads it",
-          "to": "story:operator-panel"
-        },
-        {
-          "person": null,
-          "text": "S2 a deleted account still accepts a status or role change",
           "to": "story:operator-panel"
         }
       ],
@@ -157528,7 +158107,7 @@
       "task": null,
       "title": "BD-43 Operator Panel Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-delivery:organizer-account": {
       "affects": [
@@ -158156,6 +158735,8 @@
         "project:frontend-contract",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -159514,11 +160095,6 @@
       "pending": [
         {
           "person": null,
-          "text": "S2 the full price returns when the early bird ends; today the lower price is still shown and charged",
-          "to": "story:tickets-registration"
-        },
-        {
-          "person": null,
           "text": "S1 a level's own on-sale window, and a level given by the team only",
           "to": "frontend-requirements:tickets-registration"
         },
@@ -159600,7 +160176,7 @@
       "task": null,
       "title": "BD-47 Tickets & Registration Backend Delivery",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-delivery:view-as": {
       "affects": [],
@@ -160519,6 +161095,7 @@
         "backend-integration:organizer-account",
         "project:frontend-contract",
         "project:frontend-api-guide",
+        "backend-integration:event-settings",
         "qa-backend:discover-hub",
         "qa-backend:event-ring-auto",
         "backend-delivery:events-before",
@@ -160553,7 +161130,7 @@
       "scope": "feature",
       "screens": [],
       "status": "current",
-      "summary": "Written by the backend team for the frontend: how the Dashboard and the app call what was delivered for S-124 S1, S2, S3, S10 and S11. It matches the backend's main at 929242b (pushed 2026-12-28).…",
+      "summary": "Written by the backend team for the frontend: how the Dashboard and the app call what was delivered for S-124 S1, S2, S3, S10 and S11. It matches the backend's main at ca2d955 (pushed 2026-12-30).…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -160563,7 +161140,7 @@
       "task": null,
       "title": "BI-33 Check-in Backend Integration",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-integration:cleanup-jobs": {
       "affects": [],
@@ -162056,6 +162633,7 @@
         "decision:D-43",
         "decision:D-44",
         "feature:event-ring-auto",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -162202,27 +162780,27 @@
       "updated": "2026-12-01"
     },
     "backend-integration:event-settings": {
-      "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:event-settings",
-          "title": "BD-53 Event Settings & Templates Backend Delivery",
-          "why": "BD-53 Event Settings & Templates Backend Delivery is in progress"
-        }
+      "affects": [
+        "frontend-delivery:event-settings"
       ],
-      "card": null,
+      "blockedBy": [],
+      "card": "BI-35",
       "children": [],
       "code": "event-settings",
-      "created": null,
+      "created": "2026-12-28",
       "deadline": null,
-      "depends": [],
-      "effectiveStatus": "missing",
+      "depends": [
+        "backend-delivery:event-settings"
+      ],
+      "effectiveStatus": "current",
       "effort": null,
       "feature": "event-settings",
       "foundOn": null,
       "frontendOnly": false,
       "id": "backend-integration:event-settings",
-      "inherits": {},
+      "inherits": {
+        "release": "feature:event-settings"
+      },
       "kind": "backend-integration",
       "label": "Backend Integration",
       "labels": [],
@@ -162233,21 +162811,52 @@
       "parents": [
         "feature:event-settings"
       ],
-      "path": null,
+      "path": "social-pin/modules/Dashboard/features/Event Settings & Templates/flow/BI-35 Event Settings & Templates Backend Integration.md",
       "pending": [],
       "priority": null,
-      "related": [],
-      "release": null,
+      "related": [
+        "story:event-settings",
+        "frontend-requirements:event-settings",
+        "decision:D-67",
+        "decision:D-68",
+        "decision:D-75",
+        "backend-integration:event-setup",
+        "backend-integration:tickets-registration",
+        "backend-integration:check-in",
+        "project:frontend-contract",
+        "project:frontend-api-guide",
+        "qa-backend:event-ring-auto",
+        "backend-delivery:events-before",
+        "backend-integration:events-before",
+        "frontend-delivery:events-before",
+        "qa-backend:events-before",
+        "backend-delivery:events-during",
+        "backend-integration:events-during",
+        "qa-backend:events-during",
+        "backend-delivery:exhibitor",
+        "backend-integration:exhibitor",
+        "qa-backend:exhibitor",
+        "backend-delivery:post-event",
+        "backend-integration:post-event",
+        "frontend-delivery:post-event",
+        "qa-backend:post-event"
+      ],
+      "release": "mvp",
+      "resolution": null,
       "scope": "feature",
       "screens": [],
-      "status": null,
-      "summary": "Not written yet. Create it with: node scripts/build-tree.mjs --scaffold backend-integration event-settings",
-      "tags": [],
+      "status": "current",
+      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-126 S1 to S6. It matches the backend's main at ca2d955 (pushed 2026-12-30). The screens are Organizer…",
+      "tags": [
+        "backend-integration",
+        "backend-integration/current",
+        "module/dashboard",
+        "layer/backend"
+      ],
       "task": null,
-      "template": "templates/Backend Integration Template.md",
-      "title": "Event Settings & Templates Backend Integration",
+      "title": "BI-35 Event Settings & Templates Backend Integration",
       "unmet": [],
-      "updated": null
+      "updated": "2026-12-30"
     },
     "backend-integration:event-setup": {
       "affects": [
@@ -162289,6 +162898,7 @@
         "task:B-18",
         "task:B-23",
         "task:B-24",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "frontend-requirements:event-setup",
         "story:event-setup",
@@ -162361,7 +162971,7 @@
       "scope": "feature",
       "screens": [],
       "status": "current",
-      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-120 S1–S8 and S16. It matches the backend's main at 929242b (pushed 2026-12-28). The screens are on…",
+      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-120 S1–S8 and S16. It matches the backend's main at ca2d955 (pushed 2026-12-30). The screens are on…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -162371,7 +162981,7 @@
       "task": null,
       "title": "BI-31 Event Setup & Publishing Backend Integration",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-integration:events-before": {
       "affects": [
@@ -162444,6 +163054,7 @@
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
         "qa-backend:exhibitor",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -162451,6 +163062,7 @@
         "project:api-conventions",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-integration:event-settings",
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -162626,6 +163238,8 @@
         "backend-delivery:exhibitors-booths",
         "qa-backend:exhibitor",
         "frontend-requirements:exhibitor",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -162851,6 +163465,8 @@
         "project:frontend-contract",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:tickets-registration",
         "backend-integration:tickets-registration",
         "frontend-requirements:events-before",
@@ -163357,7 +163973,7 @@
       "scope": "feature",
       "screens": [],
       "status": "current",
-      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-129 S1–S11. It matches the backend's main at 929242b (pushed 2026-12-28). The screens are Start · Buy…",
+      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-129 S1–S11. It matches the backend's main at ca2d955 (pushed 2026-12-30). The screens are Start · Buy…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -163367,7 +163983,7 @@
       "task": null,
       "title": "BI-34 Licences Backend Integration",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-integration:linked-accounts": {
       "affects": [],
@@ -163732,7 +164348,7 @@
       "scope": "feature",
       "screens": [],
       "status": "current",
-      "summary": "Written by the backend team for the frontend: how the Admin Console calls what was delivered for S-117. It matches the backend's main at 929242b (pushed 2026-12-28). The screens are the Admin…",
+      "summary": "Written by the backend team for the frontend: how the Admin Console calls what was delivered for S-117. It matches the backend's main at ca2d955 (pushed 2026-12-30). The screens are the Admin…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -163742,7 +164358,7 @@
       "task": null,
       "title": "BI-30 Operator Panel Backend Integration",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-integration:organizer-account": {
       "affects": [
@@ -164432,6 +165048,8 @@
         "project:ring-access-model",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -165629,6 +166247,7 @@
         "task:B-18",
         "task:B-23",
         "task:B-24",
+        "backend-integration:event-settings",
         "backend-integration:event-setup",
         "story:tickets-registration",
         "frontend-requirements:tickets-registration",
@@ -165681,7 +166300,7 @@
       "scope": "feature",
       "screens": [],
       "status": "current",
-      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-121 S1–S6, S10, S12 and S16. It matches the backend's main at 929242b (pushed 2026-12-28). The…",
+      "summary": "Written by the backend team for the frontend: how the Dashboard calls what was delivered for S-121 S1–S6, S10, S12 and S16. It matches the backend's main at ca2d955 (pushed 2026-12-30). The…",
       "tags": [
         "backend-integration",
         "backend-integration/current",
@@ -165691,7 +166310,7 @@
       "task": null,
       "title": "BI-32 Tickets & Registration Backend Integration",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "backend-integration:view-as": {
       "affects": [],
@@ -171070,6 +171689,7 @@
         "story:event-analytics",
         "story:event-page",
         "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "frontend-requirements:event-settings",
         "story:event-settings",
         "backend-integration:event-setup",
@@ -171152,6 +171772,7 @@
         "frontend-requirements:event-analytics",
         "story:event-analytics",
         "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "frontend-requirements:event-settings",
         "story:event-settings",
         "backend-delivery:event-setup",
@@ -171642,6 +172263,7 @@
         "frontend-requirements:check-in",
         "story:check-in",
         "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "story:event-settings",
         "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
@@ -171966,6 +172588,7 @@
         "needs-decision:ND-77",
         "decision:D-45",
         "story:event-page",
+        "backend-delivery:event-settings",
         "story:event-settings",
         "backend-delivery:sub-events",
         "frontend-requirements:sub-events",
@@ -172672,7 +173295,7 @@
       "task": null,
       "title": "F-50 Check-in",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "feature:cleanup-jobs": {
       "affects": [],
@@ -173893,9 +174516,10 @@
       "resolution": null,
       "rollup": {
         "approved": 2,
+        "current": 1,
         "decided": 5,
-        "in-progress": 1,
-        "missing": 4,
+        "missing": 3,
+        "partial": 1,
         "verified": 5
       },
       "scope": null,
@@ -173910,7 +174534,7 @@
       "task": null,
       "title": "F-52 Event Settings & Templates",
       "unmet": [],
-      "updated": "2026-12-22"
+      "updated": "2026-12-30"
     },
     "feature:event-setup": {
       "affects": [
@@ -175497,7 +176121,7 @@
       "task": null,
       "title": "F-42 Operator Panel",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "feature:organizer-account": {
       "affects": [
@@ -179195,6 +179819,7 @@
         "project:ring-access-model",
         "project:frontend-api-guide",
         "feature:event-ring-auto",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -179235,13 +179860,7 @@
     },
     "frontend-delivery:event-settings": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-integration:event-settings",
-          "title": "Event Settings & Templates Backend Integration",
-          "why": "Event Settings & Templates Backend Integration is not written yet"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-settings",
@@ -179398,6 +180017,7 @@
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
         "qa-backend:exhibitor",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -179405,6 +180025,7 @@
         "project:api-conventions",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-integration:event-settings",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
         "backend-delivery:exhibitor",
@@ -180961,6 +181582,8 @@
         "project:frontend-contract",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -183095,7 +183718,7 @@
       "task": null,
       "title": "FR-50 Check-in Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "frontend-requirements:cleanup-jobs": {
       "affects": [],
@@ -184923,6 +185546,7 @@
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-page",
         "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "story:event-settings",
         "decision:D-77",
         "decision:D-67",
@@ -184966,7 +185590,7 @@
       "task": null,
       "title": "FR-52 Event Settings & Templates Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "frontend-requirements:event-setup": {
       "affects": [
@@ -186673,7 +187297,7 @@
       "task": null,
       "title": "FR-43 Operator Panel Frontend Requirements",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "frontend-requirements:organizer-account": {
       "affects": [
@@ -189754,14 +190378,14 @@
       "rollup": {
         "approved": 30,
         "blocked": 3,
-        "current": 6,
+        "current": 7,
         "decided": 21,
         "delivered": 1,
         "done": 1,
         "draft": 3,
-        "in-progress": 24,
-        "missing": 90,
-        "partial": 5,
+        "in-progress": 23,
+        "missing": 89,
+        "partial": 6,
         "todo": 5,
         "verified": 21
       },
@@ -189777,7 +190401,7 @@
       "template": null,
       "title": "M-10 Dashboard Module",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "module:discovery": {
       "affects": [],
@@ -196221,7 +196845,7 @@
       "task": null,
       "title": "Auth Model",
       "unmet": [],
-      "updated": "2026-10-29"
+      "updated": "2026-12-30"
     },
     "project:backend-agent": {
       "affects": [],
@@ -196329,7 +196953,7 @@
       "task": null,
       "title": "Database & Migrations",
       "unmet": [],
-      "updated": "2026-12-03"
+      "updated": "2026-12-30"
     },
     "project:developer-guide": {
       "affects": [],
@@ -196825,6 +197449,7 @@
         "qa-backend:connections",
         "story:connections",
         "backend-integration:check-in",
+        "backend-integration:event-settings",
         "backend-integration:event-setup",
         "backend-integration:licences",
         "backend-integration:operator-panel",
@@ -196947,7 +197572,7 @@
       "task": null,
       "title": "Frontend API Guide",
       "unmet": [],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     "project:frontend-contract": {
       "affects": [],
@@ -197001,6 +197626,7 @@
         "frontend-requirements:check-in",
         "frontend-requirements:event-analytics",
         "frontend-requirements:event-page",
+        "backend-integration:event-settings",
         "frontend-requirements:event-settings",
         "backend-integration:event-setup",
         "frontend-requirements:event-setup",
@@ -197907,7 +198533,7 @@
       "task": null,
       "title": "Spec Map",
       "unmet": [],
-      "updated": "2026-12-01"
+      "updated": "2026-12-30"
     },
     "project:status-report-2026-10-15": {
       "affects": [],
@@ -200207,6 +200833,7 @@
         "decision:D-43",
         "project:ring-access-model",
         "feature:event-ring-auto",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -200334,6 +200961,7 @@
         "project:frontend-agent-prompt",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-integration:event-settings",
         "story:events-before",
         "qa-backend:exhibitor",
         "backend-delivery:post-event",
@@ -200361,13 +200989,7 @@
     },
     "qa-backend:event-settings": {
       "affects": [],
-      "blockedBy": [
-        {
-          "id": "backend-delivery:event-settings",
-          "title": "BD-53 Event Settings & Templates Backend Delivery",
-          "why": "BD-53 Event Settings & Templates Backend Delivery is in progress"
-        }
-      ],
+      "blockedBy": [],
       "card": null,
       "children": [],
       "code": "event-settings",
@@ -200524,6 +201146,7 @@
         "frontend-requirements:exhibitor",
         "backend-integration:post-event",
         "qa-backend:exhibitor",
+        "backend-delivery:event-settings",
         "backend-delivery:licences",
         "backend-integration:licences",
         "frontend-requirements:licences",
@@ -200531,6 +201154,7 @@
         "project:api-conventions",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-integration:event-settings",
         "story:events-before",
         "backend-integration:events-during",
         "frontend-requirements:events-during",
@@ -200668,6 +201292,8 @@
         "frontend-delivery:exhibitor",
         "backend-delivery:exhibitor-workspace",
         "frontend-requirements:exhibitor-workspace",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -200842,6 +201468,8 @@
         "project:frontend-contract",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:tickets-registration",
         "backend-integration:tickets-registration",
         "backend-integration:event-ring-auto",
@@ -202361,6 +202989,8 @@
         "project:spec-map",
         "backend-delivery:check-in",
         "backend-integration:check-in",
+        "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "backend-delivery:event-setup",
         "backend-integration:event-setup",
         "backend-delivery:tickets-registration",
@@ -208091,16 +208721,16 @@
       "rollup": {
         "approved": 77,
         "blocked": 21,
-        "current": 18,
+        "current": 19,
         "decided": 76,
         "delivered": 25,
         "done": 66,
         "draft": 18,
         "failing": 2,
-        "in-progress": 70,
-        "missing": 161,
+        "in-progress": 69,
+        "missing": 160,
         "needs-decision": 1,
-        "partial": 31,
+        "partial": 32,
         "passing": 24,
         "ready": 1,
         "reference": 32,
@@ -210208,6 +210838,7 @@
         "story:check-in",
         "story:event-page",
         "backend-delivery:event-settings",
+        "backend-integration:event-settings",
         "frontend-requirements:event-settings",
         "decision:D-67",
         "decision:D-77",

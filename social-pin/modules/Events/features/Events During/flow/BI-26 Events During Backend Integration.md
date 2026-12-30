@@ -17,6 +17,8 @@ tags: [backend-integration, backend-integration/current, module/events, layer/ba
 
 # 🔌 Events During · Backend Integration
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: an event carries its access, and a part the organizer switched off is absent (levels, sessions, speakers, stands); registering, ordering and the event badge can answer E_EVENT_REGISTRATION_06 or E_EVENT_MODULE_01. The shapes are in BI-35, In the app, and BI-32
+
 **Feature:** [[F-23 Events During]] · **Backend:** [[BD-23 Events During Backend Delivery]] · **Requirements:** [[FR-23 Events During Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
 Written by the **backend** team for the frontend: how to call what was delivered. It matches the backend's `main` @ `f8b2e2f` (2026-12-01, pushed to `origin`). The hub, the pass, the exhibitors and the stand, the catalogue's sessions, Smart Match and the lounges' and sessions' states can be built against it today. The floor map (S4), the catalogue's products and the upgrade (S7) cannot, and are pending on [[BD-23 Events During Backend Delivery|BD-23]].

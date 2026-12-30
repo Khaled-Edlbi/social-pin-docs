@@ -19,6 +19,8 @@ tags: [frontend-delivery, frontend-delivery/done, module/events, layer/frontend]
 
 # ✅ Events Before · Frontend Delivery
 
+> ⚠ Affected by [[BD-53 Event Settings & Templates Backend Delivery]] (2026-12-30): main ca2d955: an event carries its access; levels are empty while it has no tickets, and then POST /events/:id/registrations takes no levelId; new 409 E_EVENT_REGISTRATION_06 (BI-35, In the app). For /frontend
+
 > Blocked by default until [[BI-22 Events Before Backend Integration]] is `current` (the hand-off order in `docs.config.json`); `blockedBy: []` opts out, `blockedBy: [...]` names other blockers.
 
 **Feature:** [[F-22 Events Before]] · **Status:** Done · **Built from:** [[BI-22 Events Before Backend Integration]] · **Against:** [[S-49 Events Before Story]] (approved 2026-11-30) · **Requirements:** [[FR-22 Events Before Frontend Requirements]] · **QA:** [[Events Before QA Frontend]]
