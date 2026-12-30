@@ -11,7 +11,7 @@ affects: ["frontend-delivery"]
 related: ["FR-55 Licences Frontend Requirements", "S-129 Licences Story", "D-78 Licences in the first release", "D-75 Three team roles across all company events", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "BI-29 Organizer Account & Team Backend Integration", "BI-31 Event Setup & Publishing Backend Integration", "BI-18 Error Contract Backend Integration", "F-39 Notifications", "Frontend Contract", "Frontend API Guide"]
 pending: []
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-integration, backend-integration/current, module/dashboard, layer/backend]
 ---
 
@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/dashboard, layer
 
 **Feature:** [[F-62 Licences]] · **Backend:** [[BD-52 Licences Backend Delivery]] · **Requirements:** [[FR-55 Licences Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-129 Licences Story|S-129]] S1–S11. It matches the backend's `main` at `929242b` (pushed 2026-12-28). The screens are Start · Buy a licence, Organizer · Licence and Admin Console · Licences of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token. Every `POST` answers 201.
+Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-129 Licences Story|S-129]] S1–S11. It matches the backend's `main` at `ca2d955` (pushed 2026-12-30). The screens are Start · Buy a licence, Organizer · Licence and Admin Console · Licences of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token. Every `POST` answers 201.
 
 ## Screens → calls
 
@@ -257,7 +257,7 @@ Publish checks in the order of the table and answers the first that applies. `GE
 - Staff: when a request is open, send its `requestId`. A renewal or an upgrade can be granted only that way.
 - Staff: drafts count when granting. A company with three drafts cannot be given two events: 400 `E_ADMIN_LICENCE_05`.
 - Staff: changing any limit makes the plan read `CUSTOM`.
-- Send `verified` as a JSON boolean and the limits as JSON numbers, and leave out a field that is empty. **The string `"false"` is read as true and verifies the business**; an empty string in a limit is read as 0.
+- Send `verified` as a JSON boolean and the limits as JSON numbers, and leave out a field that is empty. `verified` also takes the words `"true"` and `"false"`; anything else, `null` included, is a 400. An empty string in a limit is read as 0.
 - `paymentAmount` is a string with up to two decimals, `paymentCurrency` three capital letters; they come together. `paymentReference` can be sent alone.
 - `search` matches part of the owner's Pin name, the company's name or its website. A company whose `licenceState` is `ACTIVE`, `SUSPENDED` or `ENDED` cannot be picked.
 
