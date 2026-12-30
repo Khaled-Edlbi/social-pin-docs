@@ -10,9 +10,9 @@ screens: []
 depends: ["FR-50 Check-in Frontend Requirements"]
 affects: ["backend-integration"]
 related: ["BD-45 Organizer Account & Team Backend Delivery", "S-124 Check-in Story", "FR-50 Check-in Frontend Requirements", "BI-33 Check-in Backend Integration", "F-23 Events During", "BD-23 Events During Backend Delivery", "BD-48 Attendees Backend Delivery", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events"]
-pending: ["[[FR-50 Check-in Frontend Requirements]]: S13 Exit scan (the mode, coming back in, inside now and the latest to leave, whether it is on)", "[[FR-50 Check-in Frontend Requirements]]: S3, S5 the event's Entry control on the scanner's events, and the actions it refuses", "[[FR-50 Check-in Frontend Requirements]]: S7 walk-in registration, with payment on a paid level", "[[FR-50 Check-in Frontend Requirements]]: S8 the headcount", "[[S-124 Check-in Story]]: S2 the code shown at an open event with no registration, then its check-in and Event Ring"]
+pending: ["[[FR-50 Check-in Frontend Requirements]]: S13 Exit scan (the mode, coming back in, inside now and the latest to leave, whether it is on)", "[[FR-50 Check-in Frontend Requirements]]: S7 walk-in registration, with payment on a paid level", "[[FR-50 Check-in Frontend Requirements]]: S8 the headcount, and the door kept open for it at Entry None", "[[S-124 Check-in Story]]: S2 the code shown at an open event with no registration, then its check-in and Event Ring"]
 created: 2026-12-04
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 ---
 
@@ -20,7 +20,7 @@ tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 
 **Feature:** [[F-50 Check-in]] · **Status:** Done · **Integration guide:** [[BI-33 Check-in Backend Integration]] · **Requirements:** [[FR-50 Check-in Frontend Requirements]] · **QA:** [[Check-in QA Backend]]
 
-Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-50 Check-in Frontend Requirements|FR-50]] was approved; the first part, built to the story of that day, is on `main` since 2026-12-22 (merge `e8bb219`); the door's name, the badge, undo and check-in by name followed (merge `4801101`). The backend's `main` was pushed on 2026-12-28 (`929242b`), and this note describes it.
+Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-50 Check-in Frontend Requirements|FR-50]] was approved; the first part, built to the story of that day, is on `main` since 2026-12-22 (merge `e8bb219`); the door's name, the badge, undo and check-in by name followed (merge `4801101`). This note describes the backend's `main` at `ca2d955`, pushed 2026-12-30.
 
 ## Endpoints, tables and code
 
@@ -28,19 +28,19 @@ All under `/api/v1`, bearer auth. **"The door"** means: the owner of the event's
 
 | Method · path | Who | What | Story part |
 |---|---|---|---|
-| `GET /organizer/check-in/today` | any signed-in user | `events[]`: the events on today whose door I may work, the earliest first, with the company, `myRole`, `checkedIn` and `stillToCome`; `pollIntervalMs`. `door` is always null. Empty for someone on no team. Unpaged | [[S-124 Check-in Story\|S-124]] S3 |
+| `GET /organizer/check-in/today` | any signed-in user | `events[]`: the events on today whose door I may work, the earliest first, with the company, `myRole`, `entryControl`, `checkedIn` and `stillToCome`; an event with entry None is not listed; `pollIntervalMs`. `door` is always null. Empty for someone on no team. Unpaged | [[S-124 Check-in Story\|S-124]] S3 |
 | `GET /events/:id/check-in/counts` | the door | `checkedIn`, `stillToCome`, `lastFifteenMinutes`, `doorsOpen`, `scannersWorking`, `asOf`, `pollIntervalMs` | S1 |
 | `GET /events/:id/check-in/scans` | the door | every scan at every door, newest first, undone check-ins included; `limit` up to 50 (20 by default), `skip`; `{ data, meta: { total } }` | S1 |
-| `POST /events/:id/check-in/scans` | the door | `{ code, door? }`; 201 with an `outcome`: `LET_IN`, `CODE_EXPIRED`, `ALREADY_CHECKED_IN`, `TICKET_NOT_VALID`, `NOT_FOR_THIS_EVENT` | S2, S3, S10 |
+| `POST /events/:id/check-in/scans` | the door | `{ code, door? }`; 201 with an `outcome`: `LET_IN`, `CODE_EXPIRED`, `ALREADY_CHECKED_IN`, `TICKET_NOT_VALID`, `NOT_FOR_THIS_EVENT`; 409 `E_CHECK_IN_05` at a guest-list event | S2, S3, S5, S10 |
 | `POST /events/:id/check-in/scans/:scanId/undo` | the door | takes back that check-in, answers the undone scan; 404 `E_CHECK_IN_03`, 409 `E_CHECK_IN_02` | S11 |
 | `GET /events/:id/check-in/attendees` | the door | the event's attendees by name, `q` required: `{ id, name, level, checkedIn }`, the latest registered first; paged as the scans | S11, S5 |
 | `POST /events/:id/check-in/attendees/:attendeeId` | the door | `{ door? }`; checks the person in by name, answers a scan with `method: NAME`; 404 `E_ATTENDEE_02` | S11, S5 |
 | `POST /events/:id/check-in/attendees/:attendeeId/undo` | the door | takes back the check-in that counts, answers the attendee; 404 `E_ATTENDEE_02`, 409 `E_CHECK_IN_02` | S11 |
-| `POST /events/:id/badge` | the attendee, for their own registration | `{ code, name, level, event }`: the fixed ticket code, the same on every call; 404 `E_EVENT_01`, 404 `E_CHECK_IN_04` | S10 |
+| `POST /events/:id/badge` | the attendee, for their own registration | `{ code, name, level, event }`: the fixed ticket code, the same on every call; 404 `E_EVENT_01`, `E_CHECK_IN_04`, and `E_EVENT_MODULE_01` when Check-in or its Badge option is off | S10 |
 
 **Used beside them:** the attendee's pass, `POST /rings/:eventRingId/pass` ([[BD-23 Events During Backend Delivery|BD-23]]).
 
-**Error codes added:** `E_CHECK_IN_01` (403, not at this door), `E_CHECK_IN_02` (409, nothing to undo), `E_CHECK_IN_03` (404, no such check-in at this event), `E_CHECK_IN_04` (404, no registration, so no badge). `E_ATTENDEE_02` (404) is shared with the attendee list.
+**Error codes added:** `E_CHECK_IN_01` (403, not at this door), `E_CHECK_IN_02` (409, nothing to undo), `E_CHECK_IN_03` (404, no such check-in at this event), `E_CHECK_IN_04` (404, no registration, so no badge), `E_CHECK_IN_05` (409, no scanning at a guest-list event). `E_ATTENDEE_02` (404) is shared with the attendee list.
 
 **Tables / models:**
 
@@ -59,6 +59,7 @@ A partial unique index keeps one standing check-in per registration. A check-in 
 A scan sends the code of a pass or a badge, with the door's name; the server answers let in, code expired (a pass over 60 seconds old), already checked in, ticket no longer valid (a badge of a cancelled registration), or not for this event, and returns only the name, the level and what it includes ([[D-43 An organizer sees only what the attendee gave at registration]]).
 
 - **When the door is open.** The event is published, on or ended, never a draft or a cancelled one, and today, in the event's own timezone, is one of its days. The whole first and last day count. An event with no end date is on every day from its opening until it is closed.
+- **The event's entry control** ([[BD-53 Event Settings & Templates Backend Delivery|BD-53]]). QR scan: scan, or find a name. Guest list: find a name only, a scan is refused. None: there is no door at all, every route answers 403 `E_CHECK_IN_01`.
 - **What decides it, in order.** A pass or a badge of another event is "not for this event" before anything else, so an old pass of another event tells nothing. A pass of a cancelled registration reads the same; only a badge says "ticket no longer valid".
 - **One person, once.** The registration's own status is the gate, moved by a conditional update: two doors reading one code at the same moment let the person in once. A check-in is once per event, not per day.
 - **What is kept.** Every scan is recorded with its outcome, the door, the time and who scanned. A scan that names nobody keeps nothing about the person.
@@ -83,7 +84,7 @@ A scan sends the code of a pass or a badge, with the door's name; the server ans
 Against [[FR-50 Check-in Frontend Requirements|FR-50]] as approved 2026-12-28:
 
 - S13 · **Exit scan**: a scan with a mode (entry or exit), someone scanned out let back in with the same pass or badge, inside now and the latest to leave, whether Exit scan is on for the event, the two refusals (not inside; Exit scan off). A check-in is once per event today → [[S-124 Check-in Story|S-124]].
-- S3, S5, S8 · the event's **Entry control** is not on `main`: `GET /organizer/check-in/today` does not return it, no route refuses an action because of it, and the badge is issued at every event. A branch of the event settings adds it, not merged. That branch refuses the whole door at Entry · None, which has to stay open for the headcount, and refuses scans at a tick-off event.
+- S8 · at **Entry · None** the whole door is refused, while the story keeps Check-in open for the headcount.
 - S5 · the guest list itself: the search needs a name, so the list cannot be shown without one. A person ticked off is listed as checked in by name.
 - S8 · the headcount with Entry · None: +1, −1 and the total inside.
 - S7 · walk-in registration, with the payment on a paid level.
@@ -99,3 +100,5 @@ Against [[FR-50 Check-in Frontend Requirements|FR-50]] as approved 2026-12-28:
 - 2026-12-28 · [[FR-50 Check-in Frontend Requirements|FR-50]] approved again by khaled with S13 Exit scan and the headcount kept at Entry · None; the gaps rewritten, and what the merge `4801101` built moved to What exists · `/backend`
 - 2026-12-28 · flagged [[S-124 Check-in Story]]: S2: which code does a person show at an open event with no registration? The pass needs a registration and the Pin badge is never used at the door. Held until answered. For /pm
 - 2026-12-28 · the backend's `main` pushed (`929242b`) · S1, S2, S3 without the Entry control, S10, S11, and S5's search and arrived by name · BI-33 written · `/backend`
+- 2026-12-28 · merged to the backend's `main` (`997fe14`, with [[BD-53 Event Settings & Templates Backend Delivery|BD-53]]) · S3, S5 the entry control on the scanner's events, no scan at a guest-list event; S10 the badge can be switched off. Written up 2026-12-30 · `/backend`
+- 2026-12-30 · flagged [[S-124 Check-in Story]]: S3, S5 the entry control is on main (ca2d955): the scanner's events carry it and a guest-list event refuses a scan. S8 an event with entry None has no door at all yet, so no headcount. For /pm

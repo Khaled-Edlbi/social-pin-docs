@@ -20,6 +20,8 @@ tags: [story, story/approved, module/dashboard, layer/business]
 
 # Check-in · User Story
 
+> ⚠ Affected by [[BD-50 Check-in Backend Delivery]] (2026-12-30): S3, S5 the entry control is on main (ca2d955): the scanner's events carry it and a guest-list event refuses a scan. S8 an event with entry None has no door at all yet, so no headcount. For /pm
+
 > ⚠ Affected by [[BI-33 Check-in Backend Integration]] (2026-12-28): the door is on main. Open: S2, S10 it shows the name on the person's card, not the one they registered with (D-43); it still scans while staff have paused or taken down the event. For /pm
 
 > ⚠ Affected by [[BD-50 Check-in Backend Delivery]] (2026-12-28): S2: which code does a person show at an open event with no registration? The pass needs a registration and the Pin badge is never used at the door. Held until answered. For /pm
