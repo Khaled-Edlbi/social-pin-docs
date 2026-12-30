@@ -18,6 +18,8 @@ tags: [backend-delivery, backend-delivery/in-progress, module/dashboard, layer/b
 
 # 🟡 Attendees · Backend Delivery
 
+> ⚠ Affected by [[QB-32 Check-in QA Backend]] (2026-12-30): This note says nothing of the feature is on main, but main has the organizer's attendees routes, free tickets and invitations. Since 666ae57 both are refused with 409 E_ATTENDEE_04 on a paused or taken-down event. For /backend
+
 **Feature:** [[F-48 Attendees]] · **Status:** In progress · **Integration guide:** [[Attendees Backend Integration]] · **Requirements:** [[FR-48 Attendees Frontend Requirements]] · **QA:** [[Attendees QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-04, when [[FR-48 Attendees Frontend Requirements|FR-48]] was approved; nothing of this feature is on `main` yet.

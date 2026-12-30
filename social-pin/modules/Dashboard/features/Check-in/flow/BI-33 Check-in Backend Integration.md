@@ -11,7 +11,7 @@ affects: ["frontend-delivery"]
 related: ["S-124 Check-in Story", "FR-50 Check-in Frontend Requirements", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "D-59 The badge code changes every 60 seconds", "D-68 An event may have no end date", "BI-26 Events During Backend Integration", "BI-29 Organizer Account & Team Backend Integration", "Frontend Contract", "Frontend API Guide"]
 pending: []
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-integration, backend-integration/current, module/dashboard, layer/backend]
 ---
 
@@ -19,7 +19,7 @@ tags: [backend-integration, backend-integration/current, module/dashboard, layer
 
 **Feature:** [[F-50 Check-in]] · **Backend:** [[BD-50 Check-in Backend Delivery]] · **Requirements:** [[FR-50 Check-in Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-Written by the **backend** team for the frontend: how the Dashboard and the app call what was delivered for [[S-124 Check-in Story|S-124]] S1, S2, S3, S10 and S11. It matches the backend's `main` at `929242b` (pushed 2026-12-28). The screens are Organizer · Check-in and Door scanner · phone of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.
+Written by the **backend** team for the frontend: how the Dashboard and the app call what was delivered for [[S-124 Check-in Story|S-124]] S1, S2, S3, S10 and S11. It matches the backend's `main` at `ca2d955` (pushed 2026-12-30). The screens are Organizer · Check-in and Door scanner · phone of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.
 
 ## Screens → calls
 
@@ -39,6 +39,7 @@ Written by the **backend** team for the frontend: how the Dashboard and the app 
 ## Flow
 
 1. **Pick the event.** A door scanner lands on `GET /organizer/check-in/today`: the events on today whose door they may work, the earliest first. An empty `events` is an answer, not an error: nothing to scan today. The owner and Staff may use the same list, or open Check-in from an event.
+   Each event carries `entryControl`: `QR_SCAN` opens the camera and the search; `GUEST_LIST` opens the search only, "No scanning at {event}". An event with entry `NONE` is not listed, and its door routes answer 403.
 2. **Ask for the door's name** and keep it on the device. Send it as `door` with every scan and every check-in by name. The server never sends it back as a setting.
 3. **Scan.** Send the string the camera read, as it is, in `code`. The answer is **201 whatever the scan was worth**: read `outcome`. One scan in flight.
 4. **After a scan**, show the result from the response and refetch the counts and the latest scans.
@@ -55,7 +56,7 @@ Written by the **backend** team for the frontend: how the Dashboard and the app 
     { "eventId": "uuid", "name": "TechSummit '26",
       "startsAt": "2026-12-28T07:00:00.000Z", "endsAt": "2026-12-29T16:00:00.000Z", "timezone": "Asia/Beirut",
       "company": { "businessId": "uuid", "name": "Acme Events" },
-      "myRole": "DOOR_SCANNER", "door": null, "checkedIn": 212, "stillToCome": 88 }
+      "myRole": "DOOR_SCANNER", "entryControl": "QR_SCAN", "door": null, "checkedIn": 212, "stillToCome": 88 }
   ],
   "pollIntervalMs": 5000
 }
@@ -127,14 +128,16 @@ Written by the **backend** team for the frontend: how the Dashboard and the app 
 
 ## Errors to handle
 
-The body is `{ statusCode, errorCode, message, error, path, timestamp }` ([[BI-18 Error Contract Backend Integration|BI-18]]). `errorCode` is on the wire; a validation failure has none. No check-in error carries an extra field.
+The body is `{ statusCode, errorCode, message, error, path, timestamp }` ([[BI-18 Error Contract Backend Integration|BI-18]]). `errorCode` is on the wire; a validation failure has none. Only `E_EVENT_MODULE_01` carries an extra field, `module`.
 
 | Status | ErrorCode | Meaning | Show |
 |---|---|---|---|
-| 403 | `E_CHECK_IN_01` | on every `/events/:id/check-in/…` route, one body for: not the owner or on the events team of the event's company, no such event, a draft or cancelled one, not on today | "You can't check people in for this event"; refetch `check-in/today` |
+| 403 | `E_CHECK_IN_01` | on every `/events/:id/check-in/…` route, one body for: not the owner or on the events team of the event's company, no such event, a draft or cancelled one, not on today, entry control `NONE` | "You can't check people in for this event"; refetch `check-in/today` |
 | 409 | `E_CHECK_IN_02` | both undo routes: the person is not checked in, or that check-in was undone already | refetch the row and the counts |
 | 404 | `E_CHECK_IN_03` | undo of a scan: no such check-in at this event, or a scan that let nobody in | refetch the latest scans |
 | 404 | `E_ATTENDEE_02` | check-in by name and undo on the attendee: not an attendee of this event, or their registration was cancelled | refetch the search |
+| 409 | `E_CHECK_IN_05` | a scan at an event that ticks names off a list (`GUEST_LIST`) | hide the camera, find the person by name; refetch `check-in/today` |
+| 404 | `E_EVENT_MODULE_01` | the badge: the organizer switched the badge or the whole of check-in off; `module` is `CHECK_IN` | no badge to download at this event |
 | 404 | `E_CHECK_IN_04` | the badge: I have no registration that holds its place at this event | offer registration, not a badge |
 | 404 | `E_EVENT_01` | the badge: no such event, or no longer available (cancelled, or held by Social Pin staff) | "This event isn't available" |
 | 400 | — | an id that is not a UUID; `code` or `q` missing, blank or too long; `door` blank or over 80 characters; `limit` over 50; an unknown field | the field's error; for a scan, scan again |
@@ -147,12 +150,12 @@ The body is `{ statusCode, errorCode, message, error, path, timestamp }` ([[BI-1
 | `GET /organizer/check-in/today` | none: an empty list for someone on no team |
 | `GET /events/:id/check-in/counts` | `E_CHECK_IN_01` |
 | `GET /events/:id/check-in/scans` | `E_CHECK_IN_01` |
-| `POST /events/:id/check-in/scans` | `E_CHECK_IN_01`; a code that lets nobody in is a 201 `outcome` |
+| `POST /events/:id/check-in/scans` | `E_CHECK_IN_01`, `E_CHECK_IN_05`; a code that lets nobody in is a 201 `outcome` |
 | `POST /events/:id/check-in/scans/:scanId/undo` | `E_CHECK_IN_01`, `E_CHECK_IN_02`, `E_CHECK_IN_03` |
 | `GET /events/:id/check-in/attendees` | `E_CHECK_IN_01` |
 | `POST /events/:id/check-in/attendees/:attendeeId` | `E_CHECK_IN_01`, `E_ATTENDEE_02`; someone already in is a 201 `ALREADY_CHECKED_IN` |
 | `POST /events/:id/check-in/attendees/:attendeeId/undo` | `E_CHECK_IN_01`, `E_CHECK_IN_02`, `E_ATTENDEE_02` |
-| `POST /events/:id/badge` | `E_EVENT_01`, `E_CHECK_IN_04` |
+| `POST /events/:id/badge` | `E_EVENT_01`, `E_EVENT_MODULE_01`, `E_CHECK_IN_04` |
 
 ## Rules the UI must respect
 
@@ -170,7 +173,7 @@ The body is `{ statusCode, errorCode, message, error, path, timestamp }` ([[BI-1
 ## Not available yet
 
 - Exit scan: the Entry / Exit switch, coming back in, inside now, the latest to leave → [[S-124 Check-in Story|S-124]] S13. Do not send a mode: an unknown field is a 400.
-- The event's Entry control, on `check-in/today` or anywhere else. No route refuses an action because of it, and the "No scanning at {event}" line has nothing to read → S-124 S3, S5, S8.
+- Check-in at an event with entry `NONE`: the story keeps it open for the headcount, and today its door routes refuse → S-124 S8.
 - The guest list without a search: `q` is required → S-124 S5. Ticking a name off works through the check-in by name, and is listed as `NAME`.
 - Walk-in registration → S-124 S7.
 - The headcount → S-124 S8.

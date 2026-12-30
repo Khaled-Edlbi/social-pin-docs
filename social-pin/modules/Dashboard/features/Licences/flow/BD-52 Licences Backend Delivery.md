@@ -10,19 +10,21 @@ screens: []
 depends: ["FR-55 Licences Frontend Requirements"]
 affects: ["backend-integration"]
 related: ["S-129 Licences Story", "FR-55 Licences Frontend Requirements", "D-78 Licences in the first release", "D-42 An organizer is an approved company", "BD-45 Organizer Account & Team Backend Delivery", "BD-43 Operator Panel Backend Delivery", "BD-46 Event Setup & Publishing Backend Delivery"]
-pending: ["[[F-39 Notifications]]: S3, S5, S6, S8, S9, S11 a route to read the owner's notices; they are written, nothing lists or sends them", "[[BD-49 Exhibitors & Booths Backend Delivery]]: S3 the invite asks the exhibitor limit; the check is written, no invite route exists", "[[S-129 Licences Story]]: S7 a renewal or an upgrade asked for reads Requested in the staff's list", "[[S-129 Licences Story]]: S9 the verified switch reads the text false as true and verifies the business", "@pm: S3 refuse creating an event at the event limit, or not; S-129 and S-120 disagree"]
+pending: ["[[F-39 Notifications]]: S3, S5, S6, S8, S9, S11 a route to read the owner's notices; they are written, nothing lists or sends them", "[[BD-49 Exhibitors & Booths Backend Delivery]]: S3 the invite asks the exhibitor limit; the check is written, no invite route exists", "[[S-129 Licences Story]]: S7 a renewal or an upgrade asked for reads Requested in the staff's list", "@pm: S3 refuse creating an event at the event limit, or not; S-129 and S-120 disagree"]
 created: 2026-12-22
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-delivery, backend-delivery/done, module/dashboard, layer/backend]
 ---
 
 # ✅ Licences · Backend Delivery
 
-**Feature:** [[F-62 Licences]] · **Status:** Done · **Integration guide:** [[BI-34 Licences Backend Integration]] · **Requirements:** [[FR-55 Licences Frontend Requirements]] · **QA:** [[Licences QA Backend]]
+> ⚠ Affected by [[QB-27 Licences QA Backend]] (2026-12-30): QA on main dd01990, failing: S3 the event does not read full at the attendee limit, the owner cannot read their notices, no exhibitor invite (B29, B30, B31); S7 an open request is not tagged Requested (B34). For /backend
+
+**Feature:** [[F-62 Licences]] · **Status:** Done · **Integration guide:** [[BI-34 Licences Backend Integration]] · **Requirements:** [[FR-55 Licences Frontend Requirements]] · **QA:** [[QB-27 Licences QA Backend]]
 
 Written by the **backend** team: what shipped and how it works, as it **is**. One note per feature: a new part of the story adds its rows here. Work started 2026-12-22, when [[FR-55 Licences Frontend Requirements|FR-55]] was approved.
 
-[[S-129 Licences Story|S-129]] S1–S11 is on the backend's `main` (`929242b`, pushed 2026-12-28), but for the gaps below.
+[[S-129 Licences Story|S-129]] S1–S11 is on the backend's `main` (`929242b`, pushed 2026-12-28; the grant's `verified` corrected at `997fe14`), but for the gaps below.
 
 ## Endpoints, tables and code
 
@@ -106,13 +108,13 @@ All under `/api/v1`, bearer auth. On the company's routes, anyone outside the co
 - **S3 · the registration form does not know the attendee limit in advance.** The event's reads do not say it; the refusal comes when the registration is sent (409 `E_LICENCE_06`).
 - **S5, S8 · payouts.** The backend has none, so there is nothing for verification to hold back but publishing: [[F-27 Payments & Orders]].
 - **S7 · a renewal or an upgrade asked for is not tagged Requested.** It is `openRequest` on a row that keeps the licence's own status and place in the order; no filter lists the open ones.
-- **S9 · the `verified` switch reads the string `"false"` as true**, and so verifies the business; a JSON boolean is read right.
 - **S1 · the plans' prices** are null until the owner sets them ([[D-78 Licences in the first release|D-78]]).
 - **Held:** refusing to create an event at the event limit (S3). S-120 S2 always allows a draft and D-78 puts the limit on publishing; the code follows them. The PM settles it on [[S-129 Licences Story|S-129]].
-- The deploy of `929242b` to a server is not confirmed, so `deployedTo` stays empty.
+- The deploy of `ca2d955` to a server is not confirmed, so `deployedTo` stays empty.
 
 ## Log
 
 - 2026-12-22 · `in-progress`: [[FR-55 Licences Frontend Requirements|FR-55]] approved by khaled; gaps listed against S-129 · `/backend`
 - 2026-12-22 · flagged [[S-129 Licences Story]]: S3 refuses to create an event at the event limit, while S-120 S2 always allows a draft and D-78 puts the limit on publishing: which one? Held until answered. For /pm
 - 2026-12-28 · merged to the backend's `main` (`929242b`, pushed) · S-129 S1–S11, but for the gaps above · BI-34 written · `/backend`
+- 2026-12-28 · merged to the backend's `main` (`997fe14`; `d9e8c2c`, no migration) · S9 `verified` on a grant is true or false, as a boolean or as that word; anything else is a 400, and `"false"` no longer verifies the business. Written up 2026-12-30 · `/backend`

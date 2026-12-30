@@ -3,7 +3,7 @@ id: B-32
 type: bug
 module: discovery
 feature: pincast
-status: todo
+status: ready
 priority: high
 effort: S
 foundOn: "BD-20 PinCast & Nearby Backend Delivery"
@@ -13,13 +13,15 @@ affects: ["BI-20 PinCast & Nearby Backend Integration"]
 related: ["BD-20 PinCast & Nearby Backend Delivery", "FD-24 PinCast & Nearby Frontend Delivery", "S-45 PinCast & Nearby Story", "POST /pincasts/current/stop"]
 pending: []
 created: 2026-11-24
-updated: 2026-11-24
-tags: [bug, bug/todo, module/discovery, priority/high]
+updated: 2026-12-30
+tags: [bug, bug/ready, module/discovery, priority/high]
 ---
 
-# ⬜ B-32 · A live PinCast outlives its session
+# 📨 B-32 · A live PinCast outlives its session
 
-**Found against:** [[BD-20 PinCast & Nearby Backend Delivery]] · **Feature:** [[F-20 PinCast & Nearby]] · **Status:** To do · **Priority:** High · **Deadline:** — · **Effort:** S
+> ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-12-30): fixed, ready for re-test on backend main dd01990 once it is on the development API: logout, logout everywhere, a suspension and an account deletion end the live PinCast. For /qa
+
+**Found against:** [[BD-20 PinCast & Nearby Backend Delivery]] · **Feature:** [[F-20 PinCast & Nearby]] · **Status:** Ready · **Priority:** High · **Deadline:** — · **Effort:** S
 
 **Found by:** [[QF-07 PinCast & Nearby QA Frontend]] row PC-23 (sign out while live), on `social_pin` `rings/F-11/honest-rings` @ `4989db2` against backend `main` `ecd93c0`.
 

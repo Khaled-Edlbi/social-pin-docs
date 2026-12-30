@@ -20,6 +20,8 @@ tags: [frontend-requirements, frontend-requirements/approved, module/discovery, 
 
 # PinCast & Nearby · Frontend Requirements
 
+> ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-12-30): backend main dd01990: a results row can also read state REQUESTED, with my own requestId, for a person I already asked (B-31). The PincastResultEntity line lists three states and needs this fourth one. For /frontend
+
 **Feature:** [[F-20 PinCast & Nearby]] · **Status:** Approved 2026-11-23 by Omar Fostok (accepted by the backend) · **Story:** [[S-45 PinCast & Nearby Story]] (approved 2026-11-16, N1–N12) · **Backend Integration:** [[BI-20 PinCast & Nearby Backend Integration]] (on backend `main` since 2026-11-23, [[BD-20 PinCast & Nearby Backend Delivery]])
 
 What the client needs from the backend to build [[S-45 PinCast & Nearby Story]] S1 to S5, and whether each need is met today. **Rewritten 2026-11-16** against the story as rewritten that day and its rules N1–N12 ([[S-45 PinCast & Nearby Story#Decided in this story|Decided in this story]]). Nearby by Ring (S6) is later (N10) and asks for nothing here; the old *PinCast & Nearby · S7* links are gone with that part.

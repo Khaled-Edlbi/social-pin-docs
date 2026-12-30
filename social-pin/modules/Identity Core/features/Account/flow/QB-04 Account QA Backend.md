@@ -12,7 +12,7 @@ affects: []
 related: ["BI-01 Account Backend Integration", "BI-02 Auth & Sign-up Backend Integration", "BD-35 Error Contract Backend Delivery", "BI-04 Profiles & Pin Name Backend Integration", "BI-07 Ring Projection Backend Integration", "S-87 Error Contract Story", "B-01 An unverified changed email still signs in", "B-02 Deleted account answers 401, not the documented 404 E_USER_01"]
 pending: []
 created: 2026-10-26
-updated: 2026-10-29
+updated: 2026-12-30
 tags: [qa-backend, qa-backend/passing, module/identity, layer/qa, priority/critical]
 ---
 
@@ -73,7 +73,7 @@ Every row is one criterion of [[S-01 Account Story]], checked against the build 
 |---|---|---|---|---|
 | B19 | no token, a malformed token, or the **refresh** token | `GET`, `PATCH` or `DELETE /users/me` | 401 every time; the refresh scope is rejected on an API route | ✅ |
 | B20 | any signed-in account | `GET /users/:id` with its own id | 404: there is no such route, by design | ✅ |
-| B21 | an account suspended by `PATCH /admin/users/:id/status { status: "SUSPENDED" }` | any call with its access token; `POST /auth/refresh`; `POST /auth/login/verify` | 401 "Account is not active" (`E_AUTH_03`) on `GET /users/me` and `GET /rings`; 401 "Refresh token is no longer valid" on refresh (the suspension revoked it); 403 "This account is not active" on sign-in | ✅ |
+| B21 | an account suspended by `PATCH /admin/users/:id/status { status: "SUSPENDED" }` | any call with its access token; `POST /auth/refresh`; `POST /auth/login/verify` | 401 "Account is not active" (`E_AUTH_03`) on `GET /users/me` and `GET /rings`; the same 401 `E_AUTH_03` on refresh; 403 "This account is not active" on sign-in | ✅ (the refresh corrected 2026-12-30: this row expected "no longer valid", [[B-42 Refresh after a suspension gives the wrong code\|B-42]]; checked on `068654e` by [[QB-33 Operator Panel QA Backend\|QB-33]] B20) |
 
 ## State diagram
 
@@ -139,3 +139,4 @@ Two bodies carry the sign-out meaning, and since [[B-02 Deleted account answers 
 - 2026-10-26 · B9 filed as [[B-01 An unverified changed email still signs in]], B14 as [[B-02 Deleted account answers 401, not the documented 404 E_USER_01]], both under [[F-01 Account]] with no parent task (the findings are feature-level, [[Agent Rules#2 · Codes, scopes and the "sum of" rule]]). They replace T-074 and T-075, withdrawn the same day and their codes retired.
 - 2026-10-26 · branch `tickets/qa/M-01-identity/F-01-account/B-02-fixed` · re-ran B14, B15, B16, B19 and B21 on `main @ b4984d6` (localhost:3001, Node 22.22.2): B14 ✅ now 404, B21 ✅ now runnable. [[B-02 Deleted account answers 401, not the documented 404 E_USER_01]] closed `fixed`; B-02 and B21 cleared from `pending`. B9 stays open on [[B-01 An unverified changed email still signs in]]'s backend corrections. localhost:3000 was on Node 18.18 and answered 500 to every write.
 - 2026-10-26 · same branch · re-ran B9 on `main @ b4984d6` (localhost:3001, Node 22.22.2) against the corrected backend notes: ✅ by design (D-20). B-01's B9 item cleared; `pending` empty; verdict ✅ passing.
+- 2026-12-30 · `docs/qa/M-10-dashboard/dashboard-backend-run` · B21's refresh corrected to 401 `E_AUTH_03`, as [[BI-02 Auth & Sign-up Backend Integration]] says; the build answers it since [[B-42 Refresh after a suspension gives the wrong code|B-42]]'s fix (backend `main` `068654e`, [[QB-33 Operator Panel QA Backend|QB-33]] B20). No other row was run again; the verdict stays that of 2026-10-26.

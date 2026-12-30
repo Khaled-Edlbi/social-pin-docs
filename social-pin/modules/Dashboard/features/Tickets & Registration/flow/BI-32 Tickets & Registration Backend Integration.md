@@ -11,15 +11,17 @@ affects: ["frontend-delivery"]
 related: ["S-121 Tickets & Registration Story", "FR-47 Tickets & Registration Frontend Requirements", "D-43 An organizer sees only what the attendee gave at registration", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "D-53 A freed team seat is reassigned or released and refunded", "D-54 The organizer refunds in full until the event starts", "D-69 One registration form for every event", "D-71 Event messages go by email only", "D-75 Three team roles across all company events", "D-78 Licences in the first release", "BI-31 Event Setup & Publishing Backend Integration", "BI-34 Licences Backend Integration", "BI-22 Events Before Backend Integration", "Frontend Contract", "Frontend API Guide"]
 pending: []
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [backend-integration, backend-integration/current, module/dashboard, layer/backend]
 ---
 
 # 🔌 Tickets & Registration · Backend Integration
 
+> ⚠ Affected by [[B-39 A session added on the agenda is not counted as a talk]] (2026-12-30): main 068654e: a session added on the agenda counts in TALKS_DAY of its day, whatever it is; the part's description does not say it. For /backend
+
 **Feature:** [[F-47 Tickets & Registration]] · **Backend:** [[BD-47 Tickets & Registration Backend Delivery]] · **Requirements:** [[FR-47 Tickets & Registration Frontend Requirements]] · **Read first:** [[Frontend Contract]], [[Frontend API Guide]]
 
-Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-121 Tickets & Registration Story|S-121]] S1–S6, S10, S12 and S16. It matches the backend's `main` at `929242b` (pushed 2026-12-28). The screens are Organizer · Tickets & registration, Registration form, Orders and Ticket dialogs of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.
+Written by the **backend** team for the frontend: how the Dashboard calls what was delivered for [[S-121 Tickets & Registration Story|S-121]] S1–S6, S10, S12 and S16. It matches the backend's `main` at `ca2d955` (pushed 2026-12-30). The screens are Organizer · Tickets & registration, Registration form, Orders and Ticket dialogs of the [Social Pin Dashboard design](https://claude.ai/artifact/8PVBoRnj1k6ru9JUzGWTF6#page-organizer); they have no ids in [[Screen Index]]. Every path is under `/api/v1` with the bearer token.
 
 The `/organizer/events/:eventId/…` routes are for the **owner** of the event's company and its events team as **staff**. A door scanner is refused like a stranger ([[D-75 Three team roles across all company events]]).
 
@@ -51,6 +53,8 @@ The `/organizer/events/:eventId/…` routes are for the **owner** of the event's
 | reads and edits their own answers (S12) | `GET` and `PATCH /events/:id/registrations/mine/form` |
 
 ## Flow
+
+**First, the event's settings** ([[BI-35 Event Settings & Templates Backend Integration|BI-35]]). `GET /organizer/events/:eventId/modules` says whether `TICKETS` and `REGISTRATION_FORM` are on. A new event is Free RSVP: Tickets is off, and the levels, their parts and the orders answer 404 `E_EVENT_MODULE_01` until its access is changed.
 
 1. Open Tickets & registration: `GET …/levels` and `GET /organizer/payments` together. `readOnly: true` on the levels: hide **+ Add a level**.
 2. The notice (S4): `simulatedCheckout: true` → "Paid levels use a simulated checkout", tagged with `environment`. `paidLevelsOnSale: false` → "Paid levels aren't on sale yet". The *In the app* column is each level's `onSaleInApp`.
@@ -174,6 +178,10 @@ The `/organizer/events/:eventId/…` routes are for the **owner** of the event's
 - `state` is `NOT_OPEN_YET | OPEN | CLOSED`; the other three are null when not set.
 - `fullName` (up to 120) and `email` are required when registering. `company` (120), `jobRole` (80) and `industry` can be null; `goals` is a list, empty when unanswered. The `PATCH` body is the form's fields themselves, not wrapped in `form`; only what is sent changes.
 - `form` in the answer is null for a registration made before the form existed or on a stand team. `editableUntil` is null when the organizer does not let attendees edit.
+- `GET /events/:id` and `GET /events/:id/levels` also carry `access` (`OPEN | FREE_RSVP | PAID_TICKETS | APPROVAL_REQUIRED | INVITE_ONLY`). While Tickets is off, `levels` and the paid `sessions` are empty.
+- `levelId` on `POST /events/:id/registrations` is required while the event has levels, and is a 400 while it has none. An event with no levels is full, 409 `E_EVENT_02`, at its total capacity.
+- **An early bird, in the app.** Until `earlyBirdEndsAt`, `price` is the lower price and `wasPrice` the full one. From then on `price` is the full price and `wasPrice` null, and that is what an order charges. An order already placed keeps its price; an upgrade costs the difference of the two prices of the moment. On the organizer's levels `price` stays the full price throughout.
+- **The pass.** `ticket.price` is what was paid for the level held: the ticket and its upgrades, one seat's price in a team booking; `ticket.currency` is the order's. With no paid order it is the level's price of the moment, and null for a stand's team member.
 - `POST /events/:id/registrations` answers `{ registrationId, eventRingId }`. The `/orders` routes answer the buyer's own order: `id`, `reference`, `status`, `currency`, `total`, `simulated`, `isTeamBooking`, `placedAt`, `createdAt`, `event`, `items`, `payment`, `refundedTotal`, `refundedAt`, `refunds`, `registration`, `pollAfterMs`. `teamSeats` is 1 to 50; `outcome` is `PAY | FAIL`; `checkout` is `SIMULATED | NOT_ON_SALE`.
 
 ## State to keep on the client
@@ -193,6 +201,7 @@ The body is `{ statusCode, errorCode, message, error, path, timestamp, … }`. B
 |---|---|---|---|---|
 | 403 | `E_EVENT_MANAGE_01` | every `/organizer/events/:eventId/…` route | not the owner or staff of the event's company; a door scanner too | back to the workspace chooser |
 | 404 | `E_EVENT_01` | the same, and the refund | no such event, or deleted. **On the refund also: not on its events team** | back to the events list |
+| 404 | `E_EVENT_MODULE_01` | the levels, the parts, the orders; the registration settings | the module is off: `module` is `TICKETS` or `REGISTRATION_FORM` | refetch the modules, back to Setup |
 | 409 | `E_EVENT_MANAGE_02` | add a level, save the settings | the event has ended, or is cancelled or archived; also a draft whose end date has passed | refetch, show it read-only; for a draft, set its dates first |
 | 400 | `E_TICKET_LEVEL_01` | add a level | the level does not hold; `field` is `price`, `earlyBirdPrice`, `earlyBirdEndsAt`, `currency` or `includes` | the message under that field; on `includes`, refetch the parts |
 | 409 | `E_TICKET_LEVEL_02` | add a level | the event already has a level with this name; `field` is `name` | under the name |
@@ -213,6 +222,8 @@ The body is `{ statusCode, errorCode, message, error, path, timestamp, … }`. B
 |---|---|---|---|---|
 | 404 | `E_EVENT_01` | the event, its levels, registering, my form, ordering, paying | not published, or **paused or taken down by staff**; to register, order or pay, also over | "This event is no longer available" |
 | 409 | `E_EVENT_REGISTRATION_02` | registering, ordering a ticket, paying | registration is not open; `reason` is `NOT_OPEN_YET` or `CLOSED`, with `opensAt` and `closesAt` | when it opens, or that it closed |
+| 409 | `E_EVENT_REGISTRATION_06` | registering, ordering, paying | the event's access takes no registration this way; `access` is `OPEN` (nothing to register for), `APPROVAL_REQUIRED` (nobody can approve yet) or `INVITE_ONLY` (no invitation or free ticket waiting for me) | the line for that access; refetch the event |
+| 404 | `E_EVENT_MODULE_01` | ordering, paying | tickets, or the agenda for a session, are switched off at this event | refetch the event and its levels |
 | 409 | `E_LICENCE_06` | registering, ordering a ticket, paying | the organizer's attendee limit is reached, on all its events | the event is full; nothing was ordered or charged |
 | 409 | `E_EVENT_02` | registering, ordering, paying | the level or the whole event is full; on an order `soldOut` lists `{ kind, id }` | "Sold out", refetch the levels |
 | 409 | `E_EVENT_REGISTRATION_03` | ordering a ticket | more tickets than one person may take; `limit` says how many | "At most {limit} tickets per person" |
@@ -246,7 +257,6 @@ The body is `{ statusCode, errorCode, message, error, path, timestamp, … }`. B
 
 - **The on-sale window of a level** ("On sale: {window}"): not stored → [[S-121 Tickets & Registration Story|S-121]] S1.
 - **A level given by the team only**: no way to make one → S1.
-- **The end of an early bird**: the pill goes, but the app keeps showing and charging the early-bird price, because nothing puts the full price back → S2.
 - **Waiting, freed and released seats**: team invitations do not exist. A seat nobody is on is `NOT_ACCEPTED`, with no sent or freed date; `ACCEPTED`, `RELEASED` and `PARTIALLY_REFUNDED` cannot happen yet → S6, [[D-53 A freed team seat is reassigned or released and refunded]], [[S-49 Events Before Story|S-49]] S4.
 - **The email and the notice when an event is cancelled**: nothing is sent, to anyone → S16, [[D-71 Event messages go by email only]].
 - **The exact counts for the cancel confirm**: `orders` includes refunded ones, and an order of sessions alone is refunded by the cancel but is not in the Orders tab or its tiles → S16.

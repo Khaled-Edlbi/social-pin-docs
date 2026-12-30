@@ -3,7 +3,7 @@ id: B-31
 type: bug
 module: discovery
 feature: pincast
-status: todo
+status: ready
 priority: high
 effort: S
 foundOn: "BD-20 PinCast & Nearby Backend Delivery"
@@ -13,13 +13,15 @@ affects: ["BI-20 PinCast & Nearby Backend Integration", "FD-24 PinCast & Nearby 
 related: ["BD-20 PinCast & Nearby Backend Delivery", "S-45 PinCast & Nearby Story", "GET /pincasts/:id/results", "POST /connections/requests"]
 pending: []
 created: 2026-11-24
-updated: 2026-11-24
-tags: [bug, bug/todo, module/discovery, priority/high]
+updated: 2026-12-30
+tags: [bug, bug/ready, module/discovery, priority/high]
 ---
 
-# ⬜ B-31 · PinCast results offer Connect again for a person I already asked
+# 📨 B-31 · PinCast results offer Connect again for a person I already asked
 
-**Found against:** [[BD-20 PinCast & Nearby Backend Delivery]] · **Feature:** [[F-20 PinCast & Nearby]] · **Status:** To do · **Priority:** High · **Deadline:** — · **Effort:** S
+> ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-12-30): fixed, ready for re-test on backend main dd01990 once it is on the development API: GET /pincasts/:id/results answers REQUESTED with my requestId for a person I asked. For /qa
+
+**Found against:** [[BD-20 PinCast & Nearby Backend Delivery]] · **Feature:** [[F-20 PinCast & Nearby]] · **Status:** Ready · **Priority:** High · **Deadline:** — · **Effort:** S
 
 **Found by:** [[QF-07 PinCast & Nearby QA Frontend]], the two-device run on the development API (2026-11-24), on `social_pin` `rings/F-11/honest-rings` against backend `main` `ecd93c0`.
 

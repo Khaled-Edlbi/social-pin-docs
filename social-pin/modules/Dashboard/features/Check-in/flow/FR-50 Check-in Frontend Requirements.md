@@ -14,7 +14,7 @@ affects: ["backend-delivery"]
 related: ["S-124 Check-in Story", "D-73 One downloadable event badge per registration", "D-75 Three team roles across all company events", "D-59 The badge code changes every 60 seconds", "D-44 Paid tickets use a simulated checkout until Stripe is connected", "F-23 Events During", "F-22 Events Before", "D-43 An organizer sees only what the attendee gave at registration", "D-52 Each stand team member gets their own Event Ring and pass", "FR-45 Organizer Account & Team Frontend Requirements", "FR-48 Attendees Frontend Requirements", "FR-51 Event Analytics & Reports Frontend Requirements", "FR-43 Operator Panel Frontend Requirements", "FR-52 Event Settings & Templates Frontend Requirements", "Frontend Contract", "D-45 Each attendee owns their own Event Ring"]
 pending: []
 created: 2026-12-04
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [frontend-requirements, frontend-requirements/approved, module/dashboard, layer/frontend]
 ---
 
@@ -97,7 +97,7 @@ In the MVP, at the client's request (2026-12-23, decided by Omar Fostok), only w
 | The event's check-in counts (in, to come, last 15 minutes, doors and scanners) | `GET /events/:id/check-in/counts` | ✅ | S1 |
 | The latest scans at every door | `GET /events/:id/check-in/scans` | ✅ | S1 |
 | A way to hear new scans and counts without reloading (push, or a poll interval the backend sets) | `GET /events/:id/check-in/counts` (`pollIntervalMs`) | ✅ | S1, S8 |
-| The scanner's events on today, each with its Entry control | `GET /organizer/check-in/today` | ❌ | S3, [[FR-45 Organizer Account & Team Frontend Requirements\|FR-45]] |
+| The scanner's events on today, each with its Entry control | `GET /organizer/check-in/today` | ✅ | S3, [[FR-45 Organizer Account & Team Frontend Requirements\|FR-45]] |
 | The door's name taken with each scan, returned on the result and the latest scans | `POST /events/:id/check-in/scans`, `GET /events/:id/check-in/scans` | ✅ | S1, S3, [[D-75 Three team roles across all company events\|D-75]] |
 | At an open event with no registration, a scan checks the person in and gives their Event Ring | — | ❌ | S2, [[D-45 Each attendee owns their own Event Ring\|D-45]] |
 | Tick-off: attendees searched by name with arrived or not; mark arrived | `GET /events/:id/check-in/attendees`, `POST /events/:id/check-in/attendees/:attendeeId` | ✅ | S5 |

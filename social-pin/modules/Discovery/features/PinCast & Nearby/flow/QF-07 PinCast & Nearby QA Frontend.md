@@ -18,6 +18,8 @@ tags: [qa-frontend, qa-frontend/passing, module/discovery, layer/qa]
 
 # 🧪 PinCast & Nearby · QA Frontend
 
+> ⚠ Affected by [[BD-20 PinCast & Nearby Backend Delivery]] (2026-12-30): B-31 and B-32 are fixed on backend main dd01990 and ready for re-test: the two pending entries, PC-18 and the results of the dev run. PC-18 needs the app to show REQUESTED first. For /qa
+
 **Feature:** [[F-20 PinCast & Nearby]] · **Verifies:** [[FD-24 PinCast & Nearby Frontend Delivery]] against [[S-45 PinCast & Nearby Story]] (S1–S5, N1–N12) · **Verdict:** ✅ Passing · 2026-11-24 · 24 of 24 rows on the fake backend, and the two-device journey on the development API. Two backend bugs are in `pending`: [[B-31 PinCast results offer Connect again for a person I already asked|B-31]] and [[B-32 A live PinCast outlives its session|B-32]]
 
 Expected behaviour of the screens, as artefacts: journeys, states and copy to check a build against, **not test code**. `status: passing` or `failing` after a run; the verdict tells the PM whether the story can be fulfilled (passing with nothing pending or unmet). A failing row is one of two things: a story part the delivery does not fulfil goes in `unmet` and turns the story's badge ✕; a bug is filed and goes in `pending`, and leaves the story alone.
